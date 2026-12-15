@@ -1,0 +1,426 @@
+"""dh.py: 1 nick ở phòng riêng (map Golem 01, chế độ nhiệm vụ) F5 liên tục tìm map Dark Hero; gặp Golem / map khác
+thì THOÁT RA, dựng lại phòng, F5 tiếp. Gặp Dark Hero thì ghi hình + né (chế độ "ne"; chưa đánh). Ghi chú: GHI_CHU.md.
+
+    .venv/bin/python darkhero/dh.py PID TEN            # chạy (TEN: tên ngắn cho log, vd hlm36)
+    .venv/bin/python darkhero/dh.py PID TEN --mot      # dừng sau trận Dark Hero đầu tiên
+    .venv/bin/python darkhero/dh.py cap PHU_PID CHINH_PID  # 2 nick chung phòng (phụ = chủ phòng bấm F5)
+    .venv/bin/python darkhero/dh.py debug ANH...       # đọc ảnh 800x632: hộp, bóng, vị trí mình, Dark Hero (không bấm)
+
+Ô vật phẩm (bộ "darkhero", treo/xep_do.py): 1 Radar, 2 Khiên Plus, 3 Khiên, 4 Kim Plus, 5 Đinh, 6 Bóng điều khiển,
+7 Khiên đội, 8 Nhân sâm; Khiên tự động + Khiên tự động đôi ở ô góc.
+Log: darkhero/log/chay_YYYYMMDD.txt; hình trận Dark Hero: darkhero/ghi/<giờ>_<TEN>/ (jpg ~7 khung/s + quyet_dinh.txt).
+"""
+import sys, os, time, signal, json, threading
+from collections import deque
+import cv2, numpy as np
+
+D = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(D, "..", "cap"))
+import phong, nhin, cap
+M = phong.M
+
+LEN, XUONG, TRAI, PHAI, SPACE, F5 = 126, 125, 123, 124, 49, 96
+RADAR, KHIEN_PLUS, KHIEN, KIM, DINH, BONG_DK, KHIEN_DOI, SAM = 83, 84, 85, 86, 87, 88, 89, 91  # số phụ 1–8
+HUONG = {(0, -1): LEN, (0, 1): XUONG, (-1, 0): TRAI, (1, 0): PHAI}
+COT, HANG = 15, 13
+# tường cố định map Dark Hero (đo 15/12/2026 trên ảnh Mac 800x632): đá xám 4 góc + chân bia mộ (chặn tia nước)
+TUONG_CHAN = {(1, 1), (13, 1), (1, 11), (13, 11), (6, 4), (8, 4), (5, 5), (9, 5), (5, 7), (9, 7), (6, 8), (8, 8)}
+# nửa trên bia mộ cao: chưa chắc đi được không -> không đi vào, nhưng KHÔNG coi là chặn nước (an toàn hơn)
+TUONG_DI = TUONG_CHAN | {(6, 3), (8, 3), (6, 7), (8, 7)}
+NO_SAU = float(os.environ.get("NO_SAU", "2.85"))    # bóng nổ 3 s sau khi đặt (người dùng); tool thấy trễ ~0,1 s
+NUOC_LAU = 0.7                                       # tia nước còn trên ô bao lâu sau khi nổ
+BUOC = float(os.environ.get("BUOC", "0.24"))        # thời gian đi 1 ô (s) – đo lại
+TAM = int(os.environ.get("TAM", "15"))              # tầm nước giả định (Dark Hero ~ cả hàng)
+GHI_MOI = 0.14
+
+MAU = os.path.join(D, "mau")
+def _mau(t): return cv2.imread(os.path.join(MAU, t + ".png"))
+HOP = [m for m in (_mau("hop_vang"), _mau("hop_xanh1"), _mau("hop_xanh2")) if m is not None]
+TEN_DH = _mau("ten_dark_hero")  # chữ "Dark Hero" trong danh sách người chơi bên phải
+
+LOG = None
+def log(*a):
+    s = time.strftime("%H:%M:%S ") + " ".join(str(x) for x in a)
+    print(s, flush=True)
+    if LOG: LOG.write(s + "\n"); LOG.flush()
+
+
+# ---------------- nhìn ----------------
+def co_dark_hero(a):
+    if TEN_DH is None or a is None: return False
+    return float(cv2.matchTemplate(a[110:500, 640:800], TEN_DH, cv2.TM_CCOEFF_NORMED).max()) > 0.75
+
+
+def o_xy(c, r): return 20 + 40 * c, 70 + 40 * r   # góc trên-trái ô
+
+
+def hop(a):
+    """tập ô có hộp (phá được) – so mẫu từng ô"""
+    s = set()
+    for r in range(HANG):
+        for c in range(COT):
+            if (c, r) in TUONG_DI: continue
+            x, y = o_xy(c, r); v = a[y + 8:y + 38, x + 2:x + 38]
+            for m in HOP:
+                if float(cv2.matchTemplate(v, m, cv2.TM_CCOEFF_NORMED).max()) > 0.75: s.add((c, r)); break
+    return s
+
+
+def mat_xanh(a):
+    """điểm xanh sáng của bóng / tia nước. Quái giọt nước xanh trên map Dark Hero G ~135 (bóng G ~200): bị loại"""
+    v = a[70:590, 20:620].astype(np.int16)
+    return ((v[..., 0] > 200) & (v[..., 1] > 160) & (v[..., 0] - v[..., 2] > 80)).astype(np.uint8)
+
+
+def bong_va_nuoc(a, toi=None):
+    """(ô có bóng, ô đang có tia nước). Bóng = khối xanh ~ 1 ô; tia nước = khối xanh dài."""
+    m = mat_xanh(a)
+    n, lab, st, cen = cv2.connectedComponentsWithStats(m)
+    bong, nuoc = [], set()
+    for i in range(1, n):
+        x, y, w, h, s = st[i]
+        if s < 120: continue
+        if w <= 46 and h <= 46 and s > 250:
+            c, r = int(cen[i][0] // 40), int(cen[i][1] // 40)
+            if toi and (c, r) == toi: continue   # bong bóng / váy của chính mình
+            bong.append((c, r))
+        elif w > 46 or h > 46:
+            ys, xs = np.nonzero(lab[y:y + h, x:x + w] == i)
+            for cc, rr in set(zip((xs + x) // 40, (ys + y) // 40)): nuoc.add((int(cc), int(rr)))
+    return bong, nuoc
+
+
+def cham_radar(a):
+    """mảng 13×15: tỉ lệ chấm sáng màu kem trên mỗi ô (Radar vẽ làn tia nước bằng chấm; làn ~0,17–0,21, nền 0,
+    hộp vàng ~0,63, ô cạnh bia mộ 0,14–0,26 sẵn -> phải trừ nền chụp trước khi bật Radar)"""
+    v = a[70:590, 20:620].astype(np.int16)
+    d = ((v[..., 2] > 185) & (v[..., 1] > 170) & (v[..., 0] > 120) & (v[..., 0] < 235)).astype(np.float32)
+    return d.reshape(13, 40, 15, 40)[:, 4:36, :, 4:36].mean(axis=(1, 3))
+
+
+DONG3_TRONG = _mau("dong3_trong")
+def co_boss(a):
+    """dòng người chơi thứ 3 bên phải không trống (2 nick chung phòng -> dòng 3 là boss: Dark Hero, Super Fighter…)"""
+    if a is None or DONG3_TRONG is None: return False
+    return float(cv2.matchTemplate(a[218:258, 650:790], DONG3_TRONG, cv2.TM_CCOEFF_NORMED).max()) < 0.8
+
+
+def dark_hero(a):
+    """ô Dark Hero theo chữ tên đỏ trên đầu (None nếu không thấy, vd đang bật khiên trứng vẫn có chữ)"""
+    v = a[70:590, 20:620].astype(np.int16)
+    m = ((v[..., 2] > 120) & (v[..., 2] - v[..., 1] > 35) & (v[..., 2] - v[..., 0] > 15)).astype(np.uint8)
+    m = cv2.dilate(m, np.ones((3, 9), np.uint8))
+    n, lab, st, cen = cv2.connectedComponentsWithStats(m)
+    tot = [(st[i][4], cen[i]) for i in range(1, n) if 30 <= st[i][2] <= 80 and st[i][3] <= 22 and st[i][4] > 80]
+    if not tot: return None
+    _, (cx, cy) = max(tot, key=lambda t: t[0])
+    return int(cx // 40), int(min(HANG - 1, (cy + 40) // 40))
+
+
+def toi_o(a):
+    m = nhin.mui_ten(a)
+    if m is None: return None
+    x, y, _ = m
+    return (x - 20) / 40, (y - 70) / 40   # số thực, tâm ô = k + 0,5
+
+
+# ---------------- tính nguy hiểm ----------------
+class Ban:
+    def __init__(self):
+        self.thay = {}     # ô bóng -> lúc thấy lần đầu
+        self.hop = set()
+        self.radar = set()  # ô Radar đang vẽ làn chấm (vùng tia nước của mọi bóng)
+        self.tuong_chan, self.tuong_di = TUONG_CHAN, TUONG_DI
+
+    def cap_nhat(self, bong, t):
+        moi = {}
+        for b in bong: moi[b] = self.thay.get(b, t)
+        self.thay = moi
+
+    def chan(self, c, r): return (c, r) in self.tuong_chan or (c, r) in self.hop
+
+    def vung(self, b):
+        o = [b]
+        for dc, dr in HUONG:
+            for k in range(1, TAM + 1):
+                c, r = b[0] + dc * k, b[1] + dr * k
+                if not (0 <= c < COT and 0 <= r < HANG) or (c, r) in self.tuong_chan: break
+                o.append((c, r))
+                if (c, r) in self.hop: break
+        return o
+
+    def gio_no(self, t):
+        """ô -> lúc nổ sớm nhất (kể cả nổ dây chuyền)"""
+        no = {b: t0 + NO_SAU for b, t0 in self.thay.items()}
+        for _ in range(4):
+            doi = False
+            for b in list(no):
+                for o in self.vung(b):
+                    if o in no and o != b and no[o] > no[b]: no[o] = no[b]; doi = True
+            if not doi: break
+        te = {}
+        for b, tb in no.items():
+            for o in self.vung(b): te[o] = min(te.get(o, 9e9), tb)
+        for o in self.radar:   # Radar thấy mà mình chưa tính ra (bóng bị che / tầm khác): coi như nổ sau 1 s
+            if o not in te: te[o] = t + 1.0
+        return te
+
+    def di_duoc(self, o):
+        c, r = o
+        return 0 <= c < COT and 0 <= r < HANG and o not in self.tuong_di and o not in self.hop and o not in self.thay
+
+    def tim_cho(self, tu, t, dh=None, nuoc=()):
+        """BFS: ô an toàn gần nhất (không thuộc vùng nổ nào), đường đi không dính nước lúc đi qua.
+        Trả (đường [ô...], te ô hiện tại) – đường rỗng = đứng yên được."""
+        te = self.gio_no(t)
+        def an_toan(o): return o not in te and o not in nuoc
+        def kc_dh(o): return 99 if dh is None else abs(o[0] - dh[0]) + abs(o[1] - dh[1])
+        if an_toan(tu) and kc_dh(tu) >= 3: return [], te.get(tu)
+        q = deque([(tu, 0)]); truoc = {tu: None}; ung = []
+        while q:
+            o, d = q.popleft()
+            if o != tu and an_toan(o): ung.append((d, -min(kc_dh(o), 6), o))
+            if d >= 10: continue
+            for dc, dr in HUONG:
+                n = (o[0] + dc, o[1] + dr)
+                if n in truoc or not self.di_duoc(n) or n in nuoc: continue
+                den = t + (d + 1) * BUOC
+                if n in te and te[n] - 0.25 < den < te[n] + NUOC_LAU: continue
+                truoc[n] = o; q.append((n, d + 1))
+        if not ung:
+            return None, te.get(tu)
+        _, _, dich = min(ung)
+        if an_toan(tu) and kc_dh(tu) >= 2 and kc_dh(dich) <= kc_dh(tu): return [], te.get(tu)
+        duong = []
+        while dich != tu: duong.append(dich); dich = truoc[dich]
+        return duong[::-1], te.get(tu)
+
+
+# ---------------- trong trận Dark Hero ----------------
+class Nguoi(cap.Nick):
+    pass
+
+
+def ne(t, ten, la_dh=True):
+    """ở map boss tới khi hết trận: né bằng Radar (làn chấm) + bóng tự thấy (nổ sau 3 s), khiên khi kẹt, Kim khi bị nhốt.
+    Ghi hình + quyết định vào thư mục ghi/. la_dh=False (biến thể như Super Fighter): không dùng tường đo sẵn của map DH."""
+    thu = os.path.join(D, "ghi", time.strftime("%Y%m%d_%H%M%S_") + ten + ("" if la_dh else "_boss")); os.makedirs(thu, exist_ok=True)
+    fq = open(os.path.join(thu, "quyet_dinh.txt"), "a")
+    t0 = time.perf_counter(); t_ghi = 0; t_khien = -99; khien_con = [KHIEN_PLUS] * 3 + [KHIEN] * 2 + [KHIEN_DOI]
+    kim_con = 2; ban = Ban(); ngoai = 0; t_hop = -1; t_kim = -9; nhot = 0
+    t_dk = None; nen = None; nen_n = 0; radar = {"lan": 0, "bam": -99, "co": -99, "het": -99, "thu": 0}; sam = False
+    if not la_dh: ban.tuong_chan, ban.tuong_di = set(), set()
+    log(f"[{ten}] {'Dark Hero' if la_dh else 'BOSS lạ'}: bắt đầu né, ghi vào {thu}")
+    try:
+        while True:
+            a = t.chup(); now = time.perf_counter() - t0
+            if a is None: time.sleep(0.05); continue
+            if not M.in_match(a):
+                ngoai += 1
+                if ngoai >= 15: log(f"[{ten}] hết trận ({now:.0f}s)"); break
+                time.sleep(0.1); continue
+            ngoai = 0
+            if now - t_ghi >= GHI_MOI:
+                cv2.imwrite(os.path.join(thu, f"{now:07.2f}.jpg"), a, [cv2.IMWRITE_JPEG_QUALITY, 75]); t_ghi = now
+            p = toi_o(a)
+            if p is None:
+                t.doi_phim(None); time.sleep(0.05); continue   # chưa vào / chết / bị che
+            if t_dk is None: t_dk = now; log(f"[{ten}] điều khiển được ({now:.1f}s)")
+            cr = cham_radar(a)
+            # nền chấm (bia mộ, hộp…) trước khi bật Radar: lấy max các khung 3 s đầu (lúc đó đang đếm ngược)
+            if now < 3.3:
+                nen = cr if nen is None else np.maximum(nen, cr); time.sleep(0.03); continue
+            lan_radar = ((cr - (nen if nen is not None else 0)) > 0.09) & (cr < 0.40)   # hộp vàng ~0,63: không phải làn
+            if lan_radar.sum() >= 3: radar["co"] = now
+            # Radar: bấm sau đếm ngược (bấm lúc đếm ngược không ăn); 2,5 s chưa thấy làn mà có bóng -> bấm lại (tối đa 2 lần);
+            # ăn rồi thì 30 s sau bấm tiếp
+            if radar["bam"] < 0 or (now - radar["het"] > 30.0 and radar["het"] > 0) or \
+               (radar["co"] < radar["bam"] and now - radar["bam"] > 2.5 and ban.thay and radar["thu"] < 2):
+                if radar["co"] < radar["bam"] and radar["bam"] > 0: radar["thu"] += 1
+                t.bam_phim(RADAR); radar["bam"] = now; radar["lan"] += 1; log(f"[{ten}] bấm Radar ({now:.1f}s)")
+            if radar["co"] >= radar["bam"] > radar["het"]: radar["het"] = radar["bam"]; radar["thu"] = 0
+            if not sam and now - t_dk > 0.5: t.bam_phim(SAM); sam = True
+            if now - t_hop > 1.0: ban.hop = hop(a) if la_dh else set(); t_hop = now
+            toi = (int(p[0]), int(p[1]))
+            bb = cap.bong_bong(a) or 0
+            nhot = nhot + 1 if bb > 0.2 and now - t_dk > 3.0 else 0
+            if nhot >= 3 and kim_con and now - t_kim > 1.5:   # bị nhốt thật (3 khung liền, sau 3 s đầu)
+                t.doi_phim(None); t.bam_phim(KIM); kim_con -= 1; t_kim = now; nhot = 0
+                log(f"[{ten}] bị nhốt -> Kim ({now:.1f}s)"); fq.write(f"{now:.2f} kim\n"); continue
+            bong, nuoc = bong_va_nuoc(a, toi)
+            ban.cap_nhat(bong, now)
+            ban.radar = {(c, r) for r, c in zip(*np.nonzero(lan_radar))}
+            dh = dark_hero(a) if la_dh else None
+            duong, te = ban.tim_cho(toi, now, dh, nuoc)
+            gap_ = te is not None and te - now < 0.45 and (duong is None or len(duong) * BUOC > te - now)
+            if gap_ and now - t_khien > 3.0 and khien_con:
+                k = khien_con.pop(0); t.bam_phim(k); t_khien = now
+                log(f"[{ten}] khiên {k} ({now:.1f}s, nổ sau {te - now:.2f}s)"); fq.write(f"{now:.2f} khien {k}\n")
+            huong = None
+            if duong:
+                n = duong[0]; dc, dr = n[0] - toi[0], n[1] - toi[1]
+                lech_x, lech_y = p[0] - (toi[0] + 0.5), p[1] - (toi[1] + 0.5)
+                if dc and abs(lech_y) > 0.28: huong = XUONG if lech_y < 0 else LEN
+                elif dr and abs(lech_x) > 0.28: huong = PHAI if lech_x < 0 else TRAI
+                else: huong = HUONG[(dc, dr)]
+            t.doi_phim(huong)
+            fq.write(json.dumps({"t": round(now, 2), "toi": [round(p[0], 2), round(p[1], 2)], "bong": bong, "dh": dh,
+                                 "radar": len(ban.radar), "duong": duong, "te": None if te is None else round(te - now, 2),
+                                 "nuoc": len(nuoc)}) + "\n")
+            time.sleep(0.02)
+    finally:
+        t.doi_phim(None); fq.close()
+
+
+# ---------------- vòng tìm map ----------------
+def vao_phong(t):
+    if t.trong_phong(): return True
+    phong.phu_tao_phong(t)   # trả ảnh số phòng hoặc None (None cả khi không đọc được số): kiểm bằng trong_phong
+    if not t.trong_phong(): return False
+    phong.chon_lucy(t)
+    return True
+
+
+def chay(pid, ten, mot=False):
+    global LOG
+    os.makedirs(os.path.join(D, "log"), exist_ok=True)
+    LOG = open(os.path.join(D, "log", time.strftime("chay_%Y%m%d.txt")), "a")
+    cap.PHIM = cap.Phim(); cap.LOG = LOG
+    t = Nguoi(pid, ten)
+    log(f"===== bật tìm Dark Hero: {ten} PID {pid} =====")
+    n = gap = 0; t_bat = time.time()
+    try:
+        while True:
+            if not vao_phong(t): log(f"[{ten}] dựng phòng hỏng, thử lại sau 3 s"); time.sleep(3); continue
+            n += 1; t.bam_phim(F5, 0.1)
+            if t.cho(M.in_match, 5.0) is None:
+                t.bam_phim(F5, 0.1)
+                if t.cho(M.in_match, 5.0) is None: log(f"[{ten}] F5 không vào trận"); continue
+            loai = None; tt = time.perf_counter()
+            while time.perf_counter() - tt < 8:
+                a = t.chup()
+                if a is not None and co_dark_hero(a): loai = "dark_hero"; break
+                if a is not None and cap.la_golem(a): loai = "golem"; break
+                time.sleep(0.1)
+            loai = loai or "khac"
+            if loai == "dark_hero":
+                gap += 1
+                log(f"[{ten}] lần F5 {n}: GẶP DARK HERO (lần {gap}, sau {(time.time() - t_bat) / 60:.1f} phút)")
+                ne(t, ten)
+                if mot: break
+            else:
+                if n % 10 == 0: log(f"[{ten}] đã F5 {n} lần, gặp Dark Hero {gap} lần")
+                cap.thoat_nhanh(t)
+    except SystemExit:
+        log(f"[{ten}] dừng (SIGTERM)"); raise
+    finally:
+        try: cap.PHIM.nha_het()
+        except Exception: pass
+        log(f"[{ten}] tool tìm Dark Hero dừng")
+
+
+SAN_SANG = (595, 555)   # nút SẴN SÀNG của người không phải chủ phòng (phòng chờ)
+DAI_CHIEN = (253, 275)   # ô ĐẠI CHIẾN trong bảng TẠO PHÒNG (15/12/2026); người dùng: Đại chiến cũng ra Dark Hero, không cần chọn map
+THE_DC = _mau("the_dai_chien_chon")
+
+
+def tao_phong_dc(t):
+    """từ màn bất kỳ: về sảnh, TẠO PHÒNG -> ĐẠI CHIẾN -> XÁC NHẬN. Trả ảnh số phòng (có thể None) hoặc False nếu hỏng."""
+    if not t.ve_sanh(): return False
+    if t.bam_den(phong.TAO_PHONG, phong.co_tao_phong, ten="TẠO PHÒNG") is None:
+        t.log(f"không mở được bảng TẠO PHÒNG, ảnh {t.luu('tao_phong')}"); return False
+    for _ in range(3):
+        a = t.chup()
+        if THE_DC is None or float(cv2.matchTemplate(a[186:242, 185:325], THE_DC, cv2.TM_CCOEFF_NORMED).max()) > 0.85: break
+        t.bam(*DAI_CHIEN); time.sleep(0.4)
+    else:
+        t.log(f"chưa chọn được ĐẠI CHIẾN, ảnh {t.luu('dai_chien')}"); t.bam(*phong.HUY_TAO); return False
+    if t.bam_den(phong.XN_TAO, lambda a: not phong.co_tao_phong(a), ten="XÁC NHẬN") is None or t.cho(lambda a: t.trong_phong(), 6) is None:
+        t.log(f"tạo phòng xong mà chưa thấy phòng chờ, ảnh {t.luu('cho_phong')}"); return False
+    time.sleep(0.5)
+    t.log("đã tạo phòng Đại chiến"); return phong.so_phong(t.chup())
+
+
+def dung_dc(phu, chu):
+    """như phong.dung nhưng phòng Đại chiến: phụ tạo phòng, mời chính (chính ở sảnh); mời hỏng thì chính tìm số phòng"""
+    th = threading.Thread(target=chu.ve_sanh, daemon=True); th.start()
+    s = tao_phong_dc(phu); th.join()
+    if s is False: return False
+    phong.chon_lucy(phu)
+    if not (phong.moi(phu, chu) or (s is not None and phong.chu_vao_phong(chu, s))): return False
+    return True   # HLM36 không có Siêu Lucy: giữ Lucy thường. SẴN SÀNG: vòng F5 tự bấm khi F5 chưa vào trận
+
+
+def chay_cap(phu_pid, chu_pid, ten_phu="bluee", ten_chu="hlm36", mot=False):
+    """2 nick chung 1 phòng (người dùng: 2 người chung phòng ra Dark Hero nhiều hơn). Phụ = chủ phòng, bấm F5.
+    Gặp Golem / map khác: cả 2 THOÁT RA, dựng lại phòng (phong.dung: phụ tạo phòng, mời / chính tìm số phòng)."""
+    global LOG
+    os.makedirs(os.path.join(D, "log"), exist_ok=True)
+    LOG = open(os.path.join(D, "log", time.strftime("chay_%Y%m%d.txt")), "a")
+    cap.PHIM = cap.Phim(); cap.LOG = LOG
+    phu, chu = Nguoi(phu_pid, ten_phu), Nguoi(chu_pid, ten_chu)
+    m = _mau("ten_ban_" + ten_chu)   # tên nick kia trong danh sách bạn (bảng TIN NHẮN) của chủ phòng: để mời
+    if m is not None: phong.TEN_BAN = m
+    else: log(f"chưa có mẫu tên bạn {ten_chu} (mau/ten_ban_{ten_chu}.png): mời sẽ hỏng, {ten_chu} tự tìm số phòng")
+    phu.chup(); chu.chup(); M.grab(phu.wid)
+    log(f"===== bật tìm Dark Hero 2 nick chung phòng: chủ {ten_phu} PID {phu_pid}, {ten_chu} PID {chu_pid} =====")
+    n = gap = 0; t_bat = time.time()
+    def song_song(f, *ds):
+        th = [threading.Thread(target=f, args=d, daemon=True) for d in ds]
+        for x in th: x.start()
+        for x in th: x.join()
+    try:
+        while True:
+            t1 = time.perf_counter()
+            if not (phu.trong_phong() and chu.trong_phong()):
+                if not dung_dc(phu, chu): log("dựng phòng hỏng, thử lại sau 3 s"); time.sleep(3); continue
+            t2 = time.perf_counter(); n += 1; vao = False
+            for k in range(5):   # chưa vào trận sau 1,5 s: người kia chưa SẴN SÀNG -> bấm (nút bật / tắt) rồi F5 lại
+                phu.bam_phim(F5, 0.1)
+                if phu.cho(M.in_match, 1.5) is not None: vao = True; break
+                if not (phu.trong_phong() and chu.trong_phong()): break
+                chu.bam(*SAN_SANG); time.sleep(0.35)
+            if not vao: log(f"F5 không vào trận, ảnh {phu.luu('f5')}"); continue
+            t3 = time.perf_counter(); loai = "khac"; thay = 0
+            while time.perf_counter() - t3 < 1.2:   # bảng người chơi bên phải có ngay khung đầu: nhìn ~0,4 s là đủ
+                a = phu.chup()
+                if a is not None and co_dark_hero(a): loai = "dark_hero"; break
+                if a is not None and M.in_match(a): thay += 1
+                if thay >= 4: break
+                time.sleep(0.08)
+            t4 = time.perf_counter()
+            if loai == "dark_hero":
+                gap += 1
+                log(f"lần F5 {n}: GẶP DARK HERO (lần {gap}, sau {(time.time() - t_bat) / 60:.1f} phút)")
+                song_song(ne, (phu, ten_phu), (chu, ten_chu))
+                if mot: break
+            else:
+                song_song(cap.thoat_nhanh, (phu,), (chu,))
+                log(f"lần F5 {n}: {loai} -> thoát (gặp Dark Hero {gap} lần) | dựng phòng {t2 - t1:.1f}s, F5 {k + 1} lần {t3 - t2:.1f}s, "
+                    f"nhận map {t4 - t3:.1f}s, thoát {time.perf_counter() - t4:.1f}s")
+    except SystemExit:
+        log("dừng (SIGTERM)"); raise
+    finally:
+        try: cap.PHIM.nha_het()
+        except Exception: pass
+        log("tool tìm Dark Hero (2 nick) dừng")
+
+
+def debug(files):
+    for f in files:
+        a = cv2.imread(f)
+        p = toi_o(a); h = hop(a); b, nu = bong_va_nuoc(a)
+        ban = Ban(); ban.hop = h; ban.cap_nhat(b, 0.0)
+        toi = (int(p[0]), int(p[1])) if p else None
+        print(os.path.basename(f), "| DH bảng:", co_dark_hero(a), "| golem:", cap.la_golem(a), "| mình:", p and (round(p[0], 2), round(p[1], 2)),
+              "| DH ô:", dark_hero(a), "| hộp:", len(h), "| bóng:", b, "| ô nước:", len(nu),
+              "| đường:", toi and ban.tim_cho(toi, 0.0, dark_hero(a), nu))
+
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    if not a: print(__doc__); sys.exit(2)
+    if a[0] == "debug": debug(a[1:]); sys.exit(0)
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
+    if a[0] == "cap": chay_cap(int(a[1]), int(a[2]), mot="--mot" in a); sys.exit(0)
+    chay(int(a[0]), a[1] if len(a) > 1 else str(a[0]), mot="--mot" in a)

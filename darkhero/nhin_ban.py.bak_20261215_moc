@@ -1,0 +1,155 @@
+"""nhin_ban.py: NHÌN bàn từ ảnh cửa sổ 800x632 (không bấm gì): vị trí mình (mũi tên / mũ đỏ), bóng, tia nước, làn Radar,
+máy / boss (tên chữ đỏ), hộp map Dark Hero, bị nhốt. Kiểm bằng kiem_tra/kiem.py (bộ ảnh có đáp án)."""
+import os
+import cv2, numpy as np
+from hang_so import *
+import nhin
+
+def _mau(t): return cv2.imread(os.path.join(MAU, t + ".png"))
+HOP = [m for m in (_mau("hop_vang"), _mau("hop_xanh1"), _mau("hop_xanh2")) if m is not None]
+TEN_DH = _mau("ten_dark_hero")  # chữ "Dark Hero" trong danh sách người chơi bên phải
+DONG3_TRONG = _mau("dong3_trong")
+
+def co_dark_hero(a):
+    if TEN_DH is None or a is None: return False
+    return float(cv2.matchTemplate(a[110:500, 640:800], TEN_DH, cv2.TM_CCOEFF_NORMED).max()) > 0.75
+
+
+def o_xy(c, r): return 20 + 40 * c, 70 + 40 * r   # góc trên-trái ô
+
+
+def hop(a):
+    """tập ô có hộp (phá được) – so mẫu từng ô"""
+    s = set()
+    for r in range(HANG):
+        for c in range(COT):
+            if (c, r) in TUONG_DI: continue
+            x, y = o_xy(c, r); v = a[y + 8:y + 38, x + 2:x + 38]
+            for m in HOP:
+                if float(cv2.matchTemplate(v, m, cv2.TM_CCOEFF_NORMED).max()) > 0.75: s.add((c, r)); break
+    return s
+
+
+def mat_xanh(a):
+    """điểm xanh sáng của bóng / tia nước. Quái giọt nước xanh trên map Dark Hero G ~135 (bóng G ~200): bị loại"""
+    v = a[70:590, 20:620].astype(np.int16)
+    return ((v[..., 0] > 200) & (v[..., 1] > 160) & (v[..., 0] - v[..., 2] > 80)).astype(np.uint8)
+
+
+def bong_va_nuoc(a, toi=None, bo_toi=False, p=None):
+    """(ô có bóng, ô đang có tia nước). Nối khúc gần nhau (tia nước có vân sóng đứt khúc – phân tích HLM36 11:50) rồi
+    tách khối: khối ≤ 52 px = bóng, dài hơn = tia nước; khối nhỏ sát ô nước cũng là nước. Bóng ở ô mình chỉ bỏ khi
+    bo_toi (đang bị nhốt: khối xanh là bong bóng nhốt mình)."""
+    mx = mat_xanh(a)
+    if p is not None:   # đôi cánh xanh của xHyo (±42 px quanh chân, −30…+29) bị nối thành "tia nước" (phân tích HLM36 11:57)
+        fx, fy = int(40 * p[0]), int(40 * p[1])   # chân, toạ độ trong vùng bàn
+        y0, y1, x0, x1 = max(0, fy - 75), max(0, fy + 32), max(0, fx - 44), max(0, fx + 44)
+        vung = mx[y0:y1, x0:x1]
+        if int(vung.sum()) < 700: vung[:] = 0   # cánh = chấm thưa; bóng thật dưới chân = khối đặc (giữ)
+    m = cv2.dilate(mx, np.ones((7, 7), np.uint8))
+    n, lab, st, cen = cv2.connectedComponentsWithStats(m)
+    nho, nuoc = [], set()
+    for i in range(1, n):
+        x, y, w, h, s_ = st[i]
+        if s_ < 200: continue
+        if w <= 52 and h <= 52:
+            if h > 1.3 * w: continue   # bình thuốc (cao hơn rộng) – phân tích BLUEE 11:55
+            v = a[70 + y:70 + y + h, 20 + x:20 + x + w]
+            if float((v.max(-1) < 70).mean()) > 0.03 and s_ < 900: continue   # có mắt / viền tối: đồ vật, bóng skin
+            nho.append((int(cen[i][0] // 40), int(cen[i][1] // 40)))
+        else:
+            ys, xs = np.nonzero(lab[y:y + h, x:x + w] == i)
+            for cc, rr in set(zip((xs + x) // 40, (ys + y) // 40)): nuoc.add((int(cc), int(rr)))
+    bong = []
+    for o in nho:
+        if any(abs(o[0] - q[0]) + abs(o[1] - q[1]) <= 1 for q in nuoc): nuoc.add(o); continue
+        if bo_toi and toi and o == toi: continue
+        if o not in bong: bong.append(o)
+    return bong, nuoc
+
+
+def lan_radar(a, nen):
+    """ô Radar đang vẽ làn (mảng bool 13×15). Radar làm sáng nền thành sọc / chấm: so với ảnh nền (trung vị các khung
+    trước khi bật Radar), điểm sáng hơn > 18 mà không phải màu xanh nước; ô có 33–80% điểm như vậy = làn.
+    Đo 15/12/2026: map Dark Hero và Thuyền chiến 15 làn ~44%, nhiễu (người, đồ, hộp vỡ) thường < 30%."""
+    if nen is None: return np.zeros((HANG, COT), bool)
+    v = a[70:590, 20:620].astype(np.int16)
+    g = v.mean(-1) - nen
+    m = (g > 18) & (v[..., 0] - v[..., 2] < 25)
+    f = m.reshape(13, 40, 15, 40)[:, 4:36, :, 4:36].mean(axis=(1, 3))
+    return (f > 0.33) & (f < 0.80)
+
+
+
+def co_boss(a):
+    """dòng người chơi thứ 3 bên phải không trống (2 nick chung phòng -> dòng 3 là boss: Dark Hero, Super Fighter…)"""
+    if a is None or DONG3_TRONG is None: return False
+    return float(cv2.matchTemplate(a[218:258, 650:790], DONG3_TRONG, cv2.TM_CCOEFF_NORMED).max()) < 0.8
+
+
+def ke_dich(a, p=None):
+    """các ô có tên chữ đỏ trên đầu (máy trong Đấu trường, Dark Hero): [(cột, hàng chân)]"""
+    v = a[40:590, 20:620].astype(np.int16)   # chữ đỏ: R > 150, G < 110 (sàn gỗ Thuyền chiến G ~136 không dính)
+    m = ((v[..., 2] > 150) & (v[..., 1] < 110) & (v[..., 2] - v[..., 1] > 80) & (v[..., 0] < 140)).astype(np.uint8)
+    m = cv2.dilate(m, np.ones((3, 15), np.uint8))   # gộp tên 2 chữ ("Zom Kang") thành 1 khối (phân tích 11:44)
+    n, lab, st, cen = cv2.connectedComponentsWithStats(m)
+    tot = []
+    for i in range(1, n):
+        if 30 <= st[i][2] <= 95 and 6 <= st[i][3] <= 20 and st[i][4] > 60:
+            cx, cy = cen[i]; y = cy + 30
+            if p is not None and abs(20 + cx - (20 + 40 * p[0])) < 35 and abs(40 + cy - (70 + 40 * p[1] - 78)) < 35: continue  # mũi tên mình   # tên ở trên đầu ~ chân - 40 px; vùng dò bắt đầu ở y 40 (bàn ở 70)
+            tot.append((st[i][4], (int(cx // 40), int(max(0, min(HANG - 1, y // 40))))))
+    out = []
+    for _, o in sorted(tot, reverse=True):   # gộp khối cùng cột lệch ≤ 1 hàng (tên + phần đỏ trên người = 1 máy)
+        if any(o[0] == q[0] and abs(o[1] - q[1]) <= 1 for q in out): continue
+        out.append(o)
+    return out[:6]
+
+
+def dark_hero(a):
+    """ô Dark Hero theo chữ tên đỏ trên đầu (None nếu không thấy, vd đang bật khiên trứng vẫn có chữ)"""
+    v = a[70:590, 20:620].astype(np.int16)
+    m = ((v[..., 2] > 120) & (v[..., 2] - v[..., 1] > 35) & (v[..., 2] - v[..., 0] > 15)).astype(np.uint8)
+    m = cv2.dilate(m, np.ones((3, 9), np.uint8))
+    n, lab, st, cen = cv2.connectedComponentsWithStats(m)
+    tot = [(st[i][4], cen[i]) for i in range(1, n) if 30 <= st[i][2] <= 80 and st[i][3] <= 22 and st[i][4] > 80]
+    if not tot: return None
+    _, (cx, cy) = max(tot, key=lambda t: t[0])
+    return int(cx // 40), int(min(HANG - 1, (cy + 40) // 40))
+
+
+def bong_bong_xy(a, x, y):
+    """như cap.bong_bong nhưng ở toạ độ chân (x, y) cho trước (vị trí đoán khi mất mũi tên)"""
+    x, y = int(x), int(y)
+    v = a[max(0, y - 55):y + 22, max(0, x - 32):x + 32].astype(np.int16)
+    if v.size == 0: return 0.0
+    return float(((v[..., 0] > 170) & (v[..., 0] - v[..., 2] > 50) & (v[..., 1] > 120)).mean())
+
+
+def toi_o_mu(a):
+    """vị trí mình theo MŨ ĐỎ to (Mũ Bóng Chày, người dùng đội 15/12/2026 để dễ nhận): khối đỏ R>160, G<80, B<90
+    diện tích > 700 px (mũi tên, chữ tên máy nhỏ hơn nhiều); chân = tâm mũ + 37 px (đo 81 khung, 10–90%: 33–44 px).
+    Dùng khi mất mũi tên (hàng 0–1 bị thanh trên che). Nick không đội mũ thì trả None."""
+    v = a[30:590, 20:620].astype(np.int16)
+    m = ((v[..., 2] > 160) & (v[..., 1] < 80) & (v[..., 0] < 90)).astype(np.uint8)
+    m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
+    n, lab, st, cen = cv2.connectedComponentsWithStats(m)
+    c = [(st[i][4], cen[i]) for i in range(1, n) if st[i][4] > 700 and 30 <= st[i][2] <= 80 and 25 <= st[i][3] <= 60]
+    if len(c) != 1: return None
+    cx, cy = c[0][1]
+    return (cx - 0) / 40, (30 + cy + 37 - 70) / 40
+
+
+def toi_o_nguyen(p): return (int(p[0]), int(p[1]))
+
+
+def toi_o(a):
+    """vị trí mình (cột, hàng) số thực, tâm ô = k + 0,5. Dò mũi tên đỏ từ mép trên cửa sổ (đứng hàng 0 thì mũi tên nằm
+    trên vùng bàn: nhin.mui_ten chỉ dò từ y 70 nên mất – lỗi gặp 15/12/2026)"""
+    v = a[30:560, 20:620]
+    r = cv2.matchTemplate(v, nhin.MT, cv2.TM_CCORR_NORMED, mask=nhin.MT_MASK)
+    _, s, _, p = cv2.minMaxLoc(r)
+    if s < 0.93: return None
+    x = 20 + p[0] + nhin.MT.shape[1] // 2; y = 30 + p[1] + nhin.MT.shape[0] // 2 + 78
+    return (x - 20) / 40, (y - 70) / 40
+

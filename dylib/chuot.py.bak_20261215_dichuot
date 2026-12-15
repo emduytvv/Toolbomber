@@ -1,0 +1,45 @@
+"""Bấm chuột ngầm vào game qua dylib (BomberTool/dylib). Dùng chung cho mọi tool.
+    import sys; sys.path.insert(0, os.path.expanduser("~/BomberTool/dylib")); import chuot
+    chuot.phai(cmd, x, y)    # chuột phải 1 lần (cần game mở bằng mo_game.sh)
+cmd = file lệnh của game (macro.cmd_file(pid)). Bấm trái thì dùng macro.click như cũ."""
+import os, time
+
+
+def co_phai(pid):
+    """Dylib đang nạp trong game có hiểu chuột phải không (file /tmp/sacnuoc_autoclick_<pid> chứa "phai")."""
+    try: return "phai" in open(f"/tmp/sacnuoc_autoclick_{pid}").read()
+    except OSError: return False
+
+
+def phai(cmd, x, y, cho=3.0):
+    """Ghi "X Y 1lan phai", chờ dylib bấm xong (file lệnh biến mất). True = đã bấm."""
+    open(cmd + ".tmp", "w").write(f"{x} {y} 1lan phai")
+    os.rename(cmd + ".tmp", cmd)
+    end = time.perf_counter() + cho
+    while os.path.exists(cmd) and time.perf_counter() < end: time.sleep(0.01)
+    return not os.path.exists(cmd)
+
+
+def co_go(pid):
+    """Dylib có lệnh "go" (đưa chữ thẳng vào ô nhập, bỏ qua bộ gõ macOS) không."""
+    try: return "go" in open(f"/tmp/sacnuoc_autoclick_{pid}").read().split()
+    except OSError: return False
+
+
+def go_chu(cmd, text, cho=3.0):
+    """Đưa chuỗi vào ô nhập đang chọn của game. Gõ bằng phím ảo thì bộ gõ tiếng Việt (Telex) của macOS làm sai chữ."""
+    open(cmd + ".tmp", "w").write("go " + text.encode("utf-8").hex())
+    os.rename(cmd + ".tmp", cmd)
+    end = time.perf_counter() + cho
+    while os.path.exists(cmd) and time.perf_counter() < end: time.sleep(0.01)
+    return not os.path.exists(cmd)
+
+
+def keo(cmd, x1, y1, x2, y2, cho=3.0):
+    """Kéo thả chuột trái từ (x1,y1) tới (x2,y2) (~0,5 s). Cần dylib BomberTool có "keo"."""
+    open(cmd + ".tmp", "w").write(f"keo {x1} {y1} {x2} {y2}")
+    os.rename(cmd + ".tmp", cmd)
+    end = time.perf_counter() + cho
+    while os.path.exists(cmd) and time.perf_counter() < end: time.sleep(0.01)
+    time.sleep(0.55)  # chờ dylib kéo xong
+    return not os.path.exists(cmd)

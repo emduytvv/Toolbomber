@@ -1,0 +1,259 @@
+"""cap.py: tool cặp 2 tab, map Golem truy đuổi (thay macro cặp cũ phát phím theo giờ). Xem cap/GHI_CHU.md.
+
+    .venv/bin/python cap/cap.py PHU CHU [--1tran]   # PHU = PID tab nick phụ (chủ phòng, giữ Xu giải cứu ô 1),
+                                                   # CHU = PID tab nick chính (ăn vàng). --1tran: chạy 1 trận rồi dừng
+    .venv/bin/python cap/cap.py vitri PID           # chỉ nhìn: in ô (cột, hàng tính từ đáy bản đồ) của nick tab đó
+
+Mỗi trận: F5 → chờ hết giới thiệu (thấy mũi tên đỏ) → không phải map Golem (map đặc biệt) thì ra dựng phòng lại →
+nick chính đinh + bóng tự sát (pet cứu thì tự sát lại), cùng lúc nick phụ ăn sâm rồi đi đường có sẵn (kiểm ô từng
+đoạn bằng mũi tên + vị trí camera so với bản đồ ghép) → nick chính gục hẳn thì nick phụ bấm Xu → nick chính hồi sinh
+cạnh nick phụ, lò xo vào kho → sàn hết xu thì THOÁT RA cả 2, dựng lại phòng (phong.py) → F5.
+"""
+import sys, os, time, signal, threading, subprocess
+import cv2, numpy as np
+D = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, D)
+import phong, nhin
+M = phong.M
+
+LEN, XUONG, TRAI, PHAI = 126, 125, 123, 124
+SPACE, XU, LO_XO, DINH, SAM, F5 = 49, 83, 84, 85, 87, 96  # ô 1 = Xu (nick phụ), 2 = Lò xo, 3 = Đinh, 5 = Sâm (số phụ)
+HUONG = {"len": LEN, "xuong": XUONG, "trai": TRAI, "phai": PHAI}
+
+BD = cv2.imread(f"{D}/mau/ban_do_golem.png")  # bản đồ ghép (đáy = hàng xuất hiện), rộng 15 ô = đúng bề ngang màn
+BD_H = BD.shape[0]
+BD_G = cv2.cvtColor(BD, cv2.COLOR_BGR2GRAY)
+BD_S = cv2.resize(BD_G, None, fx=0.25, fy=0.25)
+KHO_SACH = cv2.imread(f"{D}/mau/kho_sach.png")  # sàn kho (hàng 38–43, cột 1–9) lúc đã hết xu
+TEN_MAP = cv2.imread(f"{D}/mau/ten_map_tran.png")  # chữ "Golem truy đuổi" góc phải trên lúc trong trận
+
+# đường nick phụ: (việc, tham số). Ô = (cột 0–14, hàng tính từ đáy, hàng 0 = hàng xuất hiện). Dò từ trận trúng 3400 vàng.
+DUONG_PHU = [("hang", 2), ("cot", 8), ("len_chan", 4), ("lo_xo", 6), ("hang", 9), ("cot", 7), ("hang", 11), ("cot", 4),
+             ("len_chan", 13), ("lo_xo", 15), ("len_chan", 21), ("lo_xo", 23), ("hang", 28), ("cot", 6), ("hang", 31)]
+# nick chính sau khi hồi sinh cạnh nick phụ (~ cột 6, hàng 31): lò xo qua bia mộ, qua tường kho, đi giữa kho
+DUONG_CHINH = [("len_chan", 32), ("lo_xo", 34), ("len_chan", 36), ("lo_xo", 38), ("cot", 8), ("hang", 41), ("cot", 2)]
+
+LOG = None
+
+
+def log(*a):
+    s = time.strftime("%H:%M:%S ") + " ".join(str(x) for x in a)
+    print(s, flush=True)
+    if LOG: LOG.write(s + "\n"); LOG.flush()
+
+
+class Phim:
+    """1 tiến trình key stream gửi phím thẳng vào PID game (không chiếm bàn phím máy)."""
+    def __init__(self):
+        self.p = subprocess.Popen([os.path.expanduser("~/SacNuocAutoClick/key"), "stream"], stdin=subprocess.PIPE, text=True, bufsize=1)
+        self.giu_ = set(); self.k = threading.Lock()
+
+    def gui(self, pid, code, down):
+        with self.k:
+            self.p.stdin.write(f"{pid} {code} {int(down)}\n"); self.p.stdin.flush()
+            (self.giu_.add if down else self.giu_.discard)((pid, code))
+
+    def bam(self, pid, code, giu=0.06):
+        self.gui(pid, code, True); time.sleep(giu); self.gui(pid, code, False)
+
+    def nha_het(self):
+        for pid, code in list(self.giu_): self.gui(pid, code, False)
+
+
+PHIM = None
+
+
+class Nick(phong.Tab):
+    def bam_phim(self, code, giu=0.06): PHIM.bam(self.pid, code, giu)
+    def giu(self, code): PHIM.gui(self.pid, code, True)
+    def nha(self, code): PHIM.gui(self.pid, code, False)
+
+    def cam(self, a):
+        """y (px, từ đỉnh bản đồ ghép) của mép trên vùng bàn đang thấy; None nếu không khớp (map khác)"""
+        v = cv2.cvtColor(a[70:590, 20:620], cv2.COLOR_BGR2GRAY)
+        vs = cv2.resize(v, None, fx=0.25, fy=0.25)[10:120, 10:140]
+        r = cv2.matchTemplate(BD_S, vs, cv2.TM_CCOEFF_NORMED)
+        _, s, _, p = cv2.minMaxLoc(r)
+        if s < 0.4: return None
+        y = (p[1] - 10) * 4
+        cands = range(max(0, y - 8), min(BD_H - 520, y + 8) + 1)
+        return min(cands, key=lambda yy: float(np.abs(BD_G[yy:yy + 520, 40:560].astype(np.int16) - v[:, 40:560]).mean()))
+
+    def vitri(self, a=None):
+        """(cột, hàng) dạng số thực của nick mình (tâm ô = k + 0,5) hoặc None (không thấy mũi tên: đã gục / chưa vào)"""
+        a = self.chup() if a is None else a
+        if a is None: return None
+        m = nhin.mui_ten(a)
+        if m is None: return None
+        c = self.cam(a)
+        if c is None: return None
+        x, y, _ = m
+        return (x - 20) / 40, (BD_H - (c + y - 70)) / 40
+
+    def di(self, viec, dich, toi_da=6.0):
+        """1 đoạn đường. 'hang'/'cot': đi tới hàng/cột dich; 'len_chan': đi lên tới khi bị chặn (dich = hàng dự kiến);
+        'lo_xo': (đang quay lên, sát vật cản) dùng lò xo, chờ tới hàng dich. True nếu xong."""
+        p = self.vitri()
+        if p is None: self.log(f"{viec} {dich}: không thấy vị trí"); return False
+        if viec == "lo_xo":
+            for lan in range(3):
+                self.bam_phim(LEN, 0.05); self.bam_phim(LO_XO)
+                end = time.perf_counter() + 1.2
+                while time.perf_counter() < end:
+                    q = self.vitri()
+                    if q and q[1] >= dich - 0.3: self.log(f"lò xo tới hàng {q[1]:.1f}"); return True
+                    time.sleep(0.03)
+                self.log(f"lò xo chưa qua (lần {lan + 1}), vị trí {self.vitri()}")
+            return False
+        doc = viec in ("hang", "len_chan")
+        hien = p[1] if doc else p[0]
+        dich_tam = dich + 0.5
+        if viec == "len_chan": huong = LEN
+        elif doc: huong = LEN if dich_tam > hien else XUONG
+        else: huong = PHAI if dich_tam > hien else TRAI
+        dau = 1 if huong in (LEN, PHAI) else -1
+        if viec != "len_chan" and abs(dich_tam - hien) < 0.2: return True
+        self.giu(huong)
+        t0 = time.perf_counter(); cu, t_dung = hien, time.perf_counter()
+        try:
+            while time.perf_counter() - t0 < toi_da:
+                q = self.vitri()
+                if q is None: time.sleep(0.02); continue
+                v = q[1] if doc else q[0]
+                if viec != "len_chan" and dau * (dich_tam - v) < 0.22: break  # nhả sớm ~0,2 ô bù trễ chụp + trễ nhả
+                if abs(v - cu) > 0.05: cu, t_dung = v, time.perf_counter()
+                elif time.perf_counter() - t_dung > 0.3:  # 0,3 s không nhúc nhích: bị chặn
+                    if viec == "len_chan": break
+                    self.log(f"{viec} {dich}: bị chặn ở {q[0]:.1f},{q[1]:.1f}"); break
+                time.sleep(0.01)
+        finally:
+            self.nha(huong)
+        time.sleep(0.08)
+        q = self.vitri()
+        if q is None: return False
+        v = q[1] if doc else q[0]
+        if viec == "len_chan":
+            ok = abs(v - (dich + 0.5)) < 0.7
+            if not ok: self.log(f"len_chan: dừng ở hàng {v:.1f}, dự kiến {dich}")
+            return ok
+        if abs(v - dich_tam) > 0.35:  # lệch: nhích thêm một chút
+            self.bam_phim(huong if dau * (dich_tam - v) > 0 else {LEN: XUONG, XUONG: LEN, TRAI: PHAI, PHAI: TRAI}[huong], 0.07)
+            time.sleep(0.1); q = self.vitri() or q; v = q[1] if doc else q[0]
+        ok = abs(v - dich_tam) < 0.45
+        if not ok: self.log(f"{viec} {dich}: dừng ở {q[0]:.2f},{q[1]:.2f}")
+        return ok
+
+    def di_duong(self, duong):
+        for viec, dich in duong:
+            if not self.di(viec, dich):
+                self.log(f"hỏng ở đoạn {viec} {dich}, ảnh {self.luu('duong')}"); return False
+        return True
+
+
+def la_golem(a): return float(cv2.matchTemplate(a[60:92, 640:795], TEN_MAP, cv2.TM_CCOEFF_NORMED).max()) > 0.8
+
+
+def con_xu(nick, a):
+    """tỉ lệ sàn kho còn khác ảnh kho sạch (còn xu ~0,12–0,15; hết xu ~0,01–0,03); None nếu kho chưa nằm trọn trong màn"""
+    c = nick.cam(a)
+    if c is None: return None
+    y0 = BD_H - 40 * 44 - c + 70
+    if y0 < 70 or y0 + KHO_SACH.shape[0] > 590: return None
+    x = a[y0:y0 + KHO_SACH.shape[0], 60:60 + KHO_SACH.shape[1]]
+    return float((np.abs(x.astype(np.int16) - KHO_SACH).max(2) > 60).mean())
+
+
+def tu_sat(nick):
+    nick.bam_phim(DINH); time.sleep(0.12); nick.bam_phim(SPACE)
+
+
+def tran(phu, chu):
+    """1 trận từ lúc vừa F5. Trả 'xong' / 'dac_biet' / 'hong'."""
+    t0 = time.perf_counter()
+    # chờ hết giới thiệu: cả 2 tab thấy mũi tên đỏ
+    while time.perf_counter() - t0 < 15:
+        a, b = phu.chup(), chu.chup()
+        if a is not None and M.in_match(a) and not la_golem(a) and time.perf_counter() - t0 > 3: return "dac_biet"
+        if a is not None and b is not None and nhin.mui_ten(a) and nhin.mui_ten(b) and phu.vitri(a): break
+        time.sleep(0.05)
+    else:
+        log("15 s chưa thấy 2 nick ở chỗ xuất hiện"); return "dac_biet" if not la_golem(phu.chup()) else "hong"
+    log(f"điều khiển được sau {time.perf_counter() - t0:.1f}s; phụ ở {tuple(round(v, 1) for v in phu.vitri())}")
+
+    ket_qua = {}
+
+    def chinh_tu_sat():
+        tu_sat(chu); t = time.perf_counter(); lan = 1
+        while time.perf_counter() - t < 20:
+            if chu.cho(lambda a: nhin.mui_ten(a) is None, 0.3) is not None:
+                if chu.cho(lambda a: nhin.mui_ten(a) is not None, 0.3) is None:  # mất mũi tên liền 2 lần nhìn: gục hẳn
+                    ket_qua["chinh_gục"] = time.perf_counter(); log(f"nick chính đã gục ({time.perf_counter() - t:.1f}s)"); return
+            if time.perf_counter() - t > 7.5 * lan:  # quá lâu vẫn sống: pet cứu (40%, 1 lần) -> tự sát lại
+                log("nick chính vẫn sống (pet cứu?) -> tự sát lại"); tu_sat(chu); lan += 1
+
+    th = threading.Thread(target=chinh_tu_sat); th.start()
+    phu.bam_phim(SAM); time.sleep(0.05)
+    ok = phu.di_duong(DUONG_PHU)
+    log(f"nick phụ {'đã tới' if ok else 'KHÔNG tới'} chỗ hồi sinh ({time.perf_counter() - t0:.1f}s)")
+    th.join()
+    if not ok: return "hong"
+    # Xu giải cứu: hồi sinh nick chính cạnh nick phụ (kênh ~3 s)
+    for lan in range(3):
+        phu.bam_phim(XU)
+        if chu.cho(lambda a: nhin.mui_ten(a) is not None, 6.0) is not None: break
+        log(f"bấm Xu chưa thấy nick chính hồi sinh (lần {lan + 1})")
+    else: return "hong"
+    log(f"nick chính hồi sinh ({time.perf_counter() - t0:.1f}s) ở {chu.vitri()}")
+    time.sleep(0.3)
+    chu.bam_phim(SAM)
+    ok = chu.di_duong(DUONG_CHINH)
+    log(f"nick chính {'đã đi hết' if ok else 'hỏng'} đường trong kho ({time.perf_counter() - t0:.1f}s)")
+    # chờ sàn hết xu (tối đa 12 s)
+    t = time.perf_counter(); thap = 0
+    while time.perf_counter() - t < 12:
+        r = con_xu(chu, chu.chup())
+        if r is not None and r < 0.04:
+            thap += 1
+            if thap >= 2: break
+        else: thap = 0
+        time.sleep(0.1)
+    log(f"sàn kho {'hết xu' if thap >= 2 else 'vẫn còn xu sau 12 s'} ({time.perf_counter() - t0:.1f}s)")
+    return "xong"
+
+
+def chay(phu_pid, chu_pid, mot_tran=False):
+    global PHIM, LOG
+    os.makedirs(f"{D}/log", exist_ok=True)
+    LOG = open(f"{D}/log/chay_{time.strftime('%Y%m%d')}.txt", "a")
+    PHIM = Phim()
+    phu, chu = Nick(phu_pid, "phụ"), Nick(chu_pid, "chính")
+    phu.chup(); chu.chup(); M.grab(phu.wid)
+    log(f"===== bật tool cặp: phụ PID {phu_pid}, chính PID {chu_pid} =====")
+    n = 0
+    try:
+        while True:
+            if not (phu.trong_phong() and chu.trong_phong()):
+                if not phong.dung(phu, chu): log("dựng phòng hỏng, thử lại sau 3 s"); time.sleep(3); continue
+            phong.chon_lucy(phu); phong.chon_lucy(chu)
+            n += 1; log(f"--- trận {n}: F5")
+            phu.bam_phim(F5, 0.1)
+            if phu.cho(M.in_match, 4.0) is None:
+                phu.bam_phim(F5, 0.1)
+                if phu.cho(M.in_match, 4.0) is None: log("F5 không vào trận"); continue
+            kq = tran(phu, chu)
+            log(f"trận {n}: {kq}")
+            PHIM.nha_het()
+            phong.dung(phu, chu)  # THOÁT RA cả 2 (không tự sát, người dùng chốt), dựng lại phòng
+            if mot_tran: break
+    finally:
+        PHIM.nha_het(); log("tool cặp dừng")
+
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    if not a: print(__doc__); sys.exit(2)
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
+    if a[0] == "vitri":
+        n = Nick(a[1], "tab"); x = n.chup(); print("vị trí", n.vitri(x), "| map Golem", la_golem(x), "| cam", n.cam(x))
+    else:
+        chay(int(a[0]), int(a[1]), "--1tran" in a)

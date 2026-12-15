@@ -1,0 +1,17 @@
+# treo/tai_khoan.json (mật khẩu nick) CÓ đẩy lên theo ý người dùng 15/12/2026 – repo PHẢI để Private
+
+# môi trường Python (tạo lại theo SETUP.md)
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# log và ảnh ghi trận (rất nặng: bot2000/log 18 GB, darkhero/ghi 1 GB – chép tay nếu cần)
+bot2000/log/
+darkhero/ghi/
+darkhero/log/
+cap/log/
+**/log/
+
+# ảnh sinh lại được (kiem_tra/ve.py)
+darkhero/kiem_tra/ve/

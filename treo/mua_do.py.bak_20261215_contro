@@ -1,0 +1,414 @@
+"""Tự mua đồ trong shop (SIÊU THỊ → ĐẶC BIỆT → Vật phẩm) cho kiểu treo: món nào "có N" < 5000 thì mua 7 × 999 bằng VÀNG (chỉ lúc bật tool).
+
+    .venv/bin/python treo/mua_do.py PID bot2000|bot800          # đọc số + mua món thiếu
+    .venv/bin/python treo/mua_do.py PID bot2000|bot800 --thu    # chỉ mở shop, đọc "có N", in ra; không mua
+    .venv/bin/python treo/mua_do.py PID bot2000|bot800 --thu-bang  # như --thu, thêm: mở bảng mua từng món, gõ 999,
+                                                                    # kiểm Vàng / Tổng rồi bấm HỦY (không mua)
+    .venv/bin/python treo/mua_do.py debug ANH.png               # đọc 10 ô của ảnh shop chụp sẵn (không bấm gì)
+
+Chỉ trả bằng vàng (kiểm nút Vàng đang chọn + dòng "Tổng: … vàng"), không bao giờ bấm Tặng / Xu / XÓA, không mua trang 05.
+Gặp gì lạ (bảng lạ, không đủ vàng, số không tăng) thì DỪNG, lưu ảnh vào /tmp/sacnuoc_mua_do/, không đoán bấm.
+Toạ độ, cách đọc số: SHOP.md (cửa sổ 800×632). Mẫu ảnh: treo/mau/shop/.
+"""
+import sys, os, time, subprocess
+import cv2, numpy as np
+sys.path.insert(0, os.path.expanduser("~/SacNuocAutoClick"))
+import macro as M
+
+D = os.path.dirname(os.path.abspath(__file__))
+MD = f"{D}/mau/shop"
+ANH_LOI = "/tmp/sacnuoc_mua_do"
+M._mau.update(np.load(os.path.expanduser("~/SacNuocAutoClick/tao_phong_mau.npz")))
+
+KIEU = {"bot2000": ["bong_dieu_khien", "dinh", "khien_tu_dong_doi", "khien_tu_dong", "khien", "khien_plus"],
+        "bot800": ["khoan", "lo_xo", "dinh", "nhan_sam"]}
+TEN = {"bong_dieu_khien": "Bóng điều khiển", "dinh": "Đinh bẫy", "khien_tu_dong_doi": "Khiên tự động đôi",
+       "khien_tu_dong": "Khiên tự động", "khien": "Khiên", "khien_plus": "Khiên Plus", "lo_xo": "Lò xo",
+       "khoan": "Khoan", "nhan_sam": "Nhân sâm"}
+# món -> (trang 1–4, hàng 1–5, cột 0 trái / 1 phải, giá vàng) theo SHOP.md 15/12/2026; lệch thì tool tự dò cả 4 trang
+VI_TRI = {"lo_xo": (1, 5, 1, 18), "khien_plus": (2, 3, 1, 96), "khien": (2, 4, 0, 50), "khien_tu_dong_doi": (2, 5, 0, 96),
+          "nhan_sam": (2, 5, 1, 50), "dinh": (3, 3, 0, 15), "khien_tu_dong": (3, 4, 0, 96), "khoan": (3, 5, 1, 25),
+          "bong_dieu_khien": (4, 1, 1, 48)}
+NGUONG, SO_MUA, LAN_MUA = 5000, 999, 7  # người dùng chốt 15/12: lúc bật tool, món < 5000 thì mua 7 × 999 (trước: < 1000 → 2 × 999)
+
+SIEU_THI, VAT_PHAM, VE = (176, 615), (100, 122), (116, 615)
+TRANG = {1: (185, 570), 2: (220, 570), 3: (254, 570), 4: (288, 570)}  # trang 05 = đồ premium: không vào
+XS, YS = (225, 453), (220, 300, 380, 460, 540)  # nút MUA: cột trái / phải, hàng 1–5
+O_SO, NUT_VANG, XAC_NHAN, HUY = (387, 343), (460, 289), (340, 427), (456, 427)
+
+_r = lambda f: cv2.imread(f"{MD}/{f}.png")
+MAU = {k: _r(k) for k in ("kho_do", "vat_pham", "bang_mua", "tieu_de", "o_so_999", "tong_vang")}
+MAU_MON = {m: (_r(f"{m}__anh"), _r(f"{m}__ten")) for m in VI_TRI}
+SO = {k: v.astype(bool) for k, v in np.load(f"{MD}/so.npz").items()}  # chữ số 0–9 + "c", "o" (chữ "có"), 8 hàng × rộng
+
+
+def log(*a): print(time.strftime("%H:%M:%S"), "[mua đồ]", *a, flush=True)
+
+
+def khop(a, t, x, y, le=4):
+    """Điểm khớp mẫu t ở góc (x, y), cho lệch ±le px."""
+    h, w = t.shape[:2]
+    r = a[max(0, y - le):y + h + le, max(0, x - le):x + w + le]
+    return float(cv2.matchTemplate(r, t, cv2.TM_CCOEFF_NORMED).max())
+
+
+# ---------- đọc chữ số "có N" (chữ vàng nhỏ ngay trái nút MUA) ----------
+
+def _chu(a, X, Y):
+    """Tách các chữ trong dải chữ "có N" của ô có nút MUA ở (X, Y): [(cột, mặt nạ 8×w)]."""
+    r = a[Y - 2:Y + 6, X - 90:X - 18].astype(int)
+    m = (r[..., 2] > 150) & (r[..., 1] > 140)  # chữ vàng nhạt trên nền xanh
+    cols = m.any(0); out = []; i = 0
+    while i < len(cols):
+        if cols[i]:
+            j = i
+            while j < len(cols) and cols[j]: j += 1
+            out.append((i, m[:, i:j])); i = j
+        else: i += 1
+    return out
+
+
+def _nhan(g):
+    """Mặt nạ 1 chữ -> ký tự (0–9, c, o) hoặc None. Phông chữ điểm ảnh cố định: khớp gần như tuyệt đối."""
+    best, bk = 99, None
+    for k, t in SO.items():
+        W = max(g.shape[1], t.shape[1])
+        for dx in range(W - g.shape[1] + 1):
+            for tx in range(W - t.shape[1] + 1):
+                A = np.zeros((8, W), bool); B = np.zeros((8, W), bool)
+                A[:, dx:dx + g.shape[1]] = g; B[:, tx:tx + t.shape[1]] = t
+                s = int((A != B).sum())
+                if s < best: best, bk = s, k
+    return bk if best <= 2 else None
+
+
+def doc_co(a, X, Y):
+    """Số "có N" của ô (X, Y): int; 0 nếu không có chữ "có" (món chưa có); None nếu đọc không ra."""
+    g = _chu(a, X, Y)
+    nh = [_nhan(m) for _, m in g]
+    for i in range(len(nh) - 2, -1, -1):
+        if nh[i] == "c" and nh[i + 1] == "o":
+            so = nh[i + 2:]
+            if so and all(s is not None and s.isdigit() for s in so): return int("".join(so))
+            return None
+    # không thấy "có": phần bên phải (chỗ của "có N") phải trống thì mới là 0
+    return 0 if not any(c >= 40 for c, _ in g) else None
+
+
+# ---------- số vàng (đèn 7 đoạn xanh lá) ----------
+CHU_VANG = (642, 652, 666, 676, 686, 700, 710, 720, 734, 744, 754)  # cột trái mỗi chữ số, đoạn trên ở y 250
+DOAN = {"a": (4, 250), "b": (8, 253), "c": (8, 259), "d": (4, 262), "e": (0, 259), "f": (0, 253), "g": (4, 256)}
+SO7 = {"abcdef": 0, "bc": 1, "abdeg": 2, "abcdg": 3, "bcfg": 4, "acdfg": 5, "acdefg": 6, "abc": 7, "abcdefg": 8,
+       "abcdfg": 9}
+
+
+def doc_vang(a):
+    """Số vàng đang có (int) hoặc None."""
+    s = ""
+    for x0 in CHU_VANG:
+        on = ""
+        for k, (dx, y) in DOAN.items():
+            r = a[y - 1:y + 2, x0 + dx - 1:x0 + dx + 2].astype(int)
+            if ((r[..., 1] > 170) & (r[..., 0] < 150)).any(): on += k
+        if not on: s += "_" ; continue
+        if on not in SO7: return None
+        s += str(SO7[on])
+    s = s.lstrip("_")
+    return int(s) if s and "_" not in s else None
+
+
+# ---------- màn ----------
+
+class Shop:
+    def __init__(self, pid, thu):
+        self.pid, self.thu = pid, thu
+        self.wid, self.cmd = M.find_wid(pid), M.cmd_file(pid)
+        if not self.wid or not self.cmd: raise SystemExit(log(f"PID {pid}: không thấy cửa sổ / game mở ngoài tool (không bấm được)") or 1)
+        if os.path.exists(f"/tmp/sacnuoc_autoclick_{pid}"): M.ONCE.add(self.cmd)
+        self.ks = None; self.trang = None
+
+    def anh(self):
+        for _ in range(20):
+            a = M.grab_raw(self.wid)
+            if a is not None and a.shape[:2] == (632, 800): return a
+            time.sleep(0.2)
+        raise SystemExit(log("không chụp được cửa sổ 800×632 (thu nhỏ? đổi cỡ?)") or 1)
+
+    def bam(self, x, y): M.click(self.cmd, x, y)
+
+    def luu(self, ten, a=None):
+        os.makedirs(ANH_LOI, exist_ok=True)
+        f = f"{ANH_LOI}/{time.strftime('%H%M%S')}_{self.pid}_{ten}.png"
+        cv2.imwrite(f, self.anh() if a is None else a); return f
+
+    def dung(self, ly_do, a=None):
+        f = self.luu("loi", a); log(f"DỪNG: {ly_do} (ảnh: {f})"); raise RuntimeError(ly_do)
+
+    def phim(self, code):
+        if self.ks is None:
+            self.ks = subprocess.Popen([os.path.expanduser("~/SacNuocAutoClick/key"), "stream"], stdin=subprocess.PIPE, text=True)
+        w = lambda d: (self.ks.stdin.write(f"{self.pid} {code} {d}\n"), self.ks.stdin.flush())
+        w(1); time.sleep(0.12); w(0); time.sleep(0.2)
+
+    def dong(self):
+        if self.ks: self.ks.stdin.close(); self.ks.wait()
+
+    # nhận màn
+    def trong_shop(self, a): return khop(a, MAU["kho_do"], 655, 340) > 0.9
+    def o_vat_pham(self, a): return self.trong_shop(a) and khop(a, MAU["vat_pham"], 66, 112) > 0.9
+    def co_bang_mua(self, a): return khop(a, MAU["bang_mua"], 288, 333) > 0.9
+    def co_bang(self, a): return khop(a, MAU["tieu_de"], 260, 228) > 0.85   # BẢNG THÔNG BÁO (mua hoặc báo lỗi)
+
+    def man_ngoai(self, a):
+        """sanh / phong / None (màn ngoài shop)."""
+        if float(np.abs(a[101:125, 272:296].astype(np.int16) - M._mau["b0_0"]).mean()) < 10: return "sanh"
+        b = M.grab(self.wid)
+        return "phong" if b is not None and M.in_room(b) else None
+
+    def cho(self, dk, gioi_han=5.0):
+        end = time.perf_counter() + gioi_han
+        while True:
+            a = self.anh()
+            if dk(a): return a
+            if time.perf_counter() > end: return None
+            time.sleep(0.08)
+
+    def trang_dang_mo(self, a):
+        s = [int((a[563:578, x - 12:x + 12].min(2) > 220).sum()) for x, _ in TRANG.values()]
+        return 1 + int(np.argmax(s)) if max(s) > 60 else None
+
+    def lat(self, n):
+        """Bấm số trang n (bấm cả khi đang ở trang n: để dời con trỏ game khỏi lưới, tắt chú thích che chữ).
+        Game vẽ chậm: chờ trang đổi đúng rồi vùng lưới đứng yên 2 khung mới đọc."""
+        vung = lambda a: a[160:555, 30:480].astype(np.int16)
+        # thông báo "Đã mua …" (~3 s) che nút trang 03–05: chờ thấy lại số trang đang mở rồi mới bấm
+        a0 = self.cho(lambda a: self.trang_dang_mo(a) is not None, 6)
+        if a0 is None: a0 = self.anh()
+        doi = self.trang_dang_mo(a0) == n; truoc = vung(a0)
+        self.bam(*TRANG[n])
+        end = time.perf_counter() + 8.0; cu = None; on = 0
+        while time.perf_counter() < end:
+            time.sleep(0.08); a = self.anh()
+            if self.trang_dang_mo(a) != n: cu = None; on = 0; continue
+            v = vung(a)
+            if not doi:  # sang trang khác: lưới phải đổi khác lúc trước khi bấm đã
+                doi = float(np.abs(v - truoc).mean()) > 3
+                if not doi: continue
+            if cu is not None and float(np.abs(v - cu).mean()) < 0.5:
+                on += 1
+                if on >= 2: self.trang = n; return a
+            else: on = 0
+            cu = v
+        self.dung(f"lật sang trang {n} không được")
+
+    def mo(self):
+        a = self.anh()
+        if not self.trong_shop(a):
+            m = self.man_ngoai(a)
+            if m is None: self.dung("không ở sảnh / phòng chờ / shop (đang trong trận?)", a)
+            self.man_dau = m
+            if m == "phong": log("đang ở phòng chờ: mua được nhưng sau khi thoát shop sẽ kiểm lại phòng (từng thấy cú bấm lọt xuống phòng)")
+            self.phong_truoc = a
+            self.bam(*SIEU_THI)
+            if self.cho(self.trong_shop, 8) is None: self.dung("bấm SIÊU THỊ mà không thấy shop")
+        else: self.man_dau = None
+        a = self.anh()
+        if not self.o_vat_pham(a):
+            self.bam(*VAT_PHAM)
+            if self.cho(self.o_vat_pham, 5) is None: self.dung("không mở được thẻ Vật phẩm")
+        log("đã mở shop → Vật phẩm")
+
+    def thoat(self):
+        a = self.anh()
+        if self.co_bang(a): self.dung("còn bảng thông báo đang mở, không tự thoát shop", a)
+        self.bam(*VE)
+        a = self.cho(lambda a: not self.trong_shop(a), 6)
+        if a is None: self.dung("bấm ← mà chưa thoát shop")
+        time.sleep(0.5); a = self.anh(); m = self.man_ngoai(a)
+        log(f"đã thoát shop, màn: {m}")
+        if self.man_dau and m != self.man_dau:
+            f = self.luu("sau_shop", a); log(f"CHÚ Ý: trước khi mở shop ở {self.man_dau}, giờ là {m}: kiểm lại (ảnh {f})")
+        elif m == "phong":
+            p = self.phong_truoc[60:330, 20:520].astype(np.int16)
+            if float(np.abs(a[60:330, 20:520].astype(np.int16) - p).mean()) > 6:
+                f = self.luu("phong_sau_shop", a)
+                log(f"CHÚ Ý: phòng chờ khác lúc trước khi mở shop (có thể thêm / bớt máy): kiểm lại (ảnh {f})")
+
+    # ô hàng
+    def mon_o(self, a, X, Y):
+        """Tên món ở ô có nút MUA (X, Y) hoặc None: khớp cả biểu tượng lẫn tên."""
+        for m, (t_anh, t_ten) in MAU_MON.items():
+            if khop(a, t_anh, X - 173, Y - 45) > 0.9 and khop(a, t_ten, X - 117, Y - 54, 3) > 0.9: return m
+        return None
+
+    def tim(self, mon):
+        """Lật tới trang của món, trả (X, Y, ảnh). Không ở chỗ ghi trong SHOP.md thì dò cả 4 trang."""
+        tr, h, c, _ = VI_TRI[mon]
+        thu_tu = [tr] + [t for t in TRANG if t != tr]
+        for t in thu_tu:
+            a = self.lat(t)
+            if t == tr and self.mon_o(a, XS[c], YS[h - 1]) == mon: return XS[c], YS[h - 1], a
+            for Y in YS:
+                for X in XS:
+                    if self.mon_o(a, X, Y) == mon:
+                        log(f"  {TEN[mon]} không ở chỗ cũ, thấy ở trang {t} (MUA {X},{Y}): sửa SHOP.md / VI_TRI")
+                        return X, Y, a
+        return None
+
+    def doc(self, X, Y):
+        """Đọc "có N" 2 khung liền khớp nhau."""
+        v = None
+        for _ in range(10):
+            n = doc_co(self.anh(), X, Y)
+            if n is not None and n == v: return n
+            v = n; time.sleep(0.1)
+        return None
+
+    def mua_1(self, mon, X, Y, co_truoc):
+        """Mua SO_MUA cái bằng vàng. Trả số "có" mới. Lạ thì dừng (RuntimeError)."""
+        gia = VI_TRI[mon][3]
+        a = self.anh(); vang = doc_vang(a)
+        if vang is None: self.dung("không đọc được số vàng", a)
+        if vang < gia * SO_MUA: self.dung(f"không đủ vàng ({vang:,} < {gia * SO_MUA:,})", a)
+        self.bam(X, Y)
+        a = self.cho(self.co_bang_mua, 4)
+        if a is None: self.dung("bấm MUA mà không thấy bảng mua")
+        time.sleep(0.2); a = self.anh()
+        # bảng mua đúng món: so tên món trong bảng (biểu tượng trong bảng bị thu nhỏ tuỳ món, không so được)
+        if ten_bang(a) != mon:
+            self.bam(*HUY); self.dung(f"bảng mua không phải {TEN[mon]} (đọc ra {ten_bang(a)}) → đã HỦY", a)
+        vang_chon = lambda a: (int(((a[283:297, 437:484, 2] > 200) & (a[283:297, 437:484, 1] > 180) & (a[283:297, 437:484, 0] < 120)).sum()) > 25
+                              and int(((a[303:318, 437:484, 2] > 200) & (a[303:318, 437:484, 1] > 180) & (a[303:318, 437:484, 0] < 120)).sum()) < 10)
+        if not vang_chon(a):
+            self.bam(*NUT_VANG); time.sleep(0.4); a = self.anh()
+            if not vang_chon(a): self.bam(*HUY); self.dung("nút Vàng không được chọn → đã HỦY", a)
+        for lan in range(2):
+            self.bam(*O_SO); time.sleep(0.25)
+            for _ in range(4): self.phim(51)          # Backspace
+            for _ in range(3): self.phim(25); time.sleep(0.15)  # 9 9 9 (2 phím giống nhau sát nhau dễ bị nuốt)
+            self.bam(*NUT_VANG); time.sleep(0.4)      # bấm lại Vàng: chắc trả vàng + dời con trỏ khỏi ô số / dòng Tổng
+            a = self.anh()
+            ok_so = khop(a, MAU["o_so_999"], 359, 336, 3) > 0.9
+            ok_tong = float(cv2.matchTemplate(a[360:390, 330:475], MAU["tong_vang"], cv2.TM_CCOEFF_NORMED).max()) > 0.85
+            if ok_so and ok_tong and vang_chon_sau(a): break
+            log(f"  ô số / dòng Tổng chưa đúng (999: {ok_so}, '… vàng': {ok_tong}), gõ lại")
+        else:
+            self.bam(*HUY); self.dung("không gõ được 999 / Tổng không phải vàng → đã HỦY", a)
+        if self.thu:  # chế độ thử: không mua
+            self.bam(*HUY)
+            if self.cho(lambda a: not self.co_bang(a), 4) is None: self.dung("bấm HỦY mà bảng vẫn còn")
+            return co_truoc
+        self.bam(*XAC_NHAN)
+        a = self.cho(lambda a: not self.co_bang(a), 6)
+        if a is None: self.dung("bấm XÁC NHẬN mà bảng vẫn còn (bảng báo lỗi?)")
+        if os.environ.get("MUA_DO_ANH"): self.luu(f"sau_mua_{mon}", a)  # lưu ảnh kiểm (thông báo "Đã mua …")
+        # thông báo "Đã mua 999 <món>! Xem ở Cá nhân > Vật phẩm." hiện ~0,2 s sau khi bảng tắt, ~3 s, ở dưới lưới (y ~568)
+        tb = self.cho(co_thong_bao, 2) is not None
+        # dời con trỏ khỏi lưới (chú thích của ô dưới con trỏ che chữ): bấm số trang đang mở (trang không đổi),
+        # đợi nút trang hiện lại nếu thông báo đang che
+        self.cho(lambda a: self.trang_dang_mo(a) == self.trang, 6)
+        self.bam(*TRANG[self.trang]); time.sleep(0.4)
+        end = time.perf_counter() + 8; moi = None
+        while time.perf_counter() < end:
+            a = self.anh()
+            if self.co_bang(a): self.dung("hiện bảng lạ sau khi mua", a)
+            tb = tb or co_thong_bao(a)
+            if self.mon_o(a, X, Y) == mon:
+                moi = self.doc(X, Y)
+                if moi is not None and moi != co_truoc: break
+            time.sleep(0.3)
+        a = self.anh(); vang2 = doc_vang(a)
+        if moi != co_truoc + SO_MUA:
+            self.dung(f"số {TEN[mon]} sau khi mua là {moi}, cần {co_truoc + SO_MUA}", a)
+        tru = None if vang2 is None else vang - vang2
+        log(f"  đã mua {SO_MUA} {TEN[mon]}: có {co_truoc} → {moi}; vàng {vang:,} → {vang2:,} (trừ {tru:,}, dự tính {gia * SO_MUA:,})"
+            if vang2 is not None else f"  đã mua {SO_MUA} {TEN[mon]}: có {co_truoc} → {moi}; không đọc được số vàng")
+        if not tb: log("  (không thấy thông báo \"Đã mua 999 …\", nhưng số món và số vàng đã đổi đúng)")
+        if tru is not None and tru <= 0: self.dung("số vàng không giảm sau khi mua", a)
+        return moi
+
+
+def _mat_na_ten(m):
+    """Mặt nạ chữ trắng của mẫu tên ở lưới, cắt tới hết chữ + 8 px trống (để "Khiên" không khớp "Khiên Plus")."""
+    t = (MAU_MON[m][1].min(2) > 190).astype(np.float32)
+    return t[:, :np.where(t.any(0))[0].max() + 9]
+
+
+def ten_bang(a):
+    """Món đang hiện trong bảng mua (tên ở ~(320, 291)), so mặt nạ chữ trắng với tên ở lưới: cùng phông, khớp 0 lệch."""
+    r = (a[280:304, 316:460].min(2) > 190).astype(np.float32)
+    d = {m: float(cv2.matchTemplate(r, _mat_na_ten(m), cv2.TM_SQDIFF).min()) for m in MAU_MON}
+    m = min(d, key=d.get)
+    return m if d[m] <= 4 else None
+
+
+TB = (cv2.imread(f"{MD}/da_mua_999.png", 0) > 0).astype(np.float32)  # mặt nạ chữ trắng "Đã mua 999"
+
+
+def co_thong_bao(a):
+    """Có thông báo "Đã mua 999 …" ở dưới lưới không (chữ trắng; vị trí ngang đổi theo độ dài tên món).
+    Lệch: có 0–36 điểm, không có ≥ 180."""
+    r = (a[550:590, 150:650].min(2) > 190).astype(np.float32)
+    return float(cv2.matchTemplate(r, TB, cv2.TM_SQDIFF).min()) < 60
+
+
+def vang_chon_sau(a):
+    """Sau khi bấm lại nút Vàng, con trỏ game che nút Vàng: chỉ kiểm nút Xu không sáng chữ vàng."""
+    r = a[303:318, 437:484]
+    return int(((r[..., 2] > 200) & (r[..., 1] > 180) & (r[..., 0] < 120)).sum()) < 10
+
+
+def chay(pid, kieu, thu):
+    s = Shop(pid, thu); kq = {}; ok = True
+    try:
+        s.mo()
+        vang0 = doc_vang(s.anh()); log(f"vàng: {vang0:,}" if vang0 is not None else "vàng: (không đọc được)")
+        for mon in KIEU[kieu]:
+            t = s.tim(mon)
+            if t is None: log(f"{TEN[mon]}: không thấy trong 4 trang shop"); ok = False; continue
+            X, Y, _ = t
+            n = s.doc(X, Y)
+            if n is None: s.dung(f"không đọc được số 'có' của {TEN[mon]}")
+            kq[mon] = [n, n]
+            can = n < NGUONG
+            log(f"{TEN[mon]}: có {n}" + (" → cần mua" if can else ""))
+            if thu == "bang": s.mua_1(mon, X, Y, n); log("  thử bảng mua: đúng món, Vàng, 999, Tổng … vàng → đã HỦY"); continue
+            if not can or thu: continue
+            for _ in range(LAN_MUA): n = s.mua_1(mon, X, Y, n)
+            kq[mon][1] = n
+        vang1 = doc_vang(s.anh())
+        if not thu and vang0 is not None and vang1 is not None: log(f"vàng: {vang0:,} → {vang1:,} (tiêu {vang0 - vang1:,})")
+    except RuntimeError: ok = False
+    finally:
+        try:
+            if s.trong_shop(s.anh()):
+                # bảng mua vừa HỦY còn mờ dần: chờ tắt; bảng lạ (báo lỗi) thì để nguyên cho người xem
+                if s.cho(lambda a: not s.co_bang(a), 2) is not None: s.thoat()
+                else: log("còn bảng thông báo đang mở: không tự thoát shop")
+        except Exception as e: log(f"thoát shop lỗi: {e}")
+        s.dong()
+    log("tóm tắt: " + ", ".join(f"{TEN[m]} {a}" + (f"→{b}" if b != a else "") for m, (a, b) in kq.items()))
+    thieu = [m for m in KIEU[kieu] if m not in kq or kq[m][1] < NGUONG]
+    if thieu: log(f"còn dưới {NGUONG}: " + ", ".join(TEN[m] for m in thieu))
+    return ok and not thieu
+
+
+def debug(f):
+    a = cv2.imread(f)
+    print("vàng:", doc_vang(a))
+    for Y in YS:
+        for X in XS:
+            m = Shop.mon_o(None, a, X, Y)
+            print(X, Y, TEN.get(m, "-"), doc_co(a, X, Y))
+
+
+if __name__ == "__main__":
+    if sys.argv[1] == "debug": debug(sys.argv[2]); sys.exit(0)
+    if len(sys.argv) < 3 or sys.argv[2] not in KIEU: print(__doc__); sys.exit(2)
+    import fcntl
+    pid = int(sys.argv[1])
+    khoa = open(f"/tmp/sacnuoc_mua_do_{pid}.lock", "w")
+    try: fcntl.flock(khoa, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError: log(f"tab {pid} đang mua đồ dở, bỏ qua"); sys.exit(1)
+    thu = "bang" if "--thu-bang" in sys.argv else "--thu" in sys.argv
+    sys.exit(0 if chay(pid, sys.argv[2], thu) else 1)

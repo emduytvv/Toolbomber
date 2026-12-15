@@ -1,0 +1,77 @@
+# BomberTool: tool tự động cho game "Sặc Nước Online" (macOS)
+
+Tool **mới** để treo / tự chơi game. Tool cũ ở `~/SacNuocAutoClick/`: chỉ đọc để dùng lại, **không sửa / xoá / di
+chuyển**; cần code thì chép sang BomberTool. Máy mới: làm theo [SETUP.md](SETUP.md).
+
+## Người dùng
+
+- Trả lời **tiếng Việt**. Cần hỏi thì đưa trắc nghiệm 2–4 đáp án. Thích **đơn giản** (một công tắc bật / tắt).
+- **Không tự commit git.** Đã chấp nhận rủi ro bị khoá nick.
+- Vật phẩm rẻ: chọn cách nhanh nhất, không cần tiết kiệm đồ. Món ở phím 1–6 người dùng đổi tuỳ lúc: **không gán cứng**.
+
+## An toàn
+
+- Không tự chạy tool / script / binary khi người dùng chưa đồng ý; thử trên ảnh chụp trước.
+- Túi đồ: **không bao giờ bấm `XÓA`**. `TRANG BỊ`, kéo thả, nút "+" phải hỏi trước (trừ tool tự mặc đồ ở Kế hoạch).
+- Không bấm nút tắt game (764, 615). Không bấm THOÁT RA (717, 609) ở phòng chờ (đó là nút Tin nhắn).
+- Mua đồ chỉ bằng **vàng**, không tiêu Xu. Mật khẩu nick không ghi vào .md / log, không gửi ra ngoài.
+
+- **Tool không được chiếm chuột / bàn phím / màn hình của máy** (người dùng dặn 15/12/2026): bấm chuột ngầm qua dylib,
+  phím gửi thẳng vào PID game (`postToPid`), chụp cửa sổ kể cả khi bị che. Không di chuột thật, không gửi sự kiện HID,
+  không kéo cửa sổ game lên trước, không đổi bộ gõ của máy. Người dùng vẫn làm việc khác trong lúc tool chạy.
+
+## Cách làm việc
+
+- Thông tin **dùng chung** (giao diện, toạ độ, shop, túi đồ, vật phẩm, máy, map, sảnh…) thì ghi ngay ra file theo
+  chủ đề, không chờ nhắc. Chưa có file thì tạo, thêm vào bảng dưới. Riêng của một tool thì ghi trong thư mục tool đó.
+- **Gặp vấn đề thì tự tìm cách giải quyết** (đọc code, thử, chụp màn, làm thêm công cụ), rồi ghi cách làm (và điều đã
+  thử mà không được) vào file hợp chủ đề để lần sau làm luôn.
+- Admin game hay sửa map / giao diện: ghi kèm ngày đo, bản game, cỡ cửa sổ; thấy lệch thì sửa file.
+- CLAUDE.md chỉ giữ ý chung, ngắn. Chi tiết để file riêng và trỏ tới.
+
+## File ghi chú
+
+| File | Nội dung |
+|---|---|
+| [GAME.md](GAME.md) | App game, cỡ cửa sổ, toạ độ cũ 1200×932 |
+| [SANH.md](SANH.md) | Đăng nhập, kênh, sảnh, tạo phòng, phòng chờ (đá máy, nhận level / map), chọn map, thoát trận |
+| [SHOP.md](SHOP.md) | Shop: bố cục, cách mua, giá, món ở trang nào |
+| [KEYS.md](KEYS.md) | Phím tắt, mã phím Mac |
+| [ITEMS.md](ITEMS.md) | Công dụng vật phẩm, số tối đa mỗi trận |
+| [CHARACTERS.md](CHARACTERS.md) | Nhân vật, chỉ số |
+| [BOTS.md](BOTS.md) | Máy (bot): 6 level (mặc định Thường), vàng mỗi trận thắng 200–2000, số dame để chết |
+| [KY_THUAT.md](KY_THUAT.md) | Kỹ thuật dùng lại: tìm cửa sổ, chụp, bấm chuột ngầm (dylib, chuột phải), phím, nhận diện; tool cũ; môi trường |
+| [LOI_HAY_GAP.md](LOI_HAY_GAP.md) | Lỗi đã gặp, bài học |
+| [QUYEN_MACOS.md](QUYEN_MACOS.md) | Quyền macOS (cấp cho VS Code; cách mở app tool) |
+| [BOT800.md](BOT800.md), [TOI_UU.md](TOI_UU.md) | Riêng BOT 800 (macro Đấu loại 2), kinh nghiệm tối ưu |
+| [bot2000/GHI_CHU.md](bot2000/GHI_CHU.md) | Riêng BOT 2000 (máy Cực khó, map Sự kiện 2) |
+| [TUI_DO.md](TUI_DO.md) | Túi đồ: ô đồ mang vào trận, trang phục |
+| *(chưa có)* `MAPS.md` | Bản đồ |
+
+## Kế hoạch: tool treo trọn gói (15/12/2026)
+
+Người dùng chỉ điền tài khoản + mật khẩu vào tool; tool tự: đăng nhập, vào kênh → kiểm và mặc đúng nhân vật / item →
+món nào < 1000 thì mua (vàng, 2 × 999) → vào / tạo phòng rồi treo (BOT 800, BOT 2000…).
+
+- **Treo nhiều nick cùng lúc, mỗi nick một khác:** số lượng từng món khác nhau, có nick **chưa mua** món nào đó (số 0,
+  shop không hiện "có N"), nên **ô vật phẩm 1–6 cũng khác**. Tool không được đoán: với từng nick phải đọc số lượng
+  trong shop, mua món thiếu, rồi xếp / đọc lại ô vật phẩm thật (nhận bằng biểu tượng) trước khi treo.
+- Người dùng chốt (15/12/2026): **chỉ kiểm / mua món mà kiểu treo của nick dùng**; **tự xếp ô 1–6** theo kiểu treo
+  (BOT 800, BOT 2000 xếp khác nhau).
+- Cấu hình theo từng nick (tài khoản, kiểu treo, món cần có, ô mong muốn) để trong file trên máy, không ghi vào .md.
+
+## Môi trường, chạy
+
+- macOS 26, Apple Silicon. Game 2.9.6 (SDL), cửa sổ **800×632** (gồm thanh tiêu đề 32 px), toạ độ đo từ góc trên-trái
+  cửa sổ. Chi tiết: [GAME.md](GAME.md).
+- Python: `~/SacNuocAutoClick/.venv/bin/python` (opencv, numpy, pyobjc; không có Pillow).
+- Mở game: `~/BomberTool/dylib/mo_game.sh` (dylib bấm chuột trái + phải ngầm).
+- Tool và app tool phải chạy từ **shell VS Code** (quyền cấp cho VS Code): [QUYEN_MACOS.md](QUYEN_MACOS.md).
+
+## Quy ước
+
+- Tên file, thư mục, khoá JSON, log, chú thích: tiếng Việt không dấu. Chữ hiện cho người dùng: có dấu.
+- Log dạng `HH:MM:SS nội dung`, flush ngay. Dừng bằng SIGTERM / Ctrl+C; `finally` luôn nhả phím, lưu file.
+- Thông số chỉnh được để JSON / biến môi trường cạnh script. Đường dẫn tính theo thư mục script.
+- Sửa file quan trọng thì giữ bản cũ `*.bak_YYYYMMDD[_lý_do]`.
+- Tool mới phải có cách thử không bấm (chế độ chỉ nhìn, debug trên ảnh tĩnh) trước khi gửi phím / chuột thật.

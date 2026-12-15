@@ -1,0 +1,89 @@
+# Shop (Cửa hàng Boom) – Sặc Nước Online
+
+Mở bằng nút **SIÊU THỊ** ở thanh dưới (176, 615): có ở cả sảnh lẫn phòng chờ. Màn tên "CỬA HÀNG BOOM".
+Toạ độ ở **cửa sổ 800×632** (tính cả thanh tiêu đề 32 px), bản 2.9.6. **Đã bấm thật ngày 15/12/2026** (mở shop, lật
+trang, mua 2 × 999 Khoan bằng vàng, thoát), trừ những chỗ ghi "chưa thử".
+
+Admin game thỉnh thoảng đổi hàng / giá / vị trí: thấy lệch thì sửa file này, ghi ngày.
+
+## Bố cục
+
+| Thứ | Toạ độ |
+|---|---|
+| Thẻ trên: ĐẶC BIỆT, TRANG PHỤC, NHÂN VẬT, ĐỒ KHÁC, TRANG TRÍ Ô | y 86; x ~62, ~163, ~248, ~332, ~416 (chưa thử) |
+| Thẻ con của ĐẶC BIỆT: Chính / **Vật phẩm** | (40, 122) / **(100, 122)**. Mở shop là đang ở "Chính" (quảng cáo + hàng HOT) |
+| Ô tìm tên món ("Tìm tên món… (Enter)") | (428, 121) (chưa thử; gõ tiếng Việt có dấu bằng phím ảo khó) |
+| Lưới hàng: 2 cột × 5 hàng | nút **MUA** cột trái x 225, cột phải x 453; hàng y 220, 300, 380, 460, 540 |
+| Chữ "có N" (số món **đang có**) | ngay trái nút MUA: cột trái x ~185, cột phải x ~412, cùng hàng (chữ vàng nhỏ) |
+| Trang 01–05 | y 570; x 185, 220, 254, 288, 322 |
+| Số VÀNG / số XU (đèn 7 đoạn vàng) | ~(702, 255) / ~(702, 316) |
+| KHO ĐỒ CỦA TÔI | ~(704, 349) (chưa thử) |
+| **Thoát shop**: nút ← ở thanh dưới | **(116, 615)**: về lại màn trước (phòng chờ) |
+
+- Dải trên cùng (y ~47, chỗ chữ "CỬA HÀNG BOOM") còn chạy chữ Loa (tin người chơi), đừng nhận màn bằng chỗ đó.
+
+- **Mỗi nick một khác** (tool treo nhiều nick): luôn đọc "có N" của nick đang mở, đừng dùng số ghi ở file này. Món
+  nick **chưa có** thì không hiện chữ "có …" (coi là 0 → mua).
+
+## Mua một món
+
+1. Lật tới trang của món, bấm MUA của nó → hiện **BẢNG THÔNG BÁO**:
+   - Ảnh + tên món + "Đơn giá N vàng".
+   - Chọn tiền: **Vàng (460, 289)** (chọn sẵn, nút sáng chữ vàng) / Xu (460, 310).
+   - Số lượng: − (304, 343), −10 (336, 343), **ô số (387, 343)**, +10 (437, 343), + (470, 343). Mặc định 1.
+   - "Tổng: … vàng" ~(395, 373). Tặng (484, 373): **không bấm**.
+   - **XÁC NHẬN (340, 427)**, HỦY (456, 427).
+2. Gõ số: bấm ô số, Backspace (mã Mac 51) 3 lần, gõ 9 9 9 (mã 25) bằng `key stream` (postToPid): game nhận.
+   Tổng hiện 24.975 vàng với Khoan.
+3. XÁC NHẬN → góc dưới hiện "Đã mua 999 Khoan! Xem ở Cá nhân > Vật phẩm.", số "có N" và số vàng cập nhật ngay.
+
+**Quy tắc người dùng (15/12/2026):** chỉ mua bằng **vàng** (Xu giữ lại). Món < 1000 thì mua **2 lần × 999**.
+Chưa thử gõ quá 999 (có thể 999 là trần).
+
+**Cẩn thận:** sau khi mua và về phòng chờ thì phòng có **thêm một máy** ở ô hàng dưới thứ 2. Nghi một cú bấm trong
+shop lọt xuống phòng ở dưới (ô số (387, 343) trùng ô trống hàng dưới của phòng). Chưa rõ: tool mua đồ nên mua lúc ở
+**sảnh**, hoặc kiểm lại phòng (số máy) sau khi thoát shop. Máy thừa thì đá ra: xem SANH.md "Gỡ (đá) máy khỏi phòng".
+
+## Hàng ở ĐẶC BIỆT → Vật phẩm (15/12/2026)
+
+Giá vàng / Xu một cái; "có" là số đang có lúc xem (trước khi mua). **Đậm** = món các tool đang dùng.
+
+**Trang 01:** Phiếu BingBing 1.000 v / 100 Xu (402) · Búa BingBing 100 Xu · Kính lúp 200 v · Sạc xu Tìm điểm 500 v ·
+Thẻ Tăng giới hạn vàng 1.500 Xu · Giỏ trứng 1.000 v (82) · Búa đập trứng 1.000 v / 100 Xu (232) · Phi tiêu 22 v (5472) ·
+Kim 24 v (948) · **Lò xo** 18 v (4979).
+
+**Trang 02** (thứ tự trái → phải, trên → dưới):
+
+| Hàng | Cột trái | Cột phải |
+|---|---|---|
+| 1 | Coin hồi sinh 150 v (15) | Kim đôi 30 v (1551) |
+| 2 | Coin hồi sinh Đấu trường 500 v (171) | Thuốc 46 v (439) |
+| 3 | Kim Plus 36 v (1350) | **Khiên Plus** 96 v (776) |
+| 4 | **Khiên** 50 v (522) | Đồng xu giải cứu 12 v (2607) |
+| 5 | **Khiên tự động đôi** 96 v (66) | **Nhân sâm** 50 v (1528) |
+
+**Trang 03:**
+
+| Hàng | Cột trái | Cột phải |
+|---|---|---|
+| 1 | Kính soi 15 v (1996) | Cá hộp 15 v (2185) |
+| 2 | Cờ lê 15 v (2158) | Vỏ chuối 15 v (1278) |
+| 3 | **Đinh bẫy** 15 v (680) | Bẫy chuột 15 v (1055) |
+| 4 | **Khiên tự động** 96 v (732) | Khiên đội 120 v (692) |
+| 5 | Keo dính 15 v (1283) | **Khoan** 25 v (436 → đã mua lên 2434) |
+
+**Trang 04:**
+
+| Hàng | Cột trái | Cột phải |
+|---|---|---|
+| 1 | Radar 25 v (1178) | **Bóng điều khiển** 48 v (5268) |
+| 2 | Bóng tàng hình 100 v (759) | Bình oxy 15 v (1214) |
+| 3 | Nhím giả 10 v (2037) | Siêu nhím 10 v (2294) |
+| 4 | Slot mở rộng 9.000 v (4) | Siêu chủ phòng (1 ngày) 648 v |
+| 5 | Siêu chủ phòng (7 ngày) 2.520 v | Phản kick (1 ngày) 324 v |
+
+**Trang 05:** đồ premium có hạn (Phản kick 7 ngày, EXP +50%, Vàng +50%, Vé Chí tôn 1/7/30 ngày, Bóng mở Plus): **không
+mua tự động**.
+
+Món tool dùng mà < 1000 lúc xem: Khiên Plus 776, Khiên 522, Khiên tự động đôi 66, Đinh bẫy 680, Khiên tự động 732
+(Khoan đã mua). Lúc xem nick có ~4,58 triệu vàng.

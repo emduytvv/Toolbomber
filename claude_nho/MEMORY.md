@@ -1,0 +1,3 @@
+- [Chuyển tool sang Windows](chuyen-tool-sang-windows.md) — hoãn, làm sau; số đo RAM/CPU mỗi game
+- [Trả lời ngắn, hỏi bằng option](tra-loi-ngan-hoi-option.md) — từng bước, không viết dài
+- [Mục tiêu bot đánh người](muc-tieu-bot-danh-nguoi.md) — lâu dài PvP; tập từng kỹ năng: né → nhặt → dame
