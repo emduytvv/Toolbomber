@@ -1,40 +1,36 @@
 # Chuyển sang máy Mac khác và TRAIN TIẾP (viết 15/12/2026)
 
-Đọc file này trước tiên trên máy mới. Dựng máy theo [SETUP.md](SETUP.md); file này bổ sung phần git, trí nhớ của
-Claude, ảnh ghi, và **đang train tới đâu, làm tiếp thế nào**.
+Đọc file này trước tiên trên máy mới. Dựng máy theo [SETUP.md](SETUP.md); file này bổ sung phần chuyển file, trí nhớ
+của Claude, và **đang train tới đâu, làm tiếp thế nào**.
 
-## 1. Lấy code (2 repo git, private)
+## 1. Lấy tool (1 file zip qua drive – người dùng chọn, KHÔNG dùng GitHub)
 
-| Repo | Đặt ở | Ghi chú |
-|---|---|---|
-| BomberTool | `~/BomberTool` | tool mới (tool này) |
-| SacNuocAutoClick | `~/SacNuocAutoClick` | tool cũ: BomberTool vẫn dùng `key`, `macro.py`, `tao_phong_mau.npz`, app SacNuocTool. **Phải đúng tên và chỗ này** (đường dẫn ghi cứng) |
-
+File `~/Desktop/BomberTool_chuyen_may.zip` (máy cũ, ~1,2 GB) gồm `BomberTool/`, `SacNuocAutoClick/`, `SacNuocOnline.app`.
+Đặt vào chỗ theo [SETUP.md](SETUP.md) phần 1 (2 thư mục vào thư mục nhà, game vào Applications), cài theo phần 2, rồi:
 ```
-cd ~ && git clone <link BomberTool> BomberTool && git clone <link SacNuocAutoClick> SacNuocAutoClick
+chmod 600 ~/BomberTool/treo/tai_khoan.json
 ```
-- **`treo/tai_khoan.json` (mật khẩu nick) CÓ trong git** – người dùng chọn 15/12/2026 để chuyển nguyên tool. Repo phải
-  **Private**. Clone xong: `chmod 600 ~/BomberTool/treo/tai_khoan.json`. Vẫn không ghi mật khẩu vào .md / log.
+| Thư mục | Ghi chú |
+|---|---|
+| `~/BomberTool` | tool mới. Có **`treo/tai_khoan.json` (mật khẩu nick)** – người dùng chọn gửi nguyên tool; đừng chia sẻ file zip. Có ảnh ghi `darkhero/ghi` (~1 GB, 30 trận 15/12) |
+| `~/SacNuocAutoClick` | tool cũ: BomberTool vẫn dùng `key`, `macro.py`, `tao_phong_mau.npz`, app SacNuocTool. **Phải đúng tên và chỗ này** (đường dẫn ghi cứng) |
 
-Không có trong git (tự làm lại): `.venv` cả 2 thư mục (SETUP.md mục 2.4); log; ảnh ghi trận (mục 3).
+Không có trong zip: `.venv` cả 2 thư mục (tạo lại: SETUP.md mục 2.4); `bot2000/log` (18 GB, bỏ lại). Mỗi thư mục có sẵn
+`.git` (lịch sử, commit đầu 15/12) – dùng `git diff` xem đã sửa gì; không bắt buộc.
 
 ## 2. Trí nhớ của Claude (cách trả lời, mục tiêu lâu dài)
 
-Trí nhớ nằm ngoài repo, đã chép vào `claude_nho/`. Trên máy mới (thư mục theo đường dẫn repo, `/` đổi thành `-`):
+Trí nhớ nằm ngoài thư mục tool, đã chép vào `claude_nho/`. Trên máy mới (thư mục theo đường dẫn, `/` đổi thành `-`):
 ```
 D=~/.claude/projects/$(echo "$HOME/BomberTool" | tr '/' '-')/memory
 mkdir -p "$D" && cp ~/BomberTool/claude_nho/*.md "$D/"
 ```
 Lịch sử chat KHÔNG theo sang: mọi tiến độ đã ghi trong `darkhero/qua_trinh/` và các file .md.
 
-## 3. Ảnh ghi trận Dark Hero / tập né (không có trong git)
+## 3. Ảnh ghi trận
 
-Người dùng chép tay qua drive file `BomberTool_darkhero_ghi_20261215.tar` (~1 GB, 30 thư mục trận 15/12). Trên máy mới:
-```
-cd ~/BomberTool/darkhero && tar -xf ~/Downloads/BomberTool_darkhero_ghi_20261215.tar   # ra darkhero/ghi/
-```
-Cần cho: `phat_lai.py`, `cham_diem.py` (bảng điểm cũ), `do_co_che.py`, `kiem_tra/kiem_thoi_gian.py`. Bộ 20 ảnh kiểm tra
-có đáp án (`darkhero/kiem_tra/anh`) đã nằm trong git. `bot2000/log` (18 GB) bỏ lại.
+Có sẵn trong zip (`darkhero/ghi/`, 9.939 ảnh). Cần cho: `phat_lai.py`, `cham_diem.py` (bảng điểm cũ), `do_co_che.py`,
+`kiem_tra/kiem_thoi_gian.py`. Bộ 20 ảnh có đáp án: `darkhero/kiem_tra/anh`.
 
 ## 4. Kiểm máy mới chạy đúng (không cần game)
 

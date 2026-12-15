@@ -36,7 +36,7 @@ chuyển**; cần code thì chép sang BomberTool. Máy mới: làm theo [SETUP.
 
 | File | Nội dung |
 |---|---|
-| [CHUYEN_MAY.md](CHUYEN_MAY.md) | **Máy mới đọc trước**: clone 2 repo git, khôi phục trí nhớ Claude (`claude_nho/`) + ảnh ghi, train tiếp từng bước |
+| [CHUYEN_MAY.md](CHUYEN_MAY.md) | **Máy mới đọc trước**: giải nén zip, khôi phục trí nhớ Claude (`claude_nho/`) + ảnh ghi, train tiếp từng bước |
 | [GAME.md](GAME.md) | App game, cỡ cửa sổ, toạ độ cũ 1200×932 |
 | [SANH.md](SANH.md) | Đăng nhập, kênh, sảnh, tạo phòng, phòng chờ (đá máy, nhận level / map), chọn map, thoát trận |
 | [SHOP.md](SHOP.md) | Shop: bố cục, cách mua, giá, món ở trang nào; tool tự mua `treo/mua_do.py` (đọc "có N"; BOT 2000: < 500 → 1 × 999, BOT 800: < 5000 → 7 × 999, bằng vàng) |

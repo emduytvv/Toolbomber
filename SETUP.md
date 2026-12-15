@@ -8,7 +8,9 @@ Máy cũ lúc đóng gói: macOS 26.6.2, Apple Silicon (arm64), Command Line Too
 
 ## Gói chuyển máy
 
-File `BomberTool_chuyen_may.zip` được tạo trên Desktop của máy cũ. Giải nén ra 3 thứ:
+File `BomberTool_chuyen_may.zip` được tạo trên Desktop của máy cũ (bản mới nhất 15/12/2026, ~1,2 GB, người dùng gửi qua
+drive). Giải nén ra 3 thứ. **Sau khi cài xong theo phần 2, đọc [CHUYEN_MAY.md](CHUYEN_MAY.md) để khôi phục trí nhớ Claude và
+train tiếp.**
 
 | Thứ | Đặt ở máy mới | Ghi chú |
 |---|---|---|
@@ -16,10 +18,12 @@ File `BomberTool_chuyen_may.zip` được tạo trên Desktop của máy cũ. Gi
 | `SacNuocAutoClick/` | `~/SacNuocAutoClick` | App tool đang dùng (`SacNuocTool.app`: Macro có nhận diện spawn trên/dưới, Cặp 2 tab) cùng `macro.py`, kèm các script cũ để tham khảo. Phải đúng tên và vị trí này vì `SacNuocTool.swift` ghi cứng `~/SacNuocAutoClick`. |
 | `SacNuocOnline.app` | `/Applications` | Game bản 2.9.6 (dự phòng). |
 
+Bản 15/12/2026 có thêm: ảnh ghi trận `BomberTool/darkhero/ghi` (~1 GB), **`BomberTool/treo/tai_khoan.json` (mật khẩu
+nick – người dùng chọn gửi kèm; đừng chia sẻ file zip)**, `.git` cục bộ của 2 thư mục.
+
 Không mang theo:
 - `.venv`: phải tạo lại trên máy mới.
-- `autobot_log/`: 187 MB ảnh debug cũ.
-- Các file `shot_*.png`: ảnh chụp tạm.
+- `BomberTool/bot2000/log/` (18 GB log BOT 2000), `autobot_log/` (ảnh debug cũ), ảnh vẽ `darkhero/kiem_tra/ve/`.
 
 ## Phần 1: người dùng tự làm
 
@@ -151,7 +155,7 @@ Báo cho người dùng biết bước nào xong, bước nào còn thiếu. Tr�
 
 ## Ghi chú
 
-- Từ 15/12/2026 dùng **git** (2 repo private: BomberTool, SacNuocAutoClick) để chuyển máy – xem
+- Chuyển máy 15/12/2026: 1 file zip qua drive (không GitHub), mỗi thư mục có `.git` cục bộ – xem
   [CHUYEN_MAY.md](CHUYEN_MAY.md). Vẫn **không tự commit** khi người dùng chưa bảo.
 - Mọi đường dẫn trong các file .md đều viết dạng `~/…`, nên tên user trên máy mới khác cũng không sao.
 - Toạ độ, ngưỡng màu và phím trong tài liệu đo trên game 2.9.6. Nếu máy mới tải bản game mới hơn thì kiểm lại
