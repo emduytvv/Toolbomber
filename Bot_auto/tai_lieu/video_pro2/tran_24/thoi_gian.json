@@ -1,0 +1,26 @@
+{
+ "id": "tran_24",
+ "video": "Screen Recording 2026-12-19 at 12.12.01.mov",
+ "cd0": 377.8,
+ "cd1": 380.1,
+ "ov": null,
+ "r0": null,
+ "r1": null,
+ "kq": "?",
+ "ghi_chu": "thieu duoi (hinh game het ~410 s, sau do la trang dang nhap TikTok)",
+ "clip0": 376.8,
+ "clip1": 410.0,
+ "dong_ho": {
+  "a": 380.632,
+  "s": 0.999,
+  "sai": 0.094,
+  "n": 27,
+  "e_dau": 0,
+  "e_cuoi": 28,
+  "t_dau": 380.117,
+  "t_cuoi": 409.55
+ },
+ "t0": 380.63,
+ "toc_do": 0.9989,
+ "thieu_dau_s": 0.0
+}

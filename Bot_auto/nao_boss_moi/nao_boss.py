@@ -63,7 +63,8 @@ class NaoBoss(BoNao):
     def _tt_mon(self):
         m = self.ban.minh; td = self.td; b = self.boss; dk = td.dich[0]; mat = {"Right": 0, "Left": 1, "Down": 2, "Up": 3}.get(self.tt.minh.get("huong"))
         bong = {z[1]: (None if z[0] in self.cua.xa else z[3], min(self.tam.tam_ne(z[0])[0], 10), z[4]) for z in td.bong}
-        return TinhThe(self.now, self.san.luoi, m.x, m.y, self.san.v, mat, self.suc, 1, bong, frozenset(), {r * 15 + c: l for c, r, l in self.db.bay}, {}, self.cua.het_khien, self.don.tui, [Dich(b.id, b.x, b.y, dk["v"], dk["h"], self.tsb["phan_xa"], dk["mien"], b.nhot, self.ten_thu, self.keo_cu)], [tuple(n.vt) for n in self.ban.may if n.id != b.id and n.song and not n.guc])
+        hien = {z.r * 15 + z.c: z.t_dau for z in self.ban.bong.values() if not z.mat}; cho = frozenset(c[0] for c in self.cua.cho if c[0] not in hien)
+        return TinhThe(now=self.now, luoi=self.san.luoi, x=m.x, y=m.y, v=self.san.v, h=mat, suc=self.suc, suat=1, bong=bong, hien=hien, cho_space=cho, bay={r * 15 + c: l for c, r, l in self.db.bay}, het_khien=self.cua.het_khien, tui=self.don.tui, dich=[Dich(b.id, b.x, b.y, dk["v"], dk["h"], self.tsb["phan_xa"], dk["mien"], b.nhot, self.ten_thu, self.keo_cu)], ban=[tuple(n.vt) for n in self.ban.may if n.id != b.id and n.song and not n.guc])
 
     def _td_moi(self):
         b = self.boss; mh = self.mh; don = self.don; san = self.san; now = self.now; xa_ = {k: now + 60.0 for k in self.cua.xa}      # bóng điều khiển không tự nổ: không làm gốc được

@@ -17,6 +17,7 @@ import phong
 ANH = os.environ.get("ANH_BOSS", "/tmp/san_boss"); os.makedirs(ANH, exist_ok=True)
 BO = {"cu": ("radar", "glue", "pin", "needle", "ginseng", "remote", "tshield", "shield"),                # tới 19/12/2026 13:00
       "moi": ("spring", "tshield", "shield", "glue", "remote", "pin", "dart", "needle")}                  # người dùng + main 19/12/2026: món bấm gấp ở ô số; Radar, Sâm, Khoan ra bảng V
+BO["moi2"] = BO["moi"] + ("ginseng", None, None, None, "scanner")      # như "moi", thêm Sâm và Kính vào ô góc cách con trỏ 2 mũi tên (Radar đã ở ô 21 cũng 2): mở bảng V nhanh hơn 0,08 + 0,04 s
 NHO_MAN = (3, 2, 1, 0, 6, 7, 4, 5, 9, 8, 11, 10, 12, 13, 14, 15)      # ô góc thứ k trong bộ nhớ -> ô góc thứ mấy trên màn túi (đối chiếu hình học với mon/bam.py O_GOC)
 def cho(k): return k + 1 if k < 8 else ("g", NHO_MAN[k - 8])          # chỉ số o_do -> vị trí trên màn
 
@@ -25,7 +26,7 @@ def cac_keo(o_do, bo):
     """[(món, từ chỉ số, tới chỉ số)]: mỗi cú kéo đổi chỗ 2 ô (ô tới trống thì ô đi thành trống)"""
     o = list(o_do); ra = []
     for k, mon in enumerate(bo):
-        if o[k] == mon: continue
+        if mon is None or o[k] == mon: continue
         if mon not in o: raise SystemExit(f"không mang {mon} trong 24 ô: dừng, không kéo")
         j = o.index(mon); ra.append((mon, j, k)); o[j], o[k] = o[k], o[j]
     return ra, o

@@ -4,10 +4,12 @@
     ds = tim(tt, goc=[(o, t)])         # như trên nhưng giả sử thả thêm GỐC MỚI ở ô o lúc t: dùng để chọn chỗ thả gốc. Rỗng = gốc đó sẽ bị bỏ trống, đừng thả
     p = cham(tt, v)                    # {id địch: xác suất ăn} của 1 vòng (tính kỹ hơn, chỉ gọi cho vài vòng tốt nhất)
 Vong: goc, no (giờ nổ) · day = ô nối theo thứ tự thả · gio = giờ BẤM Space từng quả (muộn nhất mà còn thoát; sớm hơn vẫn được) · cho = ô sạch đứng chờ · ra = (các ô chạy ra) · vung = mặt nạ ô cả vòng phủ ·
-      moi = phần phủ THÊM ngoài vùng gốc (địch biết né vùng gốc nên đứng ở đây) · du = giây rảnh trước khi phải vào · bien = giây dư lúc thoát
+      moi = phần phủ THÊM ngoài vùng gốc (địch biết né vùng gốc nên đứng ở đây) · du = giây rảnh trước khi phải vào · bien = giây từ lúc bấm quả cuối tới giờ nổ ·
+      cuoi = phần chỉ QUẢ CUỐI phủ thêm (địch chỉ được báo trước ngắn nhất: nhắm địch vào đây) · so_ra = số cửa ra khác nhau từ ô quả cuối
 Mặt nạ = số nguyên, bit i = ô i (hàng * 15 + cột): `v.moi >> o & 1`; o_trong(m) -> danh sách ô. NÃO PHẢI duyệt lại cửa an toàn của mình trước từng Space.
 
-Giờ giấc: quả cuối bấm trước giờ nổ `ra_noi[0] + px phải chạy / tốc` (0,37 s ở tốc 10, 0,47 s ở tốc 6: do HLM36 đo, gồm trễ server + biên giờ nổ); các quả trước sớm hơn mỗi quả 1 ô đường. Có khiên che qua lúc nổ thì sát hơn."""
+CỰC SÁT (người dùng 19/12 ~14:50): lịch tính NGƯỢC từ giờ nổ. Quả cuối bấm trước giờ nổ `ra_noi[0] + px / tốc`; px = quãng thật phải chạy để ra khỏi tia khi đã lệch sẵn `lech_ra` px về phía lối ra: thoát XUỐNG dưới hàng
+tia chỉ cần ~9 px (trúng khi dy < 6), sang ngang ~17, LÊN trên ~30 -> chọn lối ngắn nhất. Đó là giờ DỰ TÍNH; não nên đợi trong ô tới khi cửa an toàn của mình báo dư vừa đủ rồi mới bấm. Các quả trước chỉ là cầu nối, cách nhau 1 ô đường."""
 from typing import NamedTuple
 from nen_mon import BEN, TS, VEC, kip, o_cua, p_an, tam_px, trong
 from noi_bom import TRE_HIEN, cho_dich
@@ -15,7 +17,7 @@ from noi_bom import TRE_HIEN, cho_dich
 T = TS["vong"]; _nho = {"luoi": None}
 
 
-class Vong(NamedTuple): goc: int; no: float; day: tuple; gio: tuple; cho: int; ra: tuple; vung: int; moi: int; du: float; bien: float
+class Vong(NamedTuple): goc: int; no: float; day: tuple; gio: tuple; cho: int; ra: tuple; vung: int; moi: int; du: float; bien: float; cuoi: int = 0; so_ra: int = 1
 
 
 def o_trong(m):
@@ -80,16 +82,27 @@ def _buoc(tt, o0, xa, cam):
     return ra
 
 
+def _loi_ra(luoi, e):
+    """[(px phải chạy, ô 1, ô 2, bit 1, bit 2)] mọi lối bước 1 ô rồi rẽ / đi tiếp từ ô e, ngắn trước; nhớ theo lưới"""
+    phu(luoi, e, 1); k0 = ("r", e); r = _nho.get(k0)
+    if r is None:
+        c = T["ra_px"]; r = []
+        for h, j in BEN[e]:
+            if luoi[j] != "0": continue
+            for g, k in BEN[j]:
+                if k != e and luoi[k] == "0": r.append((40 - T["lech_ra"] + (40 if g == h else c["ngang"] if g < 2 else c["xuong"] if g == 2 else c["len"]), j, k, 1 << j, 1 << k))
+        r.sort(); _nho[k0] = r
+    return r
+
+
 def _thoat(tt, e, xau, cam, no):
-    """ô chạy ra từ quả cuối e: 1 bước nếu ô kề đã sạch, không thì 2 bước rẽ góc -> (các ô, px phải chạy) | None"""
-    hai = None
-    for _, j in BEN[e]:
-        if tt.luoi[j] != "0" or cam >> j & 1 or tt.tia.get(j, 0) > no - 0.3: continue
-        if not xau >> j & 1: return (j,), T["ra_noi"][1] - 25
-        if hai: continue
-        for _, k in BEN[j]:
-            if k != e and tt.luoi[k] == "0" and not (cam | xau) >> k & 1 and tt.tia.get(k, 0) <= no - 0.2: hai = (j, k); break
-    return (hai, T["ra_noi"][1]) if hai else None
+    """lối chạy ra NGẮN NHẤT từ quả cuối e khỏi mọi tia -> (các ô, px phải chạy, số cửa ra khác nhau) | None"""
+    tot = None; cua = 0; tia = tt.tia
+    for px, j, k, bj, bk in _loi_ra(tt.luoi, e):
+        if cam & (bj | bk) or xau & bk or cua & bj or tia and (tia.get(j, 0) > no - 0.3 or tia.get(k, 0) > no - 0.2): continue
+        cua |= bj
+        if tot is None: tot = ((j, k), px)
+    return (*tot, bin(cua).count("1")) if tot else None
 
 
 def tim(tt, goc=(), toi_da=3, chi_goc=None):
@@ -117,15 +130,15 @@ def tim(tt, goc=(), toi_da=3, chi_goc=None):
                 K = len(day)
                 if K > suat or tranh & md or toi > no - T["ra_noi"][0] - (K - 1) * nhip: continue
                 U = vg | vd; cam = nb | md
-                if kn: duong, cuoi = (day[-1],), no - T["khien_sat"]
+                if kn: duong, cuoi, sr = (day[-1],), no - T["khien_sat"], 4
                 else:
                     z = _thoat(tt, day[-1], xau0 | vd, cam, no)
                     if z is None: continue
-                    duong, cuoi = z[0], no - T["ra_noi"][0] - z[1] / v
+                    duong, cuoi, sr = z[0], no - T["ra_noi"][0] - z[1] / v, z[2]
                 g0 = cuoi - (K - 1) * nhip
                 if toi > g0 or g0 < now - 0.02: continue
                 if cho == -2: cho = next((j for _, j in BEN[i] if tt.luoi[j] == "0" and not (nb | vg | chan) >> j & 1), -1)
-                ra.append(Vong(next((o for o in os_ if o in moi_o), os_[0]), no, day, tuple(g0 + n * nhip for n in range(K)), cho if cho not in day else -1, duong, U, vd & ~vg, g0 - toi, no - cuoi))
+                ra.append(Vong(next((o for o in os_ if o in moi_o), os_[0]), no, day, tuple(g0 + n * nhip for n in range(K)), cho if cho not in day else -1, duong, U, vd & ~vg, g0 - toi, no - cuoi, phu(tt.luoi, day[-1], tt.suc) & ~vg & ~(phu(tt.luoi, day[0], tt.suc) if K > 1 else 0) & ~(phu(tt.luoi, day[1], tt.suc) if K > 2 else 0), sr))
     return ra
 
 

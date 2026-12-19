@@ -59,6 +59,9 @@ def choi(m, g, giay=3.0, chot=lambda tt: True):
 
 
 def ban_tay():
+    from tinh_the import DocTinhThe      # 19/12: chèn trường mới vào giữa TinhThe làm DocTinhThe truyền lệch chỗ, mọi bộ phát lại hỏng mà bàn tay vẫn đúng
+    ng = [dict(minh=1, ten="MxD", id="m", x=220, y=220, x2=220, y2=220, guc=0, khien=0, bat_tu=0, toc=6, huong="Right", di=1, suc=3, nhot=0, thu=""), dict(minh=0, ten="B", id="b", x=300, y=220, x2=300, y2=220, guc=0, khien=0, bat_tu=0, toc=8, huong="Left", di=0, suc=3, nhot=0, thu="")]
+    z = DocTinhThe({"MxD"}).nhip(5.0, RONG, ng, {"q": (2, 3)}, {(1, 1): 0.5}, {(4, 4): "pin"}, {"pin": 2}, {"q": 4}, gio=3.0); xem("DocTinhThe: trường nào vào đúng chỗ nấy", z.bong == {O(2, 3): (5.0 + TS["no_thuong"], 4, None)} and z.hien == {O(2, 3): 5.0} and z.bay == {O(4, 4): "pin"} and z.tia == {O(1, 1): 5.5} and z.tui == {"pin": 2} and len(z.dich) == 1 and z.vao_game and z.h == 0 and z.xa_minh == frozenset() and z.het_khien == 0.0, z)
     v, theo = vung(tt_(bong={O(8, 5): (101.0, 2, True), O(8, 7): (102.0, 4, True)}), O(5, 5), 3, 100.0)
     xem("vùng: kéo bom nằm trong tia nổ theo, cả dây", set(theo) == {O(8, 5), O(8, 7)} and O(12, 7) in v and abs(v[O(8, 5)] - 100.066) < 1e-6, theo)
     xem("vùng: thùng chặn tia", O(7, 5) not in vung(tt_(luoi=luoi((7, 5, "2"))), O(5, 5), 3, 0)[0])

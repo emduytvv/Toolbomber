@@ -1,0 +1,27 @@
+{
+ "id": "tran_42",
+ "video": "Screen Recording 2026-12-19 at 12.22.10.mov",
+ "cd0": 1208.3,
+ "cd1": 1210.6,
+ "ov": 1251.4,
+ "r0": null,
+ "r1": null,
+ "kq": "thang",
+ "ghi_chu": "bang ket qua khong duoc template nhan (xem tay)",
+ "clip0": 1207.3,
+ "clip1": 1257.4,
+ "dong_ho": {
+  "a": 1211.165,
+  "s": 1.002,
+  "sai": 0.124,
+  "n": 28,
+  "e_dau": 0,
+  "e_cuoi": 39,
+  "t_dau": 1210.667,
+  "t_cuoi": 1250.25
+ },
+ "t0": 1211.16,
+ "toc_do": 1.0021,
+ "thieu_dau_s": 0.0,
+ "giay_ket": 40.24
+}

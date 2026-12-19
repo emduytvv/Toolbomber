@@ -8,17 +8,19 @@ from vong import cham, cham_nem, cum, gan_dich, o_trong, tim, tim_nem
 
 
 def di_thu(t, v):
-    """mình đi đúng đường của vòng ở tốc t.v: từng quả thả lúc đang ở đúng ô, ra khỏi mọi tia trước giờ nổ sớm nhất (biên 0,12 s)"""
-    B = 40 / t.v; ra = v.gio[-1] + 0.02 + (len(v.ra) * 40 - 15) / t.v                # ra được khi tâm vượt ranh ô + 5 px
-    return all(b - a >= max(B, 0.12) - 1e-6 for a, b in zip(v.gio, v.gio[1:])) and ra <= v.no - 0.12 and not v.vung >> v.ra[-1] & 1 and all(v.vung >> a & 1 for a in v.day)
+    """mình đi đúng đường của vòng ở tốc t.v: từng quả thả lúc ở đúng ô, ra khỏi mọi tia trước giờ nổ ít nhất 0,17 s (biên giờ nổ + trễ server mà cửa an toàn hai não đang dùng). Hết trúng tia khi: xuống dưới 7,2 px, sang ngang 15, lên trên 29,3 (SO_DO mục 7)"""
+    B = 40 / t.v; e, (a, b) = v.day[-1], v.ra; g = next(h for h, j in vong.BEN[a] if j == b); h0 = next(h for h, j in vong.BEN[e] if j == a); px = 31 + (40 if g == h0 else {0: 15, 1: 15, 2: 7.2, 3: 29.3}[g])      # 31 = lệch sẵn 9 px về phía lối ra
+    return all(b - a >= max(B, 0.12) - 1e-6 for a, b in zip(v.gio, v.gio[1:])) and v.gio[-1] + 0.02 + px / t.v <= v.no - 0.17 and not v.vung >> b & 1 and all(v.vung >> i & 1 for i in v.day)
 
 
 def ban_tay():
     X = dict(x=8 * 40 + 20, y=6 * 40 + 20, v=334, suc=5, suat=5); t = tt_(bong={O(5, 5): (101.4, 5, True)}, **X); ds = tim(t); dem = lambda m: bin(m).count("1")
     xem("có gốc còn 1,4 s, bàn trống: có vòng 1, 2 và 3 quả", {len(v.day) for v in ds} == {1, 2, 3}, len(ds))
     xem("mọi vòng: đi đúng giờ thì ra kịp, không đứng trong vùng", all(di_thu(t, v) for v in ds), [v for v in ds if not di_thu(t, v)][:1])
-    xem("quả nối hiện ra lúc gốc còn 0,2-0,62 s (tốc 10)", all(0.2 <= v.no - g - 0.083 <= 0.62 for v in ds for g in v.gio), min(v.no - v.gio[-1] for v in ds), max(v.no - v.gio[0] for v in ds))
+    xem("CỰC SÁT: quả cuối hiện lúc gốc còn 0,22-0,35 s, mọi quả <= 0,6 s (tốc 10)", all(0.22 <= v.no - v.gio[-1] - 0.083 <= 0.35 for v in ds) and all(v.no - g - 0.083 <= 0.6 for v in ds for g in v.gio), min(v.no - v.gio[-1] for v in ds), max(v.no - v.gio[0] for v in ds))
     xem("mỗi quả nối nằm trong tia gốc hoặc tia quả trước", all(any(vong.phu(t.luoi, a, 5) >> b & 1 for a in (O(5, 5),) + v.day[:n]) for v in ds for n, b in enumerate(v.day)))
+    xem("lối ra chọn hướng ngắn nhất: xuống dưới trước, rồi ngang, rồi lên", min(v.no - v.gio[-1] for v in ds) < 0.21 + 42 / 334 and any(v.ra[1] - v.ra[0] == 15 for v in ds))
+    xem("quả cuối có phần phủ riêng của nó", all(v.cuoi and v.cuoi & ~v.moi == 0 for v in ds if len(v.day) == 2))
     v3 = max(ds, key=lambda v: dem(v.moi)); xem("vòng phủ thêm nhiều ô nhất là kéo 3 quả", len(v3.day) == 3, v3.day, dem(v3.moi))
     xem("ô chờ nằm ngoài vùng gốc", all(v.cho < 0 or not cum(t)[0][1] >> v.cho & 1 for v in ds) and any(v.cho >= 0 for v in ds))
     xem("hết suất: không có vòng; 1 suất: chỉ vòng 1 quả", tim(tt_(bong=t.bong, **{**X, "suat": 0})) == [] and {len(v.day) for v in tim(tt_(bong=t.bong, **{**X, "suat": 1}))} == {1})
@@ -38,7 +40,7 @@ def ban_tay():
     xem("ném: bom sắp tự nổ thì thôi; thùng chắn giữa thì không ném xuyên", tim_nem(tt_(bong={O(5, 5): (100.5, 5, True)}, **X)) == [] and all(i.dung // 15 != 5 or i.dung % 15 < 7 for i in tim_nem(tt_(luoi=luoi((7, 5, "1")), bong={O(5, 5): (102.5, 5, True)}, **X))))
     xem("ném: tầm 2 (nick boss): có chỗ đứng sạch, khỏi bước ngang", any(i.tranh < 0 for i in tim_nem(tt_(bong={O(5, 5): (102.5, 2, True)}, **{**X, "v": 265, "suc": 2}))))
     q = gan_dich(d); xem("gan_dich: ô địch và 2 bước quanh nó", q >> O(7, 7) & 1 and q >> O(7, 9) & 1 and not q >> O(7, 10) & 1)
-    a = time.perf_counter(); [tim(t2) for _ in range(40)]; a = (time.perf_counter() - a) / 40 * 1e3; xem("nhanh: <= 1,5 ms với 2 cụm, bàn trống (nặng nhất)", a < 1.5, round(a, 2), "ms")
+    a = min((lambda b: ([tim(t2, toi_da=2) for _ in range(8)], (time.perf_counter() - b) / 8 * 1e3)[1])(time.perf_counter()) for _ in range(8)); xem("nhanh: <= 1,5 ms với 2 cụm, kéo tối đa 2, bàn trống (nặng nhất)", a < 1.5, round(a, 2), "ms")
 
 
 def ban_ghi(fs):

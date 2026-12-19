@@ -1,25 +1,40 @@
-"""Quả nối hiện lúc gốc còn bao lâu, đếm theo nấc 0,1 s.   python nao_pro/dem_sat.py FILE.jsonl.gz   (chạy từ Bot_auto/, chỉ đọc)"""
-import sys,collections
-sys.path.insert(0,"do_dac")
-from ghi import doc_ban_ghi
-f=sys.argv[1]; B={}; mat={}; deco=collections.Counter(); nhot=collections.defaultdict(list); cu={}
-for s,e in doc_ban_ghi(f):
-    if e or s.get("man")!=4 or not s.get("nguoi") or s.get("gio") is None: continue
-    g=s["gio"]; m=next((n for n in s["nguoi"] if n["minh"]),None); ids=set()
-    for n in s["nguoi"]:
-        if not n["minh"]:
-            if (n["nhot"] and not cu.get((n["id"],0))) or (n["khien"] and not cu.get((n["id"],1))): nhot[bool(n["nhot"])].append((g,n["x2"]/40-.5,n["y2"]/40-.5))
-            cu[n["id"],0]=n["nhot"]; cu[n["id"],1]=n["khien"]
-    for z in s["bong"]:
-        ids.add(z[0])
-        if z[0] not in B:
-            B[z[0]]=(g,z[1],z[2],z[6])
-            if m and abs(m["x"]/40-.5-z[1])+abs(m["y"]/40-.5-z[2])<.8: deco[z[6]]+=1
-    for i in B:
-        if i not in ids and i not in mat: mat[i]=g
-me=deco.most_common(1)[0][0]; H=collections.Counter()
-for i,v in B.items():
-    if v[3]!=me or i not in mat: continue
-    w=mat[i]-v[0]
-    if w<.8: H[min(7,int(w*10))]+=1
-print(f[-27:-13],"con (0,1 s moi nac 0..7):",[H[k] for k in range(8)])
+"""Đo CỰC SÁT: quả nối theo vòng HIỆN ra lúc gốc còn bao nhiêu giây (thật, theo lúc cụm nổ).   python dem_sat.py FILE.jsonl.gz ...   (chỉ đọc)
+Ghép lệnh pro_vong_tha (k / K) với quả bóng hiện đúng ô trong 0,25 s sau đó. Quả CUỐI = quả cuối cùng thật sự thả của mỗi vòng."""
+import gzip, json, os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "nao"))
+from doc import NguonPhatLai
+from ban import Ban
+from kieu import SoDo
+
+
+def mot(f):
+    L = []; o = None
+    for l in gzip.open(f, "rt"):
+        if '"sk":"pro_vong_tha"' in l: L.append(json.loads(l))
+        elif '"sk":"pro_don"' in l and '"kieu":"vong' in l and L and "o" not in L[-1]: L[-1]["o"] = json.loads(l)["o"]
+    ng = NguonPhatLai(f, 0); ban = Ban(SoDo()); B = {}
+    while True:
+        m = ng.lay()
+        if m is None:
+            if ng.het: break
+            continue
+        ban.cap_nhat(m)
+        for b in ban.bong.values():
+            if b.id not in B: B[b.id] = [b.t_dau, b.r * 15 + b.c, None]
+            if b.mat and B[b.id][2] is None: B[b.id][2] = b.t_mat
+    ra = []
+    for d in L:
+        z = min((b for b in B.values() if b[1] == d.get("o") and b[2] and -0.02 <= b[0] - d["t"] <= 0.25), key=lambda b: b[0], default=None)
+        ra.append((d["k"], z[2] - z[0] if z else None))
+    cuoi = [w for n, (k, w) in enumerate(ra) if w is not None and (n + 1 == len(ra) or ra[n + 1][0] <= k)]; return [w for _, w in ra if w is not None], cuoi
+
+
+def in_(ten, a, c):
+    a = sorted(a); c = sorted(c); n = len(a) or 1; nac = [0, .15, .2, .25, .3, .35, .4, .45, .5, .55, .6, .7, 9]
+    print(f"{ten}: {len(a)} quả, từ mốc | " + " ".join(f"{x:.2f}: {sum(x <= w < y for w in a)}" for x, y in zip(nac, nac[1:])) + f" | trung vị {a[len(a) // 2] if a else 0:.2f} s | quả CUỐI: {len(c)} vòng, trung vị {c[len(c) // 2] if c else 0:.2f} s, <= 0,35 s: {100 * sum(w <= .35 for w in c) // max(len(c), 1)} %")
+
+
+if __name__ == "__main__":
+    A, C = [], []
+    for f in sys.argv[1:]: a, c = mot(f); in_(os.path.basename(f)[9:15], a, c); A += a; C += c
+    if len(sys.argv) > 2: in_("GỘP", A, C)

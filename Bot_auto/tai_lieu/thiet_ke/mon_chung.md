@@ -96,10 +96,46 @@ Kiểm: `kiem_noi.py` (bàn dựng tay + phát lại mọi bom thường của m
 | Trượt làn `truot`, `diem_toi` | chỉ pro có | PRO (đo 14 trận: ép ngang, lệch xuống ≥ 2 px là trượt). Boss chưa biết luật này | `mon/di_dung.py` | boss |
 | Chống kẹt ranh ô (`boss_ket`) | chỉ boss có | BOSS (112007 đứng im 2,7 s). Pro chưa có | `mon/di_dung.py` | pro |
 | `kim_ngay` / `bam_kim` | 91 % | BOSS (biết pet không phải Thủy Long, bỏ nick cùng phe) | `mon/don_no.py` cạnh lớp Khien | pro |
-| Đường mình chạy ra: `_ra`, `_thoat_noi`, `_o_thoat` / `_loi_ra` | 58–71 % | chưa rõ, 4 bản 4 nghĩa hơi khác | phần 3 (chống bịt lối), nền là `nen_mon.ra_khoi` | làm phần 3 rồi nối |
+| Đường mình chạy ra: `_ra`, `_thoat_noi`, `_o_thoat` / `_loi_ra` | 58–71 % | `mon/loi_thoat.py` `tre`, `bit` (19/12 15:00) | đã có, CHƯA nối; xem mục Phần 3 | pro trước, boss sau |
 | Khiên, nghỉ giữa 2 lần bấm (`_bam`, `_bam_khien`) | 65 % | `mon/don_no.py` Khien (nhớ loại vừa hụt) | đã có | pro + boss |
 | Đinh, Bóng điều khiển, Keo / Bẫy | khác code, cùng việc | `mon/don_no.py`, `mon/dat_san.py` | đã có | pro + boss |
 | Phi tiêu | khác code | boss đã gọi `mon/don_no.py` PhiTieu; pro còn bản riêng | đã có | pro |
 | `duyet_dinh`, `duyet_no`, `_san`, `_lich`, `du_bao_goc` (cửa an toàn) | 57–72 % | chưa so được; là cửa SỐNG CÒN nên gộp sau cùng, từng hàm một | chưa | – |
 | Mổ trận: `dem_noi.py`, `mo_tran.py` / `mo_bom.py`, `mo_don.py`, `bang_ab.py` | khác thước | `mon/do_mon.py` (dựng lại tia thật) | phần 4 | – |
 
+## Kim / pet (19/12/2026 15:00)
+
+`mon/don_no.py` lớp `Kim` thay `kim_ngay` (pro) và `bam_kim` + `_theo_minh` (boss). Số chung ở `thong_so_mon.json["kim"]`; não muốn khác thì `Kim(dich_kip=0.45)`.
+Lấy bản boss làm gốc vì nó biết pet nào cứu được (chỉ Pet051) và bỏ qua nick cùng phe. Pro hiện chưa xét hai điều này: đổi pet khác là mất 0,12 s mỗi lần bị nhốt.
+Kiểm: `kiem_kim.py`; phát lại 43 lần bị nhốt thật, gọi đúng ai cứu 43 / 43 (39 Kim, 4 pet).
+
+## Phần 3: chống bịt lối (19/12/2026 15:00, CHƯA nối vào não)
+
+`mon/loi_thoat.py`: `tre(tt)` = còn trễ được mấy giây nữa mới phải chạy (tính cả nổ dây chuyền, được dừng chờ và băng qua giữa hai đợt tia);
+`bit(tt, them)` = số đó lúc xấu nhất nếu một địch gần thả thêm một quả. Kiểm: `kiem_loi.py`. Đo: `do_loi.py` trên 333 bản ghi (37 pro, 296 boss).
+
+| | Pro (13 lần dính) | Boss (60 lần dính) |
+|---|---|---|
+| AUC đoán dính trong 1,5 s: đếm ô thoát (cũ) / `tre` / `bit` | 0,561 / 0,572 / 0,544 | 0,685 / 0,718 / 0,768 |
+| Báo "có thể bị bịt" khi còn lối | 6 / 13 lần | 6 / 56 lần |
+| Chỉ thấy khi đã hết lối / không báo gì | 2 / 5 | 34 / 16 |
+| Giá: thời gian bị báo | 3,3 % | 0,7 % |
+| Thời gian tính `bit` trung vị / p99 | 1,9 / 6,5 ms | 0,3 / 2,9 ms |
+
+Đọc bảng: ở phòng boss, bịt lối không phải lý do dính chính, nối vào được ít. Ở pro có thể có ích nhưng 13 lần dính là quá ít để kết luận, AUC ba thước đều gần 0,5.
+`bit` p99 6,5 ms ở pro là quá nặng để gọi mỗi nhịp: chỉ gọi 1 lần cho ô sắp thả. Dùng làm điểm trừ, KHÔNG làm cửa cấm.
+Chưa rõ: 34 lần boss mất lối đột ngột trong 0,2 s là do đâu (nghi bom bị kích sớm); chưa mổ.
+
+## Bảng V (19/12/2026 15:00)
+
+`bang_v.noi_vong(v, dang_don)`: 1 dòng ở cuối `__init__` của vòng chơi. Lý do và cách dùng ở đầu `mon/bang_v.py`. `TinhThe`: trường mới chỉ được thêm ở CUỐI (não đóng băng gọi theo thứ tự).
+
+## ĐINH LƯỚT: Đinh + bom mà mình không ăn tia, không tốn khiên (người dùng 19/12/2026 ~15:05) · CHƯA CODE
+**Hiện trạng:** `mon/don_no.py` lớp Dinh bắt buộc có khiên (`het_khien` thì bỏ đòn) và đứng giữa ô chịu tia: 1 Đinh = 1 khiên. HLM36 chỉ có 2 Khiên + 1 Khiên đội cho 3 Đinh.
+**Vì sao làm được (SO_DO mục 7):** tia chỉ trúng khi |dx| < 15 và −29 < dy < +6 so với tâm từng ô có tia. Ô rộng 40 px → giữa 2 cột có dải trống rộng ~10 px (lệch 15–25), dưới tia thì chỉ cần lệch > 6 px.
+Góc dưới ô (|dx| ≥ 15 và dy ≥ 7) nằm ngoài cả tia ngang lẫn tia dọc, rồi rẽ ra là sạch.
+**Giờ:** Space trên Đinh → nổ ~0,058–0,073 s; tốc 10 đi được ~21 px = đúng "nửa ô". Bom rơi vào ô đang đứng nếu lúc bấm còn cách ranh ≥ 5 px.
+**Bằng chứng hiện có (`do_dac/do_nua_o.py`, 24 trận HLM36):** đang ở TRONG ô có tia nhưng ngoài hộp trúng: 33 lượt, dính 0 (lâu nhất 0,30 s, lệch xuống 17–19 px); trong hộp: 14 lượt, dính 9.
+Chưa có lượt nào đứng giữa 2 ô mà CẢ 2 đều có tia → phải đo thật trước khi tin.
+**Thứ tự làm:** (1) đo dải giữa 2 cột và góc dưới trên game thật, lúc còn khiên tự động / có khiên dự phòng; (2) kiểu "lướt" trong lớp Dinh, dùng chung 2 não: chọn hướng chạy + điểm bấm theo tốc lúc đó, kiểm cả lúc nổ SỚM nhất và
+trễ phím; (3) không đủ điều kiện (tốc thấp, bị chặn, lệch) thì mới dùng kiểu khiên; (4) không giảm tỉ lệ nổ 100 % của Đinh.

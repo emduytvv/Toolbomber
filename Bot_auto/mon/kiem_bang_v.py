@@ -36,6 +36,39 @@ xem("bảng V: đang mở thì nuốt đi / Space / món / Ctrl, không mở ch�
 sk = []; bm = BamMon(dk_gia(1.0), lambda t, **k: sk.append((t, k))); bm.bam("trap", OD); time.sleep(0.06); bm.huy(); cho(lambda: bm.ban); xem("bảng V: nguy giữa chừng thì đóng, ghi là huỷ", not bm.dk.p.bang and sk[0][1]["huy"] and not sk[0][1]["xong"] and 59 not in bm.dk.p.nk, bm.dk.p.nk, sk)
 bm = BamMon(doi_lop(DieuKhien())); xem("phát lại (không có đường gửi phím): chỉ ghi lại", bm.bam("drill", OD) == "bang" and bm.gia == ["drill"] and not bm.ban)
 
+
+# ---- noi_vong: lệnh đặt lúc bảng mở, dở đòn, Radar hụt, Kính ----
+import bang_v
+from vat_pham import VatPham
+class Nao:
+    def __init__(self): self.dat = []; self.yen = True
+    def _dat(self, *a): self.dat.append(a); return 1, True, ""            # não thật cập nhật giờ gốc ở trong này
+    def yen_de_mo_bang(self): return self.yen
+class Vong:
+    """vòng chơi rút gọn, đúng thứ tự nao/choi.py: quyết + đặt -> Space -> vật phẩm"""
+    def __init__(self, cham=1.0): self.sk = []; self.dk = dk_gia(cham); self.nao = Nao(); self.vp = VatPham(dict(nghi_radar=0.35, nghi_mon=0.35, dung_kim_khi_nhot=True, dung_radar=False, dung_kinh=True, kinh_toi_gio=20)); self.bm = BamMon(self.dk, lambda t, **k: self.sk.append((t, k))); self.ghi = 0
+    def xu_ly(self, s, *a): n, sp, vi = self.nao._dat(); self.ghi += sp; self.dk.space() if sp else None; self.vi = vi; return True
+def vong(**k): v = bang_v.noi_vong(Vong()); [setattr(v.bm, a, b) for a, b in k.items()]; return v
+S0 = lambda **t: {"t": time.perf_counter(), "tui": t}
+v = vong(); v.bm.bam("drill", OD); v.xu_ly(S0()); giua = (v.ghi, len(v.nao.dat), v.vi, v.dk.nuot_space); cho(lambda: v.bm.ban); v.xu_ly(S0()); xem("V đang mở: lệnh đặt báo 'bang_v_mo', não không ghi sổ, không nuốt Space; đóng xong đặt được ngay", giua == (0, 0, "bang_v_mo", 0) and v.ghi == 1 and len(v.nao.dat) == 1 and v.dk.p.nk.count(("xuong", 49)) == 1, giua, v.ghi)
+v = vong(); xem("vừa bấm Space: khoan mở V 0,12 s, xong thì mở", (v.dk.space(), v.bm.bam("drill", OD), time.sleep(0.13), v.bm.bam("drill", OD))[1::2] == (None, "bang")); cho(lambda: v.bm.ban)
+v = vong(); v.bm.bam("remote", OD); r = v.bm.bam("drill", OD), v.nao.yen_de_mo_bang(); time.sleep(0.46); xem("vừa thả Bóng điều khiển: khoan mở V tới khi nó hiện + chạy ra (131718)", r == (None, False) and v.bm.bam("drill", OD) == "bang", r); cho(lambda: v.bm.ban)
+v = vong(dang_don=lambda: True); xem("não báo đang dở đòn: không mở V cho Khoan, nhưng Kim thì luôn mở, ô số vẫn bấm", v.bm.bam("drill", OD) is None and v.bm.bam("pin", OD) == "so" and v.bm.bam("needle", [""] * 10 + ["needle"]) == "bang"); cho(lambda: v.bm.ban)
+dem = []; that = time.perf_counter; gio = [1000.0]; bang_v.time = type("T", (), dict(perf_counter=staticmethod(lambda: gio[0]), sleep=staticmethod(lambda s: None)))      # đồng hồ giả cho ca dài
+v = vong(); OR = [""] * 20 + ["radar"]
+while gio[0] < 1004.3:
+    v.bm.theo({"radar": 4})
+    if not dem or gio[0] - dem[-1] >= 0.35: dem += [gio[0]] if v.bm.bam("radar", OR, "radar") else []
+    gio[0] += 0.02
+xem("Radar Ctrl không ăn 4,3 s (131100): 13 lần -> 4, giãn dần", len(dem) == 4 and dem[1] - dem[0] < 0.4, [round(x - 1000, 2) for x in dem])
+v.bm.theo({"radar": 3}); gio[0] += 0.4; xem("túi vơi = đã ăn: lần sau bấm được ngay", "radar" not in v.bm.hut and v.bm.bam("radar", OR, "radar") == "ctrl"); bang_v.time = time
+class B: minh = type("M", (), dict(radar=9999)); mau = type("G", (), dict(gio=5.0)); luoi = "0" * 30 + "2" + "0" * 164
+QD = type("Q", (), dict(viec="farm", sach=True)); CU, MOI = [(1, 1, 5)], [(0, 2, 33)]; OK = [""] * 18 + ["scanner"]
+v = vong(); goc = v.vp._bam; v.vp._bam = lambda mon, o_do, tui, now: (v.bm.bam(mon, o_do) and (v.vp.lan.__setitem__(mon, v.vp.lan.get(mon, 0) + 1)), None)[1]      # như VatPhamBoss._bam: bấm qua bảng thì trả None
+v.xu_ly(S0(scanner=1)); time.sleep(0.13); t = time.perf_counter(); o = v.vp.nhip(QD, B, OK, {"scanner": 1}, t, CU); cho(lambda: v.bm.ban); xem("Kính qua bảng V: nhận đúng kết quả mới, không nhận nhầm dữ liệu trận trước", o is None and v.vp.mon_thung(CU, B.luoi, {}, t + 0.2) == {} and v.vp.mon_thung(MOI, B.luoi, {}, t + 0.5) == {30: 33}, o, v.vp.t_soi)
+v = vong(); v.vp._bam = lambda mon, o_do, tui, now: (v.bm.bam(mon, o_do) and (v.vp.lan.__setitem__(mon, v.vp.lan.get(mon, 0) + 1)), None)[1]; v.xu_ly(S0(scanner=1)); time.sleep(0.13); v.vp.nhip(QD, B, OK, {"scanner": 1}, time.perf_counter(), CU); co = v.vp.t_soi is not None; v.bm.huy(); cho(lambda: v.bm.ban); v.xu_ly(S0(scanner=1)); xem("mở bảng bấm Kính bị huỷ giữa chừng: cho bấm lại", co and v.vp.t_soi is None and "scanner" not in v.bm.hut, v.vp.t_soi)
+v = vong(); d = v.nao._dat; bang_v.noi_vong(v); xem("gọi noi_vong 2 lần chỉ bọc 1 lần", v.nao._dat is d)
+
 import cv2
 mau = cv2.imread(os.path.join(os.path.dirname(os.path.abspath(__file__)), "mau", "bang_v_x.png")); rng = np.random.RandomState(1); trong = rng.randint(0, 255, (632, 800, 3), np.uint8); mo = trong.copy(); mo[300:300 + mau.shape[0], 430:430 + mau.shape[1]] = mau
 

@@ -8,6 +8,8 @@ Chấm CHUNG một thang: p (tổng xác suất địch không kịp ra) + he_v 
 import struct
 from duong import BEN, VEC, buoc_tu, cs, o_, o_cua, tam_px
 from kieu import COT, HANG, O_PX
+from nap_mon import nap_mon
+vong = nap_mon("vong")[0]
 
 KHIEN = {"shield": 2.97, "shieldplus": 2.97, "tshield": 4.97}      # giây che. Không chia cứng (người dùng 19/12): hết đường hoặc chủ động vào dame. Khiên đội (tshield) trước đây bị bỏ quên; Khiên Plus HLM36 không mang nữa
 TEN = {"remote": "kip", "dart": "nem", "pin": "dinh", "khien": "khien"}
@@ -271,23 +273,18 @@ class MonDanh:
         elif self.buoc and self.o is not None and self.o in kq.sach: ds.append((40.0, "dinh", self.o, f"đòn Đinh: {self.buoc}", None))
 
     def _cho_nem(self, kq, nen, ds):
-        """ô sạch / sắp nổ thẳng hàng với 1 quả của MÌNH (đường trống, đủ xa để né kịp sau khi ném): tới đó, quay mặt vào bom rồi ném"""
-        n = self.nao; now = n.now; td = n.td; san = n.san; ts = self.ts; d0 = 2 if n.cua.khien_con() > 0.8 else ts["nem_xa"]; lam = 0; nho = self.nho_nem
-        if n.luot % 3 == 2 and not n.nhe:
-            self.nho_nem = nho = {}; o_b = td.o_bong
-            for b in td.bong:
-                if not b[4] or not ts["nem_som"] + 0.4 < b[3] - now < 10 or lam >= 2: continue
-                lam += 1; dg = td.danh_gia([b[1]], now + 0.6, 0.3)
-                if not self.khi.nem(dg): continue
-                for h, (dc, dr) in enumerate(VEC):
-                    c, r = o_(b[1])
-                    for d in range(1, ts["tam_nem"]):
-                        c -= dc; r -= dr; i = r * COT + c
-                        if not (0 <= c < COT and 0 <= r < HANG) or san.luoi[i] != "0" or i in o_b: break
-                        if d >= d0 and any(san.di[j] and j not in dg[4] for g, j in BEN[i] if g // 2 != h // 2): nho[i] = (dg[0] + ts["he_v"] * min(dg[1], 1.5), h, b[3])
+        """chỗ đứng ném Phi tiêu cho cụm của MÌNH nổ sớm: tìm bằng ../mon/vong.tim_nem (thẳng hàng, đường trống, ném xong bước ngang khỏi tia kịp); chỉ đi khi có địch không kịp ra"""
+        n = self.nao; now = n.now; ts = self.ts; nho = self.nho_nem
+        if n.luot % 3 == 2 and not n.nhe and now - self.t_tim_nem > 0.12 and not n._sat_noi():
+            self.t_tim_nem = now; self.nho_nem = nho = {}; tt = n._tt_chung(1)
+            for v in vong.tim_nem(tt):
+                if tt.bong[v.bom][2] is not True: continue
+                p = sum(q * n._gia_dich(k) for k, q in vong.cham_nem(tt, v).items())
+                if p >= ts["p_nem"] and p >= self.khi.nguong("dart") and (v.dung not in nho or p > nho[v.dung][0]): nho[v.dung] = (p, v.h, v.toi + v.bay + v.som)
         for i, (x, h, no) in nho.items():
             t = kq.sach.get(i); t = t if t is not None and t < no - 0.8 else min((v[0] for k, v in kq.moi_nut() if k >> 4 == i and v[0] < no - 0.8), default=None)
-            if t is not None and t - now < 0.9: ds.append((nen.get(i, 0.0) + n.d["co_viec"] + n.d["don"] * x / (t - now + n.d["goc"]), "nem", i, "chỗ ném phi tiêu", (0, t, no, t)))
+            if t is not None and t - now < 0.9: ds.append((nen.get(i, 0.0) + n.d["co_viec"] + n.d["don"] * min(x, 1.5) / (t - now + n.d["goc"]), "nem", i, "chỗ ném phi tiêu", (0, t, no, t)))
+    t_tim_nem = -9.0
 
     nho_nem = {}
     def huong_nem(self, i0):

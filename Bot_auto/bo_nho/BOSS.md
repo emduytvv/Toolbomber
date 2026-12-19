@@ -258,6 +258,19 @@ Não của từng trận ở trường "nao" trong `san_boss/nhat_ky.jsonl`. B�
 - Phi tiêu: 10 trận ném 4 lần, bom nổ sau 0,18–0,27 s. Ít vì `duyet_no` coi bom nổ ngay (phát lại 130544: từ chối 234 / 234). Lò xo, Bóng tàng hình: 0 lần.
 - Món vàng sót thật sau khi sửa đường nhặt (18 trận từ 12:52): trung bình 5,3, trung vị 3 / 75 (lô 7–8: 9–13). 2 trận còn sót 20 (125256, 130313) chưa rõ vì sao.
 
+### Tổng 23 trận `1ceffab7` + bộ ô mới (13:05–14:48; lô 9 10 trận + 13 trận sau, trận bị cắt 13:30 không tính)
+
+| | `1ceffab7` + ô mới, 23 trận | `5ba59ccd` + ô cũ, 59 trận |
+|---|---|---|
+| Dark Hero hạ | 6 / 10 | 25 / 30 |
+| Super Fighter hạ | 13 / 13 | 29 / 29 |
+| BLUEE gục / dính | 0 / 4 | 0 / 9 |
+
+- 13 trận sau: Dark Hero 3 / 4 (31,0 · 39,2 · 43,3 s; hoà 132317), Super Fighter 9 / 9 trung vị 16,6 s; Đinh bấm 21, lên 20, nổ ngay 19, nhốt 16; Bóng điều khiển nổ 23, nhốt 1; Phi tiêu hầu như không ném.
+- Dark Hero 6 / 10 so 25 / 30: mẫu nhỏ, hai bộ ô khác nhau, chưa kết luận được bản mới tệ hơn; cũng KHÔNG có bằng chứng nó tốt hơn. Đã ngừng săn bằng bản này.
+- Vàng còn sót 5 s sau khi boss chết, 12 trận đo được từ 13:22: 7 · 0 · 1 · 2 · 2 · 5 · 4 · 2 · 2 · 0 · 0 · 8, trung bình 2,8 trên ~75 món (đường nhặt CŨ).
+- Bảng V nuốt Space: 35 / 904 lệnh đặt của BLUEE, tất cả đúng lúc bảng V mở. HLM36: 8 lệnh trong các trận có Radar ở bảng V. Đã sửa ở `mon/bang_v.py` `noi_vong`, chưa đánh thật.
+
 ## Chìa khoá + MAP THƯỞNG (hạ Dark Hero)
 - Lúc gục, **chìa khoá mã 99** rơi đúng ô boss, người đứng sát nhặt ngay. Có người nhặt thì sau bảng kết quả CẢ 2 nick vào **`BonusDark01`** (chế độ `BOSS`).
 - 19 × 19 ô, 75 giây, không bóng không boss, 288 món nằm sẵn: 31 × 50, 32 × 185, 30 (xu đồng) × 13, 33 × 8, 34 × 16, 35 × 8, **96 (rương xanh) × 8** ở giữa.

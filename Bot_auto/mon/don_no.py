@@ -1,4 +1,4 @@
-"""3 ĐÒN NỔ: Đinh, Bóng điều khiển, Phi tiêu. Mỗi món 1 lớp cùng giao diện; não quyết CÓ xả không và liều tới đâu, ở đây chỉ trả lời về vật lý và lo thao tác.
+"""3 ĐÒN NỔ: Đinh, Bóng điều khiển, Phi tiêu (và cuối file: Kim + pet cứu lúc mình bị nhốt). Mỗi món 1 lớp cùng giao diện; não quyết CÓ xả không và liều tới đâu, ở đây chỉ trả lời về vật lý và lo thao tác.
 
     m = Dinh()                                  # hoặc BongDieuKhien(), PhiTieu()
     x = m.xet(tt)                               # -> Xet: được không, vì sao không, báo trước cho địch w giây, từng địch kịp ra không (không bấm gì, gọi bao nhiêu lần cũng được)
@@ -213,3 +213,36 @@ class PhiTieu(Mon):
         if not self.dang: return Lenh()
         if self.o not in tt.bong: return self._xong("an")
         return self.bo("bom_khong_no") if tt.now - self.t > self.gio(self.d)[2] + 0.3 else Lenh()
+
+
+class Kim:
+    """KIM + PET CỨU: mình bị nhốt thì bấm Kim ngay hay chờ pet. Chung cho mọi não, không gửi phím.
+    
+        k = Kim()                                              # mỗi trận 1 cái (hoặc k.xoa())
+        e = k.nhip(now, nhot, ma_pet, ban_phe_dich, x, y, pet_hien, guc)      # mỗi nhịp, kể cả lúc không bị nhốt -> None | {"sau", "nho": "pet" | "kim" | "khac", "pet_da_cuu"} đúng nhịp vừa thoát
+        if k.bam_ngay(): <não bấm "needle" bằng bam.py / bang_v.py>; k.da_bam()
+    ma_pet = chuỗi mã pet đang mang (có "Pet051" = Thủy Long mới biết cứu); dich = [(x2, y2)] địch còn đánh được mình, KHÔNG kể nick cùng phe, đã gục, đang bị nhốt; pet_hien = bộ nhớ có hiệu ứng Pet trên người mình.
+    Đếm cả lúc Kim đã bấm mà chưa ăn: quá kim.thu_lai giây thì bam_ngay() lại đúng. Kim Plus không dùng được trong trận: không nhắc tới ở đây."""
+    def __init__(self, **doi): self.c = {**TS["kim"], **doi}; self.xoa()              # doi: não muốn khác số chung thì ghi đè ở đây, vd dich_kip=0.45
+
+    def xoa(self): self.tu = None; self.bam = None; self.pet = 0; self.ma = ""; self.gan = 9.0; self.now = 0.0; self.thay_pet = False
+
+    def con_pet(self): return self.pet < self.c["toi_da"] and any(m in self.ma for m in self.c["ma_cuu"])
+
+    def nhip(self, now, nhot, ma_pet="", dich=(), x=0.0, y=0.0, pet_hien=False, guc=False):
+        if guc: self.tu = self.bam = None; return None                     # chết trong bọt: không phải thoát, không ghi
+        self.now = now; self.ma = ma_pet or ""; self.gan = min(((abs(a - x) + abs(b - y)) / self.c["toc_dich"] for a, b in dich), default=9.0)
+        if nhot:
+            if self.tu is None: self.tu = now; self.bam = None; self.thay_pet = False
+            self.thay_pet |= bool(pet_hien); return None
+        if self.tu is None: return None
+        # hiệu ứng pet là bằng chứng chắc nhất; không thấy thì ai chưa bấm Kim mà thoát được là nhờ pet (nếu mang pet cứu)
+        nho = "pet" if self.con_pet() and (self.thay_pet or pet_hien or self.bam is None) else "kim" if self.bam is not None else "khac"
+        self.pet += nho == "pet"; e = {"sau": round(now - self.tu, 3), "nho": nho, "pet_da_cuu": self.pet}; self.tu = self.bam = None; return e
+
+    def bam_ngay(self):
+        """chỉ đúng khi đang bị nhốt. Pet còn lượt mà địch chưa chạm tới kịp thì chờ nó kim.cho giây"""
+        if self.tu is None or self.bam is not None and self.now - self.bam < self.c["thu_lai"]: return False
+        return self.bam is not None or not self.con_pet() or self.now - self.tu > self.c["cho"] or self.gan < self.c["dich_kip"]
+
+    def da_bam(self, now=None): self.bam = self.now if now is None else now

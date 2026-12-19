@@ -1,0 +1,28 @@
+{
+ "id": "tran_01",
+ "video": "Screen Recording 2026-12-19 at 11.49.27.mov",
+ "cd0": null,
+ "cd1": null,
+ "ov": 116.6,
+ "r0": 120.1,
+ "r1": 124.7,
+ "kq": "thang",
+ "ghi_chu": "thieu dau (video bat dau giua tran)",
+ "clip0": 0.0,
+ "clip1": 125.2,
+ "dong_ho": {
+  "a": -53.138,
+  "s": 1.0,
+  "sai": 0.142,
+  "n": 71,
+  "e_dau": 53,
+  "e_cuoi": 168,
+  "t_dau": 0.0,
+  "t_cuoi": 114.817
+ },
+ "t0": -53.14,
+ "toc_do": 0.9998,
+ "thieu_dau_s": 53.0,
+ "giay_ket": 169.74,
+ "giay_bang_kq": 173.24
+}

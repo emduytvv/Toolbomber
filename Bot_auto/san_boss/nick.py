@@ -141,7 +141,8 @@ class NhatHut(NhatVang):
     """5 s sau khi boss gục với pet hút vàng: đi theo đường quét 3 ô của nhat_hut.py. Chìa khoá (99, mở map thưởng) chưa thấy pet hút: nick gần hơn tới tận ô.
     Ô đích vẫn phải nằm trong danh sách ô an toàn kq.sach của não (bóng còn trên sàn sau khi boss gục)"""
     def __init__(self, nao, cfg, sk): self.nao = nao; self.hut = None; super().__init__(cfg, sk)
-    def xoa(self): super().xoa(); self.hut = None
+    vong = None
+    def xoa(self): super().xoa(); self.hut = self.vong = None
 
     def tui_cua_minh(self, *a, **k): return None if self.t_chet is not None else super().tui_cua_minh(*a, **k)
     def ung_vien(self, ban, kq, nen, now, goc, co_viec, tui):
@@ -159,9 +160,17 @@ class NhatHut(NhatVang):
         self.hut.di = {(c, r): tuple(x for x in ((c + 1, r), (c - 1, r), (c, r + 1), (c, r - 1)) if x in trong) for c, r in trong}
         d = self.hut.cho(o, {(x.c, x.r): GIA[x.ma] for x in ban.mau.do if x.ma in GIA}, max(1, con * san.v / 40), now, ob if ob in trong else None, chinh)
         i = d.index(o) if o in d else 0
-        for p in d[i + 1:i + 4]:
-            if p[1] * 15 + p[0] in kq.sach: return [(nen.get(p[1] * 15 + p[0], 0.0) + diem, "vang", p[1] * 15 + p[0], "quét vàng bằng pet hút", None)]
-        return []
+        ds = [(k, p) for k, p in enumerate(d[i + 1:i + 6], 1) if p[1] * 15 + p[0] in kq.sach]; ra = lambda p, chu: [(nen.get(p[1] * 15 + p[0], 0.0) + diem, "vang", p[1] * 15 + p[0], chu, None)]
+        gi = lambda p: self.hut.gia_duong([p], mon) - self.hut.gia_duong([o], mon) * 0.5; mon = {(x.c, x.r): GIA[x.ma] for x in ban.mau.do if x.ma in GIA}
+        if self.vong and self.vong != o and (q := self.vong[1] * 15 + self.vong[0]) in kq.sach and kq.sach[q] - now <= 1.2 and gi(self.vong) > 1: return ra(self.vong, "vòng qua chỗ khác hút vàng")      # đã chọn đi vòng thì đi cho tới, đổi đích mỗi nhịp là giật tại chỗ
+        self.vong = None
+        for k, p in ds:                                          # ô gần nhất trên đường mà tới được NGAY. Ô sắp có tia thì kq.sach = giờ tia tan: đưa làm đích là đứng đợi 2-3 s (125256, 130313), trong khi chạy ngang chỉ mất 0,2 s
+            if kq.sach[p[1] * 15 + p[0]] - now <= k * 40 / san.v + 0.3: return ra(p, "quét vàng bằng pet hút")
+        tot = (0.0, None)
+        for q, t in kq.sach.items():                             # đường định đi bị chặn: chỗ khác tới được ngay mà hút được nhiều
+            p = (q % 15, q // 15)
+            if p != o and t - now <= 1.2: g = gi(p) / (t - now + 0.3); tot = max(tot, (g, p), key=lambda z: z[0])
+        self.vong = tot[1]; return ra(tot[1], "vòng qua chỗ khác hút vàng") if tot[1] else ra(ds[0][1], "đợi tia tan") if ds else []
 
 
 class Nick:
@@ -332,6 +341,7 @@ class Nick:
         v.nao.co_pet = v.nao.danh and (self.pet() or "").startswith(THUY_LONG)
         if hasattr(v, "pet_phong"): v.pet_phong = self.pet() or ""      # não mới tự xét pet theo chuỗi này mỗi nhịp
         if (self.pet() or "").startswith(PET_HUT): v.nao.nv = NhatHut(v.nao, v.nao.nv.cfg, v.nao.nv.sk)
+        if hasattr(bang_v, "noi_vong") and hasattr(v, "bm"): bang_v.noi_vong(v, lambda: bool(v.nao.don.buoc or v.nao.cua.xa_minh))      # bảng V đang mở thì không đặt bóng hụt, không mở bảng lúc dở đòn
         return v      # không phải Thủy Long: không tính lượt pet cứu, bị nhốt là Kim ngay
 
     def _co_anh(self, anh, bat):

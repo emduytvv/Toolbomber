@@ -41,9 +41,20 @@ def tran(g, hat=0, dai=4.95):
             tc = tc or s["gio"]
             if s["gio"] > tc + 0.15: break
         for t in ds: cho_1(t, s)
-    s = copy.deepcopy(s); s["do"] = [tuple(d) for d in s["do"]]; p = {n["ten"]: [n["x"], n["y"], n["toc"] * 33.3] for n in s["nguoi"] if n["ten"] in ds}; vao = {}; vet = {t: [] for t in ds}; dao = 0; khoa = None if any(d[2] == 99 for d in s["do"]) else "-"; t0 = s["gio"]; luoi = s["luoi"] or ng.s["luoi"]; n0 = sum(d[2] in VANG for d in s["do"])
+    that = []; s0 = s                                         # bom + tia THẬT sau lúc gục (không phụ thuộc mình đi đâu)
+    while True:
+        m = ng.lay()
+        if m is None:
+            if ng.het: break
+            continue
+        if ng.s["man"] != 4 or ng.s["xong"] or ng.s["gio"] < s0["gio"]: break
+        that.append((ng.s["gio"], ng.s["bong"], ng.s["tia"]))
+    s = copy.deepcopy(s0); kt = 0; s["do"] = [tuple(d) for d in s["do"]]; p = {n["ten"]: [n["x"], n["y"], n["toc"] * 33.3] for n in s["nguoi"] if n["ten"] in ds}; vao = {}; vet = {t: [] for t in ds}; dao = 0; khoa = None if any(d[2] == 99 for d in s["do"]) else "-"; t0 = s["gio"]; luoi = s["luoi"] or ng.s["luoi"]; n0 = sum(d[2] in VANG for d in s["do"])
     while s["gio"] < tc + dai:
-        dt = 1 / 60; s["t"] += dt; s["gio"] += dt; s["tia"] = [(*z[:2], z[2] - dt, *z[3:]) for z in s["tia"] if z[2] > dt]; s["bong"] = [] if s["gio"] > t0 + 1 else s["bong"]; bong = {(z[1], z[2]) for z in s["bong"]}
+        dt = 1 / 60; s["t"] += dt; s["gio"] += dt; 
+        while kt + 1 < len(that) and that[kt + 1][0] <= s["gio"]: kt += 1
+        if that: s["bong"], s["tia"] = that[kt][1:]
+        bong = {(z[1], z[2]) for z in s["bong"]}
         q = {t: cho_1(t, s) for t in ds}
         for t in ds:
             n = next(n for n in s["nguoi"] if n["ten"] == t); h = q[t].huong

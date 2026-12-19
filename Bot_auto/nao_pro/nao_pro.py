@@ -13,7 +13,7 @@ from cua_pro import CuaPro
 from mon_danh import MonDanh
 from vong_noi import VongNoi
 from nap_mon import nap_mon
-di_dung = nap_mon("di_dung")[0]
+di_dung, _dn = nap_mon("di_dung", "don_no"); Kim = _dn.Kim
 from math import exp
 from duong import BEN, VEC, MAI, N, cs, o_, o_cua, tam_px, buoc_tu, phu_nho
 from giu_phim import toi_diem, huong_tru, chon_huong
@@ -104,9 +104,9 @@ class NaoPro(VongNoi, BoNao):
             self.tt = TinPro(ts); self.tt.tsp = tsp; self.cua = CuaPro(so, ts, tsp, self.tt); self.td = TinhDon(tsp); self.mon = MonDanh(self); self.cua.lay_mon = self._lay_mon; self.d_pha = {k: {**ts["diem"], **tsp["diem_" + k]} for k in ("farm", "danh")}; self.xoa()
 
     def xoa(self):
-        super().xoa(); self.bam = []; self.ck = di_dung.ChongKet(self.sk); self.kh = None; self.gia_goc = {}; self._tt = None; self.noi_dem = {}; self.t_ke = -9.0; self.het_nhay = -9.0; self.nhay = None; self.hut_nhay = 0; self.dem_bac = {}; self.vi_don = ""
+        super().xoa(); self.bam = []; self.ck = di_dung.ChongKet(self.sk); self.kim = Kim(dich_kip=self.tsp["pet"]["dich_kip"]); self.kh = None; self.gia_goc = {}; self._tt = None; self.noi_dem = {}; self.t_ke = -9.0; self.het_nhay = -9.0; self.nhay = None; self.hut_nhay = 0; self.dem_bac = {}; self.vi_don = ""
         if hasattr(self, "mon"): self.mon.xoa()
-        self.pha = "farm"; self.muon = 1.0; self.muon_ghi = (9.0, -9.0); self.t_muon = self.t_con = -9.0; self.so_con = 0.0; self.goc_cu = [0, 0, 0]; self.t_goc = [0.0, 0.0, 0.0]; self.thieu = {}; self.d_tron = self.d_pha["farm"] if hasattr(self, "d_pha") else self.d; self.nho = {}; self.hang = deque(); self.kieu_cu = ""; self.so_don = 0; self.t_cum = -9.0; self.n_cum = 0; self.dich_tt = {}; self.don_i0 = None; self.n_khoan = 0; self.t_khoan = -9.0; self.khoan_o = None; self.pet = 0; self.t_minh_nhot = None
+        self.pha = "farm"; self.muon = 1.0; self.muon_ghi = (9.0, -9.0); self.t_muon = self.t_con = -9.0; self.so_con = 0.0; self.goc_cu = [0, 0, 0]; self.t_goc = [0.0, 0.0, 0.0]; self.thieu = {}; self.d_tron = self.d_pha["farm"] if hasattr(self, "d_pha") else self.d; self.nho = {}; self.hang = deque(); self.kieu_cu = ""; self.so_don = 0; self.t_cum = -9.0; self.n_cum = 0; self.dich_tt = {}; self.don_i0 = None; self.n_khoan = 0; self.t_khoan = -9.0; self.khoan_o = None; self.t_minh_nhot = None
         self.hut_khoan = 0; self.o_do, self.tui = [], {}; self._it = {}; self.sat_dich = set(); self.muc_nho = {}; self.rinh = {}; self.luot = 0; self.hoan = False; self.theo_cham = {}; self.nham_cham = None; self.gian = []; self.bit = {}; self.can_thu = None; self.t_dung_san = -9.0; self.o_cum = []; self.cach = 0.15; self.nghi = 0.45; self.qua = 2
 
     def dat_do(self, o_do, tui): self.o_do, self.tui = list(o_do), tui
@@ -130,10 +130,10 @@ class NaoPro(VongNoi, BoNao):
         self.t_dau_nhip = time.perf_counter(); self.nhe, self.hoan = self.hoan, False; self.luot += 1; self.so_tinh = 0; self.bam = []; self.s_tho = s; self.sks = sks
         if any(k.loai == "tran_moi" for k in sks): self.xoa(); sks = [k for k in sks if k.loai != "tran_moi"]
         self.d = self.d_tron
-        if ban.trong_tran and ban.minh is not None and ban.minh.nhot and self.t_minh_nhot is None: self.t_minh_nhot = s["t"]
-        if ban.minh is not None and not ban.minh.nhot and self.t_minh_nhot is not None:
-            self.pet += self.t_kim_bam is None; self.sk("pro_thoat", sau=round(s["t"] - self.t_minh_nhot, 3), nho="pet" if self.t_kim_bam is None else "kim"); self.t_minh_nhot = None
-        if self.t_minh_nhot is None: self.t_kim_bam = None
+        if ban.minh is not None:                                             # bị nhốt: Kim hay chờ pet -> lớp chung ../mon/don_no.Kim
+            m = ban.minh; e = self.kim.nhip(s["t"], bool(ban.trong_tran and m.nhot), self.tsp["pet"]["ma"], [(n.x2, n.y2) for n in ban.may if n.song and not n.guc and not n.nhot], m.x, m.y, self.mo_bang, bool(m.guc))      # còn đang mở bảng V mà đã thoát = pet cứu, Kim chưa kịp ăn
+            if e: self.sk("pro_thoat", **e)
+            self.t_minh_nhot = self.kim.tu
         if s["t"] < self.het_nhay and self.q_cu is not None and ban.minh is not None and not ban.minh.nhot and not ban.minh.guc and not ban.xong and ban.trong_tran:      # đang bay bằng Lò xo
             self.q_cu = self.q_cu._replace(huong=self.nhay["h"], space=False, viec="nhay", ly_do="đang nhảy"); return self.q_cu
         if self.nhay and s["t"] >= self.het_nhay: self._xong_nhay(ban, s["t"])
@@ -216,13 +216,7 @@ class NaoPro(VongNoi, BoNao):
         """cua_pro gọi đầu mỗi nhịp, sau khi có trạng thái mình"""
         self._doc_da(); dinh, xa, ke = self.mon.doc(self.s_tho, now); self.cua.dat_mon(now, dinh, xa, ke)
 
-    t_da = -9.0; t_kim_bam = None
-    def kim_ngay(self, now, ban):
-        """mình bị nhốt: pet cứu trong 0,01-0,10 s nên chờ ~0,12 s rồi mới Kim; địch sắp chạm tới thì bấm luôn"""
-        c = self.tsp["pet"]; m = ban.minh
-        if self.t_minh_nhot is None or self.pet >= c["toi_da"] or now - self.t_minh_nhot > c["cho"]: return True
-        return any(n.song and not n.guc and not n.nhot and (abs(n.x2 - m.x) + abs(n.y2 - m.y)) / 333.0 < c["dich_kip"] for n in ban.may)
-
+    t_da = -9.0; t_minh_nhot = None
     def _dich(self):
         """trạng thái từng địch cho TinhDon + đếm số lần nó thoát nhốt"""
         now = self.now; tho = {n["id"]: n for n in self.s_tho["nguoi"]}; ds = []; self.gian = []
@@ -563,6 +557,11 @@ class NaoPro(VongNoi, BoNao):
             if i in kq.sach and self.bit:
                 z = self.bit.get((kq.i0, i))
                 if z and z[1] is not None and self.now - z[0] < 0.3: x += d["bit_loi"]
+            if viec not in ("cham", "noi", "khoan", "ra_kip", "dinh") and i in kq.sach and gan:      # dư mỏng cạnh máy: máy thả 1 quả vào lối ra là hết đường (lô 15:04: 4 / 6 lần hết đường kiểu này)
+                u = kq.du(i)
+                if u < self.tsp["mong"]["du"]:
+                    c, r = o_(kq.i0)
+                    if any(abs(a - c) + abs(b - r) <= 4 for a, b in gan): x += self.tsp["mong"]["tru"] * (1 - max(u, 0.0) / self.tsp["mong"]["du"])
             if self.gian and viec not in ("cham", "khoan", "ra_kip", "dinh"):
                 c, r = o_(i); x += d["gian_ra"] * max(max(0, 4 - abs(a - c) - abs(b - r)) for a, b in self.gian)
             if tot is None or x > tot[0]: tot = (x, viec, i, chu, dl)
@@ -642,6 +641,9 @@ class NaoPro(VongNoi, BoNao):
         if self.dang == ("nem", i0):
             h = self.mon.huong_nem(i0)
             if h is not None: return h
+        if self.dang == ("noi", i0) and self.kh and self.kh["o"] == i0:          # đợi trong ô nối: đứng lệch sẵn về phía lối ra
+            z = self.diem_cho_tha(i0)
+            if z: return toi_diem(v, self.ts, x, y, *z, giu)
         i, t, roi = duong[0]
         if i != i0: return chon_huong(self.ts, v, x, y, i, giu)
         if len(duong) == 1 or roi - t > 0.03: return huong_dung(self.ts, self.san, v, x, y, giu, self.da_bong)

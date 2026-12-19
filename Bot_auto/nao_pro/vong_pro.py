@@ -83,8 +83,8 @@ class VatPhamPro(VatPham):
         nao = self.nao; gio = ban.mau.gio; m = ban.minh
         if gio < 0.1 or qd.viec == "ngoai" or m is None: return None      # đang đếm ngược: game từ chối món, bảng V không mở
         if qd.viec == "nhot":
-            o = self._muon("needle", o_do, tui, now, 0.35) if nao.kim_ngay(now, ban) else None      # ô số -> phím; ô Ctrl đang là Kim -> Ctrl; không thì bảng V (BamMon). Quá 0,35 s chưa thoát: thử lại, xem _kim
-            if o: nao.t_kim_bam = now
+            o = self._muon("needle", o_do, tui, now, 0.3) if nao.kim.bam_ngay() else None      # ô số -> phím; ô Ctrl đang là Kim -> Ctrl; không thì bảng V (BamMon). Quá 0,35 s chưa thoát: thử lại, xem _kim
+            if o: nao.kim.da_bam(now)
             return o
         if gio < 4 and nao.tt.sam_tu is None and self.lan.get("ginseng", 0) < 4 and "ginseng" in o_do[:8]:
             o = self._muon("ginseng", o_do, tui, now, 0.35)

@@ -26,6 +26,7 @@ def chay(giay=60, hat=1, ke=False, luoi=None, toc_pt=18.0):
     v = VongPro(dk, None, "diễn tập", lambda ten, **k: sk.append((round(t - t0, 2), ten, k)))
     trong = [i for i in range(N) if luoi[i] == "0" and sum(luoi[j] == "0" for _, j in BEN[i]) >= 2]; gan = lambda o: min(trong, key=lambda i: abs(i % COT - o[0]) + abs(i // COT - o[1])); x, y = tam_px(gan((3, 3))); may = [dict(id=f"m{k}", x=float(tam_px(i)[0]), y=float(tam_px(i)[1]), h=rd.randrange(4)) for k, i in enumerate((gan((11, 3)), gan((11, 9)), gan((4, 9)), gan((9, 2))))]
     bong = []; tia = []; hen = []; dinh = set(); khien = 0.0; tui = {"radar": 6, "tshield": 1, "spring": 3, "shield": 2, "needle": 1, "dart": 3, "remote": 3, "pin": 3}; sid = 0; bst = 0; dem = Counter(); dinh_truoc = False; bay = []; hit_cu = -9; radar = t0; bay_den = None
+    wn = []; wc = []
     def no(ds, t):
         hang = list(ds); xong = []
         while hang:
@@ -35,7 +36,7 @@ def chay(giay=60, hat=1, ke=False, luoi=None, toc_pt=18.0):
             for j in phu: k = abs(j % COT - b["o"] % COT) + abs(j // COT - b["o"] // COT); tia.append((j, t + 0.033 * max(0, k - 1), t + 0.033 * max(0, k - 1) + 0.76))
             hang += [z for z in bong if z["o"] in phu]
         tuoi = [t - b["t"] for b in xong]
-        if xong and max(tuoi) >= 2.7 and not any(b["xa"] for b in xong): g = sum(x < 0.6 for x in tuoi); dem["goc"] += 1; dem["goc_bo_trong"] += len(xong) == 1; dem["goc_noi_sat"] += g > 0; dem["goc_keo2"] += g > 1      # cùng thước dem_noi.py
+        if xong and max(tuoi) >= 2.7 and not any(b["xa"] for b in xong): g = sum(x < 0.6 for x in tuoi); dem["goc"] += 1; dem["goc_bo_trong"] += len(xong) == 1; dem["goc_noi_sat"] += g > 0; dem["goc_keo2"] += g > 1; w = sorted(x for x in tuoi if x < 0.9); wn.extend(w); wc.extend(w[:1])      # cùng thước dem_noi.py
         return xong
     while t - t0 < giay:
         t += dt; gio = t - t0 + 5
@@ -105,7 +106,7 @@ def chay(giay=60, hat=1, ke=False, luoi=None, toc_pt=18.0):
         if ten == "pro_don": dem["qua_" + k["kieu"]] += 1; dem["noi_theo_ke"] += bool(k.get("ke"))
         elif ten.startswith("pro_") or ten == "MINH_DINH": dem[ten + (":" + k["kieu"] if ten == "pro_mon" else ":" + k["vi"] if "vi" in k else "")] += ten != "MINH_DINH"
     if ke: [print(*z) for z in sk if z[1] not in ("dat", "qd") and not (z[1] == "pro_don" and z[2]["kieu"] in ("mua", "farm"))]
-    ds = sorted(v.tinh); dem["p99_ms"] = round(ds[int(len(ds) * .99)] * 1e3, 1); return dem
+    ds = sorted(v.tinh); wn.sort(); wc.sort(); dem["w_tv"] = round(wn[len(wn) // 2], 2) if wn else 0; dem["w_cuoi"] = round(wc[len(wc) // 2], 2) if wc else 0; dem["cuoi_duoi_35_pt"] = 100 * sum(x <= 0.35 for x in wc) // max(len(wc), 1); dem["p99_ms"] = round(ds[int(len(ds) * .99)] * 1e3, 1); return dem
 
 
 def luoi_that(file, gio):

@@ -4,6 +4,11 @@
     dk = doi_lop(dk)                                      # DieuKhien thường -> DieuKhienV: đang mở bảng thì nuốt lệnh đi / Space / món (mũi tên lúc đó chạy con trỏ)
     bm = BamMon(dk, sk);  bm.bam(mon, o_do, ctrl) -> "so" | "ctrl" | "bang" | None;  bm.ban = BOT đang mở bảng;  bm.huy() = nguy, đóng ngay (không tính là món xịt)
     cb = CanhBang(dk, chup, sk, bm);  cb.nhip(now, huong_nhan, di_duoc) -> True đúng 1 nhịp sau khi vừa đóng bảng người dùng mở: não nhả rồi giữ lại phím hướng từ đầu
+    noi_vong(v, dang_don=...)                             # 1 DÒNG cuối __init__ của vòng chơi mỗi não (v có .nao .vp .dk .bm): lo hết 4 việc dưới đây
+      - bảng V đang mở thì nao._dat trả (0, False, "bang_v_mo"): KHÔNG ghi đã đặt, không cập nhật giờ gốc; đóng xong nhịp sau tự tính lại (19/12: 16/511 rồi 35/904 lệnh đặt của BLUEE mất Space)
+      - không mở bảng V khi vừa bấm Space / Đinh / Bóng điều khiển / Phi tiêu / Keo mà chưa hiện, hoặc khi dang_don() đúng (não báo: đang dở đòn, còn quả điều khiển chờ kích). Kim lúc bị nhốt thì luôn được
+      - Radar / Kính / Sâm bấm mà số trong túi không giảm: giãn dần 0,7 - 1,4 - 2,8 s (131100: 13 lần bấm Radar vô ích trong 4,2 s)
+      - Kính soi bấm qua bảng V vẫn mở được cửa nhận kết quả của vp.mon_thung
 Sự kiện chung: "bang_v" {mon, xong, huy, dai} mỗi lần BOT mở bảng; "bang_v_dong" {diem} khi đóng bảng NGƯỜI DÙNG mở.
 KHÔNG bấm Enter (bảng chưa mở thì Enter mở ô chat). V là phím bật / tắt: không bấm mù để đóng, phải nhìn ảnh chắc là bảng đang mở."""
 import os, sys, threading, time
@@ -17,12 +22,15 @@ V, CTRL = 9, 59
 
 class DieuKhienV(DieuKhien):
     """khoa: BOT đang mở bảng V; thu: đang nhả phím thử xem người dùng có bấm không. Cả 2 lúc đều nuốt lệnh đi + Space + món"""
-    khoa = thu = False
+    khoa = thu = False; t_space = -9.0; nuot_space = 0                     # nuot_space phải luôn = 0: lệnh đặt mà phím bị nuốt thì não ghi sai sổ
+    @property
+    def ban_v(self): return self.khoa or self.thu
     def huong(self, h, dao=False):
         if self.khoa or self.thu: self.giu = self.phim = None; return
         super().huong(h, dao)
     def space(self):
-        if not self.khoa and not self.thu: super().space()
+        if self.khoa or self.thu: self.nuot_space += 1; return False
+        self.t_space = time.perf_counter(); super().space(); return True
     def ctrl(self):
         if not self.khoa and not self.thu: self._nhap(CTRL, 0.045)
     def mon(self, o):
@@ -35,13 +43,19 @@ def doi_lop(dk):
     return dk
 
 
+CHO_HIEN = {"pin": 0.2, "remote": 0.45, "dart": 0.2, "glue": 0.2}; CHO_SPACE = 0.12      # s sau khi bấm mà chưa được mở bảng V: ĐK hiện sau ~0,1 s rồi còn phải chạy ra (131718 86,53: V mở 0,025 s sau khi thả ĐK, đứng chôn chân)
+GIAN = ("radar", "scanner", "ginseng"); LUI = (0.0, 0.7, 1.4, 2.8)      # món thụ động: lần bấm thứ n liền nhau không ăn thì đợi ngần này mới cho bấm nữa
+
+
 class BamMon:
-    def __init__(self, dk, sk=None): self.dk = doi_lop(dk); self.sk = sk or (lambda *a, **k: None); self.ban = False; self._huy = False; self.mon = None; self.gia = []; self.t = 0.0
+    dang_don = None                                                    # hàm não đưa vào: đang dở đòn / còn Bóng điều khiển chờ kích -> khoan mở bảng V
+    def __init__(self, dk, sk=None): self.t_mon = {}; self.hut = {}; self.tui = {}; self.huy_kinh = False; self.dk = doi_lop(dk); self.sk = sk or (lambda *a, **k: None); self.ban = False; self._huy = False; self.mon = None; self.gia = []; self.t = 0.0
 
     def bam(self, mon, o_do, ctrl=None):
         if self.ban or getattr(self.dk, "thu", False): return None
         c = cach_bam(mon, list(o_do), ctrl)
-        if c is None: return None
+        if c is None or not self.duoc_thu(mon) or c[0] == "bang" and mon != "needle" and not self.duoc_mo(): return None
+        self._nho(mon)
         if c[0] == "so": self.dk.mon(c[1]); return "so"
         if c[0] == "ctrl": self.dk.ctrl(); return "ctrl"
         if self.dk.p is None: self.gia.append(mon); return "bang"          # diễn tập / phát lại: không có đường gửi phím
@@ -49,6 +63,25 @@ class BamMon:
         threading.Thread(target=self._chay, args=(p, c[1]), daemon=True).start(); return "bang"
 
     def huy(self): self._huy = True
+
+    def duoc_mo(self):
+        """lúc này mở bảng V được không (chỉ xét chuyện đang dở tay; chỗ đứng có sạch không là việc của não)"""
+        now = time.perf_counter()
+        return not (self.ban or getattr(self.dk, "thu", False) or now - getattr(self.dk, "t_space", -9.0) < CHO_SPACE or any(now - self.t_mon.get(m, -9.0) < t for m, t in CHO_HIEN.items()) or self.dang_don is not None and self.dang_don())
+
+    def theo(self, tui):
+        """mỗi nhịp: túi vơi đi = món đã ăn"""
+        if not tui: return                                             # nhịp chưa đọc được túi
+        for m in list(self.hut):
+            if tui.get(m, 0) < self.hut[m][1]: del self.hut[m]
+        self.tui = tui
+
+    def duoc_thu(self, mon):
+        h = self.hut.get(mon); return h is None or time.perf_counter() - self.t_mon.get(mon, -9.0) >= LUI[min(h[0] - 1, len(LUI) - 1)]
+
+    def _nho(self, mon):
+        self.t_mon[mon] = time.perf_counter()
+        if mon in GIAN and mon in self.tui: self.hut[mon] = (self.hut.get(mon, (0,))[0] + 1, self.tui[mon])
 
     def _chay(self, p, phim):
         mo = xong = False; v, cho, mui, nghi, ct = GIO_BANG
@@ -62,7 +95,31 @@ class BamMon:
         finally:
             try:
                 if mo and not xong: p.bam(V, v)                            # nguy / lỗi giữa chừng: đóng bảng
+                if not xong: self.hut.pop(self.mon, None); self.t_mon.pop(self.mon, None); self.huy_kinh |= self.mon == "scanner"      # chưa bấm món: không phải hụt
             finally: self.sk("bang_v", mon=self.mon, xong=xong, huy=self._huy, dai=round(time.perf_counter() - self.t, 3)); self.dk.khoa = False; self.ban = False
+
+
+def noi_vong(v, dang_don=None):
+    """bọc ngoài 1 vòng chơi (VongBoss / VongPro): xem đầu file. Gọi nhiều lần cũng chỉ bọc 1 lần"""
+    if getattr(v, "_da_noi_v", False): v.bm.dang_don = dang_don or v.bm.dang_don; return v
+    v._da_noi_v = True; nao, vp, dk, bm = v.nao, v.vp, v.dk, v.bm; bm.dang_don = dang_don; dat0, vp0, xl0 = nao._dat, vp.nhip, v.xu_ly
+
+    def dat(*a, **k): return (0, False, "bang_v_mo") if getattr(dk, "ban_v", False) else dat0(*a, **k)
+
+    def vp_nhip(qd, ban, o_do, tui, now, soi=()):
+        n = vp.lan.get("scanner", 0); o = vp0(qd, ban, o_do, tui, now, soi)
+        if vp.lan.get("scanner", 0) > n and vp.t_soi is None: vp.soi_truoc, vp.t_soi = tuple(soi), now
+        return o
+
+    def xu_ly(s, *a, **k):
+        bm.theo(s.get("tui") or {})
+        if bm.huy_kinh: bm.huy_kinh = False; vp.t_soi = None             # mở bảng bị huỷ trước khi bấm Kính: lần sau bấm lại
+        if vp.t_soi is not None and "scanner" in bm.hut and s["t"] - vp.t_soi > 1.5: vp.t_soi = None      # bấm rồi mà túi không vơi: Kính chưa ăn, cho bấm lại
+        return xl0(s, *a, **k)
+    nao._dat, vp.nhip, v.xu_ly = dat, vp_nhip, xu_ly
+    for ten in ("yen_de_mo_bang", "yen_bang"):
+        if hasattr(nao, ten): setattr(nao, ten, (lambda goc: lambda: bm.duoc_mo() and goc())(getattr(nao, ten)))
+    return v
 
 
 class CanhBang:

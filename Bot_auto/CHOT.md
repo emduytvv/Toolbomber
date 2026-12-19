@@ -124,6 +124,8 @@ ngoặc), chỉ giữ TƯ DUY + LUẬT GAME, bỏ phần riêng của bot nhìn 
   đứng yên trong ô khi khiên còn che. Áp cho cả 2 não.
   **Đinh trước bom hay sau bom đều được, tuỳ tình huống, Claude tự phân tích cái nào hiệu quả** (người dùng ~13:05; thay thứ tự cứng khiên → Đinh → bom). Đinh lên ô
   đang có bom: nổ 6 / 9 lần (số 3 / 3 báo trước là thiếu mẫu; 3 ca hụt đều là bom vừa thả ≤ 0,04 s, đứng lệch tâm). Claude chọn: khiên → Đinh → bom là đòn CHÍNH; Đinh lên bom có sẵn chỉ khi gặp dịp.
+- **ĐINH KHÔNG ĐƯỢC ĂN DAME VÀO MÌNH** (người dùng 19/12/2026 ~15:05, nói cho HLM36): phải giẫm Đinh kiểu không dính, "đi 1/2 rồi giẫm ở góc, move nhanh là mình không bị dính" (người dùng nhớ, chưa chắc
+  100 %). Hiện code LUÔN bật khiên rồi đứng ăn tia. Cách mới "ĐINH LƯỚT": thả bom lên Đinh khi đang chạy ra, lúc nổ thân đã ở nửa ô / góc ô ngoài hộp trúng. Số đo + chỗ phải thử: `mon_chung.md`.
 - **CÁI NÀO ĐỒNG BỘ ĐƯỢC THÌ ĐỒNG BỘ HẾT, 2 não chỉ khác TƯ DUY** (người dùng 19/12/2026): không riêng món, cả nối bom, tính địch thoát, chống bị bịt, né, nhặt, farm.
   Gồm cả cách bấm bảng V / Ctrl và cách xếp ô (người dùng nhắc lại ~12:35). **CẤM CHÉP file giữa 2 não**: cần chung thì đặt ở `mon/` rồi cả 2 gọi.
 - **CÁCH DÙNG MÓN LÀ PHẦN CHUNG CỦA 2 NÃO** (người dùng 19/12/2026): kinh nghiệm dùng item phải đồng bộ, không train riêng; chỉ khác tư duy (boss: nhanh;

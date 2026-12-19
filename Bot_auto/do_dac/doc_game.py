@@ -196,6 +196,19 @@ class DocGame:
         b = self.doc_nhieu([(dau, n * 24)])[0] if n > 0 else b""
         return [self._chu(b, 24 * i) for i in range(len(b) // 24)]
 
+    ten_mon = None
+    def o_ctrl(self):
+        """tên món đang ở ô Ctrl | None. 0x7b5804: 2 số i32 = chỉ số vào bảng 39 tên món ở 0x7b5b18; dùng số thứ HAI, âm thì số thứ nhất (SO_DO.md mục H; chuyển từ nao_pro/vong_pro.py). CHỈ ĐỌC"""
+        if self.ten_mon is None:
+            q = self.doc_nhieu([(self.goc + 0x7b5b18, 39 * 8)])[0]
+            if not q: return None
+            t = []
+            for a in struct.unpack("<39Q", q): b = self.doc_nhieu([(a, 24)])[0] if a > 0x10000 else None; t.append(b.split(b"\0")[0].decode("ascii", "replace") if b else "?")
+            self.ten_mon = t
+        b = self.doc_nhieu([(self.goc + 0x7b5804, 8)])[0]
+        if not b: return None
+        x, y = struct.unpack("<2i", b); k = y if y >= 0 else x; return self.ten_mon[k] if 0 <= k < len(self.ten_mon) else None
+
     def khoi_tho(self):
         """(số tên, [byte thô 0x2c của từng khối]): i32 hàng, cột, kiểu hình ở +0, +4, +8 (chỉ số vào ten_khoi)"""
         a, b = self.doc_nhieu([(self.goc + TEN_KHOI, 16), (self.goc + KHOI, 16)]); dau, n = self._vec(b, 0, CO_KHOI, 400)

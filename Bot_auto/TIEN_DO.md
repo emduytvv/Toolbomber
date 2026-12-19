@@ -29,6 +29,7 @@ Luật người dùng chốt: [CHOT.md](CHOT.md) (mục 2 cách làm + review; m
 | **Codex: review HLM36 lô 3** (7 trận 130044 → 145019) | đề bài `tai_lieu/de_bai/codex_pro3.txt`, log `scratchpad/codex_pro3.log` | `tai_lieu/phan_tich/20261219_pro_lo3.md` → chuyển lỗi cho `a3e3…` |
 
 - Nối agent bằng SendMessage theo mã; mất thì giao agent mới đọc file này.
+- **Agent tư duy / viết code tạo MỚI: luôn `model: "fable"`, `effort: "high"`** (người dùng 19/12 ~15:15). 3 agent đang chạy tạo từ trước, giữ model cũ tới khi xong việc dở; việc mới thì mở agent mới.
 - **Codex hết usage** ("out of credits") thì script tự dừng → báo người dùng; Claude làm tiếp phân tích ở mức vừa phải. Người dùng báo đổi tài khoản → chạy lại (tự bỏ qua cặp đã có báo cáo):
   `cd tai_lieu/video_pro2`, rồi mỗi dòng 1 luồng chạy rời:
   `nohup ./codex_nhom.sh "36 08 20 34 38" "31 06 26 41 23" "16 24 01 12" > /dev/null 2>&1 &`
@@ -51,6 +52,7 @@ Lô xong → Codex review độc lập → chuyển lỗi cho agent → mới đ
 | `620f66c3` | 130044, 130312 | 3 | 1 / 2 | 0 |
 | `0ca4d951` | 131158 | 4 | 1 / 1 | 0 |
 | `cf952d71` (chốt mạng) | 132145 (thắng giây 120, nhanh nhất), 132359 | 3,5 | 1 / 2 | 2 |
+| `3a635f4c` (nối cực sát) | 150437 (hết giờ), 150751 (thắng giây 149) | 3 | 1 / 2 | 1 (khiên đỡ) |
 | `6e01ea43` (dừng kéo) | 144738 (thắng giây 146), 145019 (hết giờ, còn 1 máy) | 3,5 | 1 / 2 | 1 (khiên đỡ) |
 Bản cất ở `do_dac/ban_ghi/nao_dong_bang/pro_<mã>` (ngoài git).
 

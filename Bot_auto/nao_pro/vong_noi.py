@@ -14,6 +14,9 @@ from dich_pro import Don
 T_TRUOC = _nen.TS["vong"]["truoc"]
 
 
+def tt_dich(tt, td): return td.dich
+
+
 class VongNoi:
     kh = None; gia_goc = {}; t_goc_cuoi = -9.0
 
@@ -36,7 +39,7 @@ class VongNoi:
 
     def _diem_vong(self, tt, v):
         """điểm chưa tính xác suất: phủ thêm bao nhiêu ô địch hay trú, kéo mấy quả, phải đợi bao lâu"""
-        c = self.tsp["vong"]; n = bin(v.moi & self._gan).count("1"); return c["phu"] * min(bin(v.moi & self._cho).count("1"), 6) / 6 + c["o_dich"] * min(n, 10) / 10 + c["keo"] * (len(v.day) - 1) - c["doi"] * (v.gio[0] - tt.now)
+        c = self.tsp["vong"]; n = bin(v.moi & self._gan).count("1"); n = bin(v.cuoi & self._gan).count("1"); gan = sum(abs(e["x"] / 40 - .5 - v.ra[0] % COT) + abs(e["y"] / 40 - .5 - v.ra[0] // COT) <= 3 for e in tt_dich(tt, self.td)); return c["phu"] * min(bin(v.cuoi & self._cho).count("1"), 6) / 6 - c["it_cua"] * max(gan + 1 - v.so_ra, 0) + c["o_dich"] * min(n, 10) / 10 + c["keo"] * (len(v.day) - 1) - c["doi"] * (v.gio[0] - tt.now)
 
     def _gia_dich(self, i):
         """nhốt được máy đã hết kim thì gần như chắc có mạng; máy còn kim thì mới bào được 1 cái"""
@@ -66,18 +69,37 @@ class VongNoi:
                 if p < 0.03 and not v.moi & self._cho: continue               # PHẢI CÓ MỤC TIÊU: không phủ ai ở ô sạch thì giữ suất (84 / 142 quả nối sát của 4 trận đầu đánh theo vòng không phủ máy nào)
                 if tot is None or x > tot[0]: tot = (x, v, p)
             if not tot: self._bo_vong("khong_muc_tieu") if kh else None
-            else: x, v, p = tot; self.kh = {"no": v.no, "day": v.day, "gio": v.gio, "k": 0, "ra": v.ra, "o": v.day[0], "tha": v.gio[0], "cho": v.cho, "moi": v.moi, "buoc": buoc_tu(self.san, [v.day[0]], 10), "p": p, "x": x, "goc": v.goc, "tao": kh["tao"] if kh and abs(kh["no"] - v.no) < 0.09 else now}
+            else: x, v, p = tot; self.kh = {"no": v.no, "day": v.day, "gio": v.gio, "k": 0, "ra": v.ra, "o": v.day[0], "tha": v.gio[0], "cho": v.cho, "moi": v.moi, "cuoi": v.cuoi, "buoc": buoc_tu(self.san, [v.day[0]], 10), "p": p, "x": x, "goc": v.goc, "tao": kh["tao"] if kh and abs(kh["no"] - v.no) < 0.09 else now}
             return
         if self.luot % 3 != 1 or now - self.t_ke < c["nghi"] or not any(T_TRUOC[0] < b[3] - now < T_TRUOC[1] for b in self.td.bong): return
         self.t_ke = now; tt = self._tt_chung(suat); toi = self._toi(kq, now + 2.0); mep = 14 / self.san.v; da = {round(k, 1) for k, n in self.noi_dem.items() if n >= c["toi_da"]}
-        ds = [v for v in vong.tim(tt) if round(v.no, 1) not in da and toi.get(v.day[0], MAI) - mep <= v.gio[0] - c["du_toi"]]
+        ds = [v for v in vong.tim(tt, toi_da=c["keo_toi_da"]) if round(v.no, 1) not in da and toi.get(v.day[0], MAI) - mep <= v.gio[0] - c["du_toi"]]
         if not ds: self._bo_vong("het_vong") if kh else None; return
         self._cho_cham = (now, sorted(((self._diem_vong(tt, v) + (c["giu"] if kh and v.day == kh["day"] and abs(v.no - kh["no"]) < 0.09 else 0.0), v) for v in ds), key=lambda z: -z[0])[:c["xet"]])
+
+    def _bi_bit_cuoi(self, con):
+        """quả CUỐI (cực sát nên chỉ còn 1 lối dư là thường): có máy nào kịp tới / thả bom vào ô thoát trước khi mình qua không. Mình qua ô đó sau ~0,15 s"""
+        kq = self.cua.kq_thu
+        if not kq or not kq.sach: return True
+        j = max(kq.sach, key=kq.du); ra = [p[0] for p in kq.duong(j)][:3]; q = self.tsp["vong"]["toi_bit"]
+        return any(min(max(abs(e["x"] - (i % COT * 40 + 20)), abs(e["y"] - (i // COT * 40 + 20))) for i in ra) <= 20 + e["v"] * q for e in self.td.dich if e["mien"] < self.now + 9)
+
+    def _het_cua(self, x, y):
+        """số cửa ra khác nhau (ô bước đầu) sau khi thả <= số máy đang ở trong tầm bịt: 2 máy 2 cửa là kẹt (123313 giây 45,5; 124255 giây 65,0; 124610 giây 120,5: hết đường ngay sau quả 2-3)"""
+        kq = self.cua.kq_thu
+        if not kq or not kq.sach: return True
+        i0 = o_cua(x, y); cua = {kq.buoc_dau(j) for j in kq.sach if kq.du(j) >= 0.03} - {None, i0}; gan = sum(abs(e["x"] - x) + abs(e["y"] - y) <= self.tsp["vong"]["gan_bit"] for e in self.td.dich)
+        return gan > 0 and len(cua) <= gan
 
     def _bo_vong(self, vi):
         kh = self.kh; self.kh = None
         if kh: self.sk("pro_vong", gio=round(self.ban.mau.gio, 2), vi=vi, tha=kh["k"], du=len(kh["day"]), o=kh["o"], p=round(kh["p"], 2), x=round(kh["x"], 2), bac=self.vi_don if self.now - self.t_vi < 0.3 else "")
     t_vi = -9.0
+
+    def diem_cho_tha(self, i0):
+        """đang đứng trong ô nối: chỗ đứng trong ô = lệch sẵn về phía đi tiếp (ô nối kế, hoặc lối ra) để quãng chạy còn lại ngắn nhất; vẫn trong biên chắc ô"""
+        kh = self.kh; j = kh["day"][kh["k"] + 1] if kh["k"] + 1 < len(kh["day"]) else kh["ra"][0]; q = self.tsp["vong"]["lech_dung"]
+        return (i0 % COT * 40 + 20 + (j % COT - i0 % COT) * q, i0 // COT * 40 + 20 + (j // COT - i0 // COT) * q) if abs(j % COT - i0 % COT) + abs(j // COT - i0 // COT) == 1 else None
 
     def _sat_noi(self):
         """sắp tới giờ thả quả nối: đừng thả gì khác (Space vừa bấm là phải nghỉ 0,12 s, lỡ giờ nối), đừng quét việc khác"""
@@ -86,7 +108,11 @@ class VongNoi:
     def _uv_noi(self, kq, nen, ds):
         kh = self.kh
         if not kh: return
-        c = self.tsp["vong"]; now = self.now; d = self.d; i = kh["o"]; T = O_PX / self.san.v; nd = [v[0] for k, v in kq.moi_nut() if k >> 4 == i and v[0] < kh["tha"] + c["tre_nhat"] + 14 / self.san.v]      # thả được từ lúc qua mép ô ~5 px, không cần tới tâm
+        c = self.tsp["vong"]; now = self.now
+        if kh["k"] and self.cua.khien_con() < kh["no"] - now + 0.9:            # đang đứng trong vùng sắp nổ: mỗi nhịp xem còn dư bao nhiêu, mỏng hoặc quá giờ quả kế là RÚT, không cố quả nữa
+            du = max((kq.du(j) for j in kq.sach), default=0.0)                  # 132145 giây 77,8 và 132359 giây 84,7: cố chờ quả 3 thêm 0,1 s -> hết đường, dính
+            if du < c["du_rut"] or now > kh["tha"] + c["tre_cuoi"]: self._bo_vong("rut"); return
+        d = self.d; i = kh["o"]; T = O_PX / self.san.v; nd = [v[0] for k, v in kq.moi_nut() if k >> 4 == i and v[0] < kh["tha"] + c["tre_nhat"] + 14 / self.san.v]      # thả được từ lúc qua mép ô ~5 px, không cần tới tâm
         if nd:
             t = max(min(nd) - 14 / self.san.v, now); ranh = kh["tha"] - t                                # giây rảnh nếu chạy thẳng vào ngay bây giờ
             if kh["k"] or ranh <= c["vao_som"] or kh["tha"] - now < 0.15:
@@ -120,13 +146,19 @@ class VongNoi:
     def _dat_vong(self, x, y, h, i0, suat, n):
         """-> (n, Space?, lý do) hoặc None nếu chưa phải lúc"""
         kh = self.kh; c = self.tsp["vong"]; now = self.now
-        if not kh or i0 != kh["o"] or not kh["tha"] - c["som"] <= now <= kh["tha"] + c["tre_nhat"]: return None
+        if not kh or i0 != kh["o"] or not kh["tha"] - (c["som_cuoi"] if kh["k"] == len(kh["day"]) - 1 else c["som"]) <= now <= kh["tha"] + c["tre_nhat"]: return None
         no, goc, _, som = self.td.no_luc(i0, now, self.suc)
         if not goc or abs(no - kh["no"]) > 0.09: return None
         if self.bac_dat[0] == i0 and now - self.bac_dat[1] < 0.012: return n, False, self.bac_dat[2]
-        ok, vi, du = self.cua.duyet_don(x, y, h, suat)
+        ok, vi, du = self.cua.duyet_don(x, y, h, suat); cuoi = kh["k"] == len(kh["day"]) - 1
+        if ok and cuoi and du > c["du_sat"] and no - now - self.tsp["tre_hien"] > c["w_min"]: return n, False, "doi_sat"      # CỰC SÁT: còn dư thì đợi tiếp trong ô (người dùng 19/12), nhịp nào dư vừa đủ mới bấm
         if ok and not self._con_thoat(i0, self.tsp["thoat"]["vong"]): ok, vi = False, "ep_goc"
         if ok and self._bit_sau_tha(x, y): ok, vi = False, "bit_cua"
+        if ok and self.cua.khien_con() <= 0 and any(abs(e["x"] - x) + abs(e["y"] - y) < 36 for e in self.td.dich): ok, vi = False, "may_ke_sat"      # máy đứng ngay trên mình: 2 / 7 vòng kiểu này hết đường, cách >= 1 ô chỉ 0-5 %
+        if ok and kh["k"] and self.cua.khien_con() < no - now + 0.9:         # đã thả ít nhất 1 quả: kéo thêm chỉ khi còn dư thật và máy gần không bịt hết cửa được
+            if not cuoi and du < c["du_keo"]: ok, vi = False, "du_mong"
+            elif self._bi_bit_cuoi(no - now) if cuoi else self._het_cua(x, y): ok, vi = False, "may_bit_het_cua"
+            if not ok: self.vi_don = vi; self.t_vi = now; self._bo_vong("dung_keo"); return n, False, vi
         if not ok: self.bac_dat = (i0, now, vi); self.vi_don = vi; self.t_vi = now; self.dem_bac[vi] = self.dem_bac.get(vi, 0) + 1; return n, False, vi
         K = len(kh["day"]); d = Don(i0, now, no, no - now - self.tsp["tre_hien"], kh["p"], f"vong{K}", tuple(g[0] for g in goc), (), som)
         o = [o_cua(e["x"], e["y"]) for e in self.td.dich]; self.sk("pro_vong_tha", k=kh["k"] + 1, K=K, sach=sum(kh["moi"] >> i & 1 for i in o), dich=len(o), p=round(kh["p"], 2), w=round(d.w, 2), du=round(du, 3))      # sach: số máy đang ở ô SẠCH (ngoài vùng gốc) mà vòng này phủ tới
