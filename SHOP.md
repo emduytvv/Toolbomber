@@ -62,7 +62,7 @@ shop lọt xuống phòng ở dưới (ô số (387, 343) trùng ô trống hàn
 ```
 
 - Món theo kiểu treo: bot2000 = Bóng điều khiển, Đinh bẫy, Khiên tự động đôi, Khiên tự động, Khiên, Khiên Plus;
-  bot800 = Khoan, Lò xo, Đinh bẫy, Nhân sâm; darkhero = Kim Plus, Khiên Plus, Khiên, Khiên tự động đôi, Nhân sâm,
+  bot800 = Khoan, Lò xo, Đinh bẫy, Nhân sâm; darkhero = Kim, Khiên Plus, Khiên, Khiên tự động đôi, Nhân sâm,
   Đinh bẫy, Khiên tự động, Khiên đội, Radar, Bóng điều khiển (xếp theo trang shop). Vị trí lấy theo bảng dưới (`VI_TRI`); không thấy ở chỗ cũ thì dò cả trang
   01–04 (nhận ô bằng mẫu biểu tượng `X-173,Y-45` 36×36 **và** tên `X-117,Y-54` 135×14, ngưỡng 0,9). Mẫu ở
   `treo/mau/shop/` (`<mon>__anh.png`, `<mon>__ten.png`).
@@ -106,6 +106,18 @@ shop lọt xuống phòng ở dưới (ô số (387, 343) trùng ô trống hàn
 - **Gọi tự động:** BOT 2000 gọi `mua_do.chay` lúc bật (trong `bot2000.py`, trước `xep_do`); BOT 800 thì app chạy
   `treo/chuan_bi.py PID bot800` (mua + xếp ô) cho từng tab rồi mới phát macro. Mua hỏng vẫn đi tiếp, xếp đồ thấy thiếu
   món mới dừng.
+- **Lỗi đã biết (15/12/2026, chưa sửa: tool đang tạm dừng):** thiếu mẫu `treo/mau/shop/kim__anh.png` / `kim__ten.png`
+  (chưa từng chụp; git và zip chỉ có `kim_plus__*`). Khoảng 11:5x đổi Kim Plus → Kim thường, `"kim"` được thêm vào
+  `KIEU["darkhero"]` và `VI_TRI` (trang 1, hàng 5, cột trái, 24 v), mà mẫu shop chỉ chụp lúc 11:12–11:16. Dòng 50 tạo mẫu
+  cho mọi món trong `VI_TRI`, nên lúc import `cv2.imread` báo không đọc được và trả None. Mở shop thật thì văng
+  `AttributeError` với **mọi kiểu treo**: `ten_bang()` (mỗi lần mua) gọi `_mat_na_ten("kim")` (`None.min`); `mon_o()` gọi
+  `khop(a, None, …)` ở ô không khớp món nào đứng trước `kim` (Radar, Khiên đội, ô trống). Cách sửa: (a) chụp shop
+  trang 01 ở 800×632, cắt biểu tượng 36×36 ở (52, 495) và tên 135×14 ở (108, 486) (nút MUA (225, 540)), lưu
+  `kim__anh.png` / `kim__ten.png`; (b) trong lúc chờ: chỉ đưa vào `MAU_MON` món có mẫu, cảnh báo 1 lần.
+
+- **Mua riêng Radar, BLUEE, 18/12/2026 21:56 (game 3.0.1, cửa sổ 800×632):** 1 × 999, 25 vàng / cái, Radar 0 → 999, vàng 1.014.718 → 989.743
+  (−24.975). Dùng `Bot_auto/do_dac/mua_radar.py PID doc|thu|mua` (hàm của `mua_do.py`, tự bỏ món thiếu mẫu `kim` nên không văng; trước XÁC NHẬN
+  so bảng với ảnh đã duyệt). **Trang 04 dời xuống 1 hàng**: Radar giờ ở hàng 2 cột trái, MUA (225, 300); tool tự dò ra (trang 02, 03 có thể cũng dời).
 
 ## Hàng ở ĐẶC BIỆT → Vật phẩm (15/12/2026)
 
@@ -145,7 +157,7 @@ Kim 24 v (948) · **Lò xo** 18 v (4979).
 
 | Hàng | Cột trái | Cột phải |
 |---|---|---|
-| 1 | **Radar** 25 v (1178) | **Bóng điều khiển** 48 v (5268) |
+| 1 (18/12: thành hàng 2, hàng 1 là Keo dính + Khoan) | **Radar** 25 v (1178) | **Bóng điều khiển** 48 v (5268) |
 | 2 | Bóng tàng hình 100 v (759) | Bình oxy 15 v (1214) |
 | 3 | Nhím giả 10 v (2037) | Siêu nhím 10 v (2294) |
 | 4 | Slot mở rộng 9.000 v (4) (mở ô góc trong túi đồ? HLM36 chưa có, 16 ô góc khoá: TUI_DO.md) | Siêu chủ phòng (1 ngày) 648 v |

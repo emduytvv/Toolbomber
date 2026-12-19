@@ -4,10 +4,13 @@
     (app SacNuocTool, mục Tài khoản, nút Đăng nhập gọi lệnh này)
     .venv/bin/python treo/dang_nhap.py PID --thu         # chỉ nhận màn đang hiện, không bấm
     .venv/bin/python treo/dang_nhap.py moi TEN_NICK      # MỞ TAB MỚI rồi đăng nhập nick đó (nút Đăng nhập của app)
+    .venv/bin/python treo/dang_nhap.py debug ANH.png...  # chỉ nhìn ảnh tĩnh (800x632 hoặc 1200x932): màn + điểm mẫu
 
+Mã thoát: 0 xong, 1 hỏng (thử lại được), 2 hỏng vì sai tài khoản / mật khẩu / chưa xác minh email (không thử lại).
 Tài khoản ở `treo/tai_khoan.json` (chỉ trên máy này, quyền 600; KHÔNG ghi vào .md, KHÔNG in mật khẩu ra log):
     [{"ten": "nick1", "tai_khoan": "...", "mat_khau": "...", "kenh": 6}]
-Màn và toạ độ: SANH.md (cửa sổ 800×632). Gõ chữ bằng `key stream` (postToPid): chữ hoa = Shift + phím.
+Màn và toạ độ: SANH.md (đo ở cửa sổ 800×632). Cửa sổ 1200×932 (15/12/2026): Game.anh() thu ảnh về 800×632 (ve_800),
+Game.bam() nhân toạ độ 800 lên 1,5 như cap/phong.Tab. Gõ chữ bằng `key stream` (postToPid): chữ hoa = Shift + phím.
 """
 import sys, os, time, json, subprocess
 import cv2, numpy as np
@@ -17,11 +20,14 @@ sys.path.insert(0, os.path.expanduser("~/BomberTool/dylib"))
 import chuot
 
 D = os.path.dirname(os.path.abspath(__file__))
-MAU = {k: cv2.imread(f"{D}/mau/{k}.png") for k in ("dang_nhap", "chon_kenh", "sai_mk", "xac_minh_email")}
+# dang_nhap_1200: nút ĐĂNG NHẬP cắt từ ảnh cửa sổ 1200×932 đã thu về 800 (15/12/2026): game 1200 vẽ gói ảnh nét cao,
+# mẫu cũ (cắt ở 800) chỉ khớp 0,87–0,89 < ngưỡng 0,9. Cửa sổ 1200 thì lấy điểm cao hơn của 2 mẫu; cửa sổ 800 chỉ dùng mẫu cũ.
+MAU = {k: cv2.imread(f"{D}/mau/{k}.png") for k in ("dang_nhap", "dang_nhap_1200", "chon_kenh", "sai_mk", "xac_minh_email", "cap_nhat")}
 M._mau.update(np.load(os.path.expanduser("~/SacNuocAutoClick/tao_phong_mau.npz")))
 O_TK, O_MK, NUT_DN = (448, 457), (448, 482), (454, 559)
 # giữ phím / cách giữa 2 phím: game (cửa sổ nằm sau) đọc phím theo khung hình chậm, bấm nhanh là mất / gộp ký tự
 GIU, CACH = float(os.environ.get("GIU", "0.12")), float(os.environ.get("CACH", "0.15"))
+CHO_CHUOT = (1150, 60)  # chỗ đỗ con trỏ game sau mỗi cú bấm ở cửa sổ 1200 (toạ độ thật): trời / góc trên phải, không có nút
 KENH = {1: (512, 336), 2: (676, 336), 3: (512, 392), 4: (676, 392), 5: (512, 442), 6: (676, 442)}  # thẻ TỰ DO, trang 1
 
 # bàn phím Mac (US): ký tự -> (mã phím, cần Shift)
@@ -58,17 +64,42 @@ def ghi_trang_thai(tk, **kw):
         json.dump(d, open(TRANG_THAI + ".tmp", "w"), ensure_ascii=False, indent=1); os.replace(TRANG_THAI + ".tmp", TRANG_THAI)
 
 
+def ve_800(a):
+    """Chép nguyên từ ve_800 trong cap/phong.py (15/12/2026; sửa ở đó thì sửa cả đây). Không import phong vì nó kéo theo
+    man_hinh, mua_do, xep_do, ban_do và hàng chục mẫu ảnh: một file mẫu của tool khác hỏng là đăng nhập hỏng theo.
+    Ảnh cửa sổ 1200x932 -> 800x632: thanh tiêu đề 32 px giữ chiều cao, phần game thu 1,5 lần (INTER_AREA) rồi làm nét 0,6."""
+    t = cv2.resize(np.ascontiguousarray(a[:32]), (800, 32), interpolation=cv2.INTER_AREA)
+    b = cv2.resize(np.ascontiguousarray(a[32:]), (800, 600), interpolation=cv2.INTER_AREA)
+    b = cv2.addWeighted(b, 1.6, cv2.GaussianBlur(b, (0, 0), 1.0), -0.6, 0)
+    return np.vstack([t, b])
+
+
 class Game:
     def __init__(self, pid):
         self.pid = pid; self.wid = M.find_wid(pid); self.cmd = M.cmd_file(pid)
         if os.path.exists(f"/tmp/sacnuoc_autoclick_{pid}"): M.ONCE.add(self.cmd)
         self.ks = subprocess.Popen([os.path.expanduser("~/SacNuocAutoClick/key"), "stream"], stdin=subprocess.PIPE, text=True)
+        self.lon = False  # cửa sổ 1200x932: anh() thu về 800x632, bam() nhân toạ độ 800 lên 1,5 (như cap/phong.Tab)
+        self.co_di = chuot.co_di(pid)
+        if self.wid: self.anh()
 
     def anh(self):
+        """ảnh BGR 800x632 (cửa sổ 1200x932 thì thu về, xem ve_800); cỡ khác (thu nhỏ, đổi cỡ) -> None"""
         a = M.grab_raw(self.wid)
-        return a if a is not None and a.shape[:2] == (632, 800) else None
+        if a is None: return None
+        if a.shape[:2] == (932, 1200): self.lon = True; return ve_800(a)
+        if a.shape[:2] == (632, 800): self.lon = False; return a
+        return None
 
-    def bam(self, x, y): M.click(self.cmd, x, y)
+    def bam(self, x, y):
+        """(x, y) đo ở cửa sổ 800x632; cửa sổ 1200x932 thì đổi sang toạ độ thật (thanh tiêu đề 32 px không phóng)"""
+        if self.lon: x, y = round(x * 1.5), round(32 + (y - 32) * 1.5)
+        M.click(self.cmd, x, y)
+        if self.lon and self.co_di:
+            # cửa sổ 1200: con trỏ chuột của game (mũi tên xanh to, viền tối, đứng ở chỗ bấm cuối) đè lên 2 ô nhập ->
+            # co_chu tưởng ô có chữ, xoá ô trống bằng Backspace -> game "dựng lại ô nhận chữ" -> dylib gõ vào ô cũ đã
+            # bị huỷ -> game văng (thử thật 15/12/2026). Bấm xong (chờ dylib nhả chuột) thì dời con trỏ lên góc trời.
+            time.sleep(0.1); chuot.di(self.cmd, *CHO_CHUOT)
 
     def _w(self, c, d): self.ks.stdin.write(f"{self.pid} {c} {d}\n"); self.ks.stdin.flush()
 
@@ -79,9 +110,13 @@ class Game:
         time.sleep(CACH)
 
     def co_chu(self, y):
-        """Ô nhập ở dòng y (457 tài khoản / 482 mật khẩu) đang có chữ không: đếm điểm tối trong ô."""
+        """Ô nhập ở dòng y (457 tài khoản / 482 mật khẩu) đang có chữ không: đếm điểm tối trong ô.
+        Cửa sổ 1200 (đo 15/12/2026 trên ảnh thu về 800): con trỏ nhập nhấp nháy = 1 cột × 12–13 điểm, mỗi dấu "*" của ô
+        mật khẩu chỉ ~3 điểm, nên mật khẩu ngắn lúc con trỏ tắt có thể <= 15 điểm: thêm điều kiện >= 3 cột có điểm tối."""
         a = self.anh()
-        return a is not None and int((a[y - 7:y + 8, 404:492].max(axis=2) < 120).sum()) > 15
+        if a is None: return False
+        v = a[y - 7:y + 8, 404:492].max(axis=2) < 120
+        return int(v.sum()) > 15 or (self.lon and int(v.any(axis=0).sum()) >= 3)
 
     def go(self, text, y=None):
         """Đưa chữ vào ô đang chọn, nhanh như dán. Có dylib BomberTool thì đưa thẳng (bỏ qua bộ gõ Telex), không thì gõ phím.
@@ -115,14 +150,42 @@ class Game:
     def dong(self): self.ks.stdin.close(); self.ks.wait()
 
 
+def _khop(a, y0, y1, x0, x1, m): return float(cv2.matchTemplate(a[y0:y1, x0:x1], m, cv2.TM_CCOEFF_NORMED).max())
+
+
+def diem(a, lon=False):
+    """Điểm các mẫu nhận màn trên ảnh 800x632; lon = ảnh thu từ cửa sổ 1200x932. Ngưỡng: dang_nhap / chon_kenh > 0,9,
+    sai_mk / xac_minh_email > 0,8, sanh_lech < 10, sanh_tq > 0,9."""
+    d = {"dang_nhap": _khop(a, 535, 583, 390, 518, MAU["dang_nhap"]), "chon_kenh": _khop(a, 148, 198, 468, 572, MAU["chon_kenh"]),
+         "sai_mk": _khop(a, 550, 590, 270, 420, MAU["sai_mk"]), "xac_minh_email": _khop(a, 550, 590, 220, 440, MAU["xac_minh_email"]),
+         "cap_nhat": _khop(a, 205, 285, 280, 520, MAU["cap_nhat"]),
+         "sanh_lech": float(np.abs(a[101:125, 272:296].astype(np.int16) - M._mau["b0_0"]).mean())}
+    if lon:
+        d["dang_nhap_1200"] = _khop(a, 535, 583, 390, 518, MAU["dang_nhap_1200"])
+        # sảnh 1200: mẫu b0_0 (nút TẠO PHÒNG, cắt ở 800) lệch màu ~14 > 10 nhưng hình vẫn khớp: so tương quan, xê dịch ±2 px
+        # (ảnh sảnh 1200 thu về: 0,986; 1500 ảnh trận + màn đăng nhập / chọn kênh: <= 0,30)
+        d["sanh_tq"] = _khop(a, 99, 127, 270, 298, M._mau["b0_0"])
+    return d
+
+
+def nhan_anh(a, lon=False):
+    """dang_nhap / chon_kenh / sanh / None từ ảnh 800x632 (phòng chờ thì man() kiểm riêng)."""
+    d = diem(a, lon)
+    # hộp "Có bản mới 2.9.9" (16/12/2026): chặn hết màn dưới, chỉ có nút CẬP NHẬT, không đóng được -> nhận trước mọi màn
+    if d["cap_nhat"] > 0.8: return "cap_nhat"
+    if max(d["dang_nhap"], d.get("dang_nhap_1200", 0.0)) > 0.9: return "dang_nhap"
+    if d["chon_kenh"] > 0.9: return "chon_kenh"
+    if d["sanh_lech"] < 10 or d.get("sanh_tq", 0.0) > 0.9: return "sanh"
+    return None
+
+
 def man(g):
     """Màn đang hiện: dang_nhap / chon_kenh / sanh / phong / None."""
     a = g.anh()
     if a is None: return None
-    if float(cv2.matchTemplate(a[535:583, 390:518], MAU["dang_nhap"], cv2.TM_CCOEFF_NORMED).max()) > 0.9: return "dang_nhap"
-    if float(cv2.matchTemplate(a[148:198, 468:572], MAU["chon_kenh"], cv2.TM_CCOEFF_NORMED).max()) > 0.9: return "chon_kenh"
-    if float(np.abs(a[101:125, 272:296].astype(np.int16) - M._mau["b0_0"]).mean()) < 10: return "sanh"
-    b = M.grab(g.wid)
+    m = nhan_anh(a, g.lon)
+    if m: return m
+    b = M.grab(g.wid)  # macro.grab trả ảnh 1200x932 cho cả 2 cỡ cửa sổ, in_room đo ở 1200
     if b is not None and M.in_room(b): return "phong"
     return None
 
@@ -139,40 +202,72 @@ def cho_man(g, muon, gioi_han):
 LOI = [None]  # lý do hỏng gần nhất (hiện trong app)
 
 
+KHONG_THU_LAI = [False]   # True: hỏng vì sai tài khoản / mật khẩu / chưa xác minh email -> thử lại cũng vô ích (thoát mã 2)
+CHO_BAM_LAI = float(os.environ.get("CHO_DN", "7"))   # s chờ sau mỗi cú bấm ĐĂNG NHẬP; còn ở màn đăng nhập thì bấm lại (16/12/2026)
+SO_LAN_BAM = 3
+
+
+def dien_o(g, nick):
+    """Điền ô tài khoản + mật khẩu (chữ THƯỜNG: chữ hoa đưa thẳng vào ô thì máy chủ báo sai, thử 15/12/2026; gõ tay thì hoa / thường như nhau).
+    Tab vừa mở có lúc game chưa nhận cú bấm / chữ: nhìn lại từng ô, ô mật khẩu vẫn trống = chữ rơi nhầm ô (thấy 15/12/2026:
+    mật khẩu vào ô tài khoản) -> xoá cả hai, làm lại. True nếu cả 2 ô có chữ."""
+    for lan in range(3):
+        g.bam(*O_TK); time.sleep(0.1); g.go(nick["tai_khoan"].lower(), O_TK[1])
+        g.bam(*O_MK); time.sleep(0.15); g.go(nick["mat_khau"].lower(), O_MK[1])
+        if g.co_chu(O_TK[1]) and g.co_chu(O_MK[1]): return True
+        log(f"  ô chưa đúng (lần {lan + 1}) -> xoá, điền lại")
+        g.bam(*O_MK); time.sleep(0.1); g.xoa_o(34); g.bam(*O_TK); time.sleep(0.1); g.xoa_o(34); time.sleep(0.3)
+    return False
+
+
+def hop_cap_nhat():
+    """Game báo bản mới (vd 2.9.9) thì hiện hộp chặn hết, chỉ nút CẬP NHẬT (tải bản mới, cài đè, tự mở lại): Esc / bấm
+    ra ngoài / bấm Kênh đều không ăn. Tool KHÔNG tự bấm (đổi bản game có thể hỏng dylib, mẫu ảnh, toạ độ): dừng, thoát mã 2."""
+    log("game báo CÓ BẢN MỚI (hộp chỉ có nút CẬP NHẬT, chặn hết màn): tool không tự cập nhật -> người dùng quyết (xem LOI_HAY_GAP.md)")
+    LOI[0] = "game đòi cập nhật bản mới (hộp CẬP NHẬT)"; KHONG_THU_LAI[0] = True; return False
+
+
 def dang_nhap(g, nick):
     m = man(g)
     log(f"màn đang hiện: {m}")
+    if m == "cap_nhat": return hop_cap_nhat()
     if m == "dang_nhap":
-        # đưa CHỮ THƯỜNG: chữ hoa đưa thẳng vào ô thì máy chủ báo sai (thử 15/12/2026); gõ tay thì hoa / thường như nhau
         t0 = time.perf_counter()
-        for lan in range(3):
-            # tab vừa mở có lúc game chưa nhận cú bấm / chữ: nhìn lại từng ô, ô mật khẩu vẫn trống = chữ rơi nhầm ô
-            # (thấy 15/12/2026: mật khẩu vào ô tài khoản) -> xoá cả hai, làm lại
-            g.bam(*O_TK); time.sleep(0.1); g.go(nick["tai_khoan"].lower(), O_TK[1])
-            g.bam(*O_MK); time.sleep(0.15); g.go(nick["mat_khau"].lower(), O_MK[1])
-            if g.co_chu(O_TK[1]) and g.co_chu(O_MK[1]): break
-            log(f"  ô chưa đúng (lần {lan + 1}) -> xoá, điền lại")
-            g.bam(*O_MK); time.sleep(0.1); g.xoa_o(34); g.bam(*O_TK); time.sleep(0.1); g.xoa_o(34); time.sleep(0.3)
-        else:
+        if not dien_o(g, nick):
             log("điền không được ô tài khoản / mật khẩu"); LOI[0] = "không điền được ô (thử lại)"; return False
         log(f"điền xong sau {time.perf_counter() - t0:.1f}s")
-        g.bam(*NUT_DN); log(f"đã gõ tài khoản '{nick['ten']}' + mật khẩu, bấm ĐĂNG NHẬP")
-        end = time.perf_counter() + 20; m = None
-        while time.perf_counter() < end:
+        g.bam(*NUT_DN); log(f"đã gõ tài khoản '{nick['ten']}' + mật khẩu, bấm ĐĂNG NHẬP (1/{SO_LAN_BAM})")
+        # 16/12/2026 01:40: bấm ĐĂNG NHẬP mà 20 s vẫn ở màn đăng nhập (ô đã điền đủ; cú bấm bị nuốt?), chạy lại thì vào ngay ->
+        # sau CHO_BAM_LAI s còn ở màn đăng nhập thì bấm lại (điền lại nếu ô trống), tối đa SO_LAN_BAM lần. Sai mật khẩu / email: dừng ngay.
+        t_bam = time.perf_counter(); so_bam = 1; m = None; t_dau = t_bam
+        while True:
+            now = time.perf_counter()
             a = g.anh()
-            if a is not None and float(cv2.matchTemplate(a[550:590, 270:420], MAU["sai_mk"], cv2.TM_CCOEFF_NORMED).max()) > 0.8:
+            d = diem(a, g.lon) if a is not None else {}
+            if d.get("sai_mk", 0.0) > 0.8:
                 log("game báo: Sai tên đăng nhập hoặc mật khẩu -> kiểm lại tài khoản / mật khẩu trong app (game không phân biệt hoa / thường)")
-                LOI[0] = "sai tài khoản / mật khẩu"; return False
-            if a is not None and float(cv2.matchTemplate(a[550:590, 220:440], MAU["xac_minh_email"], cv2.TM_CCOEFF_NORMED).max()) > 0.8:
+                LOI[0] = "sai tài khoản / mật khẩu"; KHONG_THU_LAI[0] = True; return False
+            if d.get("xac_minh_email", 0.0) > 0.8:
                 log("game báo: Hãy xác minh email tại id.boomviet.com để chơi tiếp -> nick này phải xác minh email trước")
-                LOI[0] = "chưa xác minh email (id.boomviet.com)"; return False
+                LOI[0] = "chưa xác minh email (id.boomviet.com)"; KHONG_THU_LAI[0] = True; return False
             m = man(g)
+            if m == "cap_nhat": return hop_cap_nhat()
             if m in ("chon_kenh", "sanh", "phong"): break
+            if m == "dang_nhap" and now - t_bam > CHO_BAM_LAI:
+                if so_bam >= SO_LAN_BAM: break
+                if not (g.co_chu(O_TK[1]) and g.co_chu(O_MK[1])):
+                    log("  ô trống (game xoá sau lần bấm hỏng) -> điền lại")
+                    if not dien_o(g, nick): LOI[0] = "không điền được ô (thử lại)"; return False
+                so_bam += 1; t_bam = time.perf_counter()
+                log(f"vẫn ở màn đăng nhập sau {now - t_dau:.0f} s -> bấm lại ĐĂNG NHẬP ({so_bam}/{SO_LAN_BAM})"); g.bam(*NUT_DN)
+            elif m != "dang_nhap" and now - t_bam > 25: break   # màn lạ / đang tải quá lâu
             time.sleep(0.15)
-        if m not in ("chon_kenh", "sanh", "phong"): log(f"đăng nhập chưa xong sau 20 s (màn: {m}; mạng?)"); return False
+        if m not in ("chon_kenh", "sanh", "phong"):
+            log(f"đăng nhập chưa xong sau {time.perf_counter() - t_dau:.0f} s, đã bấm {so_bam} lần (màn: {m}; mạng?)"); LOI[0] = "đăng nhập chưa xong (mạng / game không nhận)"; return False
     if m == "chon_kenh":
         k = nick.get("kenh", 6); g.bam(*KENH[k]); log(f"bấm Kênh {k}")
-        m = cho_man(g, ("sanh", "phong"), 10)
+        m = cho_man(g, ("sanh", "phong", "cap_nhat"), 10)
+        if m == "cap_nhat": return hop_cap_nhat()
     log(f"xong: {m}")
     return m in ("sanh", "phong")
 
@@ -205,7 +300,7 @@ def mo_tab_moi():
     while time.perf_counter() < end:
         try:
             g = Game(pid); m = man(g); g.dong()
-            if m in ("dang_nhap", "chon_kenh", "sanh"):
+            if m in ("dang_nhap", "chon_kenh", "sanh", "cap_nhat"):
                 log(f"tab mới PID {pid}: {m}"); time.sleep(1.0)  # vừa hiện màn: game còn bận, chờ thêm cho chắc
                 return pid
         except Exception: pass
@@ -223,7 +318,19 @@ def chon_tab(pids):
     return None
 
 
+def in_diem(a, lon):
+    return " ".join(f"{k} {v:.3f}" for k, v in diem(a, lon).items())
+
+
 if __name__ == "__main__":
+    if sys.argv[1] == "debug":  # chỉ nhìn ảnh tĩnh, không bấm, không mở game
+        for f in sys.argv[2:]:
+            a = cv2.imread(f)
+            if a is None or a.shape[:2] not in ((932, 1200), (632, 800)): print(f, "| không đọc được / cỡ lạ"); continue
+            lon = a.shape[:2] == (932, 1200); b = ve_800(a) if lon else a
+            m = nhan_anh(b, lon) or ("phong" if lon and M.in_room(a) else None)
+            print(os.path.basename(f), f"| {a.shape[1]}x{a.shape[0]} | màn {m} |", in_diem(b, lon))
+        sys.exit(0)
     TK = sys.argv[2] if len(sys.argv) > 2 and not sys.argv[2].startswith("--") else None
     if sys.argv[1] == "moi":  # mở tab mới cho nick này
         if TK: ghi_trang_thai(TK, trang_thai="dang_dang_nhap", pid=None)
@@ -247,7 +354,11 @@ if __name__ == "__main__":
         sys.exit(1)
     _g = Game(pid)
     try:
-        if "--thu" in sys.argv: log(f"màn đang hiện: {man(_g)}"); sys.exit(0)
+        if "--thu" in sys.argv:
+            log(f"màn đang hiện: {man(_g)} (cửa sổ {'1200x932, thu về 800' if _g.lon else '800x632'})")
+            a = _g.anh()
+            if a is not None: log("điểm:", in_diem(a, _g.lon))
+            sys.exit(0)
         ds = json.load(open(f"{D}/tai_khoan.json"))
         nick = next((n for n in ds if sys.argv[2] in (n.get("ten"), n.get("tai_khoan"))), None)
         if nick is None: log("không thấy nick này trong tai_khoan.json"); sys.exit(1)
@@ -255,6 +366,6 @@ if __name__ == "__main__":
         ghi_trang_thai(nick["tai_khoan"], trang_thai="dang_dang_nhap", pid=pid)
         ok = dang_nhap(_g, nick)
         ghi_trang_thai(nick["tai_khoan"], pid=pid, **({"trang_thai": "da_dang_nhap"} if ok else {"trang_thai": "loi", "loi": LOI[0] or "đăng nhập không xong"}))
-        sys.exit(0 if ok else 1)
+        sys.exit(0 if ok else (2 if KHONG_THU_LAI[0] else 1))   # 2 = sai mật khẩu / chưa xác minh email: gọi lại cũng vô ích
     finally:
         _g.dong()

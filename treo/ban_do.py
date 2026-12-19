@@ -13,6 +13,7 @@ sys.path.insert(0, os.path.expanduser("~/SacNuocAutoClick"))
 import macro as M
 sys.path.insert(0, os.path.expanduser("~/BomberTool/dylib"))
 import chuot  # chuột phải (đá máy)
+import cua_so    # chụp / bấm ở cả cửa sổ 800x632 và 1200x932 (15/12/2026): ảnh thu về 800, toạ độ nhân 1,5
 
 D = os.path.dirname(os.path.abspath(__file__))
 B2K = os.path.join(os.path.dirname(D), "bot2000")
@@ -28,11 +29,13 @@ LV_CK = cv2.imread(f"{B2K}/mau_level_cuc_kho.png")  # biểu tượng LEVEL Cự
 def log(*a): print(time.strftime("%H:%M:%S"), "[bản đồ]", *a, flush=True)
 
 
-def khop(a, key, pts, th=10):
-    """Vùng 24×24 quanh từng điểm khớp mẫu key_<j> của tao_phong_mau.npz (mẫu của macro.py)."""
+LON = False  # BanDo.anh() đặt: ảnh vừa chụp thu từ cửa sổ 1200x932 (mỗi tiến trình 1 tab; các hàm bên dưới chỉ nhận ảnh). Chưa thử ở 1200
+
+
+def khop(a, key, pts, th=10, lon=None):
+    """Vùng 24×24 quanh từng điểm khớp mẫu key_<j> của tao_phong_mau.npz (mẫu của macro.py); ảnh nguồn 1200: thêm tương quan."""
     if a is None or a.shape[:2] != (632, 800): return False
-    return all(float(np.abs(a[y - 12:y + 12, x - 12:x + 12].astype(np.int16) - M._mau[f"{key}_{j}"]).mean()) < th
-               for j, (x, y) in enumerate(pts))
+    return cua_so.khop_diem(a, M._mau, key, pts, LON if lon is None else lon, th)
 
 
 def tim_chu(a, Ts, th=0.9):
@@ -45,7 +48,7 @@ def tim_chu(a, Ts, th=0.9):
     return None
 
 
-def bang_mo(a): return khop(a, "b5", M.REMAKE[5][2][:1])          # tiêu đề CHỌN BẢN ĐỒ
+def bang_mo(a, lon=None): return khop(a, "b5", M.REMAKE[5][2][:1], lon=lon)        # tiêu đề CHỌN BẢN ĐỒ
 def dl2_dung_cho(a): return khop(a, "b6", M.REMAKE[6][2])         # cuộn cuối, chỉ nhóm Đấu loại mở (như macro cần)
 def dl2_sang(a): return khop(a, "b7", M.REMAKE[7][2])             # dòng Đấu loại 2 đang chọn
 def dl_thu(a): return khop(a, "dl", M.DL_PTS, 4)                  # nhóm Đấu loại đang thu (đã cuộn cuối)
@@ -60,9 +63,12 @@ class BanDo:
         self.pid = pid; self.wid = M.find_wid(pid); self.cmd = M.cmd_file(pid)
         if not self.wid or not self.cmd: raise RuntimeError("không thấy cửa sổ game / game mở ngoài tool")
         if os.path.exists(f"/tmp/sacnuoc_autoclick_{pid}"): M.ONCE.add(self.cmd)
+        self.cs = cua_so.CuaSo(self.wid, self.cmd, M.click, pid)
 
-    def anh(self): return M.grab_raw(self.wid)
-    def bam(self, x, y): M.click(self.cmd, x, y)
+    def anh(self):
+        global LON
+        a = self.cs.chup(); LON = self.cs.lon; return a
+    def bam(self, x, y): self.cs.bam(x, y)
     def o_phong(self):
         r = M.grab(self.wid); return r is not None and M.in_room(r)
 
@@ -107,7 +113,7 @@ class BanDo:
         """Chuột phải ô máy -> "Đá người chơi" (+64 px) -> ĐỒNG Ý (340, 427). Cần dylib BomberTool (chuột phải)."""
         if not chuot.co_phai(self.pid): raise RuntimeError("dylib không bấm chuột phải được (mở game bằng dylib/mo_game.sh)")
         for x in xs:
-            chuot.phai(self.cmd, x, 318); time.sleep(0.3); self.bam(x + 64, 318)
+            self.cs.phai(x, 318); time.sleep(0.3); self.bam(x + 64, 318)
             if self.cho(lambda a: khop(a, "dy", M.CONFIRM_PTS), 2) is not None: time.sleep(0.05); self.bam(*M.CONFIRM_XY)
             time.sleep(0.6)
         con = o_co_may(self.anh())
@@ -156,7 +162,8 @@ def chon_dau_loai2(pid):
 
 
 def debug(f):
-    a = cv2.imread(f)
+    global LON
+    a, lon = cua_so.sang_800(cv2.imread(f)); LON = bool(lon)
     print("phòng: ô có máy", o_co_may(a), "| máy đầu Cực khó:", cuc_kho(a))
     print("bảng mở:", bang_mo(a), "| Sự kiện mở:", sk_mo(a), "| Đấu loại thu:", dl_thu(a),
           "| Đấu loại 2 đúng chỗ macro:", dl2_dung_cho(a), "| Đấu loại 2 sáng:", dl2_sang(a))

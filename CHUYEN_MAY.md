@@ -12,7 +12,7 @@ chmod 600 ~/BomberTool/treo/tai_khoan.json
 ```
 | Thư mục | Ghi chú |
 |---|---|
-| `~/BomberTool` | tool mới. Có **`treo/tai_khoan.json` (mật khẩu nick)** – người dùng chọn gửi nguyên tool; đừng chia sẻ file zip. Có ảnh ghi `darkhero/ghi` (~1 GB, 30 trận 15/12) |
+| `~/BomberTool` | tool mới. Có **`treo/tai_khoan.json` (mật khẩu nick)** – người dùng chọn gửi nguyên tool; đừng chia sẻ file zip. Có ảnh ghi `train/du_lieu/ghi` (~2 GB, 16 trận / 32 nick-trận 15/12) |
 | `~/SacNuocAutoClick` | tool cũ: BomberTool vẫn dùng `key`, `macro.py`, `tao_phong_mau.npz`, app SacNuocTool. **Phải đúng tên và chỗ này** (đường dẫn ghi cứng) |
 
 Không có trong zip: `.venv` cả 2 thư mục (tạo lại: SETUP.md mục 2.4); `bot2000/log` (18 GB, bỏ lại). Mỗi thư mục có sẵn
@@ -25,49 +25,40 @@ Trí nhớ nằm ngoài thư mục tool, đã chép vào `claude_nho/`. Trên m�
 D=~/.claude/projects/$(echo "$HOME/BomberTool" | tr '/' '-')/memory
 mkdir -p "$D" && cp ~/BomberTool/claude_nho/*.md "$D/"
 ```
-Lịch sử chat KHÔNG theo sang: mọi tiến độ đã ghi trong `darkhero/qua_trinh/` và các file .md.
+Lịch sử chat KHÔNG theo sang: mọi tiến độ đã ghi trong `train/DANG_LAM.md`, `train/tai_lieu/nhat_ky/` và các file .md.
 
 ## 3. Ảnh ghi trận
 
-Có sẵn trong zip (`darkhero/ghi/`, 9.939 ảnh). Cần cho: `phat_lai.py`, `cham_diem.py` (bảng điểm cũ), `do_co_che.py`,
-`kiem_tra/kiem_thoi_gian.py`. Bộ 20 ảnh có đáp án: `darkhero/kiem_tra/anh`.
+**Từ 16/12/2026: dữ liệu trận (`train/du_lieu/ghi`, `nd_bong`, `cache_mon`) nằm ở ổ ngoài Samsung T5 (`/Volumes/Samsung_T5/BomberTool/du_lieu/`, trên máy là symlink); cắm ổ trước khi chạy tool / phân tích, không nằm trong zip.** (GHI_CHU.md mục "Lưu ảnh")
+
+Có sẵn trong zip (`train/du_lieu/ghi/`, ~14.800 file ảnh). Cần cho: `cong_cu/phat_lai.py`, `cong_cu/cham_diem.py` (bảng điểm cũ),
+`cong_cu/do_co_che.py`, `kiem_tra/kiem_thoi_gian.py`. Bộ ảnh có đáp án: `train/kiem_tra/anh`.
 
 ## 4. Kiểm máy mới chạy đúng (không cần game)
 
 ```
-cd ~/BomberTool/darkhero && PY=~/SacNuocAutoClick/.venv/bin/python
-$PY kiem_tra/kiem.py          # phải ra "=" ở mọi dòng so mốc (bóng 52/1/2, nước 165/2/1, mình 20/0/0 ...)
-$PY cham_diem.py              # (nếu đã giải nén ảnh ghi) viết lại BANG_DIEM.md
+cd ~/BomberTool/train && PY=~/SacNuocAutoClick/.venv/bin/python
+$PY kiem_tra/kiem.py          # bảng đúng / thừa / sót không được TỆ ĐI so mốc (xem GHI_CHU.md); OpenCV báo WARN thiếu 11 mẫu vp_* / so_* là bình thường
+$PY cong_cu/cham_diem.py      # (nếu đã giải nén ảnh ghi) viết lại tai_lieu/BANG_DIEM.md
 ```
 
-## 5. Đang train tới đâu (15/12/2026 chiều)
+## 5. Đang train tới đâu
 
-- Mục tiêu lâu dài: bot **đánh người (PvP)**; tập từng kỹ năng: **NÉ** (đang làm) → NHẶT ĐỒ (giày, bom, nước; tránh đồ
-  bất lợi) → GÂY DAME → … rồi mới đánh Dark Hero / người.
-- Code né: `darkhero/` (xem [darkhero/GHI_CHU.md](darkhero/GHI_CHU.md) – bảng file + quy trình kiểm sau mỗi lần sửa).
-  Bản hiện tại `PHIEN_BAN = "nhin2"` (nhìn bóng / nước mới + `BUOC` 0,5 s): **CHƯA chạy trận thật nào**.
-- Số đo game: [CO_CHE.md](CO_CHE.md). Nhật ký chi tiết + việc còn lại: `darkhero/qua_trinh/20261215_sang.md` (đọc mục
-  cuối "Chiều 15/12 – đã làm").
+**Đọc [train/DANG_LAM.md](train/DANG_LAM.md)**: bản hiện tại, điểm các bản, việc tiếp, lệnh chạy + PID, nhịp mỗi trận (file đó là nguồn
+duy nhất, được cập nhật sau mỗi trận; không chép trạng thái vào đây). Sổ tay kỹ thuật: [train/GHI_CHU.md](train/GHI_CHU.md).
+Mục tiêu lâu dài: bot **đánh người (PvP)**; tập từng kỹ năng: **NÉ** (đang làm) → NHẶT ĐỒ → GÂY DAME → Dark Hero / người.
+Số đo game: [CO_CHE.md](CO_CHE.md).
 
-## 6. Train tiếp – từng bước
+## 6. Train tiếp trên máy mới – chỉ phần riêng của máy mới
 
 1. Mở 2 tab game (`dylib/mo_game.sh`), đăng nhập **BLUEE** (nhân vật MxD) và **HLM36** (xHyo). Cả 2: chỉ đội **mũ đỏ
-   Mũ Bóng Chày** + nhân vật cơ bản (người dùng đã tháo hết đồ khác); ô vật phẩm bộ "darkhero" (ô 4 = **Kim thường**).
-2. Lấy PID mới: `ps -axo pid,comm | grep SacNuocOnline`; sửa `TEN_PID` cuối `darkhero/dh.py` (đang là
-   `{17848: "bluee", 63626: "hlm36"}` của máy cũ).
-3. Người dùng dựng phòng **Đấu trường** bằng HLM36 làm chủ: map **Thuyền chiến 15**, thêm 4 máy **Siêu khó** (ô dưới
-   (75|181|287|395, 318); LEVEL lên 2 lần ở (x+32, 307)). BLUEE ở sảnh (tool tự mời qua bảng TIN NHẮN – mẫu tên bạn
-   `darkhero/mau/ten_ban_*.png` cắt trên máy cũ; nếu mời hỏng: cắt lại mẫu trên máy mới).
-4. Hỏi người dùng rồi mới chạy (nền):
-   `cd ~/SacNuocAutoClick && .venv/bin/python ~/BomberTool/darkhero/dh.py tap <PID_HLM36> <PID_BLUEE> --mot`
-   (chủ phòng đứng trước). Hết trận nick khách ra sảnh, tool dừng.
-5. Sau MỖI trận (nhịp người dùng chốt): `cham_diem.py` → 2 agent phân tích (mỗi agent 1 nick, chỉ đọc, ghi
-   `darkhero/phan_tich/<nick>.md`) → sửa code → `kiem_tra/kiem.py` không TỆ ĐI → đổi `PHIEN_BAN` → trận tiếp.
+   Mũ Bóng Chày** + nhân vật cơ bản; ô vật phẩm bộ "darkhero" (ô 4 = **Kim thường**).
+2. Lấy PID mới: `ps -axo pid,comm | grep SacNuocOnline`; sửa `TEN_PID` trong `train/chay.py` và mục 4 của `train/DANG_LAM.md`.
+3. Mẫu tên bạn để mời qua TIN NHẮN (`train/mau/ten_ban_*.png`, `*__1200.png`) cắt trên máy cũ; nếu mời hỏng: cắt lại mẫu trên máy mới.
+4. Hỏi người dùng rồi mới chạy trận (lệnh: `train/DANG_LAM.md` mục 4).
 
-## 7. Việc còn lại (theo thứ tự đề xuất)
+## 7. Việc còn lại
 
-1. Chạy trận thật bản `nhin2`, so bảng điểm với bản cũ (điểm trung bình bản cũ 21 trận: xem `BANG_DIEM.md`).
-2. Đo TRONG GAME (cần phòng ít máy): **đứng lệch nửa ô có dính dame không** (người dùng: không dính, người giỏi đứng
-   lệch 1/2, 1/4 ô), tốc độ đi chính xác, đẩy thùng, độ trễ phím, mảnh tia vỡ có dame không.
-3. Nhận máy / người (đang 25%): tên chữ đỏ bán trong suốt; hướng: tên + khác ảnh nền, hoặc bộ nhận diện học từ ảnh ghi.
-4. Bị chặn 4 phía: đẩy thùng (người dùng: đẩy được). Nhận đồ rơi + biết món nào (kỹ năng 2).
+Việc tiếp của bot né: `train/DANG_LAM.md` mục 3. Việc dài hạn cần đo trong game (cần phòng ít máy): **đứng lệch nửa ô có dính dame
+không** (người dùng: không dính, người giỏi đứng lệch 1/2, 1/4 ô), tốc độ đi chính xác, đẩy thùng, độ trễ phím, mảnh tia vỡ có dame
+không; nhận máy / người (đang 25%); bị chặn 4 phía thì đẩy thùng (người dùng: đẩy được); nhận đồ rơi + biết món nào (kỹ năng 2).

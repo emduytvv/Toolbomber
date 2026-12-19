@@ -38,8 +38,12 @@ Zom Kang lúc tool thêm vào): [anh/may_o_phong_cho.png](anh/may_o_phong_cho.pn
     (78–126, 275–291). Mẫu chữ "Cực khó": `bot2000/mau_cuc_kho.png`.
   - Thứ tự: Rất dễ → Dễ → **Thường** (mặc định) → Khó → Siêu khó → **Cực khó**. **Cực khó là mức cao nhất**: bấm lên
     thêm vẫn là Cực khó, không quay vòng (BOT 2000 bấm lên 6 lần cho chắc rồi kiểm).
+  - **Siêu khó = từ Thường bấm lên 2 lần** (thử thật 15/12/2026, cửa sổ 1200). Nhận level bằng mẫu `train/mau/level_sieu_kho.png`: SANH.md mục "Đấu trường + Thuyền chiến 15" (điểm Siêu khó 1,00 / Khó 0,81 / Thường 0,65).
   - Biểu tượng dưới chữ LEVEL cho biết level mà không cần bấm (Cực khó: mũ nâu hồng; Thường: hình xanh trắng). Chưa có
     mẫu cho 4 level còn lại.
+  - **Từ 17/12/2026 phòng tập dùng máy Cực khó** (NGUOI_DUNG_CHOT mục 43). Mẫu biểu tượng `train/mau/level_cuc_kho.png` (cắt 17/12 từ ảnh BLUEE, game 2.9.9,
+    cửa sổ 1200 thu về 800, vùng 328–348 × 93–113 của ô 1): Cực khó 1,00 / Khó 0,72 / Siêu khó 0,65 (ngưỡng 0,93). `dung_phong.Dung.ck` bấm lên 6 lần rồi kiểm;
+    env `LEVEL_MAY=sieu_kho` để quay về Siêu khó. Chi tiết: SANH.md mục "Đấu trường + Thuyền chiến 15".
 - **Cực khó** (đo khi làm BOT 2000): máy có khiên tự động (bật khi nước sắp chạm, hiện vòng hồng) và kim (có thể
   nhiều kim hơn mình), thường tổng khoảng 6 món; mỗi lần dính mất 1 món, né bóng rất nhanh
   (~2 ô trong 0,3 s). Số dame để chết không cố định: có lúc 4, có lúc 5, phần lớn là 6 (người dùng nói). Chi tiết: [bot2000/GHI_CHU.md](bot2000/GHI_CHU.md).

@@ -22,7 +22,7 @@
 ## Thưởng (Marcelina, video 1 / video 2)
 
 - Vàng trong trận: 14.475 / 28.822 (gồm xu rơi ra lúc nó chết, ai nhặt nhiều được nhiều).
-- **Túi vàng**: mỗi người 1 túi ("Dark Hero rơi 3 Túi vàng! Mỗi người nhặt được 1 túi"), mở trong Túi đồ.
+- **Túi vàng MÀU ĐỎ = 100.000 vàng** (người dùng 19/12/2026), mỗi người chỉ nhặt được 1 túi ("Dark Hero rơi 3 Túi vàng! Mỗi người nhặt được 1 túi"), mở trong Túi đồ.
 - **Chìa khoá** (1 người nhặt) → vào map **BonusDark01** (1 phút nhặt vàng) → "Bonus: +17.780 vàng · còn 4 lượt hôm nay",
   lần sau "còn 3 lượt" ⇒ **có giới hạn lượt mỗi ngày** (chưa rõ giới hạn Bonus hay cả túi vàng).
 - Ai trong phòng cũng có thưởng, kể cả không đánh trúng lần nào (Marcelina BẮT 0, CỨU 0 vẫn có).

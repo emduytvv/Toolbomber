@@ -6,12 +6,12 @@ __pycache__/
 *.pyc
 .DS_Store
 
-# log và ảnh ghi trận (rất nặng: bot2000/log 18 GB, darkhero/ghi 1 GB – chép tay nếu cần)
+# log và ảnh ghi trận (rất nặng: bot2000/log 18 GB, train/du_lieu/ghi 2 GB – chép tay nếu cần)
 bot2000/log/
-darkhero/ghi/
-darkhero/log/
+train/du_lieu/ghi/
+train/du_lieu/log/
 cap/log/
 **/log/
 
 # ảnh sinh lại được (kiem_tra/ve.py)
-darkhero/kiem_tra/ve/
+train/kiem_tra/ve/

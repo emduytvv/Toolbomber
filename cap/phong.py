@@ -2,7 +2,7 @@
 
     .venv/bin/python cap/phong.py dung PHU CHU     # cả 2 về sảnh; nick phụ tạo phòng + chọn map; nick chính tìm số phòng, vào
     .venv/bin/python cap/phong.py phu PHU          # chỉ bước nick phụ tạo phòng
-    .venv/bin/python cap/phong.py debug ANH.png    # chỉ nhìn ảnh (800x632): bảng nào đang mở, số phòng, thẻ phòng ở sảnh
+    .venv/bin/python cap/phong.py debug ANH.png    # chỉ nhìn ảnh (800x632, hoặc 1200x932 thu về): bảng nào đang mở, số phòng, thẻ phòng ở sảnh
 
 Mặc định: nick phụ mời nick chính (TIN NHẮN góc phải dưới → bấm tên → Mời; nick chính ĐỒNG Ý), nhanh hơn tìm phòng.
 Nick phụ: TẠO PHÒNG → thẻ KIỂU NHIỆM VỤ → XÁC NHẬN → CHỌN BẢN ĐỒ → dòng "Golem truy đuổi 01" (nhóm đang thu thì bấm
@@ -10,12 +10,29 @@ Nick phụ: TẠO PHÒNG → thẻ KIỂU NHIỆM VỤ → XÁC NHẬN → CHỌ
 mới thì phòng mới không hiện) → bấm
 thẻ phòng có số trùng số phòng nick phụ (so ảnh chữ số, không so tên: tên mặc định trùng phòng người khác).
 """
-import sys, os, time, threading
+import sys, os, time, threading, subprocess
 import cv2, numpy as np
 sys.path.insert(0, os.path.expanduser("~/SacNuocAutoClick"))
 import macro as M
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "treo"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "dylib"))
 import man_hinh
+import cua_so, chuot
+# 16/12/2026: M.grab (ảnh 1200x932 cho in_room...) cũng đổi về hồ sơ màu chuẩn (cua_so.chuan_mau), như Tab.chup (sự cố tu1)
+if not getattr(M.grab, "_chuan_mau", False):
+    _grab_goc = M.grab
+    def _grab_chuan(wid): return cua_so.chuan_mau(_grab_goc(wid), wid)
+    _grab_chuan._chuan_mau = True
+    M.grab = _grab_chuan
+# macro.in_match đo nút THOÁT RA (B,G,R) 222,154,88 ± 15 mỗi kênh. Sau đổi màu chuẩn vẫn lệch kênh R ~ +10 (ảnh màn trái đổi về
+# chuẩn: R 99 so 87, sát ngưỡng 15; sự cố tu1 raw R = 35). Nới riêng kênh R ra ± 25 (B / G giữ ± 15); màn khác (sảnh, phòng chờ,
+# kết quả: nút khác màu, R <= 45 hoặc B < 130) vẫn loại được.
+if not getattr(M.in_match, "_nuoi_r", False):
+    def _in_match(a):
+        c = a[597:622, 650:785].reshape(-1, 3).mean(0)
+        return abs(c[0] - 222) < 15 and abs(c[1] - 154) < 15 and abs(c[2] - 88) < 25
+    _in_match._nuoi_r = True
+    M.in_match = _in_match
 
 D = os.path.dirname(os.path.abspath(__file__))
 mau = lambda k: cv2.imread(f"{D}/mau/{k}.png")
@@ -23,7 +40,10 @@ TD_TAO, THE_NV, TD_BAN_DO = mau("tieu_de_tao_phong"), mau("the_nhiem_vu_chon"), 
 DONG_G01, NHOM_G, TEN_MAP, LOC_DQ = mau("dong_golem01"), mau("nhom_golem"), mau("ten_map_phong"), mau("loc_dau_quai")
 NUT_TP = mau("nut_tao_phong")
 O_LUCY, CHU_LUCY = mau("o_lucy"), mau("chu_lucy")  # ô Siêu Lucy trong bảng nhân vật; chữ "Siêu Lucy" trên băng rôn phòng chờ
-MOI_CHU, MOI_PHU, TEN_BAN, MENU_MOI = mau("bang_moi_chu"), mau("bang_moi_phu"), mau("ten_ban"), mau("menu_moi")  # nút TẠO PHÒNG ở sảnh (mẫu sảnh "b0" cũ không khớp sảnh lúc lọc Đấu quái)
+MOI_CHU, MOI_PHU, TEN_BAN, MENU_MOI = mau("bang_moi_chu"), mau("bang_moi_phu"), mau("ten_ban"), mau("menu_moi")
+MENU_MOI_1200 = mau("menu_moi__1200")
+MOI_CHU_1200 = mau("bang_moi_chu__1200")   # cắt từ ảnh 1200 thu về 800 (cửa sổ 1200 dùng cái này)
+TEN_BAN_1200 = None   # tim.py đặt cùng lúc với TEN_BAN: mẫu train/mau/ten_ban_<nick>__1200.png  # nút TẠO PHÒNG ở sảnh (mẫu sảnh "b0" cũ không khớp sảnh lúc lọc Đấu quái)
 
 TAO_PHONG, THE_NHIEM_VU, XN_TAO, HUY_TAO = (285, 113), (400, 290), (340, 510), (457, 510)
 CHON_BAN_DO, XN_BAN_DO, HUY_BAN_DO, CONG_X, DONG_X = (706, 484), (340, 548), (457, 547), (333, 0), (419, 0)
@@ -36,10 +56,32 @@ THE = [(295, 175), (572, 175), (295, 259), (572, 259), (295, 343), (572, 343)]  
 def log(*a): print(time.strftime("%H:%M:%S"), "[phòng]", *a, flush=True)
 
 
+# Cửa sổ 1200x932 (15/12/2026): ảnh thu về 800 chỉ gần giống ảnh 800 (treo/dang_nhap.py: nút ĐĂNG NHẬP đo ở 800 khớp 0,99 khi
+# thu-phóng chính mẫu nhưng chỉ 0,887 trên ảnh 1200 thật). Mẫu của phòng / bảng chưa có ảnh 1200 thật để đo (cần chạy thật):
+# tạm hạ ngưỡng >= 0,7 xuống 0,10 (sàn 0,70; điểm không khớp của các mẫu này trong ~80 ảnh <= 0,50). Cửa sổ 800 không đổi.
+# ĐO THẬT 15/12/2026 (phòng Đại chiến, 2 nick ở 1200): co_tao_phong 0,95, the_dai_chien 0,99, co_moi_phu 0,96, menu_moi 0,86 (có thêm mẫu menu_moi__1200),
+# co_sanh 0,71: giữ NGƯỠNG GỐC (không dùng ng). co_moi_chu 0,42 và ten_ban 0,71 (mẫu cũ cắt ở 800, lại dính số phòng "R33"):
+# cắt mẫu 1200 "<tên>__1200.png" (bang_moi_chu__1200: chữ "mời bạn vào phòng"; ten_ban_<nick>__1200 ở train/mau) dùng
+# với ngưỡng gốc khi LON. Còn dùng ng(): các mẫu chưa có ảnh 1200 thật (nhiem_vu_chon, co_ban_do, map_golem, loc_dau_quai, o_lucy, la_lucy).
+LON = False      # Tab.chup() đặt True khi thấy cửa sổ 1200x932
+NOI_LON, SAN_NGUONG = 0.10, 0.70
+def ng(t):
+    """ngưỡng khớp mẫu t (đo ở 800); cửa sổ 1200 thì nới (xem trên)"""
+    return max(t - NOI_LON, SAN_NGUONG) if LON and t >= SAN_NGUONG else t
+
+
+DIEM = {}   # tên hàm gọi khop / ghi() -> [điểm nhỏ nhất, lớn nhất, số lần]: để biết điểm thật ở 1200 sau khi chạy (bang_diem())
+def ghi(ten, s):
+    d = DIEM.setdefault(ten, [9.0, -9.0, 0]); d[0] = min(d[0], s); d[1] = max(d[1], s); d[2] += 1
+def bang_diem():
+    return " | ".join(f"{k} {v[0]:.2f}..{v[1]:.2f} (x{v[2]})" for k, v in sorted(DIEM.items()))
+
+
 def khop(a, m, x0, y0, x1, y1):
     """điểm khớp lớn nhất và toạ độ tâm (cửa sổ) của mẫu m trong vùng"""
     r = cv2.matchTemplate(a[y0:y1, x0:x1], m, cv2.TM_CCOEFF_NORMED)
     _, s, _, p = cv2.minMaxLoc(r)
+    ghi(sys._getframe(1).f_code.co_name, float(s))
     return float(s), (x0 + p[0] + m.shape[1] // 2, y0 + p[1] + m.shape[0] // 2)
 
 
@@ -48,16 +90,16 @@ def chu_mask(x, nguong=170):  # chữ sáng (trắng / vàng) -> mặt nạ mờ
 
 
 def co_tao_phong(a): return khop(a, TD_TAO, 30, 120, 320, 190)[0] > 0.8
-def nhiem_vu_chon(a): return khop(a, THE_NV, 300, 180, 500, 245)[0] > 0.8
-def co_ban_do(a): return khop(a, TD_BAN_DO, 120, 90, 380, 150)[0] > 0.8
-def map_golem(a): return khop(a, TEN_MAP, 620, 370, 790, 410)[0] > 0.8
-def loc_dau_quai(a): return khop(a, LOC_DQ, 480, 90, 526, 136)[0] > 0.8
-def co_moi_chu(a): return khop(a, MOI_CHU, 240, 240, 560, 350)[0] > 0.85  # chữ "mời bạn vào phòng" (mẫu không dính số phòng)
+def nhiem_vu_chon(a): return khop(a, THE_NV, 300, 180, 500, 245)[0] > ng(0.8)
+def co_ban_do(a): return khop(a, TD_BAN_DO, 120, 90, 380, 150)[0] > ng(0.8)
+def map_golem(a): return khop(a, TEN_MAP, 620, 370, 790, 410)[0] > ng(0.8)
+def loc_dau_quai(a): return khop(a, LOC_DQ, 480, 90, 526, 136)[0] > ng(0.8)
+def co_moi_chu(a): return khop(a, MOI_CHU_1200 if LON and MOI_CHU_1200 is not None else MOI_CHU, 240, 240, 560, 350)[0] > 0.85  # chữ "mời bạn vào phòng" (mẫu không dính số phòng)
 def co_moi_phu(a): return khop(a, MOI_PHU, 220, 180, 420, 260)[0] > 0.8   # bảng "Mời: Đã gửi lời mời …"
 def ten_ban(a):  # (x, y) tên nick chính trong bảng TIN NHẮN hoặc None
-    s, xy = khop(a, TEN_BAN, 620, 120, 790, 310); return xy if s > 0.8 else None
+    s, xy = khop(a, TEN_BAN_1200 if LON and TEN_BAN_1200 is not None else TEN_BAN, 620, 120, 790, 310); return xy if s > 0.8 else None
 def menu_moi(a, x, y):  # dòng "Mời" của menu hiện ra sau khi bấm tên (x, y): toạ độ dòng hoặc None
-    s, xy = khop(a, MENU_MOI, x - 40, y + 20, x + 120, y + 110); return xy if s > 0.8 else None
+    s, xy = khop(a, MENU_MOI_1200 if LON and MENU_MOI_1200 is not None else MENU_MOI, x - 40, y + 20, x + 120, y + 110); return xy if s > 0.8 else None
 def co_sanh(a): return khop(a, NUT_TP, 210, 80, 360, 146)[0] > 0.6
 
 
@@ -98,16 +140,50 @@ def tim_the(a, mau_so):
     return out
 
 
+ve_800 = cua_so.ve_800   # một nguồn duy nhất ở dylib/cua_so.py (ảnh cửa sổ 1200x932 -> 800x632, xem docstring ở đó)
+
+
 class Tab:
     def __init__(self, pid, ten):
         self.pid, self.ten = int(pid), ten
         self.wid, self.cmd = M.find_wid(self.pid), M.cmd_file(self.pid)
         if not self.wid or not self.cmd: raise RuntimeError(f"PID {pid}: không thấy cửa sổ / game mở ngoài tool")
         if os.path.exists(f"/tmp/sacnuoc_autoclick_{pid}"): M.ONCE.add(self.cmd)
+        self.lon = False   # cửa sổ 1200x932: chup() thu về 800x632, bam() nhân toạ độ 800 lên 1,5 lần (dylib/cua_so.py)
+        self.dep = os.environ.get("DEP_CHUOT", "1") != "0"   # cửa sổ 1200: sau mỗi cú bấm dời con trỏ game lên góc trời
+        self.co_di = chuot.co_di(self.pid)
+        self.so_dn = 0; self.dn_het = False; self.cap_nhat = False   # đăng nhập tự động: số lần liên tiếp / không thử lại (sai mật khẩu)
+        self.chup()
 
     def log(self, *a): log(f"[{self.ten}]", *a)
-    def bam(self, x, y): M.click(self.cmd, x, y)
-    def chup(self): return M.grab_raw(self.wid)
+
+    def doi_pid(self, pid):
+        """game của nick này được MỞ LẠI (16/12/2026, dieu_khien/mo_lai.py): chuyển đối tượng sang PID mới (cửa sổ, file lệnh dylib, đăng nhập
+        tự động, phím đang giữ). Cửa sổ phải đã có. Nhìn lại cỡ cửa sổ ở lần chup() sau."""
+        self.pid = int(pid)
+        self.wid, self.cmd = M.find_wid(self.pid), M.cmd_file(self.pid)
+        if not self.wid or not self.cmd: raise RuntimeError(f"PID {pid}: không thấy cửa sổ / game mở ngoài tool")
+        if os.path.exists(f"/tmp/sacnuoc_autoclick_{pid}"): M.ONCE.add(self.cmd)
+        self.lon = False; self.co_di = chuot.co_di(self.pid)
+        self.so_dn = 0; self.dn_het = False; self.cap_nhat = False; self._giu = None; self._cam = None
+        self.chup()
+
+    def bam(self, x, y, dep=True):
+        """(x, y) đo ở cửa sổ 800x632; cửa sổ 1200x932 thì đổi sang toạ độ thật (thanh tiêu đề 32 px không phóng).
+        Cửa sổ 1200 + dylib có lệnh "di": dời con trỏ game khỏi chỗ vừa bấm (con trỏ to che chữ / ô, xem cua_so.py);
+        dep=False: không dời (hoặc đặt DEP_CHUOT=0 / self.dep = False)."""
+        M.click(self.cmd, *cua_so.toa_do(x, y, self.lon))
+        if self.lon and self.co_di and self.dep and dep:
+            time.sleep(0.1); chuot.di(self.cmd, *cua_so.CHO_CHUOT)
+
+    def chup(self):
+        """ảnh BGR 800x632 (cửa sổ 1200x932 thì thu về, xem ve_800) hoặc ảnh cỡ khác / None như cũ (thu nhỏ, đổi cỡ)"""
+        global LON
+        a, lon = cua_so.chup(self.wid)
+        if lon is not None:
+            self.lon = lon
+            if lon: LON = True
+        return a
     def trong_phong(self):
         b = M.grab(self.wid); return b is not None and M.in_room(b)
 
@@ -133,14 +209,35 @@ class Tab:
         if a is not None: cv2.imwrite(f, a)
         return f
 
+    def dang_nhap(self, toi_da=3):
+        """Nick đang ở màn ĐĂNG NHẬP (game văng / bị đá, 16/12/2026 01:40): TỰ đăng nhập bằng treo/dang_nhap.py (chạy cùng python, nick =
+        tên Tab viết hoa, khớp "ten" trong treo/tai_khoan.json; script tự điền, bấm lại nếu cú bấm bị nuốt, chọn kênh, tới sảnh).
+        KHÔNG bấm ← ở màn này. Tối đa `toi_da` lần liên tiếp (self.so_dn, về 0 khi tới sảnh / phòng); sai mật khẩu / chưa xác minh
+        email (script thoát mã 2) thì không thử lại. True nếu đã qua màn đăng nhập (sảnh / phòng); hỏng thì ghi lý do vào log."""
+        if self.so_dn >= toi_da or self.dn_het: self.log(f"đăng nhập tự động hỏng {self.so_dn} lần / không thử lại được -> bỏ"); return False
+        self.so_dn += 1
+        self.log(f"ở màn ĐĂNG NHẬP -> tự đăng nhập (lần {self.so_dn}/{toi_da}, ảnh {self.luu('man_dang_nhap')})")
+        try:
+            r = subprocess.run([sys.executable, os.path.expanduser("~/BomberTool/treo/dang_nhap.py"), str(self.pid), self.ten.upper()],
+                               capture_output=True, text=True, timeout=150)
+            cuoi = [l for l in (r.stdout + r.stderr).splitlines() if l.strip()][-3:]   # script không in mật khẩu
+            ma = r.returncode
+        except subprocess.TimeoutExpired: cuoi, ma = ["quá 150 s"], 1
+        for l in cuoi: self.log("  dang_nhap.py:", l)
+        if ma == 2: self.dn_het = True
+        if ma == 2 and any("BẢN MỚI" in l for l in cuoi): self.cap_nhat = True   # 16/12/2026: hộp "Có bản mới" -> DỪNG hẳn (mo_lai / xu_ly_phim_chet không kill thêm)
+        if ma != 0: self.log(f"đăng nhập tự động hỏng (mã {ma}){(' - game đòi CẬP NHẬT bản mới (hộp CẬP NHẬT): DỪNG, không thử lại, không kill tiếp; người dùng bấm CẬP NHẬT rồi mở game bằng mo_game.sh' if getattr(self, 'cap_nhat', False) else ' - sai mật khẩu / chưa xác minh email, không thử lại') if ma == 2 else ''}"); return False
+        return True
+
     def ve_sanh(self, gioi_han=40):
-        """về sảnh từ màn bất kỳ (trận, bảng hỏi, phòng chờ, bảng tạo phòng / chọn map, chọn kênh). True nếu tới sảnh."""
+        """về sảnh từ màn bất kỳ (trận, bảng hỏi, phòng chờ, bảng tạo phòng / chọn map, chọn kênh). True nếu tới sảnh.
+        Màn ĐĂNG NHẬP: tự đăng nhập (dang_nhap), không bấm ←."""
         end, cu, t_la = time.perf_counter() + gioi_han, None, None
         while time.perf_counter() < end:
             a = self.chup()
-            if a is not None and co_sanh(a) and not co_tao_phong(a): return True
+            if a is not None and co_sanh(a) and not co_tao_phong(a): self.so_dn = 0; return True
             if a is not None and co_moi_chu(a): self.bam(*HUY_MOI); time.sleep(0.5); continue  # lời mời cũ che nút: HỦY BỎ
-            m = "phong" if self.trong_phong() else man_hinh.nhan(a)
+            m = "phong" if self.trong_phong() else man_hinh.nhan(a, lon=self.lon)
             if m != cu: self.log(f"về sảnh: màn {m}"); cu = m
             if m == "phong": self.bam(*VE); time.sleep(1.5)                    # ← ở phòng chờ: rời phòng
             elif m == "hoi_thoat_tran": self.bam(*M.CONFIRM_XY); time.sleep(1.2)
@@ -149,6 +246,9 @@ class Tab:
             elif a is not None and co_tao_phong(a): self.bam(*HUY_TAO); time.sleep(0.8)
             elif a is not None and co_ban_do(a): self.bam(*HUY_BAN_DO); time.sleep(0.8)
             elif m == "chon_kenh": self.bam(*KENH6); time.sleep(2.0)
+            elif m == "dang_nhap":
+                if not self.dang_nhap(): return False
+                end = max(end, time.perf_counter() + 20)
             else:  # màn lạ / đang chuyển màn: chờ 3 s rồi mới bấm ←
                 t_la = t_la or time.perf_counter()
                 if time.perf_counter() - t_la > 3: self.log(f"màn lạ 3 s, ảnh {self.luu('man_la')} -> ←"); self.bam(*VE); t_la = None; time.sleep(1.5)
@@ -203,8 +303,8 @@ def chu_vao_phong(t, mau_so, gioi_han=60):
     end = time.perf_counter() + gioi_han
     while time.perf_counter() < end:
         # làm mới danh sách trước (người dùng dặn: phòng mới chỉ hiện sau khi ra màn chọn kênh rồi vào lại Kênh 6)
-        t.bam_den(VE, lambda a: man_hinh.nhan(a) == "chon_kenh", ten="← (làm mới)")
-        t.bam_den(KENH6, lambda a: man_hinh.nhan(a) == "sanh", ten="Kênh 6", gioi_han=4.0)
+        t.bam_den(VE, lambda a: man_hinh.nhan(a, lon=t.lon) == "chon_kenh", ten="← (làm mới)")
+        t.bam_den(KENH6, lambda a: man_hinh.nhan(a, lon=t.lon) == "sanh", ten="Kênh 6", gioi_han=4.0)
         time.sleep(0.3)
         a = t.chup(); kq = tim_the(a, mau_so); s, i = max(kq)
         if s > 0.85:
@@ -230,7 +330,7 @@ def dung_phong(t, mau_so):
     return float(cv2.matchTemplate(b[:h, :w], mau_so[:h, :w], cv2.TM_CCOEFF_NORMED).max()) > 0.85
 
 
-def la_lucy(a): return khop(a, CHU_LUCY, 640, 75, 780, 120)[0] > 0.85
+def la_lucy(a): return khop(a, CHU_LUCY, 640, 75, 780, 120)[0] > ng(0.85)
 
 
 def chon_lucy(t, lan=4):
@@ -240,7 +340,7 @@ def chon_lucy(t, lan=4):
         a = t.chup()
         if la_lucy(a): return True
         s, xy = khop(a, O_LUCY, 485, 140, 775, 290)
-        if s > 0.75: t.bam(*xy); t.cho(la_lucy, 1.5)
+        if s > ng(0.75): t.bam(*xy); t.cho(la_lucy, 1.5)
         else: t.bam(*LUOI_XUONG); time.sleep(0.4)  # ô Lucy chưa hiện: cuộn bảng nhân vật xuống
     ok = la_lucy(t.chup())
     if not ok: t.log(f"chưa chọn được Siêu Lucy, ảnh {t.luu('lucy')}")
@@ -332,7 +432,8 @@ if __name__ == "__main__":
     if a[0] == "debug":
         for f in a[1:]:
             x = cv2.imread(f)
-            print(os.path.basename(f), "| màn", man_hinh.nhan(x), "| TẠO PHÒNG", co_tao_phong(x), "nhiệm vụ", nhiem_vu_chon(x),
+            x, lon = cua_so.sang_800(x)   # ảnh chụp cửa sổ 1200x932 thì thu về 800x632 như Tab.chup()
+            print(os.path.basename(f), "| màn", man_hinh.nhan(x, lon=bool(lon)), "| TẠO PHÒNG", co_tao_phong(x), "nhiệm vụ", nhiem_vu_chon(x),
                   "| CHỌN BẢN ĐỒ", co_ban_do(x), "dòng G01", dong_cay(x, DONG_G01), "nhóm G", dong_cay(x, NHOM_G),
                   "| map Golem", map_golem(x), "| lọc Đấu quái", loc_dau_quai(x))
     elif a[0] == "phu": print(phu_tao_phong(Tab(a[1], "phụ")) is not None)

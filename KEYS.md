@@ -39,3 +39,18 @@ mã của phím 5 và 6 không theo thứ tự (5 = 23, 6 = 22).
 - Control và Option là **phím bổ trợ (modifier)**. Gửi bằng CGEvent có thể khác phím thường, vì macOS báo chúng bằng
   sự kiện `flagsChanged`. Tool cũ chưa từng gửi 2 phím này, nên **phải thử** trước khi dựa vào.
 - Gửi phím thì luôn gửi đủ **nhấn và nhả** (xem [LOI_HAY_GAP.md](LOI_HAY_GAP.md)).
+
+## Bảng vật phẩm V trong trận (đo 15/12/2026, game 2.9.6, cửa sổ 1200 thu về 800, trận thử 18:55)
+
+- **V** (mã 9, gửi qua key stream `postToPid`) mở **bảng 5×5 ô** = đủ 24 ô vật phẩm (8 ô số + 4 cụm góc) quanh ô "X" giữa;
+  bảng hiện **cạnh nhân vật** (vị trí đổi theo chỗ đứng). **V lần nữa đóng bảng.** Người dùng: "bật V lên là dùng được full
+  item" → món ở ô góc (không có phím số) vẫn dùng được, không cần đổi ô 1–6.
+- Chú thích trên bảng: **"Mũi tên chọn ô · Enter/Alt chọn · Ctrl/Space chọn + dùng"**. Con trỏ = viền vàng 1 ô, lúc mở
+  có thể đang ở ô chọn lần trước (HLM36: ô 3 Khiên). Tên món đang trỏ hiện trên đầu bảng.
+- **Trong lúc bảng mở, mũi tên điều khiển CON TRỎ, không đi lại được** (trận 19:01: tool không thấy bảng vì mất mũi tên
+  → giữ phím đi → con trỏ chạy sang Khiên đội; đã sửa: nao.py xử lý bảng trước mọi việc khác, nguy hiểm thì đóng).
+- **Ctrl trái (59) gửi qua key stream CÓ tác dụng**: dùng món đang ở khung "VẬT PHẨM Ctrl" bên phải (Radar x05 → x04 lúc
+  10,07 s, BLUEE). Ctrl phải (62): chưa thấy tác dụng (lúc đó khung là Khiên Plus đang bật, không chắc).
+- Ô bảng: bước 34,25 px, ô ~31 px; nhận bảng bằng mẫu lõi ô X `train/mau/v_x.png`. Code: `train/nao/kinh_soi.py`.
+- **19/12/2026 (3.0.1): con trỏ bảng V luôn bắt đầu ở ô X giữa; V → mũi tên → Ctrl trái là chọn + dùng luôn (0,2–0,36 s), không cần nhìn ảnh. Không bấm Enter** (bảng chưa mở thì Enter mở ô chat).
+  Ô Ctrl tự đổi theo món vừa dùng / vừa nhặt. Số đo: `Bot_auto/do_dac/SO_DO.md` mục H.

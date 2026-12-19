@@ -14,16 +14,16 @@ train tiếp.**
 
 | Thứ | Đặt ở máy mới | Ghi chú |
 |---|---|---|
-| `BomberTool/` | `~/BomberTool` | Repo này: CLAUDE.md và các file ghi chú (*.md, mục lục ở đầu CLAUDE.md) |
+| `BomberTool/` | `~/BomberTool` | Repo này: CLAUDE.md (việc đang làm: train né) và các file ghi chú (*.md, mục lục ở CLAUDE.md mục File ghi chú); tool tạm dừng: CLAUDE_TOOL.md |
 | `SacNuocAutoClick/` | `~/SacNuocAutoClick` | App tool đang dùng (`SacNuocTool.app`: Macro có nhận diện spawn trên/dưới, Cặp 2 tab) cùng `macro.py`, kèm các script cũ để tham khảo. Phải đúng tên và vị trí này vì `SacNuocTool.swift` ghi cứng `~/SacNuocAutoClick`. |
 | `SacNuocOnline.app` | `/Applications` | Game bản 2.9.6 (dự phòng). |
 
-Bản 15/12/2026 có thêm: ảnh ghi trận `BomberTool/darkhero/ghi` (~1 GB), **`BomberTool/treo/tai_khoan.json` (mật khẩu
+Bản 15/12/2026 có thêm: ảnh ghi trận `BomberTool/train/du_lieu/ghi` (~1 GB), **`BomberTool/treo/tai_khoan.json` (mật khẩu
 nick – người dùng chọn gửi kèm; đừng chia sẻ file zip)**, `.git` cục bộ của 2 thư mục.
 
 Không mang theo:
 - `.venv`: phải tạo lại trên máy mới.
-- `BomberTool/bot2000/log/` (18 GB log BOT 2000), `autobot_log/` (ảnh debug cũ), ảnh vẽ `darkhero/kiem_tra/ve/`.
+- `BomberTool/bot2000/log/` (18 GB log BOT 2000), `autobot_log/` (ảnh debug cũ), ảnh vẽ `train/kiem_tra/ve/`.
 
 ## Phần 1: người dùng tự làm
 
@@ -131,13 +131,17 @@ open "x-apple.systempreferences:com.apple.preference.security?Privacy_ListenEven
 - Mọi quyền đều cấp cho **VS Code**. Tool và app tool cũ phải **chạy từ shell trong VS Code** thì mới được dùng các
   quyền đó. Không mở bằng `open` hay nhấp đúp trong Finder. Lệnh mở app tool xem [QUYEN_MACOS.md](QUYEN_MACOS.md).
 
+- **Stage Manager phải tắt:** chạy `defaults read com.apple.WindowManager GloballyEnabled`; nếu ra 1 thì hỏi người dùng rồi tắt
+  bằng `defaults write com.apple.WindowManager GloballyEnabled -bool false` (bật thì tab game nằm sau bị đẩy ra dải bên, tool không chụp được; xem LOI_HAY_GAP.md).
+
 ### 2.7 Kiểm tra với game
 
 1. Người dùng mở game và đăng nhập.
 2. Agent viết một script nhỏ chụp riêng cửa sổ game, dùng `.venv/bin/python` và `CGWindowListCreateImage` với cờ
    `kCGWindowImageNominalResolution`. Cách làm xem [KY_THUAT.md](KY_THUAT.md).
-3. Ảnh phải đúng **1200×932** và không bị đen. Nếu ảnh đen thì quyền Ghi màn hình chưa bật hoặc VS Code chưa
-   được mở lại.
+3. Ảnh phải là **800×632** (game 800x600) hoặc **1200×932** (game 1200x900, máy màn to) và không bị đen. Nếu ảnh đen
+   thì quyền Ghi màn hình chưa bật hoặc VS Code chưa được mở lại. Cỡ do người dùng chọn trong Cài đặt game; tool
+   train / cặp nhận cả 2 cỡ (CLAUDE.md mục Môi trường), các tool khác hiện chỉ chạy ở 800×632.
 4. Chỉ chụp. Không click, không gửi phím.
 
 ### 2.8 Mở app tool (từ shell trong VS Code, KHÔNG dùng `open`)
@@ -151,7 +155,8 @@ Người dùng tự bật **BẬT TOOL**. Agent chỉ mở app, không tự bậ
 ### 2.9 Xong
 
 Báo cho người dùng biết bước nào xong, bước nào còn thiếu. Trước khi làm tool mới, đọc lại
-[CLAUDE.md](CLAUDE.md), [ITEMS.md](ITEMS.md), [CHARACTERS.md](CHARACTERS.md) và [KEYS.md](KEYS.md).
+[CLAUDE.md](CLAUDE.md), [ITEMS.md](ITEMS.md), [CHARACTERS.md](CHARACTERS.md) và [KEYS.md](KEYS.md); làm lại tool đang tạm
+dừng (BOT 800, BOT 2000, cặp, treo) thì đọc [CLAUDE_TOOL.md](CLAUDE_TOOL.md).
 
 ## Ghi chú
 

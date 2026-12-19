@@ -12,11 +12,15 @@ BOT 2000: món "có N" < 500 thì mua 1 × 999; BOT 800: món < 5000 thì mua 7 
 Chỉ trả bằng vàng (kiểm nút Vàng đang chọn + dòng "Tổng: … vàng"), không bao giờ bấm Tặng / Xu / XÓA, không mua trang 05.
 Gặp gì lạ (bảng lạ, không đủ vàng, số không tăng) thì DỪNG, lưu ảnh vào /tmp/sacnuoc_mua_do/, không đoán bấm.
 Toạ độ, cách đọc số: SHOP.md (cửa sổ 800×632). Mẫu ảnh: treo/mau/shop/.
+Cửa sổ 1200×932 (15/12/2026): chụp thu về 800×632 và bấm nhân toạ độ 1,5 qua dylib/cua_so.py (Shop.cs); mẫu / ngưỡng chưa
+đo lại ở 1200 (xem SHOP.md mục 1200).
 """
 import sys, os, time, subprocess
 import cv2, numpy as np
 sys.path.insert(0, os.path.expanduser("~/SacNuocAutoClick"))
+sys.path.insert(0, os.path.expanduser("~/BomberTool/dylib"))
 import macro as M
+import cua_so
 
 D = os.path.dirname(os.path.abspath(__file__))
 MD = f"{D}/mau/shop"
@@ -135,15 +139,16 @@ class Shop:
         if not self.wid or not self.cmd: raise SystemExit(log(f"PID {pid}: không thấy cửa sổ / game mở ngoài tool (không bấm được)") or 1)
         if os.path.exists(f"/tmp/sacnuoc_autoclick_{pid}"): M.ONCE.add(self.cmd)
         self.ks = None; self.trang = None; self.so_mua = 999
+        self.cs = cua_so.CuaSo(self.wid, self.cmd, M.click, pid)   # chụp về 800×632, bấm theo toạ độ 800 (cả cửa sổ 1200×932)
 
     def anh(self):
         for _ in range(20):
-            a = M.grab_raw(self.wid)
+            a = self.cs.chup()   # cửa sổ 1200×932 thu về 800×632
             if a is not None and a.shape[:2] == (632, 800): return a
             time.sleep(0.2)
-        raise SystemExit(log("không chụp được cửa sổ 800×632 (thu nhỏ? đổi cỡ?)") or 1)
+        raise SystemExit(log("không chụp được cửa sổ 800×632 / 1200×932 (thu nhỏ? đổi cỡ?)") or 1)
 
-    def bam(self, x, y): M.click(self.cmd, x, y)
+    def bam(self, x, y): self.cs.bam(x, y)
 
     def luu(self, ten, a=None):
         os.makedirs(ANH_LOI, exist_ok=True)
@@ -171,7 +176,7 @@ class Shop:
 
     def man_ngoai(self, a):
         """sanh / phong / None (màn ngoài shop)."""
-        if float(np.abs(a[101:125, 272:296].astype(np.int16) - M._mau["b0_0"]).mean()) < 10: return "sanh"
+        if cua_so.la_b0(a, M._mau, self.cs.lon): return "sanh"   # cửa sổ 1200: độ lệch ~14 > 10, thêm tương quan
         b = M.grab(self.wid)
         return "phong" if b is not None and M.in_room(b) else None
 
@@ -416,7 +421,7 @@ def chay(pid, kieu, thu, quy_tac=None):
 
 
 def debug(f):
-    a = cv2.imread(f)
+    a, _ = cua_so.sang_800(cv2.imread(f))   # ảnh chụp cửa sổ 1200×932 thì thu về 800×632
     print("vàng:", doc_vang(a))
     for Y in YS:
         for X in XS:

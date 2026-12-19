@@ -200,7 +200,9 @@ class Nick(phong.Tab):
         finally: self._dang_sua = False
 
 
-def la_golem(a): return float(cv2.matchTemplate(a[60:92, 640:795], TEN_MAP, cv2.TM_CCOEFF_NORMED).max()) > 0.8
+def la_golem(a):
+    s = float(cv2.matchTemplate(a[60:92, 640:795], TEN_MAP, cv2.TM_CCOEFF_NORMED).max()); phong.ghi("la_golem", s)
+    return s > phong.ng(0.8)
 
 
 def con_xu(nick, a):
@@ -302,7 +304,7 @@ def cho_chet(chu, gioi_han=25, quai=False):
 def thoat_nhanh(chu, khi_dong_y=None):
     """trong trận: THOÁT RA -> ĐỒNG Ý, nhìn liên tục tới khi thấy sảnh (không chờ cố định như ve_sanh).
     khi_dong_y: hàm gọi ngay sau khi bấm ĐỒNG Ý (vd nick phụ bấm Mời luôn, không chờ nick chính về sảnh)"""
-    hoi = lambda a: phong.man_hinh.lech(a, "dy", M.CONFIRM_PTS) < 10
+    hoi = lambda a: phong.man_hinh.khop(a, "dy", M.CONFIRM_PTS, chu.lon)   # cửa sổ 1200: nới bằng tương quan (cua_so.khop_diem)
     for _ in range(3):
         if not M.in_match(chu.chup()): break
         chu.bam(*M.EXIT_XY)

@@ -1,13 +1,15 @@
 """Kiểm và tự xếp ô vật phẩm 1–8 theo kiểu treo (CÁ NHÂN → VẬT PHẨM → Vật dụng, kéo thả).
 
-    .venv/bin/python treo/xep_do.py PID bot2000|bot800|darkhero          # xếp
-    .venv/bin/python treo/xep_do.py PID bot2000|bot800|darkhero --thu    # chỉ mở bảng, đọc ô, in ra; không kéo
+    .venv/bin/python treo/xep_do.py PID bot2000|bot800|darkhero|tap_ne  # xếp
+    .venv/bin/python treo/xep_do.py PID bot2000|bot800|darkhero|tap_ne --thu    # chỉ mở bảng, đọc ô, in ra; không kéo
 
 Kiểu có GOC (Dark Hero): thêm món AUTO phải nằm ở một ô góc (không số) bất kỳ trong 24 ô mang theo.
 
 Ô có số 1–6 ở màn này = phím 1–6 trong trận (TUI_DO.md). Kéo một món vào ô số: hai món đổi chỗ cho nhau.
 Món chưa nằm trong 24 ô mang theo (chỉ có trong túi hoặc chưa có) thì báo thiếu (chưa tự lấy từ túi).
 Cần game mở bằng ~/BomberTool/dylib/mo_game.sh (dylib có lệnh "keo"). Không bao giờ bấm XÓA.
+Cửa sổ 1200×932 (15/12/2026): chụp thu về 800×632, bấm / kéo thả nhân toạ độ 1,5, qua dylib/cua_so.py (CuaSo): toạ độ,
+mẫu ở treo/mau/ vẫn đo ở 800. Sau mỗi cú bấm con trỏ game được dời lên góc trời (tắt chú thích / con trỏ to che ô).
 """
 import sys, os, time, glob
 import cv2, numpy as np
@@ -15,6 +17,7 @@ sys.path.insert(0, os.path.expanduser("~/SacNuocAutoClick"))
 sys.path.insert(0, os.path.expanduser("~/BomberTool/dylib"))
 import macro as M
 import chuot
+import cua_so
 
 D = os.path.dirname(os.path.abspath(__file__))
 # cách xếp của từng kiểu treo: ô số -> món (tên mẫu ở treo/mau/do/)
@@ -24,9 +27,13 @@ KIEU = {
     # Dark Hero (người dùng chốt 15/12/2026; ô 4 Kim thay Kim Plus: Kim Plus không dùng được trong trận)
     "darkhero": {1: "radar", 2: "khien_plus", 3: "khien", 4: "kim", 5: "dinh", 6: "bong_dieu_khien", 7: "khien_doi",
                  8: "nhan_sam"},
+    # tập né (người dùng chốt 16/12/2026): như darkhero nhưng ô 5 = Khiên tự động, 6 = Khiên tự động đôi (đọc SỐ LƯỢNG ở thanh
+    # vật phẩm trong trận: số giảm = vừa ăn dame); Đinh + Bóng điều khiển về ô góc
+    "tap_ne": {1: "radar", 2: "khien_plus", 3: "khien", 4: "kim", 5: "khien_tu_dong", 6: "khien_tu_dong_doi", 7: "khien_doi",
+               8: "nhan_sam"},
 }
 # món AUTO chỉ cần nằm trong 24 ô mang theo: đặt ở ô góc (không số) nào cũng được
-GOC = {"darkhero": ["khien_tu_dong", "khien_tu_dong_doi"]}
+GOC = {"darkhero": ["khien_tu_dong", "khien_tu_dong_doi"], "tap_ne": ["dinh", "bong_dieu_khien"]}
 TEN = {"bong_dieu_khien": "Bóng điều khiển", "dinh": "Đinh bẫy", "khien_tu_dong_doi": "Khiên tự động đôi",
        "khien_tu_dong": "Khiên tự động", "khien": "Khiên", "khien_plus": "Khiên Plus", "lo_xo": "Lò xo",
        "khoan": "Khoan", "nhan_sam": "Nhân sâm", "radar": "Radar", "kim_plus": "Kim Plus", "kim": "Kim", "kim": "Kim", "khien_doi": "Khiên đội"}
@@ -78,26 +85,26 @@ def doc_o(a):
     return out
 
 
-def lat_trang(wid, cmd, x, y):
+def lat_trang(cs, x, y):
     """Bấm số trang túi, chờ vùng túi đổi rồi đứng yên 2 khung (game vẽ chậm: đọc ngay là ra trang cũ, thấy
     15/12/2026). Trang bấm trùng trang đang mở thì không đổi: chờ tối đa 1,2 s."""
     vung = lambda a: a[415:530, 443:726].astype(np.int16)
-    truoc = vung(M.grab_raw(wid)); M.click(cmd, x, y)
+    truoc = vung(cs.chup()); cs.bam(x, y)
     end = time.perf_counter() + 1.2; doi = False; cu = truoc
     while time.perf_counter() < end:
-        time.sleep(0.08); a = M.grab_raw(wid); v = vung(a)
+        time.sleep(0.08); a = cs.chup(); v = vung(a)
         if not doi: doi = float(np.abs(v - truoc).mean()) > 3
         elif float(np.abs(v - cu).mean()) < 1: return a
         cu = v
-    return M.grab_raw(wid)
+    return cs.chup()
 
 
-def tim_trong_tui(wid, cmd, mon):
+def tim_trong_tui(cs, mon):
     """Lật túi từng trang tìm món (mẫu tui/<mon>.png). Trả (trang, ô) và để túi ở trang đó; không thấy -> None."""
     t = MAU_TUI.get(mon)
     if t is None: return None
     for tr, (x, y) in enumerate(TRANG_TUI):
-        a = lat_trang(wid, cmd, x, y)
+        a = lat_trang(cs, x, y)
         for c, (cx, cy) in enumerate(O_TUI):
             if float(cv2.matchTemplate(a[cy + 4:cy + 44, cx:cx + 40], t, cv2.TM_CCOEFF_NORMED).max()) > 0.85: return tr, c
     return None
@@ -106,18 +113,18 @@ def tim_trong_tui(wid, cmd, mon):
 def toa_do(k): return O_SO[k] if isinstance(k, int) else O_GOC[k[1]]   # góc trên-trái khung ô (kéo vào giữa ô: +15, +14)
 
 
-def mo_bang(pid, wid, cmd):
+def mo_bang(cs):
     """Mở CÁ NHÂN → Vật dụng (đang mở sẵn thì thôi). True nếu thấy các ô (đọc được ít nhất 1 món)."""
-    a = M.grab_raw(wid)
+    a = cs.chup()
     if a is not None and any(doc_o(a).values()): return True
-    M.click(cmd, *CA_NHAN); time.sleep(1.2)
-    M.click(cmd, *VAT_DUNG); time.sleep(0.6)
-    M.click(cmd, *CHO_TRONG); time.sleep(0.3)  # dời chuột khỏi các ô để tắt chú thích
-    a = M.grab_raw(wid)
+    cs.bam(*CA_NHAN); time.sleep(1.2)
+    cs.bam(*VAT_DUNG); time.sleep(0.6)
+    cs.bam(*CHO_TRONG); time.sleep(0.3)  # dời chuột khỏi các ô để tắt chú thích
+    a = cs.chup()
     return a is not None and any(doc_o(a).values())
 
 
-def hoc(a, ten, p):
+def hoc(a, ten, p, lon=False):
     """Học mẫu mới: lưu ảnh ô p làm mẫu của món ten. Chỉ học khi ảnh ô KHÔNG giống món nào khác và ô không trống:
     15/12/2026 cú kéo chưa kịp đổi chỗ, tool lưu ảnh Đinh bẫy làm mẫu "Lò xo ở ô số" và "Khiên tự động đôi ở ô góc"
     -> lần sau nhận Đinh thành món khác, xếp sai ô (mẫu sai cất ở mau/do_sai_20261215/)."""
@@ -127,7 +134,8 @@ def hoc(a, ten, p):
         log(f"  KHÔNG học mẫu {TEN.get(ten, ten)} ở ô {p}: " + (f"ảnh giống {', '.join(TEN.get(n, n) for n in giong)}"
             if giong else "ô trống") + " (cú kéo chưa ăn?) - đọc lại ở vòng sau")
         return False
-    f = f"{D}/mau/do/{ten}__{loai}.png"; cv2.imwrite(f, m); MAU.setdefault(ten, []).append(cv2.imread(f))
+    # cửa sổ 1200: ảnh đã thu về 800 nhưng nhoè khác ảnh gốc -> lưu mẫu riêng "__1200" (không đè mẫu đo ở 800; MAU gộp theo tên món)
+    f = f"{D}/mau/do/{ten}__{loai}{'__1200' if lon else ''}.png"; cv2.imwrite(f, m); MAU.setdefault(ten, []).append(cv2.imread(f))
     log(f"  học mẫu mới: {TEN.get(ten, ten)} ở ô {loai}")
     return True
 
@@ -140,15 +148,16 @@ def xep(pid, kieu, thu=False):
     thieu_cuoi = []
     wid, cmd = M.find_wid(pid), M.cmd_file(pid)
     if os.path.exists(f"/tmp/sacnuoc_autoclick_{pid}"): M.ONCE.add(cmd)
+    cs = cua_so.CuaSo(wid, cmd, M.click, pid)   # chụp về 800×632, bấm / kéo theo toạ độ 800 (cả cửa sổ 1200×932)
     if not thu and not ("keo" in open(f"/tmp/sacnuoc_autoclick_{pid}").read().split()):
         log("tab này mở bằng dylib cũ (không kéo thả được): đăng nhập lại bằng app để mở tab mới"); return False
-    if not mo_bang(pid, wid, cmd): log("không mở được bảng CÁ NHÂN → Vật dụng"); return False
+    if not mo_bang(cs): log("không mở được bảng CÁ NHÂN → Vật dụng"); return False
     can = KIEU[kieu]; goc = list(GOC.get(kieu, [])); thieu = []
     for lan in range(len(can) + len(goc) + 4):
-        M.click(cmd, *CHO_TRONG); time.sleep(0.3)  # dời chuột khỏi ô (chú thích che ô), chờ game vẽ xong
-        o = doc_o(M.grab_raw(wid))
+        cs.bam(*CHO_TRONG); time.sleep(0.3)  # dời chuột khỏi ô (chú thích che ô), chờ game vẽ xong
+        o = doc_o(cs.chup())
         for _ in range(3):  # đọc 2 lần khớp nhau mới tin
-            time.sleep(0.15); o2 = doc_o(M.grab_raw(wid))
+            time.sleep(0.15); o2 = doc_o(cs.chup())
             if o2 == o: break
             o = o2
         log("ô 1–8: " + ", ".join(f"{k}={TEN.get(o[k], '-') if o[k] else 'trống'}" for k in range(1, 9)))
@@ -161,7 +170,7 @@ def xep(pid, kieu, thu=False):
         if not sai:  # ô số đã đúng: đưa món AUTO vào một ô góc
             mon = sai_goc[0]; can_het = set(can.values()) | set(goc)
             # ô góc đích: ưu tiên ô trống, không có thì ô góc chứa món kiểu này không cần
-            a = M.grab_raw(wid); goc_o = [("g", i) for i in range(len(O_GOC)) if not o_khoa(a, ("g", i))]
+            a = cs.chup(); goc_o = [("g", i) for i in range(len(O_GOC)) if not o_khoa(a, ("g", i))]
             if not goc_o:
                 log("CẢ 16 ô góc đều bị KHOÁ (nick chưa mở bằng \"Slot mở rộng\", shop trang 04, 9.000 vàng; tool không tự mua): "
                     "không đặt được " + ", ".join(TEN[m] for m in goc))
@@ -172,38 +181,38 @@ def xep(pid, kieu, thu=False):
             if tu is not None:
                 (x1, y1) = toa_do(tu); log(f"kéo {TEN[mon]} từ ô {tu} vào ô góc {dich[1]}")
             else:
-                tt = tim_trong_tui(wid, cmd, mon)
+                tt = tim_trong_tui(cs, mon)
                 if tt is None:
                     thieu.append(mon); log(f"thiếu {TEN[mon]}: không có trong ô mang theo lẫn túi (chưa mua?)"); goc.remove(mon); continue
                 cx, cy = O_TUI[tt[1]]; x1, y1 = cx + 33 - 15, cy + 28 - 14
                 log(f"kéo {TEN[mon]} từ túi (trang {tt[0] + 1}, ô {tt[1] + 1}) vào ô góc {dich[1]}")
             x2, y2 = toa_do(dich)
-            chuot.keo(cmd, x1 + 15, y1 + 14, x2 + 15, y2 + 14); M.click(cmd, *CHO_TRONG); time.sleep(0.4)
-            a = M.grab_raw(wid)
-            if doc_o(a).get(dich) != mon: hoc(a, mon, dich)
+            cs.keo(x1 + 15, y1 + 14, x2 + 15, y2 + 14); cs.bam(*CHO_TRONG); time.sleep(0.4)
+            a = cs.chup()
+            if doc_o(a).get(dich) != mon: hoc(a, mon, dich, cs.lon)
             continue
         k, mon = sai[0]
         tu = next((p for p, v in o.items() if v == mon and not (isinstance(p, int) and can.get(p) == mon)), None)
         if tu is None:  # không có trong 24 ô mang theo: tìm trong túi, thấy thì kéo thẳng từ túi vào ô số
-            tt = tim_trong_tui(wid, cmd, mon)
+            tt = tim_trong_tui(cs, mon)
             if tt is None:
                 thieu.append(mon); log(f"thiếu {TEN[mon]}: không có trong ô mang theo lẫn túi (chưa mua?)")
                 can = {a: b for a, b in can.items() if b != mon}; continue
             (cx, cy), (x2, y2) = O_TUI[tt[1]], O_SO[k]
             log(f"kéo {TEN[mon]} từ túi (trang {tt[0] + 1}, ô {tt[1] + 1}) vào ô {k}")
-            chuot.keo(cmd, cx + 33, cy + 28, x2 + 15, y2 + 14); M.click(cmd, *CHO_TRONG); time.sleep(0.4)
-            a = M.grab_raw(wid)
-            if doc_o(a).get(k) != mon: hoc(a, mon, k)  # chưa có mẫu ô số của món này: học từ ô vừa kéo vào
+            cs.keo(cx + 33, cy + 28, x2 + 15, y2 + 14); cs.bam(*CHO_TRONG); time.sleep(0.4)
+            a = cs.chup()
+            if doc_o(a).get(k) != mon: hoc(a, mon, k, cs.lon)  # chưa có mẫu ô số của món này: học từ ô vừa kéo vào
             continue
         log(f"kéo {TEN[mon]} từ ô {tu} vào ô {k}")
         cu = o[k]  # món đang ở ô k: sau khi kéo nó sang ô tu
         (x1, y1), (x2, y2) = toa_do(tu), toa_do(k)
-        chuot.keo(cmd, x1 + 15, y1 + 14, x2 + 15, y2 + 14); M.click(cmd, *CHO_TRONG); time.sleep(0.4)
-        a = M.grab_raw(wid); o2 = doc_o(a)
+        cs.keo(x1 + 15, y1 + 14, x2 + 15, y2 + 14); cs.bam(*CHO_TRONG); time.sleep(0.4)
+        a = cs.chup(); o2 = doc_o(a)
         # tự học mẫu: món đổi chỗ sang loại ô chưa có mẫu thì không nhận ra -> lưu ảnh ô đó làm mẫu mới
         for ten, p in ((mon, k), (cu, tu)):
-            if ten and o2.get(p) != ten: hoc(a, ten, p)
-    M.click(cmd, *DONG_LAI); time.sleep(0.5)
+            if ten and o2.get(p) != ten: hoc(a, ten, p, cs.lon)
+    cs.bam(*DONG_LAI); time.sleep(0.5)
     if thieu: log("THIẾU (chưa mang theo / chưa có): " + ", ".join(TEN[m] for m in thieu))
     thieu_cuoi = thieu
     return not thieu

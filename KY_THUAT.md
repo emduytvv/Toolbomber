@@ -84,6 +84,15 @@ theo file `mute`; kết quả ghi ra `/tmp/sacnuoc_am_luong_<pid>`.
   `/tmp/sacnuoc_autoclick_<pid>`. Python: `chuot.di(cmd, x, y)`, `chuot.co_di(pid)`. **Phải kiểm `co_di` trước:**
   dylib cũ đọc `di X Y` thành lệnh bấm lặp `X Y GIAY`.
 - `mo_game.sh` luôn mở bằng `open -n` (mở thêm được kể cả khi đang có tab khác); chỉ chặn nếu bản N đang chạy.
+- **Sửa lỗi văng `TypeText` (15/12/2026, build 14:13):** `gField` (ô nhận chữ bắt ở `MyInsert`) không retain; game dựng lại
+  ô (Backspace vào ô mật khẩu trống) thì ô cũ bị giải phóng, lệnh `go` sau đó gửi vào con trỏ treo → SIGSEGV
+  (`objc_msgSend` trong `TypeText`). File build **không ARC** (có `#error` nếu bật `-fobjc-arc`): `MyInsert` `retain` ô mới,
+  `release` ô cũ. `TypeText` thử firstResponder → cây view → (`fieldEditor:NO` nếu đúng lớp SDL) → `gField`. Hook
+  `insertText` cài lười ở `CaiMoc` (mỗi nhịp tới khi móc được; trạng thái ở `/tmp/sacnuoc_moc_<pid>`), vì tab thử đầu (bản 14:08) có
+  `gField` rỗng, `go` không vào chữ (nghi lớp `SDLTranslatorResponder` chưa có lúc Init; chưa xác nhận). Lệnh / giao thức / file `/tmp/sacnuoc_autoclick_<pid>`
+  giữ nguyên. Build: lệnh `clang -dynamiclib -arch arm64 -arch x86_64 -framework AppKit -framework AudioToolbox` ra file tạm
+  rồi `mv` đè (inode mới, tab đang chạy vẫn map bản cũ). **Tab đang chạy giữ dylib cũ tới khi mở lại** (hiện 10956 HLM36,
+  11072 BLUEE). Gỡ lỗi `go`: `/tmp/sacnuoc_go_<pid>` có thêm `nguon=` (first / cay_view / field_editor / gField / khong_co_o).
 - Dylib chỉ nạp lúc mở game: sửa dylib xong phải tắt game và mở lại. Mở lại có thể dừng ở màn chọn kênh (xem SANH.md).
 
 ## Tool cũ (`~/SacNuocAutoClick/`)

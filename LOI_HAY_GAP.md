@@ -4,6 +4,16 @@ Chuyển từ CLAUDE.md ngày 15/12/2026. Gặp lỗi mới mà giải được 
 
 ## Lỗi đã gặp, bài học
 
+- **Tool tập không kiểm nhân vật → HLM36 chơi nhầm Tia Chớp ~240 trận** (phát hiện 17/12/2026, người dùng báo). Soi chân dung
+  HUD (hàng 0 bảng người chơi, `train/du_lieu/ghi/*hlm36*` khung 15): 15/12 11:40 – 16/12 00:44 là Lucy, từ trận `20261216_005302` (lô tu1,
+  16/12 00:53) tới 17/12 09:3x là **Tia Chớp**; BLUEE Siêu Lucy suốt. Đổi giữa 00:45 và 00:52 ngày 16/12 (lúc xử lý sự cố "hết trận giả"
+  lô tu1, game không mở lại: cùng PID), chưa rõ cú bấm nào (có thể một cú bấm hồi phục / bấm tay rơi vào lưới nhân vật). Chế độ tập (`Dung`,
+  `chay_tap`, `chay_tap1`) chưa bao giờ kiểm nhân vật (`phong.chon_lucy` chỉ ở chế độ Dark Hero, mẫu 2.9.6) nên không ai thấy. HLM36 cũng **không có Siêu Lucy** (chỉ Lucy
+  thường). Sửa: `train/dieu_khien/nhan_vat.py` kiểm băng rôn trước MỖI trận, sai thì chọn lại, hỏng thì không F5
+  (CHARACTERS.md, train/GHI_CHU.md). Bài học: điều kiện của trận (nhân vật, đồ, map, máy) phải KIỂM mỗi trận bằng ảnh, không giả định.
+- **Chọn map Thuyền Chiến 15 hỏng (16/12/2026):** game đổi tên hiển thị của map thành "Leo hạng 9" (ô xem trước + khung BẢN ĐỒ), và cú bấm rãnh cuộn
+  đầu tiên sau XEM TOÀN BỘ bị nuốt. Không phải bấm trượt dòng. Bài học: mẫu "tên map" dễ cũ khi admin đổi tên, nhận map bằng 2 tên / bằng bàn cờ;
+  "trang không đổi" sau 1 cú bấm chưa đủ kết luận cuối rãnh (bấm lại 1 lần). Chi tiết: [SANH.md](SANH.md).
 - **Luôn gửi cả nhấn lẫn nhả.** SDL lọc lệnh nhả lẻ khi nó tưởng phím đã nhả. Gỡ phím kẹt bằng **nhấp nhanh**
   (nhấn 30 ms rồi nhả) từng mũi tên. Từng có lỗi nhân vật đi mãi sang trận sau vì chỉ gửi lệnh nhả.
 - **Bom tự đặt đầu round sau (chưa giải xong):** nick chưa đặt được bom lúc bấm (đứng chung ô, đang bị nhốt bóng)
@@ -16,13 +26,13 @@ Chuyển từ CLAUDE.md ngày 15/12/2026. Gặp lỗi mới mà giải được 
   dung sai `AT-2` vì chụp chậm có thể lỡ đúng giây.
 - Không chụp được (thu nhỏ, khoá màn hình): ghi "không chụp được, chờ", chờ 2 s rồi thử lại. Chỉ dừng khi
   `kill -0 PID` báo game đã tắt.
-- Stage Manager thu nhỏ cửa sổ nằm sau, nên tool không thấy gì. Autobot phải kéo game lên trước.
+- Stage Manager thu nhỏ cửa sổ nằm sau, nên tool không thấy gì. Autobot phải kéo game lên trước. Xem thêm mục Stage Manager cuối file.
 - Toạ độ bấm phải an toàn ở **mọi màn** (phòng chờ lẫn trong trận) nếu tool bấm liên tục.
 - Bấm bằng chuột thật (HID) thì SDL bấm vào chỗ chuột di chuyển tới lần cuối. Nếu người dùng đụng chuột giữa lúc
   tool di chuột và lúc bấm, cú bấm sẽ trượt chỗ. **Kiểm vị trí con trỏ ngay trước mouseDown.** Cửa sổ game có thể
   nằm ở màn hình phụ với toạ độ âm, ví dụ x = -1514.
 - Trong túi đồ **không bao giờ bấm `XÓA`**. `TRANG BỊ` / `CHỌN NHIỀU`, kéo thả hay nút túi "+" phải hỏi người dùng
-  trước (riêng tool tự mặc đồ người dùng đã yêu cầu, xem "Kế hoạch" ở đầu file). Rê chuột là đủ để đọc tooltip.
+  trước (riêng tool tự mặc đồ người dùng đã yêu cầu, xem mục "Kế hoạch" trong CLAUDE_TOOL.md). Rê chuột là đủ để đọc tooltip.
 - Bản 1 mở bằng `autoclick.sh start` thì game phải đang tắt. Bản 2 trở đi dùng `open -n`. Bản mở ngoài tool
   không có dylib nên không bấm chuột được. Hai bản cùng nick thì một bản bị đá ra.
 - HANDOFF nói trong file game có chuỗi `BotBan` (cơ chế khoá nick bot). `strings` trên bản 2.9.6 **không thấy**
@@ -51,4 +61,82 @@ Chuyển từ CLAUDE.md ngày 15/12/2026. Gặp lỗi mới mà giải được 
 - **`pkill -f` của app giết nhầm shell** (15/12/2026): bật Cặp 2 tab thì app chạy `pkill -f "macro.py cap|cap/cap.py"`;
   shell nào có chuỗi đó trong dòng lệnh (vd lệnh vừa mở app vừa `pgrep -fl "cap/cap.py"`) bị giết theo (exit 144).
   Kiểm tiến trình bằng `ps | grep "cap\.py"` ở lệnh riêng, đừng ghép với lệnh mở app.
+
+- **Stage Manager phải TẮT khi treo / train 2 tab** (15/12/2026): Stage Manager chỉ cho mỗi app một chỗ "trên sân khấu" trên
+  mỗi màn; mỗi tab game là một app riêng, nên tab mới mở / vừa được kích hoạt thì tab kia **tự bị đẩy ra dải bên**, người
+  dùng không hề ẩn gì. Cửa sổ trong dải chụp ra chỉ ~120×143 (thu nhỏ), kéo dài hơn 1 phút; tool không được kéo cửa sổ lên
+  trước (luật CLAUDE.md) nên mù tab đó. Đã tắt bằng `defaults write com.apple.WindowManager GloballyEnabled -bool false`
+  (kiểm: giá trị 0, cả 2 cửa sổ chụp lại 1200×932). Tắt rồi thì cửa sổ game bị che bởi cửa sổ khác vẫn chụp được, chỉ
+  đừng thu xuống Dock. Bật lại: Control Center → Stage Manager, hoặc `... GloballyEnabled -bool true`.
+
+- **Ảnh chụp đổi MÀU khi cửa sổ game nằm ở màn hình khác (16/12/2026, sự cố lô `tu1`: "hết trận" giả sau 12 s)**:
+  `CGWindowListCreateImage` trả byte theo hồ sơ màu của màn hình đang chứa cửa sổ. Máy này 2 màn: màn chính (Studio Display,
+  P3) nơi đo mọi mẫu / ngưỡng, màn trái (hồ sơ sRGB). Cửa sổ game kéo sang màn trái thì cả ảnh đậm màu hơn (nút THOÁT RA BGR
+  222,154,88 → 219,147,35; sàn gỗ R 159 → 179) nên `macro.in_match` (±15 mỗi kênh) sai, não thấy "ngoài trận" 12 s, ghi "het"
+  rồi tool dừng giữa trận đang chạy; mẫu ảnh khớp tương quan (sảnh, mời) vẫn đúng nên không ai nghi. Sửa: `dylib/cua_so.py`
+  `chuan_mau` đổi ảnh về hồ sơ màn chính (`dylib/man_hinh_chuan.icc`) ở `chup_tho` và ở `M.grab` (`cap/phong.py`); `in_match`
+  nới kênh R ±25. Không cần kéo cửa sổ về màn chính. Chẩn đoán nhanh: so trung bình vùng nút THOÁT RA `a[597:622, 650:785]`
+  với (222, 154, 88). `CHUAN_MAU=0` tắt. Lần đầu nghi mẫu thiếu hay ảnh 1200: sai (đường chụp luôn đi qua `ve_800`).
+
+- **Game văng ra màn ĐĂNG NHẬP giữa lúc tool tập chạy (16/12/2026 01:40, BLUEE)**: `ve_sanh` không có nhánh cho màn này nên cứ "màn lạ 3 s -> ←"
+  mãi, người dùng phải nhắc. Lần `treo/dang_nhap.py` đầu: điền đủ, bấm ĐĂNG NHẬP nhưng 20 s vẫn ở màn đăng nhập (cú bấm bị nuốt?), chạy lại
+  thì vào ngay. Sửa: tool tự đăng nhập (`Tab.dang_nhap`, xem train/GHI_CHU.md mục hồi phục) và `dang_nhap.py` bấm lại sau 7 s, tối đa 3 lần.
+  Không bấm ← ở màn đăng nhập (vô ích).
+
+- **Game NUỐT PHÍM MŨI TÊN, nhân vật đứng 1 ô cả trận (16/12/2026 01:47–02:32, HLM36)**: Space / numpad (Radar, Kim) vẫn ăn, riêng ←↑→↓ không
+  tác dụng; đường gửi phím của tool đúng (cùng `key stream` với nick kia). Tool không biết, đánh tiếp 6 trận vô ích ("hụt đẩy thùng 17/19",
+  điểm né vô nghĩa). **Cách nhận**: `lenh.jsonl` / log: giữ 1 hướng >= 1 s mà `p` đổi < 0,1 ô trong khi ô kề là sàn trống; số ô khác nhau mà nhân vật
+  đứng qua = 1–2 cả trận (bình thường >= 29). Bộ dò tự động: `nao/phim_chet.py` (công tắc `PHIM_CHET`), log `[nick] PHÍM MŨI TÊN CHẾT ...`.
+  **Cách chữa**: tắt hẳn game bằng **`kill -9 PID`** (`SIGTERM` KHÔNG tắt được game) -> `~/BomberTool/dylib/mo_game.sh N` (HLM36 = bản 1,
+  BLUEE = bản 2; N lấy từ `AUTOCLICK_FILE` của tiến trình: `ps eww -o command= -p PID`) -> `treo/dang_nhap.py PID_MỚI NICK` -> sửa `TEN_PID` (`chay.py`)
+  + `DANG_LAM.md` mục 4. **Mở lại game giữa trận thì máy chủ văng CẢ 2 nick về màn đăng nhập** (phải đăng nhập lại cả hai; `tim.phuc_hoi` tự làm).
+  Tool tự làm hết sau trận đó: `dieu_khien/mo_lai.py` + `tim.xu_ly_phim_chet` (công tắc `TU_MO_LAI_GAME`, thử khô `MO_LAI_KHO=1`; hỏng 2 lần thì dừng lô). Gốc
+  (vì sao game hỏng phím) chưa rõ: giả thuyết trạng thái nhập liệu SDL của tiến trình game sau khi gục / dựng phòng nhiều lần; chỉ chữa bằng mở lại.
+  Kèm: thread né HLM36 trận 014719 chết im sau 2,7 s không dòng lỗi -> `tran.ne` nay bắt `Exception`, ghi traceback vào log (tối đa 10 khung lỗi / trận).
+  Đầu mỗi trận tool gửi nhả cả 4 mũi tên cho PID (chỉ key-up).
+  **Báo nhầm 16/12 11:45 (lô tu10, HLM36 trận 114458)**: log "PHÍM MŨI TÊN CHẾT (36.2s) ... chỉ đứng 2 ô" KHÔNG phải nuốt phím: nick bị thùng nhốt hốc 2 ô (2,2)-(3,2) giây 6–71, vẫn đổi ô 112 lần bằng mũi tên, rồi đi 59 ô sau khi máy phá thùng (BLUEE cùng trận 83 ô). Đã siết bộ dò kiểu B (`PC_SONG`): [train/GHI_CHU.md](train/GHI_CHU.md) mục PHÍM MŨI TÊN CHẾT. Sau trận đó tool kill + mở lại game HLM36 oan (không hại, nhưng lô sau bị gián đoạn). Chưa có lần nuốt phím thứ 2 thật.
+
+---
+
+- **Mở lại game thì hiện hộp "Có bản mới 2.9.9" (16/12/2026 11:48, HLM36)**: game mở mới ở màn chọn kênh nhưng phủ hộp tối "Máy bạn đang dùng
+  bản 2.9.6. Bấm CẬP NHẬT: game tự tải bản mới, cài đè rồi tự mở lại", **chỉ có nút CẬP NHẬT (~(400, 416) ở 800)**; Esc, bấm ra ngoài, bấm Kênh
+  đều không ăn (hộp chặn hết). `dang_nhap.py` cũ thấy màn "chon_kenh" (mẫu chỉ nhìn ô tiêu đề, khớp 0,987 qua hộp), bấm Kênh 6 vô ích rồi
+  thoát mã 1 ("xong: chon_kenh") -> `mo_lai.py` mở lại 2 lần vô ích, dừng lô. Nhận ra: ảnh `/tmp/sacnuoc_cap_man_dang_nhap_PID_*.png`.
+  **Sửa**: `treo/dang_nhap.py` nhận màn `cap_nhat` (mẫu `treo/mau/cap_nhat.png`, tiêu đề hộp, ngưỡng 0,8, kiểm TRƯỚC mọi màn), log lý do rõ,
+  thoát **mã 2** (không thử lại). Tool KHÔNG tự bấm CẬP NHẬT (đổi bản game có thể hỏng dylib / mẫu ảnh / toạ độ, 2.9.6 -> 2.9.9): người dùng quyết.
+  Trong khi chưa cập nhật, game chạy sẵn (BLUEE, bản 2.9.6 đã đăng nhập) vẫn chơi bình thường; **mở lại game nào cũng gặp hộp này** -> đừng
+  `kill -9` game đang sống (xem mục phím mũi tên chết ở trên).
+  **Cập nhật 16/12/2026 13:00:** người dùng tự bấm CẬP NHẬT, game lên 2.9.9, dylib vẫn nạp (ad-hoc, không hardened runtime). **Cách cập nhật an toàn với dylib**:
+  (1) chỉ người dùng (hoặc agent được người dùng đồng ý) bấm CẬP NHẬT trên tab bị hộp chặn; game tải, cài đè `/Applications/SacNuocOnline.app`, tự mở lại
+  KHÔNG qua mo_game.sh (không dylib) hoặc chỉ đóng hẳn (lần này đóng hẳn); (2) kiểm `ps` + `lsof -p PID | grep autoclick`; thiếu dylib thì `kill -9` đúng PID tab đó (không đụng tab kia) rồi
+  `dylib/mo_game.sh N`; (3) `treo/dang_nhap.py PID NICK`; (4) kiểm `Info.plist` = bản mới, tiêu đề cửa sổ có số bản. Tab đang sống (BLUEE 2.9.6) cứ để chạy, đừng tắt (mở lại sẽ gặp bản mới).
+  Tool tự mở lại game (`dieu_khien/mo_lai.py`, `tim.xu_ly_phim_chet`) khi `dang_nhap.py` thoát mã 2 vì hộp cập nhật: **DỪNG hẳn** (cờ `Tab.cap_nhat`, log "game đòi CẬP NHẬT ... DỪNG"), không thử lại / kill tiếp.
+
+- **Codex không đọc / ghi được dữ liệu trên ổ T5** (16/12/2026): `train/du_lieu/ghi`, `nd_bong`, `cache_mon` là symlink
+  sang `/Volumes/Samsung_T5`; sandbox `codex exec -s workspace-write` báo lỗi symlink, chỉ xem được ảnh, không ghi file.
+  Cách làm: chép thư mục cần chấm về máy (vd `train/du_lieu/ca_v2_cham/`) rồi cho Codex `-C` vào bản chép, xong chép
+  kết quả về.
+
+## App báo "can't use this version ... with this version of macOS" (16/12/2026)
+
+- `SacNuocTool.app` chép từ máy khác có binary `minos 27.2`, máy này macOS 26.6.2 (Info.plist ghi 14.0 nên không lộ).
+- Xem: `otool -l <app>/Contents/MacOS/<file> | grep -A4 LC_BUILD_VERSION`.
+- Sửa: build lại trên máy đang dùng: `~/SacNuocAutoClick/build_app.sh` (ghi đè app: hỏi người dùng trước). Binary khác (`key`, `keyrec`, `winid`) gặp tương tự thì `swiftc -O` lại.
+
+## Cờ gán lúc chạy không tới module đã `from ... import` (17/12/2026)
+
+- `chay.py tap1` / `tim.chay_tap1` đặt `hang_so.PHONG_RIENG = True` SAU khi `nhan_dien/nhin_ban.py` đã `from chung.hang_so import PHONG_RIENG` → bản chép trong nhin_ban luôn False → `THAN_RIENG` (nhận mũ đỏ bị mép cắt làm mình ở phòng riêng) **chưa từng chạy trong trận thật**: tu12 vẫn mù 43–78 s đầu trận ở hốc hàng 0–1 (9/10 lượt farm tệ 16/12, lô 00:12 17/12), quả bóng đầu 55–83 s.
+- Sửa: đọc `hang_so.PHONG_RIENG` lúc gọi (`nhin_ban.toi_o_vien`). Phát lại 17 lượt: quả đầu (tính từ 0 s) 10 lượt mù ~60 s → 4–6 s.
+- Bài học: cờ nào gán lúc chạy (không phải env) thì module dùng nó phải đọc `hs.TEN` lúc gọi (như `chan_dung.py`), không `from hang_so import TEN`. Đo phát lại nhớ đặt env `PHONG_RIENG=1` cho lượt tap1.
+
+## BLUEE mang nhầm bộ BOT 2000 từ ~17/12 01h (17/12/2026)
+
+- BLUEE (ô 1 Bóng điều khiển, 2 Đinh, 3 Khiên tự động đôi, 4 Khiên tự động, 5 Khiên, 6 Khiên Plus, 8 Kim; không Radar, Kim nằm ô 8) từ ~17/12 01h (sau lần BOT 2000 / xếp lại) tới 09:51 17/12. Não bấm "Radar" = phím 1 → thực ra là **Bóng điều khiển** → tự nổ (GHI_CHU "Trúng sớm đầu trận"). HLM36 vẫn đúng bộ darkhero nên không bị.
+- Sửa 17/12 09:51: `xep_do.py 29349 darkhero` ngay ở phòng chờ (CÁ NHÂN bấm được ở phòng chờ, không cần về sảnh), 8 lần kéo ~15 s, `--thu` báo "ô đã đúng kiểu darkhero".
+- Bài học: trước mỗi lô nên kiểm thanh vật phẩm / ô 1–8 (`xep_do.py PID darkhero --thu`, không bấm gì ngoài mở bảng): ô 1 phải là Radar, ô 4 Kim. Đề xuất: `chay.py tap1` tự chạy bước này đầu lô, thiếu Radar / Kim thì log cảnh báo.
+
+## Bảng V bị mở lúc bot đang đánh: nhân vật đứng im rồi chết (19/12/2026, trận boss 115418)
+- Dấu hiệu: hướng game nhận = (0, 0) trong nhiều giây dù bot vẫn gửi mũi tên; phím món (1–8) vẫn ăn. Người dùng mở cửa sổ game, bấm V xem đồ → mũi tên chỉ chạy con trỏ trong bảng.
+- V là phím bật / tắt: đừng bấm mù để đóng. `san_boss/nick.py` (`_dong_bang_v`) nhìn ảnh, chắc bảng đang mở (mẫu `mau/bang_v_x.png`: mở ≥ 0,95, 8.300 ảnh khác ≤ 0,62) mới bấm V.
+  Mới thử trên bàn giả, chưa gặp lại ngoài trận thật. Bot khác (nao_pro) chưa có phần này.
 
