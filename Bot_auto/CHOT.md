@@ -167,6 +167,9 @@ Khác nhau ở cách gây dame:
   nhất là **tư duy đặt bom liên tục** để tận dụng hết suất bóng.
   **Ưu tiên số 1: quả gốc nào thả ra cũng phải được NỐI SÁT NÚT, hoặc kéo 2–3 quả nối; không đặt ra để đó rồi đặt linh tinh** (người dùng nhắc 2 lần, 19/12/2026; cách làm + số đo: cuối `nao_chuyen_nghiep.md`).
   **ÁP CHO CẢ NÃO BOSS** (người dùng ~12:20): "boss né những bom đã đặt rồi, nhưng bom sát nút thì nó không phản ứng kịp" → quả nối phải phủ ô địch đang đứng AN TOÀN ngoài vùng quả gốc.
+  **Học từ 8 video người pro (người dùng 19/12/2026 ~12:50):** họ KHÔNG đúng 100 %, chỉ tham khảo và học điều mình chưa biết: tư duy, cách dùng item, di chuyển. Phong cách giữ của mình:
+  **di chuyển chủ động, tự do hơn họ; timing bom phải hơn họ** vì mình có thông số. Chủ yếu cho não chuyên nghiệp, phần di chuyển + item dùng chung với boss.
+  Cách làm: cắt từng trận → **Codex phân tích 2 trận một lượt** (đỡ hết usage) → tổng hợp.
 - **"2 tab" = 2 agent, mỗi agent lo 1 não, làm song song; nhưng BÀN NÃO SĂN BOSS TRƯỚC** (người dùng 19/12/2026).
 - **Nick:** não săn boss = **BLUEE + xyztt** (phòng boss phải có 2 nick); não chuyên nghiệp = **HLM36**. Mật khẩu để ở
   `treo/tai_khoan.json`, không ghi vào .md.
