@@ -40,7 +40,7 @@ class TamBoss:
 class CuaBoss(Cua):
     def __init__(self, so, ts, tsb, tt): super().__init__(so, ts, tt); self.tsb = tsb; self.bat = False; self.xoa()
 
-    def xoa(self): super().xoa(); self.dinh = set(); self.xa = set(); self.cho_no = []; self.het_khien = 0.0; self.vang = False; self.chieu = {}; self.che = False; self.du_kien = None; self.no_chieu = {}; self.dang_kich = None; self.sap_thoat = None; self.giu = None; self.kich_space = False; self.xa_minh = frozenset(); self.dinh_ke = frozenset(); self.tre_bong = {}; self.k_het = None
+    def xoa(self): super().xoa(); self.dinh = set(); self.xa = set(); self.cho_no = []; self.het_khien = 0.0; self.vang = False; self.chieu = {}; self.che = False; self.du_kien = None; self.no_chieu = {}; self.dang_kich = None; self.sap_thoat = None; self.giu = None; self.kich_space = False; self.xa_minh = frozenset(); self.dinh_ke = frozenset(); self.tre_bong = {}; self.k_het = None; self.chua = frozenset()
 
     def dat_trang_thai(self, bat, dinh, xa, now):
         """gọi TRƯỚC moi_nhip"""
@@ -126,6 +126,8 @@ class CuaBoss(Cua):
     def _san(self, bt, lich, gap=False):
         san = super()._san(bt, lich, gap)
         if not self.bat: return san
+        if not gap:
+            for i in self.chua: san.di[i] = False                  # nick né chừa đồ tăng sức cho nick đánh: không giẫm qua (chỉ khi đang đứng chỗ sạch)
         e = self.het_khien
         if e > self.now:                                    # khiên: chỉ còn phần tia sau lúc hết khiên
             for i, ks in enumerate(san.khoang):

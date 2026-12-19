@@ -61,9 +61,14 @@ class VatPhamBoss(VatPham):
 
 
 class VongBoss(VongChoi):
-    def __init__(self, dk, cs=None, ten_nguon="", su_kien=None, xem=False, dong_doi=(), coi_la_boss=None, danh=True):
+    def __init__(self, dk, cs=None, ten_nguon="", su_kien=None, xem=False, dong_doi=(), coi_la_boss=None, danh=True, pet=()):
+        """pet = chuỗi pet của nick này đọc từ json phòng trước trận (vd ["PET:Pet051@3"]); không đưa thì coi như pet KHÔNG cứu"""
         super().__init__(dk, cs, ten_nguon, su_kien, xem); self.tsb = doc_tsb(); self.nao = NaoBoss(self.so, self.ts, self.tsb, dong_doi, self._su_kien, xem, coi_la_boss, danh); self.vp = VatPhamBoss(self.ts); self.vp.cho = lambda: self.nao.xong_sam; self.vp.kim = self.nao.bam_kim; self.vp.da_kim = lambda now: self.nao.don.t_mon.__setitem__("needle", now)
-        self.nao.co_pet = danh; self.pet = None      # xyztt chưa chắc có pet (0x7bd040 chưa kiểm): không chờ
+        self.pet = None; self.pet_phong = " ".join([pet] if isinstance(pet, str) else pet or ()); self.nao.co_pet = self._pet_cuu("")
+
+    def _pet_cuu(self, chu):
+        """chỉ pet trong thong_so_boss.json["pet"]["ma_cuu"] mới cứu / bật Superman; từ 19/12/2026 10:02 nick săn boss mang pet hút vàng"""
+        return any(m in self.pet_phong or m in chu for m in self.tsb["pet"]["ma_cuu"])
 
     @property
     def dang_nhat(self): return self.nao.t_chet is not None
@@ -74,6 +79,7 @@ class VongBoss(VongChoi):
 
     def xu_ly(self, s, kieu_bong=None, o_do=(), mau=None):
         if s.get("pet") and s["pet"] != self.pet: self.pet = s["pet"]; self.sk("boss_pet", pet=self.pet)
+        mn = next((n["id"] for n in s.get("nguoi") or () if n["minh"]), None); self.nao.co_pet = self._pet_cuu(str((s.get("pet") or {}).get(mn) or ""))
         self.nao.dat_do(o_do, s.get("tui") or {}); tiep = super().xu_ly(s, kieu_bong, o_do, mau)
         if not self.xem:
             for mon in self.nao.bam:

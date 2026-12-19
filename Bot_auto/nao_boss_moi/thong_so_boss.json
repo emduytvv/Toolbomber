@@ -11,7 +11,7 @@
   "bat_tu_boss": 0.96, "_bat_tu_boss": "ĐO 0,96 s sau khi boss thoát nhốt (3 trận)",
   "nghi_mon": 0.35, "_nghi_mon": "s giữa 2 lần bấm cùng món khi chưa thấy xác nhận. CHƯA ĐO",
   "cach_mon": 0.08, "_cach_mon": "s tối thiểu giữa 2 món khác nhau: không bấm 2 món cùng nhịp. CHƯA ĐO server có từ chối món bấm sát nhau không",
-  "ma_boss": {"N18": {"ten": "Super Fighter", "co_chieu": true, "so_chet": 3, "chac_chet": 3}, "N07": {"ten": "Dark Hero", "co_chieu": false, "so_chet": 5}}, "_ma_boss": "bo_nho/BOSS.md 19/12/2026: Super Fighter 1 trận (tên đọc ra None, nhận bằng mã), Dark Hero 2 trận (không ra chiêu, có khiên 3 s, trận 120 s). Boss lạ: coi như CÓ chiêu",
+  "ma_boss": {"N18": {"ten": "Super Fighter", "co_chieu": true, "so_chet": 3, "chac_chet": 3, "tran_dai": 180}, "N07": {"ten": "Dark Hero", "co_chieu": false, "so_chet": 5, "tran_dai": 120}}, "_ma_boss": "bo_nho/BOSS.md 19/12/2026: Super Fighter 1 trận (tên đọc ra None, nhận bằng mã), Dark Hero 2 trận (không ra chiêu, có khiên 3 s, trận 120 s). Boss lạ: coi như CÓ chiêu",
   "chieu": {
     "_": "CHIÊU Super Fighter, đo 2 lần trong 1 TRẬN (19/12/2026 05:38): bóng dưới chân nó đúng lúc thoát nhốt, nổ hình chữ nhật xuyên vật cản",
     "cot": 10, "hang": 10, "_cot_hang": "|lệch cột| <= 10; |lệch hàng| <= 10 có thể chỉ do bàn cao 13 ô, chưa chắc hết hình",
@@ -40,7 +40,9 @@
     "nhot_dai": {"N18": 0.45, "N07": 0.40}, "nhot_la": 0.40, "_nhot_dai": "s boss tự thoát: Super Fighter 0,55 / 0,55 / 0,50 / 0,30; Dark Hero 0,35-0,56; lần cuối nằm ~6 s",
     "diem": 45, "gan_don": 3, "diem_gan_don": 2.5
   },
+  "diem_mot_cuu": {"nhot": -2.4, "nhot_duong": -0.6},
   "pet": {
+    "ma_cuu": ["Pet051"], "_ma_cuu": "chỉ Thủy Long (Pet051) cứu và bật Superman; pet khác (Pet023 Cún Mali, pet hút vàng) thì bị nhốt là bấm Kim ngay",
     "_": "Pet Thủy Long: bị nhốt thì 60% được cứu, tối đa 2 lần / trận; cứu xong 60% bật Superman 12 s (PETS.md, CHOT mục 8)",
     "cho": 0.12, "_cho": "ĐO 7 lần pet cứu: 0,01-0,103 s sau khi bị nhốt. Bấm Kim ngay thì pet chỉ cứu 2/12 lần, không bấm thì 5/8 lần -> Kim có vẻ giành lượt của pet: chờ ngần này rồi mới bấm",
     "toi_da": 2, "superman_dai": 12.0, "dich_kip": 0.35, "_dich_kip": "s: địch tới chạm được trong ngần này thì bấm Kim ngay, không chờ pet"
@@ -49,10 +51,17 @@
   "mon_bo_qua": ["needleplus"], "_mon_bo_qua": "KIM PLUS không dùng được trong trận (người dùng 19/12/2026): không bấm, không tính vào số lần thoát nhốt. Khiên Plus (shieldplus) vẫn dùng",
   "mang": {"lang": 0.15, "tre": 0.12, "tre_thuong": 0.06, "nghi": 1.0, "toi_da": 0.5, "_": "ĐO 11 trận lô 2-3: gói server không lần nào cách > 0,1 s, trễ ~0,04 s; trận 091523 (thua) đứng 0,6-2,2 s, trễ 0,47-0,57 s. lang / tre = ngưỡng coi là giật; nghi = s phải êm lại mới đánh tiếp; toi_da = giây biên né cộng thêm"}, "buoc_boss": 5,
   "cho_mat_boss": 0.3, "_cho_mat_boss": "s boss biến mất khỏi danh sách mới coi là đã chết (có cờ gục thì ngay)",
-  "giu_mang_o": 4.5, "giu_mang_o_keo": 1.5, "diem_yeu": {"thung": 1.4, "thung_mon": 1.5}, "diem_giu_mang": {"xa_may": 0.2, "thang_may": -0.3, "nhot": -3.0, "nhot_duong": -0.8, "_": "hết đồ cứu (khiên, Kim; pet chỉ 60%): giữ cách boss >= giu_mang_o ô, sợ bị nhốt góc. BLUEE gục = mất trận (2/5 trận lô 1)"},
+  "vong_3s": [0.06, 0.07, 0.09, 0.11, 0.11, 0.11, 0.10, 0.09, 0.08, 0.07], "he_so_vung": 2.2, "_vong_3s": "xác suất boss ở vòng k bước sau ~3 s (đo 1150 mẫu lô 1-2)", "gap_gio": 40,
+  "noi": {"_": "NỐI SÁT GỐC. ĐO 33 trận: boss thấy bóng thì rời vùng sau trung vị 0,17 s (không có bóng: 0,41 s) -> còn trong vùng sau 0,4 s: 15%, dính keo: 64%",
+    "no": 2.97, "tre_hien": 0.08, "phan_xa": 0.08, "mem": 0.12, "p_toi_da": 0.95, "quen_vi_tri": 0.6,
+    "truoc": [0.25, 1.9], "w_khien": 0.18, "w_min": 0.3, "w_max": 0.75, "w_tha": 0.85, "tia_khien": 1.0, "bien_ra": 0.13, "vao": 0.55,
+    "p_min": 0.13, "p_tha": 0.3, "o_lai": [[0.0, 0.95], [0.1, 0.7], [0.2, 0.43], [0.3, 0.25], [0.4, 0.15], [0.6, 0.1], [1.0, 0.05], [1.5, 0.0]], "p_chac": 0.8, "p_bit": 0.4, "p_xa": 0.45, "p_xa_lau": 0.3, "cach_goc": 0.45,
+    "_truoc": "gốc còn truoc[0]..truoc[1] s thì tính; w = giây boss được thấy quả nối: có khiên w_khien, không khiên = giờ mình cần để ra + bien_ra, tối đa w_max; vao = còn ngần này mới bước vào ô thả, sớm hơn thì rình ở ô sạch"},
+  "quen_o_hut": 4.0, "bat_tu_mat_thu": 1.5,
+  "giu_mang_o": 4.5, "giu_mang_o_keo": 1.5, "do_tang_suc": [1, 2, 3, 4, 13], "diem_yeu": {"mon_1": 22, "mon_gan": 16, "mon_xa": 9, "thung": 1.4, "thung_mon": 1.5}, "diem_giu_mang": {"xa_may": 0.2, "thang_may": -0.3, "nhot": -3.0, "nhot_duong": -0.8, "_": "hết đồ cứu (khiên, Kim; pet chỉ 60%): giữ cách boss >= giu_mang_o ô, sợ bị nhốt góc. BLUEE gục = mất trận (2/5 trận lô 1)"},
   "diem": {
     "_": "ghi đè điểm của não né khi CÓ boss",
     "xa_may": 0.02, "thang_may": -0.05, "nhot": -1.2, "nhot_duong": -0.3, "thung": 0.4, "giay_di": -0.2, "di_dao": 0.6,
-    "ap_sat": 12, "chan": 5, "he_so_sam": 1.6, "tui_som": 12, "noi_day": 9, "danh": 30, "cho_roi": 0.25, "gan_boss": -0.06, "noi_no": -7.0, "he_so_keo": 1.6, "keo": 12, "tia_xa": -5, "roi_tia": 6, "dat_xa": 8, "tia_dinh": -5, "giu_mang": 1.2
+    "ap_sat": 12, "chan": 5, "he_so_sam": 1.6, "tui_som": 12, "noi_day": 28, "rinh": 15, "bam_boss": 0.25, "san_trong": 3.5, "danh": 30, "cho_roi": 0.25, "gan_boss": -0.06, "noi_no": -7.0, "he_so_keo": 1.6, "keo": 12, "tia_xa": -5, "roi_tia": 6, "dat_xa": 8, "tia_dinh": -5, "giu_mang": 1.2
   }
 }
