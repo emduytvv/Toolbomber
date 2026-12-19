@@ -9,7 +9,7 @@ Luật người dùng chốt: [CHOT.md](CHOT.md). Mục 2 có quyền chủ đ�
 | Đọc bộ nhớ | `bo_nho/` | XONG, chỉ đọc |
 | Não né + farm | `nao/` | XONG, **BẢN KHOÁ** (10 trận 0 dính, commit `1ed8d52`); 19/12 sửa 1 dòng `nguy.py` (thùng bị 2 quả với tới), chưa đánh lại chuỗi |
 | Tìm boss 2 nick | `san_boss/` | XONG: ~1,7 s / vòng, 54 vòng liền không hỏng; gặp boss ~12 % số lần vào; có nhặt map thưởng (`nhat_thuong.py`) |
-| Não săn boss | `nao_boss/` | Tổng 6 trận boss: hạ 4, hoà 2. Lô 1 (5 Dark Hero) hạ 3. **Đang sửa trước lô 2** |
+| Não săn boss | `nao_boss/` | Tổng 6 trận boss: hạ 4, hoà 2. Lô 1 (5 Dark Hero) hạ 3. **Đang săn lô 2** |
 | Não chuyên nghiệp | `nao_pro/` | BƯỚC 1 (múa bom + nối sát nút): 8 trận, nhốt máy nhiều nhưng còn dính 4; chờ Codex phân tích rồi sửa |
 
 ## Nick (PID đổi khi mở lại game)
@@ -21,8 +21,8 @@ Luật người dùng chốt: [CHOT.md](CHOT.md). Mục 2 có quyền chủ đ�
 
 ## Việc tiếp theo
 **Não săn boss** (tư duy: [tai_lieu/thiet_ke/nao_san_boss.md](tai_lieu/thiet_ke/nao_san_boss.md), số đo: [bo_nho/BOSS.md](bo_nho/BOSS.md))
-1. Codex đã phân tích lô 1 ([báo cáo](tai_lieu/phan_tich/20261219_boss_lo1.md)); Claude đang sửa: Space làm nổ Bóng điều khiển của mình (5 / 8 lần dính), bám boss khi dính Keo, đếm đủ số lần nhốt
-   (Dark Hero 5, Super Fighter 3) mới lao vào chạm, Keo làm đòn mở, chiêu nổ sớm. Xong → lô 2 (5 trận).
+1. Đã sửa theo lô 1 ([phân tích Codex](tai_lieu/phan_tich/20261219_boss_lo1.md)), bản `dfe8a264bda5`: Bóng điều khiển kiểu nhanh, Keo mở đòn, đếm đủ số lần nhốt, giữ 1 khiên
+   cứu mạng. **Đang săn lô 2 (5 trận)** → Codex phân tích → sửa → lô 3.
 2. Săn tiếp theo lô, đếm tỉ lệ thắng, số lần dính, Rương nhặt được; kiểm Keo có làm chậm boss không. Dark Hero chưa đánh bằng não mới.
 3. Ổn rồi mới cho xyztt đánh cùng.
 
