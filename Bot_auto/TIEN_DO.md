@@ -46,13 +46,8 @@ Cày vàng BLUEE + xyztt: `san_boss/cay_vang.sh` (não `1ceffab7`, chạy rời;
 - Gắn vào não: bảng "Còn lại sau lượt 19/12" trong [mon_chung.md](tai_lieu/thiet_ke/mon_chung.md) (riêng `noi_vong` bên pro đã gắn). Gộp cửa an toàn: đề xuất đã viết ở đó, **CHƯA duyệt**, chỉ làm khi 2 não đứng yên.
 - Đọc thêm: [ban_giao/phan_chung.md](tai_lieu/ban_giao/phan_chung.md).
 
-### 4. Codex: video pro · 33 / 38 trận đã viết (28 trận thuộc nhóm đủ; nhóm 27 30 42 13 43 thiếu bảng cuối)
-- **3 trận / lượt, 1 luồng** (người dùng 17:05). Đang chạy từ 22:00. Đứt thì kiểm `pgrep -fl codex_nhom` rồi chạy lại lệnh này (nhóm đã đủ tự bỏ qua, nhóm dở làm nốt):
-  `cd tai_lieu/video_pro2`
-  `python3 ../../do_dac/chay_roi.py /tmp/codex_roi.log bash ./codex_nhom.sh "27 30 42 13 43" "04 29 39" "21 40"`
-- Chạy lại cùng lệnh là LÀM TIẾP: nhóm có `<!-- DU -->` thì bỏ qua, nhóm dở giữ các trận đã ghi. Log `scratchpad/codex_video.log`; báo cáo `tai_lieu/phan_tich/video/`. Dừng êm: tạo `tai_lieu/video_pro2/DUNG_VIDEO`.
-- Hết usage nữa: báo người dùng rồi ĐỢI họ đổi tài khoản, Claude không làm thay. Việc ít ảnh (review bản ghi) bị đứt: `codex exec resume … <id> -`.
-- Đủ 38 trận → tổng hợp cùng `VIDEO_PRO.md` cũ → hỏi người dùng dạng option.
+### 4. Video pro · XONG 38 / 38 (22:57)
+- Tổng hợp: [tai_lieu/VIDEO_PRO2.md](tai_lieu/VIDEO_PRO2.md), đang hỏi người dùng (mục A, B). CHƯA duyệt thì chưa đưa vào não. Codex rảnh, dành để review lô.
 
 ### Luật chạy chung
 - Việc lâu (Codex, đánh trận) mở bằng `do_dac/chay_roi.py LOG lenh…` để không chết theo phiên. 2 agent không sửa chung 1 file: `nao_boss_moi/` của boss; `nao_pro/`, `mon/vong.py`, `mon/don_no.py` của HLM36; phần `mon/` còn lại + `san_boss/` của phần chung.
