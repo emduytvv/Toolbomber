@@ -137,5 +137,7 @@ Góc dưới ô (|dx| ≥ 15 và dy ≥ 7) nằm ngoài cả tia ngang lẫn tia
 **Giờ:** Space trên Đinh → nổ ~0,058–0,073 s; tốc 10 đi được ~21 px = đúng "nửa ô". Bom rơi vào ô đang đứng nếu lúc bấm còn cách ranh ≥ 5 px.
 **Bằng chứng hiện có (`do_dac/do_nua_o.py`, 24 trận HLM36):** đang ở TRONG ô có tia nhưng ngoài hộp trúng: 33 lượt, dính 0 (lâu nhất 0,30 s, lệch xuống 17–19 px); trong hộp: 14 lượt, dính 9.
 Chưa có lượt nào đứng giữa 2 ô mà CẢ 2 đều có tia → phải đo thật trước khi tin.
+**ĐO THẬT 15:34 (153410_luot): DẢI GIỮA 2 CỘT LÀ SAI, dính 2 / 2** (lệch ngang 19,5 và 17,4 px, dy = 0): tia ngang là một dải liền, 2 ô kề cùng có tia thì không có khe. Chỉ còn 1 cửa: **GÓC DƯỚI ô Đinh**
+(lệch ngang ≥ 15 VÀ lệch xuống ≥ 6 px), đúng lời người dùng "giẫm ở góc"; đang đo. Space → tia hiện (202 lần Đinh): trung vị 0,059–0,071 s, p05 0,039, p95 0,118 s. Tia chấm theo x, y trên máy mình; chạm 1 khung hình là dính.
 **Thứ tự làm:** (1) đo dải giữa 2 cột và góc dưới trên game thật, lúc còn khiên tự động / có khiên dự phòng; (2) kiểu "lướt" trong lớp Dinh, dùng chung 2 não: chọn hướng chạy + điểm bấm theo tốc lúc đó, kiểm cả lúc nổ SỚM nhất và
 trễ phím; (3) không đủ điều kiện (tốc thấp, bị chặn, lệch) thì mới dùng kiểu khiên; (4) không giảm tỉ lệ nổ 100 % của Đinh.
