@@ -1,6 +1,6 @@
 # Bot_auto · Đang ở đâu (đọc file này TRƯỚC khi làm tiếp)
 
-Cập nhật: **19/12/2026 ~10:45**. File này chỉ giữ TRẠNG THÁI HIỆN TẠI, ngắn; xong việc thì sửa lại, chuyện cũ chuyển sang [NHAT_KY.md](NHAT_KY.md).
+Cập nhật: **19/12/2026 ~11:00**. File này chỉ giữ TRẠNG THÁI HIỆN TẠI, ngắn; xong việc thì sửa lại, chuyện cũ chuyển sang [NHAT_KY.md](NHAT_KY.md).
 Luật người dùng chốt: [CHOT.md](CHOT.md) (mục 2: cứ chủ động làm tiếp, không cần xin phép; mục 8: món; mục 11: hai não).
 
 ## Tóm tắt
@@ -23,7 +23,7 @@ Luật người dùng chốt: [CHOT.md](CHOT.md) (mục 2: cứ chủ động l�
 ## Đang chạy: 3 agent (tiếp tục bằng SendMessage theo mã, mất thì giao agent mới đọc file này)
 | Agent | Mã | Đang làm | Xong thì |
 |---|---|---|---|
-| Săn boss | `ad13f3a853b6d0687` | Lô 4 xong: Super Fighter 7 / 7, Dark Hero 8 / 12 (hoà 4). Cả 2 nick pet hút (Pet054, tầm hút 3 ô; người dùng: giữ, không xét bonus vàng). Đang đánh **lô mốc 10 trận** bản cũ, log `lo5_moc.log` | So với não mới |
+| Săn boss | `ad13f3a853b6d0687` | NGHỈ, chờ não mới. **Mốc lô 5** (10 trận, bản cũ `0f53171b189a`, pet hút): hạ 9 / 10, trung vị Super Fighter 26,3 s (5 / 5), Dark Hero 51,7 s (4 / 5); bom thường trúng 11 / 383; 271 / 573 s sân trống | Đánh 10 trận não mới, so cùng thước |
 | Não boss mới | `a843a28e5978d7b94` | `nao_boss_moi/`: **nối sát gốc (~0,3–0,5 s), giữ 1–2 suất, bịt lối, hết món xịt** (cuối `nao_san_boss.md`); rồi các việc dở cũ. Không đụng `nao_boss/` | Đạt kiểm + lô 4 xong → đổi chỗ vào `nao_boss/`, commit, săn lô 5, so giây hạ boss |
 | Não chuyên nghiệp | `a3e30df975f4bbcf0` | Lô 2 trận (101333, 101648): 0 dính, máy chết 2 + 3, nối 14 / 54 trúng, món tấn công 6 + 5. Đang sửa: nối còn ~0,35 s, Đinh giữ tâm, 9 lần hết đường, thêm Keo / Bẫy / Bóng tàng hình, **phòng phải khoá** | Lô 2 trận → review độc lập |
 
@@ -32,7 +32,7 @@ Luật người dùng chốt: [CHOT.md](CHOT.md) (mục 2: cứ chủ động l�
 ## Việc tiếp theo
 **Não săn boss** (tư duy: [tai_lieu/thiet_ke/nao_san_boss.md](tai_lieu/thiet_ke/nao_san_boss.md), số đo: [bo_nho/BOSS.md](bo_nho/BOSS.md))
 - Tổng từ lô 2: Super Fighter 12 / 12, Dark Hero 4 / 6 (hoà vì thiếu sức đánh sau khi hết Sâm, hoặc mạng giật). Trọng tâm: Dark Hero.
-- Ổn rồi mới cho xyztt đánh cùng.
+- Chỉ BLUEE dame, xyztt chỉ né + nhặt (người dùng 19/12 ~11:00).
 - Map vàng sau Dark Hero: còn lượt thì nhặt sạch (287 / 288 món), hết 5 lượt / ngày thì game trả 0 vàng → thoát ngay (đã báo người dùng, chưa thấy phản đối).
 
 **Não chuyên nghiệp** (tư duy v1 + mọi ý người dùng: [tai_lieu/thiet_ke/nao_chuyen_nghiep.md](tai_lieu/thiet_ke/nao_chuyen_nghiep.md))
