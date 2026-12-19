@@ -155,11 +155,12 @@ khi tập với máy. Đích mỗi trận: ≥ 10 đòn nối, ≥ 6 món tấn 
 | Ô | Món | Ô | Món |
 |---|---|---|---|
 | 1 | Lò xo | 5 | Bóng điều khiển |
-| 2 | Khiên Plus | 6 | Đinh |
+| 2 | Khiên đội | 6 | Đinh |
 | 3 | Khiên | 7 | Phi tiêu |
-| 4 | Kim | 8 | Sâm (bấm ngay giây 0, khỏi mở V thêm 1 lần) |
+| 4 | Keo | 8 | Sâm |
 
-Bảng V: Radar, Khoan, Keo, Bẫy chuột, Bóng tàng hình, Vỏ chuối, Khiên đội, Kính soi, Khiên tự động + đôi (tự bật). Không mang: Bình oxy, Thuốc, Kim Plus.
+(Đổi ~12:00: bỏ Khiên Plus vì đánh rank không mang được; Kim sang bảng V vì bị nhốt thì ô Ctrl tự hiện Kim.)
+Bảng V: Kim, Radar, Khoan, Bẫy chuột, Bóng tàng hình, Vỏ chuối, Kính soi, Khiên tự động. Không mang: Khiên Plus, Bình oxy, Thuốc, Kim Plus.
 - **Ý Claude, CHƯA ĐO: ô Ctrl = phím thứ 9.** Mở V 1 lần chọn Khoan (Enter: chọn, không dùng) → Ctrl 3 cái; rồi chọn Radar → mỗi 30 s Ctrl 1 cái, khỏi mở lại V. Món đang ở ô Ctrl đọc ở
   0x7b5804 (số thứ tự trong bảng 39 tên) nên không cần nhìn ảnh. Cần đo: chọn được trong lúc đếm ngược không, Ctrl ăn sau bao lâu, vừa đi vừa Ctrl được không, mở V → chọn mất bao lâu.
 - Mở V phải đứng yên (~0,9–1 s, đo cũ): chỉ mở khi ô đang đứng sạch đủ lâu, nguy thì đóng ngay.
@@ -182,3 +183,44 @@ Bảng V: Radar, Khoan, Keo, Bẫy chuột, Bóng tàng hình, Vỏ chuối, Khi
 - **Giờ còn lại:** càng về cuối càng nghiêng về đánh. Đang có Sâm / Superman → nghiêng về đánh.
 - **Cơ hội ngon (địch khó thoát) thì luôn đánh**, bất kể đang muốn farm bao nhiêu.
 - Món chỉ thiếu 1 loại mà lâu không rơi thì đừng đi tìm mãi.
+
+### Đã làm (Claude, 19/12 11:30): `NaoPro._pha`, thông số `farm` trong `thong_so_pro.json`
+`muốn = thiếu × còn gì × (1 + 0,3 × so địch) × giờ × (0,6 nếu đang Sâm / Superman)`, trượt mượt 1,5 s, rồi trộn `diem_farm` ↔ `diem_danh`. Bản ghi có sự kiện `pro_muon` đủ từng thành phần.
+Phát lại 9 trận: bắt đầu 0,95, qua mốc 0,5 đúng 1 lần mỗi trận (giây 12–32), hết thùng về 0, trận thiếu Giày mãi (074635) không kẹt. Hai lỗi bắt được nhờ phát lại: đầu trận bị vây nên chỉ đếm
+thùng kề thì muốn farm rơi còn 0,44 (giờ thùng phía sau tính 0,4); lời nguyền làm chậm bị hiểu là thiếu Giày.
+
+## Lô 10:49 và 11:13 (Claude, 19/12; mỗi lô 2 trận, chưa đủ để chắc tỉ lệ)
+| | 10:13 `ea873f5c` | 10:49 `5580db04` | 11:13 `9dde2c68` |
+|---|---|---|---|
+| Nối trúng / thả | 14 / 54 | 2 / 8 | 13 / 22 |
+| Hết đường | 9 | 2 | 3 |
+| Máy dính có bom mình | 38 | 18 | 26 |
+| Máy chết / trận thắng | 5 / 0 | 5 / 1 | 7 / 1 |
+| Mình dính | 0 | 0 | 0 |
+| p99 (ms) | 6,1 / 6,5 | 5,7 / 5,6 | 6,4 / 6,8 |
+
+**Vì sao 10:49 gần như không nối:** ô nối đã nằm sẵn trong danh sách ô trú với nghĩa "trú chỗ khác, nổ xong quay lại", nên bot đi đường vòng và tới trễ; thêm kế hoạch tính quãng đường theo đường chim bay.
+Đòn nào cần tới ô TRƯỚC giờ nổ thì phải gọi `kq.lay_dich(ô)`, đừng tin `kq.sach[ô]`.
+
+## Lô 11:30, độ muốn farm (`0ce441e7`): chỉ tính được 1 trận
+- 113057: **thắng** giây 168, 0 dính, nối trúng 5 / 11 (riêng bịt lối 0 / 3), hết đường 1 (giây 72,8, Lò xo thoát), p99 6,4 ms. Độ muốn farm qua 0,5 ở giây ~18, về 0 ở giây ~52 khi hết thùng (lúc đó 6 / 8 / 10).
+- 113400: bỏ, người dùng bấm vào cửa sổ game ở giây 43.
+- Tắt từ bản này về sau: 4 pha cũ, mốc 5 / 5 / 8.
+
+## Quả ĐÃ nổ không kéo nổ quả thả sau nó (sửa ở `cua_pro._tinh`, SAU lô 11:30, chưa đánh thật)
+Phát lại 10 trận: số quả bị báo nhầm "nổ ngay" 70 → 10; không quả nào nổ thật mà bản mới báo trễ hơn bản cũ (3 ca nghi ở 111312 đều do việc xảy ra sau: nối thêm, kích, phi tiêu).
+
+## MỖI QUẢ GỐC PHẢI CÓ QUẢ NỐI SÁT NÚT (người dùng 19/12/2026 ~12:15, nhắc lần 2: ưu tiên số 1)
+"Các bóng đầu đặt ra toàn bỏ trống, phải tư duy nối vào sát nút, hoặc kéo 2–3 bom nối sát nút. Không thấy nối nhiều, toàn đặt ra để đó rồi đặt linh tinh."
+
+**Đo (`nao_pro/dem_noi.py`, 13 trận 10:13–12:10):** 1.015 đợt nổ có gốc: **76 % gốc nổ một mình**; nối < 0,6 s chỉ 56 (5,5 %); kéo 2+ quả sát nút 15 (1,5 %).
+Với máy, quả nối < 0,6 s nhốt 9 / 134 (~7 %), quả nằm lâu chỉ 1,6–3,5 % → nối sát đáng hơn rải.
+
+**Đổi cách nghĩ:** không còn "rải rồi tiện thì nối". Một đơn vị đánh = **1 VÒNG: thả gốc → đi một vòng ngắn quanh đó → quay lại đúng lúc gốc còn ~0,5 s → kéo 1–3 quả nối → thoát khi còn ~0,3 s.**
+- Lúc chọn chỗ thả gốc là chọn luôn: dãy ô nối (1–3 ô liền đường đi), giờ quay lại, lối thoát. Không có vòng khả thi thì đừng thả gốc (trừ farm thùng / mở đường).
+- Gối vòng: 2–3 gốc lệch giờ ~0,8–1,2 s trên cùng một đường đi khép kín, để vừa nối xong gốc này là tới gốc kia.
+- Kéo 2–3 quả: thả liền trên đường chạy ra, mỗi quả nằm trong tia của quả trước, mở rộng vùng nổ về phía lối thoát của địch.
+- Bom farm cũng là gốc: phá thùng xong vẫn nối nếu có địch gần.
+- Địch không ở gần lúc gốc sắp nổ thì nối để CHẶN lối / giữ nhịp cũng được, nhưng giữ 1 suất thoát hiểm; không rải linh tinh cho hết suất.
+**Đích (sau pha farm):** gốc bỏ trống ≤ 40 %, nối < 0,6 s ≥ 35 % số gốc, kéo 2+ ≥ 12 %, mình dính không tăng.
+

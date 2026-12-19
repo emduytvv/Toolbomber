@@ -164,6 +164,7 @@ Khác nhau ở cách gây dame:
   mái, hạ nhanh để khỏi phải né lâu.
 - **Não 2: CHUYÊN NGHIỆP (đánh người / máy).** Dame mục tiêu bằng **múa bom**; giữ item cẩn thận, dùng đúng lúc; né bom; quan trọng
   nhất là **tư duy đặt bom liên tục** để tận dụng hết suất bóng.
+  **Ưu tiên số 1: quả gốc nào thả ra cũng phải được NỐI SÁT NÚT, hoặc kéo 2–3 quả nối; không đặt ra để đó rồi đặt linh tinh** (người dùng nhắc 2 lần, 19/12/2026; cách làm + số đo: cuối `nao_chuyen_nghiep.md`).
 - **"2 tab" = 2 agent, mỗi agent lo 1 não, làm song song; nhưng BÀN NÃO SĂN BOSS TRƯỚC** (người dùng 19/12/2026).
 - **Nick:** não săn boss = **BLUEE + xyztt** (phòng boss phải có 2 nick); não chuyên nghiệp = **HLM36**. Mật khẩu để ở
   `treo/tai_khoan.json`, không ghi vào .md.
