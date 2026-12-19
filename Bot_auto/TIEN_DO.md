@@ -18,7 +18,7 @@ Luật người dùng chốt: [CHOT.md](CHOT.md) (mục 2: cứ chủ động l�
 |---|---|---|---|
 | BLUEE (tên trận `MxD`) | đánh boss | 26282 | Siêu Lucy, **pet hút vàng (từ 19/12 ~10:02, không còn Thủy Long cứu)**; 8 ô: Radar, Keo, Đinh, Kim, Sâm, Bóng điều khiển, Khiên đội, Khiên |
 | xyztt | đi cùng, chỉ né | 54943 | Lucy, **pet hút vàng (Pet054, từ 19/12)**, không Radar; ~1.015 Khiên; Rương Hero để nguyên, không mở |
-| HLM36 (`xHyo`) | não chuyên nghiệp | 64142 | Siêu Thiên Sứ; 8 ô (xếp 10:02): Lò xo, Khiên Plus, Khiên, Kim, Bóng điều khiển, Đinh, Phi tiêu, Sâm; bảng V: Radar, Khoan, Keo, Bẫy chuột, Bóng tàng hình… (bảng ở cuối `nao_chuyen_nghiep.md`) |
+| HLM36 (`xHyo`) | não chuyên nghiệp | 64142 | Siêu Thiên Sứ, pet Thủy Long; 8 ô: Lò xo, Khiên đội, Khiên, Keo, Bóng điều khiển, Đinh, Phi tiêu, Sâm; bảng V: Kim (bị nhốt → Ctrl), Radar, Khoan…; **không Khiên Plus** (rank cấm) |
 
 ## Đang chạy: 3 agent (tiếp tục bằng SendMessage theo mã, mất thì giao agent mới đọc file này)
 | Agent | Mã | Đang làm | Xong thì |

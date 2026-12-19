@@ -124,13 +124,16 @@ ngoặc), chỉ giữ TƯ DUY + LUẬT GAME, bỏ phần riêng của bot nhìn 
 - **Săn boss: được dùng HẾT, tuỳ bot** (Sâm, Khiên, Kim, Đinh, Keo, Bẫy, hẹn giờ…) (52). Đồ rẻ: chọn cách nhanh nhất.
 - **KIM PLUS KHÔNG DÙNG ĐƯỢC trong trận: bỏ qua hẳn món này** (người dùng 19/12/2026). Thoát nhốt chỉ tính Kim thường.
 - **ĐỒ MANG CỦA HLM36 (người dùng 19/12/2026 ~10:00):** ô **1–6 là chỗ của món QUAN TRỌNG** (bấm gấp trong lúc đánh); **Radar, Khoan để ở bảng V**. Lò xo (bật nhảy)
-  và Khiên Plus quan trọng, PHẢI mang.
+  quan trọng, PHẢI mang (Khiên Plus: lúc đầu có, ~12:00 bỏ, xem dưới).
   - **Chủ động dùng HẾT mọi món có hiệu quả**: thêm Bóng tàng hình, Keo ("màng nhện", trước bảo không dùng với người, NAY DÙNG; Claude hiểu màng nhện = Keo dính), Bẫy chuột.
   - **Bỏ món vô dụng:** Bình oxy (pet cứu hay không là tính ngay lúc bị nhốt, nằm lâu thêm không ích gì), Thuốc (thuật toán phải không bao giờ nhặt trúng đồ xấu).
   - **Bẫy chuột: phải có 2 THÙNG ĐỐI DIỆN NHAU mới đặt được** (người dùng; Claude còn phải đo lại điều kiện đúng).
   - **Lò xo:** (1) thoát khi bị bịt hết lối, (2) đặt bom rồi nhảy qua chính quả đó để đổi bên.
-  - **Khiên đội (khiên đỏ có cánh, 5 s) PHẢI DÙNG** (người dùng 19/12 ~11:50 thấy bot bỏ quên: code thiếu món này). Claude đổi: ô 8 = Khiên đội, Sâm sang bảng V.
-  - **Khiên (Plus + thường): không chia cứng.** Dùng khi HẾT ĐƯỜNG hoặc khi CHỦ ĐỘNG lao vào dame.
+  - **HLM36 BỎ KHIÊN PLUS** (người dùng 19/12 ~12:00): sau này đánh rank không mang được, nên tập không có nó từ giờ. **Boss thì món nào dùng được cứ dùng.**
+  - **Kim để ở bảng V:** bị nhốt thì ô Ctrl TỰ HIỆN Kim, bấm Ctrl là dùng (người dùng). **Khiên đội (đỏ có cánh, 5 s) vào ô số, PHẢI DÙNG** (trước đây code bỏ quên).
+  - → 8 ô: 1 Lò xo, 2 Khiên đội, 3 Khiên, 4 Keo, 5 Bóng điều khiển, 6 Đinh, 7 Phi tiêu, 8 Sâm (ô 4 và 8 do Claude chọn). Bảng V: Kim, Radar, Khoan, Bẫy chuột, Bóng tàng hình,
+    Vỏ chuối, Kính soi, Khiên tự động.
+  - **Khiên: không chia cứng.** Dùng khi HẾT ĐƯỜNG hoặc khi CHỦ ĐỘNG lao vào dame.
 
 ## 9. Thiết kế não: NGƯỜI DÙNG DUYỆT (18/12/2026 tối)
 Bản duyệt: [tai_lieu/thiet_ke/nao_tong_hop.md](tai_lieu/thiet_ke/nao_tong_hop.md). Trả lời 1A 2A 3A 5A:
