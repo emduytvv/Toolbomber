@@ -23,7 +23,7 @@ Lệnh chạy trong `Bot_auto/san_boss/`, `PY=~/SacNuocAutoClick/.venv/bin/pytho
 
 ## Tham số
 - `--mau-doi 0,5,1,3` (mặc định): mỗi nick 1 màu đội (nick đánh đỏ, phụ 1 lam, phụ 2 vàng, phụ 3 lá); `--mau-doi ""` = không đổi màu.
-- `--o-lai 5-10` (`OLAI=5-10` ở `cay_vang.sh`, mặc định; người dùng 20/12): bàn thường đứng yên ngẫu nhiên 5–10 s từ lúc vào trận rồi mới thoát; 0 = thoát ngay. Có bóng người lạ trên sàn thì ra luôn. Gặp boss thì đánh ngay.
+- `--o-lai 4.5-5.5` (`OLAI=4.5-5.5` ở `cay_vang.sh`, mặc định; người dùng 20/12): bàn thường đứng yên ngẫu nhiên 5–10 s từ lúc vào trận rồi mới thoát; 0 = thoát ngay. Có bóng người lạ trên sàn thì ra luôn. Gặp boss thì đánh ngay.
 - `--khach PID:TÊN`: ghi tay tên khi không đọc được từ bộ nhớ.
 
 - Ở phòng chờ quá 3 s mà chưa F5: chủ phòng tự khoá mọi ô trống, chừa đúng số chỗ cho nick mình (`Nick.LAU_PHONG`, tin `khoa_o` trong log). Người lạ lọt vào trước F5: bỏ phòng, tạo phòng mới.
