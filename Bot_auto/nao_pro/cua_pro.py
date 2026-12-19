@@ -1,25 +1,22 @@
 """Cửa an toàn của não chuyên nghiệp = nao/cua.py + duyệt quả NỐI (biên đặt riêng, vẫn tính giờ nổ xấu nhất) + kiểm cụm bị kích sớm."""
-from cua import Cua, BanThem, TamThem, bong_gia
-from duong import phu_nho
-from kieu import Khoang
-from nguy_pro import tinh
-from tam import TamBong
+import copy
+from cua import Cua
+from duong import phu_nho, gop
 
 
 class CuaPro(Cua):
     def __init__(self, so, ts, tsp, tt): super().__init__(so, ts, tt); self.tsp = tsp
 
-    def _lich(self, them=()):
-        """chép cua.Cua._lich, dùng nguy_pro.tinh (đã sửa lỗi báo thiếu)"""
-        ban, tam, now = self.ban, self.tam, self.now; gia = {}; tb = {}
-        for n, (i, t, s) in enumerate(self.cho + list(them)): gia[-10 - n] = bong_gia(-10 - n, i, t); tb[-10 - n] = TamBong(-10 - n, (), s, "minh", True, s, None, True)
-        bt = BanThem(ban, gia, now); lich = tinh(bt, TamThem(tam, tb), self.so, now)
-        for x in ban.tia:
-            hien = now - ((0.48 if x.loai == 0 else self.so.tia_song_con) - x.con)
-            lich.them((x.c, x.r), Khoang(now, max(now, hien + self.so.tia_song) + self.so.bien_tan, -1, "tia_that", True))
-        return bt, lich
+    san_thu = None; kq_thu = None
+    def san_them(self, san, p, tp, tam):
+        """bản sao nhẹ của `san` có thêm 1 bóng ĐỊCH thả ở ô p lúc tp (chặn đường + vùng nổ; p nằm trong tia sắp nổ thì nổ lây theo)"""
+        s = copy.copy(san); s.khoang = list(san.khoang); s.sach_tu = list(san.sach_tu); s.bong = san.bong | {p}; so = self.so
+        a = tp + so.no_sau_min - so.bien_no - self.ts["tre_server"] + self.ts["bot_bien_no"]; dai = 2 * so.bien_no + so.tia_song + 0.2
+        for u, v in san.khoang[p]:
+            if v > tp: a = min(a, max(u, tp)); break
+        for c in phu_nho(san.luoi, p, tam)[0]: k = gop([list(z) for z in san.khoang[c]] + [[a, a + dai]]); s.khoang[c] = k; s.sach_tu[c] = k[-1][1]
+        return s
 
-    san_thu = None
     def _san(self, bt, lich, gap=False):
         """nhớ sân của lần thử gần nhất (đã có quả định đặt) để đếm ô thoát sau khi thả"""
         self.san_thu = super()._san(bt, lich, gap); return self.san_thu
@@ -29,6 +26,7 @@ class CuaPro(Cua):
         ts = self.ts; cu = ts["bien_space"], ts["du_dat"]; ts["bien_space"], ts["du_dat"] = self.tsp["bien_space"], self.tsp["du_don"]
         try: ok, vi, kq = self.duyet_dat(x, y, h, suat)
         finally: ts["bien_space"], ts["du_dat"] = cu
+        self.kq_thu = kq
         if not ok: return False, vi, 0.0
         return True, "", min(9.0, max(kq.du(j) for j in kq.sach))
 

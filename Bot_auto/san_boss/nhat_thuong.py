@@ -4,8 +4,20 @@ nên không dùng được ở đây.
     nt = NhatThuong(luoi); h = nt.buoc(m, do, now)     # m = dict người của mình, do = [(c, r, mã, ...)], h = mã phím hướng hoặc None
     python nhat_thuong.py                              # thử khô trên du_lieu/bonusdark01.json: 2 nick, 75 s, nhặt được bao nhiêu món
 Chọn đích: (tổng giá trị món nằm trên đường + ở đích) / (số ô đi + 1), giữ đích tới khi lấy xong. Đứng giữa món mà không mất thì bỏ món đó (không nhặt được)."""
-import collections, json, os, sys
-D = os.path.dirname(os.path.abspath(__file__))
+import collections, json, os, sys, time
+D = os.path.dirname(os.path.abspath(__file__)); LUOT, LUOT_NGAY = os.path.join(D, "luot_thuong.json"), 5      # 5 lượt có thưởng mỗi ngày (đo 19/12/2026); hết lượt vẫn vào map nhưng trả 0 vàng
+
+
+def so_luot():
+    """số lượt map thưởng đã dùng HÔM NAY (giờ máy); sang ngày mới tự về 0"""
+    try: d = json.load(open(LUOT))
+    except (OSError, ValueError): return 0
+    return d.get("so", 0) if d.get("ngay") == time.strftime("%Y-%m-%d") else 0
+
+
+def them_luot(): n = so_luot() + 1; json.dump({"ngay": time.strftime("%Y-%m-%d"), "so": n}, open(LUOT, "w")); return n
+
+
 GIA = {96: 14, 35: 10, 34: 6, 33: 4, 32: 2, 31: 1, 30: 0.5}            # 96 rương xanh, 35 túi đỏ, 34 tím, 33 xanh ngọc, 32 xu vàng, 31 bạc, 30 đồng. Giá trị tương đối, CHƯA ĐO
 PHIM = {(1, 0): 124, (-1, 0): 123, (0, 1): 125, (0, -1): 126}
 

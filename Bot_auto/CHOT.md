@@ -143,5 +143,7 @@ Khác nhau ở cách gây dame:
   nick lấy 1 túi đỏ trước (2 nick 2 túi khác nhau), có túi rồi thì bỏ túi đỏ còn lại, đi nhặt vàng lẻ. Vẫn né tia.
 - **Đánh boss: VÔ TRẬN DÙNG SÂM LUÔN để giết cho dễ** (người dùng 19/12/2026).
 - Săn boss tiếp: **đợi não đánh boss viết xong rồi chạy một thể** (người dùng 19/12/2026).
+- **VÀNG CÓ LÀ NHẶT HẾT** (người dùng 19/12/2026): Super Fighter đánh xong là hết trận; **Dark Hero xong còn vào map vàng, phải nhặt sạch cả map**.
+  (Đo: mỗi ngày 5 lượt có thưởng; hết lượt thì game báo không nhận thưởng, 0 vàng → đang cho thoát ngay.)
 - **Tìm trận phải THẬT NHANH, KHÔNG DELAY; sửa xong phần này rồi mới train** (người dùng 19/12/2026).
 - **Super Fighter dùng Kim (nước phủ gần cả bàn): BẬT KHIÊN SẴN trước khi đánh trúng**, nó dùng Kim thì bù thêm khiên ngay.

@@ -1,0 +1,488 @@
+"""KIỂM OFFLINE não săn boss (không đụng game, không gửi phím).
+
+    python nao_boss/kiem_boss.py --giong [FILE ...]      # không có boss: quyết định phải Y HỆT não né từng nhịp
+    python nao_boss/kiem_boss.py --ban-tay               # bàn dựng tay từng đòn, có cả ca hỏng (khiên không lên, Đinh không ăn, boss đổi hướng...)
+    python nao_boss/kiem_boss.py --ban-ghi FILE ... --boss "Zom Kang"     # coi 1 máy là boss, lấy tia thật làm đáp án + đo thời gian
+Bàn dựng tay chỉ trả lời thay bộ nhớ game cho đúng món vừa bấm; trễ món là SỐ GIẢ ĐỊNH, không chứng minh gì về boss thật.
+"""
+import argparse, bisect, os, random, sys, time
+from collections import Counter
+D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D); sys.path.insert(1, os.path.join(D, "..", "nao"))
+import vong_boss
+import mo_xe, kiem_choi
+from ban import Ban
+from tam import Tam
+from kieu import SoDo, COT, HANG
+from doc import mau_tu_s, NguonPhatLai
+from duong import N, BEN, VEC, cs, o_, o_cua, tam_px, o_phu
+from nguy import trung_nhieu
+from nao_boss import NaoBoss
+from viec import BoNao
+import struct
+
+DO = ["shield", "shieldplus", "tshield", "pin", "remote", "ginseng", "needle", "glue"]
+
+
+class BanTay:
+    """bàn đứng yên + trả lời của 'bộ nhớ' cho món bấm. hong = tập món bấm mà không ăn; boss đi theo danh sách ô (lặp)"""
+    def __init__(self, hang, boss, toc_boss=5.0, hong=(), tui=None, bong=(), tre=0.10, khien_boss=None, toc=8, chieu=0, dong_doi=None, danh=True, hut=0.0, mam=0, ma="N18", so_chet=3, cham=True, dd=None):
+        self.so = SoDo(); self.ts = mo_xe.doc_json("thong_so_choi.json"); self.tsb = vong_boss.doc_tsb(); self.sk = []; self.t = 100.0; self.gio = 20.0
+        self.ban, self.tam = Ban(self.so), Tam(self.so); self.nao = NaoBoss(self.so, self.ts, self.tsb, ("xyztt",) if dd else (), lambda ten, **k: self.sk.append((round(self.gio, 3), ten, k)), danh=danh); self.chieu_con = chieu; self.tu_choi = 0; self.kb_het = 0.0; self.tui_cu = set(); self.cham = cham; self.cham_chet = 0; self.ma, self.so_chet = ma, so_chet; self.sam = 0.0; self.toc0, self.suc0, self.sb = toc, 3, 4; self.sb0 = 4; self.hut = hut; self.rd = random.Random(mam); self.ban2 = dong_doi; self.hu = []; self.guc_b = False; self.t_nhot_b = 0.0; self.so_nhot_b = 0; self.do = []; self.nhat = []
+        self.luoi = "".join("1" if k == "#" else "2" if k == "x" else "0" for h in hang for k in h); i = "".join(hang).index("M"); self.x, self.y = map(float, tam_px(i)); self.h = None
+        self.duong = [cs(o) for o in boss]; self.k = 0; self.bx, self.by = map(float, tam_px(self.duong[0])); self.vb = toc_boss * 40; self.hb = None; self.hong, self.tre, self.toc, self.suc = set(hong), tre, toc, 3
+        self.tui = {"shield": 2, "shieldplus": 3, "tshield": 1, "pin": 3, "remote": 3, "ginseng": 1, "needle": 1, "radar": 6} if tui is None else tui
+        self.bong = [[n + 1, c, r, self.t - tuoi, tam, False, "may"] for n, (c, r, tuoi, tam) in enumerate(bong)]; self.id = 50; self.tia = []; self.bay = set(); self.cho = []; self.khien = 0.0; self.kb_bat = khien_boss is None; self.kb = khien_boss or (lambda g: max(0.0, self.kb_het - self.t) if self.kb_het - self.t < 2.97 else 0.0)
+        self.dinh_khong_khien = 0; self.dinh_co_khien = 0; self.boss_dinh = 0; self.nhot_b = 0.0; self.het = self.t; self.bam = Counter(); self.khong_huong = 0; self.da = []; self.vt = []; self.keo_san = set(); self.keo_het = 0.0; self.so_keo = 0; self.dd, self.dd_dinh_ngay, self.dd_dinh, self.t_dd = dd, 0, 0, -9.0; self.vo = []; self.lang = None; self.s_cu = None; self.bam_lang = Counter()
+
+    def _no(self, q):
+        self.bong.remove(q)
+        if q[6] == "chieu":                                           # chữ nhật xuyên vật cản, tia 0,62 s (đo 1 trận)
+            for j in range(N):
+                if abs(j % COT - q[1]) <= 10 and abs(j // COT - q[2]) <= 10 and self.luoi[j] != "1": self.tia.append((j, self.t, self.t + 0.62, q[6]))
+        else:
+            phu, thung = o_phu(self.luoi, q[2] * COT + q[1], q[4]); self.vo += thung                # thùng vỡ SAU khi cả dây nổ xong nhịp này
+            for j in phu: self.tia.append((j, self.t, self.t + 0.76, q[6]))
+        self.keo_san -= {j for j, a, b, _ in self.tia if a == self.t}                  # tia rửa mất keo
+        for z in list(self.bong):
+            if any(j == z[2] * COT + z[1] for j, a, b, _ in self.tia if a == self.t): self._no(z) if z in self.bong else None
+
+    def _guc(self): pass
+
+    def _ngay(self, q):
+        """nổ tức khắc do mình (Đinh / kích): đồng đội trong tia thì không kịp né"""
+        n = len(self.tia); self._no(q)
+        if self.dd: x, y = self.dd(self.gio); self.dd_dinh_ngay += trung_nhieu(x, y, [o_(j) for j, *_ in self.tia[n:]], self.so)
+
+    def _boss_dinh(self, t):
+        i = o_cua(self.bx, self.by); self.do.append((i % COT, i // COT, 35, -1)); self.tui_cu.add(i)                  # mỗi lần nhốt rơi 1 túi đỏ KHÔNG có Rương ở ô nó
+        self.keo_het = 0.0; self.boss_dinh += 1; self.so_nhot_b += 1; self.t_nhot_b = t; self.nhot_b = t + (self.rd.uniform(0.30, 0.55) if self.so_nhot_b < self.so_chet else 2.8 if self.ma == "N07" else 6.0)
+
+    def _tra_loi(self, mon, o=None):
+        i = o_cua(self.x, self.y) if o is None else o; c, r = o_(i)      # bóng rơi vào ô đứng LÚC BẤM (SO_DO.md 5: 138 / 144)
+        if mon == "space" and any(b[5] for b in self.bong):                 # còn bóng điều khiển: Space = kích hết, không đặt (đo lô 1, 12/12)
+            for b in [b for b in self.bong if b[5]]: self._ngay(b) if b in self.bong else None
+            return
+        if mon == "space":
+            self.id += 1; q = [self.id, c, r, self.t, self.suc, False, "toi"]; self.bong.append(q)
+            if i in self.bay: self.bay.discard(i); self._ngay(q)
+            return
+        if mon in self.hong or self.tui.get(mon, 0) <= 0 or self.rd.random() < self.hut: return      # hut: xác suất bấm mà game không nhận
+        if mon in ("shield", "shieldplus", "tshield") and self.khien > self.t: self.tu_choi += 1; return      # khiên cũ còn: game TỪ CHỐI, không mất món (3/3, trận 064603)
+        self.tui[mon] -= 1
+        if mon in ("shield", "shieldplus"): self.khien = max(self.khien, self.t + 2.97)
+        elif mon == "tshield": self.khien = max(self.khien, self.t + 4.97)
+        elif mon == "pin": self.bay.add(i)
+        elif mon == "glue": self.keo_san.add(i)
+        elif mon == "ginseng": self.sam = self.t + 14.99; self.toc, self.suc, self.sb = 10, 7, 7      # ĐO trận 064603
+        elif mon == "remote": self.id += 1; self.bong.append([self.id, c, r, self.t, self.suc, True, "toi"])
+
+    def nhip(self, dt=0.0083):
+        self.t += dt; self.gio += dt; t = self.t
+        dung = bool(self.lang and self.lang(self.gio))                # mạng đứng: lệnh bấm nằm chờ, hết đứng mới tới server
+        for z in [z for z in self.cho if z[0] <= t and not dung]: self.cho.remove(z); self._tra_loi(z[1], z[2] if len(z) > 2 else None)
+        for q in [q for q in self.bong if not q[5] and t - q[3] >= 2.97]: self._no(q) if q in self.bong else None
+        self.tia = [z for z in self.tia if z[2] > t]
+        if self.vo: self.luoi = "".join("0" if i in self.vo else k for i, k in enumerate(self.luoi)); self.vo = []
+        if self.sam and t > self.sam: self.sam = 0.0; self.toc, self.suc, self.sb = self.toc0, self.suc0, self.sb0
+        if self.h is not None:                                        # mình
+            i = o_cua(self.x, self.y); cx, cy = tam_px(i); dc, dr = VEC[self.h]; d = 33.3 * self.toc * dt; e = (self.x - cx) * dc + (self.y - cy) * dr; j = next((j for g, j in BEN[i] if g == self.h), None)
+            if j is None or self.luoi[j] != "0" or any(b[2] * COT + b[1] == j for b in self.bong): d = min(d, max(0.0, -e))
+            self.x += dc * d; self.y += dr * d
+        if t > self.nhot_b:                                           # boss đi theo danh sách ô
+            q = (65.0 if self.keo_het > t else self.vb) * dt if self.vb else 0.0
+            while q > 0:
+                tx, ty = tam_px(self.duong[(self.k + 1) % len(self.duong)]); dx, dy = tx - self.bx, ty - self.by; s = abs(dx) + abs(dy)
+                if s < 0.01:
+                    self.k += 1
+                    if len(set(self.duong)) == 1: break
+                    continue
+                self.hb = ("Right" if dx > 0 else "Left") if abs(dx) > abs(dy) else ("Down" if dy > 0 else "Up"); m = min(q, s); self.bx += dx / s * m; self.by += dy / s * m; q -= m
+        ib = o_cua(self.bx, self.by)
+        if ib in self.keo_san and t > self.nhot_b: self.keo_san.discard(ib); self.keo_het = t + 12.0; self.so_keo += 1      # đo lô 1
+        self.vt.append((self.x, self.y)); self.vt = self.vt[-12:]; px, py = self.vt[0]; o = [o_(j) for j, *_ in self.tia]             # server thấy mình trễ ~86 ms
+        if o and trung_nhieu(px, py, o, self.so) and t > self.het:
+            self.het = t + 1.0
+            if self.khien > t: self.dinh_co_khien += 1
+            else: self.dinh_khong_khien += 1; self.da.append(round(self.gio, 2))
+        if self.cham and self.so_nhot_b >= self.so_chet and t < self.nhot_b and not self.guc_b and abs(px - self.bx) <= 16 and abs(py - self.by) <= 16: self.guc_b = True; self.cham_chet = 1; self.nhot_b = t; self.t_nhot_b = 0.0; self._guc()
+        if o and t > self.nhot_b + 1.0 and not self.guc_b and self.kb(self.gio) <= 0 and trung_nhieu(self.bx, self.by, o, self.so): self._boss_dinh(t)
+        if self.nhot_b and t >= self.nhot_b and self.t_nhot_b:                    # boss thoát nhốt: ra chiêu ngay dưới chân
+            self.t_nhot_b = 0.0
+            if self.chieu_con > 0: self.chieu_con -= 1; self.kb_het = t + 3.03 if self.kb_bat else 0.0; self.id += 1; i = o_cua(self.bx, self.by); self.bong.append([self.id, i % COT, i // COT, t, 10, False, "chieu"]); self.hu = [["boss", "V/Game/FighterOfLegend_Skill", 0, 5, t]]
+        self.hu = [h for h in self.hu if t - h[4] < 1.2]
+        if self.do:
+            i = o_cua(self.x, self.y)
+            for d in [d for d in self.do if cs((d[0], d[1])) == i]:
+                self.do.remove(d); self.nhat.append((d[2] if d[2] != 35 or i not in self.tui_cu else "35 cũ", (d[0], d[1]), round(self.gio, 2)))
+        def ng(id, ten, x, y, minh, **k): return {**dict(id=id, ten=ten, minh=minh, ma="", huong="", thu="", x=x, y=y, x2=x, y2=y, di=1, nhot=0, song=1, guc=0, bat_tu=0, khien=0, bong=0, suc=0, toc=6, hu=0, toi_da=0, radar=20000, khien_ms=0, nguyen=""), **k}
+        ds = [ng("toi", "MxD", self.x, self.y, True, bong=self.sb, suc=self.suc, toc=self.toc, khien=int(self.khien > t), khien_ms=int(max(0, self.khien - t) * 1000)),
+              ng("boss", None, self.bx, self.by, False, ma=self.ma, song=int(not self.guc_b), guc=int(self.guc_b), huong=self.hb or "", di=int(len(set(self.duong)) > 1), nhot=int(t < self.nhot_b), khien=int(self.kb(self.gio) > 0), khien_ms=int(self.kb(self.gio) * 1000), bat_tu=int(self.nhot_b <= t < self.nhot_b + 1.0))]
+        if self.dd: x, y = self.dd(self.gio); ds.append(ng("ban", "xyztt", x, y, False))
+        bay = [struct.pack("<2i", j % COT, j // COT) + b"pin".ljust(23, b"\0") + b"\x03" + b"\0" * 48 for j in self.bay]
+        tho = {"bay": bay, "bong": [b"\0" * 0x5c + (b"\x01" if b[5] else b"\0") + b"\0" * 0x33 for b in self.bong], "nguoi": [b"\0" * 0x100, b"\0" * 0xd4 + (b"\x01" if self.keo_het > t else b"\0")]}
+        s = dict(t=t, gio=self.gio, con=100, man=4, xong=0, luoi=self.luoi, nguoi=ds, bong=[(b[0], b[1], b[2], 0, 0, b[4], "B" if b[6] == "toi" else "Bomb079") for b in self.bong],
+                 tia=[(j % COT, j // COT, z - t - 0.12, 1, 0) for j, a, z, _ in self.tia], do=[tuple(d) for d in self.do], hieu_ung=[tuple(h[:4]) for h in self.hu], so_nhot={"boss": self.so_nhot_b}, soi=[], tho=tho, tui=dict(self.tui))
+        s["goi"] = int(t * 30); s["tre_mang"] = 0.5 if dung else 0.04
+        if dung and self.s_cu: s = {**self.s_cu, "t": t, "gio": self.gio, "tre_mang": 0.5, "nguoi": [{**n, "x": self.x, "y": self.y} if n["minh"] else n for n in self.s_cu["nguoi"]]}
+        else: self.s_cu = s
+        self.nao.dat_do(DO, s["tui"]); m = mau_tu_s(s, 1, {"toi": "B", "boss": "", "ban": ""}); sks = self.ban.cap_nhat(m); self.tam.cap_nhat(self.ban, sks); q = self.nao.quyet(self.ban, self.tam, s, sks, self.h)
+        self.h = q.huong; self.khong_huong += q.huong is None
+        if q.space: self.cho.append((t + 0.09, "space", o_cua(self.x, self.y))); self.bam["space"] += 1
+        if dung: self.bam_lang.update(self.nao.bam); self.bam_lang["space"] += bool(q.space)
+        for mon in self.nao.bam: self.cho.append((t + self.tre, mon, o_cua(self.x, self.y))); self.bam[mon] += 1      # món rơi vào ô đứng LÚC BẤM (9/9 keo lô 1)
+        return q
+
+    def chay(self, giay, dung=None):
+        n = int(giay / 0.0083)
+        for _ in range(n):
+            self.nhip()
+            if dung and dung(self): break
+        return self
+
+    def co(self, ten, **kv): return any(e[1] == ten and all(e[2].get(k) == v for k, v in kv.items()) for e in self.sk)
+    def luc(self, ten, **kv): return next((e[0] for e in self.sk if e[1] == ten and all(e[2].get(k) == v for k, v in kv.items())), None)
+
+
+RONG = ["###############"] * 2 + ["##...........##"] * 9 + ["###############"] * 2
+
+
+def dat_m(hang, c, r): h = [list(x) for x in hang]; h[r][c] = "M"; return ["".join(x) for x in h]
+
+
+def ban_tay():
+    loi = []
+    def xem(ten, dung, *ct): print(("ĐẠT " if dung else "SAI ") + ten, *ct); loi.append(ten) if not dung else None
+    cot = [l if i % 2 else "".join("#" if 2 < c < 12 and c % 2 and 2 < i < 10 and k == "." else k for c, k in enumerate(l)) for i, l in enumerate(RONG)]      # sân có cột như bia mộ
+    qua_lai = [(c, 6) for c in range(3, 12)] + [(c, 6) for c in range(10, 3, -1)]; yen = [(8, 6)]
+    b = BanTay(dat_m(RONG, 4, 6), yen).chay(12)
+    thu = [e for e in b.sk if e[1] in ("boss_bam", "boss_don")]
+    i1, i2, i3 = b.luc("boss_don", den="khien"), b.luc("boss_bam", mon="pin"), b.luc("boss_don", den="bong")
+    xem("boss đứng yên: đủ đòn 1 đúng thứ tự khiên -> Đinh -> bóng", i1 is not None and i2 is not None and i3 is not None and i1 < i2 < i3, i1, i2, i3)
+    xem("  boss dính, mình không dính lúc không có khiên", b.boss_dinh >= 1 and b.dinh_khong_khien == 0, "boss dính", b.boss_dinh, "mình dính có khiên", b.dinh_co_khien, "không khiên", b.dinh_khong_khien, b.da, dict(b.bam))
+    kh = [e[0] for e in b.sk if e[1] == "boss_don" and e[2]["den"] == "dinh"]; len_ = [e[0] for e in b.sk if e[1] == "boss_khien" and e[2]["con"] > 0]
+    xem("  Đinh chỉ bấm SAU khi bộ nhớ báo khiên lên", bool(kh) and bool(len_) and len_[0] <= i2, "khiên lên", len_[:2], "bấm Đinh", i2)
+    b = BanTay(dat_m(RONG, 4, 6), yen, hong=("shield", "shieldplus", "tshield")).chay(8)
+    xem("khiên KHÔNG lên (mọi loại): không bao giờ thả bóng lên Đinh, không bấm Đinh", not b.co("boss_don", den="bong") and b.bam["pin"] == 0 and b.dinh_khong_khien == 0, dict(b.bam), "dính", b.dinh_khong_khien)
+    b = BanTay(dat_m(RONG, 4, 6), yen, hong=("shield",), tui={"shield": 2, "shieldplus": 3, "tshield": 1, "pin": 3}, so_chet=9, ma="N07").chay(12)
+    xem("khiên thường hỏng: chuyển sang loại khác rồi vẫn ra đòn", b.bam["shield"] <= 3 and b.co("boss_don", den="bong") and b.dinh_khong_khien == 0, dict(b.bam))
+    b = BanTay(dat_m(RONG, 4, 6), yen, hong=("pin",), tui={"shield": 2, "shieldplus": 3, "pin": 3}).chay(10)
+    xem("Đinh KHÔNG ăn: bỏ đòn, không tự nổ, không dính", b.co("boss_don", bo="dinh_khong_an") and not b.co("boss_don", den="bong") and b.dinh_khong_khien == 0, dict(b.bam))
+    b = BanTay(dat_m(RONG, 4, 6), [(8, 6)] * 1 + [(8, r) for r in (5, 4, 3, 2, 3, 4, 5)], toc_boss=5).chay(15)
+    xem("boss chạy dọc, chỉ cắt ngang hàng: có đánh, không dính", b.dinh_khong_khien == 0, "boss dính", b.boss_dinh, dict(b.bam), b.da)
+    b = BanTay(dat_m(RONG, 4, 6), qua_lai, toc_boss=6).chay(20)
+    xem("boss chạy qua lại nhanh (đổi hướng liên tục): không dính khi không khiên", b.dinh_khong_khien == 0, "boss dính", b.boss_dinh, dict(b.bam), b.da)
+    b = BanTay(dat_m(cot, 3, 2), [(3, 4), (4, 4), (5, 4), (6, 4), (7, 4), (8, 4), (9, 4), (10, 4), (10, 5), (10, 6), (9, 6), (8, 6), (7, 6), (6, 6), (5, 6), (4, 6), (4, 5), (4, 4)][1:], toc_boss=5.5).chay(25)
+    xem("sân có cột, boss đi vòng: không dính khi không khiên", b.dinh_khong_khien == 0, "boss dính", b.boss_dinh, dict(b.bam), b.da)
+    b = BanTay(dat_m(RONG, 4, 6), qua_lai, tui={"remote": 3}, toc_boss=5, ma="N07", so_chet=9, cham=False).chay(25)
+    ki = [e for e in b.sk if e[1] == "boss_kich"]
+    xem("đòn 2, chỉ có Bóng điều khiển: đặt, rời ra, kích lúc boss trong tia", len(ki) >= 1 and b.boss_dinh >= 1 and b.dinh_khong_khien == 0, "đặt", sum(e[1] == "boss_xa_dat" for e in b.sk), "kích", len(ki), "boss dính", b.boss_dinh, b.da)
+    b = BanTay(dat_m(RONG, 4, 6), yen, khien_boss=lambda g: 3.0).chay(8)
+    xem("boss đang khiên suốt: không phí khiên / Đinh (Sâm vẫn dùng ngay đầu trận)", b.bam["pin"] == 0 and b.bam["shield"] + b.bam["shieldplus"] + b.bam["tshield"] == 0, dict(b.bam), "dính", b.dinh_khong_khien)
+    b = BanTay(dat_m(RONG, 4, 6), qua_lai, tui={}, toc_boss=5, ma="N07", so_chet=9).chay(20)
+    xem("hết sạch đồ: vẫn nối bóng thường, không dính", b.bam["space"] >= 4 and b.dinh_khong_khien == 0 and not b.khong_huong, dict(b.bam), "boss dính", b.boss_dinh, b.da)
+    b = BanTay(dat_m(RONG, 4, 6), yen).chay(12, lambda b: b.boss_dinh >= 1).chay(0.6)
+    t = next((e[0] for e in b.sk if e[1] == "boss_dinh"), None); kc = [e[0] for e in b.sk if e[1] == "boss_bam" and e[2]["mon"] in ("shield", "shieldplus", "tshield")]
+    xem("boss vừa dính: mình đang có khiên hoặc bù khiên trong 0,5 s", t is not None and (b.khien > b.t or any(t <= k <= t + 0.5 for k in kc)), "boss dính lúc", t, "bấm khiên", kc, "khiên còn", round(b.khien - b.t, 2))
+    b = BanTay(dat_m(RONG, 4, 6), yen)
+    for _ in range(800):
+        b.nhip()
+        if b.nao.don.buoc == "dinh": break
+    b.duong = [(6 * COT + 8), (2 * COT + 8), (2 * COT + 12), (2 * COT + 11)]; b.duong = [cs((8, r)) for r in (6, 5, 4, 3, 2)] + [cs((c, 2)) for c in (9, 10, 11, 12, 11, 10, 9)] + [cs((8, 2))]; b.k = 0; b.vb = 260
+    for _ in range(130):
+        b.nhip()
+        if b.nao.don.buoc is None: break
+    xem("boss bỏ chạy khỏi hàng ngay lúc đang đặt Đinh: huỷ đòn, không nổ phí", b.nao.don.buoc is None and not b.co("boss_don", den="bong") and b.dinh_khong_khien == 0, [e[2].get("bo") for e in b.sk if e[1] == "boss_don" and e[2].get("bo")])
+    b = BanTay(dat_m(RONG, 4, 6), [(11, 2)], bong=[(4, 9, 0.1, 0)], tui={}); b.nhip(); xem("bóng của đồng đội / boss không đọc được tầm: coi tầm dài, hàng đó bị cấm", bool(b.nao.cua.san.khoang[cs((11, 9))]))
+    b = BanTay(dat_m(RONG, 4, 6), yen, tui={"needleplus": 2, "shield": 1, "pin": 1}); DO2 = DO + ["needleplus"]; b.nao.dat_do(["needleplus"] + DO[:7], b.tui); xem("Kim Plus: không bao giờ tính, không bấm", b.nao.don.con("needleplus") == 0 and not b.chay(6).bam["needleplus"])
+    b = BanTay(dat_m(RONG, 4, 6), qua_lai, toc_boss=5, hong=("ginseng",)); b.gio = -0.5; b.chay(1.2); cham = [e[0] for e in b.sk if e[1] == "boss_bam" and e[2]["mon"] == "ginseng"]
+    xem("Sâm: không bấm lúc đếm ngược, bấm ngay khi trận chạy, hụt thì bấm lại", bool(cham) and 0.1 <= cham[0] <= 0.15 and len(cham) >= 2, cham)
+    b = BanTay(dat_m(RONG, 4, 6), qua_lai, toc_boss=5); b.gio = -0.2; b.chay(20); xem("Sâm ăn: xác nhận bằng chỉ số, đánh trong 15 s đó, hết Sâm không dính", b.co("boss_sam") and b.luc("boss_dinh") is not None and b.dinh_khong_khien == 0, [e for e in b.sk if e[1].startswith("boss_sam")], "dính đầu", b.luc("boss_dinh"), b.da)
+    viec = []; b = BanTay(dat_m(RONG, 4, 6), yen); lay = b.nao.quyet; b.nao.quyet = lambda *a: (lambda q: (viec.append((b.so_nhot_b, q.viec)), q)[1])(lay(*a)); b.chay(25, lambda b: b.guc_b)
+    xem("nhốt lần 1-2 của Super Fighter: KHÔNG lao tới chạm, lo đòn kế", b.so_nhot_b >= 2 and not any(v == "cham" for n, v in viec if n < 3), Counter(v for n, v in viec if n < 3))
+    xem("lần nhốt thứ 3 (chết được): lao tới chạm tâm nó, gục nhanh hơn nằm chờ", b.cham_chet == 1 and b.boss_dinh == 3 and b.dinh_khong_khien == 0, "nhốt lúc", b.luc("boss_dinh"), [e for e in b.sk if e[1] == "boss_cham"])
+    # bóng điều khiển: Space = kích, không bao giờ là đặt bóng thường khi còn quả trên sàn
+    b = BanTay(dat_m(RONG, 4, 6), qua_lai, tui={"remote": 3}, toc_boss=5, ma="N07", so_chet=9, cham=False); sai = 0
+    for _ in range(int(25 / 0.0083)):
+        co = {z[0] for z in b.bong if z[5]}; n0 = sum(e[1] == "boss_kich" for e in b.sk); q = b.nhip(); sai += bool(q.space and co and sum(e[1] == "boss_kich" for e in b.sk) == n0)
+    xem("còn bóng điều khiển trên sàn: mọi Space đều là lệnh kích có chủ ý", sai == 0 and b.dinh_khong_khien == 0 and b.bam["remote"] >= 1, "Space nhầm", sai, "đặt", b.bam["remote"], "kích", sum(e[1] == "boss_kich" for e in b.sk))
+    b = BanTay(dat_m(RONG, 4, 6), qua_lai, toc_boss=8, tui={"glue": 3, "needle": 2}, ma="N07", so_chet=9).chay(40); kg = [e[0] for e in b.sk if e[1] == "boss_keo"]
+    xem("KEO: thả trên đường boss, ăn được, không xả dồn (cách >= 12 s)", b.so_keo >= 1 and all(z - a > 11.9 for a, z in zip(kg, kg[1:])), "thả lúc", kg, "ăn", b.so_keo)
+    b = BanTay(dat_m(RONG, 4, 6), yen, dd=lambda g: (6 * 40 + 20.0, 6 * 40 + 20.0), ma="N07", so_chet=9, cham=False, tui={"shield": 3, "pin": 3, "remote": 3}).chay(12)
+    xem("đồng đội đứng trong tia: không đòn Đinh / kích nào nổ trúng nó", b.dd_dinh_ngay == 0, "trúng đồng đội", b.dd_dinh_ngay, dict(b.bam))
+    b = BanTay(dat_m(RONG, 2, 2), [(12, 10)], so_chet=9, tui={}, toc=6).chay(0.1); b._boss_dinh(b.t); q = None
+    for _ in range(8): q = b.nhip()
+    xem("boss nhốt ở xa, không tới kịp trước khi nó thoát: không lao theo", q.viec != "cham", q.viec)
+    n = BanTay(dat_m(RONG, 4, 6), [(11, 9)], ma="N07").chay(0.1).nao; bn = n.ban; t0 = n.now; n.t_minh_nhot = t0; xa = n.bam_kim(t0 + 0.05, bn); tre = n.bam_kim(t0 + 0.13, bn); n.pet = 2; het = n.bam_kim(t0 + 0.05, bn); n.pet = 0
+    m0 = bn.minh; bn.may = tuple(z._replace(x2=m0.x + 60, y2=m0.y) for z in bn.may); gan = n.bam_kim(t0 + 0.05, bn); n.co_pet = False; kp = n.bam_kim(t0 + 0.01, bn)
+    xem("bị nhốt: chờ pet 0,12 s rồi Kim; địch sát / pet hết lượt / không có pet thì Kim ngay", (xa, tre, het, gan, kp) == (False, True, True, True, True), (xa, tre, het, gan, kp))
+    # chia túi đỏ: 2 tiến trình (mỗi nick tự coi mình là "mình") phải ra 2 túi KHÁC nhau, mỗi người túi gần
+    from types import SimpleNamespace as NS; from nhat_vang import NhatVang; from kieu import Do
+    def chia(a, b_, tui, mid, tuoi=0.0):
+        n = {k: NS(id=k, x=o[0] * 40 + 20.0, y=o[1] * 40 + 20.0, vt=(o[0] * 40 + 20.0, o[1] * 40 + 20.0), song=1, guc=0, nhot=0) for k, o in (("p1", a), ("p2", b_))}
+        nv = NhatVang(vong_boss.doc_tsb()["vang"], lambda *a, **k: None); nv.dong_doi = {"p1", "p2"} - {mid}; nv.tui_guc = {cs(z) for z in tui}; luoi = "".join("1" if k == "#" else "0" for h in RONG for k in h)
+        bn = NS(minh=n[mid], may=[n[k] for k in n if k != mid], mau=NS(do=[Do(c, r, 35, -1) for c, r in tui])); nv.t_chet = 1.0; r = nv.tui_cua_minh(bn, NS(luoi=luoi, bong=set()), mid == "p1", 1.0 + tuoi); return (None if r is None else o_(r)), [o_(i) for i in nv.lo]
+    ca = [((3, 3), (11, 9), [(4, 3), (10, 9)]), ((3, 3), (4, 3), [(5, 3), (11, 9)]), ((6, 6), (8, 6), [(7, 6)]), ((6, 6), (6, 6), [(3, 3), (9, 9), (12, 2)])]
+    kq = [(chia(a, b_, t, "p1"), chia(a, b_, t, "p2")) for a, b_, t in ca]; xem("2 nick chia túi đỏ: không bao giờ chung túi; 1 túi thì nick đánh đi", all(not set(x[1]) & set(y[1]) for x, y in kq) and kq[2][0][0] == (7, 6) and kq[2][1][0] is None and all(y[0] for n, (x, y) in enumerate(kq) if n != 2), kq)
+    q7 = chia((6, 6), (12, 2), [(7, 6), (9, 6), (11, 6), (11, 8), (4, 9), (2, 2), (12, 3)], "p1"); xem("7 túi rải: nick đánh đi lộ trình nhiều túi trong 5 s", len(q7[1]) >= 5, q7)
+    b = BanTay(dat_m(RONG, 4, 6), yen).chay(3); goc_mau = b.duong; n = b.nao; s_mon = {"g": None}; lay = n.quyet
+
+    def chet(ban, tam, s, sks, giu):
+        for z in s["nguoi"]:
+            if not z["minh"]: z.update(song=0, guc=1)
+        return lay(ban, tam, s, sks, giu)
+    n.quyet = chet; b.nhip(); from kieu import Do
+    cu = b.ban.cap_nhat; b.ban.cap_nhat = lambda m: cu(m._replace(do=(Do(11, 9, 31, -1),))); den = None
+    for k in range(700):
+        q = b.nhip()
+        if o_cua(b.x, b.y) == cs((11, 9)): den = round(k * 0.0083, 2); break
+    xem("boss chết: né tới hết tia rồi nhặt vàng, thôi ra đòn", den is not None and b.dinh_khong_khien == 0 and n.boss is None and b.co("boss_chet"), "tới ô vàng sau", den, "s")
+    # khiên trong cửa: tia tắt sau giờ hết khiên thì vẫn cấm
+    from cua_boss import CuaBoss
+    b = BanTay(dat_m(RONG, 4, 6), [(11, 2)], bong=[(6, 6, 2.0, 9)], tui={}); b.khien = b.t + 1.5; b.nhip(); n = b.nao; san = n.cua.san; i = cs((8, 6)); t0 = b.t
+    ks = [(round(a - t0, 2), round(z - t0, 2)) for a, z in san.khoang[i]]; xem("khiên còn 1,5 s, bóng nổ sau ~1 s, tia kéo quá giờ khiên: phần sau giờ khiên vẫn nguy", len(ks) == 1 and 1.3 < ks[0][0] < 1.45, ks)
+    b = BanTay(dat_m(RONG, 4, 6), [(11, 2)], bong=[(6, 6, 2.8, 9)], tui={}); b.khien = b.t + 2.5; b.nhip(); td = next(iter(b.ban.bong.values())); td.a = td.t_dau = b.t - 2.8; b.nhip(); xem("khiên còn 2,5 s, bóng nổ sau ~0,2 s: hàng đó đi được", not b.nao.cua.san.khoang[i], [(round(a - b.t, 2), round(z - b.t, 2)) for a, z in b.nao.cua.san.khoang[i]])
+    b = BanTay(dat_m(RONG, 4, 6), [(11, 2)], bong=[(6, 6, 2.8, 9)], tui={}); b.hong = set(); b.cho.append((b.t + 0.05, "shield")); b.nhip(); xem("bấm khiên mà bộ nhớ CHƯA báo: coi như chưa có khiên", bool(b.nao.cua.san.khoang[i]) and b.nao.cua.khien_con() == 0)
+    # mạng giật (trận 091523)
+    b = BanTay(dat_m(RONG, 4, 6), yen, ma="N07", so_chet=9, cham=False); b.lang = lambda g: 22.0 < g < 23.2 or 23.5 < g < 24.5; b.chay(1.9); b.khien = b.t + 2.0; kh = []
+    while b.gio < 24.9: b.nhip(); kh.append((round(b.gio, 2), round(b.nao.cua.khien_con(), 2)))
+    giua = [k for g, k in kh if 22.4 < g < 24.4]; mon = {k: v for k, v in b.bam_lang.items() if k in ("pin", "glue", "remote", "space") and v}
+    xem("mạng đứng: không bấm Đinh / Keo / bóng nào (trừ 0,15 s đầu chưa kịp biết)", sum(mon.values()) <= 1 and b.dinh_khong_khien == 0, mon, b.da)
+    xem("  số ms khiên đứng yên: khiên vẫn được tính là đang cạn dần", giua[0] > giua[-1] and giua[-1] == 0, kh[::30])
+    # chiêu rơi ngay sau một vụ nổ: không được tưởng nó nổ liền mà phí khiên (091358)
+    b = BanTay(dat_m(RONG, 2, 2), [(12, 8)], tui={"shield": 2}, toc=6, chieu=2, bong=[(10, 8, 2.80, 7)]).chay(0.1); b._boss_dinh(b.t); b.nhot_b = b.t + 0.45; t0 = b.gio; b.chay(5.0)
+    kb = [e[0] for e in b.sk if e[1] == "boss_bam" and e[2]["mon"] == "shield"]; xem("chiêu rơi ngay sau một vụ nổ: khiên chờ tới sát giờ chiêu nổ mới bật, sống qua chiêu", b.dinh_khong_khien == 0 and all(k > t0 + 1.4 for k in kb[:1]), "boss nhốt lúc", round(t0, 2), "bấm khiên", kb, b.da)
+    print(f"\n{'ĐẠT HẾT' if not loi else 'CÒN SAI: ' + '; '.join(loi)}"); return not loi
+
+
+# ===================== trận Super Fighter thật (19/12/2026 05:38) =====================
+TRAN_SF = os.path.join(D, "..", "san_boss", "ban_ghi", "20261219_053810_MxD.jsonl.gz")
+
+
+def doc_tran_sf(f=TRAN_SF, ma="N18", luoi_luc=0.0):
+    """-> (lưới 13 hàng, đường boss [(giây, x, y)], bóng thường của boss [(giây, cột, hàng, tầm)], đồ rơi)"""
+    ng = NguonPhatLai(f, 0); luoi = None; d = []; bong = []; thay = set(); do = []; ban = []
+    while True:
+        m = ng.lay()
+        if m is None:
+            if ng.het: break
+            continue
+        if m.man != 4 or not m.nguoi or not m.luoi: continue
+        luoi = m.luoi if luoi is None or m.gio <= luoi_luc else luoi; b = next((n for n in ng.s["nguoi"] if n["ma"] == ma), None)
+        if b and (not d or m.gio - d[-1][0] > 0.03): d.append((m.gio, b["x2"], b["y2"])); z = next((n for n in ng.s["nguoi"] if n["ten"] == "xyztt" and not n["minh"]), None); ban.append((z["x2"], z["y2"]) if z and not z["guc"] else (-99.0, -99.0))
+        for x in m.bong:
+            if x.id not in thay: thay.add(x.id); x.kieu in ("Bomb079", "Bomb045") and bong.append((m.gio, x.c, x.r, x.pw))
+        if len(m.do) > 20 and not do: do = [(x.c, x.r, x.ma, -1) for x in m.do]
+    return luoi, d, bong, do, ban
+
+
+class TranSF(BanTay):
+    """bàn THẬT + boss chạy + đặt bóng thường đúng như trận thật kể từ giây g0 (mình ở ô khác trận thật nên đây KHÔNG phải trận thật: boss không phản ứng theo mình).
+    Boss dính -> đứng 0,55 s -> chiêu; dính lần 3 -> nằm 6 s -> gục, rơi đúng 76 món của trận thật."""
+    def __init__(self, du, g0, o, **k):
+        luoi, self.dg, self.bg, self.mon, self.ban_dg = du; k.setdefault("dd", lambda g: self.ban_dg[self.kb_i]); h = [list("".join({"0": ".", "1": "#", "2": "x"}[z] for z in luoi[r * 15:r * 15 + 15])) for r in range(13)]; h[o[1]][o[0]] = "M"
+        k = {"chieu": 2, **k}; self.kb_i = 0; super().__init__(["".join(x) for x in h], [(7, 6)], toc=6, **k); self.suc = self.suc0 = 2; self.sb = self.sb0 = 2; self.g0 = g0; self.tg = 0.0; self.gio = 0.5; self.t_guc = None; self._vt()
+
+    def _guc(self): self.t_guc = self.gio; self.do += [d for d in self.mon if not (d[2] == 35 and (d[0], d[1]) == (13, 9)) and cs((d[0], d[1])) not in self.tui_cu]      # (13, 9): túi rơi lúc nhốt của trận đó
+
+    def _vt(self):
+        g = self.g0 + self.tg
+        while self.kb_i + 1 < len(self.dg) and self.dg[self.kb_i + 1][0] <= g: self.kb_i += 1
+        _, x, y = self.dg[self.kb_i]; cu = (self.bx, self.by); self.bx, self.by = x, y; dx, dy = x - cu[0], y - cu[1]
+        if abs(dx) + abs(dy) > 0.3: self.hb = ("Right" if dx > 0 else "Left") if abs(dx) > abs(dy) else ("Down" if dy > 0 else "Up")
+
+    def nhip(self, dt=0.0083):
+        if self.t > self.nhot_b and not self.guc_b:
+            for g, c, r, tam in self.bg:
+                if self.g0 + self.tg < g <= self.g0 + self.tg + dt and g < 121:
+                    self.id += 1; q = [self.id, c, r, self.t + dt, tam, False, "may"]; self.bong.append(q)
+                    if r * COT + c in self.bay: self.bay.discard(r * COT + c); self._no(q)      # boss thả lên Đinh của mình: nổ tức khắc (071332 giây 37,0)
+            self.tg += dt * (0.21 if self.keo_het > self.t else 1.0); self._vt()
+        self.vb = 0.0
+        if self.so_nhot_b >= self.so_chet and not self.guc_b and self.t >= self.nhot_b: self.guc_b = True; self._guc()
+        return super().nhip(dt)
+
+
+class CaDinh(BanTay):
+    """dựng lại ĐÚNG trạng thái trận thật lúc T - lui giây rồi thả não hiện tại chơi tiếp: bóng / boss / đồng đội của trận thật vẫn chạy đúng như cũ"""
+    def __init__(self, kho, t0, **k):
+        self.kho = kho; s = next(z for z in kho["s"] if z["gio"] >= t0); m = next(n for n in s["nguoi"] if n["minh"]); self.g0 = s["gio"]; self.kb_i = 0
+        h = [list("".join({"0": ".", "1": "#", "2": "x"}[z] for z in s["luoi"][r * 15:r * 15 + 15])) for r in range(13)]; c, r = int(m["x"] // 40), int(m["y"] // 40); h[r][c] = "M"
+        super().__init__(["".join(x) for x in h], [(7, 6)], toc=m["toc"] or 6, tui={a: b for a, b in (s["tui"] or {}).items() if a in DO}, dd=self._dd, so_chet=99, cham=False, **k); self.vb = 0.0
+        self.x, self.y = m["x"], m["y"]; self.gio = s["gio"]; self.suc = self.suc0 = m["suc"] or 2; self.sb = self.sb0 = m["bong"] or 2; self.toc0 = self.toc; self.khien = self.t + (m["khien_ms"] or 0) / 1000 if m["khien"] else 0.0; self.sam = 0.0
+        self.h = {"Right": 0, "Left": 1, "Down": 2, "Up": 3}.get(m["huong"]) if m["di"] else None; self.vt = [(m["x2"], m["y2"])] * 11; self.bay = {cs(o) for o in s["dinh"]}; self.nao.don.sam = self.t; self.nao.don.sam_bam = 8
+        for b in s["bong"] or ():
+            for i, t1, o, tam, cua, xa in kho["bong"]:
+                if i == b[0]: self.bong.append([i, *o, self.t - (self.g0 - t1), tam or 2, xa and cua, "toi" if cua else "chieu" if i in kho["chieu"] else "may"])
+        self.id = 5000; self.cho_bong = [z for z in kho["bong"] if z[1] > self.g0 and not z[4]]; self.no_dinh = [z for z in kho["no_dinh"] if z[0] > self.g0]; self._dat_boss()
+
+    def _s(self):
+        ds = self.kho["s"]
+        while self.kb_i + 1 < len(ds) and ds[self.kb_i + 1]["gio"] <= self.gio: self.kb_i += 1
+        return ds[self.kb_i]
+
+    def _dd(self, g): z = next((n for n in self._s()["nguoi"] if not n["minh"] and n["ma"] not in ("N07", "N18")), None); return (z["x2"], z["y2"]) if z and not z["guc"] else (-99.0, -99.0)
+
+    def _dat_boss(self):
+        b = next((n for n in self._s()["nguoi"] if n["ma"] in ("N07", "N18")), None)
+        if b: self.ma = b["ma"]; self.bx, self.by, self.hb = b["x2"], b["y2"], b["huong"]; self.kb = lambda g: (b["khien_ms"] or 0) / 1000 if b["khien"] else 0.0
+
+    def nhip(self, dt=0.0083):
+        while self.cho_bong and self.cho_bong[0][1] <= self.gio:
+            i, t1, o, tam, _, _ = self.cho_bong.pop(0); q = [i, *o, self.t, tam or 2, False, "chieu" if i in self.kho["chieu"] else "may"]; self.bong.append(q)
+            if q[6] == "chieu": self.hu = [[next((n["id"] for n in self._s()["nguoi"] if n["ma"] in ("N07", "N18")), "boss"), "V/Game/FighterOfLegend_Skill", 0, 5, self.t]]; self.hu[0][0] = "boss"
+            if cs(o) in self.bay: self.bay.discard(cs(o)); self._no(q)
+        while self.no_dinh and self.no_dinh[0][0] <= self.gio: _, o, tam = self.no_dinh.pop(0); self.id += 1; q = [self.id, *o, self.t, tam, False, "may"]; self.bong.append(q); self.bay.discard(cs(o)); self._no(q)
+        self._dat_boss(); self.hu = [h for h in self.hu if self.t - h[4] < 1.2]
+        if not self.ban.bong:                                         # nhịp đầu: não thật đã thấy các quả này từ lúc hiện, trả lại đúng tuổi của chúng
+            goc = self.nao.quyet; self.nao.quyet = lambda ban, *a: (self._tra_tuoi(ban), goc(ban, *a))[1]; q = super().nhip(dt); self.nao.quyet = goc; return q
+        return super().nhip(dt)
+
+    def _tra_tuoi(self, ban):
+        for b in self.bong:
+            z = ban.bong.get(b[0])
+            if z is not None: z.a = z.t_dau = b[3]
+
+
+LUI = tuple(map(float, os.environ.get("LUI", "3,2.5,2,1.5,1").split(",")))                      # thả lại trước lúc dính bao nhiêu giây
+
+
+def ca_dinh(files):
+    """mỗi lần nick của bản ghi bị nhốt thật: thả não hiện tại từ T-3 / -2,5 / -2 / -1,5 / -1 s, xem có dính lại không (tới T + 1,5 s)"""
+    sys.path.insert(0, os.path.join(D, "..", "do_dac")); from ghi import doc_ban_ghi; from doc_boss import DocBoss
+    tong = Counter()
+    for f in files:
+        bot_ne = "xyztt" in os.path.basename(f); kho = {"s": [], "bong": [], "no_dinh": [], "chieu": set()}; thay = {}; db = DocBoss(vong_boss.doc_tsb(), ()); dinh = []; nh = 0; dc = set(); kieu = "" if bot_ne else "BombDeco/Bomb271"
+        for s, ev in doc_ban_ghi(f):
+            if ev is not None or not s.get("nguoi") or not s.get("gio") or not s.get("luoi") or len(s["luoi"]) != N: continue
+            db._bay_bong(s); m = next((n for n in s["nguoi"] if n["minh"]), None)
+            if m is None: continue
+            for b in s["bong"] or ():
+                if b[0] not in thay: thay[b[0]] = z = [b[0], s["gio"], (b[1], b[2]), b[5] or (m["suc"] if b[6] == kieu else 7), b[6] == kieu, False]; kho["bong"].append(z)
+                thay[b[0]][5] |= b[0] in db.xa
+            bo = next((n for n in s["nguoi"] if n["ma"] == "N18"), None)
+            if bo and any(h and h[0] == bo["id"] and "Skill" in (h[1] or "") for h in s.get("hieu_ung") or ()): kho["chieu"] |= {i for i, z in thay.items() if s["gio"] - z[1] < 0.12 and z[6:] == [] and not z[4] and abs(z[2][0] - bo["x2"] / 40 + 0.5) + abs(z[2][1] - bo["y2"] / 40 + 0.5) < 1.1}
+            co = {(x[0], x[1]) for x in s["tia"] or () if x[3] == 0}; moi = {o_(i) for i in db.dinh}
+            for o in dc - moi:
+                if o in co: kho["no_dinh"].append((s["gio"], o, 7))                    # Đinh biến mất đúng lúc có tâm nổ ở đó: ai đó thả bóng lên Đinh
+            dc = moi
+            if not kho["s"] or s["gio"] - kho["s"][-1]["gio"] > 0.012: kho["s"].append({"gio": s["gio"], "nguoi": [dict(n) for n in s["nguoi"]], "luoi": s["luoi"], "bong": list(s["bong"] or ()), "tui": dict(s["tui"] or {}), "dinh": list(dc)})
+            if m["nhot"] and not nh: dinh.append(s["gio"])
+            nh = m["nhot"]
+        if not bot_ne: kho["no_dinh"] = [z for z in kho["no_dinh"] if any(n["ma"] in ("N07", "N18") and abs(n["x2"] / 40 - 0.5 - z[1][0]) + abs(n["y2"] / 40 - 0.5 - z[1][1]) < 0.6 for n in min(kho["s"], key=lambda q: abs(q["gio"] - z[0]))["nguoi"])]      # của mình thì não tự quyết; chỉ giữ lần boss tự giẫm
+        print("==", os.path.basename(f)[:21])
+        for T in dinh:
+            kq = []
+            for lui in LUI:
+                b = CaDinh(kho, T - lui, danh=not bot_ne)
+                while b.gio < T + 1.5: b.nhip()
+                kq.append((b.dinh_khong_khien, b.dinh_co_khien, b.da, b.dd_dinh_ngay)); tong["lan thu"] += 1; tong["dinh lai"] += b.dinh_khong_khien > 0; tong["trung dong doi"] += b.dd_dinh_ngay > 0
+            print(f"  dính thật giây {T:.2f}: thả lại từ T-{'/-'.join(map(str, LUI))} s ->", " | ".join(("DÍNH " + str(d) if a else "tránh" + (f" (khiên {c})" if c else "")) + (" TRÚNG ĐỒNG ĐỘI" if e else "") for a, c, d, e in kq), flush=True)
+    print("TỔNG", dict(tong))
+
+
+def tran_that(so_lan=24, ten="đủ đồ", du=None, **k):
+    """nhiều điểm xuất phát trên trận thật. In: dính không khiên, có khiên che chiêu không, giờ tới lần dính đầu / gục, túi đỏ"""
+    du = du or doc_tran_sf(); luoi = du[0]; san = [i for i in range(N) if luoi[i] == "0"]; kq = Counter(); dau = []; guc = []; hong = []
+    print(f"\n== {ten}: bàn {luoi.count('0')} ô sàn, {len(du[2])} bóng thường boss, rơi {len(du[3])} món")
+    for n in range(so_lan):
+        o = o_(san[(n * 37 + 11) % len(san)]); g0 = (n * 9.3) % max(8.0, min(100.0, du[1][-1][0] - 30))
+        if abs(o[0] * 40 - du[1][int(g0 * 10) if int(g0 * 10) < len(du[1]) else 0][1]) < 60: o = o_(san[(n * 37 + 60) % len(san)])
+        k = {"tui": {"shield": 2, "tshield": 1, "pin": 3, "remote": 3, "ginseng": 1, "needle": 1, "glue": 3}, **k}      # Khiên Plus = 0 trong phòng Đại chiến
+        b = TranSF(du, g0, o, mam=n, **{a: (dict(v) if isinstance(v, dict) else v) for a, v in k.items()})
+        for _ in range(int(45 / 0.0083)):
+            b.nhip()
+            if b.t_guc and b.gio - b.t_guc > 5.0: break
+        d1 = b.luc("boss_dinh"); kq["tran"] += 1; kq["dinh_khong_khien"] += b.dinh_khong_khien; kq["dinh_co_khien"] += b.dinh_co_khien; kq["chieu"] += 2 - b.chieu_con; kq["boss_guc"] += b.guc_b; kq["chet_vi_cham"] += b.cham_chet; kq["tui_ruong"] += any(m == 35 for m, *_ in b.nhat); kq["tong_tui_ruong"] += sum(m == 35 for m, *_ in b.nhat); kq["khien_bi_tu_choi"] += b.tu_choi; kq["kich_xa"] += sum(e[1] == "boss_kich" for e in b.sk); kq["keo_an"] += b.so_keo; kq["trung_dong_doi"] += b.dd_dinh_ngay; b.dd_dinh_ngay and print("  lan", n, "trung dong doi"); kq["dinh_boss"] += b.boss_dinh; kq["mon_nhat"] += len(b.nhat)
+        if d1: dau.append(d1 - 0.5)
+        if b.t_guc: guc.append(b.t_guc - 0.5)
+        if b.dinh_khong_khien: hong.append((n, o, round(g0, 1), b.da))
+        if b.dinh_khong_khien or os.environ.get("CHI_TIET"): print(f"  lần {n}: từ {o}, giây thật {g0:.0f} | dính đầu {d1 and round(d1 - 0.5, 1)} s, gục {b.t_guc and round(b.t_guc - 0.5, 1)} s | mình dính không khiên {b.dinh_khong_khien} {b.da} | món {dict(b.bam)} | nhặt {Counter(m for m, *_ in b.nhat)}", flush=True)
+    dau.sort(); guc.sort(); print("TỔNG", dict(kq)); print("giờ tới lần dính đầu p50", dau and round(dau[len(dau) // 2], 1), "| giờ tới lúc gục p50", guc and round(guc[len(guc) // 2], 1)); print("ca dính:", hong, flush=True); return not hong
+
+
+def do_doan():
+    """đo độ đúng của dự đoán đường đi trên 3 trận boss THẬT: khi não nói "boss nằm trong tia với xác suất p" thì thật ra trúng bao nhiêu"""
+    from mo_hinh_boss import MoHinhBoss
+    from doc_boss import Boss
+    tsb = vong_boss.doc_tsb(); R = os.path.join(D, "..", "san_boss", "ban_ghi")
+    for f, ma in (("20261219_053810", "N18"), ("20261219_054643", "N07"), ("20261219_054950", "N07")):
+        ng = NguonPhatLai(os.path.join(R, f + "_MxD.jsonl.gz"), 0); ds = []
+        while True:
+            m = ng.lay()
+            if m is None:
+                if ng.het: break
+                continue
+            if m.man != 4 or not m.luoi: continue
+            n = next((n for n in ng.s["nguoi"] if n["ma"] == ma), None)
+            if n and (not ds or m.t - ds[-1][0] > 0.008): ds.append((m.t, n["x2"], n["y2"], {"Right": 0, "Left": 1, "Down": 2, "Up": 3}.get(n["huong"]), bool(n["di"]), n["nhot"], m.luoi, {b.r * COT + b.c for b in m.bong}))
+        T = [d[0] for d in ds]; mh = MoHinhBoss(tsb); rd = random.Random(1); dem = {t: Counter() for t in (0.15, 0.41, 1.0)}
+        for k, d in enumerate(ds):
+            mh.cap_nhat(Boss("b", "b", d[1], d[2], d[3], d[4], bool(d[5]), 0.0, False, True, "nguoi"), d[0])
+            if k % 12 or d[5]: continue
+            class S: luoi, bong = d[6], d[7]
+            mh.dung(S); i = o_cua(d[1], d[2])
+            for _ in range(3):
+                c, r = i % COT + rd.randint(-3, 3), i // COT + rd.randint(-3, 3)
+                if not (0 <= c < COT and 0 <= r < HANG) or d[6][r * COT + c] != "0": continue
+                phu = o_phu(d[6], r * COT + c, rd.choice((2, 5, 9)))[0]
+                for tau in dem:
+                    p = mh.p_trung(phu, tau); z = ds[min(len(ds) - 1, bisect.bisect(T, d[0] + tau))]; z2 = ds[min(len(ds) - 1, bisect.bisect(T, d[0] + tau + 0.25))]
+                    g = "<.2" if p < .2 else ".2-.55" if p < .55 else ".55-.8" if p < .8 else ">=.8"; dem[tau][(g, o_cua(z[1], z[2]) in phu or o_cua(z2[1], z2[2]) in phu)] += 1
+        print(f, ma, "tốc đo", round(mh.v), "px/s |", " | ".join(f"sau {t} s: " + ", ".join(f"p {g} -> trúng {c[(g, True)]}/{c[(g, True)] + c[(g, False)]} ({100 * c[(g, True)] / max(1, c[(g, True)] + c[(g, False)]):.0f}%)" for g in ("<.2", ".2-.55", ".55-.8", ">=.8")) for t, c in dem.items()), flush=True)
+
+
+# ===================== bản ghi =====================
+def giong(files):
+    so = SoDo(); ts = mo_xe.doc_json("thong_so_choi.json"); tsb = vong_boss.doc_tsb(); tong = lech = 0
+    for f in files:
+        ng = NguonPhatLai(f, 0); b1, t1, n1 = Ban(so), Tam(so), BoNao(so, ts); b2, t2, n2 = Ban(so), Tam(so), NaoBoss(so, ts, tsb); g = None; n = k = 0
+        while True:
+            m = ng.lay()
+            if m is None:
+                if ng.het: break
+                continue
+            s1 = b1.cap_nhat(m); t1.cap_nhat(b1, s1); q1 = n1.quyet(b1, t1, ng.s, s1, g); s2 = b2.cap_nhat(m); t2.cap_nhat(b2, s2); n2.dat_do(DO, {x: 3 for x in DO}); q2 = n2.quyet(b2, t2, ng.s, s2, g); g = q1.huong; n += 1; k += q1 != q2 or bool(n2.bam)
+        tong += n; lech += k; print(os.path.basename(f), n, "nhịp, khác nhau", k, flush=True)
+    print("TỔNG", tong, "khác", lech); return lech == 0
+
+
+def ban_ghi(files, boss):
+    tsb = vong_boss.doc_tsb(); kho = []; khien = []; goc_trung = mo_xe.BanGhi.trung_that
+
+    def trung(self, x, y, t):
+        k = bisect.bisect_left(khien, t - 0.2); return None if k < len(khien) and khien[k] <= t + 0.2 else goc_trung(self, x, y, t)
+
+    class N(NaoBoss):
+        def __init__(self, so, ts, xem=False): super().__init__(so, ts, tsb, (), None, xem, coi_la_boss=boss)
+        def quyet(self, *a):
+            self.dat_do(DO, {x: 3 for x in DO}); self.don.hut.clear()      # luôn "còn đồ" nhưng bản ghi không bao giờ báo khiên lên: não phải tự coi như chưa có khiên
+            m = next((n for n in a[2]["nguoi"] if n["minh"]), None)
+            if m and m["khien"]: khien.append(a[2]["t"])                    # khiên THẬT trong bản ghi: dính lúc này không tính
+            t = time.perf_counter(); q = super().quyet(*a)
+            if q.viec != "ngoai": kho.append(time.perf_counter() - t)
+            return q
+    goc = mo_xe.BoNao; mo_xe.BoNao = N; mo_xe.BanGhi.trung_that = trung
+    try:
+        for f in files: khien.clear(); kiem_choi.cham_ban_ghi([f])
+    finally: mo_xe.BoNao = goc; mo_xe.BanGhi.trung_that = goc_trung
+    kho.sort(); print(f"\nNÃO BOSS 1 nhịp: p50 {kho[len(kho) // 2] * 1e3:.2f} p90 {kho[int(len(kho) * .9)] * 1e3:.2f} p99 {kho[int(len(kho) * .99)] * 1e3:.2f} max {kho[-1] * 1e3:.1f} ms (n {len(kho)})")
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); ap.add_argument("--giong", nargs="*"); ap.add_argument("--ban-tay", action="store_true"); ap.add_argument("--ban-ghi", nargs="*"); ap.add_argument("--tran-that", type=int, nargs="?", const=24); ap.add_argument("--do-doan", action="store_true", help="độ đúng dự đoán đường đi của boss trên trận thật"); ap.add_argument("--tep", nargs="*", help="với --tran-that: dùng bàn + đường boss của các bản ghi này (đủ đồ)"); ap.add_argument("--ca-dinh", nargs="*", help="bản ghi boss: thả não hiện tại vào ngay trước từng lần dính thật"); ap.add_argument("--kieu", type=int, help="chỉ chạy 1 kiểu 0-6"); ap.add_argument("--boss", default="Zom Kang"); a = ap.parse_args()
+    if a.ban_tay: ban_tay()
+    if a.do_doan: do_doan()
+    if a.tran_that and a.tep:
+        for f in a.tep:
+            ng = NguonPhatLai(f, 0); ma = None
+            while ma is None and not ng.het: ng.lay(); ma = next((n["ma"] for n in (ng.s or {}).get("nguoi") or () if n["ma"] in ("N18", "N07")), None)
+            dh = ma == "N07"; tran_that(a.tran_that, os.path.basename(f)[:15] + " " + str(ma), du=doc_tran_sf(f, ma, 0.0), **({"ma": ma, "chieu": 0, "so_chet": 5} if dh else {}))
+    elif a.tran_that:
+        KIEU = [("đủ đồ, KHÔNG tính chạm là chết", {"cham": False}), ("đủ đồ", {}), ("món trễ 0,25 s", {"tre": 0.25}), ("25% lần bấm món không ăn", {"hut": 0.25}), ("HẾT KHIÊN: phải chạy khỏi chiêu", {"tui": {"pin": 3, "remote": 3, "needle": 1}}), ("nick CHỈ NÉ (xyztt): 2 khiên, 1 Kim", {"tui": {"shield": 2, "needle": 1}, "danh": False})]
+        DH = os.path.join(D, "..", "san_boss", "ban_ghi", "20261219_054643_MxD.jsonl.gz"); KIEU.append(("DARK HERO (N07, không chiêu, giả định chết sau 5 lần dính)", {"ma": "N07", "chieu": 0, "so_chet": 5}))
+        for n, (ten, k) in enumerate(KIEU):
+            if n == 6 and a.kieu in (None, 6): k["du"] = doc_tran_sf(DH, "N07", 45.0)
+            if a.kieu is None or a.kieu == n: tran_that(a.tran_that, ten, **k)
+    if a.ca_dinh: ca_dinh(a.ca_dinh)
+    if a.giong: giong(a.giong)
+    if a.ban_ghi: ban_ghi(a.ban_ghi, a.boss)

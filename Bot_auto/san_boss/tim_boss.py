@@ -47,6 +47,12 @@ def can(kq, ten):
     return kq
 
 
+def tom_mang(L):
+    """10 vòng gần nhất: khoảng hở gói server lúc ở trong trận (mỗi vòng chỉ ~0,7 s) + trễ khứ hồi"""
+    L = [x for x in L[-10:] if x]; t = [x["tre"] for x in L if x["tre"]]
+    return f"{len(L)} vòng, {sum(x['ho'] for x in L)} khoảng hở > 0,25 s, lớn nhất {max((x['ho_max'] for x in L), default=0)} s, trễ khứ hồi lớn nhất {round(1000 * max(t)) if t else '?'} ms"
+
+
 T_CU = [None]                                                  # giờ bắt đầu vòng trước: đo NHỊP THẬT giữa 2 lần bắt đầu vòng (tính cả đóng / mở bản ghi)
 
 
@@ -65,8 +71,8 @@ def mot_vong(a, b, n, ar):
         b.gui("nhan", han=8, mo_san=True); can(a.goi("f5", 15), "F5"); moc("F5 → vào trận"); a.gui("nhan", han=6, mo_san=True); x, y = can((a.nhan(15), b.nhan(15)), "nhận bàn"); moc("nhận bàn")
         loai = {x["ban"], y["ban"]}; r["loai"] = "thuong" if loai == {"thuong"} else "boss" if "boss" in loai else "chua_ro"; r["ly_do"] = x["ly_do"]; r["chu"] = x["chu"]; r["nguoi"] = x["nguoi"]
         if r["loai"] == "thuong":
-            p, q = can(ca_hai(a, b, "thoat", 20), "thoát"); moc("thoát"); r["thoat"] = [p, q]; r["vong_ms"] = round(1000 * (time.perf_counter() - t0)); return r
-        giu = True; ca_hai(a, b, "dong_hop", 5); anh = subprocess.Popen([sys.executable, os.path.join(D, "chup_anh.py"), goc + "_anh", f"{a.pid}:{a.ten}", f"{b.pid}:{b.ten}"])
+            p, q = can(ca_hai(a, b, "thoat", 20), "thoát"); moc("thoát"); r["thoat"] = [p, q]; r["mang"] = p.get("mang"); r["vong_ms"] = round(1000 * (time.perf_counter() - t0)); return r
+        giu = True; ar.mang.append(x["mang"]); log("mạng trước trận boss:", tom_mang(ar.mang)); ca_hai(a, b, "dong_hop", 5); anh = subprocess.Popen([sys.executable, os.path.join(D, "chup_anh.py"), goc + "_anh", f"{a.pid}:{a.ten}", f"{b.pid}:{b.ten}"])
         log(f"vòng {n}: {r['loai'].upper()} -> Ở LẠI CHƠI. {x['ly_do']} | {x} | {y}"); a.tin.clear(); b.tin.clear(); a.gui("choi", anh=goc + "_anh"); b.gui("choi"); r["kq"] = []
         while len(r["kq"]) < 2 and time.perf_counter() - t0 < 600:
             if ar.nd.co and not r.get("nguoi_dung"): r["nguoi_dung"] = ar.nd.co; a.p.stdin.write('{"lenh": "ngung"}\n'); b.p.stdin.write('{"lenh": "ngung"}\n'); a.p.stdin.flush(); b.p.stdin.flush(); log("người dùng bấm vào game: nhả phím, dừng")
@@ -87,7 +93,7 @@ def mot_vong(a, b, n, ar):
 
 def main(ar):
     if os.path.exists(DUNG): os.remove(DUNG)
-    ar.nd = NguoiDung((ar.chu, ar.khach)); ban = ma_ban(); ban_js = ma_ban((".json",)); log("bản code", ban); lien = lien_max = guc = guc_dau = 0
+    ar.nd = NguoiDung((ar.chu, ar.khach)); ban = ma_ban(); ban_js = ma_ban((".json",)); log("bản code", ban); lien = lien_max = guc = 0; ds_guc = []; ar.mang = []; t_cb = 0
     a, b = May(ar.chu, ar.ten_chu, log), May(ar.khach, ar.ten_khach, log); so = boss = hong = 0; ly = "đủ số lần vào"
     try:
         while so < ar.so:
@@ -99,14 +105,16 @@ def main(ar):
                 time.sleep(2)
             r["ban"] = ban
             with open(NHAT_KY, "a") as f: f.write(json.dumps(r, ensure_ascii=False) + "\n")
-            if r["loai"] == "thuong": log(f"vòng {r['vong']}: thường {r['vong_ms']} ms (nhịp {r['nhip_ms']}) | {r['ms']} thoát {[x['ms'] for x in r['thoat']]}")
+            if r["loai"] == "thuong": log(f"vòng {r['vong']}: thường {r['vong_ms']} ms (nhịp {r['nhip_ms']}) | {r['ms']} thoát {[x['ms'] for x in r['thoat']]}"); ar.mang.append(r.get("mang"))
+            if so % 10 == 0 and r["loai"] == "thuong": log("mạng 10 vòng:", tom_mang(ar.mang))
+            if sum(bool(x) and (x["ho_max"] > 0.5 or (x["tre"] or 0) > 0.3) for x in ar.mang[-6:]) >= 2 and time.time() - t_cb > 60: t_cb = time.time(); log("CẢNH BÁO MẠNG GIẬT:", tom_mang(ar.mang))
             elif r["loai"] in ("boss", "chua_ro"):
                 boss += 1; log(f"BOSS {boss}/{ar.boss}: {(r.get('chu') or {}).get('ma_map')} | vòng liền không hỏng {lien}"); guc = guc + 1 if (r["kq"] or [{}])[0].get("guc") is not None else 0
                 for m in (a, b): subprocess.Popen(f"nice -n 15 {sys.executable} ../nao_boss/mo_don.py ban_ghi/{r['file']}_{m.ten}.jsonl.gz > ban_ghi/{r['file']}_{m.ten}.don.txt 2>&1", shell=True, cwd=D)
-                guc_dau += guc > 0 and boss <= 5
-                if guc_dau >= 2 and boss <= 5: ly = f"{a.ten} gục 2 trận trong 5 trận đầu"; break
+                ds_guc.append(guc > 0); m = (r["kq"] or [{}])[0].get("mang"); log("mạng trong trận boss:", m); r["tin"] = None
+                if sum(ds_guc[-10:]) >= 3: ly = f"{a.ten} gục 3 trong 10 trận gần nhất"; break
                 if guc >= 2: ly = f"{a.ten} gục 2 trận boss liền"; break
-                if any(x["tin"] == "nao_loi" for x in r["tin"]) or not all(k.get("ok") for k in r["kq"]): ly = "lỗi code trong trận"; break
+                if any(x["tin"] == "nao_loi" for m in (a, b) for x in m.tin) or not all(k.get("ok") for k in r["kq"]): ly = "lỗi code trong trận"; break
                 if ma_ban((".json",)) != ban_js: ly = "thông số .json của não bị đổi giữa lô"; break
                 if ma_ban() != ban: log("chú ý: có file .py bị sửa, lô vẫn chạy bản đã nạp từ đầu")
                 if boss >= ar.boss: ly = f"đủ {boss} trận ở lại (boss / chưa rõ)"; break

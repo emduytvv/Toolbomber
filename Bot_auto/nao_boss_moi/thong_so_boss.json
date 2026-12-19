@@ -1,0 +1,58 @@
+{
+  "_ghi_chu": "Thông số não SĂN BOSS. Chỉ ghi phần THÊM / ĐỔI so với nao/thong_so_choi.json. Mục có 'CHƯA ĐO' là số giả định phía an toàn: đo từ trận boss đầu bằng mo_don.py rồi sửa, ghi ngày + bản ghi.",
+  "khien_dai": 2.97, "_khien_dai": "ĐO: khiên 3 s sống 2,92-3,03 s (30 lần). Khiên đội (5 s) CHƯA ĐO, tính như 3 s",
+  "bien_khien": 0.12, "_bien_khien": "ĐO 19/12/2026 (30 lần khiên, bản ghi 18/12): lúc khiên tắt lệch so với giờ tính từ ms đọc được nhiều nhất 0,117 s",
+  "tre_mon": 0.08, "_tre_mon": "ĐO trận 064603 (n 8): Sâm, khiên, Khiên đội, Đinh, Bóng điều khiển ăn sau 65-86 ms",
+  "tre_dinh_no": 0.08, "_tre_dinh_no": "ĐO 1 lần (trận 064603): Space trên ô Đinh -> nổ 62 ms",
+  "tre_kich": 0.14, "_tre_kich": "ĐO lô 1 (n 12): bấm SPACE -> nổ 84-178 ms, trung vị ~143", "cho_kich": 0.3, "_cho_kich": "s chờ nổ rồi mới bấm kích lại",
+  "khien_can": 1.45, "_khien_can": "s khiên còn lại tối thiểu mới thả bóng lên Đinh: nổ + tia 0,82 + lan + biên. CHƯA ĐO đủ",
+  "cho_khien": 0.45, "cho_dinh": 0.45, "cho_bong": 0.6, "_cho": "s chờ bộ nhớ xác nhận từng bước; quá thì coi là KHÔNG ăn. CHƯA ĐO",
+  "cho_canh": 0.8, "_cho_canh": "s. Khiên + Đinh đã sẵn mà boss chưa nằm trong tia: canh thêm tối đa ngần này rồi bỏ đòn",
+  "bat_tu_boss": 0.96, "_bat_tu_boss": "ĐO 0,96 s sau khi boss thoát nhốt (3 trận)",
+  "nghi_mon": 0.35, "_nghi_mon": "s giữa 2 lần bấm cùng món khi chưa thấy xác nhận. CHƯA ĐO",
+  "cach_mon": 0.08, "_cach_mon": "s tối thiểu giữa 2 món khác nhau: không bấm 2 món cùng nhịp. CHƯA ĐO server có từ chối món bấm sát nhau không",
+  "ma_boss": {"N18": {"ten": "Super Fighter", "co_chieu": true, "so_chet": 3, "chac_chet": 3}, "N07": {"ten": "Dark Hero", "co_chieu": false, "so_chet": 5}}, "_ma_boss": "bo_nho/BOSS.md 19/12/2026: Super Fighter 1 trận (tên đọc ra None, nhận bằng mã), Dark Hero 2 trận (không ra chiêu, có khiên 3 s, trận 120 s). Boss lạ: coi như CÓ chiêu",
+  "chieu": {
+    "_": "CHIÊU Super Fighter, đo 2 lần trong 1 TRẬN (19/12/2026 05:38): bóng dưới chân nó đúng lúc thoát nhốt, nổ hình chữ nhật xuyên vật cản",
+    "cot": 10, "hang": 10, "_cot_hang": "|lệch cột| <= 10; |lệch hàng| <= 10 có thể chỉ do bàn cao 13 ô, chưa chắc hết hình",
+    "no": 2.98, "bien_no": 0.12, "tia": 0.62, "bien_tia": 0.18, "_no_tia": "nổ 2,97-2,98 s sau khi hiện; tia còn 0,62 s (2 lần)",
+    "bam_truoc": 1.1, "_bam_truoc": "s trước giờ nổ sớm nhất thì bấm khiên che (= ~1,8 s sau khi chiêu hiện, còn đủ giờ bấm cái thứ 2, 3 nếu hụt). Sớm nhất được bấm thì tự tính: khiên phải sống tới khi tia tan",
+    "han_khien": 0.15, "_han_khien": "s trước giờ nổ mà khiên chưa xác nhận thì coi như không che được",
+    "thoat_nhot": 0.55, "thoat_som": 0.28, "song_da": 4.2, "gian_ra": 0.25, "_song_da": "s sau mỗi lần nhốt Super Fighter: chỉ lo sống, vì chiêu của nó làm chính nó dính (lô 3: cách nhau ~3,5 s)", "_thoat_som": "s: lần thoát nhốt nhanh nhất đã gặp là 0,30; tính chiêu nổ lây từ mốc này", "so_toi_da": 2, "_so": "trận đã gặp: 2 chiêu rồi chết ở lần nhốt thứ 3",
+    "nam_chet": 0.9, "_nam_chet": "nhốt lâu hơn ngần này = lần cuối, sắp gục (đo 6,0 s; hai lần trước 0,55 s)"
+  },
+  "p_ap_sat": 0.55, "p_mo": 0.68, "_p_mo": "ngưỡng MỞ đòn 1 khi boss chạy đủ tốc (dính keo thì p_ap_sat): lô 1 trúng 4/7 đòn", "cho_ve_o": 0.25, "p_tha": 0.75, "p_kich": 0.6, "p_dat_xa": 0.6, "p_dat_xa_lau": 0.5, "cho_lau": [12, 30], "_cho_lau": "s từ lần nhốt gần nhất (hoặc đầu trận): quá mốc 1 / mốc 2 thì nhả 1 / 2 khiên để dành che chiêu ra đánh", "_p": "xác suất boss nằm trong tia để mở đòn / thả bóng lên Đinh / kích / đặt Bóng điều khiển. ĐO trên 3 trận boss thật (kiem_boss.py --do-doan): đoán >= 0,8 thì trúng thật 89-94%, 0,55-0,8 thì 54-64%",
+  "sam_dai": 14.99, "sam_sap_het": 1.2, "_sam": "vô trận là Sâm ngay (người dùng 19/12/2026). ĐO 14,99 s, chỉ số thành 7 / 7 / 10 (trận 064603); còn < sam_sap_het giây thì tính đường bằng tốc gốc", "xa_cho": 0.5, "ra_tia": 0.5, "_xa_cho": "BÓNG ĐIỀU KHIỂN KIỂU NHANH (người dùng 19/12/2026; video pro: đặt -> nổ trung vị 0,42 s): nán tối đa xa_cho s khi boss sắp vào tia, còn lại nổ ngay khi an toàn; không khiên mà ra khỏi tia lâu hơn ra_tia s thì không đặt",
+  "toc_boss": 6.7, "_toc_boss": "ô/s khi chưa đo được trong trận. Super Fighter ~267 px/s (p90 349), 1 trận",
+  "tam_boss": 14, "_tam_boss": "tầm giả định cho mọi bóng không phải của mình khi không đọc được pw",
+  "ten_boss": ["dark hero", "chien binh", "fighter", "legend", "than trang"], "_ten_boss": "so khớp không dấu, chữ thường",
+  "vang": {
+    "_": "Sau khi boss gục. Mã + số lượng: bo_nho/BOSS.md (1 trận). Túi đỏ = 100.000 vàng, mỗi người 1 túi (người dùng 19/12/2026)",
+    "tui_do": [35], "gia": {"34": 6, "33": 4, "32": 2, "31": 1}, "gia_la": 2, "_gia": "giá trị TƯƠNG ĐỐI của túi tím / túi xanh / xu vàng / xu bạc: CHƯA ĐO vàng thật",
+    "cua_so_guc": 0.6, "giay_nhat": 4.9, "o_giay": 5.0, "_giay_nhat": "s từ lúc gục tới lúc hết trận (đo 5,0); o_giay = ô/s giả định chung của 2 nick khi chia túi", "_cua_so_guc": "s sau lúc gục: túi đỏ mới hiện trong khoảng này là loại có Rương",
+    "khong_an_sau": 0.6, "_khong_an_sau": "s đứng giữa món mà món không mất = mình không nhặt được loại đó nữa. CHƯA ĐO",
+    "diem_tui": 40, "gia_tui_cu": 5, "_gia_tui_cu": "túi mã 35 rơi từ lúc boss bị nhốt (không ra Rương)", "diem_day": 0.15, "goc": 0.15, "khien_khi_toi_trong": 1.8, "nhuong": -4, "_nhuong": "giữa trận nick né chỉ lấy túi khi gần hơn nick đánh ít nhất ngần này bước"
+  },
+  "_tui_giua_tran": "3 trận thật 19/12/2026: MỖI LẦN boss bị nhốt rơi ngay 1 món mã 35 ở / sát ô nó (6/6 lần), boss tự nhặt lại sau 0,4-7,7 s. Cùng mã với túi đỏ lúc gục; KHÔNG ra Rương (trận 064603). Túi mới hiện LÚC GỤC mới ra Rương Hero. tui_som = điểm nhặt túi giữa trận, chỉ khi tiện đường",
+  "cham": {
+    "_": "Boss / địch đang bị NHỐT mà mình chạm vào là chết ngay (người dùng 19/12/2026)",
+    "px": 16, "_px": "ĐO từ 9 lần mình / xyztt bị nhốt rồi gục sớm (bản ghi 18-19/12): địch ở |dx| 4-26, |dy| 0-20 px lúc gục; trận 064603 mình chạm boss lúc lệch (12, 28) px: nó gục ngay. Vẫn nhắm thẳng tâm nó",
+    "nhot_dai": {"N18": 0.45, "N07": 0.40}, "nhot_la": 0.40, "_nhot_dai": "s boss tự thoát: Super Fighter 0,55 / 0,55 / 0,50 / 0,30; Dark Hero 0,35-0,56; lần cuối nằm ~6 s",
+    "diem": 45, "gan_don": 3, "diem_gan_don": 2.5
+  },
+  "pet": {
+    "_": "Pet Thủy Long: bị nhốt thì 60% được cứu, tối đa 2 lần / trận; cứu xong 60% bật Superman 12 s (PETS.md, CHOT mục 8)",
+    "cho": 0.12, "_cho": "ĐO 7 lần pet cứu: 0,01-0,103 s sau khi bị nhốt. Bấm Kim ngay thì pet chỉ cứu 2/12 lần, không bấm thì 5/8 lần -> Kim có vẻ giành lượt của pet: chờ ngần này rồi mới bấm",
+    "toi_da": 2, "superman_dai": 12.0, "dich_kip": 0.35, "_dich_kip": "s: địch tới chạm được trong ngần này thì bấm Kim ngay, không chờ pet"
+  },
+  "keo": {"p": 0.55, "toc_dinh": 65, "cach": 12, "cuoi_tran": 25, "_": "KEO DÍNH: ĐO lô 1: boss còn 63-66 px/s trong 2,3-12 s (tới khi bị nhốt / hết 12 s); tia nước rửa mất keo trên sàn. Thả lúc p >= 0,6 ăn 3/4, dưới 0,6 ăn 1/7. cach = s giữa 2 tuýp, cuoi_tran = còn ít giây hơn thì xả hết"},
+  "mon_bo_qua": ["needleplus"], "_mon_bo_qua": "KIM PLUS không dùng được trong trận (người dùng 19/12/2026): không bấm, không tính vào số lần thoát nhốt. Khiên Plus (shieldplus) vẫn dùng",
+  "mang": {"lang": 0.15, "tre": 0.12, "tre_thuong": 0.06, "nghi": 1.0, "toi_da": 0.5, "_": "ĐO 11 trận lô 2-3: gói server không lần nào cách > 0,1 s, trễ ~0,04 s; trận 091523 (thua) đứng 0,6-2,2 s, trễ 0,47-0,57 s. lang / tre = ngưỡng coi là giật; nghi = s phải êm lại mới đánh tiếp; toi_da = giây biên né cộng thêm"}, "buoc_boss": 5,
+  "cho_mat_boss": 0.3, "_cho_mat_boss": "s boss biến mất khỏi danh sách mới coi là đã chết (có cờ gục thì ngay)",
+  "giu_mang_o": 4.5, "giu_mang_o_keo": 1.5, "diem_yeu": {"thung": 1.4, "thung_mon": 1.5}, "diem_giu_mang": {"xa_may": 0.2, "thang_may": -0.3, "nhot": -3.0, "nhot_duong": -0.8, "_": "hết đồ cứu (khiên, Kim; pet chỉ 60%): giữ cách boss >= giu_mang_o ô, sợ bị nhốt góc. BLUEE gục = mất trận (2/5 trận lô 1)"},
+  "diem": {
+    "_": "ghi đè điểm của não né khi CÓ boss",
+    "xa_may": 0.02, "thang_may": -0.05, "nhot": -1.2, "nhot_duong": -0.3, "thung": 0.4, "giay_di": -0.2, "di_dao": 0.6,
+    "ap_sat": 12, "chan": 5, "he_so_sam": 1.6, "tui_som": 12, "noi_day": 9, "danh": 30, "cho_roi": 0.25, "gan_boss": -0.06, "noi_no": -7.0, "he_so_keo": 1.6, "keo": 12, "tia_xa": -5, "roi_tia": 6, "dat_xa": 8, "tia_dinh": -5, "giu_mang": 1.2
+  }
+}

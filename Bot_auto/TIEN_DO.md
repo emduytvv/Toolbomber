@@ -21,8 +21,9 @@ Luật người dùng chốt: [CHOT.md](CHOT.md). Mục 2 có quyền chủ đ�
 
 ## Việc tiếp theo
 **Não săn boss** (tư duy: [tai_lieu/thiet_ke/nao_san_boss.md](tai_lieu/thiet_ke/nao_san_boss.md), số đo: [bo_nho/BOSS.md](bo_nho/BOSS.md))
-1. **Đang săn lô 4 = 20 trận** bằng bản `0f53171b189a` (lấy lại bản này: `git checkout 210048c -- Bot_auto/nao_boss`). Trận thua duy nhất của lô 3 là do mạng giật.
-2. Bản mới (`nao_boss_moi/`, không sửa `nao_boss/` khi đang săn): chịu mạng giật, mạnh hơn sau khi hết Sâm, tránh ngõ cụt sát boss.
+1. **Đang săn lô 4 = 20 trận** bằng bản `0f53171b189a` (lấy lại bản này: `git checkout 210048c -- Bot_auto/nao_boss`). Đã 3 trận: hạ 2, hoà 1 (Dark Hero). Dừng giữa chừng lúc
+   09:31 vì người dùng mở cửa sổ xem; chạy tiếp 17 trận với `--cho-xem`. Log: `san_boss/ban_ghi/lo4.log`.
+2. Bản mới (`nao_boss_moi/`, không sửa `nao_boss/` khi đang săn): chịu mạng giật, mạnh hơn sau khi hết Sâm (Dark Hero mới hạ 4 / 6), tránh ngõ cụt sát boss.
 3. Ổn rồi mới cho xyztt đánh cùng.
 
 **Não chuyên nghiệp** (tư duy v1 + mọi ý người dùng: [tai_lieu/thiet_ke/nao_chuyen_nghiep.md](tai_lieu/thiet_ke/nao_chuyen_nghiep.md))

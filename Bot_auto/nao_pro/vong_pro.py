@@ -4,7 +4,7 @@
     python nao_pro/vong_pro.py --xem FILE                                                tính lại trên bản ghi, không gửi phím
 Bản ghi: do_dac/ban_ghi/<giờ>_pro.jsonl.gz. Hết trận tự chạy mo_tran.py (đòn, nguồn dính) + nao/mo_xe.py (mình dính vì sao).
 """
-import argparse, json, os, signal, subprocess, sys, time
+import argparse, hashlib, json, os, signal, subprocess, sys, threading, time
 D = os.path.dirname(os.path.abspath(__file__)); NAO = os.path.join(D, "..", "nao")
 for p in (NAO, D):
     if p not in sys.path: sys.path.insert(0, p)
@@ -14,10 +14,27 @@ from nao_pro import NaoPro
 from vat_pham import VatPham
 
 TEN = "xHyo"
+BAN = hashlib.md5(b"".join(open(os.path.join(x, f), "rb").read() for x in (D, NAO) for f in sorted(os.listdir(x)) if f.endswith((".py", ".json")))).hexdigest()[:8]      # dấu bản code: để biết cả lô cùng 1 bản
 
 
 def doc_tsp():
     with open(os.path.join(D, "thong_so_pro.json"), encoding="utf-8") as f: return json.load(f)
+
+
+class NguonMauPro(choi.NguonMau):
+    """luồng đọc giao mẫu xong thì ĐỢI não tính + gửi phím rồi mới nén / ghi file: hai luồng không tranh GIL (p99 mẫu -> phím). Não rảnh hoặc quá 12 ms thì không đợi"""
+    def __init__(self, g):
+        super().__init__(g); truoc = g.doc.doc; self.xong = threading.Event(); self.xong.set()
+
+        def doc():
+            s = truoc()
+            if s is not None and self.cho_mau: self.cho_mau = False; self.xong.clear(); self.xong.wait(0.012)
+            return s
+        g.doc.doc = doc
+
+    cho_mau = False
+    def cho(self, t, gioi_han=1.0):
+        self.cho_mau = True; self.xong.set(); s = super().cho(t, gioi_han); self.cho_mau = False; return s
 
 
 class VatPhamPro(VatPham):
@@ -40,6 +57,7 @@ class VatPhamPro(VatPham):
 class VongPro(VongChoi):
     def __init__(self, dk, cs=None, ten_nguon="", su_kien=None, xem=False, tsp=None):
         super().__init__(dk, cs, ten_nguon, su_kien, xem); self.tsp = tsp or doc_tsp(); self.nao = NaoPro(self.so, self.ts, self.tsp, self._sk, xem)
+        self.so_nhot = 0; self.nhot_cu = False
         if self.tsp["danh"]: self.vp = VatPhamPro(self.ts); self.vp.nao = self.nao
 
     def _sk(self, ten, **kw):
@@ -47,28 +65,29 @@ class VongPro(VongChoi):
         if ten == "pro_don" and kw["kieu"] not in ("farm",): self.nhat_ky.append(f"[{kw['gio']:5.1f}] THẢ {kw['kieu']} p {kw['p']} báo trước {kw['truoc']} s")
 
     def xu_ly(self, s, kieu_bong=None, o_do=(), mau=None):
-        self.nao.dat_do(o_do, s.get("tui") or {}); tiep = super().xu_ly(s, kieu_bong, o_do, mau)
+        self.nao.dat_do(o_do, s.get("tui") or {}); tiep = super().xu_ly(s, kieu_bong, o_do, mau); n = bool(self.ban.minh and self.ban.minh.nhot); self.so_nhot += n and not self.nhot_cu; self.nhot_cu = n
         if not self.xem:
             for mon in self.nao.bam: self.dk.mon(list(o_do).index(mon) + 1); self.sk("dung_mon", mon=mon, o=list(o_do).index(mon) + 1)
         return tiep
 
 
 def choi_that(a):
-    choi.TEN_NHAN_VAT = TEN; choi.VongChoi = VongPro; PhongDo = choi.nap_phong(); os.environ["NHAN_VAT"] = a.nhan_vat
+    choi.TEN_NHAN_VAT = TEN; choi.VongChoi = VongPro; choi.NguonMau = NguonMauPro; PhongDo = choi.nap_phong(); os.environ["NHAN_VAT"] = a.nhan_vat
     sys.setswitchinterval(0.0005); choi.uu_tien(); ph = PhongDo(a.choi, "hlm36"); cs = choi.CuaSoNhanh() if a.cua_so else None; nd = None if a.cho_xem else choi.NguoiDung(a.choi); guc = 0; mo = []
     try:
         for i in range(a.so):
             if not ph.dung(4, "cuc_kho", moi=i == 0 and ph.trong_phong() and not a.giu_phong): in_log("dựng phòng hỏng, dừng"); return 1
-            f = os.path.join(D, "..", "do_dac", "ban_ghi", time.strftime("%Y%m%d_%H%M%S") + "_pro.jsonl.gz"); in_log(f"trận {i + 1}/{a.so}")
+            f = os.path.join(D, "..", "do_dac", "ban_ghi", time.strftime("%Y%m%d_%H%M%S") + "_pro.jsonl.gz"); in_log(f"trận {i + 1}/{a.so}, bản code {BAN}")
             v = choi.mot_tran(a.choi, ph, cs, f, nd)
             if v is None: return 1
-            mo += [subprocess.Popen(["nice", "-n", "10", sys.executable, x, f]) for x in (os.path.join(D, "mo_tran.py"), os.path.join(NAO, "mo_xe.py"))]
+            mo.append(f); sys.stdout.flush()
+            if v.so_nhot >= 2: raise DungLai(f"mình bị nhốt {v.so_nhot} lần trong 1 trận")
             in_log(f"về phòng: {ph.cho_phong(30)}"); guc = guc + 1 if v.guc else 0
             if guc >= 2: raise DungLai("gục 2 trận liền")
         return 0
     except DungLai as e: in_log(f"DỪNG CẢ ĐỢT: {e}"); return 3
     finally:
-        for p in mo: p.wait()
+        for f in mo: [subprocess.call(["nice", "-n", "10", sys.executable, x, f]) for x in (os.path.join(D, "mo_tran.py"), os.path.join(NAO, "mo_xe.py"))]      # mổ SAU cả lô: không tranh CPU lúc đang đánh
         if nd: nd.song = False
         if cs: cs.dong()
 

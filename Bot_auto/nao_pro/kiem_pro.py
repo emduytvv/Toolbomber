@@ -42,14 +42,31 @@ def kiem_tay():
     xem("ngõ cụt của chính mình: cửa không cho thả", not n.cua.duyet_don(n.ban.minh.x, n.ban.minh.y, None, 2)[0] or any(i not in n.phu(ô(0, 0))[0] for i in n.kq.sach), n.cua.duyet_don(n.ban.minh.x, n.ban.minh.y, None, 2))
     n, ban, tam, q, s, sk = ban_tay(["..............."] * 6 + [".......M......."] + ["..............."] * 6, bong=[(7, 3, 2.3, 5)], suc=7, so_bong=9, toc=10, may=[(11, 6)]); d = don(n, 6 * COT + 7); xem("bàn trống, địch bước ngang 1 ô là thoát, còn 0,6 s: điểm thấp", d is None or d.p < 0.5, d)
     # 2 quả cùng với tới 1 thùng, giờ nổ chồng nhau: ô sau thùng phải bị báo (lỗi nao/nguy.py, dính thật 19/12)
-    import nguy, nguy_pro
+    import nguy
     for ta, tb in ((2.45, 2.6), (2.6, 2.45)):
-        n, ban, tam, q, s, sk = ban_tay(kc.ve("#M....", "#x....", "#.####", "#.####"), bong=[(4, 7, ta, 5), (7, 5, tb, 5)]); o = (4, 4); a, b = (bool(g.tinh(ban, tam, n.so, s["t"]).o.get(o)) for g in (nguy, nguy_pro)); xem(f"thùng bị 2 quả với tới (tuổi {ta} / {tb}): ô sau thùng phải báo nguy", b, "| bản gốc báo:", a)
+        n, ban, tam, q, s, sk = ban_tay(kc.ve("#M....", "#x....", "#.####", "#.####"), bong=[(4, 7, ta, 5), (7, 5, tb, 5)]); o = (4, 4); b = bool(nguy.tinh(ban, tam, n.so, s["t"]).o.get(o)); xem(f"thùng bị 2 quả với tới (tuổi {ta} / {tb}): ô sau thùng phải báo nguy", b)
     # đứng trú: khối cứng bên phải, làn dưới trống -> lệch 8 px không được ép vào khối đó
     from nao_pro import huong_dung
     n, ban, tam, q, s, sk = ban_tay(["..............."] * 4 + ["...#.#........."] + ["....M#........."] + ["..............."] * 7, lech=(0, 8)); xem("đứng trú lệch 8 px cạnh khối có làn bên trống: về tâm trước, không ép", huong_dung(n.ts, n.san, n.san.v, ban.minh.x, ban.minh.y, None) == 3, huong_dung(n.ts, n.san, n.san.v, ban.minh.x, ban.minh.y, None))
     n, ban, tam, q, s, sk = ban_tay(["..............."] * 6 + ["M.............."] + ["..............."] * 6, lech=(0, 8)); xem("đứng sát mép bàn: ép mép, không trượt", huong_dung(n.ts, n.san, n.san.v, ban.minh.x, ban.minh.y, None) == 1)
     n, ban, tam, q, s, sk = ban_tay(["xxxxxxxx.M.xxxx", "x#xxxxxxxxxxx#x", "xxxxxxxx.x.xxxx", "xxxxxxxx...xxxx"] + ["xxxxxxxxxxxxxxx"] * 9); n.o_do, n.tui = ["radar", "drill"], {"drill": 3}; xem("khoan: chọn thùng nối sang vùng trống", n._tim_khoan(9) and n._tim_khoan(9)[1] in (cs((9, 1)), cs((8, 1)), cs((10, 1))), [o_(i) for i in n._tim_khoan(9)[:2]])
+    # ---- chạm địch đang bị nhốt, giãn ra sau khi nó thoát, chỗ đứng sẵn
+    def tiep(n, ban, tam, s, dts, may0, giu=None):
+        """chạy thêm các nhịp, đổi trường của máy 0 -> quyết định cuối"""
+        q = None
+        for dt in dts:
+            t = s["t"] + dt; ng = [dict(x) for x in s["nguoi"]]; ng[1].update(may0); s = {**s, "t": t, "gio": s["gio"] + dt, "nguoi": ng}
+            m = ban.mau._replace(t=t, gio=s["gio"], nguoi=tuple(x._replace(**{k: v for k, v in may0.items() if k in x._fields}) if k1 == 1 else x for k1, x in enumerate(ban.mau.nguoi))); sks = ban.cap_nhat(m); tam.cap_nhat(ban, sks); q = n.quyet(ban, tam, s, sks, giu); giu = q.huong
+        return q, s
+    TRONG = ["..............."] * 6 + [".......M......."] + ["..............."] * 6
+    n, ban, tam, q, s, sk = ban_tay(TRONG, suc=7, so_bong=9, toc=10, may=[(9, 6)]); q, s = tiep(n, ban, tam, s, [0.01, 0.01], {"nhot": 1}); xem("máy vừa bị nhốt cách 2 ô, đường trống: lao tới chạm", q.viec == "cham" and q.huong == 0, q.viec, q.ly_do)
+    q, s2 = tiep(n, ban, tam, s, [0.4, 0.01], {"nhot": 1}); xem("nó bị nhốt đã 0,4 s, tới nơi thì gần chắc đã thoát: thôi", q.viec != "cham", q.viec)
+    n, ban, tam, q, s, sk = ban_tay(TRONG, suc=7, so_bong=9, toc=10, may=[(9, 6)]); n.tsp["doi_thu"] = "nguoi"; q, s = tiep(n, ban, tam, s, [0.01, 0.01], {"nhot": 1}); xem("đấu NGƯỜI, vừa bị nhốt: không lao vào", q.viec != "cham", q.viec)
+    q, s = tiep(n, ban, tam, s, [0.5, 0.49, 0.05], {"nhot": 1}); xem("đấu NGƯỜI, nhốt > 1 s chưa thoát (hết đồ cứu): lao tới chạm", q.viec == "cham", q.viec)
+    n, ban, tam, q, s, sk = ban_tay(TRONG, suc=7, so_bong=9, toc=10, may=[(9, 6)], bong=[(8, 3, 2.9, 9)]); q, s = tiep(n, ban, tam, s, [0.01, 0.01], {"nhot": 1}); xem("giữa đường có cột sắp nổ ngay: không lao qua", q.viec != "cham", q.viec)
+    n, ban, tam, q, s, sk = ban_tay(TRONG, suc=7, so_bong=9, toc=10, may=[(9, 6)]); q, s = tiep(n, ban, tam, s, [0.01, 0.2], {"nhot": 1}); q, s = tiep(n, ban, tam, s, [0.2, 0.01], {"nhot": 0, "bat_tu": 1}); d = abs(q.dich % COT - 9) + abs(q.dich // COT - 6); xem("máy vừa thoát nhốt (bất tử): đi ra xa, không bám", d >= 4 and n.gian, q.viec, o_(q.dich), [k for k, _ in sk if k == "pro_cham"])
+    xem("có ghi lại lần tới gần lúc máy bị nhốt", any(k == "pro_cham" and v["chet"] is False for k, v in sk), [v for k, v in sk if k == "pro_cham"])
+    n, ban, tam, q, s, sk = ban_tay(TRONG, suc=7, so_bong=9, toc=10, may=[(11, 6)], bong=[(7, 2, 1.6, 9)]); q, s = tiep(n, ban, tam, s, [0.01] * 12, {}); xem("gốc còn ~1,3 s: có chỗ đứng sẵn, đều là ô sạch", n.rinh and all(not n.san.khoang[k] for k in n.rinh), len(n.rinh), [(o_(k), round(v[0], 2), round(v[1] - s["t"], 2)) for k, v in sorted(n.rinh.items(), key=lambda z: -z[1][0])[:3]])
     # nối sát nhất: giảm dần giờ còn lại của gốc tới khi cửa không cho thả; mình đứng ngã tư, đang chạy ra khỏi ô theo hướng dọc / ngang
     print("\nNỐI SÁT NHẤT cửa còn cho (giây từ lúc BẤM tới giờ nổ trung vị của gốc):")
     for toc in (6, 8, 10):
@@ -85,7 +102,7 @@ def cham(files):
     tsp = doc_tsp()
     class Pro(NaoPro):
         def __init__(self, so, ts, xem=False): super().__init__(so, ts, tsp, None, xem)
-        def quyet(self, *a): q = super().quyet(*a); return q._replace(viec="farm") if q.viec in ("don", "mua", "khoan") else q      # tới nơi là thả rồi đi, không trú
+        def quyet(self, *a): q = super().quyet(*a); return q._replace(viec="farm") if q.viec in ("don", "mua", "khoan") or q.viec == "nhat" and q.dich >= 0 and self.san.khoang[q.dich] else q      # tới nơi là thả rồi đi, không trú
     mo_xe.BoNao = Pro; kc.BoNao = Pro; kc.cham_ban_ghi(files)
 
 

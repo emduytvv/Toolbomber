@@ -17,7 +17,7 @@ from choi import DieuKhien, DungLai
 from vong_boss import VongBoss, NguonMauBoss
 from ghi import BoGhi
 from vung_boss import VungBoss, doc_phong, nhan_ban
-from nhat_thuong import NhatThuong, la_thuong
+from nhat_thuong import NhatThuong, la_thuong, so_luot, them_luot, LUOT_NGAY
 choi.nap_phong()
 import phong, chuot
 from dieu_khien import tim
@@ -43,12 +43,16 @@ def log(*a): print(time.strftime("%H:%M:%S"), *a, file=sys.stderr, flush=True)
 class NguonSan(NguonMauBoss):
     """NguonMauBoss (mẫu + boss_tho + pet) + (cùng kết nối, trong luồng đọc) vùng boss mỗi 30 ms lúc trong trận, phòng đang ở mỗi 0,2 s lúc ngoài trận. Ghi thô phần đổi"""
     def __init__(self, g):
-        super().__init__(g); self.vb = VungBoss(g.doc); self.vung = self.phong = self.moi = self.luoi_to = None; self.t_v = 0.0; self.t_vung = -1; self.cu = {}; self.ptr = None; self.t_tran = 0.0; self.man_cu = None; truoc = g.doc.doc
+        super().__init__(g); self.vb = VungBoss(g.doc); self.vung = self.phong = self.moi = self.luoi_to = None; self.t_v = 0.0; self.t_vung = -1; self.cu = {}; self.ptr = None; self.t_tran = 0.0; self.man_cu = None; self.goi_cu = None; self.ho = []; truoc = g.doc.doc       # ho = [(giây trận, giây hở)] khoảng hở > 0,25 s giữa 2 gói server lúc trong trận
 
         def doc():
             s = truoc()
             if s is None: return None
             b = g.doc.doc_nhieu([(g.doc.goc + HOP, 4), (g.doc.goc + 0x7bca58, 16)]); s["hop"] = struct.unpack("<i", b[0])[0]
+            if s["man"] != 4 or s["xong"]: self.goi_cu = None
+            elif self.goi_cu is None or s["goi"] != self.goi_cu[0]:
+                if self.goi_cu and s["t"] - self.goi_cu[1] > 0.25: self.ho.append((round(s["gio"], 1), round(s["t"] - self.goi_cu[1], 2)))
+                self.goi_cu = (s["goi"], s["t"])
             if s["man"] == 4 and self.man_cu != 4: self.vung = None; self.t_vung = -1; self.t_tran = s["t"]
             self.man_cu = s["man"]
             try:
@@ -61,6 +65,10 @@ class NguonSan(NguonMauBoss):
             except (TypeError, ValueError, IndexError, struct.error): pass
             self.moi = s; return s
         g.doc.doc = doc
+
+    def mang(self):
+        """{"ho": số khoảng hở > 0,25 s, "ho_max": s, "tre": độ trễ khứ hồi s}"""
+        return {"ho": len(self.ho), "ho_max": max((x[1] for x in self.ho), default=0), "tre": self.moi and self.moi["tre_mang"] and round(self.moi["tre_mang"], 3)}
 
     def _luoi_to(self):
         """lưới cỡ bất kỳ (map thưởng 19 x 19): [chuỗi từng hàng] hoặc None"""
@@ -238,7 +246,7 @@ class Nick:
             if v is None or self.ng.t_vung < 0 or s["goi"] == cu[0]: time.sleep(0.001); continue
             loai, ly = nhan_ban(s, v, DONG_DOI); dem = dem + 1 if loai == cu[1] else 0; cu = (s["goi"], loai)
             if loai == "boss" or (loai == "thuong" and dem >= goi): break
-        self.moc("nhan_xong", loai=loai); return {"ok": True, "ban": loai, "ly_do": ly, "chu": v["chu"] if v else None, "nguoi": [(n["ten"], n["ma"], n["bong"], n["suc"], n["toc"]) for n in s["nguoi"]], "gio": round(s["gio"], 2)}
+        self.moc("nhan_xong", loai=loai); return {"ok": True, "mang": self.ng.mang(), "ban": loai, "ly_do": ly, "chu": v["chu"] if v else None, "nguoi": [(n["ten"], n["ma"], n["bong"], n["suc"], n["toc"]) for n in s["nguoi"]], "gio": round(s["gio"], 2)}
 
     def _mo_hop_thoat(self): return self.lam(self._bam(*M.EXIT_XY), lambda s: s["hop"] == 24 or s["man"] != 4, lambda s: s["man"] == 4 and not s["hop"], ten="thoat_ra")
     def dong_hop(self, **k):
@@ -252,7 +260,7 @@ class Nick:
         if not self._mo_hop_thoat(): return {"ok": False, "ly_do": "không mở được hộp thoát"}
         t1 = time.perf_counter(); self.moc("hop_thoat")
         self.lam(self._phim(ENTER), lambda s: s["man"] != 4, lambda s: s["man"] == 4 and s["hop"] == 24, 0.03, 4, "enter_thoat")
-        return {"ok": self.cho(lambda s: s["man"] in (2, 3), 1), "man": self.ng.moi["man"], "ms": [round(1000 * (t1 - t0)), round(1000 * (time.perf_counter() - t1))]}
+        return {"ok": self.cho(lambda s: s["man"] in (2, 3), 1), "mang": self.ng.mang(), "man": self.ng.moi["man"], "ms": [round(1000 * (t1 - t0)), round(1000 * (time.perf_counter() - t1))]}
 
     # ---- trong trận ----
     def _vong(self): return VongSan(self.dk, None, "ĐANG CHƠI", self.g.su_kien, dong_doi=tuple(x for x in DONG_DOI if x != self.ten), danh=self.ten == DONG_DOI[0])
@@ -264,7 +272,7 @@ class Nick:
         except OSError: pass
 
     def choi(self, giay=None, anh=None, **k):
-        g, ng, dk = self.g, self.ng, self.dk; v = self._vong(); day = False; nt = v0 = nhot0 = None; mon_dau = mon_cuoi = 0; t = 0.0; cu = None; bo = im = lech = 0; roi = xong = False; t0 = time.perf_counter(); guc = None; ly = "hết trận"
+        g, ng, dk = self.g, self.ng, self.dk; v = self._vong(); day = False; nt = v0 = nhot0 = None; bo_thuong = False; mon_dau = mon_cuoi = 0; t = 0.0; cu = None; bo = im = lech = 0; roi = xong = False; t0 = time.perf_counter(); guc = None; ly = "hết trận"
         s = g.cho(lambda s: s["man"] == 4 and s["nguoi"] and s["luoi"] and g.doc_o, 12)
         if s is None: return {"ok": False, "ly_do": "không thấy dữ liệu trận"}
         m = next((n for n in s["nguoi"] if n["minh"]), None)
@@ -291,6 +299,8 @@ class Nick:
                 if bo < 3 and ng.trung(cu, s): bo += 1; dk.nhip(); continue
                 if la_thuong((ng.vung or {}).get("chu")):       # map thưởng: chỉ đi nhặt
                     m = next((n for n in s["nguoi"] if n["minh"]), None); cu = s; bo = 0; mon_cuoi = len(s["do"]); mon_dau = max(mon_dau, mon_cuoi)
+                    if nt is None and so_luot() >= LUOT_NGAY:      # hết lượt hôm nay: đi nhặt cũng 0 vàng -> thoát luôn
+                        g.su_kien("bo_map_thuong", luot=so_luot()); dk.nha_het(); kt = self.thoat(); gui(tin="bo_map_thuong", thoat=kt); bo_thuong = True; ly = "hết lượt map thưởng: thoát"; break
                     if ng.luoi_to and m and s["gio"] > 0.02:
                         if nt is None: nt = NhatThuong(ng.luoi_to); self._co_anh(anh, True); g.su_kien("map_thuong", mon=mon_cuoi); gui(tin="map_thuong", mon=mon_cuoi)
                         h = nt.buoc(m, s["do"], s["t"]); dk.p.huong(h) if h is not None else None
@@ -315,7 +325,7 @@ class Nick:
                     v = choi.VongChoi(dk, None, "NÃO NÉ (dự phòng)", g.su_kien); v.dang_nhat = False; v.nao.boss = None; v.nao.db = cu_v.nao.db; v.dinh = cu_v.dinh; v.tre = cu_v.tre
         finally: dk.nha_het(); gc.enable(); gc.unfreeze()
         if v0 is None: v0, nhot0, gio0 = v, g.s["so_nhot"], g.s["gio"]
-        v = v0; tre = sorted(v.tre); kq = {"ok": True, "ly_do": ly, "dinh": v.dinh, "guc": guc, "gio": round(gio0, 1), "nhip": len(tre), "p99_ms": round(tre[int(len(tre) * .99)] * 1e3, 1) if tre else None, "so_nhot": nhot0, "thuong": {"mon_dau": mon_dau, "mon_con": mon_cuoi} if nt else None, "nuot": v.nuot, "boss_chet": v.dang_nhat, "boss_so_nhot": v.nao.db.so_nhot, "pet": {x["name"]: [y for y in x.get("deco") or () if "PET" in str(y)] for x in (self.ng.phong or {}).get("players") or ()}}
+        v = v0; tre = sorted(v.tre); kq = {"ok": True, "ly_do": ly, "dinh": v.dinh, "guc": guc, "gio": round(gio0, 1), "nhip": len(tre), "p99_ms": round(tre[int(len(tre) * .99)] * 1e3, 1) if tre else None, "so_nhot": nhot0, "thuong": {"mon_dau": mon_dau, "mon_con": mon_cuoi, "luot": them_luot() if self.ten == DONG_DOI[0] else None} if nt else "bỏ, hết lượt" if bo_thuong else None, "mang": ng.mang(), "nuot": v.nuot, "boss_chet": v.dang_nhat, "boss_so_nhot": v.nao.db.so_nhot, "pet": {x["name"]: [y for y in x.get("deco") or () if "PET" in str(y)] for x in (self.ng.phong or {}).get("players") or ()}}
         g.su_kien("het_tran", **{k: kq[k] for k in ("dinh", "nuot")}); return kq
 
     def chay(self):

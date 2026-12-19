@@ -85,6 +85,10 @@ máu; đếm số lần nhốt ở 0x7bb550 theo id. Bóng máy xyztt nhìn từ
   trả 0 vàng. → thoát ngay khi vào map thưởng lúc hết lượt, đỡ mất ~85 s.
 - Túi món BLUEE sau lô: Sâm 8.208, Khiên 9.453, Khiên đội 667, Đinh 9.369, Keo 1.246, Bóng điều khiển 5.182, Kim 694, Radar 824. Dùng mỗi trận: 1 / 1,4 / 1 / 1,4 / 1,6 / 0,6 / 0,1 / 1,7.
 
+## LÔ 4 (09:26–09:31, não `0f53171b189a`): dừng sau 3 / 20 trận vì người dùng bấm vào cửa sổ xyztt
+- `092602` Super Fighter 02: hạ giây 10,4. `092703` Dark Hero: **hoà** (hết 120 s, không ai gục, boss bị nhốt 4 lần; 82 giây giữa lần 2 và 3 không nhốt được). `092918` Dark Hero: hạ giây 55,4.
+- 2 nick không bị nhốt lần nào. Mạng: chỉ trận 092703 có 4 khoảng hở, lớn nhất 0,48 s.
+
 ## Chìa khoá + MAP THƯỞNG (hạ Dark Hero)
 - Lúc gục, **chìa khoá mã 99** rơi đúng ô boss, người đứng sát nhặt ngay. Có người nhặt thì sau bảng kết quả CẢ 2 nick vào **`BonusDark01`** (chế độ `BOSS`).
 - 19 × 19 ô, 75 giây, không bóng không boss, 288 món nằm sẵn: 31 × 50, 32 × 185, 30 (xu đồng) × 13, 33 × 8, 34 × 16, 35 × 8, **96 (rương xanh) × 8** ở giữa.

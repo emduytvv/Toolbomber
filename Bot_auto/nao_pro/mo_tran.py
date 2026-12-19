@@ -147,6 +147,10 @@ def in_ra(mt, chi_tiet=False):
         for k in sorted({d["kieu"] for d in ds}):
             z = [d for d in ds if d["kieu"] == k]; n = [d for d in z if "truoc_that" in d]; g = lambda f, l: sorted(x[f] for x in l)[len(l) // 2] if l else None
             print(f"    {k:10} | {len(z):3} | {len(n):3} | {sum(d['nham_trung'] for d in n):3} | {sum(bool(d['trung']) for d in n):3} | {g('truoc', z)} → {g('truoc_that', n)} | {min(d.get('du', 99) for d in z)}")
+        mu = [d for d in ds if d["kieu"] == "mua" and d.get("pha") != "farm" and "gan" in d]; r["mua_gan"] = (sum(d["gan"] <= 4 for d in mu), len(mu)); noi = [d for d in ds if d["kieu"] not in ("farm", "mua")]; r["tu_rinh"] = (sum(bool(d.get("tu_rinh")) for d in noi), len(noi))
+        kh = Counter((mt.ten[z["ai"]], z["nguon"] in ("minh", "chung", "moi")) for z in mt.dinh if not z["minh"] and z["loai"] == "khien"); r["khien_bao"] = sum(v for k, v in kh.items() if k[1])
+        print(f"  múa cách máy <= 4 ô sau pha farm: {r['mua_gan'][0]}/{r['mua_gan'][1]}; đòn từ chỗ đứng sẵn {r['tu_rinh'][0]}/{r['tu_rinh'][1]}; khiên máy mất do mình {r['khien_bao']}, theo máy (có phần mình?) {dict(kh)}")
+        r["cham"] = [d for _, d in mt.sk if d["sk"] == "pro_cham"]; print(f"  chạm: nhắm {sum(d['nham'] for d in r['cham'])}, chết {sum(d['chet'] for d in r['cham'])}")
         c = sorted(d["cach_tia"] for d in ds if "cach_tia" in d and d["kieu"] not in ("farm", "mua")); print(f"  mình cách mép vùng nổ lúc đòn nổ (px, {len(c)} đòn): {c}")
         for g, d in mt.sk:
             if d["sk"] != "pro_don": print(f"  [{g:5.1f}] {d['sk']}", {a: b for a, b in d.items() if a not in ("t", "sk")})
