@@ -55,3 +55,6 @@ Luật người dùng chốt: [CHOT.md](CHOT.md) (mục 2: cứ chủ động l�
 - Chia việc: Codex phân tích, Claude tư duy + code; Codex hết usage thì Claude làm tiếp và báo người dùng.
 - Git: nhánh `bot-auto`, chỉ commit thư mục `Bot_auto/` mỗi mốc ổn, không đẩy lên mạng; bản ghi trận không vào git.
 - Báo cáo cho người dùng: tiếng Việt, ngắn, có bảng so sánh; hỏi thì dùng dạng option.
+- **Lỗi đã biết trong `nao/` (bản khoá, chưa sửa, không gấp):** `nguy.py:92` + `cua.py:26` để quả ĐÃ nổ kéo nổ quả mới thả sau nó → báo nhầm "nổ ngay" (26 trận: 66 quả, 0 nổ thật).
+  Sửa đúng = tính riêng bóng đã nổ và bóng đang nằm như `_lich` trong `nao_boss_moi/cua_boss.py`; thêm 1 điều kiện ở dòng 92 KHÔNG đủ (còn 6 / 14 ca). Dùng chung với `nao_pro/cua_pro.py:86`.
+- Sau lô 6: áp `sua_sau.py` (chỉ sửa bàn thử `kiem_boss.py`) ở scratchpad `nao_choi/ban_sau/`; hỏi agent não boss nếu mất file.
