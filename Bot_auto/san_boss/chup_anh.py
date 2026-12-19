@@ -1,5 +1,5 @@
-"""Chụp 2 cửa sổ game ~2 hình / giây ở tiến trình riêng (không làm chậm vòng chơi).   python chup_anh.py THU_MUC PID:TEN ...   dừng: SIGTERM
-Có file THU_MUC/NHANH (boss gục, đồ rơi) thì chụp 5 hình / giây.
+"""Chụp 2 cửa sổ game 1 hình / giây ở tiến trình riêng (không làm chậm vòng chơi).   python chup_anh.py THU_MUC PID:TEN ...   dừng: SIGTERM
+Có file THU_MUC/NHANH (boss gục, map thưởng) thì chụp 5 hình / giây.
 Tên ảnh = <TEN>_<giờ máy time.time()>.jpg; đối chiếu bản ghi qua sự kiện "gio_may"."""
 import os, sys, time, signal
 import cv2
@@ -11,4 +11,4 @@ while os.getppid() != 1:
     for ten, w in ds:
         a, _ = cua_so.chup(w)
         if a is not None: cv2.imwrite(f"{tm}/{ten}_{time.time():.2f}.jpg", a, [cv2.IMWRITE_JPEG_QUALITY, 80])
-    time.sleep(max(0, (0.2 if os.path.exists(tm + "/NHANH") else 0.5) - time.time() + t0))
+    time.sleep(max(0, (0.2 if os.path.exists(tm + "/NHANH") else 1.0) - time.time() + t0))

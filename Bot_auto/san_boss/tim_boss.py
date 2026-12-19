@@ -16,12 +16,13 @@ def log(*a): print(time.strftime("%H:%M:%S"), *a, flush=True)
 class Hong(Exception): pass
 
 
-def ma_ban():
-    """dấu vân tay code đang chạy (nao + nao_boss + san_boss): cả lô phải cùng 1 bản"""
+def ma_ban(duoi=(".py", ".json")):
+    """dấu vân tay code (nao + nao_boss + san_boss): cả lô phải cùng 1 bản. Code .py đã nạp từ đầu lô nên sửa file giữa chừng không ảnh hưởng; file .json
+    được đọc lại mỗi trận nên đổi là phải dừng"""
     h = hashlib.sha1()
     for d in ("../nao", "../nao_boss", "."):
         for f in sorted(os.listdir(os.path.join(D, d))):
-            if f.endswith((".py", ".json")) and not f.startswith(("kiem_", "mo_", "xem_", "bang_", "tach_", "thu_")): h.update(open(os.path.join(D, d, f), "rb").read())
+            if f.endswith(duoi) and not f.startswith(("kiem_", "mo_", "xem_", "bang_", "tach_", "thu_")): h.update(open(os.path.join(D, d, f), "rb").read())
     return h.hexdigest()[:12]
 
 
@@ -86,7 +87,7 @@ def mot_vong(a, b, n, ar):
 
 def main(ar):
     if os.path.exists(DUNG): os.remove(DUNG)
-    ar.nd = NguoiDung((ar.chu, ar.khach)); ban = ma_ban(); log("bản code", ban); lien = lien_max = guc = 0
+    ar.nd = NguoiDung((ar.chu, ar.khach)); ban = ma_ban(); ban_js = ma_ban((".json",)); log("bản code", ban); lien = lien_max = guc = 0
     a, b = May(ar.chu, ar.ten_chu, log), May(ar.khach, ar.ten_khach, log); so = boss = hong = 0; ly = "đủ số lần vào"
     try:
         while so < ar.so:
@@ -104,7 +105,8 @@ def main(ar):
                 for m in (a, b): subprocess.Popen(f"nice -n 15 {sys.executable} ../nao_boss/mo_don.py ban_ghi/{r['file']}_{m.ten}.jsonl.gz > ban_ghi/{r['file']}_{m.ten}.don.txt 2>&1", shell=True, cwd=D)
                 if guc >= 2: ly = f"{a.ten} gục 2 trận boss liền"; break
                 if any(x["tin"] == "nao_loi" for x in r["tin"]) or not all(k.get("ok") for k in r["kq"]): ly = "lỗi code trong trận"; break
-                if ma_ban() != ban: ly = f"code đổi giữa lô ({ban} -> {ma_ban()})"; break
+                if ma_ban((".json",)) != ban_js: ly = "thông số .json của não bị đổi giữa lô"; break
+                if ma_ban() != ban: log("chú ý: có file .py bị sửa, lô vẫn chạy bản đã nạp từ đầu")
                 if boss >= ar.boss: ly = f"đủ {boss} trận ở lại (boss / chưa rõ)"; break
             if ar.nd.co: ly = f"người dùng bấm vào game {ar.nd.co}"; break
             if hong >= 5: ly = "hỏng 5 lần liền"; break

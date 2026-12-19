@@ -50,4 +50,4 @@ Vậy có ~20 s miễn nước và 6 đòn nổ chủ động; Dark Hero trong v
 - **Bóng điều khiển nổ khi bấm SPACE** (người dùng xác nhận 19/12; Codex: 12 / 13 quả nổ sau Space, 5 / 5 lần tự dính đều do vậy).
 - Đinh là đòn tốt nhất: 13 cái, 6–7 lần nhốt. Boss dính Keo mà không bám đánh thì phí (mất ~10 s / 21,6 s).
 - Dark Hero rơi **chìa khoá (mã 99)** → nhặt thì 2 nick vào map thưởng 75 s; có giới hạn lượt mỗi ngày (có vẻ 5).
-
+- **Túi đỏ: nhặt càng nhiều càng tốt** (đo lô 2, 6 trận): BLUEE ~5.600 vàng mỗi túi, 7 túi = 51.210. "Mỗi người 1 cái" là của RƯƠNG, không phải túi đỏ.

@@ -33,7 +33,7 @@ máu; đếm số lần nhốt ở 0x7bb550 theo id. Bóng máy xyztt nhìn từ
 | 071011 | **hạ giây 68,2** | 5 | 0 / 0 |
 | 071332 | hoà, BLUEE gục giây 44,1 | 4 | 3 / 1 |
 | 071556 | **hạ giây 38,5** | 5 | 1 / 1 |
-- **Chết ở lần nhốt thứ 5 (3 / 3 trận hạ được)**; 4 lần trở xuống thì không chết. Chạm lúc nhốt lần 1–4 (lệch (20, 0), (−14, 4), (9, 14) px) KHÔNG giết được. Lần thứ 5 gục
+- **Chết ở lần nhốt thứ 5 (4 / 5 trận hạ được, kể cả lô 2) hoặc thứ 6 (1 / 5)**; 4 lần trở xuống thì không chết. Chạm lúc nhốt lần 1–4 (lệch (20, 0), (−14, 4), (9, 14) px) KHÔNG giết được. Lần thứ 5 gục
   sau 0,49 s (chạm, lệch 1 px), 0,83 s (lệch 34 px), 2,86 s (lệch (34, −50), coi như không chạm) → chạm chỉ làm nhanh hơn ở lần cuối.
 - Thoát nhốt lần 1–4 có 2 kiểu: 0,32–0,56 s (9 lần) hoặc **0,03–0,04 s** (10 lần, chưa rõ vì sao): đừng tính có thời gian lao tới.
 - **KEO DÍNH CÓ TÁC DỤNG:** boss giẫm vào thì người +0xd4 = 1, Tốc báo 1, chạy **63–66 px/s** (bình thường ~315), cho tới khi nó bị nhốt / hết keo: 2,3 / 2,4 / 4,9 / **12,0 s**.
@@ -45,10 +45,28 @@ máu; đếm số lần nhốt ở 0x7bb550 theo id. Bóng máy xyztt nhìn từ
 - **Đinh:** Space trên ô Đinh → Đinh biến mất + nổ sau 58–73 ms (7 / 7 lần), quả bóng không kịp hiện trong bộ nhớ. Đinh bỏ lại nằm tới hết trận: boss tự thả bóng lên là nổ (2 lần).
 - **Tia đang cháy KHÔNG làm bóng mới thả nổ:** 40 quả thả vào ô còn tia (bản ghi 18–19/12), không quả nào nổ ngay. Nổ lây chỉ khi có bóng khác NỔ sau khi nó đã nằm đó.
 
+## LÔ 2 (08:22–08:31, não `dfe8a264bda5`): hạ 5 / 5
+| Bản ghi `20261219_…` | Boss (mã map) | Hạ giây | Boss nhốt | BLUEE / xyztt bị nhốt | Vàng BLUEE / xyztt |
+|---|---|---|---|---|---|
+| 082233 | Super Fighter (`FighterOfLegend02`) | 67,1 | 3 | 1 (pet cứu) / 0 | 27.855 / 6.520 |
+| 082402 | Super Fighter (`…01`) | 11,4 | 3 | 0 / 0 | 51.210 / 4.010 |
+| 082516 | Dark Hero | 78,2 | 5 | 0 / 0 | – |
+| 082814 | Super Fighter (`…01`) | **8,0** | 3 | 0 / 0 | 35.320 / 6.660 |
+| 082902 | Dark Hero | 69,2 | 6 | 0 / 0 | 34.650 / 2.110 |
+- Super Fighter chết ở lần nhốt thứ 3 cả 5 / 5 trận. Mã map có số 01, 02, 04: nhận bằng mã người `N18`, đừng bằng số map.
+- **Bóng điều khiển (Space = kích):** 7 quả, cả 7 do não chủ động kích, kích → nổ **0,12–0,19 s**, mình không ở trong tia quả nào, boss dính 2 / 7. Lô 1: 9 / 13 quả nổ ngay sau một
+  phím Space ĐẶT BÓNG THƯỜNG → đúng là kích nhầm, và là nguyên nhân 5 lần BLUEE tự dính.
+- **Keo:** 5 đoạn, boss chậm 64–68 px/s trong 1,3 / 5,1 / 11,9 / 4,9 / 12,0 s; hết khi nó bị nhốt, không thì đủ ~12 s. Thời gian có bóng BLUEE phủ tới lúc đó: 1,2 / 2,2 / 6,3 / 0,9 / 0 s.
+- **Chiêu nổ sớm** 3 / 5 quả (1,22 / 2,68 / 2,83 s) vì tia khác chạm.
+
+## Túi đỏ = tiền: nhặt CÀNG NHIỀU CÀNG TỐT (đối chiếu 6 trận thắng)
+Số túi mã 35 BLUEE nhặt → vàng bảng kết quả: 1 → 17.387, 2 → 19.372, 2–3 → 27.855, 4 → 35.320, 4 → 34.650, **7 → 51.210**: mỗi túi ~5.600 vàng (tương quan 0,98). xyztt chỉ ~1.000 mỗi túi (tương quan 0,69), chưa rõ vì sao thấp hơn. Giới hạn 1 cái / người là của RƯƠNG HERO, không phải của
+túi đỏ. Kể cả túi rơi lúc boss bị nhốt cũng đáng nhặt. (Tương quan, chưa tách riêng xu / túi khác.)
+
 ## Chìa khoá + MAP THƯỞNG (hạ Dark Hero)
 - Lúc gục, **chìa khoá mã 99** rơi đúng ô boss, người đứng sát nhặt ngay. Có người nhặt thì sau bảng kết quả CẢ 2 nick vào **`BonusDark01`** (chế độ `BOSS`).
 - 19 × 19 ô, 75 giây, không bóng không boss, 288 món nằm sẵn: 31 × 50, 32 × 185, 30 (xu đồng) × 13, 33 × 8, 34 × 16, 35 × 8, **96 (rương xanh) × 8** ở giữa.
-  Bản đồ: `san_boss/du_lieu/bonusdark01.json`. **Giới hạn lượt mỗi ngày**: sau lần 2 game ghi "còn 3 lượt hôm nay" → 5 lượt / ngày.
+  Bản đồ: `san_boss/du_lieu/bonusdark01.json`. **Giới hạn lượt mỗi ngày**: sau lần 2 game ghi "còn 3 lượt hôm nay" → 5 lượt / ngày (lô 2 dùng lượt cuối, game ghi "còn 0 lượt hôm nay"; hạ Dark Hero lúc hết lượt thì sao: chưa gặp).
 - Bàn khác 15 × 13 nên não né / não boss không chạy được: dùng `san_boss/nhat_thuong.py`. Lần chạy đúng đầu tiên: 2 nick nhặt **287 / 288 món**, xyztt 11.000 vàng.
 
 ## Super Fighter: diễn biến có mốc (giây trận)

@@ -9,7 +9,7 @@ Luật người dùng chốt: [CHOT.md](CHOT.md). Mục 2 có quyền chủ đ�
 | Đọc bộ nhớ | `bo_nho/` | XONG, chỉ đọc |
 | Não né + farm | `nao/` | XONG, **BẢN KHOÁ** (10 trận 0 dính, commit `1ed8d52`); 19/12 sửa 1 dòng `nguy.py` (thùng bị 2 quả với tới), chưa đánh lại chuỗi |
 | Tìm boss 2 nick | `san_boss/` | XONG: ~1,7 s / vòng, 54 vòng liền không hỏng; gặp boss ~12 % số lần vào; có nhặt map thưởng (`nhat_thuong.py`) |
-| Não săn boss | `nao_boss/` | Tổng 6 trận boss: hạ 4, hoà 2. Lô 1 (5 Dark Hero) hạ 3. **Đang săn lô 2** |
+| Não săn boss | `nao_boss/` | **Lô 2 hạ 5 / 5**, không ai gục (tổng 11 trận: hạ 9, hoà 2). Đang chỉnh 3 điểm trước lô 3 |
 | Não chuyên nghiệp | `nao_pro/` | BƯỚC 1 (múa bom + nối sát nút): 8 trận, nhốt máy nhiều nhưng còn dính 4; chờ Codex phân tích rồi sửa |
 
 ## Nick (PID đổi khi mở lại game)
@@ -21,9 +21,8 @@ Luật người dùng chốt: [CHOT.md](CHOT.md). Mục 2 có quyền chủ đ�
 
 ## Việc tiếp theo
 **Não săn boss** (tư duy: [tai_lieu/thiet_ke/nao_san_boss.md](tai_lieu/thiet_ke/nao_san_boss.md), số đo: [bo_nho/BOSS.md](bo_nho/BOSS.md))
-1. Đã sửa theo lô 1 ([phân tích Codex](tai_lieu/phan_tich/20261219_boss_lo1.md)), bản `dfe8a264bda5`: Bóng điều khiển kiểu nhanh, Keo mở đòn, đếm đủ số lần nhốt, giữ 1 khiên
-   cứu mạng. **Đang săn lô 2 (5 trận)** → Codex phân tích → sửa → lô 3.
-2. Săn tiếp theo lô, đếm tỉ lệ thắng, số lần dính, Rương nhặt được; kiểm Keo có làm chậm boss không. Dark Hero chưa đánh bằng não mới.
+1. Lô 2 (bản `dfe8a264bda5`): 3 Super Fighter + 2 Dark Hero, hạ hết; BLUEE nhốt 1, xyztt 0; vàng +188.117 / +42.290.
+2. Đang sửa: nhặt MỌI túi đỏ (~5.600 vàng / túi với BLUEE), tận dụng lúc boss dính Keo (đang phí ~70 %), Dark Hero chết ở lần nhốt 5 hoặc 6. Xong → lô 3 = 10 trận.
 3. Ổn rồi mới cho xyztt đánh cùng.
 
 **Não chuyên nghiệp** (tư duy v1 + mọi ý người dùng: [tai_lieu/thiet_ke/nao_chuyen_nghiep.md](tai_lieu/thiet_ke/nao_chuyen_nghiep.md))

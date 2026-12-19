@@ -4,7 +4,7 @@
 Lệnh {"lenh": ...} -> trả {"ok": ..., ...}; đang chơi thì tự gửi thêm {"tin": ...}:
   mo {file}      mở bộ ghi mới (từ trước khi vào trận)          dong {xoa}    đóng bộ ghi (xoa: bỏ file bàn thường)
   tt             {man, phong, ban, gio}                          ve_sanh / tao_phong / mo_ma / vao_ma {ma} / san_sang / cho_du {ten} / f5 / nhan / thoat
-  choi {giay}    chơi não săn boss (nao_boss/: MxD đánh, nick kia chỉ né; không thấy boss thì y não né) tới khi RỜI MÀN TRẬN, ghi thô vùng boss; anh = thư mục ảnh (tạo cờ NHANH lúc boss nhốt / gục); giay = chỉ chơi bấy nhiêu giây; "ngung" = dừng chơi sớm
+  choi {giay}    chơi não săn boss (nao_boss/: MxD đánh, nick kia chỉ né; không thấy boss thì y não né) tới khi RỜI MÀN TRẬN, ghi thô vùng boss; anh = thư mục ảnh (tạo cờ NHANH lúc boss gục / map thưởng); giay = chỉ chơi bấy nhiêu giây; "ngung" = dừng chơi sớm
 Không sửa nao/, nao_boss/. Bộ nhớ chỉ đọc; phím vào PID, chuột qua dylib. Không bấm (717, 609) khi không ở trong trận, không bấm (764, 615).
 """
 import gc, json, os, queue, signal, struct, sys, threading, time
@@ -292,7 +292,7 @@ class Nick:
                 if la_thuong((ng.vung or {}).get("chu")):       # map thưởng: chỉ đi nhặt
                     m = next((n for n in s["nguoi"] if n["minh"]), None); cu = s; bo = 0; mon_cuoi = len(s["do"]); mon_dau = max(mon_dau, mon_cuoi)
                     if ng.luoi_to and m and s["gio"] > 0.02:
-                        if nt is None: nt = NhatThuong(ng.luoi_to); g.su_kien("map_thuong", mon=mon_cuoi); gui(tin="map_thuong", mon=mon_cuoi)
+                        if nt is None: nt = NhatThuong(ng.luoi_to); self._co_anh(anh, True); g.su_kien("map_thuong", mon=mon_cuoi); gui(tin="map_thuong", mon=mon_cuoi)
                         h = nt.buoc(m, s["do"], s["t"]); dk.p.huong(h) if h is not None else None
                     continue
                 cu = s; bo = 0; m = next((n for n in s["nguoi"] if n["minh"]), None)
@@ -302,7 +302,7 @@ class Nick:
                     continue
                 if guc is not None: guc = None; gui(tin="song_lai", gio=round(s["gio"], 1))
                 if not roi and sum(d[2] >= 31 and d[2] <= 35 for d in s["do"]) >= 5: roi = True; g.su_kien("do_roi", do=[d[:3] for d in s["do"]]); gui(tin="do_roi", gio=round(s["gio"], 2), ma={str(x): sum(d[2] == x for d in s["do"]) for x in range(31, 36)}, tui_do=[d[:2] for d in s["do"] if d[2] == 35])
-                b = v.nao.boss; bat = v.dang_nhat or bool(b and b.nhot)
+                b = v.nao.boss; bat = v.dang_nhat
                 if bat != day: day = bat; self._co_anh(anh, bat)
                 try: v.xu_ly(s, g.kieu_bong, g.doc_o)
                 except DungLai as e:                            # phím kẹt: nhả hết, bấm lại; quá 5 lần thì chỉ ghi

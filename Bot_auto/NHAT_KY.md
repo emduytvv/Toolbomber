@@ -3,14 +3,16 @@
 Lịch sử theo mốc, số liệu và sự cố cũ. **Trạng thái hiện tại xem [TIEN_DO.md](TIEN_DO.md)**; file này chỉ tra khi cần. Mốc mới thêm vào mục đầu.
 
 ## Mốc mới (mới nhất ở trên)
+- **19/12 08:22–08:30** Săn boss lô 2 (bản `dfe8a264bda5`): **hạ 5 / 5**, BLUEE nhốt 1 (pet cứu), xyztt 0. Vàng BLUEE +188.117, xyztt +42.290. 110 vòng tìm liền không hỏng.
+  9 / 20 lần boss bị nhốt là do bóng / chiêu của chính nó. Hết 5 lượt map thưởng trong ngày.
 - **19/12 07:02–07:53** Não chuyên nghiệp bước 1 (`nao_pro/`, HLM36, Thuyền Chiến 15, 4 máy Cực khó): 8 trận, sửa code giữa các lô 2 trận. Mình dính 1, 1, 1, 0, 0, 0, 1, 0;
   máy dính có phần bom mình 10, 17, 21, 17, 15, 9, 5, 5 (não né: 0,9 / trận, 10 trận); máy chết 4 (trận 3: 1, trận 4: 3); cả 8 trận hoà. Chi tiết: cuối
   [nao_chuyen_nghiep.md](tai_lieu/thiet_ke/nao_chuyen_nghiep.md).
 - **19/12 ~07:25** **Lỗi BÁO THIẾU trong `nao/nguy.py` `tinh()`** (não chuyên nghiệp dính thật: `20261219_070251_pro` giây 16,2). `pha` (giờ sớm nhất thùng vỡ theo
   từng bóng) chỉ ghi ở nhánh "thùng chặn"; quả tới sau mà thùng đã coi là xuyên được thì không được ghi → quả tới trước tưởng mình bị chặn → ô sau thùng báo SẠCH.
-  Sửa 1 dòng: `for o, k in chan:` → `for o, k in chan + [z for z in phu if o_luoi(luoi_cua[i], *z[0]) == "2"]:`. Đang ở `nao_pro/nguy_pro.py`, CHƯA đưa sang `nao/`.
+  Sửa 1 dòng: `for o, k in chan:` → `for o, k in chan + [z for z in phu if o_luoi(luoi_cua[i], *z[0]) == "2"]:`. Đã đưa vào `nao/nguy.py` (bản riêng trong `nao_pro/` đã xoá).
   Chấm mọi bản ghi (63.681 ô tia): THIẾU 0,3 / 0,5 / 1 / 2 s = 0 / 3 / 113 / 479 → 0 / 3 / 110 / 476 (không nhóm nào tăng); THỪA 2,3–2,4 % → 3,6–3,7 %. 10 trận chuỗi sạch:
-  đổi 890 / 220.162 quyết định (0,40 %). `tinh()` p50 +11 % (0,09–0,17 → 0,10–0,18 ms), p99 tối đa 1,07 → 1,85 ms. Bàn tay tái hiện: `nao_pro/kiem_pro.py --ban-tay`; chấm lại: `nao_pro/kiem_nguy_sua.py`.
+  đổi 890 / 220.162 quyết định (0,40 %). `tinh()` p50 +11 % (0,09–0,17 → 0,10–0,18 ms), p99 tối đa 1,07 → 1,85 ms. Bàn tay tái hiện: `nao_pro/kiem_pro.py --ban-tay`.
 - **19/12 07:03–07:17** Săn boss lô 1: 5 Dark Hero, hạ 3 (19,1 / 38,5 / 68,2 s), hoà 2 (BLUEE gục). BLUEE dính 8, xyztt 3. Vàng BLUEE +67.608, xyztt +20.060.
   Phát hiện map thưởng sau khi nhặt chìa khoá của Dark Hero; 2 lượt đầu phí vì bot chưa hiểu bàn to, lượt 3 nhặt 287 / 288.
 - **19/12 07:02** HLM36 đánh 2 trận đầu bằng não chuyên nghiệp, có dính. Tìm ra lỗi báo thiếu ô sau thùng trong `nao/nguy.py`.

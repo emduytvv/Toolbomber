@@ -18,6 +18,9 @@ def nap(goc, ten):
     return ra
 
 
+def n_(mat, i): return mat.get(i, 1e9)
+
+
 def tia_cua(b, luoi, tam):
     """ô chữ thập của bóng"""
     ra = {b}
@@ -85,6 +88,26 @@ def mot(goc):
     for i in xa: k = [s["gio"] for s, e in ev if e.get("sk") == "boss_kich" and s["gio"] <= mat.get(i, 999) + 0.05]; print(f"  Bóng ĐK {i}: đặt {bong[i][0]:.2f} ở {bong[i][1]}, nổ {mat.get(i, -1):.2f}; kích {[round(x, 2) for x in k][-1:] or 'không (nổ lây / tự nổ)'}") if i in bong else None
     for i in chieu:
         if i in bong: print(f"  CHIÊU {i}: đặt {bong[i][0]:.2f} ở {bong[i][1]}, nổ sau {mat.get(i, 0) - bong[i][0]:.2f} s" + ("  <-- NỔ SỚM" if mat.get(i, 99) - bong[i][0] < 2.85 else ""), "| nổ cùng lúc:", [(bong[j][3], bong[j][1]) for j in mat if j != i and abs(mat[j] - mat.get(i, 0)) < 0.04])
+    print("  -- Bóng điều khiển (mọi quả, theo cờ +0x5c):"); spc = [s["gio"] for s, e in ev if e.get("phim") == [49, 1]]; rm = set()
+    for l in gzip.open(os.path.join(D, "ban_ghi", f"{goc}_MxD.jsonl.gz"), "rt"):
+        for i, h in json.loads(l).get("tho_bong", {}).items(): (bytes.fromhex(h)[0x5c] == 1) and rm.add(int(i))
+    for i in sorted((rm | xa) & set(bong)):
+        if bong[i][3] != "MxD": continue
+        n = mat.get(i); k = [s["gio"] for s, e in ev if e.get("sk") == "boss_kich" and (i in e["id"] if isinstance(e.get("id"), list) else e.get("id") == i)]; sp = [x for x in spc if n_(mat, i) - 0.45 < x < n_(mat, i)]
+        if n is None: print(f"     {i}: đặt {bong[i][0]:.2f}, chưa nổ lúc hết trận"); continue
+        s = min(kh, key=lambda s: abs(s["gio"] - n)); phu = tia_cua(bong[i][1], bong[i][4], bong[i][2] or 7); tr = next((x for x in s["nguoi"] if x["minh"]), None); dt = lambda q, n: (int(q[n[0]] // 40), int(q[n[1]] // 40))
+        dinh_b = [x for x in kh if n - 0.02 <= x["gio"] <= n + 0.8 and any(y["id"] == bid and y["nhot"] for y in x["nguoi"])]; dinh_m = [x for x in kh if n - 0.02 <= x["gio"] <= n + 0.8 and any(y["minh"] and y["nhot"] for y in x["nguoi"])]
+        tr_b = any(y["id"] == bid and y["nhot"] for y in s["nguoi"]); tr_m = bool(tr and tr["nhot"])
+        kich = f"kích {k[-1]:.2f}" if k else "não KHÔNG kích" + (f" (Space {n - sp[-1]:.2f} s trước nổ)" if sp else " (nổ lây)"); tre = f", kích→nổ {n - k[-1]:.2f}" if k else ""; kh_ = f", khiên {tr['khien_ms']}" if tr and tr["khien"] else ""; trong = "CÓ" if tr and dt(tr, ("x", "y")) in phu else "không"
+        print(f"     {i}: đặt {bong[i][0]:.2f} ở {bong[i][1]} → {kich} → nổ {n:.2f} (nằm {n - bong[i][0]:.2f} s{tre}) | boss dính: {'có' if dinh_b and not tr_b else 'không'} | mình trong tia: {trong}, mình dính: {'CÓ' if dinh_m and not tr_m else 'không'}{kh_}")
+    for a, b in doan:                                           # boss dính keo: bao nhiêu giây ô nó nằm trong tia của bóng BLUEE đang nằm
+        ks = [s for s in kh if a <= s["gio"] <= b]; phu = 0.0
+        for p, q in zip(ks, ks[1:]):
+            x = next((n for n in p["nguoi"] if n["id"] == bid), None)
+            if x and any(KB.get(z[6]) == "MxD" and (int(x["x2"] // 40), int(x["y2"] // 40)) in tia_cua(tuple(z[1:3]), p["luoi"], z[5] or 7) for z in p["bong"]): phu += q["gio"] - p["gio"]
+        print(f"  KEO {a:.2f}–{b:.2f}: chậm {b - a:.1f} s, có bóng BLUEE phủ tới {phu:.1f} s, nhốt ngay sau đó: {'có' if any(s['gio'] <= b + 0.1 and s['gio'] >= b - 0.1 and any(n['id'] == bid and n['nhot'] for n in s['nguoi']) for s in kh) else 'không'}")
+    g = next((s for s in kh if any(n["minh"] and n["guc"] for n in s["nguoi"])), None)
+    if g: print("  BLUEE GỤC lúc", round(g["gio"], 1), "còn món:", {k: v for k, v in (g["tui"] or {}).items() if v and k in ("shield", "tshield", "needle", "cneedle", "pin", "remote", "glue", "ginseng", "radar", "drill", "spring", "dart", "potion")}, "| bóng trên sàn", [(KB.get(b[6], "BOSS"), tuple(b[1:3])) for b in g["bong"]])
     return {"goc": goc, "chet": chet, "nhot": dict(so)}
 
 
