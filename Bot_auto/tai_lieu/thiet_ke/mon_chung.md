@@ -16,3 +16,15 @@ từ loại đối thủ này sang loại khác.
 **Quy tắc:** sửa cách dùng 1 món = sửa 1 chỗ, cả 2 não cùng hưởng và cùng phải qua bộ kiểm. Số đo món ghi ở `do_dac/SO_DO.md` mục H, I.
 
 **Số lúc bắt đầu gộp (mẫu ít, đối thủ khác nhau):** Đinh: BLUEE 12 / 23 nhốt boss, HLM36 phí 4 / 6. Bóng điều khiển: BLUEE trúng 2 / 20, HLM36 trúng 5 / 6 đòn.
+
+## Mở rộng: cái nào đồng bộ được thì đồng bộ hết (người dùng 19/12/2026 ~11:20)
+| Phần | Giờ đang ở | Đích |
+|---|---|---|
+| Né, đi, farm, nhặt, đọc bộ nhớ | `nao/` | Đã chung |
+| Dùng món | `nao_boss/don.py`, `nao_pro/mon_danh.py` | `mon/` |
+| Nối bom sát giờ nổ, tính địch kịp thoát không | `nao_boss_moi/tinh_don.py`, `nao_pro/dich_pro.py` | chung 1 chỗ |
+| Chống bị bịt lối / ép góc, kiểm ô thoát sau khi thả | mỗi não 1 kiểu | chung 1 chỗ |
+| Mổ trận, đếm đòn trúng, món xịt | `mo_bom.py`, `mo_don.py`, `mo_tran.py` | cùng 1 thước đo |
+| Tư duy: khi nào xả, liều, giữ đồ, chọn đòn, khó đoán; riêng boss: chiêu, số lần nhốt, thú, nhặt vàng | từng não | GIỮ RIÊNG |
+
+Thứ tự: món → nối bom + giờ thoát → chống bịt lối → thước đo. Nối từng phần, mỗi lần nối phải qua bộ kiểm của CẢ 2 não và không làm tăng số lần dính.
