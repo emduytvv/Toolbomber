@@ -32,13 +32,12 @@ Cày vàng BLUEE + xyztt: `san_boss/cay_vang.sh` (não `1ceffab7`, chạy rời;
 - **Đang chờ Codex review** (`tai_lieu/phan_tich/20261219_boss_lo10.md`, log `scratchpad/rv10.log`), gồm câu "nối sát < 0,5 s có kém 0,5–1,0 s không" (2/44 so với 18/76). Review xong: chuyển lỗi cho agent → đánh thử → đạt thì đổi não mặc định trong `san_boss/tim_boss.py` (agent phần chung nói bản mới không mất Space: 0/232).
 - `bang_ab.py`, `bang_lo.py` chỉ nhận bom `Bomb271`, MxD giờ là `Bomb648`: cột phủ / hở sai, cần sửa.
 
-### 2. HLM36 · mã cũ `ae4ed5f9a1952a8b0`
-- **A. ĐINH LƯỚT (~50 %):** đo thật bằng `do_dac/do_dinh_luot.py 64142 1 3 - thuong` (cách dùng ở đầu file). Kết quả: lướt 1 / 1 nổ đúng ô, không dính, không khiên (tốc 6); đứng yên góc dưới 1 / 1 không dính; giữa 2 cột DÍNH 2 / 2. Cách làm + số ở cuối [mon_chung.md](tai_lieu/thiet_ke/mon_chung.md).
-  Còn: đo thêm (≥ 8 lượt lướt, cả tốc 9–10), rồi viết kiểu "lướt" vào lớp `Dinh` của `mon/don_no.py` + ca kiểm. Cần ô bên và 2 ô dưới trống; không đủ thì vẫn dùng khiên. Tính trên bản ghi: từ chỗ hay bấm 0 / 23 có đường, đứng sẵn lệch góc 8 / 23.
-- **B. Sửa theo [review lô 3](tai_lieu/phan_tich/20261219_pro_lo3.md) (chưa bắt đầu), đúng thứ tự:** (1) giữ lối ra sau TỪNG quả và trên đường tới ô nối, mọi nhánh dùng chung kết quả bác (3 / 4 lần dính là sau quả hai); (2) chốt mạng: sau farm chỉ 30 / 156 lần nhốt chết, rút về phía chạm được, so giờ với
-  máy tới cứu; (3) quả cuối có mục tiêu THẬT lúc gốc còn 0,28–0,35 s (phủ thật mới ~32 %, thước cũ 88 % là sai; đừng nhắm dưới 0,2 s).
-- Đã xong trên đĩa, chưa đánh: hoãn Space khi bảng V mở, Bóng điều khiển lây nổ, trừ điểm đường mỏng, không nối khi máy kề sát, chỗ ném Phi tiêu mới, Kim chung. Còn chưa chạy `--giong`, `--ban-ghi`, diễn tập.
-- Đánh: `nao_pro/vong_pro.py --choi 64142 --so 2`. Dính / hết đường tăng thì lùi `pro_3a635f4c`. Đọc thêm: [ban_giao/hlm36.md](tai_lieu/ban_giao/hlm36.md).
+### 2. HLM36 · ƯU TIÊN SỐ 1 · mã agent `a46e822ba82aa9654` (gọi lại bằng SendMessage)
+- Bản `9bab793c` (commit f6d4e46), trận 232433 + 232748: thắng 1/2, 6 máy chết, dính 0, quả cuối trung vị 0,32 s (cũ 0,37). **Đinh lướt XONG**: phòng tập 10/10 không dính không khiên, trận thật 6/7 rồi 4/4.
+- **Chưa đạt: quả cuối phủ thật chỉ 19/58 (33 %).** Chốt mạng đã viết, chưa đo. Đã sửa lỗi nhận nhầm skin bóng của mình (2 kiểu xen kẽ).
+- **Đang chờ Codex review** `tai_lieu/phan_tich/20261219_pro_lo4.md` (log `scratchpad/rvp4.log`) → chuyển lỗi cho agent → lô kế.
+- Sau đó mới tới các chiêu video người dùng duyệt (mục 4), từng chiêu một, đánh thử phòng khoá.
+- Chi tiết: [ban_giao/hlm36.md](tai_lieu/ban_giao/hlm36.md) mục 6.
 
 ### 3. Phần chung `mon/` + nhặt vàng · còn ~35 % · mã cũ `a4cf6ccc8ad8453d8`
 - Xong: bảng V hoãn Space (phát lại mất 0), Radar, Kính soi, Bóng điều khiển lây nổ, lớp Kim / `TinhDon` / `loi_thoat` chung.
