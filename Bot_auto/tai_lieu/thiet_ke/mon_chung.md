@@ -95,7 +95,7 @@ Kiểm: `kiem_noi.py` (bàn dựng tay + phát lại mọi bom thường của m
 | `_giu_tam` (ở yên trong ô) | 98 % | Bản PRO (biết mình đá được bóng thì không ép vào bóng) | `mon/di_dung.py` | boss + pro |
 | Trượt làn `truot`, `diem_toi` | chỉ pro có | PRO (đo 14 trận: ép ngang, lệch xuống ≥ 2 px là trượt). Boss chưa biết luật này | `mon/di_dung.py` | boss |
 | Chống kẹt ranh ô (`boss_ket`) | chỉ boss có | BOSS (112007 đứng im 2,7 s). Pro chưa có | `mon/di_dung.py` | pro |
-| `kim_ngay` / `bam_kim` | 91 % | BOSS (biết pet không phải Thủy Long, bỏ nick cùng phe) | `mon/don_no.py` cạnh lớp Khien | pro |
+| `kim_ngay` / `bam_kim` | 91 % | BOSS (biết pet không phải Thủy Long, bỏ nick cùng phe) | **XONG phía `mon/`**: `don_no.Kim`; pro đã gọi, boss chưa | boss |
 | Đường mình chạy ra: `_ra`, `_thoat_noi`, `_o_thoat` / `_loi_ra` | 58–71 % | `mon/loi_thoat.py` `tre`, `bit` (19/12 15:00) | đã có, CHƯA nối; xem mục Phần 3 | pro trước, boss sau |
 | Khiên, nghỉ giữa 2 lần bấm (`_bam`, `_bam_khien`) | 65 % | `mon/don_no.py` Khien (nhớ loại vừa hụt) | đã có | pro + boss |
 | Đinh, Bóng điều khiển, Keo / Bẫy | khác code, cùng việc | `mon/don_no.py`, `mon/dat_san.py` | đã có | pro + boss |
@@ -141,6 +141,44 @@ Boss: đã gọi từ `san_boss/nick.py` (`_vong`), kèm `ngung` = boss đã ch�
 
 Trận thật trước khi sửa (`do_bang_v.py dem`): BLUEE 39 / 920, HLM36 6 / 723, mọi lệnh mất đều lúc bảng mở. Bấm gom (kèm bộ ô `moi2`): Sâm, Radar, Kính xong lúc giây 0,38 / 0,63 / 0,88 thay cho 0,48 / 0,78–0,90 / 1,2–1,6;
 tổng giờ khoá 0,83 → 0,69 s (6 trận phát lại; chưa đánh thật). Phát lại không cho game "trả lời" phím nên 2 / 12 trận não bấm lại Radar / Kính lần hai: lỗi của cách thử, trận thật túi vơi thì không bấm lại.
+
+## Còn lại sau lượt 19/12 16:30: việc của từng não (phần `mon/` đã xong + có bộ kiểm)
+
+| Phần chung | Pro (`nao_pro/`) | Boss (`nao_boss_moi/`) |
+|---|---|---|
+| `bang_v.noi_vong` | CHƯA: 1 dòng cuối `VongPro.__init__` (xem mục Bảng V) | xong, gọi từ `san_boss/nick.py` |
+| `don_no.Kim` | xong (`nao_pro.py` gọi `self.kim.nhip / bam_ngay / da_bam`) | CHƯA: thay `bam_kim` + đoạn ghi `minh_thoat` + `_pet_cuu`: `self.kim = Kim()` trong `xoa()`; mỗi nhịp `e = self.kim.nhip(now, nhot, chuỗi pet, [(x2, y2) địch không cùng phe], m.x, m.y, có hiệu ứng Pet, guc)`; `vp.kim = lambda now, ban: nao.kim.bam_ngay()`; `vp.da_kim = nao.kim.da_bam` |
+| `noi_bom.TinhDon` | CHƯA: `from noi_bom import TinhDon`, `TinhDon(tsp, "may_cuc_kho")`; bỏ `kep` (xác suất lấy số đo chung) | CHƯA: `TinhDon(tsb["noi"], "boss")`; `p_du`, `mep`, `gio_thoat` giữ tên; `o_lai` không còn (không ai gọi) |
+| `loi_thoat.tre / bit` | CHƯA, chỉ nên gọi `bit` 1 lần cho ô sắp thả, làm điểm trừ | CHƯA, lợi ít (bảng Phần 3) |
+| `nen_mon.vung`: Bóng điều khiển bị lây | tự hưởng qua `don_no`, `noi_bom` | tự hưởng |
+
+## ĐỀ XUẤT gộp cửa an toàn (CHỜ MAIN DUYỆT, chưa viết dòng code nào)
+
+**So thân hàm 19/12 16:20 (`nao_pro/cua_pro.py` và `nao_boss_moi/cua_boss.py`, cả hai kế thừa `nao/cua.py` bản khoá):**
+
+| Khối | Pro | Boss | Giống / khác |
+|---|---|---|---|
+| Bóng giả cho Space chưa hiện, Đinh nổ ngay (`gia`, `tb`) | có | có + `cho_no` | cùng ý, boss thêm danh sách chờ nổ |
+| Bóng ĐÃ nổ không kéo bóng mới (lỗi bản khoá `nguy.py:92`) | CHƯA tách | tách 2 nhóm rồi trộn | boss đúng hơn (40 / 40 bóng); pro vẫn chịu lỗi gốc |
+| Bóng điều khiển: `yen` (chưa bị lây thì bỏ khỏi lịch) | có, thêm `lay` kéo giờ muộn nhất về quả thường | có `yen`, chưa có `lay` | pro đúng hơn (đo 3 / 3 lây) |
+| `dinh_ke`, tia thật đang cháy | y hệt | y hệt | chép nguyên |
+| Khiên trong `_san` (cắt phần tia trước giờ hết khiên) | y hệt | y hệt + ô chừa, ô vàng | lõi chép nguyên |
+| `du_bao_goc` | `no_som`, `xa` | `kich`, `xa`, `ep`, `tre` | khác tham số, cùng khung |
+| `duyet_dinh` | `(x, y, i, sap_dat)` → bool, biên `tsp` | `(x, y, i)` → (bool, lý do) | cùng 4 bước, khác kiểu trả |
+| `duyet_no` | theo khoảng giờ `no_som`, đòi dư `du_don` | theo `ids` nổ ngay, đòi sạch cả lịch | khác thật: boss chặt quá (Phi tiêu bị bác 160 / 160, lô 9) |
+| Riêng | bóng lăn / đá (`_lan_bong`), trượt làn | chiêu boss (`_chu_nhat`), `bit_loi`, `duyet_kich` | GIỮ RIÊNG |
+
+**Cách gộp đề nghị:** lớp `mon/cua_mon.py: CuaMon(Cua)` giữ phần lõi, mỗi não kế thừa và chỉ thêm phần riêng qua 2 móc `_them_rieng(lich)` (chiêu boss / bóng lăn) và `_san_rieng(san)` (ô chừa, ô vàng). Từng bước, bước sau chỉ làm khi bước trước đạt:
+
+1. `_san` phần khiên + tia thật + `dinh_ke` (chép nguyên, không đổi hành vi).
+2. Bóng điều khiển: `yen` + `lay` của pro cho cả hai.
+3. Tách nhóm bóng đã nổ của boss cho cả hai (đổi hành vi pro: hết báo nhầm kiểu `nguy.py:92`).
+4. `du_bao_goc` chung một lớp `BanMon` nhận `kich`, `no_som`, `xa`, `ep`, `tre`.
+5. `duyet_dinh`, `duyet_no` chung chữ ký; `duyet_no` lấy bản pro (theo khoảng giờ nổ sớm + dư) vì bản boss đang bác hết Phi tiêu.
+
+**Cửa kiểm mỗi bước** (viết trước khi gộp: `mon/kiem_cua.py --so FILE...`): phát lại bản ghi của CẢ 2 não, mỗi nhịp so lịch nguy (`lich.o`: ô, sớm, muộn, loại) và kết quả `duyet_di / duyet_dat` giữa cửa cũ và cửa gộp. Bước 1, 2, 4: phải y hệt 100 % nhịp. Bước 3, 5: liệt kê mọi nhịp khác, từng nhóm phải giải thích được bằng bản ghi; số nhịp "cửa mới cho mà cửa cũ cấm" ở các nhịp trong 1,5 s trước một lần dính thật phải = 0. p99 không tăng. Rồi mới đánh 2 trận mỗi não.
+
+**Rủi ro:** đây là cửa sống còn, 2 não đang sửa dở cùng lúc, `nao/` là bản khoá. Đề nghị chỉ làm khi cả 2 não đứng yên một bản đã đóng băng, và làm bước 1–2 trước (không đổi hành vi), bước 3–5 cần main duyệt riêng từng bước.
 
 ## ĐINH LƯỚT: Đinh + bom mà mình không ăn tia, không tốn khiên (người dùng 19/12/2026 ~15:05) · CHƯA CODE
 **Hiện trạng:** `mon/don_no.py` lớp Dinh bắt buộc có khiên (`het_khien` thì bỏ đòn) và đứng giữa ô chịu tia: 1 Đinh = 1 khiên. HLM36 chỉ có 2 Khiên + 1 Khiên đội cho 3 Đinh.
