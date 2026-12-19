@@ -44,7 +44,7 @@ nhưng KHÔNG chắc số giống game mình. Xem bằng khung cắt: cả video
 
 ## Người dùng chốt, lượt hỏi 1 (19/12/2026)
 - **Khoan:** vào trận dùng hết 3 cái ngay để thoát hốc, rồi đặt bom farm.
-- **Mức farm "đủ":** 5 bóng, tầm 5, tốc 8 → chuyển sang xen kẽ dame + farm; full thì chỉ né + dame.
+- ~~CŨ, đã thay bằng ước lượng theo trận ở cuối file:~~ **Mức farm "đủ":** 5 bóng, tầm 5, tốc 8 → chuyển sang xen kẽ dame + farm; full thì chỉ né + dame.
 - **Nhặt:** món có lợi đều nhặt, gồm **Găng / Giày đá bóng** và **cuỗm món địch đang cần**; TRỪ thú cưỡi / pet. (Chỉ cho não chuyên nghiệp.)
 - **Kiểu đặt bom: KHÔNG được chỉ 1 tư duy** ("phải làm nhiều tư duy chứ không phải 1 tư duy, kiểu rộng lên") → nhiều lối đánh khác nhau,
   đổi qua lại theo tình huống cho khó đoán. "Cụm lùa + cụm bắt" chỉ là MỘT trong số đó.
@@ -99,7 +99,7 @@ chủ động và không để họ lùa vào góc."
 **Một câu:** luôn có 2–3 chỗ bom lệch giờ trên bàn, đợi lúc địch đứng trong vùng nổ được, rồi cho nổ sớm trong 0,25–0,8 s; còn lại thì múa, né, không bị ép góc.
 
 1. **Mở trận (0–15 s):** Sâm + 3 Khoan thoát hốc, farm bằng hàng 3–5 quả. Radar bật suốt trận.
-2. **Farm đủ** (5 bóng, tầm 5, tốc 8): chuyển sang xen kẽ; có cơ hội dame tốt hơn món gần nhất thì dame. Full thì chỉ né + dame.
+2. **Farm đủ** (ước lượng theo trận, điểm tựa 7 / 6 / 8, xem cuối file): chuyển sang xen kẽ; có cơ hội dame tốt hơn món gần nhất thì dame. Full thì chỉ né + dame.
 3. **Nền: múa bom.** Nuôi 2–3 gốc lệch giờ ở hàng / cột khác nhau, giữ ~2 quả để nối, di chuyển tự nhiên quanh cự ly vừa, không bám đuổi.
 4. **Chấm cơ hội mỗi nhịp:** với từng cách ra đòn, tính từ chỗ địch: sau khi thả nó còn mấy ô thoát kịp, báo trước bao lâu, mình có thoát chắc không, tốn món gì.
    Nối sát gốc (một hoặc nhiều gốc) · Bóng điều khiển trong cụm · Phi tiêu từ xa · khiên + Đinh áp sát · tường ép mép · lùa rồi bắt · kích bom của địch · đá / đấm bom.
