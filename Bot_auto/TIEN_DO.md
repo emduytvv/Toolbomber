@@ -1,6 +1,6 @@
 # Bot_auto · Đang ở đâu (đọc file này TRƯỚC khi làm tiếp)
 
-Cập nhật: **19/12/2026 ~11:00**. File này chỉ giữ TRẠNG THÁI HIỆN TẠI, ngắn; xong việc thì sửa lại, chuyện cũ chuyển sang [NHAT_KY.md](NHAT_KY.md).
+Cập nhật: **19/12/2026 ~11:15**. File này chỉ giữ TRẠNG THÁI HIỆN TẠI, ngắn; xong việc thì sửa lại, chuyện cũ chuyển sang [NHAT_KY.md](NHAT_KY.md).
 Luật người dùng chốt: [CHOT.md](CHOT.md) (mục 2: cứ chủ động làm tiếp, không cần xin phép; mục 8: món; mục 11: hai não).
 
 ## Tóm tắt
@@ -23,7 +23,7 @@ Luật người dùng chốt: [CHOT.md](CHOT.md) (mục 2: cứ chủ động l�
 ## Đang chạy: 3 agent (tiếp tục bằng SendMessage theo mã, mất thì giao agent mới đọc file này)
 | Agent | Mã | Đang làm | Xong thì |
 |---|---|---|---|
-| Săn boss | `ad13f3a853b6d0687` | NGHỈ, chờ não mới. **Mốc lô 5** (10 trận, bản cũ `0f53171b189a`, pet hút): hạ 9 / 10, trung vị Super Fighter 26,3 s (5 / 5), Dark Hero 51,7 s (4 / 5); bom thường trúng 11 / 383; 271 / 573 s sân trống | Đánh 10 trận não mới, so cùng thước |
+| Săn boss | `ad13f3a853b6d0687` | Viết `mon/` (cách dùng món chung 2 não, `mon_chung.md`), không đụng 2 não; chờ não mới để săn. **Mốc lô 5** (10 trận, bản cũ `0f53171b189a`, pet hút): hạ 9 / 10, trung vị Super Fighter 26,3 s (5 / 5), Dark Hero 51,7 s (4 / 5); bom thường trúng 11 / 383; 271 / 573 s sân trống | Đánh 10 trận não mới, so cùng thước |
 | Não boss mới | `a843a28e5978d7b94` | `nao_boss_moi/`: **nối sát gốc (~0,3–0,5 s), giữ 1–2 suất, bịt lối, hết món xịt** (cuối `nao_san_boss.md`); rồi các việc dở cũ. Không đụng `nao_boss/` | Đạt kiểm + lô 4 xong → đổi chỗ vào `nao_boss/`, commit, săn lô 5, so giây hạ boss |
 | Não chuyên nghiệp | `a3e30df975f4bbcf0` | Lô 2 trận (101333, 101648): 0 dính, máy chết 2 + 3, nối 14 / 54 trúng, món tấn công 6 + 5. Đang sửa: nối còn ~0,35 s, Đinh giữ tâm, 9 lần hết đường, thêm Keo / Bẫy / Bóng tàng hình, **phòng phải khoá** | Lô 2 trận → review độc lập |
 

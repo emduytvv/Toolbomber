@@ -17,6 +17,7 @@ Tách hẳn khỏi `train/` (bot nhìn ảnh cũ, đã dừng).
 | `nao/` | Não né + farm, **bản khoá** |
 | `nao_boss/` | Não săn boss, kế thừa `nao/` |
 | `nao_pro/` | Não chuyên nghiệp, kế thừa `nao/` |
+| `mon/` | Cách dùng món, CHUNG cho 2 não (đang viết; thiết kế `tai_lieu/thiet_ke/mon_chung.md`) |
 | `san_boss/` | Đăng nhập, xếp đồ, tìm boss 2 nick, ghi trận boss |
 | `tai_lieu/thiet_ke/` | Tư duy đã duyệt: `nao_tong_hop.md` (né), `nao_san_boss.md`, `nao_chuyen_nghiep.md`. Còn lại là bản nháp nền |
 | `tai_lieu/` | `VIDEO_PRO.md` + `video_pro/` (phân tích 3 video người pro), `VIDEO_TOOL_KHAC.md` |
