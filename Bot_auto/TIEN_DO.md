@@ -5,7 +5,7 @@ Luật người dùng chốt: [CHOT.md](CHOT.md) (mục 2 cách làm + review; m
 
 ## Người dùng đang muốn gì (theo thứ tự)
 1. **Sửa xong các việc dở** (danh sách dưới). Được đánh trận, nhưng CHỈ để kiểm bản sửa: không săn nền dài, không đánh tràn lan.
-2. **Chờ Codex phân tích xong video pro** (2 trận / lượt), Claude tổng hợp → **hỏi người dùng dạng option kèm lời khuyên** → duyệt rồi mới đưa vào não. Video là cho não CHUYÊN NGHIỆP; phần nào sang boss Claude tự quyết.
+2. **Chờ Codex phân tích xong video pro** (5 trận / lượt), Claude tổng hợp → **hỏi người dùng dạng option kèm lời khuyên** → duyệt rồi mới đưa vào não. Video là cho não CHUYÊN NGHIỆP; phần nào sang boss Claude tự quyết.
 3. HLM36 **nối bom CỰC SÁT** là trọng tâm (nhắc 3 lần).
 
 ## Việc dở phải xong
@@ -25,13 +25,15 @@ Luật người dùng chốt: [CHOT.md](CHOT.md) (mục 2 cách làm + review; m
 | Agent săn boss + `mon/` | `ad13f3a853b6d0687` | Chờ main chuyển mã não boss mới → xoá `san_boss/DUNG`, đánh 2 rồi ≤ 10 trận |
 | Agent não boss | `a843a28e5978d7b94` | Báo mã bản đạt kiểm |
 | Agent HLM36 | `a3e30df975f4bbcf0` | Lô 2 trận → mổ → sửa, tới hết danh sách thì dừng |
-| **Codex: video pro** | `tai_lieu/video_pro2/codex_cap.sh` (chạy rời) | Log `scratchpad/codex_video.log`, báo cáo `tai_lieu/phan_tich/video/tran_XX_YY.md`. 19 cặp = 38 trận (bỏ 6 trận cụt: 07, 10, 11, 17, 25, 44). Xong 1 cặp (02 + 09); khoảng 25 phút / cặp. Từ 15:00 chạy 2 luồng: luồng 2 bắt đầu từ cặp 31 + 06 |
+| **Codex: video pro** | `tai_lieu/video_pro2/codex_nhom.sh` (người dùng 15:00: **5 trận / lượt**), 3 luồng | Log `scratchpad/codex_video.log`, báo cáo `tai_lieu/phan_tich/video/nhom_*.md`. 38 trận (bỏ 6 trận cụt 07, 10, 11, 17, 25, 44): xong 02 + 09; 15 + 14 đang chạy kiểu cũ; 34 trận còn lại chia 7 nhóm |
 | **Codex: review HLM36 lô 3** (7 trận 130044 → 145019) | đề bài `tai_lieu/de_bai/codex_pro3.txt`, log `scratchpad/codex_pro3.log` | `tai_lieu/phan_tich/20261219_pro_lo3.md` → chuyển lỗi cho `a3e3…` |
-| Trích sẵn dữ liệu 44 trận video | `video_pro2/trich_het.sh` (không AI) | – |
 
 - Nối agent bằng SendMessage theo mã; mất thì giao agent mới đọc file này.
 - **Codex hết usage** ("out of credits") thì script tự dừng → báo người dùng; Claude làm tiếp phân tích ở mức vừa phải. Người dùng báo đổi tài khoản → chạy lại (tự bỏ qua cặp đã có báo cáo):
-  `cd tai_lieu/video_pro2 && nohup ./codex_cap.sh "15 14" "38 36" "34 08" "37 18" "32 28" "33 35" "03 05" "22 19" "26 41" "31 06" "23 27" "30 42" "13 43" "04 29" "20 39" "21 40" "16 24" "01 12" > /dev/null 2>&1 &`
+  `cd tai_lieu/video_pro2`, rồi mỗi dòng 1 luồng chạy rời:
+  `nohup ./codex_nhom.sh "36 08 20 34 38" "31 06 26 41 23" "16 24 01 12" > /dev/null 2>&1 &`
+  `nohup ./codex_nhom.sh "37 18 32 28 33" "27 30 42 13 43" > /dev/null 2>&1 &`
+  `nohup ./codex_nhom.sh "35 03 05 22 19" "04 29 39 21 40" > /dev/null 2>&1 &`
   Dừng êm: tạo `tai_lieu/video_pro2/DUNG_VIDEO`. Đề bài review mẫu: `tai_lieu/de_bai/`.
 
 ## Review Codex: BẮT BUỘC sau mỗi lô, main tự làm (từng quên, người dùng nhắc 12:45)
