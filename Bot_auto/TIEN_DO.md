@@ -1,6 +1,6 @@
 # Bot_auto · Đang ở đâu (đọc file này TRƯỚC khi làm tiếp)
 
-Cập nhật: **19/12/2026 ~11:30**. File này chỉ giữ TRẠNG THÁI HIỆN TẠI, ngắn; xong việc thì sửa lại, chuyện cũ chuyển sang [NHAT_KY.md](NHAT_KY.md).
+Cập nhật: **19/12/2026 ~11:50**. File này chỉ giữ TRẠNG THÁI HIỆN TẠI, ngắn; xong việc thì sửa lại, chuyện cũ chuyển sang [NHAT_KY.md](NHAT_KY.md).
 Luật người dùng chốt: [CHOT.md](CHOT.md) (mục 2: cứ chủ động làm tiếp, không cần xin phép; mục 8: món; mục 11: hai não).
 
 ## Tóm tắt
@@ -23,8 +23,8 @@ Luật người dùng chốt: [CHOT.md](CHOT.md) (mục 2: cứ chủ động l�
 ## Đang chạy: 3 agent (tiếp tục bằng SendMessage theo mã, mất thì giao agent mới đọc file này)
 | Agent | Mã | Đang làm | Xong thì |
 |---|---|---|---|
-| Săn boss | `ad13f3a853b6d0687` | **Lô 6: đánh thử não mới `nao_boss_moi/` `5ba59ccd`** (commit `441dc19`), 10 trận, có ≥ 4 Dark Hero, log `lo6_moi.log`; xong quay lại viết `mon/` (phần chung 2 não). Mốc lô 5 bản cũ: hạ 9 / 10, trung vị Super Fighter 26,3 s (5 / 5), Dark Hero 51,7 s (4 / 5), sân trống 271 / 573 s, bom thường 11 / 383 | So với lô 5 + review độc lập → hơn thì thay `nao_boss/` |
-| Não boss mới | `a843a28e5978d7b94` | Bản `5ba59ccd` xong, chỉ kiểm offline. **KHÔNG sửa `nao_boss_moi/` khi lô 6 đang chạy.** Đang soi nghi vấn báo động nhầm trong `nao/`, chuẩn bị sửa: boss thả vào chỗ sắp nổ, đòn trúng xyztt | Sửa theo review lô 6 |
+| Săn boss | `ad13f3a853b6d0687` | Lô 6 xong (số: `bo_nho/BOSS.md` LÔ 6): não mới đỡ bỏ trống sân (47 → 13 %), ít dính, nhưng **Dark Hero chưa nhanh hơn** → CHƯA thay `nao_boss/`. Đang đánh **20 trận A/B xen kẽ** não cũ / não mới đóng băng (commit `441dc19`), log `lo7_ab.log`; song song viết `mon/` (chung 2 não) | Đủ mẫu thì chốt bản nào |
+| Não boss mới | `a843a28e5978d7b94` | Mổ quãng trống ~50 s của Dark Hero, nghĩ cách TẠO cơ hội (dồn 2 cụm rồi nối / Đinh, chia đồ cả trận), sửa kẹt ranh ô (112007 giây 82,6). Codex review độc lập lô 6 → `tai_lieu/phan_tich/20261219_boss_lo6.md` | Đối chiếu 2 bên rồi viết bản sau |
 | Não chuyên nghiệp | `a3e30df975f4bbcf0` | **Bản tốt nhất: `9dde2c68` = commit `c1e5321`** (lô 111312, 111626: nối trúng 13 / 22, dính 0, hoà 1, thắng 1). Đang đổi farm sang "độ muốn farm" trượt mượt (cuối `nao_chuyen_nghiep.md`); lặp lô 2 trận → mổ → sửa, không trần | Review độc lập sau 2 lô nữa |
 
 **Review sau mỗi lô (CHOT mục 2): người review khác người viết code, tìm lỗi liên tục.** Lô 4 boss: xong, lỗi xếp theo giây ở cuối `nao_san_boss.md`, đã giao agent não boss mới.

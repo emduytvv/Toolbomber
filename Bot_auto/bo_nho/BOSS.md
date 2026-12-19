@@ -118,7 +118,7 @@ Trận 100102 không tính: 2 nick rời trận ở giây 35–37 mà bot không
 - **Tầm hút 120 px = 3 ô, theo đường thẳng (hình tròn) quanh tâm người**, 4 hướng và chéo như nhau (mất xa nhất 117–126 px). **Xuyên khối cứng / thùng.** Món vào tầm mất sau 0–0,25 s (trung vị 0,11).
 - Hút được mã 30, 31, 32, 33, 34, 35 (map thưởng sạch cả 288 món, gồm 96). **Không hút món farm.** Chìa khoá 99: chưa rõ (lần duy nhất đo được, người đứng cách 19 px) → vẫn đi tới tận ô.
 - **Nhặt nhanh hơn hẳn:** 5 s sau khi boss gục còn sót 40–59 trong 75–78 món (pet cũ) → 5–15 (pet hút, đường cũ, 6 trận, trung bình 9,8) → 3–9 (đường mới `nhat_hut.py`, 4 trận, trung bình 5,0).
-  Map thưởng: 288 món trong **24,2 s** (pet cũ 74–75 s, còn sót 1). Đường mới ở map thưởng mới chỉ mô phỏng (13–15 s so với 17–19 s), chưa chạy thật vì hết lượt.
+  Map thưởng: 288 món trong **24,2 s** (pet cũ 74–75 s, còn sót 1). Đường mới ở map thưởng mới chỉ mô phỏng: 8 lần, trung bình 16,3 s so với cách cũ 18,7 s; chưa chạy thật vì hết lượt.
 - **NHƯNG vàng mỗi trận hạ THẤP HƠN** (BLUEE + xyztt): SF 25.178 (3 trận pet cũ) → 18.179 (5 trận pet hút); DH 20.690 (4) → 12.698 (5). Vàng chia số món: BLUEE 1.426 → 260, xyztt 273 → 171.
   Nguyên nhân: xem mục "Vàng mỗi trận tính ra sao" ngay dưới. Người dùng chốt 19/12: CẢ 2 NICK giữ pet hút, không xét dòng "bonus vàng %" của pet.
 - Code: `nick.py` đọc mã pet ở phòng chờ. Pet051 → chờ pet cứu 0,12 s trước khi bấm Kim; pet khác → Kim ngay. Pet054 → `NhatHut` (sau khi boss gục) + `NhatThuong(hut=True)` (map thưởng).
@@ -150,6 +150,36 @@ Trận 100102 không tính: 2 nick rời trận ở giây 35–37 mà bot không
 - **Boss dính nhờ (38 lần):** bom / chiêu của chính nó 13, Đinh 12, bom thường đủ giờ 5, Bóng điều khiển 2, nối 2, bom xyztt 1, không rõ 3.
 - **Món xịt:** Đinh 23 lần bấm, 12 lần nhốt được (2 lần không ra cái nào). Keo 21 lần, boss dính 9. Bóng điều khiển 20 lần, trúng 2.
 - **103344, BLUEE gục:** hết Kim từ giây 111, hết mọi khiên, dính chiêu ở giây 168,7, nằm 2,7 s rồi boss tới chạm. xyztt đứng cách 2–6 ô suốt 2,7 s mà không tới (chưa biết chạm vào có cứu được không).
+
+## LÔ 6 (11:13–11:29, não MỚI `nao_boss_moi/` `5ba59ccd7be8`, pet + đường nhặt như lô 5): hạ 9 / 10, hoà 1, BLUEE không gục
+| Bản ghi `20261219_…` | Boss | Hạ giây | Boss nhốt (giây) | Vàng BLUEE / xyztt |
+|---|---|---|---|---|
+| 111336 | DH | **hoà** | 16,3 39,2 82,2 113,9 | 1.620 / 530 |
+| 111610 | DH | 44,4 | 6,8 11,9 23,9 35,5 40,0 | 11.805 / 2.460 |
+| 111817 | SF 04 | 35,5 | 1,5 28,8 31,8 | 14.230 / 4.210 |
+| 111929 | SF 03 | 16,9 | 1,9 13,6 16,4 | 10.555 / 4.760 |
+| 112007 | DH | 85,6 | 15,9 22,5 24,2 26,0 81,7 | 11.055 / 3.660 |
+| 112155 | DH | 98,7 | 5,1 14,7 69,0 72,8 96,4 | 7.290 / 4.470 |
+| 112416 | DH | 102,8 | 6,0 14,9 17,9 75,3 101,2 | 10.455 / 3.460 |
+| 112623 | DH | 61,1 | 24,4 27,8 32,7 36,5 59,0 | 14.355 / 1.310 |
+| 112742 | DH | 65,7 | 6,2 16,4 26,7 54,5 64,4 | 8.580 / 4.810 |
+| 112918 | SF 05 | 15,4 | 6,9 10,6 13,6 | 13.030 / 4.660 |
+
+| Cùng thước (mỗi lô 10 trận) | Lô 5 (não cũ) | Lô 6 (não mới) |
+|---|---|---|
+| Dark Hero: hạ, trung vị giây hạ | 4 / 5, 51,7 | 6 / 7, 75,6 |
+| Super Fighter: hạ, trung vị giây hạ | 5 / 5, 26,3 (2 trận 128 và 176) | 3 / 3, 16,9 |
+| Sân trống sau giây 15 (boss và BLUEE còn sống) | 266 / 569 s, vừa trống vừa xa > 4 ô 233 s | 65 / 496 s, 44 s |
+| Cách boss trung bình | 6,8 ô | 6,1 ô |
+| Bom thường trúng | 11 / 383 | 17 / 473 |
+| Nối gốc còn < 0,5 s | 2 quả, trúng 0 | 5 quả, trúng 0 |
+| Đinh lên sàn / nổ / nhốt (`mon/do_mon.py`) | 21 / 17 / 12 | 23 / 19 / 13 |
+| Bóng điều khiển nổ / nhốt (`mon/do_mon.py`) | 20 / 1 | 25 / 4 |
+| Keo lên sàn / boss dính / nick mình dính | 21 / 9 / 0 | 24 / 10 / 0 |
+| BLUEE / xyztt bị nhốt | 4 / 3 | 1 / 0 |
+- **Mắc ranh ô lúc boss nằm nhốt:** 112007 giây 82,6–85,3 BLUEE ở x = 439,5 (ranh cột 10 / 11), não tưởng ở cột 11 nên giữ ↑, mà ô trên của cột 10 là bom mình → đứng im 2,7 s rồi tự dính bom, tốn 1 Kim.
+  Não cũ cũng có: 104054 giây 58,2, 2,8 s.
+- 5 s nhặt sau khi boss gục sót trung bình 10 món (lô 5: 4,4): `nhat_hut.py` đổi qua lại giữa 2 đường ngang điểm (111817 mất ~1 s). Đã sửa sau lô, mới mô phỏng (2,6 → 0,7 món).
 
 ## Chìa khoá + MAP THƯỞNG (hạ Dark Hero)
 - Lúc gục, **chìa khoá mã 99** rơi đúng ô boss, người đứng sát nhặt ngay. Có người nhặt thì sau bảng kết quả CẢ 2 nick vào **`BonusDark01`** (chế độ `BOSS`).
@@ -217,13 +247,3 @@ Chỉ có **5,0 s** từ lúc rơi tới lúc hết trận; BLUEE chơi não né
 - Túi rơi rải khắp bàn khi boss gục. Pet cứu trong 0,01–0,10 s (7 lần).
 - Chạm: 9 lần nick mình bị nhốt rồi gục sớm, địch lệch ≤ 26 px ngang, ≤ 20 px dọc.
 
-## LÔ 6: não mới `nao_boss_moi` `5ba59ccd` so với mốc lô 5 (19/12/2026, 10 trận mỗi lô, Claude tự đếm, cùng thước)
-| | Lô 5 (bản cũ) | Lô 6 (bản mới) |
-|---|---|---|
-| Super Fighter, giây hạ | 10,4 / 12,0 / 26,3 / 128,4 / 176,1 | 15,4 / 16,9 / 35,5 |
-| Dark Hero, giây hạ | 39,5 / 41,9 / 61,4 / 100,0 / hoà | 44,4 / 61,1 / 65,7 / 85,6 / 98,7 / 102,8 / hoà |
-| Sân trống sau giây 15 | 266 / 569 s (47 %) | 65 / 496 s (13 %) |
-| BLUEE bị nhốt / trận gục | 4 / 1 | 1 / 0 |
-| Bom thường nối < 0,5 s, boss trong vùng | 2 | 3 |
-- Hết sân trống, an toàn hơn, nhưng **Dark Hero KHÔNG nhanh hơn** (mẫu ít, chưa kết luận chậm hơn). Nối sát vẫn gần như không có.
-- Chỗ mất giờ: sau 3–4 lần nhốt đầu là quãng trống dài, 26,0 → 81,7 (112007), 14,7 → 69,0 (112155), 17,9 → 75,3 (112416), 39,2 → 82,2 (111336).

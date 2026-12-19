@@ -15,7 +15,7 @@ từ loại đối thủ này sang loại khác.
 
 **Quy tắc:** sửa cách dùng 1 món = sửa 1 chỗ, cả 2 não cùng hưởng và cùng phải qua bộ kiểm. Số đo món ghi ở `do_dac/SO_DO.md` mục H, I.
 
-**Số lúc bắt đầu gộp (mẫu ít, đối thủ khác nhau):** Đinh: BLUEE 12 / 23 nhốt boss, HLM36 phí 4 / 6. Bóng điều khiển: BLUEE trúng 2 / 20, HLM36 trúng 5 / 6 đòn.
+**Số lúc bắt đầu gộp (mẫu ít, đối thủ khác nhau):** Đinh: BLUEE 12 / 23 nhốt boss, HLM36 phí 4 / 6. Bóng điều khiển: hai số cũ (2 / 20 và 5 / 6) dùng 2 thước khác nhau, KHÔNG so được; cùng thước "địch bị nhốt": HLM36 3 / 12, BLUEE 8 / 93 (75 bản ghi trước lô 6).
 
 ## Mở rộng: cái nào đồng bộ được thì đồng bộ hết (người dùng 19/12/2026 ~11:20)
 | Phần | Giờ đang ở | Đích |

@@ -7,6 +7,7 @@ sau 0-0,25 s; KHÔNG hút món farm. Nên không đạp từng ô: đi đường
 Ô = (cột, hàng). Nick né tính cả đường nick đánh sẽ đi rồi bỏ phần đó ra, nên 2 nick tự chia vùng mà không cần nói chuyện."""
 import functools
 HUT_PX, HUT_CHAC = 120, 108          # tầm hút đo được; tầm dùng để tính (trừ hao độ trễ hút + lệch tâm ô)
+GIU = 0.97                           # đường đang đi còn được ngần này phần điểm của đường mới thì đi tiếp
 PET_HUT = ("PET:Pet054",)
 LECH = tuple((a, b) for a in range(-3, 4) for b in range(-3, 4) if (a * a + b * b) * 1600 <= HUT_CHAC ** 2)
 
@@ -69,8 +70,21 @@ class DiHut:
         kh = (o, ban if not truoc else None, len(mon), len(self.bo))
         if kh != self.kh:
             self.kh = kh; phan = quet(duong_hut(self.di, ban, mon, buoc, self.rong, self.bo)) if ban and not truoc else frozenset(); bo = frozenset(self.bo)
-            self.d = duong_hut(self.di, o, mon, buoc, self.rong, bo | phan) or (duong_hut(self.di, o, mon, buoc, self.rong, bo) if phan else [])
+            moi = duong_hut(self.di, o, mon, buoc, self.rong, bo | phan) or (duong_hut(self.di, o, mon, buoc, self.rong, bo) if phan else []); cu = self.d[self.d.index(o):] if o in self.d else []
+            if len(cu) > 1 and all(p in self.di for p in cu) and self.gia_duong(cu[:int(buoc) + 1], mon, bo | phan) >= GIU * self.gia_duong(moi, mon, bo | phan): moi = cu      # 2 đường ngang điểm mà đổi qua lại là đứng tại chỗ (trận 111817: mất ~1 s)
+            self.d = moi
         return self.d
+
+
+    @staticmethod
+    def gia_duong(d, mon, bo=frozenset(), giam=0.985):
+        """điểm của 1 đường theo đúng cách chấm của duong_hut"""
+        da = set(); t = 0.0
+        for k, p in enumerate(d):
+            for a, b in LECH:
+                m = (p[0] + a, p[1] + b)
+                if m in mon and m not in bo and m not in da: da.add(m); t += mon[m] * giam ** k
+        return t
 
 
 def di_tu_luoi(luoi):
