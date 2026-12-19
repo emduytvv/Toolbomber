@@ -3,7 +3,9 @@
     python xep_boss.py PID doc      # đọc 24 ô + chụp 5 trang túi (số lượng "x…"), không kéo
     python xep_boss.py PID keo2     # 1 cú kéo: Keo dính (ô góc 8) <-> Khiên Plus (ô 2): Khiên Plus không mang vào phòng Đại chiến được (19/12/2026)
     python xep_boss.py PID xep      # 3 cú kéo từ bộ cũ: Lò xo ô 2 -> ô góc trống; Khiên Plus (góc 4) -> ô 2; Khiên (góc 5) -> ô 8. Kiểm từng cú
-Ô 1 Radar, 3 Đinh, 4 Kim, 5 Sâm, 6 Bóng điều khiển, 7 Khiên đội vốn đã đúng nên để nguyên. Ảnh ở $ANH_BOSS. Không bấm XÓA / TRANG BỊ.
+    python xep_boss.py PID bo TÊN [thu]      # xếp 8 ô số theo BO[TÊN]: đọc 24 ô từ BỘ NHỚ, tự tính các cú kéo đổi chỗ, kiểm từng cú bằng ảnh (đúng 2 ô đó đổi); thu = chỉ in, không kéo
+                                             # bộ nhớ chỉ cập nhật ô khi VÀO TRẬN: chạy ngay sau 1 trận, và kiểm lại bằng o_do của trận kế
+(bộ cũ) Ô 1 Radar, 3 Đinh, 4 Kim, 5 Sâm, 6 Bóng điều khiển, 7 Khiên đội vốn đã đúng nên để nguyên. Ảnh ở $ANH_BOSS. Không bấm XÓA / TRANG BỊ.
 """
 import os, sys, time
 import cv2, numpy as np
@@ -13,6 +15,22 @@ import xep_do as xd
 import phong
 
 ANH = os.environ.get("ANH_BOSS", "/tmp/san_boss"); os.makedirs(ANH, exist_ok=True)
+BO = {"cu": ("radar", "glue", "pin", "needle", "ginseng", "remote", "tshield", "shield"),                # tới 19/12/2026 13:00
+      "moi": ("spring", "tshield", "shield", "glue", "remote", "pin", "dart", "needle")}                  # người dùng + main 19/12/2026: món bấm gấp ở ô số; Radar, Sâm, Khoan ra bảng V
+NHO_MAN = (3, 2, 1, 0, 6, 7, 4, 5, 9, 8, 11, 10, 12, 13, 14, 15)      # ô góc thứ k trong bộ nhớ -> ô góc thứ mấy trên màn túi (đối chiếu hình học với mon/bam.py O_GOC)
+def cho(k): return k + 1 if k < 8 else ("g", NHO_MAN[k - 8])          # chỉ số o_do -> vị trí trên màn
+
+
+def cac_keo(o_do, bo):
+    """[(món, từ chỉ số, tới chỉ số)]: mỗi cú kéo đổi chỗ 2 ô (ô tới trống thì ô đi thành trống)"""
+    o = list(o_do); ra = []
+    for k, mon in enumerate(bo):
+        if o[k] == mon: continue
+        if mon not in o: raise SystemExit(f"không mang {mon} trong 24 ô: dừng, không kéo")
+        j = o.index(mon); ra.append((mon, j, k)); o[j], o[k] = o[k], o[j]
+    return ra, o
+
+
 VI_TRI = list(range(1, 9)) + [("g", i) for i in range(16)]
 
 
@@ -25,6 +43,24 @@ def vung(a, p):
     x, y = xd.toa_do(p); return a[y + 5:y + (16 if p == 1 else 26), x + 12:x + 28].astype(int)
 def trong(a, p): return float(vung(a, p).std()) < 15
 def khac(a, b): return [p for p in VI_TRI if float(np.abs(vung(a, p) - vung(b, p)).mean()) > 4]
+
+
+def xep_bo(pid, ten, thu):
+    sys.path.insert(0, os.path.join(GOC, "Bot_auto", "do_dac")); from doc_game import DocGame
+    g = DocGame(pid); o = g.o_do(); man = (g.doc() or {}).get("man"); g.dong() if hasattr(g, "dong") else None
+    ds, cuoi = cac_keo(o, BO[ten]); xd.log("24 ô:", o); xd.log("sẽ kéo:", [(m, cho(a), cho(b)) for m, a, b in ds]); xd.log("xong sẽ là:", cuoi)
+    if thu or not ds: return 0
+    if man == 4: xd.log("đang trong trận: không xếp"); return 1
+    t = phong.Tab(pid, "bluee")
+    if not t.ve_sanh(): xd.log("không về được sảnh"); return 1
+    cs = xd.cua_so.CuaSo(xd.M.find_wid(pid), xd.M.cmd_file(pid), xd.M.click, pid)
+    if not xd.mo_bang(cs): xd.log("không mở được CÁ NHÂN → Vật dụng"); return 1
+    a = anh(cs, "bo_truoc"); ok = all(trong(a, cho(k)) == (not o[k]) for k in range(24)); xd.log("ô trống trên màn khớp bộ nhớ:", ok)
+    for n, (mon, i, j) in enumerate(ds if ok else ()):
+        (x1, y1), (x2, y2) = xd.toa_do(cho(i)), xd.toa_do(cho(j)); cs.keo(x1 + 15, y1 + 14, x2 + 15, y2 + 14); time.sleep(0.6); b = anh(cs, f"bo_{n + 1}_{mon}"); d = khac(a, b); dung = set(d) == {cho(i), cho(j)} and not trong(b, cho(j))
+        xd.log(f"kéo {mon} {cho(i)} → {cho(j)}: ô đổi {d}, {'đúng' if dung else 'KHÔNG như dự tính: dừng'}"); a = b
+        if not dung: ok = False; break
+    cs.bam(*xd.DONG_LAI); time.sleep(0.6); cv2.imwrite(f"{ANH}/sau_dong.png", cs.chup()); xd.log("KẾT QUẢ:", "được" if ok else "HỎNG"); return 0 if ok else 1
 
 
 def main(pid, che_do):
@@ -49,5 +85,6 @@ def main(pid, che_do):
 
 
 if __name__ == "__main__":
+    if len(sys.argv) > 3 and sys.argv[2] == "bo" and sys.argv[3] in BO: sys.exit(xep_bo(int(sys.argv[1]), sys.argv[3], "thu" in sys.argv[4:]))
     if len(sys.argv) < 3 or sys.argv[2] not in ("doc", "xep", "keo2"): print(__doc__); sys.exit(2)
     sys.exit(main(int(sys.argv[1]), sys.argv[2]))

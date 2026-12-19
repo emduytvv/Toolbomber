@@ -1,0 +1,69 @@
+"""THỬ KHÉP KÍN pha 5 s sau khi boss gục: não thật (NAO_BOSS) + NhatHut điều khiển 2 nick trên bàn giả lấy từ bản ghi thật; phím -> đi, món vào tầm 120 px thì 0,05-0,35 s sau mới mất. Không đụng game.
+    python thu_nhat.py 20261219_122042 ...      -> số món sót, số lần đảo qua lại ở ranh ô, so với trận thật"""
+import copy, math, os, queue, random, sys
+D = os.path.dirname(os.path.abspath(__file__)); G = sys.argv[1:]; sys.argv = sys.argv[:1]; sys.path[:0] = [os.path.join(D, "..", x) for x in ("nao", "do_dac")]
+from doc import NguonPhatLai
+import nick as N
+N.gui = lambda **d: None
+VEC = ((1, 0), (-1, 0), (0, 1), (0, -1)); HUONG = ("Right", "Left", "Down", "Up"); VANG = set(range(30, 36))
+
+
+class GG:
+    s = None; doc_o = ["radar", "glue", "pin", "needle", "ginseng", "remote", "tshield", "shield"]; kieu_bong = {}
+    def su_kien(self, *a, **k): pass
+
+
+def nick(ten):
+    n = N.Nick.__new__(N.Nick); n.ten = ten; n.g = GG(); n.dk = N.DieuKhien(); n.q = queue.Queue(); n.ng = type("Ng", (), {"phong": {"players": [{"name": t, "deco": ["PET:Pet054@3"]} for t in ("MxD", "xyztt")]}, "vung": None})(); return n
+
+
+def di(luoi, bong, x, y, h, q):
+    """1 bước q px theo hướng h: vật cản thì dừng ở tâm ô"""
+    vx, vy = VEC[h]; c, r = int(x // 40), int(y // 40); a, b = c + vx, r + vy; chan = not (0 <= a < 15 and 0 <= b < 13) or luoi[b * 15 + a] != "0" or (a, b) in bong; x1, y1 = x + vx * q, y + vy * q
+    if vx: ey = r * 40 + 20 - y; y1 = y + math.copysign(min(abs(ey), q), ey) if abs(ey) > 0.5 and not chan and any(luoi[(r + s) * 15 + a] != "0" for s in (1, -1) if 0 <= r + s < 13) else y
+    if vy: ex = c * 40 + 20 - x; x1 = x + math.copysign(min(abs(ex), q), ex) if abs(ex) > 0.5 and not chan and any(luoi[b * 15 + c + s] != "0" for s in (1, -1) if 0 <= c + s < 15) else x
+    if chan: cx, cy = c * 40 + 20, r * 40 + 20; x1 = min(x1, max(x, cx)) if vx > 0 else max(x1, min(x, cx)) if vx < 0 else x1; y1 = min(y1, max(y, cy)) if vy > 0 else max(y1, min(y, cy)) if vy < 0 else y1
+    return x1, y1
+
+
+def tran(g, hat=0, dai=4.95):
+    rd = random.Random(hat); ds = {t: nick(t) for t in ("MxD", "xyztt")}; v = {t: n._vong() for t, n in ds.items()}; ng = NguonPhatLai(os.path.join(D, "ban_ghi", f"{g}_MxD.jsonl.gz"), 0); s = None; cu = None; tc = None
+    def cho_1(t, s):                                     # nhìn từ phía nick t
+        z = {**s, "nguoi": [{**n, "minh": n["ten"] == t} for n in s["nguoi"]], "tui": s.get("tui") or {}}; v[t].xu_ly(z, ng.kieu_bong, GG.doc_o); return v[t].q
+    while True:                                          # chạy não qua 4 s cuối thật để nó có trí nhớ
+        m = ng.lay()
+        if m is None:
+            if ng.het: return None
+            continue
+        if ng.s["man"] != 4 or not ng.s["nguoi"]: continue
+        s = ng.s; b = next((n for n in s["nguoi"] if n["ma"] in ("N18", "N07")), None)
+        if b and b["guc"]:
+            tc = tc or s["gio"]
+            if s["gio"] > tc + 0.15: break
+        for t in ds: cho_1(t, s)
+    s = copy.deepcopy(s); s["do"] = [tuple(d) for d in s["do"]]; p = {n["ten"]: [n["x"], n["y"], n["toc"] * 33.3] for n in s["nguoi"] if n["ten"] in ds}; vao = {}; vet = {t: [] for t in ds}; dao = 0; khoa = None if any(d[2] == 99 for d in s["do"]) else "-"; t0 = s["gio"]; luoi = s["luoi"] or ng.s["luoi"]; n0 = sum(d[2] in VANG for d in s["do"])
+    while s["gio"] < tc + dai:
+        dt = 1 / 60; s["t"] += dt; s["gio"] += dt; s["tia"] = [(*z[:2], z[2] - dt, *z[3:]) for z in s["tia"] if z[2] > dt]; s["bong"] = [] if s["gio"] > t0 + 1 else s["bong"]; bong = {(z[1], z[2]) for z in s["bong"]}
+        q = {t: cho_1(t, s) for t in ds}
+        for t in ds:
+            n = next(n for n in s["nguoi"] if n["ten"] == t); h = q[t].huong
+            if h is not None and not n["nhot"]: p[t][0], p[t][1] = di(luoi, bong, p[t][0], p[t][1], h, p[t][2] * dt); n["huong"] = HUONG[h]; n["di"] = 1
+            n["x"] = n["x2"] = p[t][0]; n["y"] = n["y2"] = p[t][1]; o = (int(p[t][0] // 40), int(p[t][1] // 40)); w = vet[t]
+            if not w or w[-1] != o: dao += len(w) > 1 and w[-2] == o; w.append(o)
+        con = []
+        for d in s["do"]:
+            if d[2] in VANG and min(math.hypot(d[0] * 40 + 20 - a, d[1] * 40 + 20 - b) for a, b, _ in p.values()) <= 120:
+                if s["t"] - vao.setdefault(d[:2], (s["t"], 0.05 + rd.random() * 0.3))[0] >= vao[d[:2]][1]: continue
+            else: vao.pop(d[:2], None)
+            if d[2] == 99 and min(math.hypot(d[0] * 40 + 20 - a, d[1] * 40 + 20 - b) for a, b, _ in p.values()) < 40: khoa = round(s["gio"] - tc, 1); continue      # chìa khoá: chưa biết pet có hút không, coi như phải chạm
+            con.append(d)
+        s["do"] = con
+    return n0, sum(d[2] in VANG for d in s["do"]), dao, khoa
+
+
+if __name__ == "__main__":
+    T = []
+    for g in G:
+        r = tran(g)
+        if r: print(g[9:], f"rơi {r[0]}, sót {r[1]}, đảo qua lại {r[2]}, nhặt chìa lúc {r[3]}", flush=True); T.append(r)
+    if T: print(f"TB {len(T)} trận: sót {sum(r[1] for r in T) / len(T):.1f}, đảo {sum(r[2] for r in T) / len(T):.1f}")

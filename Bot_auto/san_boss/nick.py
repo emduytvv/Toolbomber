@@ -12,7 +12,7 @@ import cv2
 D = os.path.dirname(os.path.abspath(__file__)); BOT = os.path.dirname(D); GOC = os.path.dirname(BOT)
 NAO_BOSS = os.environ.get("NAO_BOSS") or "nao_boss"            # thư mục não boss: tim_boss.py --nao đặt biến này
 RA = sys.stdout; sys.stdout = sys.stderr                       # stdout chỉ dành cho JSON; mọi log của module khác ra stderr
-sys.path[:0] = [os.path.join(BOT, "nao"), os.path.join(BOT, "do_dac"), D, os.path.join(BOT, NAO_BOSS)]
+sys.path[:0] = [os.path.join(BOT, "nao"), os.path.join(BOT, "do_dac"), D, os.path.join(BOT, NAO_BOSS)]; MON = os.path.normpath(os.path.join(BOT, NAO_BOSS, "..", "mon")); MON = MON if os.path.isdir(MON) else os.path.join(BOT, "mon"); sys.path.insert(0, MON); import bang_v; sys.path.remove(MON); sys.path.append(MON)      # bản chung 2 não: nạp bang_v của mon/ TRƯỚC (não còn bản chép cũng dùng bản này), còn lại mon/ đứng CUỐI
 import choi                                                    # nạp não TRƯỚC, rồi mới nạp công cụ sảnh (trùng tên cua_so)
 from choi import DieuKhien, DungLai
 from vong_boss import VongBoss, NguonMauBoss
@@ -20,6 +20,7 @@ from ghi import BoGhi
 from vung_boss import VungBoss, doc_phong, nhan_ban
 from nhat_hut import DiHut, PET_HUT
 from nhat_vang import NhatVang
+from bang_v import CanhBang
 from nhat_thuong import GIA, NhatThuong, PHIM, la_thuong, so_luot, them_luot, da_het
 choi.nap_phong()
 import phong, chuot
@@ -27,7 +28,7 @@ from dieu_khien import tim
 
 M = phong.M; DONG_DOI = ("MxD", "xyztt"); SO = dict(zip("1234567890", (18, 19, 20, 21, 23, 22, 26, 28, 25, 29))); F5, ENTER, ESC = 96, 36, 53
 HOP = 0x7bc3f0                   # i32 hộp thoại đang mở: 0 không, 7 TẠO PHÒNG, 8 nhập số phòng, 11 menu CÀI ĐẶT, 24 hỏi thoát trận, 32 LỰA CHỌN (đo 19/12/2026)
-MAU = {"o_so_phong": cv2.imread(os.path.join(D, "mau", "o_so_phong.png")), "het_luot": cv2.imread(os.path.join(D, "mau", "het_luot_bonus.png")), "bang_v": cv2.imread(os.path.join(D, "mau", "bang_v_x.png"))}
+MAU = {"o_so_phong": cv2.imread(os.path.join(D, "mau", "o_so_phong.png")), "het_luot": cv2.imread(os.path.join(D, "mau", "het_luot_bonus.png"))}
 THUY_LONG = "PET:Pet051"          # pet Thủy Long (mã ghi trong phòng chờ của MxD tới 19/12/2026 10:02): bị nhốt có 60 % được cứu, đáng chờ 0,12 s trước khi bấm Kim. Pet khác: Kim ngay
 VEC_MA = {ma: v for v, ma in PHIM.items()}            # mã phím -> (dx, dy)
 
@@ -47,6 +48,7 @@ def log(*a): print(time.strftime("%H:%M:%S"), *a, file=sys.stderr, flush=True)
 
 class NguonSan(NguonMauBoss):
     """NguonMauBoss (mẫu + boss_tho + pet) + (cùng kết nối, trong luồng đọc) vùng boss mỗi 30 ms lúc trong trận, phòng đang ở mỗi 0,2 s lúc ngoài trận. Ghi thô phần đổi"""
+    ctrl = None; t_ctrl = -9.0
     def __init__(self, g):
         super().__init__(g); self.vb = VungBoss(g.doc); self.vung = self.phong = self.moi = self.luoi_to = None; self.t_v = 0.0; self.t_vung = -1; self.cu = {}; self.ptr = None; self.t_tran = 0.0; self.man_cu = None; self.goi_cu = None; self.ho = []; truoc = g.doc.doc       # ho = [(giây trận, giây hở)] khoảng hở > 0,25 s giữa 2 gói server lúc trong trận
 
@@ -60,6 +62,12 @@ class NguonSan(NguonMauBoss):
                 self.goi_cu = (s["goi"], s["t"])
             if s["man"] == 4 and self.man_cu != 4: self.vung = None; self.t_vung = -1; self.t_tran = s["t"]
             self.man_cu = s["man"]
+            if s["man"] == 4 and s["t"] - self.t_ctrl > 0.008:            # ô Ctrl đổi theo món vừa dùng / vừa nhặt; não cần số mới trước khi bấm
+                self.t_ctrl = s["t"]
+                try: c = g.doc.o_ctrl()
+                except (struct.error, TypeError): c = None
+                if c != self.ctrl: g.su_kien("o_ctrl", mon=c)
+                self.ctrl = c
             try:
                 if s["man"] == 4:
                     if s["nguoi"] and s["t"] - self.t_v > (0.004 if s["t"] - self.t_tran < 3 else 0.03): 
@@ -140,16 +148,18 @@ class NhatHut(NhatVang):
         if self.t_chet is None: return super().ung_vien(ban, kq, nen, now, goc, co_viec, tui)
         m = ban.minh; o = (int(m.x // 40), int(m.y // 40)); san = self.nao.san; con = self.cfg["giay_nhat"] - (now - self.t_chet); chinh = self.nao.danh; diem = co_viec + self.cfg["diem_tui"]
         dd = next((n for n in ban.may if n.song and not n.guc and not n.nhot and n.id in self.dong_doi), None); ob = dd and (int(dd.vt[0] // 40), int(dd.vt[1] // 40))
+        chia = None
         for d in ban.mau.do:
             if d.ma == 99 and d.r * 15 + d.c in kq.sach:
                 a = abs(d.c - o[0]) + abs(d.r - o[1]); b = abs(d.c - ob[0]) + abs(d.r - ob[1]) if ob else 99
+                if (a, not chinh) < (b, chinh) and kq.sach[d.r * 15 + d.c] - now > max(0.4, a * 40 / san.v + 0.25) and con > 2.5: chia = (d.c, d.r); continue      # ô chìa còn lâu mới hết tia: quét vàng quanh đó đã, đừng đứng lắc chờ (122042: mất 1,4 s)
                 if (a, not chinh) < (b, chinh): return [(nen.get(d.r * 15 + d.c, 0.0) + 2 * diem, "vang", d.r * 15 + d.c, "chìa khoá", None)]
-        trong = {(i % 15, i // 15) for i in range(195) if ban.luoi[i] == "0" and i not in san.bong} | {o}
+        trong = {(i % 15, i // 15) for i in range(195) if ban.luoi[i] == "0" and i not in san.bong and (chia is None or abs(i % 15 - chia[0]) + abs(i // 15 - chia[1]) <= 3)} | {o}
         if self.hut is None: self.hut = DiHut({})
         self.hut.di = {(c, r): tuple(x for x in ((c + 1, r), (c - 1, r), (c, r + 1), (c, r - 1)) if x in trong) for c, r in trong}
         d = self.hut.cho(o, {(x.c, x.r): GIA[x.ma] for x in ban.mau.do if x.ma in GIA}, max(1, con * san.v / 40), now, ob if ob in trong else None, chinh)
         i = d.index(o) if o in d else 0
-        for p in d[i + 1:i + 4][::-1]:
+        for p in d[i + 1:i + 4]:
             if p[1] * 15 + p[0] in kq.sach: return [(nen.get(p[1] * 15 + p[0], 0.0) + diem, "vang", p[1] * 15 + p[0], "quét vàng bằng pet hút", None)]
         return []
 
@@ -338,23 +348,13 @@ class Nick:
             if a is not None and float(cv2.matchTemplate(a[540:600, 120:420], MAU["het_luot"], cv2.TM_CCOEFF_NORMED).max()) > 0.85: self.het_luot = True; them_luot(0, True); self.g.su_kien("het_luot_thuong"); gui(tin="het_luot_thuong"); return
             time.sleep(0.15)
 
-    def _dong_bang_v(self, dk):
-        """người dùng lỡ bấm V xem đồ: bảng V mở thì mũi tên chỉ chạy con trỏ trong bảng, nhân vật đứng im (trận 115418: đứng 8 s rồi gục). Nhìn ảnh CHẮC là bảng đang mở mới bấm V đóng
-        (V là phím bật / tắt: bấm mù là tự mở). Mẫu ô X giữa bảng: mở >= 0,95, 8.300 ảnh khác <= 0,62"""
-        try:
-            a = self.t.chup()
-            if a is not None and float(cv2.matchTemplate(a[60:600], MAU["bang_v"], cv2.TM_CCOEFF_NORMED).max()) > 0.85: dk.p.bam(9, 0.04); self.g.su_kien("dong_bang_v"); gui(tin="dong_bang_v"); time.sleep(0.15); self.lai_phim = True
-        finally: self.soi_v = False
-
-    soi_v = lai_phim = False
-
     def choi(self, giay=None, anh=None, **k):
-        g, ng, dk = self.g, self.ng, self.dk; v = self._vong(); day = False; nt = v0 = nhot0 = None; bo_thuong = False; mon_dau = mon_cuoi = 0; t = 0.0; cu = None; bo = im = lech = 0; roi = xong = False; t0 = time.perf_counter(); guc = None; ly = "hết trận"; canh = CanhPhim(); h_th = luong = None; t_v = -9.0; nguoi_dung = self.het_luot = False
+        g, ng, dk = self.g, self.ng, self.dk; v = self._vong(); day = False; nt = v0 = nhot0 = None; bo_thuong = False; mon_dau = mon_cuoi = 0; t = 0.0; cu = None; bo = im = lech = 0; roi = xong = False; t0 = time.perf_counter(); guc = None; ly = "hết trận"; canh = CanhPhim(); h_th = luong = None; cb = CanhBang(dk, self.t.chup, lambda ten, **kw: (g.su_kien(ten, **kw), gui(tin=ten, **kw))); nguoi_dung = self.het_luot = False
         s = g.cho(lambda s: s["man"] == 4 and s["nguoi"] and s["luoi"] and g.doc_o, 12)
         if s is None: return {"ok": False, "ly_do": "không thấy dữ liệu trận"}
         m = next((n for n in s["nguoi"] if n["minh"]), None)
         if m is None or m["ten"] != self.ten: return {"ok": False, "ly_do": f"sai nick {m and m['ten']}"}
-        g.su_kien("vao_tran", pet=self.pet(), cho_pet=v.nao.co_pet, o_do=g.doc_o, kieu_bong=g.kieu_bong, tui=s["tui"]); gui(tin="vao", nao=os.path.relpath(sys.modules["nao_boss"].__file__, BOT), pet=self.pet(), cho_pet=v.nao.co_pet, o_do=g.doc_o[:8], chi_so=(m["bong"], m["suc"], m["toc"])); gc.collect(); gc.freeze(); gc.disable()
+        g.su_kien("vao_tran", pet=self.pet(), cho_pet=v.nao.co_pet, o_do=g.doc_o, kieu_bong=g.kieu_bong, tui=s["tui"]); gui(tin="vao", nao=os.path.relpath(sys.modules["nao_boss"].__file__, BOT), mon=os.path.relpath(MON, BOT), pet=self.pet(), cho_pet=v.nao.co_pet, o_do=g.doc_o[:8], chi_so=(m["bong"], m["suc"], m["toc"])); gc.collect(); gc.freeze(); gc.disable()
         try:
             while True:
                 if not self.q.empty() and self.q.queue[0].get("lenh") in ("ngung", "het"): ly = "lệnh ngừng"; break
@@ -364,7 +364,7 @@ class Nick:
                     dk.nha_het(); im += 1
                     if im >= 15: ly = "15 s không đọc được game"; break
                     continue
-                t = s["t"]; im = 0
+                t = s["t"]; im = 0; s = {**s, "ctrl": getattr(ng, "ctrl", None)}
                 if s["man"] != 4: break
                 if s["xong"]:                                   # hết trận: chờ về phòng, hoặc sang map thưởng (trận mới ngay)
                     if not xong:
@@ -377,8 +377,8 @@ class Nick:
                 if bo < 3 and ng.trung(cu, s): bo += 1; dk.nhip(); continue
                 m = next((n for n in s["nguoi"] if n["minh"]), None); thuong = la_thuong((ng.vung or {}).get("chu"))
                 p = canh.xet(s, m, VEC_MA.get(h_th if thuong else None if dk.phim is None else choi.MA_PHIM[dk.phim], (0, 0)), s["t"]) if dk.p else None
-                if canh.t and s["t"] - canh.t > 0.3 and tuple(s.get("huong_nhan") or (1, 1)) == (0, 0) and not self.soi_v and s["t"] - t_v > 0.5 and not getattr(v.nao, "mo_bang", False): t_v = s["t"]; self.soi_v = True; threading.Thread(target=self._dong_bang_v, args=(dk,), daemon=True).start()
-                if self.lai_phim: self.lai_phim = False; dk.nha_het(); h_th = None; canh.t = None      # vừa đóng bảng: giữ lại phím hướng từ đầu
+                cb.bm = getattr(v, "bm", None)
+                if cb.nhip(s["t"], s.get("huong_nhan"), s["gio"] > 0.5 and m is not None and not m["nhot"] and not m["guc"], h_th is not None if thuong else None): dk.nha_het(); h_th = None; canh.t = None      # vừa đóng bảng V người dùng lỡ mở: giữ lại phím hướng từ đầu
                 if p:
                     if p != "cho": dk.nha_het(); h_th = None; lech += 1; g.su_kien("phim_lech", kieu=p, nhan=s["huong_nhan"]); gui(tin="phim_lech", lan=lech, kieu=p, nhan=s["huong_nhan"])
                     if p == "nguoi_dung": nguoi_dung = True; ly = "người dùng bấm phím: nhả phím, dừng"; gui(tin="nguoi_dung"); break

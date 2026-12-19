@@ -3,7 +3,7 @@ Giờ hạ = giây boss gục (không phải giờ hết trận). Phủ = boss �
 import collections, json, os, statistics as st, sys
 D = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.join(D, "..", "mon")]
 from do_mon import mot, nap
-from chung import canh
+from nen_mon import canh
 CO = ("pin", "glue", "remote", "shield", "tshield", "dart", "needle", "spring", "hbomb")
 
 

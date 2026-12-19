@@ -1,6 +1,6 @@
 # Bot_auto · Đang ở đâu (đọc file này TRƯỚC khi làm tiếp)
 
-Cập nhật: **19/12/2026 ~12:15**. File này chỉ giữ TRẠNG THÁI HIỆN TẠI, ngắn; xong việc thì sửa lại, chuyện cũ chuyển sang [NHAT_KY.md](NHAT_KY.md).
+Cập nhật: **19/12/2026 ~13:30**. File này chỉ giữ TRẠNG THÁI HIỆN TẠI, ngắn; xong việc thì sửa lại, chuyện cũ chuyển sang [NHAT_KY.md](NHAT_KY.md).
 Luật người dùng chốt: [CHOT.md](CHOT.md) (mục 2: cứ chủ động làm tiếp, không cần xin phép; mục 8: món; mục 11: hai não).
 
 ## Tóm tắt
@@ -16,23 +16,23 @@ Luật người dùng chốt: [CHOT.md](CHOT.md) (mục 2: cứ chủ động l�
 ## Nick (PID đổi khi mở lại game)
 | Nick | Việc | PID | Ghi nhớ |
 |---|---|---|---|
-| BLUEE (tên trận `MxD`) | đánh boss | 26282 | Siêu Lucy, **pet hút vàng (từ 19/12 ~10:02, không còn Thủy Long cứu)**; 8 ô: Radar, Keo, Đinh, Kim, Sâm, Bóng điều khiển, Khiên đội, Khiên |
+| BLUEE (tên trận `MxD`) | đánh boss | 26282 | Siêu Lucy, **pet hút vàng (từ 19/12 ~10:02, không còn Thủy Long cứu)**; 8 ô (mới 13:07): Lò xo, Khiên đội, Khiên, Keo, Bóng điều khiển, Đinh, Phi tiêu, Kim; bảng V: Radar, Sâm, Khoan |
 | xyztt | đi cùng, chỉ né | 54943 | Lucy, **pet hút vàng (Pet054, từ 19/12)**, không Radar; ~1.015 Khiên; Rương Hero để nguyên, không mở |
 | HLM36 (`xHyo`) | não chuyên nghiệp | 64142 | Siêu Thiên Sứ, pet Thủy Long; 8 ô: Lò xo, Khiên đội, Khiên, Keo, Bóng điều khiển, Đinh, Phi tiêu, Sâm; bảng V: Kim (bị nhốt → Ctrl), Radar, Khoan…; **không Khiên Plus** (rank cấm) |
 
 ## Đang chạy: 3 agent (tiếp tục bằng SendMessage theo mã, mất thì giao agent mới đọc file này)
 | Agent | Mã | Đang làm | Xong thì |
 |---|---|---|---|
-| Săn boss | `ad13f3a853b6d0687` | **Lô 7 A/B xong** (10 trận mỗi não): não mới `5ba59ccd` ít dính, ít gục hơn; tốc độ CHƯA chắc hơn (gộp lô 5–8: Super Fighter 15,5 so với 26,3 s, p = 0,085; Dark Hero không khác). Lô 8 (20 trận): hạ 17, hoà 3 Dark Hero, không gục → **não mới là mặc định** (bản đóng băng `san_boss/ban_ghi/nao_dong_bang/moi_5ba59ccd`, chép từ commit `441dc19`). Đang săn nền: lô 8 + 3 cụm 10 trận (`san_cum.sh`, log `lo8.log`, `san_cum.log`). `mon/` phần 1 (món) + 2 (nối bom) xong, chưa nối vào não | Viết phần 3 chống bịt lối; có bản mới hơn thì dừng (tạo `DUNG`) rồi chạy lại với `--nao` |
-| Não boss mới | `a843a28e5978d7b94` | Bản kế trong `nao_boss_moi/`: chạm cuối, KHÔNG XỊT ĐINH, Phi tiêu + Lò xo, đặt gốc đón đầu (cuối `nao_san_boss.md`) | Đạt kiểm → đóng băng, thay vào vòng săn, review độc lập |
-| Não chuyên nghiệp | `a3e30df975f4bbcf0` | Đánh theo VÒNG đã chạy (nối sát 5 → 24 % gốc) nhưng máy chết ít đi. Đang sửa theo review Codex: Keo / thú tự hại, quả nối phải phủ máy, dừng kéo đúng lúc, chốt mạng | Lô 2 trận lặp lại, thước chính = máy chết + thắng + dính. Bản thắng nhiều nhất tới giờ: `9dde2c68` = `c1e5321` |
+| Săn boss | `ad13f3a853b6d0687` | **Lô 9 (12 trận, não `1ceffab7`):** Đinh hết xịt, Super Fighter 4 / 4 (10–16 s), **Dark Hero 5 / 8, hoà 3** (bản `5ba59ccd`: 25 / 30, trung vị 67,6 s). BLUEE đã xếp ô mới (13:07). Đang săn nền 2 cụm 10 trận cho đủ mẫu, log `lo8_1322.log`. Lùi về `5ba59ccd` phải trả ô cũ: `xep_boss.py 26282 bo cu` (bản đó không biết bấm V) | Gộp phần chung `mon/`: Kim / pet, chống bịt lối |
+| Não boss mới | `a843a28e5978d7b94` | Bản kế: gắn `mon/vong.py` (nối sát, chưa thả được quả nào), Phi tiêu (cửa `duyet_no` từ chối 234 / 234), tránh Keo, `di_dung` | Đạt kiểm → đánh, review |
+| Não chuyên nghiệp | `a3e30df975f4bbcf0` | **3 trận gần nhất (130044, 130312, 131158): 10 máy chết, thắng 2 / 3, 0 dính**, bộ đồ mới. Đang đánh bản chốt mạng (máy Cực khó chỉ tự thoát nhanh 3 lần đầu, từ lần nhốt thứ 4 lao tới chạm ngay). Mỗi bản tự cất ở `do_dac/ban_ghi/nao_dong_bang/` | Lô 2 trận lặp lại; Codex review sau ~6 trận |
 | Cắt video pro | agent mới 12:55 | 5 video mới trên Desktop (11.49.27, 11.58.25, 12.03.34, 12.12.01, 12.22.10): đúng game mình, phòng Leo hạng 1 đấu 1. Cắt từng trận + trích món / bom / ca nhốt ra `tai_lieu/video_pro2/` | Codex phân tích 2 trận / lượt → `tai_lieu/phan_tich/`, xong hết thì gộp vào `VIDEO_PRO.md` (3 video kia đã phân tích sáng nay). **Tổng hợp xong PHẢI hỏi lại người dùng dạng option kèm lời khuyên của Claude, duyệt rồi mới đưa vào não** |
 
 **Bước BẮT BUỘC sau mỗi lô, main tự làm, không đợi nhắc** (19/12 ~12:45 main đã quên: HLM36 đánh 5 lô sau sáng mà không có review Codex):
 lô xong → Codex review độc lập NGAY → chuyển lỗi cho agent → mới đánh lô kế của bản sửa.
 | Não | Đã Codex review tới | Chưa review |
 |---|---|---|
-| Boss | lô 1, 4, 6 | Lô 7, 8 là của não đã bị thay (`5ba59ccd`) → bỏ qua, để dành usage cho **lô đầu của `1ceffab7`** (commit `0ee0404`) |
+| Boss | lô 1, 4, 6 | lô 9 (`1ceffab7`): đang chạy, ra `20261219_boss_lo9.md`. Lô 7, 8 bỏ qua (não đã bị thay) |
 | HLM36 | lô 1, lô 2 (11 trận 111312 → 124610) | Lô kế, sau khi sửa Keo + mục tiêu nối |
 | Video pro | – | 2 trận / lượt khi agent cắt xong từng cặp |
 

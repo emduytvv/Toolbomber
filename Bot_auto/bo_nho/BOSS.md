@@ -198,6 +198,65 @@ Trận 100102 không tính: 2 nick rời trận ở giây 35–37 mà bot không
 - **Mang mà KHÔNG BAO GIỜ dùng (cả 2 não, 40 / 40 trận): Phi tiêu 3, Lò xo 3, Bóng tàng hình 3.** Kim thừa ở phần lớn trận.
 - Vàng 20 trận: BLUEE +210.180, xyztt +93.390.
 
+## LÔ 8 (12:09–12:38, não `5ba59ccd` đóng băng, 20 trận): hạ 17 / 20, BLUEE không gục
+**Trận HOÀ Dark Hero (cho người review): `20261219_121402`, `20261219_121625`, `20261219_123608`.** Lô 7 hoà 1: `20261219_115124` (não cũ). Super Fighter kéo dài: `122544` (72,4 s), `122829` (50,5), `123451` (40,4).
+Não của từng trận ở trường "nao" trong `san_boss/nhat_ky.jsonl`. Bảng đủ cột: `python san_boss/bang_ab.py 20261219_120910 20261219_123830`.
+
+| `20261219_…` | Boss | Hạ giây | Boss nhốt (giây) | BLUEE / xyztt dính | Bom phủ / sân trống / boss đánh được (s) |
+|---|---|---|---|---|---|
+| 120929 | SF | 13,4 | 8,4 11,6 | 0 / 1 | 0 / 0 / 5 |
+| 121026 | DH | 95,9 | 20,3 27,6 29,0 63,6 94,3 | 0 / 0 | 8 / 8 / 77 |
+| 121255 | SF | 25,1 | 12,4 15,5 19,1 | 0 / 0 | 1 / 4 / 11 |
+| 121402 | DH | **hoà** | 5,0 18,1 20,3 29,1 | 0 / 0 | 10 / 13 / 110 |
+| 121625 | DH | **hoà** | 12,8 20,1 98,9 111,8 | 1 / 0 | 8 / 2 / 104 |
+| 121950 | SF | 23,1 | 1,4 7,1 22,4 | 0 / 0 | 1 / 4 / 15 |
+| 122042 | DH | 22,8 | 3,3 6,4 14,2 17,3 20,5 | 0 / 0 | 2 / 0 / 14 |
+| 122140 | SF | 8,4 | 1,4 4,5 8,0 | 0 / 0 | 0 / 0 / 1 |
+| 122209 | SF | 20,0 | 2,4 15,8 19,0 | 2 / 0 | 2 / 6 / 12 |
+| 122254 | DH | 49,5 | 15,3 16,8 21,5 36,8 45,4 | 0 / 0 | 1 / 2 / 35 |
+| 122440 | SF | 11,9 | 1,5 4,6 8,1 | 0 / 0 | 0 / 1 / 1 |
+| 122544 | SF | 72,4 | 3,2 65,7 69,0 | 2 / 0 | 1 / 37 / 61 |
+| 122714 | DH | 38,2 | 6,9 10,4 13,5 28,6 35,9 | 0 / 0 | 0 / 0 / 25 |
+| 122829 | SF | 50,5 | 42,8 46,0 49,2 | 0 / 0 | 3 / 13 / 45 |
+| 122945 | SF | 14,2 | 1,7 6,9 10,6 | 0 / 0 | 2 / 0 / 6 |
+| 123021 | DH | 85,5 | 18,0 24,7 31,5 68,2 83,7 | 0 / 0 | 6 / 17 / 77 |
+| 123208 | DH | 44,1 | 24,0 30,5 38,1 39,2 42,2 | 0 / 0 | 2 / 2 / 26 |
+| 123309 | DH | 76,6 | 21,6 26,7 55,3 69,7 74,1 | 0 / 0 | 3 / 5 / 66 |
+| 123451 | SF | 40,4 | 2,2 8,2 36,8 | 0 / 0 | 3 / 10 / 30 |
+| 123608 | DH | **hoà** | 25,7 31,3 110,8 | 1 / 0 | 7 / 15 / 111 |
+- Gộp lô 5–8, giây hạ trung vị: Super Fighter não mới 15,5 (18 trận) so với não cũ 26,3 (11), p = 0,085; Dark Hero 81 (22) so với 87 (9), p = 0,71. **Sửa lại kết luận ở lô 7:** "Super Fighter nhanh hơn" chưa chắc.
+- Món vàng sót sau khi boss gục: lô 7 trung bình 9,3, nửa đầu lô 8 12,8 món / 75, do giật qua lại ở ranh 2 ô (đã sửa, cụm 12:52 bắt đầu dùng; bộ thử `san_boss/thu_nhat.py`).
+
+## LÔ 9 (13:02–13:20, não `1ceffab7` đóng băng ở `san_boss/ban_ghi/dong_bang_1ceffab7/`, commit 0ee0404)
+- **9a, bộ ô cũ, 2 trận** (`20261219_130313`, `130421`): Dark Hero hạ 2 / 2 (48,3 và 18,5 s).
+- **9b, BỘ Ô MỚI, 10 trận:** hạ 7 / 10, BLUEE gục 0, dính 1. **Hoà 3 / 6 Dark Hero: `130544`, `131433`, `131718`** (131718 tới giây 90,4 mới nhốt được lần đầu).
+
+| `20261219_…` | Boss | Hạ giây | Boss nhốt (giây) | BLUEE / xyztt dính | Bom phủ / sân trống / boss đánh được (s) |
+|---|---|---|---|---|---|
+| 130544 | DH | **hoà** | 9,0 16,5 39,4 | 0 / 0 | 9 / 7 / 112 |
+| 130816 | SF | 10,5 | 3,4 6,5 9,5 | 0 / 0 | 0 / 0 / 3 |
+| 130845 | DH | 112,8 | 10,5 11,5 20,1 21,7 112,0 | 0 / 0 | 5 / 6 / 101 |
+| 131100 | DH | 57,8 | 7,5 12,6 13,6 21,9 56,9 | 0 / 0 | 2 / 2 / 47 |
+| 131237 | DH | 19,5 | 5,8 9,8 12,8 14,2 18,2 | 0 / 0 | 0 / 0 / 11 |
+| 131327 | SF | 11,0 | 3,7 6,7 10,2 | 0 / 0 | 0 / 2 / 4 |
+| 131356 | SF | 16,3 | 9,3 12,4 15,5 | 0 / 0 | 0 / 1 / 9 |
+| 131433 | DH | **hoà** | 11,9 24,8 33,2 103,5 | 0 / 0 | 9 / 7 / 108 |
+| 131718 | DH | **hoà** | 90,4 | 1 / 0 | 11 / 8 / 111 |
+| 131937 | SF | 15,5 | 2,1 11,4 15,0 | 0 / 0 | 2 / 2 / 7 |
+
+| Cùng thước | `5ba59ccd`, bộ ô cũ (59 trận, lô 6–8) | `1ceffab7`, bộ ô mới (10 trận) |
+|---|---|---|
+| Gục / dính mỗi trận | 0 / 0,15 | 0 / 0,10 |
+| Dark Hero hạ; trung vị giây hạ | 25 / 30; 67,6 | 3 / 6; 57,8 (p = 0,11 về tỉ lệ hạ, chưa chắc) |
+| Super Fighter hạ; trung vị | 29 / 29; 16,9 | 4 / 4; 13,3 |
+| Bom phủ boss / sân trống | 9 % / 15 % | 7 % / 7 % |
+| Đinh bấm → nổ ngay → nhốt | 116 → 86 → 67 | 20 → **20** → 13 |
+| Bóng điều khiển nổ → nhốt | 124 → 30 | 22 → 4 |
+| Keo lên → boss dính | 116 → 39 | 20 → 2 |
+- Bộ ô mới: mù Radar 0,65–1,12 s đầu trận, sau đó nhiều nhất 0,63 s; mỗi lần mở bảng V 0,22–0,32 s; Sâm ăn ở giây 0,46–0,85 (bộ ô cũ 0,18). Không dính lần nào lúc mở bảng.
+- Phi tiêu: 10 trận ném 4 lần, bom nổ sau 0,18–0,27 s. Ít vì `duyet_no` coi bom nổ ngay (phát lại 130544: từ chối 234 / 234). Lò xo, Bóng tàng hình: 0 lần.
+- Món vàng sót thật sau khi sửa đường nhặt (18 trận từ 12:52): trung bình 5,3, trung vị 3 / 75 (lô 7–8: 9–13). 2 trận còn sót 20 (125256, 130313) chưa rõ vì sao.
+
 ## Chìa khoá + MAP THƯỞNG (hạ Dark Hero)
 - Lúc gục, **chìa khoá mã 99** rơi đúng ô boss, người đứng sát nhặt ngay. Có người nhặt thì sau bảng kết quả CẢ 2 nick vào **`BonusDark01`** (chế độ `BOSS`).
 - 19 × 19 ô, 75 giây, không bóng không boss, 288 món nằm sẵn: 31 × 50, 32 × 185, 30 (xu đồng) × 13, 33 × 8, 34 × 16, 35 × 8, **96 (rương xanh) × 8** ở giữa.
