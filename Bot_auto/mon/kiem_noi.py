@@ -3,7 +3,7 @@
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kiem_mon import O, boss, luoi, tt_, xem, HONG
-from chung import kip, p_an, p_vao, vung
+from nen_mon import kip, p_an, p_vao, vung
 from noi_bom import TRE_HIEN, cho_dich, don, gio_no
 
 

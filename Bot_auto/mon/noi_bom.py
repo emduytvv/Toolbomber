@@ -5,7 +5,7 @@
 Bỏ kiểu "bit_loi" (đủ giờ mà địch hết lối) của 2 bản cũ: 28 lượt tưởng hết lối, dính thật 1.
 2 nửa của xác suất: p_an (đang trong tia mà không ra kịp) và p_vao (đang ngoài mà tự bước vào tia còn cháy 0,76 s)."""
 from typing import NamedTuple
-from chung import BEN, MAI, TS, VEC, Dich, canh, kip, o_cua, p_an, p_vao, tam_px, trong, vung
+from nen_mon import BEN, MAI, TS, VEC, Dich, canh, kip, o_cua, p_an, p_vao, tam_px, trong, vung
 TRE_HIEN = 0.083                                                          # Space -> bóng hiện (SO_DO mục 5)
 
 

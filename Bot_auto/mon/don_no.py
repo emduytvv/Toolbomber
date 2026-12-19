@@ -6,7 +6,7 @@
     l = m.nhip(tt)                              # mỗi nhịp khi m.dang: -> Lenh(bam = món cần bấm, space, o = ô phải đứng yên, roi = vùng phải chạy ra, xong = None | "an" | "nem"... | "xit:<lý do>")
 An toàn của MÌNH (đường lui, khiên đủ không theo lịch nguy) não vẫn phải duyệt lần cuối bằng cửa của nó trước khi gửi Space: Lenh.space chỉ nghĩa là đúng lúc về phía địch."""
 from typing import NamedTuple
-from chung import BEN, MAI, TS, VEC, ban_trong, canh, kip, o_cua, p_an, p_vao, ra_khoi, tam_px, trong, vung
+from nen_mon import BEN, MAI, TS, VEC, ban_trong, canh, kip, o_cua, p_an, p_vao, ra_khoi, tam_px, trong, vung
 
 KHIEN = ("shield", "shieldplus", "tshield")                                # thứ tự mặc định: loại 3 s trước, để dành Khiên đội 5 s
 

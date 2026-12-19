@@ -5,7 +5,7 @@
     python kiem_mon.py --bay FILE ...                    # phát lại mọi lần bấm Keo / Đinh / Bẫy thật: nhận lên / xịt, và có chặn trước được lần xịt không"""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from chung import *
+from nen_mon import *
 from bam import cach_bam, giay_bam, LEN, TRAI
 from dat_san import Bay, LoXo
 from don_no import BongDieuKhien, Dinh, Khien, PhiTieu

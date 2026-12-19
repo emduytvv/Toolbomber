@@ -26,6 +26,7 @@ def ban_tay():
     xem("ở quá xa: không có vòng", tim(tt_(bong={O(1, 1): (100.9, 3, True)}, **{**X, "x": 580, "y": 460})) == [])
     h = luoi(*[(c, r, "1") for c in range(15) for r in (4, 6)]); xem("hành lang 1 ô kín 2 bên, vùng gốc phủ hết: không có lối ra thì không có vòng", tim(tt_(luoi=h, bong={O(7, 5): (101.2, 9, True)}, **{**X, "y": 220, "suc": 9})) == [])
     t2 = tt_(bong={O(5, 5): (101.4, 5, True), O(9, 6): (101.0, 5, True)}, **{**X, "y": 300}); xem("ô nằm trong vùng cụm nổ TRƯỚC thì không đặt quả nối của gốc sau", all(not vong.phu(t2.luoi, O(9, 6), 5) >> i & 1 for v in tim(t2) if abs(v.no - 101.4) < .01 for i in v.day))
+    t3 = tt_(bong={O(5, 5): (101.4, 2, True), O(12, 8): (101.4, 5, True)}, **X); z = vong.phu(t3.luoi, O(12, 8), 5); xem("2 cụm nổ cùng giờ không dính nhau: vòng của cụm này không chạy ra vào tia cụm kia", tim(t3) and all(not z >> v.ra[-1] & 1 for v in tim(t3) if O(5, 5) == v.goc))
     yeu = tt_(bong=t.bong, x=340, y=260, v=200, suc=2, suat=2); d2 = tim(yeu); xem("ít bóng, tầm 2, tốc 6 (nick boss yếu): vẫn có vòng và vẫn ra kịp", bool(d2) and all(di_thu(yeu, v) for v in d2), len(d2))
     xem("có khiên che: thả sát hơn", min(v.no - v.gio[-1] for v in tim(tt_(bong=t.bong, het_khien=103.0, **X))) < 0.2)
     g = tim(tt_(**X), goc=[(O(8, 6), 100.0)]); xem("gốc mới giữa bàn trống: có vòng", any(len(v.day) >= 2 for v in g), len(g))

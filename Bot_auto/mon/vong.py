@@ -9,7 +9,7 @@ Mặt nạ = số nguyên, bit i = ô i (hàng * 15 + cột): `v.moi >> o & 1`; 
 
 Giờ giấc: quả cuối bấm trước giờ nổ `ra_noi[0] + px phải chạy / tốc` (0,37 s ở tốc 10, 0,47 s ở tốc 6: do HLM36 đo, gồm trễ server + biên giờ nổ); các quả trước sớm hơn mỗi quả 1 ô đường. Có khiên che qua lúc nổ thì sát hơn."""
 from typing import NamedTuple
-from chung import BEN, TS, VEC, kip, o_cua, p_an, tam_px, trong
+from nen_mon import BEN, TS, VEC, kip, o_cua, p_an, tam_px, trong
 from noi_bom import TRE_HIEN, cho_dich
 
 T = TS["vong"]; _nho = {"luoi": None}
@@ -94,19 +94,19 @@ def _thoat(tt, e, xau, cam, no):
 
 def tim(tt, goc=(), toi_da=3, chi_goc=None):
     """goc = [(ô, giờ bấm)] gốc mới giả định: chỉ trả vòng của gốc mới đó. toi_da = số quả nối tối đa. chi_goc = chỉ xét các giờ nổ này (lệch < 0,05 s)"""
-    v = max(tt.v, 60.0); nhip = max(40.0 / v, T["nghi_space"]); suat = min(tt.suat - len(goc), toi_da); now = tt.now; ra = []
+    v = max(tt.v, 60.0); nhip = max(40.0 / v + T["du_nhip"], T["nghi_space"]); suat = min(tt.suat - len(goc), toi_da); now = tt.now; ra = []
     if suat <= 0: return ra
     C = cum(tt, [(o, t + TRE_HIEN) for o, t in goc]); moi_o = {o for o, _ in goc}; cx, cy = tam_px(tt.o); lech0 = 0.0 if goc else 0.5 * (abs(tt.x - cx) + abs(tt.y - cy))
     cam0 = sum(1 << i for i, k in tt.bay.items() if k in ("net", "glue", "pin")); o0, t0 = goc[0] if goc else (tt.o, now); xa = None; nb = cam0
     for i in tt.bong: nb |= 1 << i
     for i in moi_o: nb |= 1 << i
-    for no, vg, os_ in C:
+    for n0, (no, vg, os_) in enumerate(C):
         if moi_o and not moi_o & set(os_) or chi_goc is not None and all(abs(no - z) > 0.05 for z in chi_goc) or no - now < T["truoc"][0] or not moi_o and no - now > T["truoc"][1]: continue
         kn = tt.het_khien > no + TS["tia"] + 0.1; sau = chan = 0
-        for a, m, _ in C:
-            if a == no: continue
+        for n1, (a, m, _) in enumerate(C):
+            if n1 == n0: continue
             if no - 0.95 < a < no + T["sach_sau"]: sau |= m          # trú ở đó thì dính cụm khác (tia còn cháy / sắp nổ)
-            if no - 1.6 < a < no: chan |= m                           # quả nối đặt vào vùng cụm nổ trước: nổ theo nó mất
+            if no - 1.6 < a < no - 0.03: chan |= m                           # quả nối đặt vào vùng cụm nổ trước: nổ theo nó mất
         if xa is None: xa = _buoc(tt, o0, T["xa_o"], cam0)
         for i, b in xa.items():
             if not (vg & ~chan & ~nb) >> i & 1: continue

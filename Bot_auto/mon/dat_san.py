@@ -4,7 +4,7 @@ Keo: 51 lần ăn / 137 cái lên sàn (BLUEE, 85 trận); 33 lần ăn trong 0,
     b = Bay(); b.xet("glue", tt) -> (được?, lý do);  b.da_bam("glue", tt);  b.nhip(tt) -> [("len" | "xit" | "dinh_dich" | "dinh_minh", món, ô, id)]
     b.o_tranh(tt) -> ô mọi nick MÌNH phải tránh (Keo, Bẫy chuột, Vỏ chuối đang trên sàn; Đinh thì không hại người đi qua)
     LoXo().xet(tt, hướng) -> (được?, lý do, ô đáp)"""
-from chung import BEN, TS, tam_px, o_cua
+from nen_mon import BEN, TS, tam_px, o_cua
 TEN_SAN = {"pin": "pin", "glue": "glue", "trap": "net", "banana": "banana"}      # tên món -> tên trong vector bẫy của bộ nhớ
 
 

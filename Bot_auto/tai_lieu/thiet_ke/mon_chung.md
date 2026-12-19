@@ -33,7 +33,7 @@ Thứ tự: món → nối bom + giờ thoát → chống bịt lối → thư�
 
 | File | Việc |
 |---|---|
-| `mon/chung.py`, `thong_so_mon.json` | Tình thế, địch (mọi khác biệt boss / máy / người là tham số), vùng nổ, địch kịp ra không, xác suất ăn |
+| `mon/nen_mon.py`, `thong_so_mon.json` | Tình thế, địch (mọi khác biệt boss / máy / người là tham số), vùng nổ, địch kịp ra không, xác suất ăn |
 | `mon/don_no.py` | Đinh, Bóng điều khiển, Phi tiêu: `xet` (được không, địch kịp không) → `mo` → `nhip` (bước kế, đã ăn / xịt vì sao) |
 | `mon/dat_san.py`, `mon/bam.py` | Keo, Bẫy chuột, Vỏ chuối, Bóng tàng hình, Lò xo; đường bấm (ô số / Ctrl / bảng V) |
 | `mon/tinh_the.py` | Bộ nhớ thô → `TinhThe`, dùng chung cho lúc chơi thật và phát lại |
@@ -86,3 +86,20 @@ Kiểm: `kiem_noi.py` (bàn dựng tay + phát lại mọi bom thường của m
 - **ĐÃ XONG LÕI (19/12 12:30):** `vong.tim(tt)` = vòng cho gốc đang nằm; `vong.tim(tt, goc=[(ô, giờ bấm)])` = thử gốc mới, rỗng thì đừng thả gốc đó; `vong.cham(tt, v)` = {địch: xác suất}; `vong.gan_dich(tt)`
   = ô địch hay trú quanh gốc. Cách dùng trong não: đứng ở ô chờ SẠCH (`v.cho`), chỉ vào khi tới giờ; mỗi Space vẫn phải qua cửa an toàn của não. Tham số ở `thong_so_mon.json` mục `vong`. Kiểm: `kiem_vong.py`.
   Phát lại 2 trận HLM36: 83–85 % quả của mình có vòng khả thi, 72–77 % kéo được 2+ quả, tính p99 1,4 ms.
+
+## Chỗ 2 não còn trùng / chép nhau (rà 19/12/2026 ~12:50, so thân từng hàm)
+| Cái gì | Giống | Bản nào đúng hơn | Đưa vào | Ai nối |
+|---|---|---|---|---|
+| Bấm món + bảng V | chép | **XONG**: `mon/bang_v.py` + `mon/bam.py`, 2 bản chép đã xoá | – | – |
+| `dich_pro.py` / `tinh_don.py` (cả lớp TinhDon) | 5 hàm 100 %, 2 hàm 94–99 %, `don` 87 % | Dây chuyền: bản BOSS (lặp tới khi ổn định; bản pro chạy 1 lượt, chuỗi ≥ 3 quả ra giờ sai). Xác suất: `mon/noi_bom.py` + `nen_mon.p_an / p_vao` | gộp vào `mon/noi_bom.py`, thêm `cum`, `danh_gia` (nổ sớm) | pro + boss |
+| `_giu_tam` (ở yên trong ô) | 98 % | Bản PRO (biết mình đá được bóng thì không ép vào bóng) | `mon/di_dung.py` | boss + pro |
+| Trượt làn `truot`, `diem_toi` | chỉ pro có | PRO (đo 14 trận: ép ngang, lệch xuống ≥ 2 px là trượt). Boss chưa biết luật này | `mon/di_dung.py` | boss |
+| Chống kẹt ranh ô (`boss_ket`) | chỉ boss có | BOSS (112007 đứng im 2,7 s). Pro chưa có | `mon/di_dung.py` | pro |
+| `kim_ngay` / `bam_kim` | 91 % | BOSS (biết pet không phải Thủy Long, bỏ nick cùng phe) | `mon/don_no.py` cạnh lớp Khien | pro |
+| Đường mình chạy ra: `_ra`, `_thoat_noi`, `_o_thoat` / `_loi_ra` | 58–71 % | chưa rõ, 4 bản 4 nghĩa hơi khác | phần 3 (chống bịt lối), nền là `nen_mon.ra_khoi` | làm phần 3 rồi nối |
+| Khiên, nghỉ giữa 2 lần bấm (`_bam`, `_bam_khien`) | 65 % | `mon/don_no.py` Khien (nhớ loại vừa hụt) | đã có | pro + boss |
+| Đinh, Bóng điều khiển, Keo / Bẫy | khác code, cùng việc | `mon/don_no.py`, `mon/dat_san.py` | đã có | pro + boss |
+| Phi tiêu | khác code | boss đã gọi `mon/don_no.py` PhiTieu; pro còn bản riêng | đã có | pro |
+| `duyet_dinh`, `duyet_no`, `_san`, `_lich`, `du_bao_goc` (cửa an toàn) | 57–72 % | chưa so được; là cửa SỐNG CÒN nên gộp sau cùng, từng hàm một | chưa | – |
+| Mổ trận: `dem_noi.py`, `mo_tran.py` / `mo_bom.py`, `mo_don.py`, `bang_ab.py` | khác thước | `mon/do_mon.py` (dựng lại tia thật) | phần 4 | – |
+

@@ -3,7 +3,7 @@
     dt = DocTinhThe(phe={"MxD", "xyztt"}, loai="boss")        # "may_cuc_kho" | "nguoi"
     tt = dt.nhip(now, luoi, nguoi, bong, tia, bay, tui, suat=..., xa_minh=..., het_khien=..., h=...)
 nguoi = list dict của bộ ghi; bong = {id: (c, r)}; pw = {id: tầm}; tia = {(c, r): giây còn}; bay = {(c, r): tên}. Địch lấy x2, y2 (vị trí mới của server), mình lấy x, y (SO_DO mục 2)."""
-from chung import COT_ as COT, Dich, TS, TinhThe
+from nen_mon import COT_ as COT, Dich, TS, TinhThe
 
 
 HUONG = {"Right": 0, "Left": 1, "Down": 2, "Up": 3}                   # trường "huong" + cờ "di" của bộ nhớ: khỏi phải suy từ toạ độ

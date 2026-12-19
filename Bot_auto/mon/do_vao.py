@@ -5,7 +5,7 @@ Mỗi lượt: {cach: số bước tới ô có tia gần nhất, vao: bước k
 mat: đang QUAY MẶT vào ô có tia kề bên, kể cả khi đứng yên, khac: bị nhốt trong lúc đó vì nguồn khác (= nền), buoc_vao: có đặt chân vào ô cháy không, loại}"""
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from chung import BEN, TS, VEC, canh
+from nen_mon import BEN, TS, VEC, canh
 from do_mon import PHE, nap
 from tinh_the import DocTinhThe, HUONG
 

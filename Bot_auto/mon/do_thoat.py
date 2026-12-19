@@ -3,7 +3,7 @@
     python do_thoat.py --ra FILE.json BAN_GHI ...     # mỗi lượt: [q, t_ra | null, theo_doi, loại, trận]; q = giờ chạy ngắn nhất để ra (chưa tính phản xạ)"""
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from chung import Kip, MAI, TS, canh, kip
+from nen_mon import Kip, MAI, TS, canh, kip
 from do_mon import PHE, nap
 from tinh_the import DocTinhThe
 
