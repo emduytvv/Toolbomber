@@ -1,10 +1,11 @@
 # Bot_auto · Đang ở đâu (đọc file này TRƯỚC khi làm tiếp)
 
-Cập nhật: **19/12/2026 16:05**, viết để AGENT KHÁC / phiên khác làm tiếp được mà không cần trí nhớ cũ. File này chỉ giữ TRẠNG THÁI HIỆN TẠI; xong việc thì sửa lại, chuyện cũ chuyển sang [NHAT_KY.md](NHAT_KY.md).
+Cập nhật: **19/12/2026 22:05**, viết để AGENT KHÁC / phiên khác làm tiếp được mà không cần trí nhớ cũ. File này chỉ giữ TRẠNG THÁI HIỆN TẠI; xong việc thì sửa lại, chuyện cũ chuyển sang [NHAT_KY.md](NHAT_KY.md).
 Luật người dùng chốt: [CHOT.md](CHOT.md) (mục 2 cách làm + review; mục 8 món, ô đồ; mục 11 hai não, nối sát). `scratchpad` = `/private/tmp/claude-501/s/756992140192/scratchpad`.
 
 ## BÀN GIAO · đọc mục này là làm tiếp được
-**Trạng thái:** 15:56 người dùng cho tạm dừng cả 3 agent vì Fable tốn usage. Không trận nào đang chạy, 3 nick còn mở game. Code trên đĩa = git HEAD, bộ kiểm `kiem_pro --ban-tay`, `kiem_mon`, `kiem_vong`, `kiem_loi` đều đúng lúc 16:00.
+**Trạng thái 22:05: ĐANG CHẠY CẢ 5.** 3 agent Opus high mở 22:02 (đứt thì SendMessage theo mã, KHÔNG mở mới): não boss `ae52e09bfea5379ac`, HLM36 `a46e822ba82aa9654`, phần chung `a25708d8128877d3e`. Codex video 1 luồng từ 22:00 (mục 4).
+Cày vàng BLUEE + xyztt: `san_boss/cay_vang.sh` (não `1ceffab7`, chạy rời; log `san_boss/ban_ghi/cay_vang.log`; dừng êm: `touch san_boss/DUNG`). Agent boss cần 2 nick này để kiểm thì tự dừng rồi bật lại.
 **CHƯA bản sửa nào từ 15:10 về sau được đánh trận thật.**
 
 **Người dùng đang muốn:**
@@ -12,7 +13,7 @@ Luật người dùng chốt: [CHOT.md](CHOT.md) (mục 2 cách làm + review; m
 2. Codex phân tích xong video pro → Claude tổng hợp → **hỏi người dùng dạng option kèm lời khuyên** → duyệt rồi mới đưa vào não.
 3. HLM36: **nối bom CỰC SÁT** (nhắc 3 lần) và **Đinh không ăn dame vào mình**.
 
-**TỐI NAY (người dùng chốt ~16:10): làm tiếp 3 việc trên 3 AGENT, mỗi agent 1 việc; Codex làm tiếp video.** Chỉ bắt đầu khi người dùng nhắn cho chạy.
+**TỐI NAY (người dùng chốt ~16:10): làm tiếp 3 việc trên 3 AGENT, mỗi agent 1 việc; Codex làm tiếp video.** Người dùng cho chạy 22:00.
 1. **Mở 3 agent MỚI bằng `model: "opus"`, `effort: "high"`** (người dùng đổi ~16:15, Fable tốn quá). KHÔNG gọi dậy 3 agent Fable cũ: gọi dậy thì vẫn chạy bằng Fable.
    | Việc | Đọc | Agent Fable cũ (chỉ để tra bản ghi khi cần) |
    |---|---|---|
@@ -45,10 +46,10 @@ Luật người dùng chốt: [CHOT.md](CHOT.md) (mục 2 cách làm + review; m
 - Gắn vào não: bảng "Còn lại sau lượt 19/12" trong [mon_chung.md](tai_lieu/thiet_ke/mon_chung.md) (riêng `noi_vong` bên pro đã gắn). Gộp cửa an toàn: đề xuất đã viết ở đó, **CHƯA duyệt**, chỉ làm khi 2 não đứng yên.
 - Đọc thêm: [ban_giao/phan_chung.md](tai_lieu/ban_giao/phan_chung.md).
 
-### 4. Codex: video pro · 28 / 38 trận đủ; nhóm 27 30 42 13 43 dở · HẾT USAGE 17:17 (mở lại ~19:25), ĐỢI người dùng đổi tài khoản
-- **3 trận / lượt, 1 luồng** (người dùng 17:05). KHÔNG có luồng nào đang chạy. Có Codex lại thì chạy 1 lệnh này (nhóm đã đủ tự bỏ qua, nhóm dở làm nốt); kiểm `pgrep -fl codex_nhom` trước:
+### 4. Codex: video pro · 33 / 38 trận đã viết (28 trận thuộc nhóm đủ; nhóm 27 30 42 13 43 thiếu bảng cuối)
+- **3 trận / lượt, 1 luồng** (người dùng 17:05). Đang chạy từ 22:00. Đứt thì kiểm `pgrep -fl codex_nhom` rồi chạy lại lệnh này (nhóm đã đủ tự bỏ qua, nhóm dở làm nốt):
   `cd tai_lieu/video_pro2`
-  `python3 ../../do_dac/chay_roi.py /tmp/codex_roi.log bash ./codex_nhom.sh "35 03 05 22 19" "27 30 42 13 43" "04 29 39" "21 40"`
+  `python3 ../../do_dac/chay_roi.py /tmp/codex_roi.log bash ./codex_nhom.sh "27 30 42 13 43" "04 29 39" "21 40"`
 - Chạy lại cùng lệnh là LÀM TIẾP: nhóm có `<!-- DU -->` thì bỏ qua, nhóm dở giữ các trận đã ghi. Log `scratchpad/codex_video.log`; báo cáo `tai_lieu/phan_tich/video/`. Dừng êm: tạo `tai_lieu/video_pro2/DUNG_VIDEO`.
 - Hết usage nữa: báo người dùng rồi ĐỢI họ đổi tài khoản, Claude không làm thay. Việc ít ảnh (review bản ghi) bị đứt: `codex exec resume … <id> -`.
 - Đủ 38 trận → tổng hợp cùng `VIDEO_PRO.md` cũ → hỏi người dùng dạng option.
