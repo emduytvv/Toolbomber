@@ -26,16 +26,13 @@ Cày vàng BLUEE + xyztt: `san_boss/cay_vang.sh` (não `1ceffab7`, chạy rời;
 
 **NGƯỜI DÙNG 23:30: não boss làm nốt việc đang dở (lượt Codex review lô 10) rồi TẠM DỪNG; dồn sức vào não chuyên nghiệp HLM36.** Cày vàng vẫn chạy.
 
-**CODEX HẾT USAGE 23:38 (mở lại 3:01 sáng 20/12 hoặc khi người dùng đổi tài khoản).** Hai bài soi dở, NỐI TIẾP, không làm lại; chạy HLM36 trước:
-- HLM36 lô 4: `codex exec resume -m gpt-6.3-astra -c model_reasoning_effort="high" --skip-git-repo-check 01a28f28-aadc-7292-95df-abef21ac4cb4 -` (báo cáo mới có phần mở đầu; dữ liệu đã tính ở `scratchpad/rvp4/`; đề `scratchpad/de_rv_pro4.txt`).
-- Boss lô 10: cùng lệnh, id `01a28f20-c61a-70c1-b97c-c9b1b2af3b7d` (báo cáo đã có 69 dòng; đề `scratchpad/de_review_boss10.txt`).
-Đã hẹn tự nối lúc 03:02 (`scratchpad/hen3h.sh`).
 **CÀY VÀNG 3 NICK, ĐANG CHẠY từ 02:46 20/12:** MxD (26282) đánh, HLM39 = `.xHL` (43297) + MaiNgx = `.Marcelina` (43484) phụ: né, boss gục thì bấm Sâm, lấy rương, nhặt hết túi đỏ rồi vàng lẻ. Người dùng chốt: đứng ngẫu nhiên 5–10 s ở trận thường, 3 màu đội khác nhau, ở phòng chờ quá 3 s thì khoá ô trống, KHÔNG mua đồ cho 2 nick phụ. Đích: hết trận không còn túi đỏ (8/8 trận đạt). Lệnh, thay nick: [THEM_NICK.md](san_boss/THEM_NICK.md); log `san_boss/ban_ghi/cay_vang.log`. xyztt, HLM36 đã tắt game.
 
 ### 1. Não boss · mã agent `ae52e09bfea5379ac` (đã báo xong 23:15, gọi lại bằng SendMessage)
 - `48d21383` đánh thật 10 trận (224304 → 225304): Dark Hero 6/6, trung bình 47 s (bản cũ 93/115, 73 s); Super Fighter 4/4. Mình dính 2, không gục. Mẫu ít.
 - `09019810` = `nao_boss_moi/` hiện tại, sửa lỗi sau 10 trận, CHƯA đánh. Cả 2 đóng băng ở `san_boss/ban_ghi/dong_bang_<mã>/moi_<mã>`.
-- **Đang chờ Codex review** (`tai_lieu/phan_tich/20261219_boss_lo10.md`, log `scratchpad/rv10.log`), gồm câu "nối sát < 0,5 s có kém 0,5–1,0 s không" (2/44 so với 18/76). Review xong: chuyển lỗi cho agent → đánh thử → đạt thì đổi não mặc định trong `san_boss/tim_boss.py` (agent phần chung nói bản mới không mất Space: 0/232).
+- **Codex review XONG** ([20261219_boss_lo10.md](tai_lieu/phan_tich/20261219_boss_lo10.md)): CHƯA cho `09019810` đánh. Khi làm tiếp: sửa Đinh gửi lặp / sai ô lúc mất gói, Phi tiêu đổi hướng sau duyệt (cả đồng đội), Super Fighter tự kích chiêu khi hết đồ; siết lại bài kiểm bị nới (kiem_boss.py:224). Nối < 0,5 s: chưa đủ căn cứ để bỏ, lỗi chính là chọn sai ô.
+- **TẠM DỪNG theo người dùng 23:30**, cày vàng vẫn dùng `1ceffab7`.
 - `bang_ab.py`, `bang_lo.py` chỉ nhận bom `Bomb271`, MxD giờ là `Bomb648`: cột phủ / hở sai, cần sửa.
 
 ### 2. HLM36 · ƯU TIÊN SỐ 1 · mã agent `a46e822ba82aa9654` (gọi lại bằng SendMessage)
