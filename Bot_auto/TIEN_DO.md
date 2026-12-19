@@ -24,6 +24,8 @@ Cày vàng BLUEE + xyztt: `san_boss/cay_vang.sh` (não `1ceffab7`, chạy rời;
 3. **Codex: cũng là làm tiếp, không làm lại.** Xem mục 4. Trước khi chạy tay phải xem `pgrep -fl codex_nhom` để khỏi chạy trùng.
 4. Usage sắp cạn thì dừng bớt theo thứ tự: phần chung trước, rồi HLM36; não boss gần xong nhất nên giữ lại sau cùng. Dừng là ghi chỗ dở vào đây.
 
+**NGƯỜI DÙNG 23:30: não boss làm nốt việc đang dở (lượt Codex review lô 10) rồi TẠM DỪNG; dồn sức vào não chuyên nghiệp HLM36.** Cày vàng vẫn chạy.
+
 ### 1. Não boss · mã agent `ae52e09bfea5379ac` (đã báo xong 23:15, gọi lại bằng SendMessage)
 - `48d21383` đánh thật 10 trận (224304 → 225304): Dark Hero 6/6, trung bình 47 s (bản cũ 93/115, 73 s); Super Fighter 4/4. Mình dính 2, không gục. Mẫu ít.
 - `09019810` = `nao_boss_moi/` hiện tại, sửa lỗi sau 10 trận, CHƯA đánh. Cả 2 đóng băng ở `san_boss/ban_ghi/dong_bang_<mã>/moi_<mã>`.
@@ -45,7 +47,7 @@ Cày vàng BLUEE + xyztt: `san_boss/cay_vang.sh` (não `1ceffab7`, chạy rời;
 - Đọc thêm: [ban_giao/phan_chung.md](tai_lieu/ban_giao/phan_chung.md).
 
 ### 4. Video pro · XONG 38 / 38 (22:57)
-- Tổng hợp đầy đủ: [TONG_HOP_38.md](tai_lieu/phan_tich/video/TONG_HOP_38.md) (mục 9 = bảng 28 chiêu), bản rút [VIDEO_PRO2.md](tai_lieu/VIDEO_PRO2.md). Đang chờ người dùng duyệt chiêu MỚI; đừng hỏi lại điều đã chốt. CHƯA duyệt thì chưa đưa vào não. Codex rảnh, dành để review lô.
+- Tổng hợp đầy đủ: [TONG_HOP_38.md](tai_lieu/phan_tich/video/TONG_HOP_38.md) (mục 9 = bảng 28 chiêu), bản rút [VIDEO_PRO2.md](tai_lieu/VIDEO_PRO2.md). Slide 23 trang có ảnh (14 câu, đáp án A / B / C): https://claude.ai/artifact/CGySPJaC948RFiZJKZNTco (nguồn `scratchpad/slide/dung.py`). Người dùng muốn xem slide, thảo luận xong RỒI mới hỏi option. Đừng hỏi lại điều đã chốt. CHƯA duyệt thì chưa đưa vào não. Codex rảnh, dành để review lô.
 
 ### Luật chạy chung
 - Việc lâu (Codex, đánh trận) mở bằng `do_dac/chay_roi.py LOG lenh…` để không chết theo phiên. 2 agent không sửa chung 1 file: `nao_boss_moi/` của boss; `nao_pro/`, `mon/vong.py`, `mon/don_no.py` của HLM36; phần `mon/` còn lại + `san_boss/` của phần chung.
