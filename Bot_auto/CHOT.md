@@ -106,8 +106,17 @@ ngoặc), chỉ giữ TƯ DUY + LUẬT GAME, bỏ phần riêng của bot nhìn 
   - Đếm số lần pet đã cứu trong trận (còn 2 / 1 / 0) và tính vào độ liều.
   - Superman bật = 12 s mạnh nhất: lao vào đánh, đừng né suông; tìm đường / tầm bóng dùng chỉ số mới.
   - Pet chỉ là lưới đỡ (40 % không cứu): không cố ý dính vì trông vào pet.
+- **SĂN BOSS TỪ NAY DÙNG PET HÚT VÀNG** (người dùng 19/12/2026 ~10:02, tự đổi cho nick săn boss): pet hút vàng XUNG QUANH nên nhặt nhanh. → Não săn boss KHÔNG còn
+  trông vào pet Thủy Long cứu / Superman (2 dòng trên chỉ còn áp cho HLM36); đường nhặt vàng tính theo tầm hút, không cần đạp từng ô.
 - **Săn boss: được dùng HẾT, tuỳ bot** (Sâm, Khiên, Kim, Đinh, Keo, Bẫy, hẹn giờ…) (52). Đồ rẻ: chọn cách nhanh nhất.
 - **KIM PLUS KHÔNG DÙNG ĐƯỢC trong trận: bỏ qua hẳn món này** (người dùng 19/12/2026). Thoát nhốt chỉ tính Kim thường.
+- **ĐỒ MANG CỦA HLM36 (người dùng 19/12/2026 ~10:00):** ô **1–6 là chỗ của món QUAN TRỌNG** (bấm gấp trong lúc đánh); **Radar, Khoan để ở bảng V**. Lò xo (bật nhảy)
+  và Khiên Plus quan trọng, PHẢI mang.
+  - **Chủ động dùng HẾT mọi món có hiệu quả**: thêm Bóng tàng hình, Keo ("màng nhện", trước bảo không dùng với người, NAY DÙNG; Claude hiểu màng nhện = Keo dính), Bẫy chuột.
+  - **Bỏ món vô dụng:** Bình oxy (pet cứu hay không là tính ngay lúc bị nhốt, nằm lâu thêm không ích gì), Thuốc (thuật toán phải không bao giờ nhặt trúng đồ xấu).
+  - **Bẫy chuột: phải có 2 THÙNG ĐỐI DIỆN NHAU mới đặt được** (người dùng; Claude còn phải đo lại điều kiện đúng).
+  - **Lò xo:** (1) thoát khi bị bịt hết lối, (2) đặt bom rồi nhảy qua chính quả đó để đổi bên.
+  - **Khiên (Plus + thường): không chia cứng.** Dùng khi HẾT ĐƯỜNG hoặc khi CHỦ ĐỘNG lao vào dame.
 
 ## 9. Thiết kế não: NGƯỜI DÙNG DUYỆT (18/12/2026 tối)
 Bản duyệt: [tai_lieu/thiet_ke/nao_tong_hop.md](tai_lieu/thiet_ke/nao_tong_hop.md). Trả lời 1A 2A 3A 5A:

@@ -150,3 +150,17 @@ Code: `nao_pro/`. Mổ lại: `python nao_pro/mo_tran.py do_dac/ban_ghi/20261219
 ## Người dùng xem và nhắc (19/12/2026 ~09:45)
 "Không thấy nối bom và dùng item". → Gộp bước 1–3: **nối bom là đòn có kế hoạch** (thả gốc là đã tính lượt quay lại nối), **dùng Bóng điều khiển / Phi tiêu / Đinh + Khiên ngay**
 khi tập với máy. Đích mỗi trận: ≥ 10 đòn nối, ≥ 6 món tấn công.
+
+## Đồ mang + cách dùng (19/12/2026 ~10:00; luật người dùng: CHOT.md mục 8)
+| Ô | Món | Ô | Món |
+|---|---|---|---|
+| 1 | Lò xo | 5 | Bóng điều khiển |
+| 2 | Khiên Plus | 6 | Đinh |
+| 3 | Khiên | 7 | Phi tiêu |
+| 4 | Kim | 8 | Sâm (bấm ngay giây 0, khỏi mở V thêm 1 lần) |
+
+Bảng V: Radar, Khoan, Keo, Bẫy chuột, Bóng tàng hình, Vỏ chuối, Khiên đội, Kính soi, Khiên tự động + đôi (tự bật). Không mang: Bình oxy, Thuốc, Kim Plus.
+- **Ý Claude, CHƯA ĐO: ô Ctrl = phím thứ 9.** Mở V 1 lần chọn Khoan (Enter: chọn, không dùng) → Ctrl 3 cái; rồi chọn Radar → mỗi 30 s Ctrl 1 cái, khỏi mở lại V. Món đang ở ô Ctrl đọc ở
+  0x7b5804 (số thứ tự trong bảng 39 tên) nên không cần nhìn ảnh. Cần đo: chọn được trong lúc đếm ngược không, Ctrl ăn sau bao lâu, vừa đi vừa Ctrl được không, mở V → chọn mất bao lâu.
+- Mở V phải đứng yên (~0,9–1 s, đo cũ): chỉ mở khi ô đang đứng sạch đủ lâu, nguy thì đóng ngay.
+- Sai lầm cũ: 06:50 Claude đẩy Khiên Plus ra ô góc nhường Khoan, mà não chỉ dùng món ở phím số → cả buổi không dùng cái Khiên Plus nào.
