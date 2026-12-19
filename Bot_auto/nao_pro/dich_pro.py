@@ -4,6 +4,7 @@
     d = td.don(i, t, suc) -> Don | None                                  # Don.p = tổng xác suất trúng, .w = báo trước (s), .kieu, .goc, .nham
 Giờ nổ ở đây là giờ TRUNG VỊ (để nhắm); an toàn của mình do cua_pro.py lo bằng giờ xấu nhất.
 """
+from bisect import bisect
 from math import exp
 from typing import NamedTuple
 from duong import BEN, VEC, N, cs, o_cua, phu_nho, tam_px
@@ -18,11 +19,11 @@ class Don(NamedTuple):
 class TinhDon:
     def __init__(self, tsp): self.ts = tsp; self.bong = []; self.dich = []
 
-    def moi_nhip(self, ban, tam, san, now, dich, la_minh):
+    def moi_nhip(self, ban, tam, san, now, dich, la_minh, dac_biet=None):
         ts = self.ts; self.san, self.now, self.dich, self.luoi = san, now, dich, ban.luoi; ds = []
         for b in ban.bong.values():
             if b.mat: continue
-            z = tam.tam_cua(b.id); r = (z.tam_uoc or z.tam_ne) if z else 2; i = cs(b.o); ds.append([b.id, i, phu_nho(ban.luoi, i, min(r, 14))[0], max(b.t_dau + ts["no"], now + 0.02), b.id in la_minh])
+            z = tam.tam_cua(b.id); r = (z.tam_uoc or z.tam_ne) if z else 2; i = cs(b.o); ds.append([b.id, i, phu_nho(ban.luoi, i, min(r, 14))[0], max(b.t_dau + ts["no"], now + 0.02) if not dac_biet or b.id not in dac_biet else max(dac_biet[b.id], now + 0.02), b.id in la_minh])
         ds.sort(key=lambda z: z[3])
         for a in ds:                                                        # dây chuyền đang có sẵn
             for b in ds:
@@ -33,7 +34,7 @@ class TinhDon:
         """số cụm lệch giờ (cách nhau > `cach` s) đang nằm; minh: chỉ bóng mình"""
         n = 0; cu = -9.0
         for b in sorted(self.bong, key=lambda z: z[3]):
-            if (b[4] or not minh) and b[3] - cu > cach: n += 1; cu = b[3]
+            if (b[4] or not minh) and b[3] < self.now + 10 and b[3] - cu > cach: n += 1; cu = b[3]
         return n
 
     def no_luc(self, i, t, suc):
@@ -49,6 +50,33 @@ class TinhDon:
             for b in self.bong:
                 if b[0] not in vung and b[3] > no and b[1] in p: vung[b[0]] = b[2]; som += 1; hang.append(b[2])
         return no, goc, vung, som
+
+    lan_can = {}
+    def vung_no(self, cac_o, t, suc):
+        """các ô `cac_o` nổ NGAY lúc t (ô đang có bóng thì bóng đó, ô trống thì quả mới tầm suc), kéo theo chuỗi -> (tập ô có tia, [id bóng nổ theo])"""
+        vung = set(); hang = []; theo = []; thay = set()
+        for o in cac_o:
+            b = next((b for b in self.bong if b[1] == o), None)
+            if b is None: hang.append(phu_nho(self.luoi, o, suc)[0])
+            else: hang.append(b[2]); thay.add(b[0]); theo.append(b[0])
+        while hang:
+            p = hang.pop(); vung |= p
+            for b in self.bong:
+                if b[0] not in thay and b[3] > t and b[1] in p: thay.add(b[0]); theo.append(b[0]); hang.append(b[2])
+        return vung, theo
+
+    def danh_gia(self, cac_o, t, w, suc=2):
+        """nổ sớm lúc t, địch chỉ thấy trước w giây -> (p tổng xác suất không kịp ra, V mức phủ vùng địch, [id địch], [id bóng nổ theo], vùng)"""
+        ts = self.ts; vung, theo = self.vung_no(cac_o, t, suc); p = 0.0; nham = []; cam = set()
+        for b in self.bong:
+            if b[0] not in theo and b[3] < t + 0.4: cam |= b[2]
+        for d in self.dich:
+            if d["mien"] > t - 0.05: continue
+            x, y = self.cho_dich(d, t - w - self.now); q = self.gio_thoat(x, y, d["v"], -1, vung, cam) if o_cua(x, y) in vung else 0.0
+            if q <= 0: continue
+            z = self.kep(q, w)
+            if z > 0.1: p += z; nham.append((round(z, 2), d["id"]))
+        nham.sort(reverse=True); return p, sum(self.lan_can.get(j, 0.0) for j in vung if j not in cam), [k for _, k in nham], theo, vung
 
     def cho_dich(self, d, dt):
         """đoán chỗ địch sau dt giây: đi tiếp hướng đang đi tới khi gặp vật cản"""
@@ -78,6 +106,13 @@ class TinhDon:
             lop = moi
         return 9.0
 
+    def kep(self, q, w):
+        """xác suất địch CÒN trong vùng khi nổ: q = giờ nó cần để ra (gio_thoat), w = báo trước. Bảng ĐO từ 2.681 lượt máy Cực khó (14 trận 19/12), nội suy theo cả 2 chiều"""
+        b = self.ts["kep"]; Q, W = b["q"], b["w"]; q = min(max(q, Q[0]), Q[-1]); w = max(w, W[0])
+        if w > W[-1]: return 0.5 * b["p"][-1][-1] if q >= Q[-1] else 0.0                       # đủ giờ mà còn lối: chỉ là lùa
+        i = min(bisect(Q, q) - 1, len(Q) - 2); j = min(bisect(W, w) - 1, len(W) - 2); u = (q - Q[i]) / (Q[i + 1] - Q[i]); v = (w - W[j]) / (W[j + 1] - W[j]); P = b["p"]
+        return (P[i][j] * (1 - v) + P[i][j + 1] * v) * (1 - u) + (P[i + 1][j] * (1 - v) + P[i + 1][j + 1] * v) * u
+
     def don(self, i, t, suc, truoc=None):
         """quả ở ô i thả lúc t -> Don (p gồm mọi địch) hoặc None nếu không đáng xét"""
         if i in self.o_bong: return None
@@ -95,8 +130,7 @@ class TinhDon:
             cu = self.gio_thoat(x, y, d["v"], -1, vung - moi | set(), cam)      # không có quả này thì nó cũng kẹt: không phải công của đòn
             if cu >= q: continue
             if w > 1.6 and q < 9.0: continue                               # nằm đủ giờ mà còn lối: chỉ là lùa
-            p = min(ts["p_toi_da"], max(0.0, (q - (w - ts["phan_xa"])) / ts["mem"] + 0.5)) * kem
-            if w > 1.6: p *= 0.5; het_loi = True
+            p = self.kep(q, w) * kem; het_loi = het_loi or w > 1.6
             if p > 0.05: tong += p; nham.append((round(p, 2), d["id"]))
         if not nham: return None
         nham.sort(reverse=True); dich_goc = any(not g[4] for g in goc)

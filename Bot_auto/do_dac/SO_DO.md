@@ -152,6 +152,33 @@ Công thức dựng xong ở trận thứ 5; 3 trận sau là kiểm độc lậ
   khiên tự động **đôi** (cautoshield) không đỡ lần nào, khớp CHOT.md.
 - Nhịp đọc: 1 kết nối giữ suốt, gộp lệnh: ~0,06 ms / lần ngoài trận; trong trận mẫu ghi cách nhau 8,3 ms (theo khung hình).
 
+## H. Bảng V, ô Ctrl, Lò xo, bẫy (19/12/2026 10:03–10:06, HLM36, 3 trận 1 máy Rất dễ, `do_dac/do_bang_v.py`)
+- **Bảng V: con trỏ LUÔN bắt đầu ở ô X giữa (2,2)**, 3 / 3 lần mở; bảng xếp đúng như màn túi. Tới món bằng số bước cố định: Khoan ←← ↑↑, Radar ← ↑, Khiên đội ←← ↑, Keo → ↑↑, Bẫy chuột →→ ↑↑,
+  Bóng tàng hình → ↑, Vỏ chuối →→ ↑, Kính soi ← ↓ (theo bộ xếp 10:02; tính từ `o_do`: ô góc k của màn túi = cột / hàng cùng chỗ trên bảng).
+- **V → mũi tên → Ctrl = chọn + DÙNG luôn, bảng tự đóng.** Cả chuỗi 0,21–0,36 s (V 40 ms, chờ 30, mỗi mũi tên 20–25 + nghỉ 15–20, Ctrl 40 ms), 8 / 8 lần trúng món. Món ăn ~0,05–0,08 s sau Ctrl.
+- **Đừng dùng Enter:** bảng chưa mở mà bấm Enter là MỞ Ô CHAT, phím sau gõ vào chat. Lúc đếm ngược V không mở được bảng (bấm 1 lần).
+- **Ô Ctrl = số thứ HAI ở 0x7b5804** (chỉ số bảng 39 tên); −1 thì Ctrl dùng số thứ nhất. Nó đổi theo **món vừa dùng gần nhất (kể cả bằng phím số)** và **món vừa NHẶT**.
+  → Trước khi bấm Ctrl phải đọc lại; khác món mình muốn thì đi đường bảng V.
+- Ctrl khi đang giữ phím hướng: ăn (1 lần). Bấm Ctrl lần nữa với cùng món: ăn sau ≤ 0,056 s (3 lần).
+- **Lò xo** (`spring`, phím số): bấm → bắt đầu ~0,06 s; bay **0,33 s** (người +0x88 đếm ngược từ 0,33, +0x8c = 0,33); đi đúng **2 ô: nhảy qua 1 ô vật cản** rồi đáp tâm ô sau nó. Đã nhảy qua bóng (1) và qua thùng
+  (1), mỗi lần tốn 1 cái. Ô đáp phải trống (chưa thử ô đáp bị chặn). Vị trí server (x2, y2) chạy đều, hình vẽ đuổi theo chậm ~0,2 s.
+  **Đang bay thì TIA KHÔNG CHẠM** (3 / 3, 10:10): bóng nổ ngay dưới lúc mới bay được 0,04–0,14 s mà không dính; chỉ dính 0,01–0,08 s SAU khi đáp vì ô đáp còn tia. → Nhảy ngang tia được, ô đáp phải sạch.
+- **Khiên Plus** ở Đấu trường dùng được: ăn sau ~0,09 s, 2,97 s; đứng trên ô bóng mình nổ mà không sao (1 lần). Mỗi trận: Khiên Plus 3, Khiên 2, Khiên đội 1 (4,87 s).
+- **Bẫy chuột** (`trap`, trong vector bẫy tên `net`): ô kẹp giữa 2 thùng trên / dưới thì đặt được, ô không kẹp thì không (1 / 1, không mất món). Khớp lời người dùng.
+- Keo (`glue`) đặt được ở ô trống. Vỏ chuối không đặt được ở ô đang có keo (1 lần). Bóng tàng hình tên `hbomb`.
+
+## I. Phi tiêu, Bóng điều khiển, máy rời vùng nổ (19/12/2026, HLM36, trận thật)
+- **Phi tiêu:** bấm → bom nổ 0,16 s (cách 2 ô), 0,37 s (cách 7 ô) → ước ~0,08 s + 0,042 s / ô (2 điểm, chưa chắc); kéo nổ theo cả chuỗi (1 lần, 3 quả). 1 lần ném cách 1 ô mà bom không nổ.
+  Vector phi tiêu đang bay 0x7bd448 chưa bắt được mẫu nào.
+- **Bóng điều khiển:** bấm → hiện 0,06–0,08 s; Space → nổ 0,12–0,18 s; cả đòn 0,25–0,34 s (4 đòn). 1 lần Space đầu không kích, bấm lại sau 0,36 s mới nổ.
+- **Máy Cực khó rời vùng nổ của bom mình sau khi bóng hiện:** p25 0,17 / **trung vị 0,23** / p75 0,33 / p90 0,53 s (2.718 lượt, 14 trận; đo theo ô của x2, y2). Còn trong vùng lúc nổ: báo trước < 0,5 s 9 / 46,
+  0,5–0,8 s 3 / 48, 0,8–2 s 17 / 179.
+
+## K. Đá bóng: lần đầu gặp (19/12/2026, trận 101333, giây 32–180, 32 cú)
+- **Quỷ đỏ (mã 13) cho ĐÁ ĐƯỢC BÓNG:** nhặt xong người +0xa4 (`kick`) = 1 tới hết trận (không chỉ tăng tốc). Khớp lời người dùng ở CHOT mục 7. Giày đá (mã 5) có thể giống, chưa đo.
+- Đi / ép phím vào quả bóng kề: bóng **lăn thẳng tới khi gặp vật cản / mép bàn** (dài nhất 11 ô), ~0,055 s / ô (0,024–0,09), giờ nổ KHÔNG đổi. Ô của bóng trong bộ nhớ đổi theo từng ô nó lăn qua.
+- Trận đó bot không biết mình đá được: ép vào bom để đứng yên là đá nó đi; 6 / 7 lần hết đường của trận nằm sau mốc này.
+
 ## Cách đo
 Bộ ghi đọc bộ nhớ liên tục, chỉ ghi phần đổi, kèm giờ mọi phím đã gửi. Động tác đo chạy ngẫu nhiên, né trước. Phân tích sau trên bản ghi:
 `phan_tich.py ban_ghi/*.jsonl.gz --muc di,re,day,dat,bong,tam,trung,nguong,soi`.

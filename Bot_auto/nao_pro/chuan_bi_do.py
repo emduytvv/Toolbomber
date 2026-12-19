@@ -2,7 +2,7 @@
 
     python chuan_bi_do.py PID thu                           mở bảng mua từng món, gõ 999, lưu ảnh bảng_<món>.png rồi HỦY (không mua)
     python chuan_bi_do.py PID mua MON --co N --vang V       mua đúng 1 lần; chặn nếu số đang có / vàng khác, hoặc bảng khác ảnh duyet_<món>.png (người xem rồi chép)
-    python chuan_bi_do.py PID xep                           món bị thay ra ô góc TRỐNG trước, rồi kéo món mới vào; kiểm từng cú kéo, lệch là dừng
+    python chuan_bi_do.py PID xep                           xếp bộ 19/12 ~10:00 từ bộ 06:50; kiểm từng cú kéo, lệch là dừng
 Ảnh ở $ANH_DO. Không bấm XÓA / TRANG BỊ, không trả Xu. Dựa trên do_dac/mua_radar.py, do_dac/xep_radar.py, treo/xep_do.py.
 """
 import os, sys, time
@@ -16,8 +16,6 @@ md.MAU_MON = {k: v for k, v in md.MAU_MON.items() if v[0] is not None and v[1] i
 ANH = os.environ.get("ANH_DO", "/tmp/do_hlm36"); os.makedirs(ANH, exist_ok=True)
 VUNG_BANG = (slice(282, 386), slice(290, 476)); CHO_MUA = ("radar", "khoan"); GIA = 25
 VI_TRI = list(range(1, 9)) + [("g", i) for i in range(16)]
-DICH = {2: "khoan", 5: "phi_tieu", 6: "bong_dieu_khien", 7: "dinh"}                                  # ô 1 Radar, 3 Khiên, 4 Kim, 8 Sâm đã đúng
-O_TUI_PHI_TIEU = (0, 5)                                                                             # trang 1 ô 6 (nhìn ảnh 06:47)
 
 
 class Shop1(md.Shop):
@@ -62,42 +60,31 @@ def khac(a, b): return [p for p in VI_TRI if float(np.abs(vung(a, p) - vung(b, p
 def anh(cs, ten): cs.bam(*xd.CHO_TRONG); time.sleep(0.5); a = cs.chup(); cv2.imwrite(f"{ANH}/{ten}.png", a); return a
 
 
+TUI_MOI = {"lo_xo": (3, 2), "keo": (1, 1), "bay_chuot": (3, 4), "tang_hinh": (1, 2), "vo_chuoi": (0, 1)}      # (trang, ô) trong túi, nhìn ảnh 19/12 10:1x; trước khi kéo so ô túi với ảnh đã xem
+
+
 def xep(pid):
+    """Bộ người dùng chốt 19/12/2026 ~10:00 (CHOT.md mục 8): 1 Lò xo, 2 Khiên Plus, 3 Khiên, 4 Kim, 5 Bóng điều khiển, 6 Đinh, 7 Phi tiêu, 8 Sâm; Radar, Khoan, Keo... ra ô góc (bảng V)"""
     cmd = xd.M.cmd_file(pid)
     if os.path.exists(f"/tmp/sacnuoc_autoclick_{pid}"): xd.M.ONCE.add(cmd)
     cs = xd.cua_so.CuaSo(xd.M.find_wid(pid), cmd, xd.M.click, pid)
     if not xd.mo_bang(cs): xd.log("không mở được bảng Vật dụng"); return 1
-    a = anh(cs, "xep_truoc"); o = xd.doc_o(a); ok = True; xd.log("trước:", o)
-    muon = {1: "radar", 2: "khien_plus", 3: "khien", 5: "khien_tu_dong", 7: "khien_doi", 8: "nhan_sam"}
-    if any(o[k] != v for k, v in muon.items()) or not trong(a, 6) or trong(a, 4): xd.log("ô khác lúc đọc 06:47: dừng, không kéo"); ok = False
+    a = anh(cs, "xep_truoc"); o = xd.doc_o(a); ok = True; xd.log("trước:", o); tam = lambda p: (xd.toa_do(p)[0] + 15, xd.toa_do(p)[1] + 14)
+    if any(o[k] != v for k, v in {1: "radar", 2: "khoan", 3: "khien", 6: "bong_dieu_khien", 7: "dinh", 8: "nhan_sam"}.items()) or any(trong(a, k) for k in (4, 5, ("g", 0))) or not all(trong(a, ("g", k)) for k in (3, 4, 5, 6, 7)): xd.log("ô khác bộ cũ đã biết: dừng, không kéo"); ok = False
 
     def keo(ten, x1, y1, den, doi):
         """kéo từ điểm (x1, y1) vào ô `den`; `doi` = đúng các ô phải đổi"""
         nonlocal a, ok
         x2, y2 = xd.toa_do(den); cs.keo(x1, y1, x2 + 15, y2 + 14); time.sleep(0.6); b = anh(cs, "xep_" + ten.replace(" ", "_")); d = khac(a, b); dung = set(d) == set(doi) and not trong(b, den)
-        xd.log(f"kéo {ten} → {den}: ô đổi {d} {'đúng' if dung else 'KHÔNG như dự tính: dừng'}"); a = b; ok = ok and dung; return dung
-    tam = lambda p: (xd.toa_do(p)[0] + 15, xd.toa_do(p)[1] + 14)
-    if ok:
-        goc = [p for p in VI_TRI if not isinstance(p, int) and trong(a, p) and not xd.o_khoa(a, p)]; xd.log("ô góc trống:", goc)
-        for k in (2, 5, 7):                                                 # món cũ ra góc trống
-            g = goc.pop(0)
-            if not keo(f"mon cu o {k}", *tam(k), g, (k, g)) or not trong(a, k): ok = False; break
-    if ok:
-        for k, p in ((6, ("g", 13)), (7, ("g", 12))):                       # Bóng điều khiển, Đinh từ ô góc
-            if o[p] != DICH[k]: xd.log(f"ô góc {p} không phải {DICH[k]}"); ok = False; break
-            if not keo(DICH[k], *tam(p), k, (k, p)): break
-    if ok:
-        tt = xd.tim_trong_tui(cs, "khoan")
-        if tt is None: xd.log("không thấy Khoan trong túi"); ok = False
-        else: x, y = xd.O_TUI[tt[1]]; xd.log("Khoan ở túi", tt); keo("khoan", x + 33, y + 28, 2, (2,))
-    if ok:
-        b = xd.lat_trang(cs, *xd.TRANG_TUI[O_TUI_PHI_TIEU[0]]); cv2.imwrite(f"{ANH}/tui_phi_tieu.png", b); x, y = xd.O_TUI[O_TUI_PHI_TIEU[1]]
-        lech = float(np.abs(b[y + 4:y + 38, x + 8:x + 52].astype(int) - cv2.imread(f"{ANH}/mau_phi_tieu.png")).mean()); xd.log(f"ô túi Phi tiêu lệch ảnh đã xem {lech:.1f}")
-        if lech > 8: ok = False
-        else: keo("phi_tieu", x + 33, y + 28, 5, (5,))
-    b = anh(cs, "xep_sau"); xd.log("sau:", xd.doc_o(b))
-    for i, (x, y) in enumerate(xd.TRANG_TUI): cv2.imwrite(f"{ANH}/tui_sau_{i + 1}.png", xd.lat_trang(cs, x, y))
-    cs.bam(*xd.DONG_LAI); time.sleep(0.5); xd.log("KẾT QUẢ:", "được" if ok else "HỎNG"); return 0 if ok else 1
+        xd.log(f"kéo {ten} → {den}: ô đổi {d} {'đúng' if dung else 'KHÔNG như dự tính: dừng'}"); a = b; ok = ok and dung
+    for ten, tu, den, doi in (("Khiên Plus đổi chỗ Khoan", ("g", 0), 2, (2, ("g", 0))), ("Radar ra góc", 1, ("g", 3), (1, ("g", 3))), ("Bóng điều khiển đổi chỗ Phi tiêu", 6, 5, (5, 6)), ("Đinh đổi chỗ Phi tiêu", 7, 6, (6, 7))):
+        if ok: keo(ten, *tam(tu), den, doi)
+    for ten, den in (("lo_xo", 1), ("keo", ("g", 4)), ("bay_chuot", ("g", 5)), ("tang_hinh", ("g", 6)), ("vo_chuoi", ("g", 7))):
+        if not ok: break
+        tr, k = TUI_MOI[ten]; x, y = xd.O_TUI[k]; b = xd.lat_trang(cs, *xd.TRANG_TUI[tr]); m = cv2.imread(f"{ANH}/tui_{tr + 1}.png"); lech = float(np.abs(b[y + 18:y + 40, x + 8:x + 40].astype(int) - m[y + 18:y + 40, x + 8:x + 40]).mean()); xd.log(f"ô túi {ten} lệch ảnh đã xem {lech:.1f}")
+        if lech > 8: ok = False; break
+        keo(ten, x + 33, y + 28, den, (den,))
+    b = anh(cs, "xep_sau"); xd.log("sau:", xd.doc_o(b)); cs.bam(*xd.DONG_LAI); time.sleep(0.5); xd.log("KẾT QUẢ:", "được" if ok else "HỎNG"); return 0 if ok else 1
 
 
 if __name__ == "__main__":

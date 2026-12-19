@@ -1,13 +1,108 @@
-"""Cửa an toàn của não chuyên nghiệp = nao/cua.py + duyệt quả NỐI (biên đặt riêng, vẫn tính giờ nổ xấu nhất) + kiểm cụm bị kích sớm."""
+"""Cửa an toàn của não chuyên nghiệp = nao/cua.py + duyệt quả NỐI + MÓN (cách làm theo nao_boss/cua_boss.py, chép phần cần, không import):
+  - KHIÊN đã xác nhận trong bộ nhớ: tia tắt hẳn trước giờ hết khiên (trừ bien_khien) không tính là nguy.
+  - BÓNG ĐIỀU KHIỂN của mình không tự nổ: chỉ nguy khi bị lây hoặc đã / đang xét bấm kích (no_som).
+  - Ô CÓ ĐINH: bóng nào thả vào là nổ ngay.
+  - no_som = {id bóng: (sớm, muộn)}: quả sẽ nổ sớm vì mình kích / ném phi tiêu.
+"""
 import copy
-from cua import Cua
-from duong import phu_nho, gop
+import nguy
+from cua import Cua, BanThem, TamThem, bong_gia
+from duong import San, MAI, BEN, VEC, phu_nho, gop, o_cua, tam_px
+from kieu import Khoang, COT
+from tam import TamBong
+
+NGAY = 2.99                                                 # bóng giả định "đặt từ ngần này giây trước" = sắp nổ ngay
+
+
+class BanPro(BanThem):
+    def __init__(self, ban, them, now, xa, no_som): super().__init__(ban, them, now); self.xa, self.no_som = xa, no_som
+    def du_bao_goc(self, b, now):
+        if not b.mat:
+            e = self.no_som.get(b.id)
+            if e: return max(e[0], now), max(e[1], now + 0.02)
+            if b.id in self.xa: return now + 60.0, now + 60.0
+        return self.g.du_bao_goc(b, now)
 
 
 class CuaPro(Cua):
-    def __init__(self, so, ts, tsp, tt): super().__init__(so, ts, tt); self.tsp = tsp
+    def __init__(self, so, ts, tsp, tt): super().__init__(so, ts, tt); self.tsp = tsp; self.xoa_mon()
 
     san_thu = None; kq_thu = None
+    def xoa(self): super().xoa(); self.xoa_mon()
+    def xoa_mon(self): self.dinh = set(); self.xa = frozenset(); self.het_khien = 0.0; self.dang_no = {}; self.kich_space = False; self.dinh_ke = (); self.lan = {}; self.vet_bong = {}
+
+    def dat_mon(self, now, dinh, xa, dinh_ke=()):
+        """gọi TRƯỚC moi_nhip: trạng thái món đọc từ bộ nhớ"""
+        m = self.tt.minh; ms = m.get("khien_ms") or 0; self.now = now; self.kich_space = False
+        self.het_khien = now + ms / 1000 - self.tsp["bien_khien"] if m.get("khien") and ms > 0 else 0.0
+        self.cho = [c for c in self.cho if c[0] not in self.dinh or c[0] in dinh]      # Đinh vừa mất = quả trên đó đã nổ
+        self.dinh, self.xa, self.dinh_ke = dinh, xa, dinh_ke; self.dang_no = {i: e for i, e in self.dang_no.items() if now < e[1] + 0.15}
+
+    lay_mon = None
+    def moi_nhip(self, ban, tam, now):
+        self.ban, self.tam, self.now = ban, tam, now
+        if self.lay_mon: self.lay_mon(now)
+        self.lan = self._lan_bong() if ban.luoi else {}
+        return super().moi_nhip(ban, tam, now)
+
+    def _lan_bong(self):
+        """bóng đang LĂN (bị đá: 0,055 s / ô, lăn thẳng tới vật cản; SO_DO.md K): {id: ô sẽ dừng}"""
+        now = self.now; luoi = self.ban.luoi; o_b = {b.r * COT + b.c for b in self.ban.bong.values() if not b.mat}; ra = {}
+        for b in self.ban.bong.values():
+            if b.mat: self.vet_bong.pop(b.id, None); continue
+            i = b.r * COT + b.c; v = self.vet_bong.get(b.id)
+            if v is None or v[0] == i: self.vet_bong[b.id] = (i, now, v[2] if v and now - v[1] < 0.2 else None) if v is None else v; v = self.vet_bong[b.id]
+            else:
+                dc, dr = i % COT - v[0] % COT, i // COT - v[0] // COT; h = next((h for h, (a, e) in enumerate(VEC) if (a, e) == ((dc > 0) - (dc < 0), (dr > 0) - (dr < 0))), None); self.vet_bong[b.id] = v = (i, now, h)
+            if v[2] is not None and now - v[1] < 0.2:
+                k = i
+                while True:
+                    j = next((j for g, j in BEN[k] if g == v[2]), None)
+                    if j is None or luoi[j] != "0" or j in o_b: break
+                    k = j
+                if k != i: ra[b.id] = k
+        return ra
+
+    def _them_lan(self, lich):
+        """vùng nổ của bóng đang lăn tính thêm ở ô nó sẽ dừng"""
+        for id, k in self.lan.items():
+            d = lich.du_bao.get(id)
+            if d:
+                for q in phu_nho(self.ban.luoi, k, min(self.tam.tam_ne(id)[0], 14))[0]: lich.them((q % COT, q // COT), Khoang(d[0], d[1] + self.so.tia_song + self.so.bien_tan + 0.3, id, "lan", True))
+        return lich
+
+    def khien_con(self): return max(0.0, self.het_khien - self.now)
+
+    def da_bam_space(self, i, t, tam):
+        if self.kich_space: self.kich_space = False; return            # Space này là lệnh KÍCH: không có bóng mới
+        super().da_bam_space(i, t, tam)
+
+    def _lich(self, them=(), no_som=None):
+        ban, tam, now = self.ban, self.tam, self.now
+        if not (self.dinh or self.xa or self.dang_no or no_som or self.dinh_ke):
+            bt, lich = super()._lich(them); return bt, self._them_lan(lich) if self.lan else lich
+        gia = {}; tb = {}; ns = {**self.dang_no, **(no_som or {})}
+        for n, (i, t, s) in enumerate(self.cho + list(them)): gia[-10 - n] = bong_gia(-10 - n, i, now - NGAY if i in self.dinh else t); tb[-10 - n] = TamBong(-10 - n, (), s, "minh", True, s, None, True)
+        bt = BanPro(ban, gia, now, self.xa, ns); lich = nguy.tinh(bt, TamThem(tam, tb), self.so, now)
+        yen = {i for i in self.xa if i not in ns and i in lich.du_bao and not lich.du_bao[i][2]}
+        if yen:
+            for o in list(lich.o): lich.o[o] = [k for k in lich.o[o] if k.nguon not in yen]
+        for q in self.dinh_ke: lich.them((q % COT, q // COT), Khoang(now, now + 0.95, -3, "dinh_ke", True))      # Đinh có địch đứng sát: nó thả bóng là nổ tức khắc
+        for x in ban.tia:
+            hien = now - ((0.48 if x.loai == 0 else self.so.tia_song_con) - x.con)
+            lich.them((x.c, x.r), Khoang(now, max(now, hien + self.so.tia_song) + self.so.bien_tan, -1, "tia_that", True))
+        return bt, self._them_lan(lich)
+
+    def _san(self, bt, lich, gap=False):
+        """+ khiên; nhớ sân của lần thử gần nhất (đã có quả định đặt) để đếm ô thoát sau khi thả"""
+        san = self.san_thu = super()._san(bt, lich, gap); e = self.het_khien
+        if e > self.now:
+            for i, ks in enumerate(san.khoang):
+                if ks:
+                    m = [(max(a, e), b) for a, b in ks if b > e]; san.khoang[i] = gop(m) if m else (); san.sach_tu[i] = san.khoang[i][-1][1] if m else -MAI
+                    if not m: san.cam_qua.discard(i)
+        return san
+
     def san_them(self, san, p, tp, tam):
         """bản sao nhẹ của `san` có thêm 1 bóng ĐỊCH thả ở ô p lúc tp (chặn đường + vùng nổ; p nằm trong tia sắp nổ thì nổ lây theo)"""
         s = copy.copy(san); s.khoang = list(san.khoang); s.sach_tu = list(san.sach_tu); s.bong = san.bong | {p}; so = self.so
@@ -17,10 +112,6 @@ class CuaPro(Cua):
         for c in phu_nho(san.luoi, p, tam)[0]: k = gop([list(z) for z in san.khoang[c]] + [[a, a + dai]]); s.khoang[c] = k; s.sach_tu[c] = k[-1][1]
         return s
 
-    def _san(self, bt, lich, gap=False):
-        """nhớ sân của lần thử gần nhất (đã có quả định đặt) để đếm ô thoát sau khi thả"""
-        self.san_thu = super()._san(bt, lich, gap); return self.san_thu
-
     def duyet_don(self, x, y, h, suat):
         """như duyet_dat, cho phép thả lúc thân đã gần ra khỏi ô (nửa ô) và dư ít hơn -> (được, lý do, dư giây lớn nhất)"""
         ts = self.ts; cu = ts["bien_space"], ts["du_dat"]; ts["bien_space"], ts["du_dat"] = self.tsp["bien_space"], self.tsp["du_don"]
@@ -29,6 +120,19 @@ class CuaPro(Cua):
         self.kq_thu = kq
         if not ok: return False, vi, 0.0
         return True, "", min(9.0, max(kq.du(j) for j in kq.sach))
+
+    def duyet_no(self, x, y, h, no_som):
+        """các quả trong no_som nổ SỚM trong khoảng đã cho thì mình còn đường sống (tính cả trôi theo hướng đang giữ) không"""
+        bt, l = self._lich((), no_som); san = self._san(bt, l); x1, y1 = self.diem_toi(x, y, h, self.ts["du_doan"])
+        if san.cham(x1, y1, self.now)[0]: return False
+        kq = self.kq_thu = san.tim2(x1, y1); return any(kq.du(j) >= self.tsp["du_don"] for j in kq.sach)
+
+    def duyet_dinh(self, x, y, i):
+        """thả bóng lên ô Đinh mình đang đứng: nổ dưới chân sau 58-73 ms. Chỉ khi khiên ĐÃ XÁC NHẬN còn đủ lâu và hết khiên vẫn có đường"""
+        if o_cua(x, y) != i or max(abs(x - tam_px(i)[0]), abs(y - tam_px(i)[1])) > 20 - self.tsp["bien_space"]: return False
+        if self.khien_con() < self.tsp["mon"]["khien_can"]: return False
+        bt, l = self._lich([(i, self.now, self.tt.minh["suc"])]); san = self._san(bt, l)
+        return not san.cham(x, y, self.now)[0] and bool(san.tim2(x, y).sach)
 
     def gio_bi_kich(self, i):
         """địch gần có thể thả quả vào chỗ sắp nổ mà tia tới ô i: giờ sớm nhất cụm ở i bị kích (None nếu không)"""

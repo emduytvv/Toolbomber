@@ -34,7 +34,7 @@ def kiem_tay():
     def don(n, i, t=None): return n.td.don(i, n.now if t is None else t, n.suc)
     H = kc.ve("#.#######", "M........", "#.#######", "#.#######")
     # hành lang ngang, địch ở giữa hành lang; gốc của mình ở cột 1 còn 0,6 s; mình đứng ở ngã tư
-    n, ban, tam, q, s, sk = ban_tay(H, bong=[(4, 4, 2.375, 3)], suc=7, so_bong=9, toc=10, may=[(9, 5)]); d = don(n, ô(1, 1)); xem("nối 1 gốc: quả mới nổ theo gốc, địch giữa hành lang không kịp ra", d and d.kieu in ("noi_1", "kich_dich") and 0.4 < d.w < 0.65 and d.p > 0.8, d)
+    n, ban, tam, q, s, sk = ban_tay(H, bong=[(4, 4, 2.375, 3)], suc=7, so_bong=9, toc=10, may=[(9, 5)]); d = don(n, ô(1, 1)); xem("nối 1 gốc: quả mới nổ theo gốc, địch giữa hành lang không kịp ra", d and d.kieu in ("noi_1", "kich_dich") and 0.4 < d.w < 0.65 and d.p >= n.tsp["ke"]["p_tha"], d)
     d = n.td.no_luc(ô(1, 1), n.now, 7); xem("giờ nổ quả nối = giờ gốc", abs(d[0] - (s["t"] + 0.6)) < 0.03, round(d[0] - s["t"], 3))
     n, ban, tam, q, s, sk = ban_tay(kc.ve("#.#####.#", "M........", "#.#####.#"), bong=[(4, 4, 0.5, 3)], suc=7, so_bong=9, toc=10, may=[(8, 5)]); n.ban.minh; d = don(n, ô(1, 1)); xem("gốc còn 2,5 s, địch còn lối bên kia: chỉ là lùa, không tính là đòn", d is None or d.p < 0.3, d)
     n, ban, tam, q, s, sk = ban_tay(H, bong=[(4, 4, 2.375, 3), (7, 5, 1.0, 5)], suc=7, so_bong=9, toc=10, may=[(10, 5)]); d = don(n, ô(1, 1)); xem("nối kéo thêm quả giữa hành lang nổ sớm: noi_nhieu", d and (d.som >= 1), d)
@@ -59,14 +59,16 @@ def kiem_tay():
             m = ban.mau._replace(t=t, gio=s["gio"], nguoi=tuple(x._replace(**{k: v for k, v in may0.items() if k in x._fields}) if k1 == 1 else x for k1, x in enumerate(ban.mau.nguoi))); sks = ban.cap_nhat(m); tam.cap_nhat(ban, sks); q = n.quyet(ban, tam, s, sks, giu); giu = q.huong
         return q, s
     TRONG = ["..............."] * 6 + [".......M......."] + ["..............."] * 6
-    n, ban, tam, q, s, sk = ban_tay(TRONG, suc=7, so_bong=9, toc=10, may=[(9, 6)]); q, s = tiep(n, ban, tam, s, [0.01, 0.01], {"nhot": 1}); xem("máy vừa bị nhốt cách 2 ô, đường trống: lao tới chạm", q.viec == "cham" and q.huong == 0, q.viec, q.ly_do)
+    n, ban, tam, q, s, sk = ban_tay(TRONG, suc=7, so_bong=9, toc=10, may=[(9, 6)]); q, s = tiep(n, ban, tam, s, [0.01, 0.01], {"nhot": 1, "ma": "N01"}); xem("máy vừa bị nhốt cách 2 ô, đường trống: lao tới chạm", q.viec == "cham" and q.huong == 0, q.viec, q.ly_do)
     q, s2 = tiep(n, ban, tam, s, [0.4, 0.01], {"nhot": 1}); xem("nó bị nhốt đã 0,4 s, tới nơi thì gần chắc đã thoát: thôi", q.viec != "cham", q.viec)
     n, ban, tam, q, s, sk = ban_tay(TRONG, suc=7, so_bong=9, toc=10, may=[(9, 6)]); n.tsp["doi_thu"] = "nguoi"; q, s = tiep(n, ban, tam, s, [0.01, 0.01], {"nhot": 1}); xem("đấu NGƯỜI, vừa bị nhốt: không lao vào", q.viec != "cham", q.viec)
     q, s = tiep(n, ban, tam, s, [0.5, 0.49, 0.05], {"nhot": 1}); xem("đấu NGƯỜI, nhốt > 1 s chưa thoát (hết đồ cứu): lao tới chạm", q.viec == "cham", q.viec)
-    n, ban, tam, q, s, sk = ban_tay(TRONG, suc=7, so_bong=9, toc=10, may=[(9, 6)], bong=[(8, 3, 2.9, 9)]); q, s = tiep(n, ban, tam, s, [0.01, 0.01], {"nhot": 1}); xem("giữa đường có cột sắp nổ ngay: không lao qua", q.viec != "cham", q.viec)
-    n, ban, tam, q, s, sk = ban_tay(TRONG, suc=7, so_bong=9, toc=10, may=[(9, 6)]); q, s = tiep(n, ban, tam, s, [0.01, 0.2], {"nhot": 1}); q, s = tiep(n, ban, tam, s, [0.2, 0.01], {"nhot": 0, "bat_tu": 1}); d = abs(q.dich % COT - 9) + abs(q.dich // COT - 6); xem("máy vừa thoát nhốt (bất tử): đi ra xa, không bám", d >= 4 and n.gian, q.viec, o_(q.dich), [k for k, _ in sk if k == "pro_cham"])
+    n, ban, tam, q, s, sk = ban_tay(TRONG, suc=7, so_bong=9, toc=10, may=[(9, 6)], bong=[(8, 3, 2.9, 9)]); q, s = tiep(n, ban, tam, s, [0.01, 0.01], {"nhot": 1, "ma": "N01"}); xem("giữa đường có cột sắp nổ ngay: không lao qua", q.viec != "cham", q.viec)
+    n, ban, tam, q, s, sk = ban_tay(TRONG, suc=7, so_bong=9, toc=10, may=[(9, 6)]); q, s = tiep(n, ban, tam, s, [0.01, 0.2], {"nhot": 1, "ma": "N01"}); q, s = tiep(n, ban, tam, s, [0.2, 0.01], {"nhot": 0, "bat_tu": 1}); d = abs(q.dich % COT - 9) + abs(q.dich // COT - 6); xem("máy vừa thoát nhốt (bất tử): đi ra xa, không bám", d >= 4 and n.gian, q.viec, o_(q.dich), [k for k, _ in sk if k == "pro_cham"])
     xem("có ghi lại lần tới gần lúc máy bị nhốt", any(k == "pro_cham" and v["chet"] is False for k, v in sk), [v for k, v in sk if k == "pro_cham"])
     n, ban, tam, q, s, sk = ban_tay(TRONG, suc=7, so_bong=9, toc=10, may=[(11, 6)], bong=[(7, 2, 1.6, 9)]); q, s = tiep(n, ban, tam, s, [0.01] * 12, {}); xem("gốc còn ~1,3 s: có chỗ đứng sẵn, đều là ô sạch", n.rinh and all(not n.san.khoang[k] for k in n.rinh), len(n.rinh), [(o_(k), round(v[0], 2), round(v[1] - s["t"], 2)) for k, v in sorted(n.rinh.items(), key=lambda z: -z[1][0])[:3]])
+    n, ban, tam, q, s, sk = ban_tay(TRONG, suc=7, so_bong=9, toc=10, may=[(9, 6)]); xem("bảng xác suất: cần lâu hơn mới ra thì kẹt nhiều hơn, báo trước lâu hơn thì kẹt ít hơn", all(n.td.kep(q1, w) <= n.td.kep(q2, w) + 0.12 for q1, q2 in ((.1, .3), (.3, .42), (.42, 3)) for w in (.15, .25, .35, .5, .8)) and all(n.td.kep(q1, .2) > n.td.kep(q1, .35) > n.td.kep(q1, .7) for q1 in (.1, .2, .3, .42)), [round(n.td.kep(.42, w), 2) for w in (.2, .3, .4)])
+    s["nguoi"][1]["ma"] = "N01"; n.tt.nguoi = {x["id"]: x for x in s["nguoi"]}; a = n.la_may(ban.may[0]); s["nguoi"][1]["ma"] = None; n.tt.nguoi = {x["id"]: x for x in s["nguoi"]}; xem("nhận máy (N01) / người (mã khác)", a and not n.la_may(ban.may[0]))
     # nối sát nhất: giảm dần giờ còn lại của gốc tới khi cửa không cho thả; mình đứng ngã tư, đang chạy ra khỏi ô theo hướng dọc / ngang
     print("\nNỐI SÁT NHẤT cửa còn cho (giây từ lúc BẤM tới giờ nổ trung vị của gốc):")
     for toc in (6, 8, 10):
@@ -99,11 +101,33 @@ def giong(files):
 
 
 def cham(files):
-    tsp = doc_tsp()
+    """chấm như nao/kiem_choi.py rồi TỰ PHÂN LOẠI từng ca sai: đang có khiên lúc tia tới / bóng nổ SỚM hơn lịch lúc quyết (do việc xảy ra sau đó: thả thêm, kích, phi tiêu) / SAI THẬT"""
+    import contextlib, io, re
+    tsp = doc_tsp(); nho = {}
     class Pro(NaoPro):
         def __init__(self, so, ts, xem=False): super().__init__(so, ts, tsp, None, xem)
-        def quyet(self, *a): q = super().quyet(*a); return q._replace(viec="farm") if q.viec in ("don", "mua", "khoan") or q.viec == "nhat" and q.dich >= 0 and self.san.khoang[q.dich] else q      # tới nơi là thả rồi đi, không trú
-    mo_xe.BoNao = Pro; kc.BoNao = Pro; kc.cham_ban_ghi(files)
+        def quyet(self, ban, tam, s, sks, giu):
+            q = super().quyet(ban, tam, s, sks, giu)
+            if q.viec != "ngoai" and hasattr(self.cua, "lich"):
+                g = round(s["gio"], 2); now = s["t"]; nho.setdefault(g, {i: (a - now, b - now, ban.bong[i].o if i in ban.bong else None) for i, (a, b, _) in self.cua.lich.du_bao.items()}); m = ban.minh; m.khien and kh.add(int(s["gio"] * 20))
+            return q._replace(viec="farm") if q.viec in ("don", "mua", "khoan", "noi", "nem", "ra_kip", "dinh", "nhay") or q.viec == "nhat" and q.dich >= 0 and self.san.khoang[q.dich] else q      # tới nơi là thả rồi đi, không trú
+    mo_xe.BoNao = Pro; kc.BoNao = Pro
+    for f in files:
+        nho.clear(); kh = set(); ra = io.StringIO(); dem = {"khien": 0, "no_som_do_viec_sau": 0, "bong_bi_da_di": 0, "SAI_THAT": 0}; that = []
+        goc = kc.print if hasattr(kc, "print") else print; ds = []
+        kc.print = lambda *a, **k: ds.append(a)
+        try:
+            with contextlib.redirect_stdout(ra): kc.cham_ban_ghi([f])
+        finally: kc.print = goc
+        for a in ds:
+            if len(a) < 18 or not str(a[1]).endswith(".jsonl.gz"): continue
+            gio, sau, id, no = a[2], a[11], a[13], a[16]; du = nho.get(gio, {}).get(id)
+            if any(int((gio + sau + e) * 20) + k in kh for e in (0.0,) for k in (-1, 0, 1)): dem["khien"] += 1
+            elif du and no < du[0] + 0.03: dem["no_som_do_viec_sau"] += 1
+            elif du and du[2] and du[2] != a[14]: dem["bong_bi_da_di"] += 1
+            else: dem["SAI_THAT"] += 1; that.append((a[1:], "lịch lúc đó", du and tuple(round(z, 2) for z in du[:2])))
+        print(os.path.basename(f), [str(a[0]) for a in ds if a and "thời gian" in str(a[0])], dem)
+        for z in that: print("   SAI THẬT", *z)
 
 
 if __name__ == "__main__":

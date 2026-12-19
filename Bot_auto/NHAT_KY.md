@@ -7,6 +7,8 @@ Lịch sử theo mốc, số liệu và sự cố cũ. **Trạng thái hiện t�
   trong 834 s (~1,05 triệu / giờ cho BLUEE). 191 vòng tìm liền không hỏng. Hết lượt map thưởng thì vào vẫn mất 85 s mà 0 vàng.
 - **19/12 08:22–08:30** Săn boss lô 2 (bản `dfe8a264bda5`): **hạ 5 / 5**, BLUEE nhốt 1 (pet cứu), xyztt 0. Vàng BLUEE +188.117, xyztt +42.290. 110 vòng tìm liền không hỏng.
   9 / 20 lần boss bị nhốt là do bóng / chiêu của chính nó. Hết 5 lượt map thưởng trong ngày.
+- **19/12 10:13–10:19** Não chuyên nghiệp, lô 2 trận đầu có nối theo kế hoạch + món (bản `ea873f5c`): mình 0 dính (2 Khiên tự động còn nguyên cả 2 trận), đòn nối 29 và 26, 5 máy chết đều do chạm,
+  nhưng 9 lần hết đường. Trận 1 có 1 NGƯỜI THẬT (mimimi171) vào phòng công khai. Lô đóng băng trước đó (4 trận, `168c5633`): mình dính 0 / 0 / 0 / 1, máy dính có bom mình tb 11,25.
 - **19/12 07:02–07:53** Não chuyên nghiệp bước 1 (`nao_pro/`, HLM36, Thuyền Chiến 15, 4 máy Cực khó): 8 trận, sửa code giữa các lô 2 trận. Mình dính 1, 1, 1, 0, 0, 0, 1, 0;
   máy dính có phần bom mình 10, 17, 21, 17, 15, 9, 5, 5 (não né: 0,9 / trận, 10 trận); máy chết 4 (trận 3: 1, trận 4: 3); cả 8 trận hoà. Chi tiết: cuối
   [nao_chuyen_nghiep.md](tai_lieu/thiet_ke/nao_chuyen_nghiep.md).

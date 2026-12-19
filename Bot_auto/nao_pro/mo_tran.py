@@ -47,8 +47,10 @@ class MoTran:
                     if a[2] and not c[2]: self.chet.append((round(m.gio, 1), n.id)); self.het = "minh_guc" if n.minh else self.het
                 cu[n.id] = a
         ng.dong(); gc.enable()
+        self._sk(); tay = [d["t"] for _, d in self.sk if d["sk"] == "pro_bam" and d["mon"] in ("shield", "shieldplus", "tshield")]
+        cho_gan = [x for x in cho_gan if not (x[0].minh and x[3] == "khien" and any(-0.02 <= x[1] - z <= 0.5 for z in tay))]      # khiên do mình bấm: không phải dính
         for x in cho_gan: self._them(*x)                                     # gán nguồn SAU khi có mọi lần nổ: khiên máy bật sớm hơn lúc thấy bóng nổ tới ~0,15 s
-        self._cham(); self._sk()
+        self._cham()
 
     def phu(self, b):
         z = self.tam.tam_cua(b.id); t = (z.tam_uoc or z.tam_ne) if z else 2; return o_phu(b.luoi_no or self.ban.luoi, cs(b.o), min(t, 14))[0]
@@ -138,6 +140,17 @@ def bang_don(mt):
     return ra
 
 
+def bang_mon(mt):
+    """mỗi đòn MÓN (pro_mon): máy nào đứng trong / sát vùng nổ của nó dính quanh giờ nổ (khiên bật sớm tới 0,35 s)"""
+    ra = []
+    for g, d in mt.sk:
+        if d["sk"] != "pro_mon": continue
+        no = d["t"] + d["no"]; gan = next((z["t"] for z in mt.no if set(z["id"]) & set(d["cum"]) and -0.1 <= z["t"] - d["t"] <= 0.9), no); tam = [tam_px(i) for i in d["vung"]]
+        tr = [z for z in mt.dinh if not z["minh"] and -0.35 <= z["t"] - gan <= 0.9 and min(abs(tam_px(cs(z["o"]))[0] - a) + abs(tam_px(cs(z["o"]))[1] - b) for a, b in tam) <= 48]
+        ra.append({"gio": d["gio"], "kieu": d["kieu"], "p": d["p"], "v": d["v"], "cum": len(d["cum"]), "no_sau": round(gan - d["t"], 2), "nham": [mt.ten.get(i, i) for i in d["nham"]], "trung": [(mt.ten[z["ai"]], z["loai"]) for z in tr]})
+    return ra
+
+
 def in_ra(mt, chi_tiet=False):
     r = mt.tom_tat(); print(f"\n=== {r['file']} · {r['giay']} s · hết: {r['het']}"); print(f"  MÌNH dính {len(r['minh_dinh'])}: {r['minh_dinh']}")
     print(f"  MÁY dính (khiên + nhốt) theo nguồn {r['may_dinh']}; trong đó nhốt {r['may_nhot']}; từng máy {r['may_dinh_tung_may']}"); print(f"  máy chết {r['may_chet']}; bóng mình {r['bong_minh']}; báo trước các lần dính có phần mình {r['truoc_dinh_minh']}")
@@ -150,10 +163,13 @@ def in_ra(mt, chi_tiet=False):
         mu = [d for d in ds if d["kieu"] == "mua" and d.get("pha") != "farm" and "gan" in d]; r["mua_gan"] = (sum(d["gan"] <= 4 for d in mu), len(mu)); noi = [d for d in ds if d["kieu"] not in ("farm", "mua")]; r["tu_rinh"] = (sum(bool(d.get("tu_rinh")) for d in noi), len(noi))
         kh = Counter((mt.ten[z["ai"]], z["nguon"] in ("minh", "chung", "moi")) for z in mt.dinh if not z["minh"] and z["loai"] == "khien"); r["khien_bao"] = sum(v for k, v in kh.items() if k[1])
         print(f"  múa cách máy <= 4 ô sau pha farm: {r['mua_gan'][0]}/{r['mua_gan'][1]}; đòn từ chỗ đứng sẵn {r['tu_rinh'][0]}/{r['tu_rinh'][1]}; khiên máy mất do mình {r['khien_bao']}, theo máy (có phần mình?) {dict(kh)}")
+        r["mon"] = bang_mon(mt)
+        for k in sorted({d["kieu"] for d in r["mon"]}): z = [d for d in r["mon"] if d["kieu"] == k]; print(f"  MÓN {k}: {len(z)} đòn, trúng {sum(bool(d['trung']) for d in z)} (khiên {sum(t[1] == 'khien' for d in z for t in d['trung'])}, nhốt {sum(t[1] == 'nhot' for d in z for t in d['trung'])})", [(d["gio"], d["p"], d["v"], d["cum"], d["no_sau"], d["trung"]) for d in z])
+        r["bam"] = Counter(d["mon"] for _, d in mt.sk if d["sk"] == "pro_bam"); print(f"  bấm món {dict(r['bam'])}; theo kế hoạch nối {sum(bool(d.get('ke')) for d in noi)}/{len(noi)}")
         r["cham"] = [d for _, d in mt.sk if d["sk"] == "pro_cham"]; print(f"  chạm: nhắm {sum(d['nham'] for d in r['cham'])}, chết {sum(d['chet'] for d in r['cham'])}")
         c = sorted(d["cach_tia"] for d in ds if "cach_tia" in d and d["kieu"] not in ("farm", "mua")); print(f"  mình cách mép vùng nổ lúc đòn nổ (px, {len(c)} đòn): {c}")
         for g, d in mt.sk:
-            if d["sk"] != "pro_don": print(f"  [{g:5.1f}] {d['sk']}", {a: b for a, b in d.items() if a not in ("t", "sk")})
+            if d["sk"] not in ("pro_don", "pro_mon", "pro_bam", "pro_ke", "pro_bang"): print(f"  [{g:5.1f}] {d['sk']}", {a: b for a, b in d.items() if a not in ("t", "sk")})
         if chi_tiet:
             for d in ds: print("     ", {k: v for k, v in d.items() if k != "t"})
     return r
