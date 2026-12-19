@@ -118,6 +118,8 @@ ngoặc), chỉ giữ TƯ DUY + LUẬT GAME, bỏ phần riêng của bot nhìn 
 - **SĂN BOSS TỪ NAY DÙNG PET HÚT VÀNG** (người dùng 19/12/2026 ~10:02, tự đổi cho nick săn boss): pet hút vàng XUNG QUANH nên nhặt nhanh. → Não săn boss KHÔNG còn
   trông vào pet Thủy Long cứu / Superman (2 dòng trên chỉ còn áp cho HLM36); đường nhặt vàng tính theo tầm hút, không cần đạp từng ô. CẢ 2 NICK giữ pet hút; dòng "bonus vàng %" của pet không có giá trị khi đánh boss, bỏ qua.
 - **Phòng tập của HLM36: KHOÁ**, không cho người lạ vào (người dùng 19/12/2026).
+- **NICK ĐÁNH BOSS CŨNG PHẢI DÙNG PHI TIÊU** (người dùng 19/12/2026 ~11:58; trước đó BLUEE mang 3 Phi tiêu, 3 Lò xo, 3 Khoan mà code không gọi). BLUEE sẽ xếp ô giống HLM36 để
+  chung đường bấm (Claude, làm sau lô 7). Mỗi lô phải rà: món mang mà dùng = 0 thì nêu ra.
 - **CÁI NÀO ĐỒNG BỘ ĐƯỢC THÌ ĐỒNG BỘ HẾT, 2 não chỉ khác TƯ DUY** (người dùng 19/12/2026): không riêng món, cả nối bom, tính địch thoát, chống bị bịt, né, nhặt, farm.
 - **CÁCH DÙNG MÓN LÀ PHẦN CHUNG CỦA 2 NÃO** (người dùng 19/12/2026): kinh nghiệm dùng item phải đồng bộ, không train riêng; chỉ khác tư duy (boss: nhanh;
   chuyên nghiệp: cẩn thận). Thiết kế: [mon_chung.md](tai_lieu/thiet_ke/mon_chung.md).
