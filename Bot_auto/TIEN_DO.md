@@ -45,7 +45,7 @@ Luật người dùng chốt: [CHOT.md](CHOT.md) (mục 2 cách làm + review; m
 - Gắn vào não: bảng "Còn lại sau lượt 19/12" trong [mon_chung.md](tai_lieu/thiet_ke/mon_chung.md) (riêng `noi_vong` bên pro đã gắn). Gộp cửa an toàn: đề xuất đã viết ở đó, **CHƯA duyệt**, chỉ làm khi 2 não đứng yên.
 - Đọc thêm: [ban_giao/phan_chung.md](tai_lieu/ban_giao/phan_chung.md).
 
-### 4. Codex: video pro · 11 / 38 trận
+### 4. Codex: video pro · 19 / 38 trận (16:48)
 - **Đang chạy** 2 luồng (người dùng báo có Codex lại; hẹn 20:27 đã huỷ). Kiểm: `pgrep -fl codex_nhom`. Bị đứt thì chạy lại đúng 2 lệnh này:
   `cd tai_lieu/video_pro2`
   `python3 ../../do_dac/chay_roi.py /tmp/codex_roi.log bash ./codex_nhom.sh "37 18 32 28 33" "16 24 01 12" "27 30 42 13 43"`
