@@ -24,13 +24,11 @@ Cày vàng BLUEE + xyztt: `san_boss/cay_vang.sh` (não `1ceffab7`, chạy rời;
 3. **Codex: cũng là làm tiếp, không làm lại.** Xem mục 4. Trước khi chạy tay phải xem `pgrep -fl codex_nhom` để khỏi chạy trùng.
 4. Usage sắp cạn thì dừng bớt theo thứ tự: phần chung trước, rồi HLM36; não boss gần xong nhất nên giữ lại sau cùng. Dừng là ghi chỗ dở vào đây.
 
-### 1. Não boss · còn ~25 % · mã cũ `a74959d5822e6145f`
-- **Bản nháp KHÔNG nằm trong `nao_boss_moi/`.** Nó ở `do_dac/ban_ghi/nao_dong_bang/dang_do_1556/boss2/nao_moi/` (ngoài git; `nao_goc` cạnh đó = bản để so). `nao_boss_moi/` trên đĩa vẫn gần như `1ceffab7`.
-- Đã viết đủ 6 mục lô 9 ([review](tai_lieu/phan_tich/20261219_boss_lo9.md)): nối theo vòng, giới hạn số quả nối theo tốc, phá thú, chống trượt tường, tránh hốc có Keo mình, Đinh tính giờ tia tới, Phi tiêu theo giờ nổ thật + giới hạn giờ ngắm, Bóng điều khiển lây nổ.
-- **Còn sai 2 bài kiểm:** "NỐI CỰC SÁT: quả nối phủ ô boss đứng, gốc còn < 0,5 s" (đo được 0,52 / 0,43, có lượt không nối); "boss bỏ chạy khỏi hàng ngay lúc đang đặt Đinh: huỷ đòn" (đang xem do não hay do bộ mô phỏng đổi).
-  Mô phỏng vẫn chỉ ra 1 quả nối trong khi boss hở 153 s, phủ 25 s: **mục nối sát chưa đạt**. Nhớ sửa 1 dòng `kq.lay_dich` (bàn giao cũ: 2 → 12 quả nối).
-- Làm tiếp: sửa 2 bài trên → chạy `kiem_boss.py --ban-tay` cả 2 bộ ô (`O_DO=moi`), `--giong`, `--ca-dinh` có 131718 → chép vào `nao_boss_moi/` → đóng băng, ghi mã → xoá `san_boss/DUNG`, đánh 2 rồi ≤ 10 trận → Codex review.
-- Đọc thêm: [ban_giao/nao_boss.md](tai_lieu/ban_giao/nao_boss.md) (cách đã thử hỏng, lệnh kiểm).
+### 1. Não boss · mã agent `ae52e09bfea5379ac` (đã báo xong 23:15, gọi lại bằng SendMessage)
+- `48d21383` đánh thật 10 trận (224304 → 225304): Dark Hero 6/6, trung bình 47 s (bản cũ 93/115, 73 s); Super Fighter 4/4. Mình dính 2, không gục. Mẫu ít.
+- `09019810` = `nao_boss_moi/` hiện tại, sửa lỗi sau 10 trận, CHƯA đánh. Cả 2 đóng băng ở `san_boss/ban_ghi/dong_bang_<mã>/moi_<mã>`.
+- **Đang chờ Codex review** (`tai_lieu/phan_tich/20261219_boss_lo10.md`, log `scratchpad/rv10.log`), gồm câu "nối sát < 0,5 s có kém 0,5–1,0 s không" (2/44 so với 18/76). Review xong: chuyển lỗi cho agent → đánh thử → đạt thì đổi não mặc định trong `san_boss/tim_boss.py` (agent phần chung nói bản mới không mất Space: 0/232).
+- `bang_ab.py`, `bang_lo.py` chỉ nhận bom `Bomb271`, MxD giờ là `Bomb648`: cột phủ / hở sai, cần sửa.
 
 ### 2. HLM36 · mã cũ `ae4ed5f9a1952a8b0`
 - **A. ĐINH LƯỚT (~50 %):** đo thật bằng `do_dac/do_dinh_luot.py 64142 1 3 - thuong` (cách dùng ở đầu file). Kết quả: lướt 1 / 1 nổ đúng ô, không dính, không khiên (tốc 6); đứng yên góc dưới 1 / 1 không dính; giữa 2 cột DÍNH 2 / 2. Cách làm + số ở cuối [mon_chung.md](tai_lieu/thiet_ke/mon_chung.md).
