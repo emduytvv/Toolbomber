@@ -7,10 +7,10 @@ Luật người dùng chốt: [CHOT.md](CHOT.md). Mục 2 có quyền chủ đ�
 | Phần | Thư mục | Trạng thái |
 |---|---|---|
 | Đọc bộ nhớ | `bo_nho/` | XONG, chỉ đọc |
-| Não né + farm | `nao/` | XONG, **BẢN KHOÁ, không sửa** (10 trận 0 dính, 1 map) |
+| Não né + farm | `nao/` | XONG, **BẢN KHOÁ** (10 trận 0 dính, commit `1ed8d52`); 19/12 sửa 1 dòng `nguy.py` (thùng bị 2 quả với tới), chưa đánh lại chuỗi |
 | Tìm boss 2 nick | `san_boss/` | XONG: ~1,7 s / vòng, 54 vòng liền không hỏng; gặp boss ~12 % số lần vào; có nhặt map thưởng (`nhat_thuong.py`) |
 | Não săn boss | `nao_boss/` | Tổng 6 trận boss: hạ 4, hoà 2. Lô 1 (5 Dark Hero) hạ 3. **Đang sửa trước lô 2** |
-| Não chuyên nghiệp | `nao_pro/` | BƯỚC 1 (múa bom + nối sát nút): đã đánh 2 / 8 trận, có dính, đang sửa |
+| Não chuyên nghiệp | `nao_pro/` | BƯỚC 1 (múa bom + nối sát nút): 8 trận, nhốt máy nhiều nhưng còn dính 4; chờ Codex phân tích rồi sửa |
 
 ## Nick (PID đổi khi mở lại game)
 | Nick | Việc | PID | Ghi nhớ |
@@ -27,13 +27,12 @@ Luật người dùng chốt: [CHOT.md](CHOT.md). Mục 2 có quyền chủ đ�
 3. Ổn rồi mới cho xyztt đánh cùng.
 
 **Não chuyên nghiệp** (tư duy v1 + mọi ý người dùng: [tai_lieu/thiet_ke/nao_chuyen_nghiep.md](tai_lieu/thiet_ke/nao_chuyen_nghiep.md))
-1. Bước 1: kiểm trên trận ghi → lô 2 trận với 4 máy Cực khó (trần 8 trận), so mốc não né.
+1. Bước 1 đã đánh 8 trận (07:02–07:53): mình dính 4 (khiên tự động đỡ), máy dính có bom mình 99 lần, máy chết 4, đều hoà. CHƯA đạt: còn dính, p99 ~7–8 ms,
+   ít đòn nối. Codex đang phân tích (`tai_lieu/phan_tich/20261219_pro_lo1.md`) → sửa → lô tiếp.
 2. Bước 2–5: Bóng điều khiển → Phi tiêu, Đinh + khiên → đếm đồ cứu, chạm kết liễu → đổi kiểu, đòn giả. Rồi bot đấu bot, rồi người thật 1 đấu 1.
 
-**Lỗi phải đưa vào `nao/nguy.py` sau lô săn boss 1:** thùng bị 2 quả cùng với tới thì có lúc báo thiếu ô nguy phía sau thùng. Bản sửa đang thử ở `nao_pro/`.
-
 **Rương Hero: KHÔNG mở, không cần quan tâm, cứ train** (người dùng 19/12).
-**Chờ người dùng:** có cho commit git thư mục `Bot_auto/` không (chưa có trong git).
+**Git:** người dùng cho commit riêng `Bot_auto/` mỗi mốc ổn (nhánh `bot-auto`, không đẩy lên mạng; bản ghi trận không vào git).
 
 ## Cách chạy (từ `Bot_auto/`, python = `~/SacNuocAutoClick/.venv/bin/python`)
 - Mở game: `../dylib/mo_game.sh N`. Đăng nhập xyztt: chỉ dùng `san_boss/mo_nick.py` (mật khẩu có chữ hoa, `treo/dang_nhap.py` gõ sai).

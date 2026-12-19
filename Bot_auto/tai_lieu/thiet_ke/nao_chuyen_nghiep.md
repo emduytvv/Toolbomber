@@ -127,3 +127,6 @@ Code: `nao_pro/`. Mổ lại: `python nao_pro/mo_tran.py do_dac/ban_ghi/20261219
 - **4 lần mình dính, 4 nguyên nhân:** lịch nguy báo thiếu ô sau thùng (đã sửa) · ép phím vào khối cứng lúc lệch tâm nên bị trượt sang hàng đang nổ (đã sửa) · rải 3 quả sau lưng thành tường,
   trước mặt 2 máy (đã sửa: đếm ô thoát sau khi thả) · băng qua ô sắp nổ ngay trước mặt máy, bị bịt lối (thêm điểm trừ SAU trận 8, chưa đánh thật).
 - **Găng / Giày đá: chưa nhặt.** Chưa gặp bóng bị đá / đấm trong bộ nhớ nên chưa tính đúng được chỗ bóng dừng.
+- **Phi tiêu: chủ yếu BẮN BOM CỦA MÌNH cho nổ nhanh**, địch không kịp phản ứng. Bắn bom của địch thì hơi khó, thỉnh thoảng thôi; tập trung bom mình trước.
+- **Đánh người: KHÔNG dùng Keo** (họ nhìn là thấy, không dính). Keo chỉ dùng với máy / boss.
+- **Địch vừa thoát nhốt: GIÃN RA RỒI MÚA TIẾP**, không tham đánh ngay.

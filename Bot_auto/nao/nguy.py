@@ -83,7 +83,7 @@ def tinh(ban, tam, so, now):
             for o0 in vi_tri[i]:
                 qua = lambda o, k, i=i: any(g < muon[i] + tre_max(k) for s, g in pha.get(o, {}).items() if s != i)
                 phu, chan = _quet(luoi_cua[i], o0[0], o0[1], tam_b[i], qua)
-                for o, k in chan:
+                for o, k in chan + [z for z in phu if o_luoi(luoi_cua[i], *z[0]) == "2"]:      # gồm cả thùng tia đi XUYÊN qua: thiếu thì quả thứ hai tưởng thùng còn chắn (19/12)
                     g = som[i] + tre_min(k)
                     if g < pha[o].get(i, 1e18): pha[o][i] = g; doi = True
                 for o, k in phu:
