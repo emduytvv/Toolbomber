@@ -77,3 +77,12 @@ Vậy có ~20 s miễn nước và 6 đòn nổ chủ động; Dark Hero trong v
 3. **36 s nick MÌNH dính Keo của mình** (BLUEE 2 lần, xyztt 1 lần, mỗi lần ~12 s tốc 2).
 4. `con` (giờ còn lại) luôn = −1 → nhánh "cuối trận xả hết Keo" luôn bật, 3 tuýp Keo bị xả liền thay vì chia ra cả trận.
 5. 7 / 21 đòn Đinh bỏ vì trượt khỏi ô. Bóng điều khiển 13 / 21 lần kích lúc điểm trúng thấp.
+
+### Rút ra sau lô 6 (Codex + agent `mon/` + Claude, 19/12 ~11:55): nối sát phải CHUẨN BỊ TRƯỚC ([chi tiết](../phan_tich/20261219_boss_lo6.md))
+- 4 quãng trống của Dark Hero: boss hở 193 s, bom BLUEE phủ ô nó chỉ 12 s; 164 s có bom mà sai chỗ. Thiếu chỗ đặt đúng, không phải thiếu bom.
+- Chờ có gốc rồi mới tìm ô nối: 1 cửa dùng được / 584 cụm. → Lúc đặt gốc đã phải chọn sẵn ô nối + ô rút.
+- Bom thường trúng Dark Hero (7 / 7 quả) đều do nó TỰ CHẠY VÀO tia → đặt để cắt hướng chạy, không đè lên chỗ nó đứng.
+- **Thước "dư" = báo trước − giờ địch cần để ra khỏi vùng nổ** (Đinh + Bóng điều khiển, 2 não): < 0 ăn 33 / 38; 0–0,1 s 15 / 23; 0,1–0,3 s 9 / 25; > 0,3 s 3 / 35.
+- Đinh đã nổ là nhốt 71 / 106. Chỗ phí: 35 / 135 lần không nổ ngay, đa số vì bot tự rời ô sau khi đặt.
+- Thứ tự bản sau: chạm cuối + hết tự kẹt → Đinh / Bóng điều khiển / Keo ăn chắc → cách đặt gốc.
+- Muốn biết bản nào nhanh hơn 15 s phải có ~66 trận Dark Hero mỗi bản → đánh xen kẽ A/B, xem thêm số nhạy hơn (giây phủ / giây hở, giây tới lần nhốt thứ 3).
