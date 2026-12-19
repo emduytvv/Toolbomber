@@ -168,6 +168,7 @@ Khác nhau ở cách gây dame:
 - **Não 2: CHUYÊN NGHIỆP (đánh người / máy).** Dame mục tiêu bằng **múa bom**; giữ item cẩn thận, dùng đúng lúc; né bom; quan trọng
   nhất là **tư duy đặt bom liên tục** để tận dụng hết suất bóng.
   **Ưu tiên số 1: quả gốc nào thả ra cũng phải được NỐI SÁT NÚT, hoặc kéo 2–3 quả nối; không đặt ra để đó rồi đặt linh tinh** (người dùng nhắc 2 lần, 19/12/2026; cách làm + số đo: cuối `nao_chuyen_nghiep.md`).
+  **NỐI CỰC SÁT** (người dùng nhắc lần 3, ~14:55): quả cuối hiện lúc gốc còn ~0,28–0,35 s (trần thoát không cần khiên ở tốc 10); có khiên / Lò xo thì sát hơn nữa. Trước đó trung vị ~0,47 s, quá sớm.
   **ÁP CHO CẢ NÃO BOSS** (người dùng ~12:20): "boss né những bom đã đặt rồi, nhưng bom sát nút thì nó không phản ứng kịp" → quả nối phải phủ ô địch đang đứng AN TOÀN ngoài vùng quả gốc.
   **Học từ 8 video người pro (người dùng 19/12/2026 ~12:50):** họ KHÔNG đúng 100 %, chỉ tham khảo và học điều mình chưa biết: tư duy, cách dùng item, di chuyển. Phong cách giữ của mình:
   **di chuyển chủ động, tự do hơn họ; timing bom phải hơn họ** vì mình có thông số. Chủ yếu cho não chuyên nghiệp, phần di chuyển + item dùng chung với boss. Phần nào đưa sang boss thì Claude tự quyết (~13:10).
