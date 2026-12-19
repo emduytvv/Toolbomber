@@ -26,17 +26,16 @@ Luật người dùng chốt: [CHOT.md](CHOT.md) (mục 2 cách làm + review; m
 | Agent săn boss + `mon/` | `a4cf6ccc8ad8453d8` | Chờ main chuyển mã não boss mới → xoá `san_boss/DUNG`, đánh 2 rồi ≤ 10 trận |
 | Agent não boss | `a74959d5822e6145f` | Báo mã bản đạt kiểm |
 | Agent HLM36 | `ae4ed5f9a1952a8b0` | Lô 2 trận → mổ → sửa, tới hết danh sách thì dừng |
-| **Codex: video pro** | `tai_lieu/video_pro2/codex_nhom.sh` (người dùng 15:00: **5 trận / lượt**), 3 luồng | Log `scratchpad/codex_video.log`, báo cáo `tai_lieu/phan_tich/video/nhom_*.md`. 38 trận (bỏ 6 trận cụt 07, 10, 11, 17, 25, 44): xong 02 + 09, 15 + 14; 34 trận còn lại chia 7 nhóm |
-| **Codex: review HLM36 lô 3** (7 trận 130044 → 145019) | đề bài `tai_lieu/de_bai/codex_pro3.txt`, log `scratchpad/codex_pro3.log` | `tai_lieu/phan_tich/20261219_pro_lo3.md` → chuyển lỗi cho `ae4e…` |
+| **Codex: video pro** | 5 trận / lượt, tối đa **2 việc Codex cùng lúc** (4 việc thì cạn credits sau 7 phút, 15:23). Luồng 1: `codex_nhom.sh`; luồng 2: `scratchpad/luong2.sh` (review HLM36 rồi tới video) | Log `scratchpad/codex_video.log`, báo cáo `tai_lieu/phan_tich/video/`. 38 trận (bỏ 6 trận cụt 07, 10, 11, 17, 25, 44): xong 02 + 09, 15 + 14; còn 34 trận / 7 nhóm |
+| **Codex: review HLM36 lô 3** (9 trận 130044 → 150751) | đề bài `tai_lieu/de_bai/codex_pro3.txt`, log `scratchpad/codex_pro3.log` | `tai_lieu/phan_tich/20261219_pro_lo3.md` → chuyển lỗi cho `ae4e…` |
 
 - Nối agent bằng SendMessage theo mã; mất thì giao agent mới đọc file này.
 - **Agent tư duy / viết code: luôn `model: "fable"`, `effort: "high"`** (người dùng 19/12 ~15:15). Phiên khởi động lại lúc 15:16 làm mất 3 agent cũ; 3 agent trên là bản mới, đúng luật này.
 - Việc chạy lâu (Codex, đánh trận): mở bằng `do_dac/chay_roi.py LOG lenh…` để không chết theo phiên.
-- **Codex hết usage** ("out of credits") thì script tự dừng → báo người dùng; Claude làm tiếp phân tích ở mức vừa phải. Người dùng báo đổi tài khoản → chạy lại (tự bỏ qua cặp đã có báo cáo):
+- **Codex hết usage** ("out of credits") thì script tự dừng → báo người dùng; người dùng 15:24: ĐỢI họ đổi tài khoản, Claude KHÔNG làm thay phần phân tích. Người dùng báo đổi tài khoản → chạy lại (tự bỏ qua cặp đã có báo cáo):
   `cd tai_lieu/video_pro2`, rồi mỗi dòng 1 luồng chạy rời:
-  `python3 ../../do_dac/chay_roi.py /tmp/codex_roi.log bash ./codex_nhom.sh "36 08 20 34 38" "31 06 26 41 23" "16 24 01 12"`
-  `python3 ../../do_dac/chay_roi.py /tmp/codex_roi.log bash ./codex_nhom.sh "37 18 32 28 33" "27 30 42 13 43"`
-  `python3 ../../do_dac/chay_roi.py /tmp/codex_roi.log bash ./codex_nhom.sh "35 03 05 22 19" "04 29 39 21 40"`
+  `python3 ../../do_dac/chay_roi.py /tmp/codex_roi.log bash ./codex_nhom.sh "36 08 20 34 38" "37 18 32 28 33" "35 03 05 22 19" "16 24 01 12"`
+  `python3 ../../do_dac/chay_roi.py /tmp/codex_roi.log bash ./codex_nhom.sh "31 06 26 41 23" "27 30 42 13 43" "04 29 39 21 40"`
   Dừng êm: tạo `tai_lieu/video_pro2/DUNG_VIDEO`. Đề bài review mẫu: `tai_lieu/de_bai/`.
 
 ## Review Codex: BẮT BUỘC sau mỗi lô, main tự làm (từng quên, người dùng nhắc 12:45)
