@@ -3,11 +3,10 @@
 Cập nhật: **19/12/2026 ~13:30**. File này chỉ giữ TRẠNG THÁI HIỆN TẠI, ngắn; xong việc thì sửa lại, chuyện cũ chuyển sang [NHAT_KY.md](NHAT_KY.md).
 Luật người dùng chốt: [CHOT.md](CHOT.md) (mục 2: cứ chủ động làm tiếp, không cần xin phép; mục 8: món; mục 11: hai não).
 
-## CODEX HẾT USAGE từ 14:01 (19/12), chờ người dùng báo đổi tài khoản
-- Đã xong 1 cặp video: `tai_lieu/phan_tich/video/tran_02_09.md`. Trong lúc chờ: Claude làm tiếp phân tích (luật CLAUDE.md), `trich_het.sh` trích sẵn dữ liệu các trận còn lại.
-- **Người dùng báo đổi xong thì chạy lại:** `cd tai_lieu/video_pro2 && nohup ./codex_cap.sh "15 14" "38 36" "34 08" "37 18" "32 28" "33 35" "03 05" "22 19" "26 41" "31 06" "23 27" "30 42" "13 43" "04 29" "20 39" "21 40" "16 24" "01 12" &`
-  (tự bỏ qua cặp đã có báo cáo; log `scratchpad/codex_video.log`).
-- 14:43 đã nối lại 3 agent Claude (săn boss, não boss, HLM36) sau lần tạm dừng 13:30.
+## CODEX CÓ LẠI (14:44, 19/12): đang chạy 2 việc, không cần Claude trông
+- **Video pro:** `tai_lieu/video_pro2/codex_cap.sh` (19 cặp, xong cặp 1), log `scratchpad/codex_video.log`, báo cáo `tai_lieu/phan_tich/video/tran_XX_YY.md`. Hết usage thì tự dừng; người dùng báo đổi tài khoản thì chạy lại cùng
+  lệnh (tự bỏ qua cặp đã có báo cáo). Xong hết → tổng hợp → hỏi người dùng dạng option.
+- **Review lô 9 boss** → `tai_lieu/phan_tich/20261219_boss_lo9.md`, log `scratchpad/codex_lo9.log`.
 
 ## Tóm tắt
 | Phần | Thư mục | Trạng thái |
