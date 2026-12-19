@@ -26,6 +26,11 @@ Cày vàng BLUEE + xyztt: `san_boss/cay_vang.sh` (não `1ceffab7`, chạy rời;
 
 **NGƯỜI DÙNG 23:30: não boss làm nốt việc đang dở (lượt Codex review lô 10) rồi TẠM DỪNG; dồn sức vào não chuyên nghiệp HLM36.** Cày vàng vẫn chạy.
 
+**CODEX HẾT USAGE 23:38 (mở lại 3:01 sáng 20/12 hoặc khi người dùng đổi tài khoản).** Hai bài soi dở, NỐI TIẾP, không làm lại; chạy HLM36 trước:
+- HLM36 lô 4: `codex exec resume -m gpt-6.3-astra -c model_reasoning_effort="high" --skip-git-repo-check 01a28f28-aadc-7292-95df-abef21ac4cb4 -` (báo cáo mới có phần mở đầu; dữ liệu đã tính ở `scratchpad/rvp4/`; đề `scratchpad/de_rv_pro4.txt`).
+- Boss lô 10: cùng lệnh, id `01a28f20-c61a-70c1-b97c-c9b1b2af3b7d` (báo cáo đã có 69 dòng; đề `scratchpad/de_review_boss10.txt`).
+Trong lúc đợi: agent HLM36 sửa phủ thật quả cuối, chỉ offline, chưa đánh trận.
+
 ### 1. Não boss · mã agent `ae52e09bfea5379ac` (đã báo xong 23:15, gọi lại bằng SendMessage)
 - `48d21383` đánh thật 10 trận (224304 → 225304): Dark Hero 6/6, trung bình 47 s (bản cũ 93/115, 73 s); Super Fighter 4/4. Mình dính 2, không gục. Mẫu ít.
 - `09019810` = `nao_boss_moi/` hiện tại, sửa lỗi sau 10 trận, CHƯA đánh. Cả 2 đóng băng ở `san_boss/ban_ghi/dong_bang_<mã>/moi_<mã>`.
