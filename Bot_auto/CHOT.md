@@ -122,6 +122,8 @@ ngoặc), chỉ giữ TƯ DUY + LUẬT GAME, bỏ phần riêng của bot nhìn 
   chung đường bấm (Claude, làm sau lô 7). Mỗi lô phải rà: món mang mà dùng = 0 thì nêu ra.
 - **KHÔNG ĐƯỢC XỊT ĐINH: đã đặt Đinh thì phải có bom lên nổ** (người dùng 19/12/2026 ~12:00; không phải đi tận dụng Đinh cũ). Canh boss TRƯỚC khi đặt Đinh, đặt xong thả bom ngay,
   đứng yên trong ô khi khiên còn che. Áp cho cả 2 não.
+  **Đinh trước bom hay sau bom đều được, tuỳ tình huống, Claude tự phân tích cái nào hiệu quả** (người dùng ~13:05; thay thứ tự cứng khiên → Đinh → bom). Phát hiện: bấm Đinh lên ô
+  đang có bom thì bom đó nổ ngay 0,05–0,09 s (3 / 3, gồm 2 bom của BOSS) → thêm đòn: bom mình rồi Đinh; Đinh lên bom của địch khi nó đứng trong tia.
 - **CÁI NÀO ĐỒNG BỘ ĐƯỢC THÌ ĐỒNG BỘ HẾT, 2 não chỉ khác TƯ DUY** (người dùng 19/12/2026): không riêng món, cả nối bom, tính địch thoát, chống bị bịt, né, nhặt, farm.
   Gồm cả cách bấm bảng V / Ctrl và cách xếp ô (người dùng nhắc lại ~12:35). **CẤM CHÉP file giữa 2 não**: cần chung thì đặt ở `mon/` rồi cả 2 gọi.
 - **CÁCH DÙNG MÓN LÀ PHẦN CHUNG CỦA 2 NÃO** (người dùng 19/12/2026): kinh nghiệm dùng item phải đồng bộ, không train riêng; chỉ khác tư duy (boss: nhanh;
