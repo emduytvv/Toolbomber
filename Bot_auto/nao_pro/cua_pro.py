@@ -157,7 +157,7 @@ class CuaPro(Cua):
         Lô 4b: 11 / 86 vòng nối đi tới nơi mới biết cửa không bao giờ cho thả dù gốc còn 0,5 s"""
         bt, l = self._lich([(o, t, self.tt.minh["suc"])]); san = self._san(bt, l); cu = san.now; san.now = t; x, y = tam_px(o)
         if huong_ra is not None: x += 9 * (huong_ra % COT - o % COT); y += 9 * (huong_ra // COT - o // COT)
-        try: kq = san.tim2(x, y)
+        try: kq = san.tim(x, y)                                              # đang đứng trong vùng sắp nổ thì lượt tìm "băng qua" của tim2 không thêm gì, chỉ tốn gấp đôi
         finally: san.now = cu
         return max((min(kq.du(j), 9.0) for j in kq.sach), default=-1.0)
 

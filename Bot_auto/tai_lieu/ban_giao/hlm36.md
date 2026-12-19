@@ -100,3 +100,15 @@ Chỉ trận thật mới trả lời được: hiệu quả Phi tiêu kiểu m�
 - **Gốc được nối KHÔNG phục hồi về 46 %:** diễn tập 6 hạt ~22 % (tắt đòi mục tiêu + cửa bác chung: 40 %). Cố ý: quả không làm ai khó chạy ra hơn thì không thả. Máy diễn tập chỉ đi lang thang nên tỉ lệ này thấp hơn trận thật; phải đánh mới biết.
 - Bàn chấm offline đã cất vào `nao_pro/do/` (README trong đó), bản ghi gọn ở `do_dac/ban_ghi/gon_hlm36/`.
 - **Việc kế:** đánh 2 trận sau khi Codex review xong lô 4; xem `dem_phu.py`, số máy dính / quả nối, gốc bỏ trống. Muốn nối nhiều gốc hơn thì phải sửa chỗ THẢ GỐC (`_gia_vong` đang đếm ô, chưa tính lợi ích), không nới cửa.
+
+## 8. CHỖ THẢ GỐC (20/12/2026, offline)
+- **Gốc múa bị bỏ trống, trận thật [ĐO, `nao_pro/do/loai_goc.py`]:** 11 trận 130044–224704: 710 gốc múa, được nối 54 %; còn lại: có vòng đáng làm mà không làm 14 %, địch đã đi 14 %, nổ sớm 6 %, không kịp quay lại 6 %, bận 5 %, cửa chặn 1 %. Lô 4b: 129 gốc, nối 42 %, có vòng mà không làm 22 %, nổ sớm 12 %, địch đi 12 %, bận 6 %, cửa 4 %, không kịp 2 %. Gốc farm tách riêng.
+  (22 % ở diễn tập lượt trước là gộp cả gốc farm, và máy diễn tập đi lang thang.)
+- 47 / 58 gốc nổ sớm là thả vào ô ĐANG nằm trong vùng quả nổ trước (33 của máy, 14 của mình) → cấm. Gốc cách gốc khác < 0,6 s chỉ nối 43 %, ≥ 1,2 s nối 65 %.
+- **Cách chấm cũ không mang thông tin:** ô bot chọn đáng 0,231, chọn bừa 0,244, biết trước tương lai 0,93 (1.678 lúc múa, 19 trận chỉnh). Cách mới `nao_pro/goc.py` (phân bố địch sau 2,5 s x bảng kẹt) 0,365.
+- **Đã sửa:** (1) chấm ô gốc bằng `goc.py` (công tắc `mua.cham_goc`, false = cách cũ); (2) cấm ô nằm trong vùng quả nổ trước; (3) giãn giờ các gốc `vong.lech` 0,3–0,8 → 0,8–1,2 s; (4) phạt đường đi nhẹ hơn (`goc_q`).
+- **Trận giữ lại (22 trận, 1.796 lúc múa, code thật):** giá trị 1 gốc 0,202 → 0,283 (+40 %), gốc có vòng đáng nối 57 → 69 %. Chọn bừa 0,207.
+- **Diễn tập 27 hạt không dùng để chọn thông số (cũ → mới):** gốc múa được nối 29 → 35 %, quả nối / phút 10,9 → 12,3, lợi ích / phút 1,36 → 1,58, tổng quả / phút 62 → 58, không có bom nào 8 → 5 % thời gian. Dính / hết đường: 1 ca mỗi loại trong ~165 lượt bản mới (chạy lại 120 lượt không tái hiện, chưa rõ gốc), bản cũ 0 / 36 lượt cùng đợt.
+- Thử mà không ăn: trừ điểm khi quả nối kéo nổ gốc kế; vào ô nối sớm hơn (0,25 s).
+- p99 4 trận: 6,5 / 5,7 / 6,7 / 6,0 ms (trước 7,6 / 6,1 / 6,7 / 7,2): tách `duyet_tai` sang nhịp riêng, nhớ kết quả `_bit_duong` trong nhịp.
+- **Còn:** trong diễn tập khoảng 1/3 gốc có vòng mà vẫn rụng ở khâu quay lại (`soi_vong.py`): địch đi mất 13 %, gốc khác giành 13 %, sát ranh 5 %, không chỗ trú 4–6 %. Phải đánh thật mới biết tỉ lệ ở trận.

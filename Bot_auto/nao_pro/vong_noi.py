@@ -52,12 +52,24 @@ class VongNoi:
         return toi
 
     _cho_cham = None; vong_hong = {}
+    _cho_duyet = None
+    def _nhan_vong(self, tot):
+        kh = self.kh; now = self.now; c = self.tsp["vong"]
+        if not tot: self._bo_vong("khong_muc_tieu") if kh else None
+        else: x, v, p = tot; self.kh = {"no": v.no, "day": v.day, "gio": v.gio, "k": 0, "ra": v.ra, "o": v.day[0], "tha": v.gio[0] - (c["som_1"] if len(v.day) == 1 else 0.0), "cho": v.cho, "moi": v.moi, "cuoi": v.cuoi, "v": v, "buoc": buoc_tu(self.san, [v.day[0]], 10), "p": p, "x": x, "goc": v.goc, "tao": kh["tao"] if kh and abs(kh["no"] - v.no) < 0.09 else now}
+
     def _ke_hoach(self, kq, suat):
         """chia 2 nhịp cho nhẹ: nhịp này tìm mọi vòng + xếp theo điểm rẻ, nhịp sau mới tính xác suất của vài vòng đầu rồi chọn"""
         c = self.tsp["vong"]; now = self.now; kh = self.kh
         if kh and (now > kh["no"] - 0.12 or not any(abs(b[3] - kh["no"]) < 0.09 for b in self.td.bong)): self._bo_vong("het_gio" if now > kh["no"] - 0.12 else "goc_mat"); kh = None
         if kh and kh["k"] and now > kh["tha"] + c["tre_nhat"]: self._bo_vong("lo_qua_sau"); kh = None
-        if self.mon.kip or suat <= 0 or self.nhe or kh and (kh["k"] or kh["tha"] - now < 0.12): self._cho_cham = None; return
+        if self.mon.kip or suat <= 0 or self.nhe or kh and (kh["k"] or kh["tha"] - now < 0.12): self._cho_cham = self._cho_duyet = None; return
+        if self._cho_duyet:
+            (t0, tot), self._cho_duyet = self._cho_duyet, None; v = tot[1]; ke = v.day[1] if len(v.day) > 1 else v.ra[0]
+            if now - t0 > 0.06: return
+            if self.cua.duyet_tai(v.day[0], v.gio[0], ke) < self.tsp["du_don"]: self.vong_hong = {a: b for a, b in self.vong_hong.items() if b > now}; self.vong_hong[(v.day, round(v.no, 1))] = now + 0.25; self.t_ke = -9.0; self.dem_bac["cua_khong_cho"] = self.dem_bac.get("cua_khong_cho", 0) + 1      # cửa không bao giờ cho thả ở đó: tìm vòng khác
+            else: self._nhan_vong(tot)
+            return
         if self._cho_cham:
             t0, ds = self._cho_cham; self._cho_cham = None
             if now - t0 > 0.06: return
@@ -69,11 +81,8 @@ class VongNoi:
                 f = d.phu(v, dt); x = 5 * p + c["phu"] * f - c["it_cua"] * self._thieu_cua(v) + (c["giu"] if kh and v.day == kh["day"] and abs(v.no - kh["no"]) < 0.09 else 0.0)
                 if self.vong_hong.get((v.day, round(v.no, 1)), -9.0) > now: continue
                 if tot is None or x > tot[0]: tot = (x, v, p)
-            if tot and not (kh and kh["day"] == tot[1].day and abs(kh["no"] - tot[1].no) < 0.09) and self.cua.khien_con() < tot[1].no - now + 0.9:      # vòng MỚI: hỏi cửa an toàn trước khi đi tới (1 lần mỗi vòng)
-                v = tot[1]; ke = v.day[1] if len(v.day) > 1 else v.ra[0]
-                if self.cua.duyet_tai(v.day[0], v.gio[0], ke) < self.tsp["du_don"]: self.vong_hong = {a: b for a, b in self.vong_hong.items() if b > now}; self.vong_hong[(v.day, round(v.no, 1))] = now + 0.25; self.t_ke = -9.0; self.dem_bac["cua_khong_cho"] = self.dem_bac.get("cua_khong_cho", 0) + 1; return      # nhịp sau tìm vòng khác
-            if not tot: self._bo_vong("khong_muc_tieu") if kh else None
-            else: x, v, p = tot; self.kh = {"no": v.no, "day": v.day, "gio": v.gio, "k": 0, "ra": v.ra, "o": v.day[0], "tha": v.gio[0] - (c["som_1"] if len(v.day) == 1 else 0.0), "cho": v.cho, "moi": v.moi, "cuoi": v.cuoi, "v": v, "buoc": buoc_tu(self.san, [v.day[0]], 10), "p": p, "x": x, "goc": v.goc, "tao": kh["tao"] if kh and abs(kh["no"] - v.no) < 0.09 else now}
+            if tot and not (kh and kh["day"] == tot[1].day and abs(kh["no"] - tot[1].no) < 0.09) and self.cua.khien_con() < tot[1].no - now + 0.9: self._cho_duyet = (now, tot); return      # vòng MỚI: nhịp sau hỏi cửa an toàn rồi mới nhận (tách nhịp cho nhẹ)
+            self._nhan_vong(tot)
             return
         if self.luot % 3 != 1 or now - self.t_ke < c["nghi"] or not any(T_TRUOC[0] < b[3] - now < T_TRUOC[1] for b in self.td.bong): return
         self.t_ke = now; tt = self._tt_chung(suat); toi = self._toi(kq, now + 2.0); mep = 14 / self.san.v; da = {round(k, 1) for k, n in self.noi_dem.items() if n >= c["toi_da"]}
@@ -135,13 +144,14 @@ class VongNoi:
         if r and self.now - r[0] < c["nho_goc"]: return r[1]
         if self.so_tinh >= c["moi_nhip"] or self.luot % 3 == 1 or self._cho_cham or time.perf_counter() - self.t_dau_nhip > c["tran"]: return r[1] if r else None
         self.so_tinh += 1; tt = self._tt_chung(suat); ds = vong.tim(tt, goc=[(i, max(t, self.now))])
+        if self.tsp["mua"]["cham_goc"]: x = 1.0 if ds else 0.0; self.gia_goc[i] = (self.now, x); return x      # chỉ hỏi CÓ vòng nào không; đáng bao nhiêu đã chấm ở goc.py
         x = max((c["nen_goc"] + c["keo_goc"] * (len(v.day) - 1) + c["dich_goc"] * min(bin(v.moi & self._gan).count("1"), 10) / 10 for v in ds if v.moi & self._gan), default=0.0); self.gia_goc[i] = (self.now, x); return x
 
     def _gia_goc(self, i, t, g, suat):
         """giá thả gốc mới ở ô i lúc t = phủ quanh địch (g) x có vòng nối x lệch giờ với gốc đang có"""
         l = self._lech_gio(t)
         if l <= 0 or g <= 0 or any(abs(a - i % COT) + abs(b - i // COT) < 3 for a, b in self.gian): return 0.0      # địch vừa thoát nhốt, đang bất tử: giãn ra rồi mới đánh tiếp
-        x = self._gia_vong(i, t, g, suat); return g * x * l if x else 0.0
+        x = self._gia_vong(i, t, g, suat); return (g * l if self.tsp["mua"]["cham_goc"] else g * x * l) if x else 0.0
 
     def _lech_gio(self, t):
         """gốc thả lúc t nổ lệch các gốc đang có bao nhiêu: sát nhau quá thì không kịp nối cả hai"""

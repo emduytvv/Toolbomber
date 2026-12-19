@@ -28,6 +28,19 @@ def ban_tay(hang, dem=None, **k):
     return (*r, nho)
 
 
+def kiem_goc():
+    """chấm chỗ thả gốc (goc.py + _diem_goc)"""
+    import contextlib, io, goc
+    ok = True; B = ["..............."] * 6 + ["M.............."] + ["..............."] * 6
+    def xem(ten, dung, *ct): nonlocal ok; ok &= bool(dung); print("ĐẠT " if dung else "SAI ", ten, *(() if dung else ct))
+    l = "".join("1" if c % 2 and r % 2 else "0" for r in range(13) for c in range(15)); z = goc.Luoi.lay(l); p = z.lan([(6 * COT + 6, 0, 230.0, 1.0)], 2.5)
+    xem("gốc: phân bố địch giữ đủ xác suất, không lọt vào khối cứng", abs(p.sum() - 1) < 1e-9 and not any(p[i] > 0 for i in range(195) if l[i] == "1"), p.sum())
+    xem("gốc: thả gần chỗ địch hay tới đáng hơn thả ở góc xa", z.diem(p, 6 * COT + 8, 8) > 2 * z.diem(p, 12 * COT, 8), z.diem(p, 6 * COT + 8, 8), z.diem(p, 12 * COT, 8))
+    with contextlib.redirect_stdout(io.StringIO()): n, *_ = ban_tay(B, bong=[(5, 6, 1.5, 4)], suc=4, so_bong=9, toc=10, may=[(7, 8)])
+    trong, ngoai = n._diem_goc(6 * COT + 7), n._diem_goc(8 * COT + 9); xem("gốc: ô đang nằm trong vùng quả nổ trước thì không thả (sẽ bị kéo nổ sớm, mất lượt nối)", trong == 0.0 and ngoai > 0, trong, ngoai)
+    return ok
+
+
 def kiem_o_cu():
     """đòn lẻ nhớ ô cũ mà ô đó vừa hết đường tới: phải bỏ qua, không văng lỗi (diễn tập 19/12 đêm: ValueError ở lay_dich, trận thật là bot chết giữa trận)"""
     import contextlib, io
@@ -164,6 +177,7 @@ if __name__ == "__main__":
     if a.ban_tay:
         ok &= kiem_kip()
         ok &= kiem_o_cu()
+        ok &= kiem_goc()
         from vong_pro import VongPro
         s = {"nguoi": [{"id": "toi", "minh": True}, {"id": "m1", "minh": False}], "bong": [(1, 2, 3, 0, 0, 5, "A"), (2, 4, 3, 0, 0, 5, "B"), (3, 5, 3, 0, 0, 5, "")]}; s1, _ = VongPro._mot_kieu(None, s, {"toi": "A", "m1": ""}, None); VongPro.kieu_minh = set()
         s2, _ = VongPro._mot_kieu(None, s, {"toi": "A", "m1": "B"}, None); VongPro.kieu_minh = set(); dung = [b[6] for b in s1["bong"]] == ["A", "A", ""] and [b[6] for b in s2["bong"]] == ["A", "B", ""]
