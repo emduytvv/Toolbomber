@@ -26,7 +26,7 @@ Luật người dùng chốt: [CHOT.md](CHOT.md) (mục 2 cách làm + review; m
 | Agent săn boss + `mon/` | `a4cf6ccc8ad8453d8` | Chờ main chuyển mã não boss mới → xoá `san_boss/DUNG`, đánh 2 rồi ≤ 10 trận |
 | Agent não boss | `a74959d5822e6145f` | Báo mã bản đạt kiểm |
 | Agent HLM36 | `ae4ed5f9a1952a8b0` | Lô 2 trận → mổ → sửa, tới hết danh sách thì dừng |
-| **Codex: video pro** | 5 trận / lượt, tối đa **2 việc Codex cùng lúc** (4 việc thì cạn credits sau 7 phút, 15:23). Luồng 1: `codex_nhom.sh`; 3 luồng (ghi dần nên đứt không mất nhiều) | Log `scratchpad/codex_video.log`, báo cáo `tai_lieu/phan_tich/video/`. 38 trận (bỏ 6 trận cụt 07, 10, 11, 17, 25, 44): xong 02 + 09, 15 + 14; còn 34 trận / 7 nhóm |
+| **Codex: video pro** | HẾT USAGE 15:55, mở lại 20:25. `scratchpad/cho_2026.sh` (PID 30910) tự chạy tiếp lúc 20:27; người dùng đổi tài khoản sớm hơn thì giết script đó rồi chạy 2 dòng `codex_nhom.sh` trong nó ngay | Log `scratchpad/codex_video.log`, báo cáo `tai_lieu/phan_tich/video/`. 38 trận: xong 11 (02 09, 15 14, nhóm 36, và 37 + 18 của nhóm 37); còn 27. Báo cáo đủ = có dòng `<!-- DU -->` |
 
 - Nối agent bằng SendMessage theo mã; mất thì giao agent mới đọc file này.
 - **Agent tư duy / viết code: luôn `model: "fable"`, `effort: "high"`** (người dùng 19/12 ~15:15). Phiên khởi động lại lúc 15:16 làm mất 3 agent cũ; 3 agent trên là bản mới, đúng luật này.

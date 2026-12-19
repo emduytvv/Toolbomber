@@ -104,6 +104,7 @@ class VongPro(VongChoi):
         super().__init__(dk, cs, ten_nguon, su_kien, xem); self.bm = BamMon(dk, self._sk); self.cb = CanhBang(dk, self.chup, self._sk, self.bm) if self.chup else None; self.o_do = (); self.tsp = tsp or doc_tsp(); self.nao = NaoPro(self.so, self.ts, self.tsp, self._sk, xem)
         self.so_nhot = 0; self.nhot_cu = False; self.t_mau = 0.0; self.dut = []; self.tai = os.getloadavg()[0]
         if self.tsp["danh"]: self.vp = VatPhamPro(self.ts); self.vp.nao = self.nao; self.vp.bam_ten = lambda mon: self._bam(mon, self.o_do)
+        _bv.noi_vong(self, lambda: bool(self.nao.mon.buoc or self.nao.mon.kip or self.nao.cua.xa))      # bảng V mở thì hoãn Space, không nuốt (4 trận cuối mất 6 / 723 lệnh đặt); đang dở đòn thì khoan mở bảng
 
     def _sap_no(self, now, gan=1.1):
         """ô mình đứng có tia trong `gan` giây tới (bảng V mất <= 0,27 s). Bom vừa hiện còn 2,8 s thì cứ bấm nốt: lô 10:49 đóng bảng vì vậy, Keo hụt 5 / 8 lần"""
@@ -181,17 +182,18 @@ def cat_ban():
     for x in ("nao_pro", "nao", "mon"): shutil.copytree(os.path.join(D, "..", x), os.path.join(k, x), ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
 
 
-def choi_that(a):
-    cat_ban()
-    choi.TEN_NHAN_VAT = TEN; choi.VongChoi = VongPro; choi.NguonMau = NguonMauPro; choi.DieuKhien = DieuKhienV; PhongDo = choi.nap_phong(); os.environ["NHAN_VAT"] = a.nhan_vat
+def choi_that(a, lop=None, so_may=4, level="cuc_kho", duoi="_pro", mo_xe=True):
+    """lop / so_may / level / duoi: công cụ đo (do_dac/do_dinh_luot.py) mượn đường dựng phòng KHOÁ + vòng trận này với lớp vòng chơi riêng, máy Rất dễ, bản ghi tên khác"""
+    if lop is None: cat_ban()
+    choi.TEN_NHAN_VAT = TEN; choi.VongChoi = lop or VongPro; choi.NguonMau = NguonMauPro; choi.DieuKhien = DieuKhienV; PhongDo = choi.nap_phong(); os.environ["NHAN_VAT"] = a.nhan_vat
     sys.setswitchinterval(0.0005); choi.uu_tien(); ph = phong_khoa.khoa(PhongDo(a.choi, "hlm36"), in_log); VongPro.chup = staticmethod(ph.t.chup); cs = choi.CuaSoNhanh() if a.cua_so else None; nd = choi.NguoiDung(a.choi) if a.dung_khi_bam else None; guc = 0; mo = []
     try:
         for i in range(a.so):
-            if not ph.dung(4, "cuc_kho", moi=i == 0 and ph.trong_phong() and not a.giu_phong): in_log("dựng phòng hỏng, dừng"); return 1
+            if not ph.dung(so_may, level, moi=i == 0 and ph.trong_phong() and not a.giu_phong): in_log("dựng phòng hỏng, dừng"); return 1
             x = phong_khoa.doc_phong(a.choi); la = [n for n, may in x["nguoi"] if not may and n != TEN] if x else None
             if not x or not x["khoa"] or la: in_log(f"KHÔNG vào trận: phòng khoá {x and x['khoa']}, người lạ {la}"); return 4
             in_log(f"phòng khoá, {sum(m for _, m in x['nguoi'])} máy, không có người lạ")
-            f = os.path.join(D, "..", "do_dac", "ban_ghi", time.strftime("%Y%m%d_%H%M%S") + "_pro.jsonl.gz"); in_log(f"trận {i + 1}/{a.so}, bản code {BAN}")
+            f = os.path.join(D, "..", "do_dac", "ban_ghi", time.strftime("%Y%m%d_%H%M%S") + duoi + ".jsonl.gz"); in_log(f"trận {i + 1}/{a.so}, bản code {BAN}")
             v = choi.mot_tran(a.choi, ph, cs, f, nd)
             if v is None: return 1
             la = [n.ten for n in v.ban.may if not v.nao.la_may(n)]; la and in_log(f"CÓ NGƯỜI THẬT trong trận: {la} -> KHÔNG TÍNH trận này")
@@ -203,7 +205,7 @@ def choi_that(a):
         return 0
     except DungLai as e: in_log(f"DỪNG CẢ ĐỢT: {e}"); return 3
     finally:
-        for f in mo: [subprocess.call(["nice", "-n", "10", sys.executable, x, f]) for x in (os.path.join(D, "mo_tran.py"), os.path.join(NAO, "mo_xe.py"))]      # mổ SAU cả lô: không tranh CPU lúc đang đánh
+        for f in mo if mo_xe else (): [subprocess.call(["nice", "-n", "10", sys.executable, x, f]) for x in (os.path.join(D, "mo_tran.py"), os.path.join(NAO, "mo_xe.py"))]      # mổ SAU cả lô: không tranh CPU lúc đang đánh
         if nd: nd.song = False
         if cs: cs.dong()
 

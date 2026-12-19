@@ -1,5 +1,6 @@
 """THỬ KHÉP KÍN pha 5 s sau khi boss gục: não thật (NAO_BOSS) + NhatHut điều khiển 2 nick trên bàn giả lấy từ bản ghi thật; phím -> đi, món vào tầm 120 px thì 0,05-0,35 s sau mới mất. Không đụng game.
-    python thu_nhat.py 20261219_122042 ...      -> số món sót, số lần đảo qua lại ở ranh ô, so với trận thật"""
+    python thu_nhat.py 20261219_122042 ...      -> số món sót, số lần đảo qua lại ở ranh ô, so với trận thật
+    VE=1 python thu_nhat.py ...                 -> thêm bản đồ: # khối, * món sót, chữ thường / HOA = vết đi của MxD / xyztt (a = 0-0,5 s, b = 0,5-1 s...), ! ô từng có tia; và giây đứng im của từng nick"""
 import copy, math, os, queue, random, sys
 D = os.path.dirname(os.path.abspath(__file__)); G = sys.argv[1:]; sys.argv = sys.argv[:1]; sys.path[:0] = [os.path.join(D, "..", x) for x in ("nao", "do_dac")]
 from doc import NguonPhatLai
@@ -49,7 +50,8 @@ def tran(g, hat=0, dai=4.95):
             continue
         if ng.s["man"] != 4 or ng.s["xong"] or ng.s["gio"] < s0["gio"]: break
         that.append((ng.s["gio"], ng.s["bong"], ng.s["tia"]))
-    s = copy.deepcopy(s0); kt = 0; s["do"] = [tuple(d) for d in s["do"]]; p = {n["ten"]: [n["x"], n["y"], n["toc"] * 33.3] for n in s["nguoi"] if n["ten"] in ds}; vao = {}; vet = {t: [] for t in ds}; dao = 0; khoa = None if any(d[2] == 99 for d in s["do"]) else "-"; t0 = s["gio"]; luoi = s["luoi"] or ng.s["luoi"]; n0 = sum(d[2] in VANG for d in s["do"])
+    s = copy.deepcopy(s0); kt = 0; s["do"] = [tuple(d) for d in s["do"]]; p = {n["ten"]: [n["x"], n["y"], n["toc"] * 33.3] for n in s["nguoi"] if n["ten"] in ds}; vao = {}; vet = {t: [] for t in ds}; dao = 0; luc = {t: {} for t in ds}; im = {t: 0.0 for t in ds}; tia_o = set(); viec = {t: {} for t in ds}; khoa = None if any(d[2] == 99 for d in s["do"]) else "-"; t0 = s["gio"]; luoi = s["luoi"] or ng.s["luoi"]; n0 = sum(d[2] in VANG for d in s["do"])
+    cu_vt = {}
     while s["gio"] < tc + dai:
         dt = 1 / 60; s["t"] += dt; s["gio"] += dt; 
         while kt + 1 < len(that) and that[kt + 1][0] <= s["gio"]: kt += 1
@@ -61,6 +63,8 @@ def tran(g, hat=0, dai=4.95):
             if h is not None and not n["nhot"]: p[t][0], p[t][1] = di(luoi, bong, p[t][0], p[t][1], h, p[t][2] * dt); n["huong"] = HUONG[h]; n["di"] = 1
             n["x"] = n["x2"] = p[t][0]; n["y"] = n["y2"] = p[t][1]; o = (int(p[t][0] // 40), int(p[t][1] // 40)); w = vet[t]
             if not w or w[-1] != o: dao += len(w) > 1 and w[-2] == o; w.append(o)
+            luc[t].setdefault(o, s["gio"] - tc); im[t] += dt * (h is None or (p[t][0], p[t][1]) == cu_vt.get(t)); cu_vt[t] = (p[t][0], p[t][1]); k = q[t].ly_do if q[t].viec == "vang" else q[t].viec; viec[t][k] = viec[t].get(k, 0) + dt
+        tia_o |= {(z[0], z[1]) for z in s["tia"]}
         con = []
         for d in s["do"]:
             if d[2] in VANG and min(math.hypot(d[0] * 40 + 20 - a, d[1] * 40 + 20 - b) for a, b, _ in p.values()) <= 120:
@@ -69,6 +73,11 @@ def tran(g, hat=0, dai=4.95):
             if d[2] == 99 and min(math.hypot(d[0] * 40 + 20 - a, d[1] * 40 + 20 - b) for a, b, _ in p.values()) < 40: khoa = round(s["gio"] - tc, 1); continue      # chìa khoá: chưa biết pet có hút không, coi như phải chạm
             con.append(d)
         s["do"] = con
+    if os.environ.get("VE"):
+        sot = {d[:2] for d in s["do"] if d[2] in VANG}
+        for r in range(13):
+            print("   " + "".join("*" if (c, r) in sot else "#" if luoi[r * 15 + c] != "0" else next((chr((97 if t == "MxD" else 65) + min(25, int(luc[t][(c, r)] * 2))) for t in ds if (c, r) in luc[t]), "!" if (c, r) in tia_o else ".") for c in range(15)))
+        print("   đứng im (s):", {t: round(x, 2) for t, x in im.items()}, "| việc (s):", {t: {k: round(x, 1) for k, x in sorted(z.items(), key=lambda y: -y[1])[:4]} for t, z in viec.items()}, "| sót:", sorted(sot))
     return n0, sum(d[2] in VANG for d in s["do"]), dao, khoa
 
 

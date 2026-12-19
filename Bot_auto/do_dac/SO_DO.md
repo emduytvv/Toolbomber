@@ -170,6 +170,11 @@ Công thức dựng xong ở trận thứ 5; 3 trận sau là kiểm độc lậ
 - **Khiên Plus** ở Đấu trường dùng được: ăn sau ~0,09 s, 2,97 s; đứng trên ô bóng mình nổ mà không sao (1 lần). Mỗi trận: Khiên Plus 3, Khiên 2, Khiên đội 1 (4,87 s).
 - **Bẫy chuột** (`trap`, trong vector bẫy tên `net`): ô kẹp giữa 2 thùng trên / dưới thì đặt được, ô không kẹp thì không (1 / 1, không mất món). Khớp lời người dùng.
 - Keo (`glue`) đặt được ở ô trống. Vỏ chuối không đặt được ở ô đang có keo (1 lần). Bóng tàng hình tên `hbomb`.
+- **Thêm 19/12 chiều (bản ghi trận thật, `mon/do_bang_v.py dem`, nháp `khe_v.py`, `sau_chet.py`):**
+  - Bảng V đang mở thì **Space bị nuốt**: BLUEE 39 / 920 lệnh đặt (24 trận 130544 → 144747), HLM36 6 / 723 (4 trận 144738 → 150751); mọi lệnh mất đều rơi đúng lúc bảng mở. Não vẫn ghi "đã đặt" → `bang_v.noi_vong` hoãn lệnh đặt.
+  - **Mở bảng liền 2 lần được:** khe giữa Ctrl nhả và V kế 13–49 ms, món sau ăn 22 / 22 (khe 50–250 ms: 35 / 36). → Sâm + Radar + Kính bấm liền trong 1 lần khoá phím (`gom` trong `bang_v.py`).
+  - **Boss chết rồi thì Radar không ăn:** 0 / 15 lần bấm (10 Ctrl hụt rõ, 5 lần hết bản ghi trước khi kịp xem), trước lúc boss chết 55 / 55. Lúc đó cờ `xong` = 0, `man` = 4: phải dựa vào cờ boss gục của não.
+  - Ô Ctrl nhảy theo MỌI món vừa dùng (131718: Bóng điều khiển, Khiên, Keo, Đinh, Phi tiêu đều kéo Ctrl về mình); món dùng xong mà hết thì Ctrl sang món khác. Radar nối bằng Ctrl chỉ khi Radar là món dùng gần nhất: 9 / 55 lần.
 
 ## I. Phi tiêu, Bóng điều khiển, máy rời vùng nổ (19/12/2026, HLM36, trận thật)
 - **Phi tiêu:** bấm → bom nổ 0,16 s (cách 2 ô), 0,37 s (cách 7 ô) → ước ~0,08 s + 0,042 s / ô (2 điểm, chưa chắc); kéo nổ theo cả chuỗi (1 lần, 3 quả). 1 lần ném cách 1 ô mà bom không nổ.
@@ -181,6 +186,9 @@ Công thức dựng xong ở trận thứ 5; 3 trận sau là kiểm độc lậ
 - **Phi tiêu, thêm số (19/12, 4 trận 104934 / 105248 / 111312 / 111626):** bấm → bom nổ 0,20 s (cách 2), 0,21 s (cách 3), 0,29 s (cách 4), 0,33 s (cách 5), 0,36 s (cách 6), 0,36 và 0,45 s (cách 7). 1 lần bom không nổ theo
   (cách 4), 1 lần ném xong bom tự nổ đúng giờ (0,82 s). Chưa rõ vì sao.
 - **Bóng điều khiển:** 12 đòn / 4 trận: cả đòn 0,28–0,44 s, kích → nổ 0,14–0,19 s.
+- **Bóng điều khiển BỊ BOM KHÁC LÂY NỔ** (19/12, `mon/do_lay.py`, 209 bản ghi, 352 quả của mình): 3 quả nằm trong chữ thập của bom khác lúc bom đó nổ (cách 1, 2 và 3 ô, tầm bom 8–10), **cả 3 nổ theo ngay trong cùng mẫu**,
+  mình không bấm Space (121026 giây 7,29; 130544 giây 17,39; 133011 giây 14,68). 0 quả nằm trong tia mà không nổ. Mẫu chỉ 3 vì não tránh đặt chỗ sắp nổ và kích trong ~0,3 s. → Mọi chỗ tính coi như BỊ LÂY
+  (`nen_mon.vung`, `loi_thoat.lich` đã sửa; cửa an toàn 2 não còn coi là không lây).
 - **Phi tiêu bay theo hướng MẶT lúc game nhận món, không phải lúc bấm** (soi 6 lần ném ở 114733, 120700, 121015): 2 lần đổi phím hướng 6 và 10 ms sau khi bấm → bom nhắm tới KHÔNG nổ; 4 lần đổi sau 13–55 ms →
   nổ đúng. → Giữ nguyên hướng ≥ 50 ms sau khi bấm ném (chưa thử riêng từng mốc, mẫu ít). Không cần đứng yên.
 - **Phi tiêu trúng ít với máy là do NGƯỠNG XẢ:** 12 lần ném / 4 trận, 4 lần ném khi xác suất ăn ~0 (chỉ vì phủ nhiều ô).

@@ -69,6 +69,20 @@ v.xu_ly(S0(scanner=1)); time.sleep(0.13); t = time.perf_counter(); o = v.vp.nhip
 v = vong(); v.vp._bam = lambda mon, o_do, tui, now: (v.bm.bam(mon, o_do) and (v.vp.lan.__setitem__(mon, v.vp.lan.get(mon, 0) + 1)), None)[1]; v.xu_ly(S0(scanner=1)); time.sleep(0.13); v.vp.nhip(QD, B, OK, {"scanner": 1}, time.perf_counter(), CU); co = v.vp.t_soi is not None; v.bm.huy(); cho(lambda: v.bm.ban); v.xu_ly(S0(scanner=1)); xem("mở bảng bấm Kính bị huỷ giữa chừng: cho bấm lại", co and v.vp.t_soi is None and "scanner" not in v.bm.hut, v.vp.t_soi)
 v = vong(); d = v.nao._dat; bang_v.noi_vong(v); xem("gọi noi_vong 2 lần chỉ bọc 1 lần", v.nao._dat is d)
 
+# ---- ngung (trận đã ngã ngũ) + gom (Sâm, Radar, Kính trong 1 lần khoá phím) ----
+v = vong(ngung=lambda: True); xem("boss chết rồi (131100: 13 lần Radar vô ích): thôi Radar / Kính / Sâm cả Ctrl lẫn bảng V; Kim, món đánh vẫn bấm", [v.bm.bam("radar", OR, "radar"), v.bm.bam("radar", OR), v.bm.bam("scanner", OK), v.bm.bam("pin", OD), v.bm.bam("needle", [""] * 10 + ["needle"])] == [None, None, None, "so", "bang"]); cho(lambda: v.bm.ban)
+OG = ["spring", "tshield", "shield", "glue", "remote", "pin", "dart", "needle", "ginseng", "", "", "", "scanner", "", "", "", "", "", "", "", "radar"]; GOM = ("ginseng", "radar", "scanner"); TG = dict(ginseng=1, radar=5, scanner=2)
+duong = lambda *ms: sum(([9, *cach_bam(m, OG)[1], 59] for m in ms), [])
+def gom(tui=TG, od=OG, ctrl=None):
+    v = bang_v.noi_vong(Vong(), gom=GOM); v.vp._bam = lambda *a: None; v.xu_ly(S0(**tui)); time.sleep(0.13); return v, v.bm.bam("ginseng", od, ctrl)
+v, r = gom(); t = time.perf_counter(); giua = v.bm.bam("radar", OG); v.xu_ly(S0(**TG)); cho(lambda: v.bm.ban); dai = time.perf_counter() - t; nk = [z for z in v.dk.p.nk if isinstance(z, int)]; bv = [(k["mon"], k["xong"]) for n, k in v.sk if n == "bang_v"]
+xem("gom đầu trận: bấm Sâm thì Radar + Kính đi liền trong 1 lần khoá, đúng đường, mỗi món 1 sự kiện", r == "bang" and giua is None and nk == duong(*GOM) and bv == [(m, True) for m in GOM] and not v.dk.khoa and not v.dk.p.bang and dai < 0.85, nk, bv, round(dai, 2))
+xem("gom: sổ của vp ghi như não tự bấm (không bấm lại), Kính mở cửa nhận kết quả, lệnh đặt lúc đó vẫn hoãn", v.vp.lan == dict(radar=1, scanner=1) and "radar" in v.vp.t_bam and v.vp.t_soi is not None and v.vi == "bang_v_mo" and v.dk.nuot_space == 0 and v.vp.mon_thung(MOI, B.luoi, {}, v.vp.t_soi + 0.9) == {30: 33}, v.vp.lan, v.vp.t_soi, v.vi)
+v, r = gom(); time.sleep(0.24); v.bm.huy(); cho(lambda: v.bm.ban); v.xu_ly(S0(**TG)); bv = [(k["mon"], k["xong"]) for n, k in v.sk if n == "bang_v"]
+xem("gom bị huỷ giữa chừng (nguy): món chưa bấm báo huỷ để não bấm lại, bảng đóng, không tính hụt", bv[0] == ("ginseng", True) and [x[1] for x in bv[1:]] == [False, False] and not v.dk.p.bang and v.vp.t_soi is None and not {"radar", "scanner"} & set(v.bm.t_mon) and not v.bm.hut.keys() & {"radar", "scanner"}, bv, v.bm.t_mon.keys())
+v, r = gom(dict(ginseng=1, radar=0, scanner=2), OG, "scanner"); cho(lambda: v.bm.ban); xem("gom: món hết trong túi hoặc đang ở ô Ctrl thì không kéo theo", [k["mon"] for n, k in v.sk if n == "bang_v"] == ["ginseng"] and v.vp.lan == {}, v.sk)
+v, r = gom(); cho(lambda: v.bm.ban); v.xu_ly(S0(**TG)); time.sleep(0.13); v.bm.bam("ginseng", OG); cho(lambda: v.bm.ban); xem("gom: Sâm hụt phải bấm lại thì không kéo Radar / Kính lần hai", [k["mon"] for n, k in v.sk if n == "bang_v"] == [*GOM, "ginseng"], [k["mon"] for n, k in v.sk if n == "bang_v"])
+
 import cv2
 mau = cv2.imread(os.path.join(os.path.dirname(os.path.abspath(__file__)), "mau", "bang_v_x.png")); rng = np.random.RandomState(1); trong = rng.randint(0, 255, (632, 800, 3), np.uint8); mo = trong.copy(); mo[300:300 + mau.shape[0], 430:430 + mau.shape[1]] = mau
 

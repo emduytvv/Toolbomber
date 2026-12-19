@@ -341,7 +341,10 @@ class Nick:
         v.nao.co_pet = v.nao.danh and (self.pet() or "").startswith(THUY_LONG)
         if hasattr(v, "pet_phong"): v.pet_phong = self.pet() or ""      # não mới tự xét pet theo chuỗi này mỗi nhịp
         if (self.pet() or "").startswith(PET_HUT): v.nao.nv = NhatHut(v.nao, v.nao.nv.cfg, v.nao.nv.sk)
-        if hasattr(bang_v, "noi_vong") and hasattr(v, "bm"): bang_v.noi_vong(v, lambda: bool(v.nao.don.buoc or v.nao.cua.xa_minh))      # bảng V đang mở thì không đặt bóng hụt, không mở bảng lúc dở đòn
+        if hasattr(bang_v, "noi_vong") and hasattr(v, "bm"):                # bảng V đang mở thì không đặt bóng hụt, không mở bảng lúc dở đòn, boss chết thì thôi Radar, Sâm + Radar + Kính đầu trận bấm liền 1 lần khoá (mon/bang_v.py)
+            don = lambda: bool(v.nao.don.buoc or getattr(v.nao, "tieu", None) or v.nao.cua.xa_minh); gom = ("ginseng",) + (("radar",) if v.ts.get("dung_radar") else ()) + (("scanner",) if v.ts.get("dung_kinh") else ())
+            try: bang_v.noi_vong(v, don, ngung=lambda: v.nao.t_chet is not None, gom=gom)
+            except TypeError: bang_v.noi_vong(v, don)                        # mon/ đóng băng bản cũ
         return v      # không phải Thủy Long: không tính lượt pet cứu, bị nhốt là Kim ngay
 
     def _co_anh(self, anh, bat):

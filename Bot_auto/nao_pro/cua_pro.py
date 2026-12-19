@@ -1,6 +1,6 @@
 """Cửa an toàn của não chuyên nghiệp = nao/cua.py + duyệt quả NỐI + MÓN (cách làm theo nao_boss/cua_boss.py, chép phần cần, không import):
   - KHIÊN đã xác nhận trong bộ nhớ: tia tắt hẳn trước giờ hết khiên (trừ bien_khien) không tính là nguy.
-  - BÓNG ĐIỀU KHIỂN của mình không tự nổ: chỉ nguy khi bị lây hoặc đã / đang xét bấm kích (no_som).
+  - BÓNG ĐIỀU KHIỂN của mình không tự nổ: chỉ nguy khi bị lây (nằm trong tia quả khác: nổ cùng lúc quả đó) hoặc đã / đang xét bấm kích (no_som).
   - Ô CÓ ĐINH: bóng nào thả vào là nổ ngay.
   - no_som = {id bóng: (sớm, muộn)}: quả sẽ nổ sớm vì mình kích / ném phi tiêu.
 """
@@ -105,6 +105,11 @@ class CuaPro(Cua):
         yen = {i for i in self.xa if i not in ns and i in lich.du_bao and not lich.du_bao[i][2]}
         if yen:
             for o in list(lich.o): lich.o[o] = [k for k in lich.o[o] if k.nguon not in yen]
+        lay = {i for i in self.xa if i not in ns and i not in yen and i in lich.du_bao}      # Bóng điều khiển nằm trong tia quả khác: nổ THEO quả đó (đo 3 / 3), giờ muộn nhất = quả thường nổ muộn nhất, không phải +60 s
+        if lay:
+            tran = max((e[1] for i, e in lich.du_bao.items() if i not in self.xa), default=now + 60.0) - (now + 60.0)
+            if tran < 0:
+                for o in list(lich.o): lich.o[o] = [k._replace(muon=k.muon + tran) if k.nguon in lay else k for k in lich.o[o]]
         for q in self.dinh_ke: lich.them((q % COT, q // COT), Khoang(now, now + 0.95, -3, "dinh_ke", True))      # Đinh có địch đứng sát: nó thả bóng là nổ tức khắc
         for x in ban.tia:
             hien = now - ((0.48 if x.loai == 0 else self.so.tia_song_con) - x.con)

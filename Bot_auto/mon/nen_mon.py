@@ -68,7 +68,8 @@ def canh(luoi, o, tam, chan=()):
 
 
 def vung(tt, o, tam, luc):
-    """quả ở ô o nổ lúc `luc`, kéo theo mọi bóng nằm trong tia (trừ Bóng điều khiển: không bị lây, theo cua_boss.py)"""
+    """quả ở ô o nổ lúc `luc`, kéo theo mọi bóng nằm trong tia, KỂ CẢ Bóng điều khiển chưa kích (giờ nổ None). Đo 19/12 bằng do_lay.py, 209 bản ghi, 352 quả điều khiển:
+    3 quả nằm trong chữ thập của bom khác lúc bom đó nổ, cả 3 nổ theo ngay (121026 giây 7,29; 130544 giây 17,39; 133011 giây 14,68), 0 quả nằm trong tia mà không nổ"""
     ra = {}; hang = [(o, tam, luc)]; da = {o}; theo = []
     while hang:
         i, s, t = hang.pop(0)
@@ -76,7 +77,7 @@ def vung(tt, o, tam, luc):
             g = t + max(0, k - 1) * TS["lan_tia"]
             if g < ra.get(j, MAI): ra[j] = g
             b = tt.bong.get(j)
-            if b and j not in da and b[0] is not None and b[0] > g: da.add(j); theo.append(j); hang.append((j, b[1], g))
+            if b and j not in da and (b[0] is None or b[0] > g): da.add(j); theo.append(j); hang.append((j, b[1], g))
     return ra, theo
 
 

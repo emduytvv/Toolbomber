@@ -16,10 +16,10 @@ def lich(tt, them=()):
     xong = set()
     while len(xong) < len(B):
         o = min((i for i in B if i not in xong), key=lambda i: B[i][0]); xong.add(o); t, s = B[o]
-        if t >= MAI: break                                             # Bóng điều khiển: không tự nổ, không bị lây
+        if t >= MAI: break                                             # Bóng điều khiển còn lại: không tự nổ, không quả nào lây tới
         for j, k in canh(tt.luoi, o, s):
             g = t + max(0, k - 1) * TS["lan_tia"]; l.setdefault(j, []).append((g, g + TS["tia"]))
-            if j in B and j not in xong and B[j][0] < MAI: B[j][0] = min(B[j][0], g)
+            if j in B and j not in xong: B[j][0] = min(B[j][0], g)       # Bóng điều khiển nằm trong tia cũng nổ theo (đo 3 / 3, nen_mon.vung)
     return {o: sorted(v) for o, v in l.items()}
 
 

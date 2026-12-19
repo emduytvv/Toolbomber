@@ -65,7 +65,7 @@ def ban_tay():
     v, theo = vung(tt_(bong={O(8, 5): (101.0, 2, True), O(8, 7): (102.0, 4, True)}), O(5, 5), 3, 100.0)
     xem("vùng: kéo bom nằm trong tia nổ theo, cả dây", set(theo) == {O(8, 5), O(8, 7)} and O(12, 7) in v and abs(v[O(8, 5)] - 100.066) < 1e-6, theo)
     xem("vùng: thùng chặn tia", O(7, 5) not in vung(tt_(luoi=luoi((7, 5, "2"))), O(5, 5), 3, 0)[0])
-    xem("vùng: Bóng điều khiển không bị lây", not vung(tt_(bong={O(7, 5): (None, 3, True)}), O(5, 5), 3, 0)[1])
+    xem("vùng: Bóng điều khiển nằm trong tia thì nổ theo", vung(tt_(bong={O(7, 5): (None, 3, True)}), O(5, 5), 3, 0)[1] == [O(7, 5)])
     t = tt_(); v = vung(t, O(5, 5), 3, 100.07)[0]; b = boss(6, 5)
     xem("kịp: báo trước 0,07 s thì địch cách 1 bước vẫn dính", kip(t, b, v, 100.0).dinh); v = vung(t, O(5, 5), 3, 100.6)[0]
     xem("kịp: báo trước 0,6 s thì ra kịp", not kip(t, b, v, 100.0).dinh)

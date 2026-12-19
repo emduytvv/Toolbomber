@@ -3,7 +3,7 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kiem_mon as K
 from kiem_mon import O, boss, luoi, tt_, xem
-from nen_mon import MAI
+from nen_mon import MAI, vung
 from loi_thoat import bit, lich, tre
 N = 100.0                                                              # tt_() để now = 100, tốc 200 px/s = 0,2 s / ô
 HANG = [(c, 4, "1") for c in range(15)] + [(c, 6, "1") for c in range(15)]      # hành lang 1 hàng, r = 5
@@ -20,6 +20,9 @@ def ban_tay():
     tt = tt_(luoi=luoi(*HANG), bong={O(3, 5): (N + 2.0, 2, True), O(4, 5): (N + 2.5, 6, True)}); l = lich(tt); xem("nổ dây chuyền: quả sau nổ theo giờ quả trước", l[O(5, 5)][0][0] < N + 2.1, l[O(5, 5)])
     tt = tt_(tia={O(5, 5): N + 0.3}); xem("đang đứng trong tia cháy: hết lối", tre(tt) < 0)
     tt = tt_(bong={O(5, 3): (None, 3, True)}); xem("Bóng điều khiển chưa kích: không có giờ nổ, không tính", tre(tt) == MAI)
+    tt = tt_(luoi=luoi(*HANG), bong={O(1, 5): (N + 1.0, 2, False), O(3, 5): (None, 4, True)}); l = lich(tt); v, theo = vung(tt, O(1, 5), 2, N + 1.0)
+    xem("Bóng điều khiển nằm trong tia bom khác: nổ theo (130544 giây 17,39), tia nó tới chỗ mình", O(5, 5) in l and abs(l[O(5, 5)][0][0] - (N + 1.0)) < 0.2 and theo == [O(3, 5)] and O(7, 5) in v and tre(tt) < 1.0, l.get(O(5, 5)), theo)
+    tt = tt_(luoi=luoi(*HANG), bong={O(0, 5): (N + 1.0, 2, False), O(3, 5): (None, 4, True)}); xem("Bóng điều khiển ngoài tầm bom đó: vẫn nằm yên", tre(tt) == MAI and vung(tt, O(0, 5), 2, N + 1.0)[1] == [])
     # bịt lối: mình ở hành lang, vừa thả 1 quả bên trái, địch đứng bên phải
     L = luoi(*HANG, (9, 4, "0")); t0 = dict(luoi=L, c=5, bong={O(4, 5): (N + 2.9, 6, True)})
     g, x, o = bit(tt_(**t0)); xem("không có địch: số xấu nhất = số thường", g == x and o == -1, g, x)

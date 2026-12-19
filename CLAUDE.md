@@ -42,8 +42,14 @@
     thay luật cũ mặc định `sonnet`). Áp cho agent tạo mới từ lúc đó.
   - **Codex PHÂN TÍCH, Claude TƯ DUY + CODE** (người dùng chốt lại 19/12/2026): Codex đọc trận ghi, video, số liệu rồi rút nhận xét;
     thiết kế tư duy / thuật toán não và viết code là Claude. Cần cắt ảnh / lấy số thì Claude viết script chuẩn bị sẵn cho Codex.
-  - **Codex hết usage → báo người dùng, Claude làm tiếp luôn phần phân tích** (không đứng chờ). Khi người dùng báo đã đổi tài khoản
-    Codex thì giao lại cho Codex như cũ. Claude không tự đăng xuất / đổi tài khoản. (19/12/2026)
+  - **VIỆC ĐỨT GIỮA CHỪNG THÌ NỐI TIẾP, KHÔNG LÀM LẠI TỪ ĐẦU, KHÔNG BỎ DỞ** (người dùng 19/12/2026, vì làm lại phí usage). Hết credits, tắt phiên, reset
+    xong thì việc ĐẦU TIÊN là rà cái gì đang dở rồi nối:
+    - Codex: `codex exec resume … <id phiên> -` (id ở dòng `session id:` đầu log; phiên lưu ở `~/.codex/sessions/`). Chạy Codex là phải lưu id ngay.
+    - Agent Claude: SendMessage theo mã agent (bản ghi ở `~/.claude/projects/-Users-mai-ngx-BomberTool/<phiên>/subagents/agent-<mã>.jsonl`).
+      Không nối được mới mở agent mới, và phải lấy phần dở từ bản ghi cũ giao cho nó.
+    - Mã agent, id phiên, việc đang dở luôn ghi ở Bot_auto/TIEN_DO.md. Việc lâu chạy tách khỏi phiên (`Bot_auto/do_dac/chay_roi.py`).
+  - **Codex hết usage → báo người dùng rồi ĐỢI họ đổi tài khoản**, Claude không làm thay phần phân tích (người dùng 19/12/2026 15:24, thay ý cũ); đổi xong
+    thì nối tiếp phiên cũ. Claude không tự đăng xuất / đổi tài khoản.
   - **Review sau mỗi lô trận phải công tâm, tìm lỗi liên tục để sửa**, không đánh giá cho xong: người review khác người viết code, soi cả trận thắng
     (chi tiết: Bot_auto/CHOT.md mục 2). (người dùng 19/12/2026)
   - Song song thì không cho 2 bên sửa chung 1 file. Nhiều lệnh: viết script **bash** (zsh không tách chữ ở `set -- $x`).
