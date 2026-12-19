@@ -1,0 +1,28 @@
+{
+ "id": "tran_08",
+ "video": "Screen Recording 2026-12-19 at 11.58.25.mov",
+ "cd0": 42.0,
+ "cd1": 44.1,
+ "ov": 99.7,
+ "r0": 102.6,
+ "r1": 107.3,
+ "kq": "thua",
+ "ghi_chu": "",
+ "clip0": 41.0,
+ "clip1": 107.8,
+ "dong_ho": {
+  "a": 44.828,
+  "s": 1.001,
+  "sai": 0.018,
+  "n": 44,
+  "e_dau": 0,
+  "e_cuoi": 54,
+  "t_dau": 44.317,
+  "t_cuoi": 98.883
+ },
+ "t0": 44.83,
+ "toc_do": 1.0009,
+ "thieu_dau_s": 0.0,
+ "giay_ket": 54.87,
+ "giay_bang_kq": 57.77
+}

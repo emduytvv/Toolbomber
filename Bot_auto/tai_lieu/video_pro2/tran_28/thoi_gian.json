@@ -1,0 +1,28 @@
+{
+ "id": "tran_28",
+ "video": "Screen Recording 2026-12-19 at 12.22.10.mov",
+ "cd0": 160.8,
+ "cd1": 162.8,
+ "ov": 241.8,
+ "r0": 245.1,
+ "r1": 249.8,
+ "kq": "thang",
+ "ghi_chu": "giua tran (186-192 s) man hinh doi sang trinh duyet ~6 s",
+ "clip0": 159.8,
+ "clip1": 250.3,
+ "dong_ho": {
+  "a": 163.637,
+  "s": 1.002,
+  "sai": 0.126,
+  "n": 36,
+  "e_dau": 0,
+  "e_cuoi": 60,
+  "t_dau": 163.067,
+  "t_cuoi": 224.25
+ },
+ "t0": 163.64,
+ "toc_do": 1.0016,
+ "thieu_dau_s": 0.0,
+ "giay_ket": 78.16,
+ "giay_bang_kq": 81.46
+}

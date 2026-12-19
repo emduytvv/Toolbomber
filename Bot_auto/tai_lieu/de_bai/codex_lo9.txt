@@ -1,0 +1,11 @@
+Bạn là người REVIEW ĐỘC LẬP. Viết tiếng Việt có dấu. Người dùng yêu cầu review công tâm, tìm lỗi liên tục để sửa, không đánh giá cho xong.
+Đọc: Bot_auto/CHOT.md (mục 2, 8, 11), cuối Bot_auto/tai_lieu/thiet_ke/nao_san_boss.md, Bot_auto/tai_lieu/thiet_ke/mon_chung.md, Bot_auto/bo_nho/BOSS.md (lô 5–9), review trước của bạn Bot_auto/tai_lieu/phan_tich/20261219_boss_lo6.md. Code đánh lô này: commit 0ee0404, thư mục Bot_auto/nao_boss_moi/ và Bot_auto/mon/ (dùng git show, vì bản trên đĩa đang được sửa tiếp); bản đóng băng ở Bot_auto/san_boss/ban_ghi/nao_dong_bang/.
+Dữ liệu Bot_auto/san_boss/ban_ghi/20261219_<giờ>_{MxD,xyztt}.jsonl.gz: 130313 130421 (bộ ô cũ), 130544 130816 130845 131100 131237 131327 131356 131433 131718 131937 (kiểm lại trận nào bắt đầu bộ ô mới: Radar ở bảng V). Main đã đếm: Super Fighter hạ 4/4 (10,5–16,3 s); Dark Hero hạ 5/8: 18,5 19,5 48,3 57,8 112,8, HOÀ 130544, 131433, 131718. Đinh 25 cái không xịt. Phi tiêu chỉ ném 4 cái / 12 trận.
+Công cụ chỉ đọc: Bot_auto/san_boss/{bang_lo,gop_lo,mo_bom,san_trong,bang_ab}.py; python = ~/SacNuocAutoClick/.venv/bin/python.
+Trả lời:
+1. Ba trận hoà: chia giây như review trước, quãng trống nào, vì sao (131718 chỉ nhốt 1 lần ở giây 90,4: 3 Đinh và các món khác đi đâu). So với 2 trận hạ < 20 s (130421, 131237): cái gì KHÁC, là do may hay do làm đúng gì có thể lặp lại.
+2. Bảng V + bộ ô mới: giây mù Radar, số lần mở bảng, dài bao lâu, có dính / lỡ đòn vì mở bảng không. Sâm ăn ở giây mấy.
+3. Đinh 25/25 nổ nhưng nhốt được mấy; các cái không nhốt: "dư" bao nhiêu, boss đi đâu. Phi tiêu: vì sao chỉ 4 lần, từng lần ra sao; Lò xo có dùng không. Keo lên / boss dính / mình giẫm (cờ tránh bẫy trong nao/ đang tắt).
+4. Lỗi lô 6 đã báo cái nào hết thật, cái nào còn (kẹt lúc chạm cuối, đặt bom thừa sau lần nhốt cuối, phủ boss chỉ 9–10 %, giờ dây). Lỗi MỚI của bản này.
+5. Danh sách lỗi theo giây mất: trận + giây, dòng code, cách sửa, cách kiểm. Tách ĐO ĐƯỢC và SUY ĐOÁN, nói cỡ mẫu. Cuối cùng: 3 việc để Dark Hero không còn hoà khi chỉ BLUEE dame.
+Luật: CHỈ ĐỌC. Không sửa .py / .json, không chạy tool điều khiển game, không gửi phím / chuột, không mở socket /tmp/sacnuoc_*, không đụng treo/tai_khoan.json. Máy đang chạy bot thật: script nặng chạy qua Bot_auto/do_dac/nang.sh <lệnh>. Chỉ ghi đúng 1 file trong dự án: Bot_auto/tai_lieu/phan_tich/20261219_boss_lo9.md (gọn, có bảng; đừng dài quá 200 dòng).

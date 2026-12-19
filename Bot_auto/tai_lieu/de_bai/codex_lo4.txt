@@ -1,0 +1,14 @@
+Bạn là người REVIEW ĐỘC LẬP các trận săn boss của một bot chơi "Sặc Nước Online". Viết tiếng Việt có dấu. Người dùng yêu cầu: review công tâm, tìm lỗi liên tục để sửa, KHÔNG đánh giá cho xong.
+
+Đọc trước: Bot_auto/README.md, Bot_auto/CHOT.md (mục 2, 4, 8, 11), Bot_auto/tai_lieu/thiet_ke/nao_san_boss.md (nhất là mục cuối), Bot_auto/bo_nho/BOSS.md. Code não đang chạy: Bot_auto/nao_boss/. 
+Dữ liệu: 9 trận lô 4 trong Bot_auto/san_boss/ban_ghi/: 20261219_094636, 094826, 095121, 095341, 095533, 095809, 095854, 100022, 100102 (mỗi trận có _MxD.jsonl.gz, _xyztt.jsonl.gz, _MxD.don.txt, thư mục _anh). Công cụ chỉ đọc: Bot_auto/san_boss/bang_lo.py, gop_lo.py, mo_bom.py, Bot_auto/nao_boss/mo_don.py; python = ~/SacNuocAutoClick/.venv/bin/python. Được viết script phân tích riêng ở thư mục tạm.
+
+Việc: tự mổ từng trận, kể cả trận THẮNG (thắng chậm cũng là lỗi), rồi trả lời:
+1. Bảng dòng thời gian từng trận: những đoạn > 8 s boss không dính gì. Trong đoạn đó bot làm gì (farm, né, chạy xa, hết suất bom, hết món, boss đang khiên...), chia giây theo từng nguyên nhân, cộng lại cả lô.
+2. Bom: quả nào phí, vì sao. Có lúc nào thả hết suất rồi không còn quả để nối khi boss vào vùng sắp nổ không: đếm số CƠ HỘI NỐI BỊ LỠ (gốc còn 0,25–0,5 s, boss trong vùng, mình tới được, nhưng không nối) và lý do.
+3. Món xịt: từng lần Keo / Đinh / Bóng điều khiển / khiên bấm mà không ra kết quả: giây, ô, vì sao (ô có bẫy, boss khiên, boss né, bị từ chối...).
+4. Trận 100102 kết thúc giây 36,6 mà boss chưa dính lần nào: vì sao hết trận. Trận 095121 hoà: vì sao 102 giây cuối không dính.
+5. Những kết luận trong mục cuối nao_san_boss.md và chú thích trong code có chỗ nào SAI hoặc số không đứng vững không. Hãy cố bác bỏ, đừng xác nhận cho qua.
+6. Danh sách lỗi xếp theo số giây mất: trận + giây, số đo, nguyên nhân chỉ tới dòng code, cách sửa, cách kiểm. Tách rõ ĐO ĐƯỢC và SUY ĐOÁN; nói cỡ mẫu; chỗ nào chưa soi được thì ghi ra.
+
+Luật: CHỈ ĐỌC. Không sửa .py / .json, không chạy tool điều khiển game (tim_boss.py, choi.py, vong_*.py, nick.py), không gửi phím / chuột, không mở socket /tmp/sacnuoc_*, không đụng file mật khẩu treo/tai_khoan.json. Chỉ ghi đúng 1 file trong dự án: Bot_auto/tai_lieu/phan_tich/20261219_boss_lo4.md (gọn, có bảng).

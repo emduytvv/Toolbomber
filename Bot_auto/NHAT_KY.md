@@ -92,3 +92,11 @@ Lịch sử theo mốc, số liệu và sự cố cũ. **Trạng thái hiện t�
 - 18/12 21:3x: đổi nick test HLM36 → BLUEE (HLM36 không còn Siêu Thiên Sứ). Agent đo tự tắt HLM36 (PID 23245), mở BLUEE.
 - 18/12 21:4x: BLUEE PID 26282, Siêu Lucy (game để sẵn Thiên Sứ, phải chọn lại). **BLUEE hết Radar** → chưa kiểm được tầm máy qua
   Radar. Sau đó người dùng đã cho mua bằng vàng + kéo vào ô → 18/12 ~22h mua 999 (24.975 vàng), xếp ô số 1, Khoan sang ô 8; sau 3 trận còn 985.
+
+## 19/12/2026, 10:00–15:00 (tóm tắt; số chi tiết: `bo_nho/BOSS.md` lô 4–9, `tai_lieu/phan_tich/`)
+- **Boss:** pet hút vàng (10:02) → lô 5 mốc bản cũ → lô 6 não `5ba59ccd` → lô 7 A/B 20 trận → lô 8 → lô 9 não `1ceffab7` (hết xịt Đinh, bấm bảng V, ô mới). BLUEE ~1,93 triệu vàng lúc 10:46 → 2,64 triệu lúc 13:02.
+- **HLM36:** đổi bộ đồ 2 lần (Lò xo, Khiên đội; bỏ Khiên Plus; Kim sang V), farm ước lượng theo trận, đánh theo vòng nối, tránh Keo mình, chốt mạng. Thắng trận đầu 105248; nhanh nhất 132145 (giây 120).
+- **Phần chung `mon/`** lập theo yêu cầu đồng bộ 2 não: bang_v, vong, noi_bom, don_no, di_dung.
+- **Claude tự sai, đã đính chính:** nối sát boss "5 / 19" (thật 3 quả, 16 là Bóng điều khiển); Bóng điều khiển "5 / 6 so với 2 / 20" (2 thước khác nhau); Đinh lên bom "3 / 3" (thật 6 / 9); quên cho Codex review HLM36
+  5 lô; bảo "nối để giữ nhịp" làm 84 / 142 quả nối không phủ ai; chạy nhiều việc nặng cùng lúc làm HLM36 giật và dính.
+- 13:30–14:42 dừng agent Claude vì hết usage; Codex hết usage 14:01, có lại 14:44.

@@ -228,6 +228,7 @@ Não của từng trận ở trường "nao" trong `san_boss/nhat_ky.jsonl`. B�
 - Món vàng sót sau khi boss gục: lô 7 trung bình 9,3, nửa đầu lô 8 12,8 món / 75, do giật qua lại ở ranh 2 ô (đã sửa, cụm 12:52 bắt đầu dùng; bộ thử `san_boss/thu_nhat.py`).
 
 ## LÔ 9 (13:02–13:20, não `1ceffab7` đóng băng ở `san_boss/ban_ghi/dong_bang_1ceffab7/`, commit 0ee0404)
+**Từ 13:24: `1ceffab7` + bộ ô mới là MẶC ĐỊNH** (main quyết: BLUEE gục 0, dính 1 trong 12 trận). Dark Hero hoà 3 / 8 (gồm 2 trận ô cũ), đang chờ Codex review.
 - **9a, bộ ô cũ, 2 trận** (`20261219_130313`, `130421`): Dark Hero hạ 2 / 2 (48,3 và 18,5 s).
 - **9b, BỘ Ô MỚI, 10 trận:** hạ 7 / 10, BLUEE gục 0, dính 1. **Hoà 3 / 6 Dark Hero: `130544`, `131433`, `131718`** (131718 tới giây 90,4 mới nhốt được lần đầu).
 

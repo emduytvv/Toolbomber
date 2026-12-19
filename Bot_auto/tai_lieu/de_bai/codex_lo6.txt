@@ -1,0 +1,11 @@
+Bạn là người REVIEW ĐỘC LẬP. Viết tiếng Việt có dấu. Người dùng yêu cầu review công tâm, tìm lỗi liên tục để sửa, không đánh giá cho xong.
+Đọc: Bot_auto/CHOT.md (mục 2, 8, 11), Bot_auto/tai_lieu/thiet_ke/nao_san_boss.md, cuối Bot_auto/bo_nho/BOSS.md (LÔ 5, LÔ 6), review trước của bạn Bot_auto/tai_lieu/phan_tich/20261219_boss_lo4.md. Code: Bot_auto/nao_boss_moi/ (bản 5ba59ccd, đánh lô 6) so với Bot_auto/nao_boss/ (bản cũ, lô 5).
+Dữ liệu Bot_auto/san_boss/ban_ghi/ (mỗi trận _MxD.jsonl.gz, _xyztt.jsonl.gz, _MxD.don.txt): lô 6 = 20261219_ 111336 111610 111817 111929 112007 112155 112416 112623 112742 112918; lô 5 = 20261219_ 103030 103129 103344 103738 104007 104054 104212 104310 104338 104438. Công cụ chỉ đọc: Bot_auto/san_boss/{bang_lo,gop_lo,mo_bom,san_trong}.py; python = ~/SacNuocAutoClick/.venv/bin/python.
+Câu hỏi chính: DARK HERO VẪN CHẬM. Trả lời theo thứ tự:
+1. Các quãng trống dài giữa 2 lần nhốt (112007 26,0→81,7; 112155 14,7→69,0; 112416 17,9→75,3; 111336 39,2→82,2 và tương tự ở lô 5): từng giây bot làm gì, còn món gì, boss ở đâu, cưỡi thú hay khiên không. Vì sao bom thường không ăn. Cái gì KHÁC ở những lần nhốt được.
+2. Nối sát (<0,5 s) vẫn gần như không có: 18 sự kiện boss_noi, đếm bao nhiêu cơ hội thật (gốc của mình HOẶC của boss còn 0,25–0,5 s, boss không kịp ra, mình tới được và có đường rút) và từng lý do bỏ, chỉ tới dòng code. Nếu cơ hội vốn rất ít thì nói thẳng là hướng nối sát không đủ, và cần tạo cơ hội thế nào.
+3. Đinh là món ăn nhất (12/24), Bóng điều khiển nhanh cũng ăn khi boss trong vùng. Dùng có đúng lúc không, có bị xả hết sớm rồi trơ ra không; chia ra cả trận thì có lợi không.
+4. Lỗi đã báo ở lô 4 cái nào hết THẬT, cái nào còn, bằng số. Lỗi MỚI do bản mới gây ra. 
+5. So lô 5 và 6 có kết luận được gì không với cỡ mẫu này; cần bao nhiêu trận.
+6. Danh sách lỗi xếp theo giây mất: trận + giây, dòng code, cách sửa, cách kiểm. Tách ĐO ĐƯỢC và SUY ĐOÁN. Cuối cùng: 3 việc nên làm trước để Dark Hero chết nhanh hơn khi CHỈ 1 NICK (BLUEE) dame.
+Luật: CHỈ ĐỌC. Không sửa .py / .json, không chạy tool điều khiển game (tim_boss, choi, vong_*, nick), không gửi phím / chuột, không mở socket /tmp/sacnuoc_*, không đụng treo/tai_khoan.json. Chia việc chạy script song song vừa phải, đừng chiếm hết máy. Chỉ ghi đúng 1 file trong dự án: Bot_auto/tai_lieu/phan_tich/20261219_boss_lo6.md (gọn).

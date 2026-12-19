@@ -59,6 +59,9 @@ def giay(d):
         if d['r0'] is not None: out['giay_bang_kq'] = round(d['r0'] - kh['a'], 2)
     else:
         out['dong_ho'] = None
+        if d['cd1'] is not None:                                   # khong doc duoc dong ho: uoc t0 = cd1 + 0,75 (cac tran khac 0,7-0,8), sai ~0,1 s
+            out['t0'] = round(d['cd1'] + 0.75, 2); out['toc_do'] = 1.0; out['thieu_dau_s'] = 0.0; out['t0_uoc'] = True
+            if d['ov'] is not None: out['giay_ket'] = round(d['ov'] - out['t0'], 2)
     p = thu_muc(d); json.dump(out, open(p + '/thoi_gian.json', 'w'), ensure_ascii=False, indent=1)
     return out
 

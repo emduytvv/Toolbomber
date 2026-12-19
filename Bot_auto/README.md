@@ -17,9 +17,11 @@ Tách hẳn khỏi `train/` (bot nhìn ảnh cũ, đã dừng).
 | `nao/` | Não né + farm, **bản khoá** |
 | `nao_boss/` | Não săn boss, kế thừa `nao/` |
 | `nao_pro/` | Não chuyên nghiệp, kế thừa `nao/` |
-| `mon/` | Cách dùng món, CHUNG cho 2 não (đang viết; thiết kế `tai_lieu/thiet_ke/mon_chung.md`) |
+| `mon/` | Phần CHUNG của 2 não: bấm bảng V, vòng nối sát, nối bom, dùng món, đi đứng (thiết kế `tai_lieu/thiet_ke/mon_chung.md`) |
 | `san_boss/` | Đăng nhập, xếp đồ, tìm boss 2 nick, ghi trận boss |
 | `tai_lieu/thiet_ke/` | Tư duy đã duyệt: `nao_tong_hop.md` (né), `nao_san_boss.md`, `nao_chuyen_nghiep.md`. Còn lại là bản nháp nền |
+| `tai_lieu/phan_tich/`, `tai_lieu/de_bai/` | Review của Codex từng lô (`video/`: phân tích video pro từng cặp trận); đề bài mẫu giao Codex |
+| `tai_lieu/video_pro2/` | 44 trận cắt từ 5 video pro mới (game mình, Leo hạng 1 đấu 1) + script trích, `codex_cap.sh` |
 | `tai_lieu/` | `VIDEO_PRO.md` + `video_pro/` (phân tích 3 video người pro), `VIDEO_TOOL_KHAC.md` |
 | `../dylib/` | Phía game: `autoclick.m` (bấm ngầm + socket chỉ đọc), `mo_game.sh` |
 

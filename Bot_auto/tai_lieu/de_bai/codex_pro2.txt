@@ -1,0 +1,12 @@
+Bạn là người REVIEW ĐỘC LẬP bot HLM36 (nick trong trận xHyo), 1 đấu 4 máy Cực khó. Viết tiếng Việt có dấu. Người dùng yêu cầu review công tâm, tìm lỗi liên tục để sửa, không đánh giá cho xong; soi cả trận thắng.
+Đọc: Bot_auto/CHOT.md (mục 2, 4, 8, 11), Bot_auto/tai_lieu/thiet_ke/nao_chuyen_nghiep.md (nhất là các mục cuối: đồ mang, farm ước lượng, "MỖI QUẢ GỐC PHẢI CÓ QUẢ NỐI SÁT NÚT"), Bot_auto/tai_lieu/thiet_ke/mon_chung.md, Bot_auto/do_dac/SO_DO.md (mục 3, H, I), review cũ Bot_auto/tai_lieu/phan_tich/20261219_pro_lo1.md. Code: Bot_auto/nao_pro/, Bot_auto/mon/ (đang được agent khác sửa: bản đánh từng trận có thể khác bản trên đĩa; xem git log / git show c1e5321 cho bản 9dde2c68).
+Dữ liệu Bot_auto/do_dac/ban_ghi/: 20261219_111312, 111626, 113057, 114418, 114733, 120700, 121015 (_pro.jsonl.gz), thêm trận mới hơn nếu đã ghi xong. 113400 và 115048 là trận dở. Công cụ chỉ đọc: Bot_auto/nao_pro/mo_tran.py (FILE --chi-tiet), Bot_auto/nao_pro/dem_noi.py; python = ~/SacNuocAutoClick/.venv/bin/python.
+Trả lời theo thứ tự:
+1. Từng lần mình dính hoặc suýt dính (khiên lên < 0,15 s trước nổ, hết đường): giây, vì sao, nhìn ra được sớm nhất lúc nào, dòng code.
+2. Nối bom: kiểm lại con số 76 % gốc bỏ trống, 5,5 % nối < 0,6 s (dem_noi.py đúng không, có tính nhầm bom farm không). Sau pha farm, từng loại lý do bỏ. Khi nối sát thì tỉ lệ máy DÍNH (kể cả khiên) và bị NHỐT là bao nhiêu so với bom nằm lâu, có trừ nền. Vị trí quả nối phủ ô địch đang đứng sạch hay chỉ đè vùng cũ.
+3. Phi tiêu hụt (120700 + 121015: 0/6) so với lô trước 9/15: từng lần ném cách mấy ô, bom nổ sau bao lâu, địch ở đâu.
+4. Vì sao máy bị nhốt nhiều mà ít chết: từng lần nhốt sau pha farm, mình cách bao xa, có kịp chạm không, máy thoát bằng gì. Cách nào tăng số máy chết.
+5. Món: mỗi món dùng mấy lần, ăn mấy lần, món nào mang mà không dùng, dùng sai lúc.
+6. Farm mới (từ 113057) có làm đánh chậm / yếu đi không; mức tin của kết luận.
+7. Danh sách lỗi xếp theo mức hại: trận + giây, số đo, dòng code, cách sửa, cách kiểm. Tách ĐO ĐƯỢC và SUY ĐOÁN, nói cỡ mẫu. Cuối cùng 3 việc nên làm trước để THẮNG nhiều hơn.
+Luật: CHỈ ĐỌC. Không sửa .py / .json, không chạy tool điều khiển game (vong_pro, choi, tim_boss, nick, chuan_bi_do), không gửi phím / chuột, không mở socket /tmp/sacnuoc_*, không đụng treo/tai_khoan.json. Chạy script bằng nice, tối đa 3 luồng (máy đang chạy bot thật). Chỉ ghi đúng 1 file trong dự án: Bot_auto/tai_lieu/phan_tich/20261219_pro_lo2.md (gọn, có bảng).
