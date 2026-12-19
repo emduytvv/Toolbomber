@@ -12,6 +12,7 @@ from duong import San, MAI, buoc_tu, cs, gop, o_cua, tam_px
 from kieu import Khoang, COT, HANG
 from nhat_vang import nhat_thu
 from tam import TamBong
+from di_dung import diem_truot, truot
 
 NGAY = 2.99                                                 # bóng giả định "đặt từ ngần này giây trước" = sắp nổ ngay
 
@@ -71,14 +72,17 @@ class CuaBoss(Cua):
         if self.bat and i in self.dinh: self.cho_no.append((i, t, tam))
         else: super().da_bam_space(i, t, tam)
 
-    def _lich(self, them=(), kich=None):
+    dang_tieu = {}                                                      # {id bóng: giờ sớm nhất Phi tiêu ĐÃ ném làm nó nổ}
+
+    def _lich(self, them=(), kich=None, som=None):
         if not self.bat: return super()._lich(them)
-        ban, tam, now = self.ban, self.tam, self.now; gia = {}; tb = {}; thu = kich is not None
+        ban, tam, now = self.ban, self.tam, self.now; gia = {}; tb = {}; thu = kich is not None or som is not None
         if kich is None and self.dang_kich and now - self.dang_kich[1] < self.tsb["cho_bong"]: kich = self.dang_kich[0]
         kich = kich or frozenset()      # ĐÃ bấm kích, chưa thấy nổ: nổ bất cứ lúc nào
         ds = [(i, now - NGAY if i in self.dinh else t, s) for i, t, s in self.cho + list(them)] + [(i, now - NGAY, s) for i, _, s in self.cho_no]
         for n, (i, t, s) in enumerate(ds): gia[-10 - n] = bong_gia(-10 - n, i, t); tb[-10 - n] = TamBong(-10 - n, (), s, "minh", True, s, None, True)
         hcn = self._chu_nhat(); ep = {b.id: a for o, a, _, _ in hcn for b in ban.bong.values() if not b.mat and b.id not in self.chieu and (b.c, b.r) in o}      # bóng nằm trong vùng chiêu: nổ lây theo
+        for i, t in {**self.dang_tieu, **(som or {})}.items(): ep[i] = min(t, ep.get(i, t))      # Phi tiêu: nổ từ giờ sớm nhất tiêu tới nơi (trượt thì vẫn nổ đúng giờ cũ nên giữ giờ muộn)
         ok = {(k.c, k.r) for k in (ban.bong.get(i) for i in kich) if k is not None}
         if ok: ep.update({b.id: now for b in ban.bong.values() if not b.mat and b.id not in kich and (b.c, b.r) in ok})      # bóng cùng ô nổ theo
         bt = BanBoss(ban, gia, now, self.xa, kich, ep, self.tre_bong); tt_ = TamThem(tam, tb); cu = {i: b for i, b in bt.bong.items() if b.mat}
@@ -139,6 +143,18 @@ class CuaBoss(Cua):
                 if (nhat_thu(d.ma) if self.vang else d.ma in self.tsb["vang"]["tui_do"]) and 0 <= d.c < COT and 0 <= d.r < HANG and san.luoi[cs((d.c, d.r))] == "0": san.di[cs((d.c, d.r))] = True
         return san
 
+    def diem_toi(self, x, y, h, dt=None):
+        """+ TRƯỢT LÀN: ép phím ngang vào vật cản mà hơi lệch xuống là game tự đẩy mình xuống làn dưới (82 / 83 lần, 70 trận BLUEE)"""
+        if not self.bat or h is None or truot(self.san, x, y, h, self.now) is None: return super().diem_toi(x, y, h, dt)
+        return diem_truot(self.san, x, y, h, self.tt.toc(self.now) * ((self.ts["tam_xet"] if dt is None else dt) + 0.035), self.now)      # + 0,035 s: đổi phím xong 1-2 khung hình sau mới hết trượt
+
+    def duyet_dat(self, x, y, h, suat, du=None):
+        """du = biên dư đòi hỏi riêng cho quả NỐI (nhỏ hơn du_dat 0,15 của quả thường: giờ nổ của gốc đã biết chắc, biên ~0,2 s của lịch nguy vẫn giữ nguyên)"""
+        if du is None: return super().duyet_dat(x, y, h, suat)
+        cu = self.ts; self.ts = {**cu, "du_dat": du}
+        try: return super().duyet_dat(x, y, h, suat)
+        finally: self.ts = cu
+
     def duyet_kich(self, x, y):
         """bấm Space kích MỌI bóng điều khiển của mình ngay bây giờ: mình không chạm tia và còn đường trú"""
         if not self.xa_minh: return False
@@ -146,10 +162,13 @@ class CuaBoss(Cua):
         if not (san.sach_diem(x, y, self.now) and san.sach_diem(x1, y1, self.now)): return False
         return not san.cham(x, y, self.now + 0.05)[0] and not san.cham(x1, y1, self.now + 0.05)[0] and bool(self._ds_tru(san, x, y))
 
-    def duyet_no(self, x, y, ids):
-        """cho nổ sớm các quả `ids` (Phi tiêu) trong vài phần trăm giây tới: mình không chạm tia và còn đường trú"""
-        bt, l = self._lich(kich=frozenset(ids)); san = self._san(bt, l); x1, y1 = self.diem_toi(x, y, self.giu, 0.05)
-        return san.sach_diem(x, y, self.now) and san.sach_diem(x1, y1, self.now) and bool(self._ds_tru(san, x, y))
+    def duyet_no(self, x, y, h, som, du):
+        """ném Phi tiêu: som = {id bóng: giờ sớm nhất tiêu làm nó nổ}. Được đứng trong tia quả đó miễn là giữ mặt hướng h thêm một nhịp rồi vẫn kịp ra với biên `du` giây"""
+        bt, l = self._lich(som=som); san = self._san(bt, l); x1, y1 = self.diem_toi(x, y, h, 0.015)
+        if san.cham(x, y, self.now)[0] or san.cham(x1, y1, self.now + 0.05)[0]: return False
+        cu = san.now; san.now = self.now + 0.05                           # giữ mặt 0,05 s rồi mới bước được
+        try: kq = san.tim2(x1, y1); return any(kq.du(j) >= du for j in kq.sach)
+        finally: san.now = cu
 
     def duyet_dinh(self, x, y, i):
         """thả bóng lên ô Đinh mình đang đứng: nổ ngay dưới chân. Chỉ khi khiên ĐÃ XÁC NHẬN còn đủ lâu và sau khi hết khiên vẫn có đường"""
