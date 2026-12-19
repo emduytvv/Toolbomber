@@ -179,6 +179,8 @@ Khác nhau ở cách gây dame:
 - **Đánh boss: VÔ TRẬN DÙNG SÂM LUÔN để giết cho dễ** (người dùng 19/12/2026).
 - **CHỈ 1 NICK DAME: tìm cách hạ boss bằng riêng BLUEE** (người dùng 19/12/2026 ~11:00). xyztt chỉ né + nhặt vàng, không đánh cùng, không tính chuyện chạy tới cứu BLUEE.
   → BLUEE phải tự giữ đồ cứu (Kim / khiên) tới cuối trận.
+  → **xyztt chỉ đứng cho đủ người, không quan trọng** (người dùng ~12:40): không mua đồ, không thêm kỹ năng cho nó; dồn công vào BLUEE.
+  → Khiên Plus, Khiên tự động KHÔNG dùng được khi đánh boss (phòng Đại chiến cho 0 cái, kiểm 104 trận): BLUEE chỉ có 2 Khiên + 1 Khiên đội.
 - **VÀNG CÓ LÀ NHẶT HẾT** (người dùng 19/12/2026): Super Fighter đánh xong là hết trận; **Dark Hero xong còn vào map vàng, phải nhặt sạch cả map**.
   (Đo: mỗi ngày 5 lượt có thưởng; hết lượt thì game báo không nhận thưởng, 0 vàng → đang cho thoát ngay.)
 - **Tìm trận phải THẬT NHANH, KHÔNG DELAY; sửa xong phần này rồi mới train** (người dùng 19/12/2026).
