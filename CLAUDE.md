@@ -38,8 +38,7 @@
     dùng tự do): `codex exec -m gpt-6.3-astra -c model_reasoning_effort="high" -s workspace-write -C ~/BomberTool --skip-git-repo-check -o <file> - < de_bai.txt`
     (đề bài để trong file, đưa qua stdin; chạy nền mà quên stdin thì Codex treo; sau ~30 s xem log có chạy thật không).
     Đề bài: chỉ đọc, không sửa .py / .json, không gửi phím / chuột, chỉ ghi đúng file được giao.
-  - **Việc tư duy / thiết kế / viết code → agent Claude, LUÔN `model: "fable"` (Fable 5.2), `effort: "high"`** (người dùng chốt 19/12/2026;
-    thay luật cũ mặc định `sonnet`). Áp cho agent tạo mới từ lúc đó.
+  - **Việc tư duy / thiết kế / viết code → agent Claude, LUÔN `model: "opus"`, `effort: "high"`** (người dùng chốt 19/12/2026 ~16:15; thay Fable 5.2 vì tốn usage quá).
   - **Codex PHÂN TÍCH, Claude TƯ DUY + CODE** (người dùng chốt lại 19/12/2026): Codex đọc trận ghi, video, số liệu rồi rút nhận xét;
     thiết kế tư duy / thuật toán não và viết code là Claude. Cần cắt ảnh / lấy số thì Claude viết script chuẩn bị sẵn cho Codex.
   - **VIỆC ĐỨT GIỮA CHỪNG THÌ NỐI TIẾP, KHÔNG LÀM LẠI TỪ ĐẦU, KHÔNG BỎ DỞ** (người dùng 19/12/2026, vì làm lại phí usage). Hết credits, tắt phiên, reset

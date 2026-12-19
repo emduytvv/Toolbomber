@@ -20,7 +20,7 @@ Luật người dùng chốt: [CHOT.md](CHOT.md) (mục 2 cách làm + review; m
    | HLM36 | mục 2 + `tai_lieu/ban_giao/hlm36.md` | `ae4ed5f9a1952a8b0` |
    | Phần chung | mục 3 + `tai_lieu/ban_giao/phan_chung.md` | `a4cf6ccc8ad8453d8` |
 2. Bản ghi cũ ở `~/.claude/projects/-Users-mai-ngx-BomberTool/204d1201-390b-4248-a655-cd3d270a45c0/subagents/agent-<mã>.jsonl`: chỉ lọc đoạn cuối bằng script, đừng đọc cả. Đề bài mỗi agent phải kèm: file được sửa, luật an toàn, cách kiểm, "làm tiếp, không làm lại".
-3. **Codex: cũng là làm tiếp, không làm lại.** 20:27 tự chạy; xem mục 4. Trước khi chạy tay phải xem `pgrep -fl codex_nhom` để khỏi chạy trùng.
+3. **Codex: cũng là làm tiếp, không làm lại.** Xem mục 4. Trước khi chạy tay phải xem `pgrep -fl codex_nhom` để khỏi chạy trùng.
 4. Usage sắp cạn thì dừng bớt theo thứ tự: phần chung trước, rồi HLM36; não boss gần xong nhất nên giữ lại sau cùng. Dừng là ghi chỗ dở vào đây.
 
 ### 1. Não boss · còn ~25 % · mã cũ `a74959d5822e6145f`
@@ -46,7 +46,7 @@ Luật người dùng chốt: [CHOT.md](CHOT.md) (mục 2 cách làm + review; m
 - Đọc thêm: [ban_giao/phan_chung.md](tai_lieu/ban_giao/phan_chung.md).
 
 ### 4. Codex: video pro · 11 / 38 trận
-- Hết usage tới **20:25**. `scratchpad/cho_2026.sh` (PID 30910) tự chạy tiếp lúc 20:27 bằng 2 luồng. Máy khởi động lại thì script đó mất: chạy tay 2 lệnh dưới. Người dùng đổi tài khoản sớm: `kill 30910` rồi chạy ngay:
+- **Đang chạy** 2 luồng (người dùng báo có Codex lại; hẹn 20:27 đã huỷ). Kiểm: `pgrep -fl codex_nhom`. Bị đứt thì chạy lại đúng 2 lệnh này:
   `cd tai_lieu/video_pro2`
   `python3 ../../do_dac/chay_roi.py /tmp/codex_roi.log bash ./codex_nhom.sh "37 18 32 28 33" "16 24 01 12" "27 30 42 13 43"`
   `python3 ../../do_dac/chay_roi.py /tmp/codex_roi.log bash ./codex_nhom.sh "31 06 26 41 23" "35 03 05 22 19" "04 29 39 21 40"`
