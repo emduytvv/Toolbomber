@@ -23,7 +23,7 @@ Lệnh chạy trong `Bot_auto/san_boss/`, `PY=~/SacNuocAutoClick/.venv/bin/pytho
 
 ## Tham số
 - `--mau-doi 0,5,1,3` (mặc định): ở phòng chờ mỗi nick 1 màu đội KHÁC nhau (nick đánh đỏ, phụ 1 lam, phụ 2 vàng, phụ 3 lá); `--mau-doi ""` = không đổi màu. Gặp boss thì game tự gộp cả nhóm thành một đội (người dùng 20/12), không phải làm gì.
-- `--vao-danh 80,60` (mặc định, người dùng 03:18 20/12): trận boss còn 80 s (1:20) mà boss chưa gục thì nick phụ 1 (theo thứ tự `KHACH`) vào đánh chung: bật Sâm, xả món; còn 60 s (1:00) thì nick phụ 2 vào. `--vao-danh ""` = nick phụ chỉ né. Xem dòng `VÀO ĐÁNH CHUNG` trong log.
+- `--vao-danh 60,30` (mặc định, người dùng 03:24 20/12): trận boss còn 60 s (1:00) mà boss chưa gục thì nick phụ 1 (theo thứ tự `KHACH`) vào đánh chung: bật Sâm, xả món; còn 30 s thì nick phụ 2 vào. `--vao-danh ""` = nick phụ chỉ né. Xem dòng `VÀO ĐÁNH CHUNG` trong log.
 - `--o-lai 4.5-5.5` (`OLAI=4.5-5.5` ở `cay_vang.sh`, mặc định; người dùng 20/12): bàn thường đứng yên ngẫu nhiên 5–10 s từ lúc vào trận rồi mới thoát; 0 = thoát ngay. Có bóng người lạ trên sàn thì ra luôn. Gặp boss thì đánh ngay.
 - `--khach PID:TÊN`: ghi tay tên khi không đọc được từ bộ nhớ.
 

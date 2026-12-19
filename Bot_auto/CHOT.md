@@ -189,7 +189,7 @@ Khác nhau ở cách gây dame:
   → BLUEE phải tự giữ đồ cứu (Kim / khiên) tới cuối trận.
   → **xyztt chỉ đứng cho đủ người, không quan trọng** (người dùng ~12:40): không mua đồ, không thêm kỹ năng cho nó; dồn công vào BLUEE.
   → Khiên Plus, Khiên tự động KHÔNG dùng được khi đánh boss (phòng Đại chiến cho 0 cái, kiểm 104 trận): BLUEE chỉ có 2 Khiên + 1 Khiên đội.
-- **20/12/2026, cày vàng 3 nick (MxD đánh, 2 nick phụ):** nick phụ bình thường chỉ né; **boss chưa chết thì nick phụ vào đánh chung: CÒN 1:20 HLM39 vào, CÒN 1:00 MaiNgx vào (đổi 03:18, trước là 30 giây), không để thua hoặc hoà**, vào là bật Sâm + xả item (thay ý "chỉ 1 nick dame" cho đoạn cuối trận).
+- **20/12/2026, cày vàng 3 nick (MxD đánh, 2 nick phụ):** nick phụ bình thường chỉ né; **boss chưa chết thì nick phụ vào đánh chung: CÒN 1:00 HLM39 vào, CÒN 0:30 MaiNgx vào (chốt 03:24), không để thua hoặc hoà**, vào là bật Sâm + xả item (thay ý "chỉ 1 nick dame" cho đoạn cuối trận).
   Boss gục: nick phụ bấm Sâm, hết trận không còn túi đỏ nào trên sân (có 1 túi đỏ giả cho thêm vàng), rồi nhặt vàng lẻ. Trận thường đứng ~5 giây mới thoát; 3 nick 3 màu đội KHÁC nhau ở phòng chờ (gặp boss thì game tự gộp chung đội, không phải làm gì); phòng chờ quá 3 giây thì khoá ô trống; không mua đồ cho 2 nick phụ.
 - **VÀNG CÓ LÀ NHẶT HẾT** (người dùng 19/12/2026): Super Fighter đánh xong là hết trận; **Dark Hero xong còn vào map vàng, phải nhặt sạch cả map**.
   (Đo: mỗi ngày 5 lượt có thưởng; hết lượt thì game báo không nhận thưởng, 0 vàng → đang cho thoát ngay.)
