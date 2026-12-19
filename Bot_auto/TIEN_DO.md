@@ -32,6 +32,7 @@ Luật người dùng chốt: [CHOT.md](CHOT.md) (mục 2 cách làm + review; m
 - Nối agent bằng SendMessage theo mã; mất thì giao agent mới đọc file này.
 - **Agent tư duy / viết code: luôn `model: "fable"`, `effort: "high"`** (người dùng 19/12 ~15:15). Phiên khởi động lại lúc 15:16 làm mất 3 agent cũ; 3 agent trên là bản mới, đúng luật này.
 - Việc chạy lâu (Codex, đánh trận): mở bằng `do_dac/chay_roi.py LOG lenh…` để không chết theo phiên.
+- **Codex đứt giữa chừng thì NỐI TIẾP được, đừng chạy lại từ đầu:** `codex exec resume … <id phiên> -` (id ở dòng `session id:` đầu log, lưu trong `tai_lieu/video_pro2/phien/`). `codex_nhom.sh` tự nối khi chạy lại cùng lệnh; review HLM36 lô 3: `phien/pro_lo3.id`.
 - **Codex hết usage** ("out of credits") thì script tự dừng → báo người dùng; người dùng 15:24: ĐỢI họ đổi tài khoản, Claude KHÔNG làm thay phần phân tích. Người dùng báo đổi tài khoản → chạy lại (tự bỏ qua cặp đã có báo cáo):
   `cd tai_lieu/video_pro2`, rồi mỗi dòng 1 luồng chạy rời:
   `python3 ../../do_dac/chay_roi.py /tmp/codex_roi.log bash ./codex_nhom.sh "36 08 20 34 38" "37 18 32 28 33" "35 03 05 22 19" "16 24 01 12"`
