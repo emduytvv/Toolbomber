@@ -4,7 +4,7 @@ f, ten = sys.argv[1], sys.argv[2]; o_do = (sys.argv[3] if len(sys.argv) > 3 else
 sys.path[:0] = [os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", x) for x in ("nao", "do_dac")]
 from doc import NguonPhatLai                      # trước nick: nick cất module của não khỏi bảng tên
 import nick as N
-N.so_luot, N.them_luot = (lambda: 0), (lambda: 1)                 # không đụng sổ lượt thật
+N.so_luot, N.them_luot, N.da_het = (lambda: 0), (lambda *a: 1), (lambda: False)                 # không đụng sổ lượt thật
 N.gui = lambda **d: print("  TIN", d, file=sys.stderr)
 ng0 = NguonPhatLai(f, 0); sk = collections.Counter(); loi = []
 
@@ -18,7 +18,7 @@ class G:
 
 
 class Ng:
-    mang = staticmethod(lambda: None); vung = None; phong = None; trung = staticmethod(N.NguonMauBoss.trung)
+    mang = staticmethod(lambda: None); vung = None; phong = {"players": [{"name": ten, "deco": [os.environ.get("PET", "PET:Pet054@3")]}]}; trung = staticmethod(N.NguonMauBoss.trung)
     def cho(self, t):
         while True:
             m = ng0.lay()
@@ -46,4 +46,4 @@ class P:
 
 
 n.ng = Ng2(); G.s = n.ng.cho(0); n.dk.p = P(); print("THƯỞNG", n.choi(), sk["huong"], file=sys.stderr)
-N.so_luot = lambda: 5; k[0] = 0; n.ng = Ng2(); G.s = n.ng.cho(0); n.thoat = lambda: {"ok": True, "gia": 1}; print("HẾT LƯỢT", n.choi(), file=sys.stderr)
+N.da_het = lambda: True; k[0] = 0; n.ng = Ng2(); G.s = n.ng.cho(0); n.thoat = lambda: {"ok": True, "gia": 1}; print("HẾT LƯỢT", n.choi(), file=sys.stderr)

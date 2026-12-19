@@ -85,9 +85,71 @@ máu; đếm số lần nhốt ở 0x7bb550 theo id. Bóng máy xyztt nhìn từ
   trả 0 vàng. → thoát ngay khi vào map thưởng lúc hết lượt, đỡ mất ~85 s.
 - Túi món BLUEE sau lô: Sâm 8.208, Khiên 9.453, Khiên đội 667, Đinh 9.369, Keo 1.246, Bóng điều khiển 5.182, Kim 694, Radar 824. Dùng mỗi trận: 1 / 1,4 / 1 / 1,4 / 1,6 / 0,6 / 0,1 / 1,7.
 
-## LÔ 4 (09:26–09:31, não `0f53171b189a`): dừng sau 3 / 20 trận vì người dùng bấm vào cửa sổ xyztt
-- `092602` Super Fighter 02: hạ giây 10,4. `092703` Dark Hero: **hoà** (hết 120 s, không ai gục, boss bị nhốt 4 lần; 82 giây giữa lần 2 và 3 không nhốt được). `092918` Dark Hero: hạ giây 55,4.
-- 2 nick không bị nhốt lần nào. Mạng: chỉ trận 092703 có 4 khoảng hở, lớn nhất 0,48 s.
+## LÔ 4 (19/12/2026 09:25–10:21, não `0f53171b189a`): 19 trận tính được, hạ 15, hoà 4, không nick nào gục
+Trận 100102 không tính: 2 nick rời trận ở giây 35–37 mà bot không bấm, game chưa báo xong (nhiều khả năng người dùng THOÁT RA để đổi pet).
+**Vàng = số trên bảng kết quả.** Pet đổi lúc ~10:02: trước BLUEE Pet051 (Thủy Long) + xyztt Pet023; sau cả 2 nick Pet054 (hút vàng).
+
+| Bản ghi | Pet | Boss | Hạ giây | Vàng BLUEE / xyztt |
+|---|---|---|---|---|
+| 092602 | cũ | SF 02 | 10,4 | 45.275 / ? |
+| 092703 | cũ | DH | hoà (nhốt 4) | 6.180 / ? |
+| 092918 | cũ | DH | 55,4 | ~11.760 (suy từ số dư) / ? |
+| 094636 | cũ | DH | 80,8 | 33.885 / 3.110 |
+| 094826 | cũ | DH | 68,1 | 16.275 / 3.410 |
+| 095121 | cũ | DH | hoà (nhốt 2) | 3.577 / 30 |
+| 095341 | cũ | DH | 70,5 | 10.440 / 3.460 |
+| 095533 | cũ | DH | 119,7 | 10.860 / 1.320 |
+| 095809 | cũ | SF 05 | 18,4 | 22.715 / 4.970 |
+| 095854 | cũ | SF 05 | 65,4 | 20.667 / 5.560 |
+| 100022 | cũ | SF 03 | 13,0 | 17.762 / 3.860 |
+| 100659 | hút | SF 04 | 29,1 | 8.605 / 7.110 |
+| 100746 | hút | SF 02 | 9,7 | 14.290 / 6.120 |
+| 100814 | hút | SF 03 | 20,8 | 12.280 / 5.560 |
+| 100854 | hút | DH | 110,9 | 8.580 / 5.110 |
+| 101237 | hút | DH | 52,4 | 5.355 / 6.170 |
+| 101345 | hút | DH | 104,4 | 4.665 / 6.440 |
+| 101614 | hút | DH | hoà (nhốt 4) | ? / ? |
+| 101840 | hút | DH | hoà (nhốt 2) | 795 / 530 |
+
+4 trận thêm để đo đường nhặt mới (10:22–10:28, pet hút, cùng não): hạ 4 / 4. 102311 SF 04 giây 12,0 (13.555 / 5.010); 102348 DH 89,2 (9.090 / 4.220); 102553 DH 69,4 (11.490 / 2.370);
+102732 SF 06 17,3 (12.955 / 5.410). Cộng lại đúng bằng số dư tăng của từng nick (47.090 và 17.010) → bảng kết quả là vàng thật.
+
+## PET HÚT VÀNG Pet054 (đo bằng `san_boss/do_hut.py`, 19/12/2026)
+- **Tầm hút 120 px = 3 ô, theo đường thẳng (hình tròn) quanh tâm người**, 4 hướng và chéo như nhau (mất xa nhất 117–126 px). **Xuyên khối cứng / thùng.** Món vào tầm mất sau 0–0,25 s (trung vị 0,11).
+- Hút được mã 30, 31, 32, 33, 34, 35 (map thưởng sạch cả 288 món, gồm 96). **Không hút món farm.** Chìa khoá 99: chưa rõ (lần duy nhất đo được, người đứng cách 19 px) → vẫn đi tới tận ô.
+- **Nhặt nhanh hơn hẳn:** 5 s sau khi boss gục còn sót 40–59 trong 75–78 món (pet cũ) → 5–15 (pet hút, đường cũ, 6 trận, trung bình 9,8) → 3–9 (đường mới `nhat_hut.py`, 4 trận, trung bình 5,0).
+  Map thưởng: 288 món trong **24,2 s** (pet cũ 74–75 s, còn sót 1). Đường mới ở map thưởng mới chỉ mô phỏng (13–15 s so với 17–19 s), chưa chạy thật vì hết lượt.
+- **NHƯNG vàng mỗi trận hạ THẤP HƠN** (BLUEE + xyztt): SF 25.178 (3 trận pet cũ) → 18.179 (5 trận pet hút); DH 20.690 (4) → 12.698 (5). Vàng chia số món: BLUEE 1.426 → 260, xyztt 273 → 171.
+  Nguyên nhân: xem mục "Vàng mỗi trận tính ra sao" ngay dưới. Người dùng chốt 19/12: CẢ 2 NICK giữ pet hút, không xét dòng "bonus vàng %" của pet.
+- Code: `nick.py` đọc mã pet ở phòng chờ. Pet051 → chờ pet cứu 0,12 s trước khi bấm Kim; pet khác → Kim ngay. Pet054 → `NhatHut` (sau khi boss gục) + `NhatThuong(hut=True)` (map thưởng).
+
+## Vàng mỗi trận tính ra sao (19/12/2026, 30 trận có bảng kết quả, chưa tính map thưởng)
+- **Bảng kết quả gồm ĐỦ vàng, kể cả món pet hút:** 14 trận liền sau 10:22, số dư tăng đúng bằng tổng bảng từng đồng (BLUEE 47.090 + 105.035, xyztt 17.010 + 42.420).
+- Số món rơi lúc gục như nhau mọi trận (75–78 món); trận pet cũ và pet hút không khác. BLUEE nhặt NHIỀU món hơn khi có pet hút, số túi đỏ ngang trước → xyztt không phải lý do BLUEE ít vàng.
+- **Trận hoà cho thấy công thức:** vàng gốc = 30 + 500 × số túi đỏ. xyztt nhận đúng gốc (30, 530). BLUEE nhận gốc × hệ số:
+  pet hút 530 → 795 và 1.030 → 1.545 (**× 1,5**); trước khi đổi pet 530 → 3.577 hai lần (**× 6,75**) và 1.030 → 6.180 (**× 6**; số túi suy từ chính phép chia).
+- Trận hạ boss: mọi trận Dark Hero của BLUEE với pet hút đều chia hết cho 1,5; so với giá gốc ước từ món nhặt, hệ số của BLUEE là 1,2–1,9 (pet hút) và 2,9–6,5 (trước khi đổi pet). xyztt không đổi.
+  → BLUEE được ít vàng hơn vì **hệ số của riêng BLUEE giảm từ ~3–6,75 xuống 1,5, trùng lúc đổi pet**. Chưa có phép thử tách riêng pet (vd 1 trận chỉ đổi pet BLUEE). Số này LỆCH với lời chốt
+  "bonus vàng không tính khi đánh boss" nên đã báo lại main; quyết định pet vẫn theo người dùng.
+
+## LÔ 5 = MỐC để so với não mới (10:30–10:46, não `0f53171b189a`, pet hút cả 2 nick, đường nhặt `nhat_hut.py`): hạ 9 / 10
+| Bản ghi `20261219_…` | Boss | Hạ giây | Boss nhốt (giây) | BLUEE / xyztt bị nhốt | Món sót sau 5 s | Vàng BLUEE / xyztt |
+|---|---|---|---|---|---|---|
+| 103030 | DH | 39,5 | 17,9 25,7 27,8 34,5 36,8 | 0 / 0 | 6 | 11.670 / 2.680 |
+| 103129 | DH | **hoà** | 5,8 8,9 18,6 | 1 / 0 | – | 1.545 / 530 |
+| 103344 | SF 03 | **176,1**, BLUEE gục 171,4 | 165,3 168,6 172,1 | 2 / 0 | 35 | 2.590 / 8.920 |
+| 103738 | SF 02 | 128,4 | 2,2 24,9 124,6 | 0 / 1 | 6 | 11.755 / 9.260 |
+| 104007 | SF 04 | 26,3 | 15,9 18,9 22,5 | 1 / 1 | 7 | 13.930 / 4.210 |
+| 104054 | DH | 61,4 | 6,8 10,0 13,2 53,6 57,3 | 0 / 0 | 0 | 14.265 / 1.920 |
+| 104212 | SF 06 | 12,0 | 2,5 5,6 9,1 | 0 / 0 | 3 | 13.780 / 4.060 |
+| 104310 | SF 04 | 10,4 | 3,8 6,8 9,9 | 0 / 1 | 2 | 14.530 / 4.410 |
+| 104338 | DH | 41,9 | 3,2 11,4 14,8 17,3 40,0 | 0 / 0 | 1 | 11.115 / 2.770 |
+| 104438 | DH | 100,0 | 23,5 27,2 49,2 59,2 98,3 | 0 / 0 | 10 | 9.855 / 3.660 |
+- **Bỏ trống sân:** sau giây 15, 271 / 573 s không có quả bom nào của BLUEE, trong đó 233 s còn cách boss > 4 ô; lúc đó não chủ yếu ở việc `cho` (đứng chờ) và `chan`. 103344: 99 / 161 s; 103129: 54 / 105 s.
+- **Bom thường: 383 quả, 11 quả trúng (3 %)**, có thể có quả trùng bom boss. Nối sát gốc còn < 0,5 s: 2 quả, không trúng. Boss ra khỏi vùng nổ sau trung vị 0,17–0,19 s.
+- **Boss dính nhờ (38 lần):** bom / chiêu của chính nó 13, Đinh 12, bom thường đủ giờ 5, Bóng điều khiển 2, nối 2, bom xyztt 1, không rõ 3.
+- **Món xịt:** Đinh 23 lần bấm, 12 lần nhốt được (2 lần không ra cái nào). Keo 21 lần, boss dính 9. Bóng điều khiển 20 lần, trúng 2.
+- **103344, BLUEE gục:** hết Kim từ giây 111, hết mọi khiên, dính chiêu ở giây 168,7, nằm 2,7 s rồi boss tới chạm. xyztt đứng cách 2–6 ô suốt 2,7 s mà không tới (chưa biết chạm vào có cứu được không).
 
 ## Chìa khoá + MAP THƯỞNG (hạ Dark Hero)
 - Lúc gục, **chìa khoá mã 99** rơi đúng ô boss, người đứng sát nhặt ngay. Có người nhặt thì sau bảng kết quả CẢ 2 nick vào **`BonusDark01`** (chế độ `BOSS`).

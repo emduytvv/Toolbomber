@@ -5,7 +5,9 @@ nên không dùng được ở đây.
     python nhat_thuong.py                              # thử khô trên du_lieu/bonusdark01.json: 2 nick, 75 s, nhặt được bao nhiêu món
 Chọn đích: (tổng giá trị món nằm trên đường + ở đích) / (số ô đi + 1), giữ đích tới khi lấy xong. Đứng giữa món mà không mất thì bỏ món đó (không nhặt được)."""
 import collections, json, os, sys, time
+from nhat_hut import DiHut, di_tu_luoi
 D = os.path.dirname(os.path.abspath(__file__)); LUOT, LUOT_NGAY = os.path.join(D, "luot_thuong.json"), 5      # 5 lượt có thưởng mỗi ngày (đo 19/12/2026); hết lượt vẫn vào map nhưng trả 0 vàng
+# sổ lượt: {"ngay", "so": số lần đã vào map thưởng hôm nay, "het": true khi GAME đã báo "Hết lượt Bonus hôm nay"}. Chỉ bỏ map khi "het": đếm đủ 5 mà game chưa báo thì vẫn nhặt
 
 
 def so_luot():
@@ -15,7 +17,15 @@ def so_luot():
     return d.get("so", 0) if d.get("ngay") == time.strftime("%Y-%m-%d") else 0
 
 
-def them_luot(): n = so_luot() + 1; json.dump({"ngay": time.strftime("%Y-%m-%d"), "so": n}, open(LUOT, "w")); return n
+def da_het():
+    """game đã báo hết lượt trong HÔM NAY"""
+    try: d = json.load(open(LUOT))
+    except (OSError, ValueError): return False
+    return bool(d.get("het")) and d.get("ngay") == time.strftime("%Y-%m-%d")
+
+
+def them_luot(them=1, het=False):
+    n, het = so_luot() + them, het or da_het(); json.dump({"ngay": time.strftime("%Y-%m-%d"), "so": n, "het": het}, open(LUOT, "w")); return n
 
 
 GIA = {96: 14, 35: 10, 34: 6, 33: 4, 32: 2, 31: 1, 30: 0.5}            # 96 rương xanh, 35 túi đỏ, 34 tím, 33 xanh ngọc, 32 xu vàng, 31 bạc, 30 đồng. Giá trị tương đối, CHƯA ĐO
@@ -26,7 +36,7 @@ def la_thuong(chu): return bool(chu) and str(chu.get("ma_map") or "").startswith
 
 
 class NhatThuong:
-    def __init__(self, luoi): self.l = luoi; self.H, self.C = len(luoi), len(luoi[0]); self.dich = None; self.duong = []; self.bo = set(); self.t_dung = None
+    def __init__(self, luoi, hut=False, rong=24, buoc=26): self.hut = DiHut(di_tu_luoi(luoi), rong) if hut else None; self.so_buoc = buoc; self.l = luoi; self.H, self.C = len(luoi), len(luoi[0]); self.dich = None; self.duong = []; self.bo = set(); self.t_dung = None
 
     def _bfs(self, o):
         cha = {o: None}; kc = {o: 0}; q = collections.deque([o])
@@ -37,23 +47,31 @@ class NhatThuong:
                 if n not in kc and 0 <= n[0] < self.C and 0 <= n[1] < self.H and self.l[n[1]][n[0]] == "0": kc[n] = kc[p] + 1; cha[n] = p; q.append(n)
         return kc, cha
 
-    def chon(self, o, mon):
-        kc, cha = self._bfs(o); tot = (0, None, [])
+    def chon(self, o, mon, ban=None, truoc=True):
+        """ban = ô nick kia: món nó tới gần hơn thì để phần nó (nhân 0,15), khỏi 2 nick đi cùng 1 chỗ (19/12: hụt món cuối vì vậy); truoc: được ưu tiên khi bằng nhau"""
+        kc, cha = self._bfs(o); kb = self._bfs(ban)[0] if ban else {}; tot = (0, None, [])
         for m in mon:
             if m not in kc: continue
             d = []; p = m
             while p is not None: d.append(p); p = cha[p]
-            g = sum(mon.get(x, 0) for x in d) / (kc[m] + 1)
+            g = sum(mon.get(x, 0) for x in d) / (kc[m] + 1) * (0.15 if kb and (kb.get(m, 99), truoc) < (kc[m], not truoc) else 1)
             if g > tot[0]: tot = (g, m, d[::-1])
         self.dich, self.duong = tot[1], tot[2]
 
-    def buoc(self, m, do, now):
+    def buoc(self, m, do, now, ban=None, truoc=True):
         mon = {(d[0], d[1]): GIA.get(d[2], 1) for d in do if (d[0], d[1]) not in self.bo}; o = (int(m["x"] // 40), int(m["y"] // 40)); dx, dy = m["x"] - o[0] * 40 - 20, m["y"] - o[1] * 40 - 20
+        if self.hut:                                                 # pet hút vàng: đi theo đường quét 3 ô, không đạp từng ô
+            self.duong = self.hut.cho(o, {(d[0], d[1]): GIA.get(d[2], 1) for d in do}, self.so_buoc, now, ban and (int(ban["x"] // 40), int(ban["y"] // 40)), truoc); self.dich = self.duong[-1] if self.duong else None
+            return self._toi(o, dx, dy)
         if o in mon and abs(dx) < 10 and abs(dy) < 10:               # đứng giữa món mà món vẫn còn
             self.t_dung = self.t_dung or now
             if now - self.t_dung > 0.6: self.bo.add(o); mon.pop(o); self.t_dung = None
         else: self.t_dung = None
-        if self.dich not in mon or o not in self.duong: self.chon(o, mon)
+        if self.dich not in mon or o not in self.duong: self.chon(o, mon, ban and (int(ban["x"] // 40), int(ban["y"] // 40)), truoc)
+        return self._toi(o, dx, dy)
+
+    def _toi(self, o, dx, dy):
+        """phím hướng để đi theo self.duong"""
         if self.dich is None: return None
         i = self.duong.index(o) if o in self.duong else 0
         if i + 1 >= len(self.duong): return PHIM[(-1 if dx > 0 else 1, 0)] if abs(dx) >= abs(dy) else PHIM[(0, -1 if dy > 0 else 1)]      # ô đích: lắc quanh tâm cho món ăn
@@ -68,7 +86,7 @@ if __name__ == "__main__":
     ng = [{"x": x, "y": y} for _, x, y in J["nguoi"]]; nt = [NhatThuong(J["luoi"]) for _ in ng]; duoc = [collections.Counter() for _ in ng]; t = 0.0
     while t < 75 and do:
         for k, m in enumerate(ng):
-            h = nt[k].buoc(m, do, t)
+            h = nt[k].buoc(m, do, t, ng[1 - k], k == 0)
             if h is None: continue
             vx, vy = VEC[h]; x, y = m["x"] + vx * 200 * buoc, m["y"] + vy * 200 * buoc; c, r = int(m["x"] // 40), int(m["y"] // 40); n = (c + vx, r + vy)
             chan = not (0 <= n[0] < 19 and 0 <= n[1] < 19) or J["luoi"][n[1]][n[0]] != "0"
