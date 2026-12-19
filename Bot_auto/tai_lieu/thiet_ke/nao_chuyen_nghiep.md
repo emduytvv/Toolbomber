@@ -171,3 +171,14 @@ Bảng V: Radar, Khoan, Keo, Bẫy chuột, Bóng tàng hình, Vỏ chuối, Khi
 3. **9 lần hết đường** (7 ở trận 1, 2 ở trận 2), 5 lần phải bật khiên cứu: phần lớn có máy cách ≤ 2 ô hoặc vừa tự rải 2–3 quả.
 4. **Phải nhận ra người thật trong phòng** và áp luật chạm của người (chỉ khi hết đồ cứu) cho riêng người đó; hiện `doi_thu` đặt chung cả trận.
 5. p99 6,1 / 6,5 ms, quá đích 6.
+
+## Farm tới đâu: ƯỚC LƯỢNG THEO TRẬN, không mốc cứng (người dùng 19/12/2026 ~11:50; THAY mốc 5 bóng / tầm 5 / tốc 8)
+"Tăng mốc vừa đủ lên 7-6-8, trong lúc đó vừa farm vừa đánh. Ước lượng tuỳ trận chứ không cố định; map còn ít thùng thì đi đánh luôn. Chỉ số cố định thì luật cứng quá."
+
+**7 / 6 / 8 chỉ là điểm tựa.** Bỏ 4 pha nhảy bậc, thay bằng 1 số "độ muốn farm" từ 0 tới 1, tính lại liên tục, trượt mượt:
+- **Thiếu bao nhiêu:** thiếu nhiều so với 7 / 6 / 8 → muốn farm; qua mốc rồi vẫn còn muốn ít tới khi max 9 / 8 / 10; max thì 0.
+- **Còn gì để farm:** số thùng còn lại TỚI ĐƯỢC + món đang nằm sàn. Còn ít thùng → về 0 dù chưa đủ mốc, đi đánh luôn.
+- **So với địch:** mình yếu hơn hẳn máy gần nhất → farm thêm; đã mạnh hơn → đánh sớm.
+- **Giờ còn lại:** càng về cuối càng nghiêng về đánh. Đang có Sâm / Superman → nghiêng về đánh.
+- **Cơ hội ngon (địch khó thoát) thì luôn đánh**, bất kể đang muốn farm bao nhiêu.
+- Món chỉ thiếu 1 loại mà lâu không rơi thì đừng đi tìm mãi.
