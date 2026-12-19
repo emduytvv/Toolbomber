@@ -45,8 +45,8 @@ Luật người dùng chốt: [CHOT.md](CHOT.md) (mục 2 cách làm + review; m
 - Gắn vào não: bảng "Còn lại sau lượt 19/12" trong [mon_chung.md](tai_lieu/thiet_ke/mon_chung.md) (riêng `noi_vong` bên pro đã gắn). Gộp cửa an toàn: đề xuất đã viết ở đó, **CHƯA duyệt**, chỉ làm khi 2 não đứng yên.
 - Đọc thêm: [ban_giao/phan_chung.md](tai_lieu/ban_giao/phan_chung.md).
 
-### 4. Codex: video pro · 23 / 38 trận (17:01)
-- **Từ nay 3 trận / lượt, 1 luồng** (người dùng 17:05). Đang chạy nốt 2 nhóm 5 trận cũ (35…, 27…), xong thì `scratchpad/noi_3_tran.sh` tự mở phần còn lại. Kiểm: `pgrep -fl "codex_nhom|noi_3_tran"`. Đứt thì xoá `DUNG_VIDEO` nếu có rồi chạy lại 1 lệnh này (nhóm đã đủ tự bỏ qua):
+### 4. Codex: video pro · 28 / 38 trận đủ; nhóm 27 30 42 13 43 dở · HẾT USAGE 17:17 (mở lại ~19:25), ĐỢI người dùng đổi tài khoản
+- **3 trận / lượt, 1 luồng** (người dùng 17:05). KHÔNG có luồng nào đang chạy. Có Codex lại thì chạy 1 lệnh này (nhóm đã đủ tự bỏ qua, nhóm dở làm nốt); kiểm `pgrep -fl codex_nhom` trước:
   `cd tai_lieu/video_pro2`
   `python3 ../../do_dac/chay_roi.py /tmp/codex_roi.log bash ./codex_nhom.sh "35 03 05 22 19" "27 30 42 13 43" "04 29 39" "21 40"`
 - Chạy lại cùng lệnh là LÀM TIẾP: nhóm có `<!-- DU -->` thì bỏ qua, nhóm dở giữ các trận đã ghi. Log `scratchpad/codex_video.log`; báo cáo `tai_lieu/phan_tich/video/`. Dừng êm: tạo `tai_lieu/video_pro2/DUNG_VIDEO`.
