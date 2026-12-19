@@ -26,14 +26,13 @@ Luật người dùng chốt: [CHOT.md](CHOT.md) (mục 2 cách làm + review; m
 | Agent săn boss + `mon/` | `a4cf6ccc8ad8453d8` | Chờ main chuyển mã não boss mới → xoá `san_boss/DUNG`, đánh 2 rồi ≤ 10 trận |
 | Agent não boss | `a74959d5822e6145f` | Báo mã bản đạt kiểm |
 | Agent HLM36 | `ae4ed5f9a1952a8b0` | Lô 2 trận → mổ → sửa, tới hết danh sách thì dừng |
-| **Codex: video pro** | 5 trận / lượt, tối đa **2 việc Codex cùng lúc** (4 việc thì cạn credits sau 7 phút, 15:23). Luồng 1: `codex_nhom.sh`; luồng 2: `scratchpad/luong2.sh` (review HLM36 rồi tới video) | Log `scratchpad/codex_video.log`, báo cáo `tai_lieu/phan_tich/video/`. 38 trận (bỏ 6 trận cụt 07, 10, 11, 17, 25, 44): xong 02 + 09, 15 + 14; còn 34 trận / 7 nhóm |
-| **Codex: review HLM36 lô 3** (9 trận 130044 → 150751) | đề bài `tai_lieu/de_bai/codex_pro3.txt`, log `scratchpad/codex_pro3.log` | `tai_lieu/phan_tich/20261219_pro_lo3.md` → chuyển lỗi cho `ae4e…` |
+| **Codex: video pro** | 5 trận / lượt, tối đa **2 việc Codex cùng lúc** (4 việc thì cạn credits sau 7 phút, 15:23). Luồng 1: `codex_nhom.sh`; 3 luồng (ghi dần nên đứt không mất nhiều) | Log `scratchpad/codex_video.log`, báo cáo `tai_lieu/phan_tich/video/`. 38 trận (bỏ 6 trận cụt 07, 10, 11, 17, 25, 44): xong 02 + 09, 15 + 14; còn 34 trận / 7 nhóm |
 
 - Nối agent bằng SendMessage theo mã; mất thì giao agent mới đọc file này.
 - **Agent tư duy / viết code: luôn `model: "fable"`, `effort: "high"`** (người dùng 19/12 ~15:15). Phiên khởi động lại lúc 15:16 làm mất 3 agent cũ; 3 agent trên là bản mới, đúng luật này.
 - **Phiên mở lại / reset: nối tiếp trước, đừng mở mới** (luật ở CLAUDE.md). 3 agent cũ bị ngắt 15:16 (`a3e30df975f4bbcf0` HLM36, `a843a28e5978d7b94` não boss, `ad13f3a853b6d0687` phần chung) đã được gọi dậy chỉ để bàn giao vào `tai_lieu/ban_giao/`; 3 agent fable làm tiếp.
 - Việc chạy lâu (Codex, đánh trận): mở bằng `do_dac/chay_roi.py LOG lenh…` để không chết theo phiên.
-- **Codex đứt giữa chừng thì NỐI TIẾP được, đừng chạy lại từ đầu:** `codex exec resume … <id phiên> -` (id ở dòng `session id:` đầu log, lưu trong `tai_lieu/video_pro2/phien/`). `codex_nhom.sh` tự nối khi chạy lại cùng lệnh; review HLM36 lô 3: `phien/pro_lo3.id`.
+- **Codex đứt giữa chừng thì LÀM TIẾP, đừng chạy lại từ đầu.** Video: chạy lại cùng lệnh `codex_nhom.sh` (báo cáo ghi dần sau từng trận, dùng lại ảnh đã cắt; `codex exec resume` không dùng được cho video vì phiên toàn ảnh 27 MB bị cắt kết nối). Việc ít ảnh (review bản ghi): `codex exec resume … <id> -`, id ở dòng `session id:` đầu log.
 - **Codex hết usage** ("out of credits") thì script tự dừng → báo người dùng; người dùng 15:24: ĐỢI họ đổi tài khoản, Claude KHÔNG làm thay phần phân tích. Người dùng báo đổi tài khoản → chạy lại (tự bỏ qua cặp đã có báo cáo):
   `cd tai_lieu/video_pro2`, rồi mỗi dòng 1 luồng chạy rời:
   `python3 ../../do_dac/chay_roi.py /tmp/codex_roi.log bash ./codex_nhom.sh "36 08 20 34 38" "37 18 32 28 33" "35 03 05 22 19" "16 24 01 12"`
@@ -45,7 +44,7 @@ Lô xong → Codex review độc lập → chuyển lỗi cho agent → mới đ
 | Não | Đã review | Kế tiếp |
 |---|---|---|
 | Boss | lô 1, 4, 6, 9 (đã chuyển lỗi: 6 mục cho `a749…`, bảng V nuốt Space + Radar + Kính cho `a4cf…`) | lô của bản não kế |
-| HLM36 | lô 1; 11 trận 111312 → 124610 | lô 3: 130044 → 145019 (đang chạy); rồi tới lô nối cực sát |
+| HLM36 | lô 1; lô 2 (11 trận); lô 3 (9 trận 130044 → 150751, đã chuyển lỗi cho `ae4e…`) | lô bản kế sau `3a635f4c` |
 
 ## Kết quả mới nhất
 **HLM36** (1 đấu 4 máy Cực khó, không Khiên Plus):

@@ -233,3 +233,10 @@ Với máy, quả nối < 0,6 s nhốt 9 / 134 (~7 %), quả nằm lâu chỉ 1,
 - Hết đường sau quả kéo thứ 2–3 khi biên chỉ 53–120 ms → xác nhận từng quả rồi mới kéo tiếp.
 - Đinh 30 / 30 đều nổ, 24 đòn có máy dính: món tốt nhất. Phi tiêu 10 / 31.
 - Thước chính: máy chết / trận, thắng, dính; % nối là thước phụ.
+
+## Rút ra từ review Codex 9 trận lô 3 (19/12 ~15:45; [chi tiết](../phan_tich/20261219_pro_lo3.md))
+- 9 trận: thắng 5, 30 / 36 máy chết, 4 lần mất khiên tự động (3 lần ngay sau quả nối thứ hai, 1 lần chọn đường xuyên qua 2 máy).
+- **Số "phủ 88 %" là thước sai** (đếm cả dãy dự kiến): phủ thật từng quả lúc hiện là 31,8 % ở cả `6e01ea43` lẫn `3a635f4c`. Không có chuyện tụt.
+- Quả cuối đúng 0,28–0,35 s: 9 / 101 → 23 / 64 vòng. Dính / nhốt ròng 8,9 % / 3,6 % so với 3,9 % / 2,7 % khi sớm hơn. Dưới 0,15 s: 0 / 4 nổ cùng gốc → đừng nhắm dưới ~0,2 s.
+- Nhốt nhiều mà ít chết vẫn là chỗ mất trận: sau farm 30 / 156. Từ lần nhốt thứ 4 vẫn có 6 / 31 tự thoát.
+- Thứ tự sửa: giữ lối ra (mọi nhánh dùng chung kết quả bác) → rút về phía chạm được → quả cuối có mục tiêu thật.

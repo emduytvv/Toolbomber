@@ -128,7 +128,19 @@ Chưa rõ: 34 lần boss mất lối đột ngột trong 0,2 s là do đâu (ngh
 
 ## Bảng V (19/12/2026 15:00)
 
-`bang_v.noi_vong(v, dang_don)`: 1 dòng ở cuối `__init__` của vòng chơi. Lý do và cách dùng ở đầu `mon/bang_v.py`. `TinhThe`: trường mới chỉ được thêm ở CUỐI (não đóng băng gọi theo thứ tự).
+`bang_v.noi_vong(v, dang_don, ngung=None, gom=())`: 1 dòng ở cuối `__init__` của vòng chơi. Lý do và cách dùng ở đầu `mon/bang_v.py`. `TinhThe`: trường mới chỉ được thêm ở CUỐI (não đóng băng gọi theo thứ tự).
+Boss: đã gọi từ `san_boss/nick.py` (`_vong`), kèm `ngung` = boss đã chết và `gom` = Sâm, Radar, Kính. Pro: CHƯA gọi (chủ `nao_pro/` gắn: cuối `VongPro.__init__`,
+`_bv.noi_vong(self, lambda: bool(self.nao.mon.buoc or self.nao.mon.kip or self.nao.cua.xa))`).
+
+Đo 19/12 16:00, phát lại ĐÚNG GIỜ THẬT với phím giả (`mon/do_bang_v.py phat`), cùng bản ghi, có và không có `noi_vong`:
+
+| | Lệnh đặt không có Space (như cũ → có nối) | Kính nhận được ô | p99 nhịp (ms) |
+|---|---|---|---|
+| Boss, 12 trận × 10 s đầu, não `nao_boss_moi` ở mốc `4b895f3` | 23 / 176 → **0 / 159** | 0 / 12 → 8 / 12 trận | 5,87 → 5,93 |
+| Pro, 4 trận đủ (144738, 145019, 150437, 150751), 53.726 nhịp | 10 / 485 → **0 / 487** | não pro không dùng Kính | 5,92 → 5,87 |
+
+Trận thật trước khi sửa (`do_bang_v.py dem`): BLUEE 39 / 920, HLM36 6 / 723, mọi lệnh mất đều lúc bảng mở. Bấm gom (kèm bộ ô `moi2`): Sâm, Radar, Kính xong lúc giây 0,38 / 0,63 / 0,88 thay cho 0,48 / 0,78–0,90 / 1,2–1,6;
+tổng giờ khoá 0,83 → 0,69 s (6 trận phát lại; chưa đánh thật). Phát lại không cho game "trả lời" phím nên 2 / 12 trận não bấm lại Radar / Kính lần hai: lỗi của cách thử, trận thật túi vơi thì không bấm lại.
 
 ## ĐINH LƯỚT: Đinh + bom mà mình không ăn tia, không tốn khiên (người dùng 19/12/2026 ~15:05) · CHƯA CODE
 **Hiện trạng:** `mon/don_no.py` lớp Dinh bắt buộc có khiên (`het_khien` thì bỏ đòn) và đứng giữa ô chịu tia: 1 Đinh = 1 khiên. HLM36 chỉ có 2 Khiên + 1 Khiên đội cho 3 Đinh.
