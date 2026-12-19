@@ -8,7 +8,7 @@ An toàn của MÌNH (đường lui, khiên đủ không theo lịch nguy) não 
 from typing import NamedTuple
 from nen_mon import BEN, MAI, TS, VEC, ban_trong, canh, kip, o_cua, p_an, p_vao, ra_khoi, tam_px, trong, vung
 
-LUOT = {"dy": 13.5, "dy_du": [11.6, 15.5], "dy_cham": [12.2, 15.6], "v_cham": 270.0, "dx_vao": 9.0, "toc_min": 160.0, "no_som": 0.035, "no_muon": 0.13, "cho_dinh": 0.45, "canh": 0.9, "yen": 0.02}
+LUOT = {"dy": 13.5, "dy_du": [11.6, 15.5], "dy_cham": [12.2, 15.6], "v_cham": 270.0, "dx_vao": 9.0, "toc_min": 160.0, "no_som": 0.035, "no_muon": 0.13, "cho_dinh": 0.45, "canh": 0.9, "canh_dinh": 1.3, "yen": 0.02}
 # ĐINH LƯỚT (số đo: do_dac/do_dinh_luot.py, bảng ở ../tai_lieu/thiet_ke/mon_chung.md). Thân = hộp [x±16] x [y+4, y+19], dính khi chồng tia >= 316 px2. Đứng lệch xuống dy trong ô Đinh, chạy ngang dx:
 # phần ra ngoài tia = (dx - 4)(dy - 1), phải > 164 LÚC NỔ. Bom rơi ô (y + 4) // 40 nên dy <= ~15,5. Space -> nổ: sớm nhất 0,039 s, trung vị 0,065, muộn 0,118.
 
@@ -162,8 +162,8 @@ class Dinh(Mon):
         """(điểm vào, hết đoạn chạy ngang, chỗ sạch cuối) px"""
         cx, cy = tam_px(o); nx = cx + (40 if h == 0 else -40); return (cx, cy + LUOT["dy"]), (nx, cy + LUOT["dy"]), (nx, cy + 40)
 
-    def xet_luot(self, tt, o=None):
-        """ô Đinh o, chạy ngang sang ô bên rồi rẽ xuống ô chéo: cần ô bên + 2 ô dưới trống, ô chéo ngoài tia (kể cả bom nổ lây). -> Xet(kieu = "L", h = 0 chạy sang phải | 1 sang trái). Không cần khiên"""
+    def xet_luot(self, tt, o=None, tru=()):
+        """ô Đinh o, chạy ngang sang ô bên rồi rẽ xuống ô chéo: cần ô bên + 2 ô dưới trống, ô chéo ngoài tia (kể cả bom nổ lây). -> Xet(kieu = "L", h = 0 chạy sang phải | 1 sang trái). Không cần khiên. tru = hướng đã thử mà não bác"""
         o = tt.o if o is None else o; san = tt.bay.get(o) == "pin"; c = TS["dinh"]
         if not tt.vao_game: return Xet(False, "dang_dem_nguoc")
         if tt.xa_minh: return Xet(False, "con_bong_dieu_khien")
@@ -179,12 +179,13 @@ class Dinh(Mon):
         trong_ = lambda j: tt.luoi[j] == "0" and j not in tt.bong and j not in tt.bay and j not in tt.cho_space and tt.tia.get(j, 0.0) <= tt.now
         for h in sorted((0, 1), key=lambda h: h != tt.h):                   # đang chạy hướng nào thì ưu tiên hướng đó
             n = dict(BEN[o]).get(h)
-            if n is None or n + 15 in v or not all(trong_(j) for j in (n, n + 15, o + 15)): continue
+            if h in tru or n is None or n + 15 in v or not all(trong_(j) for j in (n, n + 15, o + 15)): continue
+            if any(d.o == n or d.o != o and d.h is not None and tt.luoi[d.o] == "0" and dict(BEN[d.o]).get(d.h) == n for d in tt.dich): continue      # máy đang đứng / sắp bước vào ô mình phải chạy qua: nó thả 1 quả là mình kẹt trong ô Đinh
             tot = h; break
         return Xet(False, "khong_co_loi") if tot is None else _xet(tt, c["no"], luc - c["no"], luc, v, theo, kieu="L")._replace(h=tot)
 
-    def mo_luot(self, tt, h): self.dang = "luot_vao"; self.o = tt.o; self.h = h; self.t = self.t0 = tt.now; self.t_pin = self.t_no = None; self.cu = (tt.x, tt.y); self.t_x = self.t_y = -9.0
-    h = None; t_pin = t_no = None; cu = (0.0, 0.0); t_x = t_y = -9.0               # cu = chỗ nhịp trước; t_x, t_y = lần cuối thấy mình nhúc nhích theo chiều chạy / chiều dọc
+    def mo_luot(self, tt, h): self.dang = "luot_vao"; self.o = tt.o; self.h = h; self.t = self.t0 = tt.now; self.t_pin = self.t_no = None; self.cu = (tt.x, tt.y); self.t_x = self.t_y = -9.0; self.t_nh = tt.now; self.dt = 0.0
+    h = None; t_pin = t_no = None; cu = (0.0, 0.0); t_x = t_y = t_nh = -9.0; dt = 0.0               # cu = chỗ nhịp trước; t_x, t_y = lần cuối thấy mình nhúc nhích theo chiều chạy / chiều dọc
 
     def _ve_vao(self, tt, dx, dy):
         """hướng để về điểm vào (giữa ô, lệch xuống dy); None = đã đúng chỗ / đang trớn tới đúng chỗ. dx tính theo chiều chạy"""
@@ -197,18 +198,26 @@ class Dinh(Mon):
         cx, cy = tam_px(self.o); s = 1 if self.h == 0 else -1; dx = (tt.x - cx) * s; dy = tt.y - cy; L = LUOT; co = tt.bay.get(self.o) == "pin"
         if (tt.x - self.cu[0]) * s > 0.3: self.t_x = tt.now
         if abs(tt.y - self.cu[1]) > 0.3 or tt.h in (2, 3): self.t_y = tt.now
-        self.cu = (tt.x, tt.y)
+        self.cu = (tt.x, tt.y); d = tt.now - self.t_nh; self.t_nh = tt.now; self.dt = max(d, self.dt * 0.8) if d < 0.1 else self.dt      # dt = nhịp thô nhất gần đây
         if self.dang == "luot_ra":                                          # đã Space: chạy hết đoạn ngang rồi rẽ xuống ô chéo, không dừng
             if not co and self.t_no is None: self.t_no = tt.now
             if self.t_no is None and tt.now - self.t > 0.6: return self.bo("khong_no")
+            n2 = self.o + s + 15
+            if n2 in tt.bong or tt.bay.get(n2) in ("glue", "net"):           # ô chéo vừa bị bịt: dừng ở góc dưới ô bên (thân chỉ chồng tia ~80 px2, dưới ngưỡng 316), đợi tia tan
+                if self.t_no and tt.now - self.t_no > 0.85: return self._xong("an")
+                if tt.now - self.t > 1.6: return self.bo("khong_no")
+                return Lenh(luot=True, h=self.h if dx < 40 - tt.v * 0.012 - 1 else 2 if dy < LUOT["dy_du"][0] else None)
             if dx >= 34 and dy >= 34 or tt.now - self.t > 0.75: return self._xong("an") if self.t_no else self.bo("khong_no")
             return Lenh(luot=True, h=self.h if dx < 40 - tt.v * 0.012 - 1 else 2)
-        if tt.now - self.t0 > L["canh"]: return self.bo("qua_lau")
+        if tt.now - (self.t_pin or self.t0) > (L["canh_dinh"] if self.t_pin else L["canh"]): return self.bo("qua_lau")
         ve = self._ve_vao(tt, dx, dy); chot = chot and tt.suat > 0          # hết suất bóng thì Space không ra gì, phí Đinh (đo 221612 giây 28,3)
         if not co:
             if self.t_pin is None:
                 if tt.o != self.o: return self.bo("roi_o")                  # chưa tốn Đinh
-                if chot and abs(dx) <= L["dx_vao"] + 4 and 4 <= dy <= 15.6: self.t_pin = tt.now; return Lenh("pin", luot=True, h=ve)
+                a, b = dy_du(tt.v)
+                if chot and abs(dx) <= L["dx_vao"] + 2 and a <= dy <= b and tt.now - self.t_y >= L["yen"]:      # ĐỨNG ĐÚNG CHỖ RỒI MỚI TIÊU ĐINH (68 / 1.080 ca nhịp thô: bấm Đinh trước, canh không nổi, phí)
+                    if dx_max(tt.v) - nguong_luot(tt.v, dy) < tt.v * self.dt * 0.9: return self.bo("nhip_tho")      # mỗi nhịp đi xa hơn cửa sổ bấm: dễ lỡ, thôi
+                    self.t_pin = tt.now; return Lenh("pin", luot=True, h=None)
                 return Lenh(luot=True, h=ve)
             if tt.now - self.t_pin > L["cho_dinh"]: self.hut_o = {**self.hut_o, self.o: tt.now}; return self.bo("dinh_khong_len")
             return Lenh(luot=True, h=ve)

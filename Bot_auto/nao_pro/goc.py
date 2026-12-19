@@ -38,8 +38,14 @@ class Luoi:
         """he: quãng đi thật ngắn hơn tốc x giờ (đứng, vướng)"""
         p = np.zeros((N, 5))
         if not dich: return p[:, 0]
+        nhom = {}
+        for d in dich: nhom.setdefault(int(round(giay * he * d[2] / 40)), []).append(d)
+        return sum(self._lan(ds, n) for n, ds in nhom.items())              # mỗi máy đi theo tốc của nó
+
+    def _lan(self, dich, n):
+        p = np.zeros((N, 5))
         for o, h, _, g in dich: p[o, 4 if h is None else h] += g
-        for _ in range(int(round(giay * he * sum(d[2] for d in dich) / len(dich) / 40))):
+        for _ in range(n):
             q = (p[:, :, None] * self.W).sum(1); p = np.zeros((N, 5)); p[:, 4] = q[:, 4]
             for a in range(4): p[TOI[a], a] = q[TU[a], a]
         return p.sum(1)

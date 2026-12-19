@@ -138,6 +138,18 @@ class CuaPro(Cua):
         for c in phu_nho(san.luoi, p, tam)[0]: k = gop([list(z) for z in san.khoang[c]] + [[a, a + dai]]); s.khoang[c] = k; s.sach_tu[c] = k[-1][1]
         return s
 
+    def song_neu_may_tha(self, san, x, y, may, t=None, du=0.0):
+        """GIẢ SỬ mấy máy gần thả bom NGAY TẠI CHỖ chúng đang đứng (may = [(ô, tầm)]): bom đó chặn ô, và nằm trong vùng sắp nổ thì nổ lây theo, tia quét luôn lối ra -> từ (x, y) lúc t mình còn đường sống không.
+        232433 giây 165,13: thả 2 quả nối cạnh máy, #308 hiện ngay ô nó đứng, không nằm trên đường ra nhưng tia nổ lây quét cột thoát -> dính (bàn cảnh 4 / 5 mốc)"""
+        tp = (self.now if t is None else t) + 0.05; s = san
+        for o, tam in may:
+            if o not in s.bong and s.di[o]: s = self.san_them(s, o, tp, min(tam, 14))
+        if s is san: return True
+        cu = s.now; s.now = self.now if t is None else t
+        try: kq = s.tim(x, y); kq = kq if kq.sach else s.tim(x, y, cho=9.0, qua=True)
+        finally: s.now = cu
+        return any(kq.du(j) >= du for j in kq.sach)
+
     def diem_toi(self, x, y, h, dt=None):
         """+ game TỰ TRƯỢT sang làn bên khi ép vật cản lúc lệch tâm (luật + số đo: ../mon/di_dung.py; trận 114418 bị trượt 3 lần vào làn vừa nổ). Cộng 0,035 s: đổi phím xong 1-2 khung hình sau mới hết trượt"""
         if h is None or di_dung.truot(self.san, x, y, h, self.now) is None: return super().diem_toi(x, y, h, dt)
@@ -152,19 +164,21 @@ class CuaPro(Cua):
         if not ok: return False, vi, 0.0
         return True, "", min(9.0, max(kq.du(j) for j in kq.sach))
 
-    def duyet_tai(self, o, t, huong_ra=None):
+    def duyet_tai(self, o, t, huong_ra=None, may=()):
         """hỏi TRƯỚC: lúc t (tương lai) đứng ở ô o (lệch sẵn 9 px về phía ô `huong_ra`) mà thả thì cửa có cho không -> dư giây lớn nhất (< 0: không có chỗ trú). Cùng lịch, cùng biên với duyet_don.
         Lô 4b: 11 / 86 vòng nối đi tới nơi mới biết cửa không bao giờ cho thả dù gốc còn 0,5 s"""
         bt, l = self._lich([(o, t, self.tt.minh["suc"])]); san = self._san(bt, l); cu = san.now; san.now = t; x, y = tam_px(o)
         if huong_ra is not None: x += 9 * (huong_ra % COT - o % COT); y += 9 * (huong_ra // COT - o // COT)
         try: kq = san.tim(x, y)                                              # đang đứng trong vùng sắp nổ thì lượt tìm "băng qua" của tim2 không thêm gì, chỉ tốn gấp đôi
         finally: san.now = cu
+        if kq.sach and not all(self.song_neu_may_tha(san, x, y, z, t) for z in may): return -1.0      # may = [kịch bản máy thả bom]
         return max((min(kq.du(j), 9.0) for j in kq.sach), default=-1.0)
 
     def duyet_no(self, x, y, h, no_som, du=None):
         """các quả trong no_som nổ SỚM trong khoảng đã cho thì mình còn đường sống (tính cả trôi theo hướng đang giữ) không"""
         bt, l = self._lich((), no_som); san = self._san(bt, l); x1, y1 = self.diem_toi(x, y, h, self.ts["du_doan"])
         if san.cham(x1, y1, self.now)[0]: return False
+        if o_cua(x1, y1) != o_cua(x, y) and not san.tim2(x, y).sach: return False      # sắp qua ranh ô mà chưa qua: chỗ ĐANG đứng cũng phải có đường sống (diễn tập hạt 340: kích xong nhịp sau thân chưa qua ranh, não báo bí, quay đầu, phí Lò xo)
         du = self.tsp["du_don"] if du is None else du; kq = self.kq_thu = san.tim2(x1, y1); return any(kq.du(j) >= du for j in kq.sach)
 
     def duyet_dinh(self, x, y, i, sap_dat=False):

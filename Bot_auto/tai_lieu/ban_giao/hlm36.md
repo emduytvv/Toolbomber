@@ -112,3 +112,22 @@ Chỉ trận thật mới trả lời được: hiệu quả Phi tiêu kiểu m�
 - Thử mà không ăn: trừ điểm khi quả nối kéo nổ gốc kế; vào ô nối sớm hơn (0,25 s).
 - p99 4 trận: 6,5 / 5,7 / 6,7 / 6,0 ms (trước 7,6 / 6,1 / 6,7 / 7,2): tách `duyet_tai` sang nhịp riêng, nhớ kết quả `_bit_duong` trong nhịp.
 - **Còn:** trong diễn tập khoảng 1/3 gốc có vòng mà vẫn rụng ở khâu quay lại (`soi_vong.py`): địch đi mất 13 %, gốc khác giành 13 %, sát ranh 5 %, không chỗ trú 4–6 %. Phải đánh thật mới biết tỉ lệ ở trận.
+
+## 9. Sửa theo review Codex lô 4 (20/12/2026 từ 03:15; người dùng ngủ, 3 nick cày vàng 43297 / 26282 / 43484 KHÔNG đụng, HLM36 mở bằng `san_boss/mo_nick.py 3 HLM36`)
+- **Bàn cảnh `nao_pro/do/canh.py`:** chạy khép kín từ lúc có thật trong bản ghi, máy + bom máy theo đúng bản ghi, mình do não điều khiển, tắt hết đồ cứu, không nhìn trước, tất định. Ca kiểm `nao_pro/kiem_canh.py`.
+- **1. Khoá sau lưng:** gốc không phải bom máy CHẶN đường mà là nó nổ lây, tia quét lối ra. Giờ mỗi quả (và mỗi vòng mới, mỗi quả kế) hỏi "máy gần thả ngay ô đang đứng / ô sắp tới thì mình còn sống không" (`cua_pro.song_neu_may_tha`, `duyet_tai`), đang trong vùng thì rút theo đường không cho máy chen (`nao_pro._rut_chac`). Ca A (#308 sớm / muộn 2 nhịp, 5 mốc): bản 89d8ada2 dính 16 / 25, mới 0 / 25. Ca B 0 / 25 (còn 5 lượt báo hết đường GIẢ: bản khoá coi bom nổ lây có thể không nổ nên kéo vùng nguy tới 3 s).
+  Lỗi thứ hai tìm ra: mọi hướng bị cửa bác mà đang đứng ô sạch thì `nao/viec.py` vẫn đi hướng vừa bị bác → `_khong_di_bua`.
+- **2. Đinh lướt:** đứng đúng chỗ + hết trớn rồi mới bấm Đinh; nhịp thô quá thì bỏ trước; ô chéo bị bịt sau Space thì dừng ở góc dưới ô bên. Đủ 1.080 ca: nổ đúng 1.008, bỏ trước 72, HAO 0, sai ô 0, DÍNH 0; bịt ô chéo 36 ca không dính. SAI_THAT giờ làm `kiem_pro` thất bại.
+- **3.** dãy 2 quả = nửa giá cả dãy + nửa giá chỉ quả đầu; quả sau chỉ tính phần tăng thêm (`_da_nam`); hỏi cửa trước khi bước sang quả kế; chỗ thả gốc tính cả giây đi tới, tốc riêng từng máy.
+- **4. Phi tiêu** chấm theo giây dư tới lúc tia tới thân (`vong.p_kip_ra`). 59 cú cũ: chỉ 16 máy còn trong vùng lúc nổ; cách mới xếp hạng đúng chiều hơn nhưng CHƯA chứng minh ăn hơn.
+- **5.** múa được cộng điểm về chốt; khiên lao xét hết mọi máy rồi mới tiêu, máy phải nhốt ≥ 0,3 s.
+- **Gốc của các lần "hết đường / kẹt" ở diễn tập (máy ở đó không bao giờ thả bom, nên toàn do mình) — diễn tập TẤT ĐỊNH `nao_pro/do/dien_tap_dinh.py HAT HAT+1` dựng lại được từng ca, đã sửa hết:**
+  - hạt 70: đòn Đinh KIỂU KHIÊN đếm giờ từ đầu bước chứ không từ lúc bấm → bỏ đòn 0,05 s sau khi bấm Đinh, HAO Đinh, Đinh sót trên sàn làm não báo bí mỗi khi máy đi sát nó (ca kiểm `kiem_dinh_khien`).
+  - hạt 295: vừa Space xong, bóng chưa hiện, não còn đứng ~0,09 s định ra đòn ở CHÍNH ô đó (mất 1/3 giờ thoát).
+  - hạt 253: cửa đã báo không còn chỗ trú mà vẫn nán trong ô nối (`cua_dong`).
+  - hạt 340: kích Bóng điều khiển lúc thân sắp qua ranh ô; và thả Bóng điều khiển không tính chính nó bị cụm bên cạnh kéo nổ.
+- Bàn cảnh, trước khi tin phải biết: bom hiện < 0,15 s trước cụm nổ thì không nổ cùng; lưới thùng lấy ~35 ms trước lúc nổ; cảnh bắt đầu sát lúc bị khoá là thế chết có sẵn của bản cũ (131158 giây 68,0: bản mới tự lo từ trước ≥ 0,2 s thì 0 / 25 dính).
+- **Kiểm bản cuối `be1344bc`:** diễn tập tất định hạt 600–759: 160 lượt, 0 dính, 2 lần hết đường (676, 694: đều 1 nhịp, đi ra vừa kịp trước tia khoảng 0,01–0,1 s). Bàn cảnh 482 cảnh so với `89d8ada2`: dính 1 (131158 giây 68,0, thế chết có sẵn) / 2, hết đường 9 / 15, quả nối 329 / 480, phủ mới 139 / 161, trúng 385 / 406, gốc múa nối 194/579 / 199/551. `kiem_pro` + 8 bộ kiểm `mon/` đạt, SAI_THAT 0.
+- **2 trận thật (06:04 và 06:07, phòng khoá, 4 máy Cực khó, bản ghi `20261220_060434`, `20261220_060749`):** dính 0, hết đường 0. Trận 1 HẾT 180 s, chết 3 / 4 máy (Ghost còn): không thắng. Trận 2 thắng giây 157,3, chết 4 / 4. Đinh lướt 3 / 3 nổ đúng, hao 0. Phi tiêu 6 cú, 0 máy dính trong 1,2 s.
+- **LÙI so với lô 4 (2 trận `232433`, `232748`, cùng thước đo):** gốc múa được nối 36 / 145 (25 %) so với 54 / 129 (42 %); quả cuối hiện lúc gốc còn ≤ 0,35 s: 24 % so với 62 %, trung vị 0,40–0,42 s so với 0,32 s; quả nối 48 so với 72 (quả phủ máy mới 22 so với 20).
+  Nghi nhiều nhất (CHƯA chứng minh): phép thử "máy thả bom khoá lưng" quá tay: 93 / 233 vòng bị bỏ vì `rut` / `may_khoa_lung`, thêm 23 vòng dừng vì `cua_khong_cho_qua_ke`. Bàn cảnh KHÔNG báo trước mức lùi này (36 % → 34 %), nên đừng lấy riêng nó làm bằng chứng gốc vẫn được nối.

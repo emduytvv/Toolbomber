@@ -28,6 +28,22 @@ def ban_tay(hang, dem=None, **k):
     return (*r, nho)
 
 
+def kiem_dinh_khien():
+    """đòn Đinh KIỂU KHIÊN: địch chỉ vào vùng ở phút chót của lúc canh thì vẫn phải đợi Đinh hiện rồi nổ, không bỏ ngang (diễn tập hạt 70: hao Đinh, Đinh sót làm não báo hết đường giả)"""
+    from types import SimpleNamespace as NS
+    from mon_danh import MonDanh
+    sk = []; cua = NS(dinh=set(), khien_con=lambda: 4.0, duyet_dinh=lambda x, y, i, sap=False: True, xa=frozenset()); bong = []
+    n = NS(now=100.0, tsp={**doc_tsp()}, sk=lambda ten, **k: sk.append((ten, k)), cua=cua, suc=5, san=NS(bong=set(), khoang=[()] * 195), bam=[], mo_bang=False, hang=[], nho={}, ban=NS(mau=NS(gio=20.0, con=160), may=[]), con=lambda m, nhanh=False: 3, kieu_cu="")
+    vao = [False]; n.td = NS(bong=[], dich=[{"id": "a", "x": 220.0, "y": 220.0}], danh_gia=lambda o, t, w, suc=2: ((1.0, 1.0, ["a"], [], {80}) if vao[0] else (0.0, 0.0, [], [], set()))); n.hang = NS(clear=lambda: None); n.nho = NS(clear=lambda: None)
+    m = MonDanh(n); n.mon = m; m.buoc, m.o, m.t = "dinh", 80, n.now; t0 = n.now; no = False; t_bam = None
+    while n.now - t0 < 2.0 and m.buoc and not no:
+        vao[0] = n.now - t0 > 0.75; n.bam.clear(); r = m._dinh(220.0, 220.0, 80, 3, 4.0, True); no = r[0]
+        if "pin" in n.bam: t_bam = n.now
+        if t_bam and n.now - t_bam > 0.085: cua.dinh.add(80)
+        n.now += 0.0083
+    dung = no and t_bam is not None; print("ĐẠT " if dung else "SAI ", "Đinh kiểu khiên: canh tới giây 0,76 mới bấm thì vẫn đợi Đinh hiện rồi nổ, không hao", *(() if dung else (t_bam and round(t_bam - t0, 2), [k for _, k in sk][-1:]))); return dung
+
+
 def kiem_goc():
     """chấm chỗ thả gốc (goc.py + _diem_goc)"""
     import contextlib, io, goc
@@ -149,11 +165,13 @@ def cham(files):
         def quyet(self, ban, tam, s, sks, giu):
             q = super().quyet(ban, tam, s, sks, giu)
             if q.viec != "ngoai" and hasattr(self.cua, "lich"):
-                g = round(s["gio"], 2); now = s["t"]; nho.setdefault(g, {i: (a - now, b - now, ban.bong[i].o if i in ban.bong else None) for i, (a, b, _) in self.cua.lich.du_bao.items()}); m = ban.minh; m.khien and kh.add(int(s["gio"] * 20))
+                g = round(s["gio"], 2); now = s["t"]; nho.setdefault(g, {i: (a - now, b - now, ban.bong[i].o if i in ban.bong else None) for i, (a, b, _) in self.cua.lich.du_bao.items()}); m = ban.minh; tay_tu[0] = (tay_tu[0] if tay_tu[0] is not None else any(0 <= now - t < 0.7 for t in tay)) if m.khien else None; m.khien and (kh if tay_tu[0] else kt).add(int(s["gio"] * 20))      # kh = khiên bấm tay, kt = khiên TỰ ĐỘNG (bản ghi dính thật ở đó)
             return q._replace(viec="farm") if q.viec in ("don", "mua", "khoan", "noi", "nem", "ra_kip", "dinh", "nhay") or q.viec == "nhat" and q.dich >= 0 and self.san.khoang[q.dich] else q      # tới nơi là thả rồi đi, không trú
     mo_xe.BoNao = Pro; kc.BoNao = Pro
+    tong = 0
     for f in files:
-        nho.clear(); kh = set(); ra = io.StringIO(); dem = {"khien": 0, "no_som_do_viec_sau": 0, "bong_bi_da_di": 0, "SAI_THAT": 0}; that = []
+        import gzip, json; tay = [json.loads(l)["t"] for l in gzip.open(f, "rt") if '"sk":"pro_bam"' in l and 'shield"' in l]
+        nho.clear(); kh = set(); kt = set(); tay_tu = [None]; ra = io.StringIO(); dem = {"khien_tay": 0, "khien_tu_dong_vua_cuu": 0, "no_som_do_viec_sau": 0, "bong_bi_da_di": 0, "SAI_THAT": 0}; that = []
         goc = kc.print if hasattr(kc, "print") else print; ds = []
         kc.print = lambda *a, **k: ds.append(a)
         try:
@@ -162,12 +180,15 @@ def cham(files):
         for a in ds:
             if len(a) < 18 or not str(a[1]).endswith(".jsonl.gz"): continue
             gio, sau, id, no = a[2], a[11], a[13], a[16]; du = nho.get(gio, {}).get(id)
-            if any(int((gio + sau + e) * 20) + k in kh for e in (0.0,) for k in (-1, 0, 1)): dem["khien"] += 1
+            if any(int((gio + sau + e) * 20) + k in kh for e in (0.0,) for k in (-1, 0, 1)): dem["khien_tay"] += 1
+            elif any(int((gio + sau) * 20) + k in kt for k in (-1, 0, 1)): dem["khien_tu_dong_vua_cuu"] += 1
             elif du and no < du[0] + 0.03: dem["no_som_do_viec_sau"] += 1
             elif du and du[2] and du[2] != a[14]: dem["bong_bi_da_di"] += 1
             else: dem["SAI_THAT"] += 1; that.append((a[1:], "lịch lúc đó", du and tuple(round(z, 2) for z in du[:2])))
         print(os.path.basename(f), [str(a[0]) for a in ds if a and "thời gian" in str(a[0])], dem)
         for z in that: print("   SAI THẬT", *z)
+        tong += len(that)
+    return tong
 
 
 if __name__ == "__main__":
@@ -178,11 +199,13 @@ if __name__ == "__main__":
         ok &= kiem_kip()
         ok &= kiem_o_cu()
         ok &= kiem_goc()
+        ok &= kiem_dinh_khien()
+        import kiem_canh; hong_c = []; kiem_canh.kiem(lambda ten, dung, *ct: (print("ĐẠT " if dung else "SAI ", ten, *(() if dung else ct)), dung or hong_c.append(ten))); ok &= not hong_c      # để CUỐI: bàn cảnh thay đồng hồ của não
         from vong_pro import VongPro
         s = {"nguoi": [{"id": "toi", "minh": True}, {"id": "m1", "minh": False}], "bong": [(1, 2, 3, 0, 0, 5, "A"), (2, 4, 3, 0, 0, 5, "B"), (3, 5, 3, 0, 0, 5, "")]}; s1, _ = VongPro._mot_kieu(None, s, {"toi": "A", "m1": ""}, None); VongPro.kieu_minh = set()
         s2, _ = VongPro._mot_kieu(None, s, {"toi": "A", "m1": "B"}, None); VongPro.kieu_minh = set(); dung = [b[6] for b in s1["bong"]] == ["A", "A", ""] and [b[6] for b in s2["bong"]] == ["A", "B", ""]
         print("ĐẠT " if dung else "SAI ", "skin bóng 2 kiểu: bóng kiểu thứ hai vẫn là của mình, bóng máy và bóng người khác thì không"); ok &= dung
         import kiem_luot; hong = []; kiem_luot.kiem(lambda ten, dung, *ct: (print("ĐẠT " if dung else "SAI ", ten, *(() if dung else ct)), dung or hong.append(ten))); ok &= not hong
     if a.giong: ok &= giong(a.giong)
-    if a.ban_ghi: cham(a.ban_ghi)
+    if a.ban_ghi: ok &= not cham(a.ban_ghi)      # có SAI_THAT là bài kiểm THẤT BẠI
     sys.exit(0 if ok else 1)

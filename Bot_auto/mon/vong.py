@@ -198,6 +198,19 @@ def tim_nem(tt, xa=4, cua_minh=True):
     return ra
 
 
+def p_kip_ra(tt, ds, vung, bom, con):
+    """{id: xác suất dính} khi cụm ở `vung` nổ sau `con` giây kể từ lúc địch BẮT ĐẦU THẤY (tiêu bay ra): nó chạy ngay, đo 59 cú ném: chỉ 16 máy còn trong vùng lúc nổ. Tính tới lúc TIA TỚI thân nó (lan 0,033 s / ô từ quả `bom`).
+    ds = [(Dich, {ô: xác suất đứng ở đó lúc thấy})]"""
+    bong = sum(1 << i for i in tt.bong); xau = sum(1 << i for i, het in tt.tia.items() if het > tt.now + 0.1); p = {}
+    for d, pb in ds:
+        q = 0.0; o0 = d.o
+        for o, w in pb.items():
+            if w <= 0.06 or not vung >> o & 1: continue
+            x, y = (d.x, d.y) if o == o0 else tam_px(o); k = abs(o % 15 - bom % 15) + abs(o // 15 - bom // 15); q += w * p_dinh(giay_du(tt.luoi, bong & ~(1 << o), o, x, y, max(d.v, 1.0), vung, xau, con + TS["lan_tia"] * max(0, k - 1)))
+        if q > 0.01: p[d.id] = round(min(q, 0.97), 3)
+    return p
+
+
 def cham_nem(tt, n):
     """{id: xác suất ăn} của 1 cú ném: địch chỉ biết từ lúc tiêu bay"""
     vd = {i: n.toi + n.bay for i in o_trong(n.vung)}; p = {}
@@ -208,6 +221,11 @@ def cham_nem(tt, n):
         q = p_an(kip(tt, e, vd, n.toi), e) * max(0.15, min(1.0, 1.35 - (n.toi - tt.now)))
         if q > 0.01: p[d.id] = round(min(q, 0.97), 3)
     return p
+
+
+def cham_nem_du(tt, n):
+    """như cham_nem nhưng theo GIÂY DƯ (số đo máy Cực khó, não chuyên nghiệp dùng): địch còn đi tiếp tới lúc mình ném (n.toi), thấy tiêu là chạy"""
+    d = Doan(tt); dt = max(n.toi - tt.now, 0.0); return p_kip_ra(tt, [z for z in d.cho(dt) if z[0].mien <= n.toi + n.bay], n.vung, n.bom, n.bay)
 
 
 def gan_dich(tt, buoc=2):
@@ -305,12 +323,13 @@ class Doan:
                 elif v.vung >> o & 1: r += 0.5 * p * sum(v.moi >> j & 1 for _, j in BEN[o] if l[j] == "0")
         return r
 
-    def loi_ich(self, v, dt):
-        tt = self.tt; luc = tt.now + dt; U = v.vung; G = U & ~v.moi; con = v.no - luc; xau = sum(1 << i for i, het in tt.tia.items() if het > luc + 0.1); b = self.bong; r = 0.0
+    def loi_ich(self, v, dt, da=0):
+        """da = mặt nạ vùng các quả ĐẦU của vòng đã nằm trên sàn: chỉ tính phần quả còn lại tăng thêm"""
+        tt = self.tt; luc = tt.now + dt; U = v.vung; G = U & ~v.moi | da & U; con = v.no - luc; xau = sum(1 << i for i, het in tt.tia.items() if het > luc + 0.1); b = b0 = self.bong; r = 0.0      # b0: không thả thì các quả giả định không chặn đường
         for i in v.day: b |= 1 << i
         for d, pb in self.cho(dt):
             g = self.gia.get(d.id, 1.0); o0 = d.o
             for o, p in pb.items():
                 if p <= 0.06 or not U >> o & 1: continue
-                x, y = (d.x, d.y) if o == o0 else tam_px(o); r += g * p * (p_dinh(giay_du(tt.luoi, b, o, x, y, max(d.v, 1.0), U, xau, con)) - (p_dinh(giay_du(tt.luoi, b, o, x, y, max(d.v, 1.0), G, xau, con)) if G >> o & 1 else DINH_NGOAI))
+                x, y = (d.x, d.y) if o == o0 else tam_px(o); r += g * p * (p_dinh(giay_du(tt.luoi, b, o, x, y, max(d.v, 1.0), U, xau, con)) - (p_dinh(giay_du(tt.luoi, b0, o, x, y, max(d.v, 1.0), G, xau, con)) if G >> o & 1 else DINH_NGOAI))
         return r

@@ -8,7 +8,7 @@ Không có ngưỡng "địch chắc kẹt mới nối": xác suất chỉ là �
 import time
 from nap_mon import nap_mon
 vong, _nen = nap_mon("vong", "nen_mon"); Dich, TinhThe = _nen.Dich, _nen.TinhThe
-from duong import BEN, MAI, buoc_tu, o_cua
+from duong import BEN, MAI, buoc_tu, o_cua, tam_px
 from kieu import COT, O_PX
 from dich_pro import Don
 T_TRUOC = _nen.TS["vong"]["truoc"]
@@ -52,6 +52,16 @@ class VongNoi:
         return toi
 
     _cho_cham = None; vong_hong = {}
+    def _qua_dau(self, v):
+        """vòng v nhưng chỉ có quả đầu"""
+        z = vong.phu(self.ban.luoi, v.day[0], min(self.suc, 15)); G = v.vung & ~v.moi; return v._replace(day=v.day[:1], gio=v.gio[:1], vung=G | z, moi=z & ~G, cuoi=z & ~G)
+
+    def _da_nam(self, kh):
+        """mặt nạ vùng các quả của vòng này đã thả rồi"""
+        m = 0
+        for i in kh["day"][:kh["k"]]: m |= vong.phu(self.ban.luoi, i, min(self.suc, 15))
+        return m
+
     _cho_duyet = None
     def _nhan_vong(self, tot):
         kh = self.kh; now = self.now; c = self.tsp["vong"]
@@ -63,11 +73,15 @@ class VongNoi:
         c = self.tsp["vong"]; now = self.now; kh = self.kh
         if kh and (now > kh["no"] - 0.12 or not any(abs(b[3] - kh["no"]) < 0.09 for b in self.td.bong)): self._bo_vong("het_gio" if now > kh["no"] - 0.12 else "goc_mat"); kh = None
         if kh and kh["k"] and now > kh["tha"] + c["tre_nhat"]: self._bo_vong("lo_qua_sau"); kh = None
+        if kh and kh.get("hoi"):                                             # quả KẾ: hỏi cửa (kể cả tình huống máy thả bom ngay) trước khi bước sang; không được thì rút từ đây, còn nhiều đường hơn
+            kh["hoi"] = False; n = kh["k"]; ke = kh["day"][n + 1] if n + 1 < len(kh["day"]) else kh["ra"][0]
+            if self.cua.khien_con() < kh["no"] - now + 0.9 and self.cua.duyet_tai(kh["o"], kh["tha"], ke, self._may_tai_cho(*tam_px(kh["o"]), 150)) < self.tsp["du_don"]: self.vi_don = "cua_khong_cho_qua_ke"; self.t_vi = now; self._bo_vong("dung_keo")
+            return
         if self.mon.kip or suat <= 0 or self.nhe or kh and (kh["k"] or kh["tha"] - now < 0.12): self._cho_cham = self._cho_duyet = None; return
         if self._cho_duyet:
             (t0, tot), self._cho_duyet = self._cho_duyet, None; v = tot[1]; ke = v.day[1] if len(v.day) > 1 else v.ra[0]
             if now - t0 > 0.06: return
-            if self.cua.duyet_tai(v.day[0], v.gio[0], ke) < self.tsp["du_don"]: self.vong_hong = {a: b for a, b in self.vong_hong.items() if b > now}; self.vong_hong[(v.day, round(v.no, 1))] = now + 0.25; self.t_ke = -9.0; self.dem_bac["cua_khong_cho"] = self.dem_bac.get("cua_khong_cho", 0) + 1      # cửa không bao giờ cho thả ở đó: tìm vòng khác
+            if self.cua.duyet_tai(v.day[0], v.gio[0], ke, self._may_tai_cho(*tam_px(v.day[0]), 130)) < self.tsp["du_don"]: self.vong_hong = {a: b for a, b in self.vong_hong.items() if b > now}; self.vong_hong[(v.day, round(v.no, 1))] = now + 0.25; self.t_ke = -9.0; self.dem_bac["cua_khong_cho"] = self.dem_bac.get("cua_khong_cho", 0) + 1      # cửa không bao giờ cho thả ở đó: tìm vòng khác
             else: self._nhan_vong(tot)
             return
         if self._cho_cham:
@@ -77,6 +91,8 @@ class VongNoi:
             for _, v in ds:
                 if v.gio[0] < now - 0.02: continue
                 dt = d.dt(v); p = d.loi_ich(v, dt)
+                if len(v.day) > 1:                                              # dãy 2 quả chỉ ~nửa số lần thả đủ (18 / 39 quả cuối hụt của lô 4 là quả ĐẦU bị bỏ dở): giá = nửa cả dãy + nửa chỉ có quả đầu -> quả đầu vô ích thì đi thẳng tới ô thứ hai hơn
+                    v1 = self._qua_dau(v); p = c["du_day"] * p + (1 - c["du_day"]) * max(d.loi_ich(v1, d.dt(v1)), 0.0)
                 if p < c["loi_min"]: continue                                 # PHẢI CÓ MỤC TIÊU: không làm ai khó chạy ra hơn thì không phải đòn nối, giữ suất
                 f = d.phu(v, dt); x = 5 * p + c["phu"] * f - c["it_cua"] * self._thieu_cua(v) + (c["giu"] if kh and v.day == kh["day"] and abs(v.no - kh["no"]) < 0.09 else 0.0)
                 if self.vong_hong.get((v.day, round(v.no, 1)), -9.0) > now: continue
@@ -108,7 +124,7 @@ class VongNoi:
         kh = self.kh; self.kh = None
         if kh and kh["k"] and vi in ("rut", "dung_keo", "lo_qua_sau"): self.cam_goc = (kh["no"], self.now + 0.8)      # đã rút khỏi gốc này thì đi ra hẳn, đừng lập vòng mới cho chính nó (224704 giây 119,4: lập lại, quanh quẩn cạnh máy, hết đường)
         if kh: self.sk("pro_vong", gio=round(self.ban.mau.gio, 2), vi=vi, tha=kh["k"], du=len(kh["day"]), o=kh["o"], p=round(kh["p"], 2), x=round(kh["x"], 2), bac=self.vi_don if self.now - self.t_vi < 0.3 else "")
-    t_vi = -9.0; cam_goc = (-9.0, -9.0)
+    t_vi = -9.0; cam_goc = (-9.0, -9.0); t_dong = (-9.0, -9.0)
 
     def diem_cho_tha(self, i0):
         """đang đứng trong ô nối: chỗ đứng trong ô = lệch sẵn về phía đi tiếp (ô nối kế, hoặc lối ra) để quãng chạy còn lại ngắn nhất; vẫn trong biên chắc ô"""
@@ -168,7 +184,7 @@ class VongNoi:
         loi = kh["p"]; ok, vi, du = self.cua.duyet_don(x, y, h, suat); cuoi = kh["k"] == len(kh["day"]) - 1
         if ok and no - now < c["muon_nhat"]: ok, vi = False, "qua_muon"      # hiện < ~0,2 s trước nổ: không chắc nổ cùng gốc
         if ok and not (kh["k"] and not cuoi):                               # nhìn lại địch NGAY lúc bấm quả đầu và quả cuối (bóng hiện sau ~75 ms nên gần như chắc chỗ nó đứng): hết mục tiêu thì giữ suất, đợi trong cửa sổ bấm xem nó có quay lại
-            d = self._doan_dich(suat); dt = 0.075 if cuoi else d.dt(kh["v"]); loi = d.loi_ich(kh["v"], dt)
+            d = self._doan_dich(suat); dt = 0.075 if cuoi else d.dt(kh["v"]); loi = d.loi_ich(kh["v"], dt, self._da_nam(kh))      # quả sau không hưởng điểm của quả trước (C 42,13: 0,11 -> 0)
             if loi < c["loi_min"]: ok, vi = False, "mat_muc_tieu"
         if ok and cuoi and du > c["du_sat"] + 0.05 and self.cua.khien_con() <= 0 and any(abs(e["x"] - x) + abs(e["y"] - y) < 70 for e in self.td.dich) and self._bi_bit_cuoi(no - now):      # còn phải đợi lâu mà máy đang đứng ngay cửa ra: đi luôn, đừng đợi trong vùng (224349 giây 108,2)
             self.vi_don = "may_canh_cua"; self.t_vi = now; self.dem_bac["may_canh_cua"] = self.dem_bac.get("may_canh_cua", 0) + 1; self.cam_goc = (kh["no"], now + 0.3); self._bo_vong("dung_keo"); return n, False, "may_canh_cua"
@@ -179,10 +195,14 @@ class VongNoi:
             elif kh["k"] and self._het_cua(x, y): ok, vi = False, "may_bit_het_cua"
         if not ok and kh["k"] and self.cua.khien_con() < no - now + 0.9 and vi not in ("qua_muon", "mat_muc_tieu", "sat_ranh"):      # đã ở trong vùng mà bị bác vì sống còn: RÚT ngay, không đợi quả nữa
             self.vi_don = vi; self.t_vi = now; self.dem_bac[vi] = self.dem_bac.get(vi, 0) + 1; self._bo_vong("dung_keo"); return n, False, vi
+        if not ok and vi == "khong_co_o_tru" and no - now < 0.45 and self.cua.khien_con() <= 0:      # cửa đã đóng thì chỉ đóng thêm: 2 nhịp liền là rời ô ngay, đừng nán chờ (diễn tập hạt 253)
+            if self.t_dong[0] == kh["no"] and 0.006 < now - self.t_dong[1] < 0.06: self.vi_don = vi; self.t_vi = now; self.cam_goc = (kh["no"], now + 0.5); self._bo_vong("cua_dong"); return n, False, vi
+            if self.t_dong[0] != kh["no"] or now - self.t_dong[1] >= 0.06: self.t_dong = (kh["no"], now)
         if not ok: self.bac_dat = self.bac_dat if vi == "sat_ranh" else (i0, now, vi); self.vi_don = vi; self.t_vi = now; self.dem_bac[vi] = self.dem_bac.get(vi, 0) + 1; return n, False, vi      # sat_ranh không nhớ: đứng nhích qua lại 2 nhịp 1 vòng thì nhịp tốt luôn rơi vào lúc còn nhớ, đứt oan cả vòng
         d_ = self._doan_dich(suat); K = len(kh["day"]); d = Don(i0, now, no, no - now - self.tsp["tre_hien"], kh["p"], f"vong{K}", tuple(g[0] for g in goc), (), som)
         o = [o_cua(e["x"], e["y"]) for e in self.td.dich]; self.sk("pro_vong_tha", k=kh["k"] + 1, K=K, sach=sum(kh["moi"] >> i & 1 for i in o), dich=len(o), loi=round(loi, 2), phu=round(d_.phu(kh["v"], 0.075), 2) if cuoi else None, p=round(kh["p"], 2), w=round(d.w, 2), du=round(du, 3))      # sach: số máy đang ở ô SẠCH (ngoài vùng gốc) mà vòng này phủ tới
         self._ghi_don(d, i0, x, y, du, f"vong{K}", n, kh["x"]); k = round(no, 1); self.noi_dem[k] = self.noi_dem.get(k, 0) + 1; kh["k"] += 1
         if kh["k"] >= K or suat <= 1: self._bo_vong("xong")
-        else: kh["o"] = kh["day"][kh["k"]]; kh["tha"] = max(kh["gio"][kh["k"]], now + self.ts["nghi_space"])
+        else:
+            kh["o"] = kh["day"][kh["k"]]; kh["tha"] = max(kh["gio"][kh["k"]], now + self.ts["nghi_space"]); kh["hoi"] = True      # nhịp sau: hỏi lại cửa cho quả kế trước khi đi tới nó
         return n, True, ""
