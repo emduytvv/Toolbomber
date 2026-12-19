@@ -27,7 +27,12 @@ Luật người dùng chốt: [CHOT.md](CHOT.md) (mục 2: cứ chủ động l�
 | Não boss mới | `a843a28e5978d7b94` | Bản kế trong `nao_boss_moi/`: chạm cuối, KHÔNG XỊT ĐINH, Phi tiêu + Lò xo, đặt gốc đón đầu (cuối `nao_san_boss.md`) | Đạt kiểm → đóng băng, thay vào vòng săn, review độc lập |
 | Não chuyên nghiệp | `a3e30df975f4bbcf0` | Bản tốt nhất `9dde2c68` = commit `c1e5321`. Đang đổi bộ đồ (bỏ Khiên Plus, Kim sang V), farm ước lượng theo trận, mổ 2 lần dính trận 114418 | Lô 2 trận lặp lại; review độc lập |
 
-**Review sau mỗi lô (CHOT mục 2): người review khác người viết code, tìm lỗi liên tục.** Lô 4 boss: xong, lỗi xếp theo giây ở cuối `nao_san_boss.md`, đã giao agent não boss mới.
+**Bước BẮT BUỘC sau mỗi lô, main tự làm, không đợi nhắc** (19/12 ~12:45 main đã quên: HLM36 đánh 5 lô sau sáng mà không có review Codex):
+lô xong → Codex review độc lập NGAY → chuyển lỗi cho agent → mới đánh lô kế của bản sửa.
+| Não | Đã Codex review tới | Chưa review |
+|---|---|---|
+| Boss | lô 1, 4, 6 | lô 7 (A/B), lô 8 trở đi |
+| HLM36 | lô 1 (8 trận sáng) | 111312 → 121015: đang chạy, ra `tai_lieu/phan_tich/20261219_pro_lo2.md` |
 
 ## Việc tiếp theo
 **Não săn boss** (tư duy: [tai_lieu/thiet_ke/nao_san_boss.md](tai_lieu/thiet_ke/nao_san_boss.md), số đo: [bo_nho/BOSS.md](bo_nho/BOSS.md))
