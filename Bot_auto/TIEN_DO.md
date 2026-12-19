@@ -41,7 +41,7 @@ Cày vàng BLUEE + xyztt: `san_boss/cay_vang.sh` (não `1ceffab7`, chạy rời;
 ### 2. HLM36 · ƯU TIÊN SỐ 1 · mã agent `a46e822ba82aa9654` (gọi lại bằng SendMessage)
 - Đánh thật gần nhất: `9bab793c` (f6d4e46), 232433 + 232748: thắng 1/2, dính 0, quả cuối trung vị 0,32 s. Đinh lướt XONG (phòng tập 10/10, trận 6/7 rồi 4/4).
 - Bản trên đĩa `89d8ada2`, CHƯA đánh, chỉ đo offline: quả cuối chấm theo giây dư để địch ra khỏi cụm (phủ thật 41 → 59 %), chỗ thả gốc chấm theo lợi ích cả vòng (giá trị gốc +40 %, gốc được nối ở diễn tập 29 → 35 %), sửa đứng im + lỗi văng, hệ số chốt mạng. Cần để ý: 1 lần dính + 1 lần hết đường trong ~165 lượt diễn tập, chưa rõ gốc; p99 tới 6,7 ms.
-- **Đợi Codex soi lô 4** (hẹn 03:02: `scratchpad/hen3h.sh`; chạy ngay: tạo `scratchpad/CHAY_NGAY`) → sửa lỗi nặng → đánh 2 trận bản mới nhất → review.
+- **Codex soi lô 4 XONG** (03:15, [20261219_pro_lo4.md](tai_lieu/phan_tich/20261219_pro_lo4.md)): chưa đánh 89d8ada2; agent đang sửa 5 mục (khoá lối sau lưng, hao Đinh, quả trung gian, Phi tiêu nhắm ô cũ, chốt mạng) rồi mới đánh 2 trận. HLM36 đang tắt game, mở lại bằng `mo_nick.py 1 HLM36`.
 - Sau đó mới tới các chiêu video người dùng duyệt (mục 4), từng chiêu một.
 - Chi tiết: [ban_giao/hlm36.md](tai_lieu/ban_giao/hlm36.md) mục 6–8.
 
