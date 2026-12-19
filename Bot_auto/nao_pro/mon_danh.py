@@ -84,7 +84,7 @@ class MonDanh:
         """địch n nằm ở ô i đã hết đồ cứu, đường an toàn bị tia chắn (t = giờ tới an toàn | None): bật khiên rồi băng thẳng qua tia để chạm"""
         nao = self.nao; now = nao.now; b = buoc_tu(nao.san, [i0], 30).get(i)
         if b is None or self.buoc or self.kip or now - self.khien_tay < 0.6 or now - self.t_lao < 2.0: return
-        can = b * O_PX / nao.san.v + 0.25; k = self.khi.khien_lao(can, None if t is None else t - now) and can < nao._han_cuu(n) + 0.25      # máy khác tới cứu trước thì phí khiên (150437 giây 51,95)
+        can = b * O_PX / nao.san.v + 0.25; k = self.khi.khien_lao(can, None if t is None else t - now) and can < nao._han_cuu(n) + 0.1      # máy khác tới cứu trước thì phí khiên (150437 giây 51,95)
         if k and self._bam_khien(now, can > 2.2): self.t_lao = now; self.sk("pro_khien_lao", ai=n.ten, can=round(can, 2), cho=None if t is None else round(t - now, 2), gio=round(nao.ban.mau.gio, 2))
     t_lao = -9.0
 

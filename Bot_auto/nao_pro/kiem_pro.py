@@ -10,7 +10,7 @@ import kiem_choi as kc, mo_xe
 from nao_pro import NaoPro
 from vong_pro import doc_tsp
 from viec import BoNao
-from duong import o_, cs, COT, o_cua
+from duong import o_, cs, COT, VEC, o_cua
 from kieu import SoDo
 from doc import NguonPhatLai
 from ban import Ban
@@ -26,6 +26,28 @@ def ban_tay(hang, dem=None, **k):
     try: r = kc.ban_tay(hang, **k)
     finally: kc.BoNao = goc
     return (*r, nho)
+
+
+def kiem_o_cu():
+    """đòn lẻ nhớ ô cũ mà ô đó vừa hết đường tới: phải bỏ qua, không văng lỗi (diễn tập 19/12 đêm: ValueError ở lay_dich, trận thật là bot chết giữa trận)"""
+    import contextlib, io
+    from dich_pro import Don
+    n, ban, tam, q, s, sk = ban_tay(kc.ve("#.#######", "M........", "#########", ".....####", ".....####", ".....####"), suc=2, so_bong=9, toc=10, may=[(9, 5)]); xa = 7 * COT + 3; n.nho = {xa: (n.now, Don(xa, n.now + 0.2, n.now + 0.6, 0.5, 0.95, "noi_1", (), (), 0), n.now + 0.2)}; n.hang.clear()
+    try:
+        n.luot = 2
+        with contextlib.redirect_stdout(io.StringIO()): t = n._chon(n.kq, 5, None, True)
+        dung = t is None or t[2] != xa; loi = t and t[1:3]
+    except ValueError as e: dung, loi = False, repr(e)
+    print("ĐẠT " if dung else "SAI ", "đòn nhớ ô vừa hết đường tới: bỏ qua, không văng lỗi", *(() if dung else (loi,))); return dung
+
+
+def kiem_kip():
+    """BOT ĐỨNG IM TỚI HẾT TRẬN (19/12 đêm, diễn tập hạt 253, 258): Bóng điều khiển nằm hàng DƯỚI, mình vào ô sạch hàng trên mà thân còn lệch xuống 10 px = vẫn chạm tia -> cửa không cho kích, não lại chỉ lắc ngang"""
+    import contextlib, io
+    with contextlib.redirect_stdout(io.StringIO()): n, ban, tam, q, s, sk = ban_tay(["..............."] * 6 + [".............M."] + ["..............."] * 6, bong=[(14, 7, 0.8, 8)], suc=8, so_bong=9, toc=10, lech=(1, 10), may=[(2, 2)])
+    b = next(iter(n.ban.bong)); i0 = 6 * COT + 13; n.cua.xa = frozenset({b}); n.dang = ("ra_kip", i0); t = s["t"]; x, y, v = ban.minh.x, ban.minh.y, n.san.v; giu = None; e = lambda: {b: (t + 0.06, t + 0.2)}; truoc = n.cua.duyet_no(x, y, None, e(), 0.12); k = 0
+    while k < 60 and not n.cua.duyet_no(x, y, giu, e(), 0.12): giu = n._huong0([(i0, t, t + 9)], i0, x, y, v, giu); x += VEC[giu][0] * v * 0.0083; y += VEC[giu][1] * v * 0.0083; k += 1
+    dung = not truoc and k <= 10; print("ĐẠT " if dung else "SAI ", "Bóng điều khiển ở hàng dưới, thân còn lệch xuống 10 px: phải tự kéo thân lên rồi kích được ngay", *(() if dung else (truoc, k, round(x), round(y)))); return dung
 
 
 def kiem_tay():
@@ -140,6 +162,8 @@ if __name__ == "__main__":
     if not a.ban_tay and not a.giong and not a.ban_ghi: ap.error("cần --ban-tay, --giong FILE hoặc --ban-ghi FILE (không có gì để kiểm)")
     if a.ban_tay: ok &= kiem_tay()
     if a.ban_tay:
+        ok &= kiem_kip()
+        ok &= kiem_o_cu()
         from vong_pro import VongPro
         s = {"nguoi": [{"id": "toi", "minh": True}, {"id": "m1", "minh": False}], "bong": [(1, 2, 3, 0, 0, 5, "A"), (2, 4, 3, 0, 0, 5, "B"), (3, 5, 3, 0, 0, 5, "")]}; s1, _ = VongPro._mot_kieu(None, s, {"toi": "A", "m1": ""}, None); VongPro.kieu_minh = set()
         s2, _ = VongPro._mot_kieu(None, s, {"toi": "A", "m1": "B"}, None); VongPro.kieu_minh = set(); dung = [b[6] for b in s1["bong"]] == ["A", "A", ""] and [b[6] for b in s2["bong"]] == ["A", "B", ""]

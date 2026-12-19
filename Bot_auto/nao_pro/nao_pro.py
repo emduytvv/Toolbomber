@@ -554,8 +554,8 @@ class NaoPro(VongNoi, BoNao):
         self.theo_cham[n.id]["nham"] = True; ds.append((nen.get(i, 0.0) + c["diem"] * p, "cham", i, f"{n.ten} đang nhốt, tới sau {t:.2f} s, còn nhốt {p:.0%}", n.id))
 
     def _ban_cuu(self, n, t):
-        """máy khác tới chạm cứu trước mình không (35 / 166 lần nhốt thoát kiểu này): hệ số 0,4..1 theo mình tới sớm hay muộn hơn nó"""
-        h = self._han_cuu(n); return 1.0 if t <= h else 0.7 if t <= h + 0.3 else 0.4
+        """máy khác tới chạm cứu trước mình không (35 / 166 lần nhốt thoát kiểu này): hệ số theo mình tới sớm hay muộn hơn nó. Đo 178 lần nhốt máy hết kim, 41 trận: mình tới trước 69 % chết, chậm hơn <= 0,3 s 25 %, chậm hơn nữa 15 %"""
+        h = self._han_cuu(n); return 1.0 if t <= h else 0.4 if t <= h + 0.3 else 0.2
 
     def la_may(self, n):
         """máy có mã nhân vật N.. (JSON phòng ghi bot = true, khớp 4 / 4 máy); người thật C.."""
@@ -592,10 +592,13 @@ class NaoPro(VongNoi, BoNao):
 
     def _chon(self, kq, suat, giu, sach):
         if not self.danh: return super()._chon(kq, suat, giu, sach)
-        self.so_bit = 0; self.giu_h = giu; self._it = {}; self._pha(); self._nhin_dich()
+        self.so_bit = 0; nut = None; self.giu_h = giu; self._it = {}; self._pha(); self._nhin_dich()
         self._khoan(kq, sach); ds = self._ung_vien(kq, suat, giu, sach); ds.sort(key=lambda z: -z[0]); tot = None; d = self.d; phat = d["nhot"]; co_farm = False; self.ung = ds[:6]; han_chon = self.t_dau_nhip + self.tsp["tran_chon"]; gan = [o_(o_cua(e["x"], e["y"])) for e in self.td.dich]
         for n, (x, viec, i, chu, dl) in enumerate(ds):
             if tot and (x <= tot[0] or n > 40 or time.perf_counter() > han_chon): break      # danh sách xếp theo điểm trên: đã có nước tốt mà nhịp quá dài thì thôi xét tiếp
+            if i not in kq.sach or viec in ("don", "noi", "nem") or viec == "nhat" and isinstance(dl, tuple):      # ô nhớ từ nhịp trước (đòn lẻ nhớ 0,1 s) có thể vừa hết đường tới: lay_dich sẽ văng lỗi, bot chết giữa trận
+                if nut is None: nut = {k >> 4 for k, _ in kq.moi_nut()}
+                if i not in nut: continue
             if viec in ("farm", "don", "mua", "noi", "nem"):
                 cu = self.ts["du_dat"]; self.ts["du_dat"] = self.tsp["du_don"] if viec in ("don", "noi", "nem") else cu      # cùng mức dư với cửa duyet_don (cửa vẫn kiểm lại lúc thả)
                 try: tr = (self.kh["ra"][-1], False) if viec == "noi" and self.kh else self._thoat_noi(i, dl[3], dl[2]) if viec in ("don", "noi") and dl[2] < MAI else self._thoat(i, dl[3], dl[2])
@@ -694,6 +697,10 @@ class NaoPro(VongNoi, BoNao):
             _, px, py = self.nham_cham
             if abs(px - x) + abs(py - y) < self.tsp["cham"]["gan_px"] + 10: return toi_diem(v, self.ts, x, y, px, py, giu)
         if self.danh and self.dang[0] == "dinh" and self.mon.o is not None and i0 == self.mon.o: return self._giu_tam(x, y, v, i0, giu)
+        if self.danh and self.dang == ("ra_kip", i0):                          # tới ô sạch rồi vẫn phải kéo THÂN về giữa ô: lệch xuống >= 9 px là còn chạm tia hàng dưới, cửa không bao giờ cho kích, bot đứng im tới hết trận (diễn tập 2 / ~180 lượt)
+            cx, cy = tam_px(i0); ey = y + (VEC[giu][1] * v * self.ts["du_doan"] if giu is not None else 0.0) - cy
+            if ey > 3: return 3
+            if ey < -8: return 2
         if self.danh and self.dang[0] == "khoan" and self.khoan_o and i0 == self.khoan_o[0]:      # về giữa làn rồi quay mặt vào thùng
             h = self.khoan_o[2]; cx, cy = tam_px(i0); return toi_diem(v, self.ts, x, y, cx if h > 1 else x, cy if h < 2 else y, giu) if (abs(y - cy) if h < 2 else abs(x - cx)) > 8 else h
         if not self.danh: return super()._huong(duong, i0, x, y, v, giu)

@@ -152,6 +152,15 @@ class CuaPro(Cua):
         if not ok: return False, vi, 0.0
         return True, "", min(9.0, max(kq.du(j) for j in kq.sach))
 
+    def duyet_tai(self, o, t, huong_ra=None):
+        """hỏi TRƯỚC: lúc t (tương lai) đứng ở ô o (lệch sẵn 9 px về phía ô `huong_ra`) mà thả thì cửa có cho không -> dư giây lớn nhất (< 0: không có chỗ trú). Cùng lịch, cùng biên với duyet_don.
+        Lô 4b: 11 / 86 vòng nối đi tới nơi mới biết cửa không bao giờ cho thả dù gốc còn 0,5 s"""
+        bt, l = self._lich([(o, t, self.tt.minh["suc"])]); san = self._san(bt, l); cu = san.now; san.now = t; x, y = tam_px(o)
+        if huong_ra is not None: x += 9 * (huong_ra % COT - o % COT); y += 9 * (huong_ra // COT - o // COT)
+        try: kq = san.tim2(x, y)
+        finally: san.now = cu
+        return max((min(kq.du(j), 9.0) for j in kq.sach), default=-1.0)
+
     def duyet_no(self, x, y, h, no_som, du=None):
         """các quả trong no_som nổ SỚM trong khoảng đã cho thì mình còn đường sống (tính cả trôi theo hướng đang giữ) không"""
         bt, l = self._lich((), no_som); san = self._san(bt, l); x1, y1 = self.diem_toi(x, y, h, self.ts["du_doan"])

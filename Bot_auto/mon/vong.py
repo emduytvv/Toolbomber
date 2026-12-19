@@ -216,3 +216,101 @@ def gan_dich(tt, buoc=2):
     for d in tt.dich:
         for i in _buoc(tt, d.o, buoc, 0): m |= 1 << i
     return m
+
+
+# ---------------------------------------------------------------- CHẤM VÒNG THEO "LỢI ÍCH" (19/12/2026 đêm, đo 41 trận HLM36 với máy Cực khó; não nào đấu đối thủ khác thì đo lại 2 bảng dưới)
+# "Quả nối có phủ địch không" KHÔNG dự báo được dính (phủ thật 24 % có máy dính, không phủ 22 %, 401 quả). Dự báo được: GIÂY DƯ để địch chạy ra khỏi CẢ CỤM tính từ lúc quả cuối hiện.
+DI = (0.302, 0.216, 0.648, 0.26, 0.714)                                    # ở mỗi tâm ô, so với đi thẳng = 1: rẽ, quay đầu, đứng lại, hệ số khi ô kế sắp nổ, đứng yên thì đứng tiếp
+DINH = ((-0.05, 0.9), (0.0, 0.6), (0.1, 0.45), (0.2, 0.2), (9.0, 0.16)); DINH_NGOAI = 0.05      # xác suất dính theo giây dư; ngoài vùng nổ
+
+
+def p_dinh(du): return DINH_NGOAI if du is None else next(p for g, p in DINH if du < g or g == 9.0)
+
+
+def phan_bo(luoi, bong, nguy, x, y, v, h, dt):
+    """{ô: xác suất địch ở đó sau dt giây}. bong, nguy = mặt nạ ô có bóng / ô sắp nổ"""
+    re_, quay, dung, w, yen = DI; i = o_cua(x, y); cx, cy = tam_px(i); ra = {}; q = v * dt
+
+    def di(n, vao, con, p):
+        if con <= 0 or p < 0.01: ra[n] = ra.get(n, 0.0) + p; return
+        ds = []; kd = dung * (w if nguy >> n & 1 else 1.0); tong = kd
+        for g, j in BEN[n]:
+            if luoi[j] != "0" or bong >> j & 1: continue
+            k = (1.0 if g == vao else quay if vao is not None and g == vao ^ 1 else re_) * (w if nguy >> j & 1 else 1.0); ds.append((g, j, k)); tong += k
+        if not ds: ra[n] = ra.get(n, 0.0) + p; return
+        ra[n] = ra.get(n, 0.0) + p * kd / tong
+        for g, j, k in ds:
+            if con < 20: ra[n] += p * k / tong
+            elif con <= 40: ra[j] = ra.get(j, 0.0) + p * k / tong
+            else: di(j, g, con - 40, p * k / tong)
+    if h is None: ra[i] = min(yen * (w if nguy >> i & 1 else 1.0), 0.98); di(i, None, q, 1 - ra[i]); return ra
+    e = (x - cx) * VEC[h][0] + (y - cy) * VEC[h][1]
+    if e <= 0:
+        if q <= -e: return {i: 1.0}
+        di(i, h, q + e, 1.0); return ra
+    j = next((j for g, j in BEN[i] if g == h), None)
+    if j is None or luoi[j] != "0" or bong >> j & 1: di(i, h, max(q - e, 0.0), 1.0); return ra
+    if q <= 40 - e: return {(i if q < 20 - e else j): 1.0}
+    di(j, h, q - (40 - e), 1.0); return ra
+
+
+def giay_du(luoi, bong, o, x, y, v, vung, xau, con):
+    """địch ở ô o chạy NGAY thì ra khỏi `vung` còn dư mấy giây trước khi nổ (âm = không kịp); None = đang ở ngoài. xau = ô đang cháy, không qua được"""
+    if not vung >> o & 1: return None
+    cx, cy = tam_px(o); tot = 9.0; thay = 1 << o; hang = [(o, 0, None)]
+    for i, b, h0 in hang:
+        if b > 6 or tot < (b * 40 - 20) / v: break
+        for h, j in BEN[i]:
+            if thay >> j & 1 or luoi[j] != "0" or bong >> j & 1: continue
+            thay |= 1 << j; g = h if h0 is None else h0
+            if vung >> j & 1: hang.append((j, b + 1, g))
+            elif not xau >> j & 1: tot = min(tot, max((b + 1) * 40 - 20 - (x - cx) * VEC[g][0] - (y - cy) * VEC[g][1], 0.0) / v)
+    return con - tot
+
+
+class Doan:
+    """đoán của 1 nhịp, dùng chung cho mọi vòng. gia = {id địch: trọng số}
+
+        d = Doan(tt, gia);  d.so_bo(v)          điểm rẻ để lọc;  d.phu(v, dt)   xác suất có địch ĐỨNG TRONG phần chỉ quả cuối phủ thêm (trừ vùng mọi bom đang nằm)
+        d.loi_ich(v, dt)                        tổng xác suất dính TĂNG THÊM nhờ vòng này so với không thả. dt = giây từ bây giờ tới lúc quả cuối HIỆN"""
+    def __init__(self, tt, gia=None):
+        self.tt = tt; self.gia = gia or {}; self.bong = sum(1 << i for i in tt.bong); self.dich = [d for d in tt.dich if not d.nhot]; self._o = {}; self.cam = 0; self.mn = []
+        for i, b in tt.bong.items():
+            m = phu(tt.luoi, i, b[1]); self.mn.append((b[0] if b[0] is not None else 1e18, m))
+            if b[0] is not None and b[0] - tt.now < 1.6: self.cam |= m
+        for i, het in tt.tia.items(): self.cam |= (het > tt.now) << i
+
+    def dt(self, v): return min(max(v.gio[-1] + 0.075 - self.tt.now, 0.0), 0.6)
+
+    def cho(self, dt):
+        k = round(dt / 0.04); r = self._o.get(k)
+        if r is None: r = self._o[k] = [(d, phan_bo(self.tt.luoi, self.bong, self.cam, d.x, d.y, d.v, d.h, k * 0.04 if dt > 0.1 else dt)) for d in self.dich if d.mien <= self.tt.now + dt + 0.3]
+        return r
+
+    def phu(self, v, dt):
+        luc = self.tt.now + dt; m = v.cuoi; q = 1.0
+        for no, z in self.mn:
+            if no > luc - 0.02: m &= ~z
+        for i, het in self.tt.tia.items():
+            if het > luc: m &= ~(1 << i)
+        if m:
+            for _, pb in self.cho(dt): q *= 1 - min(sum(p for i, p in pb.items() if m >> i & 1), 1.0)
+        return 1 - q
+
+    def so_bo(self, v):
+        r = 0.0; l = self.tt.luoi
+        for d, pb in self.cho(self.dt(v)):
+            for o, p in pb.items():
+                if v.cuoi >> o & 1: r += p
+                elif v.vung >> o & 1: r += 0.5 * p * sum(v.moi >> j & 1 for _, j in BEN[o] if l[j] == "0")
+        return r
+
+    def loi_ich(self, v, dt):
+        tt = self.tt; luc = tt.now + dt; U = v.vung; G = U & ~v.moi; con = v.no - luc; xau = sum(1 << i for i, het in tt.tia.items() if het > luc + 0.1); b = self.bong; r = 0.0
+        for i in v.day: b |= 1 << i
+        for d, pb in self.cho(dt):
+            g = self.gia.get(d.id, 1.0); o0 = d.o
+            for o, p in pb.items():
+                if p <= 0.06 or not U >> o & 1: continue
+                x, y = (d.x, d.y) if o == o0 else tam_px(o); r += g * p * (p_dinh(giay_du(tt.luoi, b, o, x, y, max(d.v, 1.0), U, xau, con)) - (p_dinh(giay_du(tt.luoi, b, o, x, y, max(d.v, 1.0), G, xau, con)) if G >> o & 1 else DINH_NGOAI))
+        return r
