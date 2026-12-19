@@ -12,8 +12,16 @@ Luật người dùng chốt: [CHOT.md](CHOT.md) (mục 2 cách làm + review; m
 2. Codex phân tích xong video pro → Claude tổng hợp → **hỏi người dùng dạng option kèm lời khuyên** → duyệt rồi mới đưa vào não.
 3. HLM36: **nối bom CỰC SÁT** (nhắc 3 lần) và **Đinh không ăn dame vào mình**.
 
-**Cách làm cho đỡ tốn:** chạy TỪNG agent một, thứ tự đề nghị: não boss (gần xong nhất) → HLM36 → phần chung. Người dùng CHƯA chọn giữa: từng agent Fable / cả 3 Fable / chỉ HLM36 Fable; hỏi lại trước khi mở.
-Luật hiện hành: agent tư duy / code dùng `model: "fable"`, `effort: "high"`. Nếu vẫn ở phiên cũ (`204d1201…`) thì SendMessage theo mã để nối trí nhớ; phiên khác thì không nối được, mở agent mới và giao đúng mục của nó dưới đây.
+**TỐI NAY (người dùng chốt ~16:10): làm tiếp 3 việc trên 3 AGENT, mỗi agent 1 việc; Codex làm tiếp video.** Chỉ bắt đầu khi người dùng nhắn cho chạy.
+1. **Ở đúng phiên cũ (`204d1201…`): NỐI 3 agent cũ bằng SendMessage, không mở agent mới** (trí nhớ còn, đều là Fable high):
+   | Việc | Gửi cho | Nội dung tin |
+   |---|---|---|
+   | Não boss | `a74959d5822e6145f` | "Làm tiếp từ chỗ bị dừng 15:55. Đọc TIEN_DO.md mục 1. Bản nháp ở scratchpad/boss2/nao_moi, bản cất ở nao_dong_bang/dang_do_1556." |
+   | HLM36 | `ae4ed5f9a1952a8b0` | "Làm tiếp từ chỗ bị dừng 15:55. Đọc TIEN_DO.md mục 2: đo thêm Đinh lướt, code, rồi 3 lỗi review lô 3." |
+   | Phần chung | `a4cf6ccc8ad8453d8` | "Làm tiếp từ chỗ bị dừng 15:55. Đọc TIEN_DO.md mục 3." |
+2. **Ở phiên khác:** không nối được, mở 3 agent mới (`model: "fable"`, `effort: "high"`), mỗi agent đọc mục của nó + file bàn giao đi kèm.
+3. **Codex: cũng là làm tiếp, không làm lại.** 20:27 tự chạy; xem mục 4. Trước khi chạy tay phải xem `pgrep -fl codex_nhom` để khỏi chạy trùng.
+4. Usage sắp cạn thì dừng bớt theo thứ tự: phần chung trước, rồi HLM36; não boss gần xong nhất nên giữ lại sau cùng. Dừng là ghi chỗ dở vào đây.
 
 ### 1. Não boss · còn ~25 % · mã cũ `a74959d5822e6145f`
 - **Bản nháp KHÔNG nằm trong `nao_boss_moi/`.** Nó ở `do_dac/ban_ghi/nao_dong_bang/dang_do_1556/boss2/nao_moi/` (ngoài git; `nao_goc` cạnh đó = bản để so). `nao_boss_moi/` trên đĩa vẫn gần như `1ceffab7`.
