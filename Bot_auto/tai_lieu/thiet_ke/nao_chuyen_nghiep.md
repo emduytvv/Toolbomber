@@ -224,3 +224,12 @@ Với máy, quả nối < 0,6 s nhốt 9 / 134 (~7 %), quả nằm lâu chỉ 1,
 - Địch không ở gần lúc gốc sắp nổ thì nối để CHẶN lối / giữ nhịp cũng được, nhưng giữ 1 suất thoát hiểm; không rải linh tinh cho hết suất.
 **Đích (sau pha farm):** gốc bỏ trống ≤ 40 %, nối < 0,6 s ≥ 35 % số gốc, kéo 2+ ≥ 12 %, mình dính không tăng.
 
+## Rút ra từ review Codex 11 trận (19/12 ~13:10; [chi tiết](../phan_tich/20261219_pro_lo2.md))
+- **Nối nhiều hơn mà chưa thắng nhiều hơn:** máy chết / trận 3,5 → 1,8 → 1,75; thắng 2 / 7 → 0 / 4 (bản có vòng). Lý do chính: 84 / 142 quả nối không phủ con máy nào.
+  → Quả nối PHẢI có mục tiêu: phủ ô máy đang đứng sạch hoặc sắp tới. Không phủ được ai thì giữ suất (rút lại ý "nối để giữ nhịp" của Claude).
+- Nối sát có ích thật: sau trừ nền, máy dính 12,9 % / bị nhốt 6,5 % mỗi quả < 0,6 s; quả nằm lâu 1,7 % / 1,1 %.
+- **Keo của mình hại mình:** 8 lần tự giẫm, 96 s chạy tốc 2. Cưỡi nhầm Rùa 135 s. → Bẫy mình + thú là ô tránh trên mọi đường.
+- **Nhốt 166 lần chỉ chết 23.** Lúc nhốt cách ≤ 100 px thì chết 15 / 39, xa hơn 8 / 127. Máy khác chạy tới chạm CỨU ≥ 35 lần → chọn chỗ rút sao cho tới chạm được ngay; ưu tiên con lẻ và con cuối.
+- Hết đường sau quả kéo thứ 2–3 khi biên chỉ 53–120 ms → xác nhận từng quả rồi mới kéo tiếp.
+- Đinh 30 / 30 đều nổ, 24 đòn có máy dính: món tốt nhất. Phi tiêu 10 / 31.
+- Thước chính: máy chết / trận, thắng, dính; % nối là thước phụ.

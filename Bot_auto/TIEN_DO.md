@@ -25,15 +25,16 @@ Luật người dùng chốt: [CHOT.md](CHOT.md) (mục 2: cứ chủ động l�
 |---|---|---|---|
 | Săn boss | `ad13f3a853b6d0687` | **Lô 7 A/B xong** (10 trận mỗi não): não mới `5ba59ccd` ít dính, ít gục hơn; tốc độ CHƯA chắc hơn (gộp lô 5–8: Super Fighter 15,5 so với 26,3 s, p = 0,085; Dark Hero không khác). Lô 8 (20 trận): hạ 17, hoà 3 Dark Hero, không gục → **não mới là mặc định** (bản đóng băng `san_boss/ban_ghi/nao_dong_bang/moi_5ba59ccd`, chép từ commit `441dc19`). Đang săn nền: lô 8 + 3 cụm 10 trận (`san_cum.sh`, log `lo8.log`, `san_cum.log`). `mon/` phần 1 (món) + 2 (nối bom) xong, chưa nối vào não | Viết phần 3 chống bịt lối; có bản mới hơn thì dừng (tạo `DUNG`) rồi chạy lại với `--nao` |
 | Não boss mới | `a843a28e5978d7b94` | Bản kế trong `nao_boss_moi/`: chạm cuối, KHÔNG XỊT ĐINH, Phi tiêu + Lò xo, đặt gốc đón đầu (cuối `nao_san_boss.md`) | Đạt kiểm → đóng băng, thay vào vòng săn, review độc lập |
-| Não chuyên nghiệp | `a3e30df975f4bbcf0` | Bản tốt nhất `9dde2c68` = commit `c1e5321`. Đang đổi bộ đồ (bỏ Khiên Plus, Kim sang V), farm ước lượng theo trận, mổ 2 lần dính trận 114418 | Lô 2 trận lặp lại; review độc lập |
+| Não chuyên nghiệp | `a3e30df975f4bbcf0` | Đánh theo VÒNG đã chạy (nối sát 5 → 24 % gốc) nhưng máy chết ít đi. Đang sửa theo review Codex: Keo / thú tự hại, quả nối phải phủ máy, dừng kéo đúng lúc, chốt mạng | Lô 2 trận lặp lại, thước chính = máy chết + thắng + dính. Bản thắng nhiều nhất tới giờ: `9dde2c68` = `c1e5321` |
 | Cắt video pro | agent mới 12:55 | 5 video mới trên Desktop (11.49.27, 11.58.25, 12.03.34, 12.12.01, 12.22.10): đúng game mình, phòng Leo hạng 1 đấu 1. Cắt từng trận + trích món / bom / ca nhốt ra `tai_lieu/video_pro2/` | Codex phân tích 2 trận / lượt → `tai_lieu/phan_tich/`, xong hết thì gộp vào `VIDEO_PRO.md` (3 video kia đã phân tích sáng nay). **Tổng hợp xong PHẢI hỏi lại người dùng dạng option kèm lời khuyên của Claude, duyệt rồi mới đưa vào não** |
 
 **Bước BẮT BUỘC sau mỗi lô, main tự làm, không đợi nhắc** (19/12 ~12:45 main đã quên: HLM36 đánh 5 lô sau sáng mà không có review Codex):
 lô xong → Codex review độc lập NGAY → chuyển lỗi cho agent → mới đánh lô kế của bản sửa.
 | Não | Đã Codex review tới | Chưa review |
 |---|---|---|
-| Boss | lô 1, 4, 6 | lô 7 (A/B), lô 8 trở đi |
-| HLM36 | lô 1 (8 trận sáng) | 111312 → 121015: đang chạy, ra `tai_lieu/phan_tich/20261219_pro_lo2.md` |
+| Boss | lô 1, 4, 6 | Lô 7, 8 là của não đã bị thay (`5ba59ccd`) → bỏ qua, để dành usage cho **lô đầu của `1ceffab7`** (commit `0ee0404`) |
+| HLM36 | lô 1, lô 2 (11 trận 111312 → 124610) | Lô kế, sau khi sửa Keo + mục tiêu nối |
+| Video pro | – | 2 trận / lượt khi agent cắt xong từng cặp |
 
 ## Việc tiếp theo
 **Não săn boss** (tư duy: [tai_lieu/thiet_ke/nao_san_boss.md](tai_lieu/thiet_ke/nao_san_boss.md), số đo: [bo_nho/BOSS.md](bo_nho/BOSS.md))
