@@ -4,14 +4,15 @@
 Lệnh {"lenh": ...} -> trả {"ok": ..., ...}; đang chơi thì tự gửi thêm {"tin": ...}:
   mo {file}      mở bộ ghi mới (từ trước khi vào trận)          dong {xoa}    đóng bộ ghi (xoa: bỏ file bàn thường)
   tt             {man, phong, ban, gio}                          ve_sanh / tao_phong / mo_ma / vao_ma {ma} / san_sang / cho_du {ten} / f5 / nhan / thoat
-  choi {giay}    chơi não săn boss (nao_boss/: MxD đánh, nick kia chỉ né; không thấy boss thì y não né) tới khi RỜI MÀN TRẬN, ghi thô vùng boss; anh = thư mục ảnh (tạo cờ NHANH lúc boss gục / map thưởng); giay = chỉ chơi bấy nhiêu giây; "ngung" = dừng chơi sớm
+  choi {giay}    chơi não săn boss (nao_boss/ hoặc thư mục trong biến NAO_BOSS: MxD đánh, nick kia chỉ né; không thấy boss thì y não né) tới khi RỜI MÀN TRẬN, ghi thô vùng boss; anh = thư mục ảnh (tạo cờ NHANH lúc boss gục / map thưởng); giay = chỉ chơi bấy nhiêu giây; "ngung" = dừng chơi sớm
 Không sửa nao/, nao_boss/. Bộ nhớ chỉ đọc; phím vào PID, chuột qua dylib. Không bấm (717, 609) khi không ở trong trận, không bấm (764, 615).
 """
 import gc, json, os, queue, signal, struct, sys, threading, time
 import cv2
 D = os.path.dirname(os.path.abspath(__file__)); BOT = os.path.dirname(D); GOC = os.path.dirname(BOT)
+NAO_BOSS = os.environ.get("NAO_BOSS") or "nao_boss"            # thư mục não boss: tim_boss.py --nao đặt biến này
 RA = sys.stdout; sys.stdout = sys.stderr                       # stdout chỉ dành cho JSON; mọi log của module khác ra stderr
-sys.path[:0] = [os.path.join(BOT, "nao"), os.path.join(BOT, "do_dac"), D, os.path.join(BOT, "nao_boss")]
+sys.path[:0] = [os.path.join(BOT, "nao"), os.path.join(BOT, "do_dac"), D, os.path.join(BOT, NAO_BOSS)]
 import choi                                                    # nạp não TRƯỚC, rồi mới nạp công cụ sảnh (trùng tên cua_so)
 from choi import DieuKhien, DungLai
 from vong_boss import VongBoss, NguonMauBoss
@@ -319,6 +320,7 @@ class Nick:
     def _vong(self):
         v = VongSan(self.dk, None, "ĐANG CHƠI", self.g.su_kien, dong_doi=tuple(x for x in DONG_DOI if x != self.ten), danh=self.ten == DONG_DOI[0])
         v.nao.co_pet = v.nao.danh and (self.pet() or "").startswith(THUY_LONG)
+        if hasattr(v, "pet_phong"): v.pet_phong = self.pet() or ""      # não mới tự xét pet theo chuỗi này mỗi nhịp
         if (self.pet() or "").startswith(PET_HUT): v.nao.nv = NhatHut(v.nao, v.nao.nv.cfg, v.nao.nv.sk)
         return v      # không phải Thủy Long: không tính lượt pet cứu, bị nhốt là Kim ngay
 
@@ -342,7 +344,7 @@ class Nick:
         if s is None: return {"ok": False, "ly_do": "không thấy dữ liệu trận"}
         m = next((n for n in s["nguoi"] if n["minh"]), None)
         if m is None or m["ten"] != self.ten: return {"ok": False, "ly_do": f"sai nick {m and m['ten']}"}
-        g.su_kien("vao_tran", pet=self.pet(), cho_pet=v.nao.co_pet, o_do=g.doc_o, kieu_bong=g.kieu_bong, tui=s["tui"]); gui(tin="vao", pet=self.pet(), cho_pet=v.nao.co_pet, o_do=g.doc_o[:8], chi_so=(m["bong"], m["suc"], m["toc"])); gc.collect(); gc.freeze(); gc.disable()
+        g.su_kien("vao_tran", pet=self.pet(), cho_pet=v.nao.co_pet, o_do=g.doc_o, kieu_bong=g.kieu_bong, tui=s["tui"]); gui(tin="vao", nao=os.path.relpath(sys.modules["nao_boss"].__file__, BOT), pet=self.pet(), cho_pet=v.nao.co_pet, o_do=g.doc_o[:8], chi_so=(m["bong"], m["suc"], m["toc"])); gc.collect(); gc.freeze(); gc.disable()
         try:
             while True:
                 if not self.q.empty() and self.q.queue[0].get("lenh") in ("ngung", "het"): ly = "lệnh ngừng"; break

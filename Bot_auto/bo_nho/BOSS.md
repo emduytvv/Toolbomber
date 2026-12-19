@@ -216,3 +216,14 @@ Chỉ có **5,0 s** từ lúc rơi tới lúc hết trận; BLUEE chơi não né
 - Mỗi lần boss bị nhốt rơi ngay 1 món mã 35 sát nó (6 / 6 lần); nó thường tự nhặt lại sau 0,4–7,7 s. Có đúng túi 100k không: chưa biết.
 - Túi rơi rải khắp bàn khi boss gục. Pet cứu trong 0,01–0,10 s (7 lần).
 - Chạm: 9 lần nick mình bị nhốt rồi gục sớm, địch lệch ≤ 26 px ngang, ≤ 20 px dọc.
+
+## LÔ 6: não mới `nao_boss_moi` `5ba59ccd` so với mốc lô 5 (19/12/2026, 10 trận mỗi lô, Claude tự đếm, cùng thước)
+| | Lô 5 (bản cũ) | Lô 6 (bản mới) |
+|---|---|---|
+| Super Fighter, giây hạ | 10,4 / 12,0 / 26,3 / 128,4 / 176,1 | 15,4 / 16,9 / 35,5 |
+| Dark Hero, giây hạ | 39,5 / 41,9 / 61,4 / 100,0 / hoà | 44,4 / 61,1 / 65,7 / 85,6 / 98,7 / 102,8 / hoà |
+| Sân trống sau giây 15 | 266 / 569 s (47 %) | 65 / 496 s (13 %) |
+| BLUEE bị nhốt / trận gục | 4 / 1 | 1 / 0 |
+| Bom thường nối < 0,5 s, boss trong vùng | 2 | 3 |
+- Hết sân trống, an toàn hơn, nhưng **Dark Hero KHÔNG nhanh hơn** (mẫu ít, chưa kết luận chậm hơn). Nối sát vẫn gần như không có.
+- Chỗ mất giờ: sau 3–4 lần nhốt đầu là quãng trống dài, 26,0 → 81,7 (112007), 14,7 → 69,0 (112155), 17,9 → 75,3 (112416), 39,2 → 82,2 (111336).
