@@ -1,5 +1,19 @@
 # Bàn giao phần chung `mon/` + `san_boss/` (19/12/2026, viết sau khi bị ngắt lúc 15:16)
 
+## 00. CẬP NHẬT 20/12 02:25: săn boss 1 nick đánh + 1–3 nick phụ (chạy thật với 2 nick phụ)
+- Cách dùng, thay / bỏ nick, tham số: [san_boss/THEM_NICK.md](../../san_boss/THEM_NICK.md). Tên nick đọc từ bộ nhớ 0x7bce30.
+- `nhat_hut.ChiaNhieu` (3 nick trở lên; 2 nick vẫn `ChiaTui`, so 1.834 nhịp y hệt bản cũ), `nick.NhatTui` (nick không có pet hút), `nick._sam_guc` (Sâm lúc boss gục), `tim_boss.Phu` (nick phụ hỏng thì để riêng).
+- Kiểm: `kiem_nhat.py`, `kiem_tim.py` (điều phối bằng nick giả), `thu_tui.py` với `NICK=MxD,xyztt,xHyo:cham TUI=4`. Đo thật: `do_tui.py TU [DEN]` đọc dòng chat "Bạn nhận 1 Rương Hero" trên ảnh từng nick.
+- 3 nick rơi 4 túi = 3 Rương + 1 túi thường. Vùng nhớ 0x7bd328, 0x7bd4d8 KHÔNG chứa thông báo nhận Rương (sự kiện `chu_noi` luôn rỗng): bỏ được.
+- `vung_boss.nhan_ban`: người chơi lạ (mã C..) lọt vào phòng thì ra, không coi là boss.
+- Sửa kết luận cũ: món bấm sau khi boss gục VẪN ăn (Radar 16 trận, Khiên đội, Sâm), không phải "15 / 15 không ăn".
+- 02:18–02:46, MxD + .xHL (HLM39) + .Marcelina (MaiNgx), 7 trận hạ boss: còn sót túi đỏ 0 / 7, cả 3 nick có rương 7 / 7 (theo ảnh), món sót 0,7 / 76, Sâm ăn 0,06–0,09 s sau khi boss gục.
+  Vàng trung bình mỗi trận ~11.000 / 25.800 / 22.400. Đứng 5–10 s: ~18 boss / giờ (mẫu 5 trận), thoát ngay 2 nick ~41.
+- Dòng "túi theo vị trí" trong log hay ghi nhầm người khi 2 nick đứng sát nhau; dòng `RƯƠNG` (theo ảnh) mới đúng.
+- Bảng quà "NHẬN KỸ NĂNG" che hộp nhập số phòng của .Marcelina: `nick._lat_the` lật thẻ giữa, CHƯA gặp lại để kiểm.
+- Chưa làm: lượt map thưởng là của từng nick nhưng sổ `luot_thuong.json` ghi chung: MxD hết lượt thì cả 3 cùng bỏ map.
+- Còn lại: gặp THẮNG lúc thoát thì mất ~2,5 s (trước 9 s); 4 nick chưa thử; `mon/bang_v.py` đang khoá món thụ động sau khi boss gục theo kết luận cũ, `nick._sam_guc` tự vượt qua.
+
 ## 0. CẬP NHẬT 19/12 22:40 (agent Opus nối tiếp; các mục dưới là bản 15:16, chỗ nào khác thì theo mục này)
 
 **Số thật của đường nhặt mới** (174 trận hạ boss 17:15–22:00, so 21 trận đường cũ cùng não `1ceffab7` 13:03–14:47; 75 món rơi mỗi trận, có đúng 5,0 s)

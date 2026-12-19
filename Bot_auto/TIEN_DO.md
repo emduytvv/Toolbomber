@@ -30,7 +30,7 @@ Cày vàng BLUEE + xyztt: `san_boss/cay_vang.sh` (não `1ceffab7`, chạy rời;
 - HLM36 lô 4: `codex exec resume -m gpt-6.3-astra -c model_reasoning_effort="high" --skip-git-repo-check 01a28f28-aadc-7292-95df-abef21ac4cb4 -` (báo cáo mới có phần mở đầu; dữ liệu đã tính ở `scratchpad/rvp4/`; đề `scratchpad/de_rv_pro4.txt`).
 - Boss lô 10: cùng lệnh, id `01a28f20-c61a-70c1-b97c-c9b1b2af3b7d` (báo cáo đã có 69 dòng; đề `scratchpad/de_review_boss10.txt`).
 Đã hẹn tự nối lúc 03:02 (`scratchpad/hen3h.sh`).
-**CÀY VÀNG 3 NICK (người dùng 01:45):** MxD đánh chính + 2 nick phụ, mỗi nick phụ chỉ cần nhặt được 1 Rương Hero (túi đỏ lúc boss gục). Đang thử với xyztt + HLM36 (tên trong trận `xHyo`), agent phần chung `a25708d8128877d3e` sửa tool + tự mở HLM36 + đánh thử ≤ 10 trận. Khi cần HLM36 để thử não chuyên nghiệp thì cho cày về 2 nick (lệnh ở `san_boss/THEM_NICK.md`).
+**CÀY VÀNG 3 NICK, ĐANG CHẠY từ 02:46 20/12:** MxD (26282) đánh, HLM39 = `.xHL` (43297) + MaiNgx = `.Marcelina` (43484) phụ: né, boss gục thì bấm Sâm, lấy rương, nhặt hết túi đỏ rồi vàng lẻ. Người dùng chốt: đứng ngẫu nhiên 5–10 s ở trận thường, 3 màu đội khác nhau, ở phòng chờ quá 3 s thì khoá ô trống, KHÔNG mua đồ cho 2 nick phụ. Đích: hết trận không còn túi đỏ (8/8 trận đạt). Lệnh, thay nick: [THEM_NICK.md](san_boss/THEM_NICK.md); log `san_boss/ban_ghi/cay_vang.log`. xyztt, HLM36 đã tắt game.
 
 ### 1. Não boss · mã agent `ae52e09bfea5379ac` (đã báo xong 23:15, gọi lại bằng SendMessage)
 - `48d21383` đánh thật 10 trận (224304 → 225304): Dark Hero 6/6, trung bình 47 s (bản cũ 93/115, 73 s); Super Fighter 4/4. Mình dính 2, không gục. Mẫu ít.
