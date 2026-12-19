@@ -120,6 +120,8 @@ ngoặc), chỉ giữ TƯ DUY + LUẬT GAME, bỏ phần riêng của bot nhìn 
 - **Phòng tập của HLM36: KHOÁ**, không cho người lạ vào (người dùng 19/12/2026).
 - **NICK ĐÁNH BOSS CŨNG PHẢI DÙNG PHI TIÊU** (người dùng 19/12/2026 ~11:58; trước đó BLUEE mang 3 Phi tiêu, 3 Lò xo, 3 Khoan mà code không gọi). BLUEE sẽ xếp ô giống HLM36 để
   chung đường bấm (Claude, làm sau lô 7). Mỗi lô phải rà: món mang mà dùng = 0 thì nêu ra.
+- **KHÔNG ĐƯỢC XỊT ĐINH: đã đặt Đinh thì phải có bom lên nổ** (người dùng 19/12/2026 ~12:00; không phải đi tận dụng Đinh cũ). Canh boss TRƯỚC khi đặt Đinh, đặt xong thả bom ngay,
+  đứng yên trong ô khi khiên còn che. Áp cho cả 2 não.
 - **CÁI NÀO ĐỒNG BỘ ĐƯỢC THÌ ĐỒNG BỘ HẾT, 2 não chỉ khác TƯ DUY** (người dùng 19/12/2026): không riêng món, cả nối bom, tính địch thoát, chống bị bịt, né, nhặt, farm.
 - **CÁCH DÙNG MÓN LÀ PHẦN CHUNG CỦA 2 NÃO** (người dùng 19/12/2026): kinh nghiệm dùng item phải đồng bộ, không train riêng; chỉ khác tư duy (boss: nhanh;
   chuyên nghiệp: cẩn thận). Thiết kế: [mon_chung.md](tai_lieu/thiet_ke/mon_chung.md).
