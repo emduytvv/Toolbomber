@@ -11,7 +11,7 @@ Luật người dùng chốt: [CHOT.md](CHOT.md) (mục 2: cứ chủ động l�
 | Tìm boss 2 nick | `san_boss/` | XONG: ~1,6 s / vòng, > 190 vòng liền không hỏng, gặp boss ~11 % số lần vào |
 | Não săn boss | `nao_boss/` | **CHẠY TỐT**, bản `0f53171b189a` (commit `210048c`): lô 2 + 3 hạ 14 / 15, BLUEE ~1 triệu vàng / giờ |
 | Não boss bản mới | `nao_boss_moi/` | Viết dở (`be96a8e84968`), chưa đạt kiểm, CHƯA dùng |
-| Não chuyên nghiệp | `nao_pro/` | Bước 1 (múa bom + nối sát nút): đang đánh lô 4 trận đóng băng code |
+| Não chuyên nghiệp | `nao_pro/` | Né ổn; đang thêm nối bom có kế hoạch + món tấn công |
 
 ## Nick (PID đổi khi mở lại game)
 | Nick | Việc | PID | Ghi nhớ |
@@ -25,7 +25,7 @@ Luật người dùng chốt: [CHOT.md](CHOT.md) (mục 2: cứ chủ động l�
 |---|---|---|---|
 | Săn boss | `ad13f3a853b6d0687` | Nối phần 2 nick chia món map vàng, `--cho-xem` mặc định, nhận "hết lượt Bonus" bằng chữ; rồi đánh nốt **17 trận lô 4** (đã 3: hạ 2, hoà 1), log `san_boss/ban_ghi/lo4.log` | Codex phân tích trận thua / hoà |
 | Não boss mới | `a843a28e5978d7b94` | `nao_boss_moi/`: (1) chiêu rơi ngay sau vụ nổ bật khiên sớm, (2) ca khiên dùng dở 053810, (3) **Dark Hero yếu giữa trận** (092703), (4) chạy đủ bộ kiểm. Không đụng `nao_boss/` | Đạt kiểm + lô 4 đã xong → đổi chỗ vào `nao_boss/`, commit, săn lô 5 |
-| Não chuyên nghiệp | `a3e30df975f4bbcf0` | Lô 4 trận cùng 1 bản code: đã có 092944, 093258, còn 2 trận | Đạt (dính ≤ 1 cả lô, máy dính có bom mình > 8 / trận, p99 ≤ 6 ms) → bước 2; chưa đạt → Codex phân tích → sửa → lô mới |
+| Não chuyên nghiệp | `a3e30df975f4bbcf0` | 2 trận đầu của lô (092944, 093258): 0 dính, 3 máy chết, nhưng **nối chỉ 4 và 2 đòn, chưa dùng món tấn công** (người dùng thấy và nhắc). Đang đổi: nối bom thành đòn CÓ KẾ HOẠCH (≥ 10 đòn / trận) + dùng ngay Bóng điều khiển, Phi tiêu, Đinh + Khiên (≥ 6 món / trận) | Lô 2 trận (trần 8), Codex phân tích, sửa |
 
 ## Việc tiếp theo
 **Não săn boss** (tư duy: [tai_lieu/thiet_ke/nao_san_boss.md](tai_lieu/thiet_ke/nao_san_boss.md), số đo: [bo_nho/BOSS.md](bo_nho/BOSS.md))

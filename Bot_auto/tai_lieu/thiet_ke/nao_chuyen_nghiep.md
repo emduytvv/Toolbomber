@@ -146,3 +146,7 @@ Code: `nao_pro/`. Mổ lại: `python nao_pro/mo_tran.py do_dac/ban_ghi/20261219
 - Máy có khiên tự động bật sớm: đòn báo trước < 0,8 s chỉ lấy được KHIÊN của máy (14 / 14), không nhốt. Với máy: đòn nhanh bào khiên trước, rồi mới nhốt. Người thì khác.
 - Múa gần (≤ 4 ô) mới ăn: múa xa hơn thì máy dính giảm 62 % dù số bom gần như cũ.
 - Mình dính chủ yếu do bị máy bịt lối lúc băng qua vùng sắp nổ hoặc tự rải tường chữ L.
+
+## Người dùng xem và nhắc (19/12/2026 ~09:45)
+"Không thấy nối bom và dùng item". → Gộp bước 1–3: **nối bom là đòn có kế hoạch** (thả gốc là đã tính lượt quay lại nối), **dùng Bóng điều khiển / Phi tiêu / Đinh + Khiên ngay**
+khi tập với máy. Đích mỗi trận: ≥ 10 đòn nối, ≥ 6 món tấn công.
