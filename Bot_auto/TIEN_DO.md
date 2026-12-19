@@ -87,7 +87,7 @@ Bản cất ở `do_dac/ban_ghi/nao_dong_bang/pro_<mã>` (ngoài git).
 |---|---|---|---|
 | BLUEE (`MxD`) | đánh boss, dame một mình | 26282 | Siêu Lucy, pet hút vàng (Pet054); 8 ô: Lò xo, Khiên đội, Khiên, Keo, Bóng điều khiển, Đinh, Phi tiêu, Kim; bảng V: Radar, Sâm, Khoan |
 | xyztt | đứng cho đủ người, chỉ né + nhặt | 54943 | Lucy, pet hút vàng; không mua đồ, không dạy thêm |
-| HLM36 (`xHyo`) | chuyên nghiệp, sau này đánh rank; tạm làm nick phụ cày vàng | đổi khi mở lại (64142 đã tắt) | Siêu Thiên Sứ, pet Thủy Long; 8 ô: Lò xo, Khiên đội, Khiên, Keo, Bóng điều khiển, Đinh, Phi tiêu, Sâm; bảng V: Kim, Radar, Khoan…; KHÔNG Khiên Plus; phòng tập phải KHOÁ |
+| HLM36 (`xHyo`) | chuyên nghiệp, sau này đánh rank; tạm làm nick phụ cày vàng | 34889 (mở 01:44) | Siêu Thiên Sứ, pet Thủy Long; 8 ô: Lò xo, Khiên đội, Khiên, Keo, Bóng điều khiển, Đinh, Phi tiêu, Sâm; bảng V: Kim, Radar, Khoan…; KHÔNG Khiên Plus; phòng tập phải KHOÁ |
 
 ## Thư mục code
 | Phần | Ở đâu |
