@@ -105,8 +105,9 @@ def _thoat(tt, e, xau, cam, no):
     return (*tot, bin(cua).count("1")) if tot else None
 
 
-def tim(tt, goc=(), toi_da=3, chi_goc=None):
-    """goc = [(ô, giờ bấm)] gốc mới giả định: chỉ trả vòng của gốc mới đó. toi_da = số quả nối tối đa. chi_goc = chỉ xét các giờ nổ này (lệch < 0,05 s)"""
+def tim(tt, goc=(), toi_da=3, chi_goc=None, khien_sat=None):
+    """goc = [(ô, giờ bấm)] gốc mới giả định: chỉ trả vòng của gốc mới đó. toi_da = số quả nối tối đa. chi_goc = chỉ xét các giờ nổ này (lệch < 0,05 s).
+    khien_sat = có khiên che thì bấm quả cuối trước giờ nổ ngần này (mặc định thong_so_mon.json; quả HIỆN < 0,15 s trước nổ không nổ cùng gốc 0 / 4, review HLM36 lô 3)"""
     v = max(tt.v, 60.0); nhip = max(40.0 / v + T["du_nhip"], T["nghi_space"]); suat = min(tt.suat - len(goc), toi_da); now = tt.now; ra = []
     if suat <= 0: return ra
     C = cum(tt, [(o, t + TRE_HIEN) for o, t in goc]); moi_o = {o for o, _ in goc}; cx, cy = tam_px(tt.o); lech0 = 0.0 if goc else 0.5 * (abs(tt.x - cx) + abs(tt.y - cy))
@@ -130,7 +131,7 @@ def tim(tt, goc=(), toi_da=3, chi_goc=None):
                 K = len(day)
                 if K > suat or tranh & md or toi > no - T["ra_noi"][0] - (K - 1) * nhip: continue
                 U = vg | vd; cam = nb | md
-                if kn: duong, cuoi, sr = (day[-1],), no - T["khien_sat"], 4
+                if kn: duong, cuoi, sr = (day[-1],), no - (T["khien_sat"] if khien_sat is None else khien_sat), 4
                 else:
                     z = _thoat(tt, day[-1], xau0 | vd, cam, no)
                     if z is None: continue

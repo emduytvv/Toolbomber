@@ -104,7 +104,7 @@ class VongPro(VongChoi):
         super().__init__(dk, cs, ten_nguon, su_kien, xem); self.bm = BamMon(dk, self._sk); self.cb = CanhBang(dk, self.chup, self._sk, self.bm) if self.chup else None; self.o_do = (); self.tsp = tsp or doc_tsp(); self.nao = NaoPro(self.so, self.ts, self.tsp, self._sk, xem)
         self.so_nhot = 0; self.nhot_cu = False; self.t_mau = 0.0; self.dut = []; self.tai = os.getloadavg()[0]
         if self.tsp["danh"]: self.vp = VatPhamPro(self.ts); self.vp.nao = self.nao; self.vp.bam_ten = lambda mon: self._bam(mon, self.o_do)
-        _bv.noi_vong(self, lambda: bool(self.nao.mon.buoc or self.nao.mon.kip or self.nao.cua.xa))      # bảng V mở thì hoãn Space, không nuốt (4 trận cuối mất 6 / 723 lệnh đặt); đang dở đòn thì khoan mở bảng
+        _bv.noi_vong(self, lambda: bool(self.nao.mon.buoc or self.nao.mon.dl.dang or self.nao.mon.kip or self.nao.cua.xa))      # bảng V mở thì hoãn Space, không nuốt (4 trận cuối mất 6 / 723 lệnh đặt); đang dở đòn thì khoan mở bảng
 
     def _sap_no(self, now, gan=1.1):
         """ô mình đứng có tia trong `gan` giây tới (bảng V mất <= 0,27 s). Bom vừa hiện còn 2,8 s thì cứ bấm nốt: lô 10:49 đóng bảng vì vậy, Keo hụt 5 / 8 lần"""
@@ -162,8 +162,22 @@ class VongPro(VongChoi):
         if ten == "pro_mon": self.nhat_ky.append(f"[{kw['gio']:5.1f}] MÓN {kw['kieu']} p {kw['p']} phủ {kw['v']} kéo {len(kw['cum'])} quả")
         if ten == "pro_don" and kw["kieu"] not in ("farm",): self.nhat_ky.append(f"[{kw['gio']:5.1f}] THẢ {kw['kieu']} p {kw['p']} báo trước {kw['truoc']} s")
 
+    kieu_minh = set()                                                      # mọi kiểu bóng đã biết là của MÌNH (dùng chung các trận trong 1 lần chạy)
+    def _mot_kieu(self, s, kieu_bong, mau):
+        """SKIN BÓNG CÓ 2 KIỂU XEN KẼ (xHyo từ 19/12 15:54: Bomb654 / Bomb685): nao/ban.py (bản khoá) nhận bóng mình theo đúng 1 kiểu nên nửa số bóng của mình bị coi là của máy -> đếm sai suất, Bóng điều khiển
+        không kích (224704: 2 / 3 quả), bỏ lỡ gốc của mình. Quy mọi kiểu của mình về 1 kiểu trước khi đưa vào não. Máy luôn có kiểu rỗng; có người thật thì chỉ quy những kiểu đã học được"""
+        kb = kieu_bong if kieu_bong else (mau.kieu_bong if mau is not None else None); toi = next((n["id"] for n in s["nguoi"] if n["minh"]), None) if s.get("nguoi") else None; km = (kb or {}).get(toi)
+        if not km: return s, mau
+        VongPro.kieu_minh.add(km); khac = {v for i, v in kb.items() if i != toi and v}
+        if not khac: VongPro.kieu_minh |= {b[6] for b in s["bong"] if b[6]}
+        doi = VongPro.kieu_minh - {km} - khac
+        if doi and any(b[6] in doi for b in s["bong"]):
+            s = {**s, "bong": [(*b[:6], km, *b[7:]) if b[6] in doi else b for b in s["bong"]]}
+            if mau is not None: mau = mau._replace(bong=tuple(b._replace(kieu=km) if b.kieu in doi else b for b in mau.bong))
+        return s, mau
+
     def xu_ly(self, s, kieu_bong=None, o_do=(), mau=None):
-        self.nao.dat_do(o_do, s.get("tui") or {}); self.nao.ctrl = s.get("ctrl"); self.nao.mo_bang = self.bm.ban; self.o_do = list(o_do); tiep = super().xu_ly(s, kieu_bong, o_do, mau); n = bool(self.ban.minh and self.ban.minh.nhot); self.so_nhot += n and not self.nhot_cu; self.nhot_cu = n
+        s, mau = self._mot_kieu(s, kieu_bong, mau); self.nao.dat_do(o_do, s.get("tui") or {}); self.nao.ctrl = s.get("ctrl"); self.nao.mo_bang = self.bm.ban; self.o_do = list(o_do); tiep = super().xu_ly(s, kieu_bong, o_do, mau); n = bool(self.ban.minh and self.ban.minh.nhot); self.so_nhot += n and not self.nhot_cu; self.nhot_cu = n
         self._nhot(s, s["t"]); m = self.ban.minh
         if 0.5 < s["gio"] < 179 and s["t"] - self.t_mau > 0.06 and self.t_mau > 0: self.dut.append(round((s["t"] - self.t_mau) * 1e3))      # đứt mẫu: game hoặc máy nghẽn
         self.t_mau = s["t"]

@@ -65,3 +65,23 @@ Lò xo / khiên để nối sát 0,1–0,2 s ở đòn đáng.
 5. Kim: người dùng nói bị nhốt thì Ctrl tự hiện Kim. Lần nhốt duy nhất đo được dài 0,11 s, ô Ctrl trong bộ nhớ chưa đổi sang Kim → CHƯA kết luận, giữ đường dự phòng bảng V.
 
 Chỉ trận thật mới trả lời được: hiệu quả Phi tiêu kiểu mới, Kim bằng Ctrl, tác dụng của `mong` / `may_ke_sat`. Bóng tàng hình đã hết, ô đó trống.
+
+## 6. Phiên Opus 19/12 22:00 (làm tiếp, cập nhật dần)
+- **Gói ở mục 1 đã kiểm xong, đạt:** `--ban-tay` 25 / 25, `--giong` 150751 12.000 nhịp khác 0, `--ban-ghi` 150751 + 150437 SAI_THAT 0 (p99 7,2 / 7,5 ms lúc máy bận), diễn tập 60 s không tự dính. Chưa đánh thật.
+- `do_dac/nang.sh`: khe 2, 3 bị khoá mồ côi từ 15:55 (lệnh bị ngắt giữa lúc xoá pid và rmdir) nên cả máy chỉ chạy 1 việc; đã `rmdir` 2 thư mục rỗng. Gặp lại (thư mục không có file `pid`, cũ) thì làm y vậy.
+- **ĐINH LƯỚT [ĐO]: 10 / 10 lượt nổ đúng ô, KHÔNG dính, không khiên** (9 lượt tốc 10: 220634, 220947, 221300, 221612; 1 lượt tốc 6: 155450). Lệch xuống 12,6–15 px, Space lúc lệch ngang 9,4–14,6 px, nổ sau 0,045–0,098 s lúc lệch 26,7–41 px. 1 lượt hụt (221612 giây 28) do HẾT SUẤT bóng, không phải do kiểu lướt: đã chặn.
+  Code: lớp `Dinh` của `mon/don_no.py` (`xet_luot`, `mo_luot`, `Lenh.luot / h`), duyệt sống `cua_pro.duyet_luot`, giữ phím `nao_pro._nhip_luot`, mở đòn `mon_danh.mo_luot` (ưu tiên trước kiểu khiên). Kiểm: `nao_pro/kiem_luot.py` 648 / 648 lượt mô phỏng không dính.
+- **Lỗi review 1 (lối ra):** `nao_pro._duyet_sau` = cửa chung cho vòng nối, đòn lẻ, múa, farm. Đo lại 557 quả nối của 9 trận: `_bi_bit_cuoi` bác 15 %, bắt 7 / 23 lần hết đường, 2 / 3 vụ dính; `_bit_sau_tha` bắt 0 / 23 (bỏ cho quả nối). Máy đứng chặn đường độc đạo: `_bit_duong`.
+- **Lỗi 2 (chốt mạng):** tách tự thoát / được bạn cứu, `_han_cuu` (giờ máy khác chạy tới), `_tinh_ve` (chờ / múa / nhặt ở phía chạm được máy hết kim), không tốn khiên lao khi bạn nó tới trước.
+- **Lỗi 3 (mục tiêu thật):** `_dich_that` chấm theo phần CHỈ quả cuối phủ thêm; không bấm khi gốc còn < 0,28 s.
+- Bẫy mới: `du_sat` < 0,075 thì lỡ cửa sổ bấm; `_het_cua` cho quả cuối thì vòng nào cũng đứt; nhớ câu bác "sát ranh" 12 ms làm đứt oan cả vòng (đã bỏ nhớ).
+- **Lô 4a, bản `86491910` (224349, 224704): 0 thắng, 5 máy chết, 0 dính.** Nhưng chạy với lỗi skin bóng dưới đây nên KHÔNG dùng để kết luận cách đánh.
+- **SKIN BÓNG 2 KIỂU [ĐO]:** từ 15:54 bóng của xHyo xen kẽ `Bomb654` / `Bomb685` (trước chỉ `Bomb126`); `nao/ban.py` nhận bóng mình theo đúng 1 kiểu nên 79 / 158 bóng bị coi là của máy → sai suất, Bóng điều khiển không kích (2 / 3 quả ở 224704). Sửa ở `vong_pro._mot_kieu` + `mo_tran.mot_kieu` (158 / 158 đúng). BLUEE, xyztt mỗi nick 1 kiểu: không bị.
+- Đinh lướt tốc 6 (224349 giây 23,35) bấm ở 16,6 px → bom rơi sang ô bên. Sửa: `dx_max(v)`, chạy chậm thì đứng thấp hơn (`dy_cham`).
+- Bom rơi lệch ô theo hướng chạy: 4 / 1.982 quả (11 trận); dải 13–16 px ở tốc 10: 1 / 32.
+- Rút khỏi vòng rồi thì 0,8 s không lập vòng mới cho chính gốc đó (`cam_goc`); đang đợi sát mà máy đứng ngay cửa ra thì đi luôn (`may_canh_cua`).
+- **CHƯA RÕ GỐC:** diễn tập 2 / ~45 lượt kẹt tới hết trận (1 lượt thấy rõ: Bóng điều khiển hiện rồi không bao giờ kích, mọi Space bị giữ). Đã có lưới đỡ theo thời gian nằm + sự kiện `pro_kip_ket` để lần sau thấy ngay.
+- **Lô 4b, bản `9bab793c` (232433, 232748), đã sửa skin: 1 thắng (giây 165,2), 6 máy chết, 0 dính, 2 lần hết đường.** Quả cuối trung vị 0,32 s, ≤ 0,35 s 59 / 65 % (bản `3a635f4c` 61 / 26 %, trung vị 0,37). Đinh lướt 4 / 4 nổ, Bóng điều khiển 6 / 6 kích được, Phi tiêu 0 / 2 trúng.
+- **LỖI 3 CHƯA ĐẠT:** phủ THẬT của quả cuối (thước review, `nao_pro/dem_phu.py`) 19 / 58 = 33 %, bản cũ 23 / 64 = 36 %: KHÔNG tăng. Não tự khai "có mục tiêu" 34 / 38 vì `_dich_that` chỉ trừ vùng gốc, chưa trừ vùng bom KHÁC đang nằm, và tính cả địch đứng sát (0,3). Việc kế: trừ mọi bom đang nằm rồi đo lại bằng `dem_phu.py`, đừng tin số não khai.
+- Gốc bị bỏ trống còn nhiều (diễn tập 46 % → ~33 % gốc được nối). Lý do đứt nhiều nhất ở 232433: `khong_co_o_tru` (24 vòng: 14 chưa thả quả nào, 10 sau quả đầu), `het_gio` 11, `khong_muc_tieu` 16.
+- ĐỦ 2 LÔ, DỪNG: đợi main cho Codex review.

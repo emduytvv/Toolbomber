@@ -6,7 +6,7 @@ kế hoạch = "kiểu:số[:số],..." (mặc định KE). P = ô đang đứng
   goc:DX:DY      bom thường ở P; đứng yên ở GÓC DƯỚI ô P: lệch ngang DX px về phía N (15 <= DX < 20), lệch xuống DY px (6 < DY < 20). Cần khối 2 x 2 trống (P, N, 2 ô dưới)
   gocdinh:DX:DY  Đinh ở P (đặt lúc đứng giữa ô) -> ra góc dưới như trên -> Space (nổ ~0,07 s), đứng yên, KHÔNG khiên
   dat:DX:DY      đứng yên lệch (DX, DY) so với tâm P rồi Space: chỉ xem bom rơi vào Ô NÀO, xong trả phím cho não chạy (không chờ nổ)
-  luot:DY        Đinh ở P -> lệch xuống DY px -> CHẠY NGANG qua góc về phía N, tới ngưỡng thì Space, chạy tiếp tới giữa cột N rồi rẽ xuống ô chéo: kiểu "đi 1/2 rồi giẫm ở góc, move nhanh"
+  luot:DY[:TOC]  (TOC = chỉ làm khi chỉ số tốc >= TOC) Đinh ở P -> lệch xuống DY px -> CHẠY NGANG qua góc về phía N, tới ngưỡng thì Space, chạy tiếp tới giữa cột N rồi rẽ xuống ô chéo: kiểu "đi 1/2 rồi giẫm ở góc, move nhanh"
   dai:D    bom thường; đứng cách tâm ô P đúng D px về phía ô kề N (cùng hàng, dy = 0). 15 < D < 25 = dải giữa 2 cột; cả P và N đều có tia
   bang:D   bom thường ở P; đứng lệch XUỐNG D px (6 < D < 11 = dải giữa hàng P và hàng dưới, cả 2 ô có tia)
   dinh:D   như dai nhưng D < 20: đứng yên ở dải -> bấm Đinh -> Đinh hiện -> Space (nổ ~0,07 s), KHÔNG khiên
@@ -179,6 +179,7 @@ class DoLuot:
         if self.so_dinh >= self.auto0: return vi("het_khien_tu_dong")
         if m["nhot"] or m["khien"] or m["bat_tu"] or m["guc"] or m["thu"]: return vi("dang_che")
         if q is None or q.muc or q.viec in ("nhot", "ngoai", "cuu_nguy"): return vi("nao_dang_gap")
+        if q.suat <= 0: return vi("het_suat")                                  # 221612 giây 28,3: 3 bóng đang nằm / chỉ số 3 -> Space không ra gì, phí 1 Đinh
         if time.perf_counter() - getattr(v.dk, "t_space", -9.0) < 0.3 or v.bm.ban or v.dk.khoa: return vi("vua_space")
         if T: return vi("co_tia")
         if any(not n["minh"] and not n["guc"] and abs(n["x2"] - x) + abs(n["y2"] - y) < (150 if kieu in ("luot", "gocdinh", "dinh") else 190) for n in s["nguoi"]): return vi("may_gan")
@@ -193,6 +194,7 @@ class DoLuot:
         if san is None or any(san.khoang[b * 15 + a] for a, b in ((c, r), N, (c, r + 1), (N[0], r + 1)) if b < 13): return vi("o_sap_no")
         if abs((x - cx) if doc else (y - cy)) > 1.0 or abs((y - cy) if doc else (x - cx)) > 13: return vi("chua_ngay_lan")
         if kieu in ("dinh", "gocdinh", "luot") and (tui.get("pin", 0) < 1 or "pin" not in list(o_do)[:8]): return vi("khong_co_dinh")
+        if kieu == "luot" and len(so) > 1 and m["toc"] < so[1]: return vi("toc_con_thap")
         sgn = 1 if N[0] > c or doc else -1
         self.tt = dict(kieu=kieu, so=so, P=(c, r), N=N, ds=cac_buoc(kieu, so, sgn), i=0, t=now, t0=now, moi=True, yen=None, B0=set(B))
         v.dk.thu = True; self.giu = "?"; self._huong(None); v.sk("do_luot_mo", kieu=kieu, so=so, P=(c, r), N=N, gio=round(gio, 2), toc=m["toc"])

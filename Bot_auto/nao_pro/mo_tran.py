@@ -15,6 +15,13 @@ from tam import Tam
 from duong import cs, o_, o_cua, o_phu, tam_px
 from nguy import dien_tich_chong
 
+def mot_kieu(m):
+    """skin bóng của xHyo có 2 kiểu xen kẽ (từ 19/12 15:54) mà nao/ban.py chỉ nhận 1: quy mọi bóng có kiểu về kiểu của mình. Chỉ đúng khi đấu máy (máy luôn có kiểu rỗng)"""
+    toi = next((n.id for n in m.nguoi if n.minh), None); km = m.kieu_bong.get(toi)
+    if not km or any(v for i, v in m.kieu_bong.items() if i != toi) or all(b.kieu in ("", km) for b in m.bong): return m
+    return m._replace(bong=tuple(b._replace(kieu=km) if b.kieu else b for b in m.bong))
+
+
 CUA = ((0, 0.25), (0.25, 0.5), (0.5, 0.8), (0.8, 1.2), (1.2, 2.0), (2.0, 2.8), (2.8, 9))
 NGUON = ("minh", "chung", "moi", "may", "khong_ro")
 
@@ -43,7 +50,7 @@ class MoTran:
             if m is None:
                 if ng.het: break
                 continue
-            sks = b.cap_nhat(m); tam.cap_nhat(b, sks)
+            m = mot_kieu(m); sks = b.cap_nhat(m); tam.cap_nhat(b, sks)
             if any(k.loai == "tran_moi" for k in sks): cu.clear(); t_nhot.clear(); [x.clear() for x in (self.dinh, self.chet, self.thoat, self.no, self.xet, cho_gan, self.vet)]
             if not b.trong_tran or not b.minh: continue
             if b.xong:

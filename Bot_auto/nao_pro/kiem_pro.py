@@ -137,7 +137,14 @@ def cham(files):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--ban-tay", action="store_true"); ap.add_argument("--giong", nargs="*"); ap.add_argument("--ban-ghi", nargs="*"); a = ap.parse_args(); ok = True
+    if not a.ban_tay and not a.giong and not a.ban_ghi: ap.error("cần --ban-tay, --giong FILE hoặc --ban-ghi FILE (không có gì để kiểm)")
     if a.ban_tay: ok &= kiem_tay()
+    if a.ban_tay:
+        from vong_pro import VongPro
+        s = {"nguoi": [{"id": "toi", "minh": True}, {"id": "m1", "minh": False}], "bong": [(1, 2, 3, 0, 0, 5, "A"), (2, 4, 3, 0, 0, 5, "B"), (3, 5, 3, 0, 0, 5, "")]}; s1, _ = VongPro._mot_kieu(None, s, {"toi": "A", "m1": ""}, None); VongPro.kieu_minh = set()
+        s2, _ = VongPro._mot_kieu(None, s, {"toi": "A", "m1": "B"}, None); VongPro.kieu_minh = set(); dung = [b[6] for b in s1["bong"]] == ["A", "A", ""] and [b[6] for b in s2["bong"]] == ["A", "B", ""]
+        print("ĐẠT " if dung else "SAI ", "skin bóng 2 kiểu: bóng kiểu thứ hai vẫn là của mình, bóng máy và bóng người khác thì không"); ok &= dung
+        import kiem_luot; hong = []; kiem_luot.kiem(lambda ten, dung, *ct: (print("ĐẠT " if dung else "SAI ", ten, *(() if dung else ct)), dung or hong.append(ten))); ok &= not hong
     if a.giong: ok &= giong(a.giong)
     if a.ban_ghi: cham(a.ban_ghi)
     sys.exit(0 if ok else 1)

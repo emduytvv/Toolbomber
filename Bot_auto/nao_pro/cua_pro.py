@@ -12,7 +12,7 @@ from duong import San, MAI, BEN, VEC, o_phu, phu_nho, gop, o_cua, tam_px
 from kieu import Khoang, COT
 from tam import TamBong
 
-di_dung = nap_mon("di_dung")[0]
+di_dung, _dn = nap_mon("di_dung", "don_no")
 NGAY = 2.99                                                 # bóng giả định "đặt từ ngần này giây trước" = sắp nổ ngay
 
 
@@ -167,6 +167,22 @@ class CuaPro(Cua):
         finally: self.dinh = cu
         san = self._san(bt, l)
         return not san.cham(x, y, self.now)[0] and bool(san.tim2(x, y).sach)
+
+    def duyet_luot(self, x, y, i, h, vao, ngang, cuoi, nguong, cho):
+        """ĐINH LƯỚT (../mon/don_no.Dinh): đi tới điểm `vao`, đợi `cho` giây (Đinh hiện), chạy ngang tới lệch `nguong` px thì Space, chạy tiếp tới `ngang` rồi `cuoi`. Bom ở ô i nổ 0,035-0,13 s sau Space.
+        Suốt đường không chạm tia nào (kể cả bom nổ lây) và tới nơi vẫn còn đường sống -> (được, lý do)"""
+        ts = self.ts; now = self.now; v = max(self.v, 60.0); cx = tam_px(i)[0]; s = 1 if h == 0 else -1; L = _dn.LUOT
+        dau = [(x, y)] if cho <= 0 else [(x, y), vao]; x0, y0 = dau[-1]; t1 = now + (abs(x0 - x) + abs(y0 - y)) / v + max(cho, 0.0); tsp = t1 + max(0.0, nguong - (x0 - cx) * s) / v
+        bu = ts["tre_server_gap"] - ts["bot_bien_no_gap"]; cu = self.dinh; self.dinh = cu | {i}
+        try: bt, l = self._lich([(i, now, self.tt.minh["suc"])], {-10 - len(self.cho): (tsp + L["no_som"] + bu, tsp + L["no_muon"] + bu)})
+        finally: self.dinh = cu
+        san = self._san(bt, l, True)
+        if cho > 0:
+            if not san.doan(dau, now)[0]: return False, "duong_vao"
+            if any(san.cham(x0, y0, t1 - cho * k)[0] for k in (0.75, 0.5, 0.25, 0.0)): return False, "cho_dinh"
+        ok, t, _ = san.doan([(x0, y0), (ngang[0], y0), cuoi], t1)
+        if not ok: return False, "duong_ra"
+        san.now = t; kq = san.tim2(*cuoi); return (True, "") if any(kq.du(j) >= 0.05 for j in kq.sach) else (False, "het_duong_lui")
 
     def gio_bi_kich(self, i):
         """địch gần có thể thả quả vào chỗ sắp nổ mà tia tới ô i: giờ sớm nhất cụm ở i bị kích (None nếu không)"""
