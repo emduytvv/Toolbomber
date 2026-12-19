@@ -164,3 +164,10 @@ Bảng V: Radar, Khoan, Keo, Bẫy chuột, Bóng tàng hình, Vỏ chuối, Khi
   0x7b5804 (số thứ tự trong bảng 39 tên) nên không cần nhìn ảnh. Cần đo: chọn được trong lúc đếm ngược không, Ctrl ăn sau bao lâu, vừa đi vừa Ctrl được không, mở V → chọn mất bao lâu.
 - Mở V phải đứng yên (~0,9–1 s, đo cũ): chỉ mở khi ô đang đứng sạch đủ lâu, nguy thì đóng ngay.
 - Sai lầm cũ: 06:50 Claude đẩy Khiên Plus ra ô góc nhường Khoan, mà não chỉ dùng món ở phím số → cả buổi không dùng cái Khiên Plus nào.
+
+## Lô có món đầu tiên (Claude, 19/12 10:13, 2 trận, bản `ea873f5c`): lỗi cần sửa, xếp theo lợi ích
+1. **Nối còn quá sớm:** mốc thả 0,55 s, trong khi máy rời vùng sau trung vị 0,23 s (SO_DO.md mục I) → 55 đòn nối chỉ 14 trúng. Hạ mốc về ~0,3–0,4 s (cửa an toàn cho tới 0,32 s ở tốc 10).
+2. **Đinh phí 4 / 6 cái vì tự trượt khỏi ô** (kèm 2 khiên mất trắng): lúc mở đòn không giữ tâm ô.
+3. **9 lần hết đường** (7 ở trận 1, 2 ở trận 2), 5 lần phải bật khiên cứu: phần lớn có máy cách ≤ 2 ô hoặc vừa tự rải 2–3 quả.
+4. **Phải nhận ra người thật trong phòng** và áp luật chạm của người (chỉ khi hết đồ cứu) cho riêng người đó; hiện `doi_thu` đặt chung cả trận.
+5. p99 6,1 / 6,5 ms, quá đích 6.

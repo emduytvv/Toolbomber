@@ -111,7 +111,8 @@ ngoặc), chỉ giữ TƯ DUY + LUẬT GAME, bỏ phần riêng của bot nhìn 
   - Superman bật = 12 s mạnh nhất: lao vào đánh, đừng né suông; tìm đường / tầm bóng dùng chỉ số mới.
   - Pet chỉ là lưới đỡ (40 % không cứu): không cố ý dính vì trông vào pet.
 - **SĂN BOSS TỪ NAY DÙNG PET HÚT VÀNG** (người dùng 19/12/2026 ~10:02, tự đổi cho nick săn boss): pet hút vàng XUNG QUANH nên nhặt nhanh. → Não săn boss KHÔNG còn
-  trông vào pet Thủy Long cứu / Superman (2 dòng trên chỉ còn áp cho HLM36); đường nhặt vàng tính theo tầm hút, không cần đạp từng ô.
+  trông vào pet Thủy Long cứu / Superman (2 dòng trên chỉ còn áp cho HLM36); đường nhặt vàng tính theo tầm hút, không cần đạp từng ô. CẢ 2 NICK giữ pet hút; dòng "bonus vàng %" của pet không có giá trị khi đánh boss, bỏ qua.
+- **Phòng tập của HLM36: KHOÁ**, không cho người lạ vào (người dùng 19/12/2026).
 - **Săn boss: được dùng HẾT, tuỳ bot** (Sâm, Khiên, Kim, Đinh, Keo, Bẫy, hẹn giờ…) (52). Đồ rẻ: chọn cách nhanh nhất.
 - **KIM PLUS KHÔNG DÙNG ĐƯỢC trong trận: bỏ qua hẳn món này** (người dùng 19/12/2026). Thoát nhốt chỉ tính Kim thường.
 - **ĐỒ MANG CỦA HLM36 (người dùng 19/12/2026 ~10:00):** ô **1–6 là chỗ của món QUAN TRỌNG** (bấm gấp trong lúc đánh); **Radar, Khoan để ở bảng V**. Lò xo (bật nhảy)

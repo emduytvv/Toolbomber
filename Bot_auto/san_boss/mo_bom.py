@@ -38,6 +38,7 @@ for f in fs:
         n=mat[i]; w=n-v["t"]; phu=vung(v); a=pos(v["t"])
         trong=(a[1],a[2]) in phu; cuoi=pos(n-.02); hit=any(-.05<=h-n<=.75 for h in nh) and min(abs(cuoi[1]-c)+abs(cuoi[2]-r) for c,r in phu)<=1
         k="<0,5" if w<.5 else "0,5-0,8" if w<.8 else "0,8-1,5" if w<1.5 else "1,5-2,7" if w<2.7 else "~3"
+        if i in xa: k="BONG DK "+k                                  # Bóng điều khiển tách riêng, không tính là bom nối (review Codex 19/12)
         if a[3]: k+=" (dang nhot)"
         c=C[loai,"TRONG" if trong else "ngoai",k]; c[0]+=1; c[1]+=hit; c[2]+=(cuoi[1],cuoi[2]) in phu; c[3]+=cuoi[4]
         if trong and not a[3]:

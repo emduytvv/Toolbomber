@@ -58,13 +58,22 @@ Vậy có ~20 s miễn nước và 6 đòn nổ chủ động; Dark Hero trong v
 **Đo (Claude, `san_boss/mo_bom.py`, 36 trận 19/12, nhiều bản code lẫn nhau):**
 - Boss đang trong vùng nổ lúc bóng hiện thì rời ra sau: trung vị **0,17 s (Super Fighter), 0,19 s (Dark Hero)**; p75 ~0,35 s; p90 0,59 / 0,73 s.
 - Bom chờ đủ ~3 s: Dark Hero 487 quả trúng 12 (2 %), Super Fighter 177 quả trúng 14 (8 %). Lô 4 (9 trận): Dark Hero 201 quả trúng 2.
-- Nối khi gốc còn < 0,5 s, boss trong vùng: 5 / 19 trúng. Nối còn 0,8–1,5 s: Dark Hero 0 / 25, Super Fighter 7 / 21 → với Dark Hero coi như vô ích.
+- **Nối sát thật bằng bom thường (gốc còn < 0,5 s, boss trong vùng): cả 36 trận chỉ có 3 quả** → bot gần như CHƯA TỪNG nối sát, chưa đo được ăn bao nhiêu. (Số "5 / 19" ghi trước
+  là SAI: 16 / 19 là Bóng điều khiển, trúng 4; Codex bác, Claude chạy lại xác nhận.) Máy Cực khó (HLM36): báo trước < 0,5 s còn kẹt 9 / 46, 0,5–0,8 s 3 / 48.
+- Nối còn 0,8–1,5 s: Dark Hero 0 / 23; Super Fighter 7 / 20 nhưng cả 7 trùng chiêu của nó → chưa có bằng chứng ăn.
 - Dark Hero dính nhờ: bom của CHÍNH NÓ 31, Đinh 19, bom đủ giờ của mình 11, Bóng điều khiển 5, nối 2. Khoảng cách 2 lần dính: trung vị 7,6 s, dài nhất 82 s.
-- Món xịt: 31 / 80 lần bấm Keo không thấy Keo trên sàn sau 0,3 s (5 lần vì ô đã có bẫy). Trận 095341 giây 14,9: bấm Đinh lên ô đang có Keo → từ chối, phí luôn 1 khiên.
+- Món xịt: Keo 17 / 80 lần không ra cái nào ở bất kỳ ô nào (đếm 31 trước đây là quá tay: có lần Keo ra lệch ô). Trận 095341 giây 14,9: bấm Đinh lên ô đang có Keo → từ chối, phí luôn 1 khiên.
 
 **Cách đánh mới:**
-1. Bom thường là GỐC, không phải đòn: rải gốc lệch giờ quanh boss, **luôn giữ 1–2 suất để nối**; cấm thả hết suất rồi bỏ đi.
+1. Bom thường là GỐC, không phải đòn: rải gốc lệch giờ quanh boss, **giữ 1 suất để nối khi sắp có cửa** (không ép cứng 2, nhất là lúc chỉ có 2 bóng); không thả rồi bỏ đi, sân trống thì phải tiến lại gần.
 2. Nối khi gốc còn ~0,3–0,5 s, đúng lúc boss trong vùng; chấm bằng **giờ boss cần để ra hết vùng nổ từ chỗ nó đứng** so với giờ còn lại, không chấm bằng đoán vị trí.
 3. Ưu tiên chỗ boss khó ra: hành lang, sát tường, hai bom chéo hàng + cột bịt cả lối bước ngang.
 4. Keo trước rồi nối: boss còn ~65 px/s thì ra vùng mất lâu hơn nhiều lần. Không đặt Đinh / Keo lên ô đã có bẫy; món hụt thì đổi ô, không bấm lại chỗ cũ.
 5. Gài để boss dính bom của chính nó (nguồn dính số 1): khi nó vừa thả, bịt lối ra của nó.
+
+### Review Codex lô 4: lỗi đáng giây nhất ([chi tiết](../phan_tich/20261219_boss_lo4.md), số giây có giao nhau, không cộng)
+1. **158 s: boss ngoài tầm, còn suất, sân KHÔNG có quả nào của mình** → bot thiếu động lực tiến gần. Đây là lỗi lớn nhất, hơn cả "hết suất": chưa thấy cửa nối nào mất chỉ vì hết suất.
+2. **90 s boss cưỡi thú** (rùa 51 s chỉ ~63 px/s, cú 39 s) mà bom chỉ phủ 18 s: phải phá thú trước rồi mới nhốt được; 3 Bóng điều khiển đã đốt hết vào rùa.
+3. **36 s nick MÌNH dính Keo của mình** (BLUEE 2 lần, xyztt 1 lần, mỗi lần ~12 s tốc 2).
+4. `con` (giờ còn lại) luôn = −1 → nhánh "cuối trận xả hết Keo" luôn bật, 3 tuýp Keo bị xả liền thay vì chia ra cả trận.
+5. 7 / 21 đòn Đinh bỏ vì trượt khỏi ô. Bóng điều khiển 13 / 21 lần kích lúc điểm trúng thấp.
