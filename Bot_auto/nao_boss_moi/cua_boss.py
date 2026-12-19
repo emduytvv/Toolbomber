@@ -146,6 +146,11 @@ class CuaBoss(Cua):
         if not (san.sach_diem(x, y, self.now) and san.sach_diem(x1, y1, self.now)): return False
         return not san.cham(x, y, self.now + 0.05)[0] and not san.cham(x1, y1, self.now + 0.05)[0] and bool(self._ds_tru(san, x, y))
 
+    def duyet_no(self, x, y, ids):
+        """cho nổ sớm các quả `ids` (Phi tiêu) trong vài phần trăm giây tới: mình không chạm tia và còn đường trú"""
+        bt, l = self._lich(kich=frozenset(ids)); san = self._san(bt, l); x1, y1 = self.diem_toi(x, y, self.giu, 0.05)
+        return san.sach_diem(x, y, self.now) and san.sach_diem(x1, y1, self.now) and bool(self._ds_tru(san, x, y))
+
     def duyet_dinh(self, x, y, i):
         """thả bóng lên ô Đinh mình đang đứng: nổ ngay dưới chân. Chỉ khi khiên ĐÃ XÁC NHẬN còn đủ lâu và sau khi hết khiên vẫn có đường"""
         if o_cua(x, y) != i or max(abs(x - tam_px(i)[0]), abs(y - tam_px(i)[1])) > 20 - self.ts["bien_space"]: return False, "sat_ranh"

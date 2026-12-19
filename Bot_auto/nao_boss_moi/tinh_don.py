@@ -25,9 +25,13 @@ class TinhDon:
             if b.mat: continue
             z = tam.tam_cua(b.id); r = (z.tam_uoc or z.tam_ne) if z else 2; i = cs(b.o); ds.append([b.id, i, phu_nho(ban.luoi, i, min(r, 14))[0], max(b.t_dau + ts["no"], now + 0.02) if not dac_biet or b.id not in dac_biet else max(dac_biet[b.id], now + 0.02), b.id in la_minh])
         ds.sort(key=lambda z: z[3])
-        for a in ds:                                                        # dây chuyền đang có sẵn
-            for b in ds:
-                if b[3] > a[3] and b[1] in a[2]: b[3] = a[3]
+        doi = True
+        while doi:                                                          # dây chuyền đang có sẵn: lan tới khi ổn định (1 lượt thì chuỗi 3 quả trở lên ra giờ sai)
+            doi = False
+            for a in ds:
+                for b in ds:
+                    if b[3] > a[3] + 1e-6 and b[1] in a[2]: b[3] = a[3]; doi = True
+        ds.sort(key=lambda z: z[3])
         self.bong = ds; self.chay = {cs((x.c, x.r)): now + max(x.con, 0.0) + 0.12 for x in ban.tia}; self.o_bong = {b[1] for b in ds}
 
     def cum(self, cach=0.25, minh=True):
@@ -74,7 +78,7 @@ class TinhDon:
             if d["mien"] > t - 0.05: continue
             x, y = self.cho_dich(d, t - w - self.now); q = self.gio_thoat(x, y, d["v"], -1, vung, cam) if o_cua(x, y) in vung else 0.0
             if q <= 0: continue
-            z = min(ts["p_toi_da"], max(0.0, (q - (w - ts["phan_xa"])) / ts["mem"] + 0.5))
+            z = self.p_du(w - q)
             if z > 0.1: p += z; nham.append((round(z, 2), d["id"]))
         nham.sort(reverse=True); return p, sum(self.lan_can.get(j, 0.0) for j in vung if j not in cam), [k for _, k in nham], theo, vung
 
@@ -88,6 +92,23 @@ class TinhDon:
             if j is None or self.luoi[j] != "0" or j in self.o_bong: break
             con += 40; k = j
         q = min(q, max(con, 0.0)); return x + dc * q, y + dr * q
+
+    def p_du(self, du):
+        """xác suất ăn theo DƯ = báo trước - giờ địch cần để ra hết vùng (mon_chung.md, 121 lượt boss: < 0: 33/38; 0-0,1: 15/23; 0,1-0,3: 9/25; > 0,3: 3/35)"""
+        b = self.ts["p_du"]
+        if du <= b[0][0]: return b[0][1]
+        for (a, x), (c, y) in zip(b, b[1:]):
+            if du <= c: return x + (y - x) * (du - a) / (c - a)
+        return 0.0
+
+    def mep(self, d, vung, cu, no):
+        """boss đứng ngoài tia nhưng sát mép lúc nổ; cu: vùng gốc sẵn có (không phải công của quả mới)"""
+        x, y = self.cho_dich(d, max(0.0, no - self.now)); c = o_cua(x, y); h = d["h"]
+        if c in vung: return 0.0
+        ke = [(g, j) for g, j in BEN[c] if self.luoi[j] == "0" and j not in self.o_bong]
+        if any(j in cu for _, j in ke): return 0.0
+        if h is not None and any(g == h and j in vung for g, j in ke): return self.ts["p_mep_vao"]
+        return self.ts["p_mep"] if any(j in vung for _, j in ke) else 0.0
 
     def o_lai(self, w):
         """tỉ lệ boss còn trong vùng sau khi thấy bóng w giây (đo, boss chạy đủ tốc)"""
@@ -120,20 +141,24 @@ class TinhDon:
         vung = set().union(*vv.values()); cam = set()
         for b in self.bong:
             if b[0] not in vv and b[3] < no + 0.5: cam |= b[2]
-        tong = 0.0; nham = []; het_loi = False; kem = exp(-max(0.0, t - self.now) / ts["quen_vi_tri"])
+        tong = 0.0; nham = []; het_loi = mep = False; kem = max(ts["kem_min"], exp(-max(0.0, t - self.now) / ts["quen_vi_tri"])); cua_goc = set().union(*[p for k, p in vv.items() if k in {g[0] for g in goc}]) if goc else set()      # kem_min: chưa tới giờ thì vẫn phải lên kế hoạch được
         for d in self.dich:
             if d["mien"] > no - 0.05: continue
             x, y = self.cho_dich(d, hien - self.now); c = o_cua(x, y)
-            if c not in vung: continue
+            if c not in vung:
+                if w <= ts["w_mep"]:                                        # boss ĐỨNG NGOÀI, sát mép tia lúc nổ: nó hay tự bước vào tia đang cháy (Dark Hero: đang hướng vào 28% của 127 đợt, hướng khác 12% của 421)
+                    p = self.mep(d, vung, cua_goc, no) * kem
+                    if p > 0.05: tong += p; nham.append((round(p, 2), d["id"])); mep = True
+                continue
             q = self.gio_thoat(x, y, d["v"], i, vung, cam)
             if q <= 0: continue
-            cu = self.gio_thoat(x, y, d["v"], -1, vung - moi | set(), cam)      # không có quả này thì nó cũng kẹt: không phải công của đòn
+            cu = self.gio_thoat(x, y, d["v"], -1, cua_goc, cam)      # không có quả này thì nó cũng kẹt: không phải công của đòn
             if cu >= q: continue
             if w > 1.6 and q < 9.0: continue                               # nằm đủ giờ mà còn lối: chỉ là lùa
-            p = max(min(ts["p_toi_da"], max(0.0, (q - (w - ts["phan_xa"])) / ts["mem"] + 0.5)), self.o_lai(w)) * kem      # o_lai: kể cả lối ra rộng, boss vẫn có khi chậm chân (đo 33 trận)
+            p = max(self.p_du(w - q), self.o_lai(w)) * kem      # o_lai: kể cả lối ra rộng, boss vẫn có khi chậm chân (đo 33 trận)
             if w > 1.6: p *= 0.5; het_loi = True
             if p > 0.05: tong += p; nham.append((round(p, 2), d["id"]))
         if not nham: return None
         nham.sort(reverse=True); dich_goc = any(not g[4] for g in goc)
-        kieu = "bit_loi" if het_loi and w > 1.6 else "kich_dich" if dich_goc else "noi_nhieu" if len(goc) + som >= 2 else "noi_1"
+        kieu = "mep" if mep else "bit_loi" if het_loi and w > 1.6 else "kich_dich" if dich_goc else "noi_nhieu" if len(goc) + som >= 2 else "noi_1"
         return Don(i, t, no, w, tong, kieu, tuple(g[0] for g in goc), tuple(k for _, k in nham), som)

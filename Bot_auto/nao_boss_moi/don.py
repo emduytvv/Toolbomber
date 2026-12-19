@@ -21,17 +21,22 @@ class Don:
 
     def xoa(self):
         self.buoc = None; self.o = None; self.t = 0.0; self.t_bat = 0.0; self.so = 0; self.t_mon = {}; self.hut = {}; self.o_do, self.tui = [], {}; self.dung = {}
-        self.sam = None; self.sam_bam = 0; self.superman = False; self.sam_het = 0.0; self.goc = None; self.co_chieu = True; self.so_chieu = 0; self.chieu_xong = set(); self.che_ngay = False; self.xa_id = None; self.t_xa = 0.0; self.cho_xa = 0.0; self.t_no = None; self.cho_kich = 0.0; self.xa_cu = set(); self.het_cu = 0.0; self.khien_that = 0.0; self.ho_luc = 0.0; self.keo_xong = set(); self.t_khien_len = -9.0; self.kich = False; self.so_xa = 0; self.t_keo = -99.0; self.dang_keo = False; self.chac = False; self.lau = 0.0; self.gap = False; self.song_da = False; self.dd_trong = lambda phu: False; self.roi = None
+        self.sam = None; self.sam_bam = 0; self.superman = False; self.sam_het = 0.0; self.goc = None; self.co_chieu = True; self.so_chieu = 0; self.chieu_xong = set(); self.che_ngay = False; self.xa_id = None; self.t_xa = 0.0; self.cho_xa = 0.0; self.t_no = None; self.cho_kich = 0.0; self.xa_cu = set(); self.het_cu = 0.0; self.khien_that = 0.0; self.ho_luc = 0.0; self.keo_xong = set(); self.t_khien_len = -9.0; self.kich = False; self.so_xa = 0; self.dinh_dat = self.dinh_no = 0; self.dinh_xit = (); self.vi_canh = ""; self.t_keo = -99.0; self.dang_keo = False; self.chac = False; self.lau = 0.0; self.gap = False; self.song_da = False; self.dd_trong = lambda phu: False; self.roi = None
 
     # ---- đồ ----
     def con(self, mon):
         """số món còn bấm được: phải nằm ở ô 1-8 và còn trong túi (tự trừ số đã dùng vì túi đọc thưa 0,3 s)"""
-        if mon in self.tsb["mon_bo_qua"] or mon not in self.o_do[:8] or self.hut.get(mon, (0, 0))[0] >= 2: return 0      # bấm 2 lần liền không thấy xác nhận: coi như không ăn, dùng món khác
+        if mon in self.tsb["mon_bo_qua"] or mon not in self.o_do or mon not in self.o_do[:8] and mon != self.ctrl and mon not in self.tsb["bang_duoc"] or self.hut.get(mon, (0, 0))[0] >= 2: return 0      # bấm 2 lần liền không thấy xác nhận: coi như không ăn, dùng món khác
         return max(0, self.tui.get(mon, 0))
 
     o_bay = {}; o_hut = {}; o_dung = -1
 
+    ctrl = None; yen_bang = staticmethod(lambda: False); mo_bang = False
+
+    def o_nhanh(self, mon): return mon in self.o_do[:8] or mon == self.ctrl
+
     def _bam(self, mon, now, ds):
+        if self.mo_bang or not self.o_nhanh(mon) and not self.yen_bang(): return False      # món ở bảng V mất 0,2-0,36 s, lúc đó không đi được: chỉ bấm khi đứng chỗ yên
         if mon in ("pin", "glue"):                                  # ô đã có bẫy thì game từ chối (6 lần: 5 Keo, 1 Đinh, trận 095341 phí luôn 1 khiên); món vừa không lên ở ô này thì đổi ô
             if self.o_dung in self.o_bay or now - self.o_hut.get(self.o_dung, -9.0) < self.tsb["quen_o_hut"]: return False
             self.cho_bay = (mon, self.o_dung, now)
@@ -84,7 +89,7 @@ class Don:
     def _doi(self, buoc, now, **kw): self.sk("boss_don", tu=self.buoc, den=buoc, so=self.so, cho=round(now - self.t, 3), **kw); self.buoc, self.t = buoc, now
 
     def bo(self, now, ly_do):
-        if self.buoc: self._doi(None, now, bo=ly_do); self.o = None
+        if self.buoc: self._doi(None, now, bo=ly_do, **({"canh": self.vi_canh} if self.buoc == "canh" else {})); self.o = None
 
     def vao_tran(self, now, gio, minh, ds):
         """SÂM ngay khi trận chạy (đang đếm ngược thì game từ chối món). Xác nhận bằng chỉ số tăng vọt; hụt thì bấm lại. Trả True khi Sâm đã xong (ăn / không có) để tới lượt Radar"""
@@ -126,7 +131,8 @@ class Don:
         -> (danh sách món bấm, muốn Space trên Đinh?)"""
         ds = []; ts = self.tsb
         self.kich = False
-        if self.buoc == "bong" and self.o not in cua.dinh: self._doi(None, now, no=round(now - self.t, 3)); self.o = None      # Đinh biến mất = bóng đã nổ ngay (61-67 ms, 7/7 lần; quả bóng không kịp hiện trong bộ nhớ)
+        if self.buoc == "bong" and self.o not in cua.dinh: self.dinh_no += 1; self._doi(None, now, no=round(now - self.t, 3)); self.o = None      # Đinh biến mất = bóng đã nổ ngay (61-67 ms, 7/7 lần; quả bóng không kịp hiện trong bộ nhớ)
+        if b.nhot and self.buoc in ("dinh", "bong"): return ds, self._don1(now, b, mh, cua, x, y, i0, suc_phu, suat, giua, sach, ds)      # đã đặt Đinh thì vẫn cho nổ, không để xịt
         if b.nhot and self.buoc: self.bo(now, "boss_da_dinh")      # dính rồi: bỏ đòn; lần chết được thì lao tới chạm (nao_boss.py "cham"), lần khác thì chuẩn bị đòn kế
         if b.nhot: self._keo(now, b, mh, x, y, i0, giua, cua, ds); return ds, False
         no = self._don1(now, b, mh, cua, x, y, i0, suc_phu, suat, giua, sach, ds); self._xa(now, b, mh, cua, x, y, i0, suc_phu, suat, giua, sach, ds)
@@ -148,7 +154,8 @@ class Don:
         if suat <= 0 and not self.con("pin"): return                  # không có gì đánh tiếp thì đừng phí keo
         if ds or self.buoc or not giua or not self.keo_san(now, self.gio_con) or now - self.t_bat < 0.2: return
         if b.nhot: p = max((o.get(i0, 0.0) for o in mh.buoc[1:4]), default=0.0)      # đang nhốt: thả sẵn ở lối nó sẽ chạy ra
-        else: p = mh.p_qua(i0, 0.15, 1.2)
+        else: p = mh.p_qua(i0, 0.1, 0.6)                             # chỉ đặt khi boss SẮP giẫm: 48/51 lần dính là trong 1 s đầu
+        if self.dd_gan(i0): return                                   # đồng đội ở sát: nó giẫm trước boss (112918)
         if any(a < now + 1.0 for a, _ in cua.san.khoang[i0]): return      # tia nước rửa mất keo (3 lần, lô 1)
         if sum(cua.san.di[j] and j not in cua.san.bong for _, j in BEN[i0]) < 2: return      # ngõ cụt: thả xong là tự chặn lối rút của mình
         if p >= c["p"] and self._bam("glue", now, ds): self.t_keo = now; self.sk("boss_keo", o=o_(i0), p=round(p, 2), toc_boss=round(mh.v))
@@ -162,8 +169,6 @@ class Don:
             if k <= can and now < self.khien_that: return False                    # khiên cũ sắp hết mà chưa tắt: bấm khiên mới bị từ chối, ĐỢI chứ không mở rồi bỏ
             if cua.chieu and not self.che_ngay and k <= ts["khien_can"] + 0.4: return False      # chiêu vừa ra: khiên bật bây giờ sẽ hết trước lúc nổ, đợi tới lúc 1 khiên che được cả hai
             if k <= ts["khien_can"] + 0.4 and (now - max(self.t_mon.values(), default=-9) < ts["cach_mon"] or any(now - self.t_mon.get(m, -9) < ts["nghi_mon"] for m in KHIEN_DANH)): return False
-            x1, y1 = cua.diem_toi(x, y, cua.giu, 0.07)                 # đang trớn: 0,07 s nữa vẫn phải ở trong ô này, không thì bật khiên xong là trượt khỏi ô (7/21 đòn lô 4)
-            if o_cua(x1, y1) != i0: return False
             if not sach:                                          # ô này sẽ có tia của bóng khác: vẫn đánh được nếu đợt đó nằm gọn trong lúc có khiên (khiên cần ~0,15 s để lên)
                 han = now + (k if k > can else ts["tre_mon"] + ts_dai(ts)); sach = all(a > now + 0.45 and (z < han or a > han) for a, z in cua.san.khoang[i0])
             if not (giua and sach and b.song and self.ho_luc - now <= con_lai and self.san_don1(suat, k, (i0,) if i0 in cua.dinh else ())) or i0 in cua.san.bong or mh.p_trung(suc_phu(i0), con_lai) < p_mo: return False
@@ -172,38 +177,40 @@ class Don:
             self.so += 1; self.o = i0; self.t = self.t_bat = now; co_san = i0 in cua.dinh; self._doi("khien", now, o=i0, p=round(mh.p_trung(suc_phu(i0), con_lai), 2), dinh_san=co_san)
             if k <= ts["khien_can"] + 0.4 and not self._bam_khien(KHIEN_DANH, now, ds): self.bo(now, "chua_bam_duoc_khien")
             return False
-        if i0 != self.o:
-            if self.buoc in ("khien", "dinh") and self.o not in cua.dinh and self.t_mon.get("pin", -9) < self.t_bat and giua and sach and i0 not in cua.san.bong and mh.p_trung(suc_phu(i0), con_lai) >= ts["p_ap_sat"]: self.o = i0; self.roi = None      # chưa bấm Đinh: đánh luôn ở ô mới
-            else:
-                self.roi = self.roi or now                                  # trớn qua ranh ô: cho quay lại
-                if now - self.roi > ts["cho_ve_o"]: self.roi = None; self.bo(now, "roi_o")
-                return False
-        else: self.roi = None
-        if self.buoc == "khien":
-            if k > ts["khien_can"]:                                          # ĐÃ XÁC NHẬN
-                self._doi("dinh", now, khien=round(k, 2)); cho = 0.0
-                if self.o not in cua.dinh and mh.p_trung(suc_phu(self.o), con_lai) >= ts["p_ap_sat"] * 0.6: self._bam("pin", now, ds)
-            elif cho > ts["cho_khien"]: self.bo(now, "khien_khong_len")
+        # KHÔNG ĐƯỢC XỊT ĐINH (người dùng 19/12/2026): canh TRƯỚC khi đặt; đã đặt thì ở yên trong ô và thả bom ngay nhịp Đinh lên sàn. Đặt rồi chỉ bỏ khi thả là mình chết
+        du = k > ts["khien_can"] + ts["tre_mon"] + 0.05                       # khiên còn phủ: Đinh lên + nổ + tia tan
+        if self.buoc in ("khien", "canh"):                                    # CHƯA tốn Đinh: đi theo boss được, ô đánh là ô đang đứng
+            self.o = i0
+            if self.buoc == "khien":
+                if k > 0.5: self._doi("canh", now, khien=round(k, 2))          # khiên ĐÃ XÁC NHẬN
+                elif cho > ts["cho_khien"]: self.bo(now, "khien_khong_len"); return False
+                else: return False
+            if not du: self.bo(now, "khien_sap_het"); return False
+            san_ = i0 in cua.dinh; gio = (0.0 if san_ else ts["tre_mon"]) + ts["tre_dinh_no"]; phu = suc_phu(i0)
+            vi = ("lech_tam" if not giua else "het_suat" if suat <= 0 else "bong_dieu_khien" if cua.xa_minh else "o_co_bong" if i0 in cua.san.bong else "o_co_bay" if not san_ and (i0 in self.o_bay or now - self.o_hut.get(i0, -9.0) < ts["quen_o_hut"])
+                  else "het_dinh" if not san_ and self.con("pin") <= 0 else "boss_chua_ho" if self.ho_luc - now > gio else "sap_dinh_qua_khac" if self.sap_dinh(0.35) else "boss_ngoai_tia" if min(mh.p_trung(phu, gio), mh.p_trung(phu, max(0.0, gio - 0.06))) < ts["p_tha"]
+                  else "dong_doi" if not self.chac and self.dd_trong(phu) else "")
+            if vi: self.vi_canh = vi; return False
+            if san_: self._doi("dinh", now, san=True); return True
+            if self._bam("pin", now, ds): self.dinh_dat += 1; self.t_pin = now; self._doi("dinh", now, p=round(mh.p_trung(phu, gio), 2), khien=round(k, 2))
             return False
-        if self.buoc == "dinh":
-            if self.o in cua.dinh: self._doi("canh", now)
-            elif k < ts["khien_can"]: self.bo(now, "khien_sap_het"); return False
-            elif cho > ts["cho_dinh"] + (0.0 if now - self.t_mon.get("pin", -9) < ts["cho_dinh"] else ts["cho_canh"]): self.bo(now, "dinh_khong_an"); return False
-            else:
-                if self.t_mon.get("pin", -9) < self.t_bat and self.ho_luc - now <= ts["tre_mon"] + ts["tre_dinh_no"] and mh.p_trung(suc_phu(self.o), con_lai) >= ts["p_ap_sat"] * 0.6: self._bam("pin", now, ds)      # chưa bấm trong đòn này vì lúc đó boss chưa vào tia
-                return False
-        if self.buoc == "canh":
-            if self.ho_luc - now > ts["cho_canh"]: self.bo(now, "boss_het_ho"); return False
-            if k < ts["khien_can"]: self.bo(now, "khien_sap_het"); return False
-            if now - self.t > ts["cho_canh"]: self.bo(now, "boss_ra_khoi_tia"); return False
-            if not self.chac and self.dd_trong(suc_phu(self.o)): return False      # đồng đội trong tia: canh tiếp, hết giờ thì bỏ
-            return giua and suat > 0 and self.ho_luc - now <= ts["tre_dinh_no"] and mh.p_trung(suc_phu(self.o), ts["tre_dinh_no"]) >= ts["p_tha"]
+        if self.buoc == "dinh":                                              # ĐÃ đặt: lên sàn là thả
+            if self.o in cua.dinh: return True
+            if cho > ts["cho_dinh"]: self._xit("dinh_khong_len"); self.o_hut[self.o] = now; self.bo(now, "dinh_khong_an")
+            return False
         if self.buoc == "bong":
-            if self.t_no and self.t_no >= self.t: self._doi(None, now, no=round(self.t_no - self.t, 3)); self.o = None
-            elif cho > ts["cho_bong"]: self.bo(now, "bong_khong_no_ngay")
+            if cho > 0.25 and self.o in cua.dinh and i0 == self.o: return True        # Space bị nuốt: bấm lại
+            if cho > ts["cho_bong"] * 2: self._xit("space_khong_an" if i0 == self.o else "roi_o"); self.bo(now, "bong_khong_no_ngay")
         return False
 
-    def da_space(self, now): self._doi("bong", now); self.t_no = None
+    dinh_dat = dinh_no = 0; dinh_xit = (); t_pin = -9.0; vi_canh = ""; sap_dinh = staticmethod(lambda s: False)
+
+    def _xit(self, ly_do): self.dinh_xit = (*self.dinh_xit, ly_do); self.sk("boss_dinh_xit", ly_do=ly_do, o=o_(self.o) if self.o is not None else None)
+
+    def da_space(self, now):
+        if self.buoc != "bong": self._doi("bong", now)
+        else: self.t = now - 0.01
+        self.t_no = None
     def thay_no(self, id, o, t):
         """bóng của mình vừa nổ (bộ nhớ)"""
         self.t_no = t; self.sk("boss_no", id=id, o=o, tu_space=round(t - self.t, 3) if self.buoc == "bong" else None, tu_kich=round(t - self.cho_kich, 3) if self.cho_kich and 0 < t - self.cho_kich < 0.4 else None)
@@ -218,7 +225,8 @@ class Don:
             ds_o = [z.r * 15 + z.c for z in (cua.ban.bong.get(i) for i in ids) if z is not None and not z.mat]; phu = frozenset().union(*(suc_phu(o) for o in ds_o)) if ds_o else frozenset(); self.phu_xa = phu
             if not phu or now - self.cho_kich < ts["cho_kich"]: return                # vừa kích: chờ bộ nhớ báo nổ rồi mới bấm lại
             p = mh.p_trung(phu, ts["tre_kich"]); gia = now - self.t_xa; ho = self.ho_luc - now <= ts["tre_kich"]; nguy_chieu = self.so_chieu_toi(o_b) and p > 0.3
-            trung = ho and b.song and p >= ts["p_kich"]; sap = gia < ts["xa_cho"] and (mh.p_trung(phu, ts["tre_kich"] + 0.2) >= ts["p_kich"] and self.ho_luc - now < 0.4)      # boss chưa vào mà 0,2 s nữa vào: nán; còn lại cho nổ NGAY để lấy lại quyền Space
+            p = max(self.p_kich_ngay(phu), self.p_mep_ngay(phu))          # đang trong tia: còn kịp ra không; đang ngoài, hướng vào: sẽ tự bước vào lửa
+            trung = ho and b.song and p >= ts["noi"]["p_kich"]; sap = gia < ts["xa_cho"] and (mh.p_trung(phu, ts["tre_kich"] + 0.2) >= ts["p_kich"] and self.ho_luc - now < 0.4)      # boss chưa vào mà 0,2 s nữa vào: nán; còn lại cho nổ NGAY để lấy lại quyền Space
             if not nguy_chieu and (trung or not sap) and (self.chac and trung or not self.dd_trong(phu)) and cua.duyet_kich(x, y): self.kich = True; self.ly_do_kich = {"p": round(p, 2), "khien": round(cua.khien_con(), 2)}
             return
         self.xa_id = None; self.cho_kich = self.cho_kich if now - self.cho_kich < 1.0 else 0.0
@@ -234,4 +242,4 @@ class Don:
         p = self.p_ngay(i0, no - ts["tre_mon"])                     # boss thấy quả này trước (no - tre_mon) giây: có ra kịp không
         if p >= (ts["noi"]["p_xa_lau"] if self.gap or self.lau > ts["cho_lau"][0] else ts["noi"]["p_xa"]) and not (not self.chac and self.dd_trong(phu)) and self._bam("remote", now, ds): self.o_xa = i0; self.sk("boss_xa_bam", o=i0, p=round(p, 2), ra=round(ra, 2))
 
-    gio_con = 99.0; phu_xa = frozenset(); ly_do_kich = {}; ra_sau = staticmethod(lambda phu: 0.0); buoc_ra = staticmethod(lambda phu: 9); p_ngay = staticmethod(lambda i, w: 0.0)
+    gio_con = 99.0; phu_xa = frozenset(); ly_do_kich = {}; ra_sau = staticmethod(lambda phu: 0.0); buoc_ra = staticmethod(lambda phu: 9); p_ngay = staticmethod(lambda i, w: 0.0); p_kich_ngay = p_mep_ngay = staticmethod(lambda phu: 0.0); dd_gan = staticmethod(lambda i: False)
