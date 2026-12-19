@@ -21,4 +21,4 @@ def vang(pid):
 
 
 if __name__ == "__main__":
-    for p in sys.argv[1:]: print(p, vang(int(p)))
+    for p in sys.argv[1:]: p = p.split(":")[0]; print(p, vang(int(p)))      # nhận cả PID:TÊN

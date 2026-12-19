@@ -1,0 +1,39 @@
+# Thêm / thay / bỏ nick phụ khi săn boss (20/12/2026)
+
+1 nick đánh (chủ phòng) + 1 tới 3 nick phụ. Nick phụ chỉ né, boss gục thì bấm Nhân sâm (nếu có) rồi chạy tới túi đỏ được chia. Tên nick tool tự đọc từ bộ nhớ game, chỉ cần PID.
+Lệnh chạy trong `Bot_auto/san_boss/`, `PY=~/SacNuocAutoClick/.venv/bin/python`. PID đổi mỗi lần mở lại game: xem bằng `pgrep -fl SacNuocOnline`, `$PY dieu_phoi.py PID` in ra tên nick (chỉ khi nick đó không có tool nào đang chạy).
+
+## Thay cả 2 nick phụ
+1. **Dừng êm:** `touch DUNG`, đợi `ban_ghi/cay_vang.log` ghi "nghỉ" (hết trận đang đánh).
+2. **Người dùng** thêm nick mới vào `treo/tai_khoan.json` (`ten`, `tai_khoan`, `mat_khau`, `kenh`: 6) hoặc qua app. Không ghi mật khẩu vào .md / log.
+3. **Tắt 2 game nick cũ** (xem đúng PID trước): `kill PID`, đợi ~5 s cho game tắt hẳn rồi mới mở bản cùng số. Không bấm nút tắt trong game. Nick đánh giữ nguyên.
+4. **Mở nick mới**, từng nick một: `$PY mo_nick.py BAN TÊN`. BAN = số bản chưa dùng (20/12 02:20: 1 = HLM39, 2 = BLUEE, 4 = MaiNgx; 3, 5 trống). In ra PID; mã 2 = sai mật khẩu / chưa xác minh email: không thử lại.
+5. **Đang ở sảnh Tự do, Kênh 6**: mọi nick phải cùng kênh thì mới vào phòng bằng mã được. `$PY dieu_phoi.py PID1 PID2` phải in đúng 2 tên.
+6. **Nhân vật + pet** (làm tay hoặc nhìn ảnh ở phòng chờ): nhân vật tốc độ từ 6 trở lên (Thiên Sứ, Siêu Thiên Sứ, Lucy). Pet hút vàng (Pet054, 056, 057: `PET_HUT` trong `nhat_hut.py`) thì lấy túi từ xa 2,5 ô; pet khác thì tool cho chạy tới tận ô. Kênh Tự do ghi "Ai cũng có thể vào": không đòi level.
+7. **Nhân sâm phải nằm ở ô số 1–8** (bảng V chậm ~0,25 s). Xem ô: `ANH_BOSS=/tmp/xep $PY xep_boss.py PID tui nhan_sam 7 thu` rồi mở `/tmp/xep/tui_truoc.png`.
+   Sâm ở ô góc: `$PY xep_boss.py PID doi g3 8` (đổi chỗ ô góc 3 với ô 8; trả lại: `doi 8 g3`; thứ tự ô góc = `O_GOC` trong `treo/xep_do.py`). Sâm chỉ có trong túi, ô 7 trống: `tui nhan_sam 7` (kéo từ túi CHƯA thử thật).
+8. **Chỉ khi nick hết Sâm và người dùng đồng ý** mới mua (50 vàng / cái): `MON=nhan_sam ANH_RADAR=/tmp/mua $PY ../do_dac/mua_radar.py PID thu`, xem `/tmp/mua/bang_thu.png` rồi chép thành `bang_duyet.png`, sau đó `mua --co N --vang V`.
+9. **Thử 2 trận:** `$PY tim_boss.py --chu PID_CHÍNH --khach PID1 PID2 --so 300 --boss 2`. Xem dòng `RƯƠNG` và `sam_guc`.
+10. **Chạy cày:** `CHU=PID_CHÍNH KHACH="PID1 PID2" python3 ../do_dac/chay_roi.py ban_ghi/cay_vang.log bash ./cay_vang.sh`
+
+## Bỏ 1 nick ra / thêm lại khi đang chạy (ví dụ cần HLM36 đánh thử não chuyên nghiệp)
+- Bỏ: `echo xHyo > BO_NICK` (tên TRONG TRẬN, mỗi dòng 1 nick). Vòng kế tool thả nick đó ra, ghi `BỎ RA nick phụ xHyo`, các nick còn lại chạy tiếp. Thấy dòng đó rồi mới dùng nick vào việc khác.
+- Thêm lại: `rm BO_NICK` (nick phải đang ở sảnh hoặc phòng chờ Kênh 6). Luôn giữ ít nhất 1 nick phụ: phòng cần 2 người.
+- Nick phụ hỏng 3 vòng liền hoặc chết tiến trình: tự bỏ ra, 5 phút sau thử lại. Nick phụ tự rời trận (có người bấm) hoặc rớt mạng: bỏ ra tới hết cụm.
+
+## Tham số
+- `--mau-doi 0,5,1,3` (mặc định): mỗi nick 1 màu đội (nick đánh đỏ, phụ 1 lam, phụ 2 vàng, phụ 3 lá); `--mau-doi ""` = không đổi màu.
+- `--o-lai 5-10` (`OLAI=5-10` ở `cay_vang.sh`, mặc định; người dùng 20/12): bàn thường đứng yên ngẫu nhiên 5–10 s từ lúc vào trận rồi mới thoát; 0 = thoát ngay. Có bóng người lạ trên sàn thì ra luôn. Gặp boss thì đánh ngay.
+- `--khach PID:TÊN`: ghi tay tên khi không đọc được từ bộ nhớ.
+
+- Ở phòng chờ quá 3 s mà chưa F5: chủ phòng tự khoá mọi ô trống, chừa đúng số chỗ cho nick mình (`Nick.LAU_PHONG`, tin `khoa_o` trong log). Người lạ lọt vào trước F5: bỏ phòng, tạo phòng mới.
+
+## Xem kết quả
+- `$PY do_tui.py 20261220_020000` (từ giờ đó tới nay): từng trận, từng nick CÓ / KHÔNG rương, theo dòng chat "Bạn nhận 1 Rương Hero" trên ảnh của chính nick đó.
+- `$PY doc_vang.py PID ...`: vàng từng nick (chỉ khi không có tool đang chạy).
+
+## Đã đo
+- 3 nick: lúc boss gục rơi 4 túi đỏ = 3 Rương + 1 túi thường; 2 nick: 3 túi = 2 Rương + 1. Mỗi nick chỉ nhận được 1 Rương. 4 nick: chưa thử.
+- Nhân sâm bấm sau khi boss gục: ăn sau 0,06–0,07 s, tốc 6 → 10.
+- Thoát SAU khi trận đã bắt đầu (đứng lại > 3 s): nick ra trước làm nick còn lại được xử THẮNG, game tự đưa về phòng sau ~9 s, bấm gì lúc đó cũng lạc chỗ (từng văng ra màn chọn kênh, đó là gốc lỗi "không mở được hộp 32 / bảng TẠO PHÒNG"). Tool mở sẵn hộp thoát rồi Enter cùng lúc, lỡ gặp THẮNG thì đứng chờ. Game ghi "Trận dưới 30 giây có người bỏ: không tính thưởng".
+- Ô đồ cũ của .Marcelina trước khi xếp (20/12): Sâm ở ô góc g3, ô 8 trống. .xHL không phải xếp (Sâm ở ô 3 sẵn).

@@ -1,8 +1,9 @@
 #!/bin/bash
-# CÀY VÀNG: BLUEE + xyztt săn boss liên tục bằng não ổn định mặc định của tim_boss.py (1ceffab7). Không train, không đổi não. (người dùng 19/12/2026 17:15)
-#   chạy rời:  python3 ../do_dac/chay_roi.py ban_ghi/cay_vang.log bash ./cay_vang.sh [SỐ CỤM, mặc định 100]       Dừng êm (hết trận đang đánh): touch DUNG
+# CÀY VÀNG: nick đánh (CHU) + 1-3 nick phụ (KHACH) săn boss liên tục bằng não ổn định mặc định của tim_boss.py (1ceffab7). Không train, không đổi não. (người dùng 19/12/2026 17:15)
+#   chạy rời:  CHU=26282 KHACH="54943 34889" python3 ../do_dac/chay_roi.py ban_ghi/cay_vang.log bash ./cay_vang.sh [SỐ CỤM, mặc định 100]
+#   KHACH = PID các nick phụ, cách nhau dấu cách (tên đọc từ bộ nhớ game; PID:TÊN cũng được). OLAI = giây đứng lại ở bàn thường trước khi thoát (mặc định ngẫu nhiên 5-10, 0 = thoát ngay). Bớt / thêm nick: THEM_NICK.md       Dừng êm (hết trận đang đánh): touch DUNG
 # Mỗi cụm 10 trận boss. Cụm dừng vì gục / hụt / lỗi lặt vặt thì nghỉ 30 s rồi chạy tiếp; 3 cụm liền hỏng thì thôi. Người dùng chạm vào game hoặc thoát tay thì thôi ngay.
-cd "$(dirname "$0")" || exit 1; PY=~/SacNuocAutoClick/.venv/bin/python; CHU=${CHU:-26282}; KHACH=${KHACH:-54943}; hong=0
+cd "$(dirname "$0")" || exit 1; PY=~/SacNuocAutoClick/.venv/bin/python; CHU=${CHU:-26282}; KHACH=${KHACH:-54943}; OLAI=${OLAI:-5-10}; hong=0
 ghi() { echo "$(date +%H:%M:%S) $*"; }
 vang() { $PY doc_vang.py $CHU $KHACH 2>/dev/null | tr '\n' ' '; }
 pgrep -f "tim_boss.py --chu" > /dev/null && { ghi "đang có tim_boss.py khác chạy: thôi"; exit 1; }
@@ -10,7 +11,7 @@ rm -f DUNG
 for k in $(seq "${1:-100}"); do
   L=ban_ghi/vang_$(date +%m%d_%H%M).log; ghi "cụm $k -> $L, vàng: $(vang)"
   [ -e DUNG ] && { ghi "có file DUNG: nghỉ"; exit 0; }
-  $PY tim_boss.py --chu $CHU --khach $KHACH --so 1500 --boss 10 --dung-truot 4 >> "$L" 2>&1
+  $PY tim_boss.py --chu $CHU --khach $KHACH --o-lai "$OLAI" --so 1500 --boss 10 --dung-truot 4 >> "$L" 2>&1
   ly=$(grep "DỪNG:" "$L" | tail -1); ghi "${ly:-không có dòng DỪNG: $(tail -1 "$L" | cut -c1-200)}"
   case "$ly" in
     *"có file DUNG"*|*"người dùng"*) sleep 20; ghi "nghỉ, vàng: $(vang)"; exit 0;;

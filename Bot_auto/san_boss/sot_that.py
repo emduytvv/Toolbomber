@@ -6,7 +6,8 @@ Mỗi món sót: gần nhất 1 nick từng tới (px; pet hút chắc tay khi <
 import math, os, sys
 D = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.join(D, "..", x) for x in ("nao", "do_dac")]
 from doc import NguonPhatLai
-VANG = set(range(30, 36)) | {96}; NICK = ("MxD", "xyztt"); TAM = 105
+import do_tui
+VANG = set(range(30, 36)) | {96}; NICK = ("MxD", "xyztt"); TAM = 105          # NICK đặt lại theo từng trận: các bản ghi cùng giờ (do_tui.nhom)
 
 
 def toi(luoi, o, dich, bong=()):
@@ -20,6 +21,7 @@ def toi(luoi, o, dich, bong=()):
 
 
 def mot(f):
+    global NICK; NICK = tuple(do_tui.nhom(os.path.basename(f)[:15])) or NICK
     ng = NguonPhatLai(f, 0); tc = None; luc = {t: {} for t in NICK}; tia = set(); do = {}; dau = {}; gan = {}; cuoi = 0.0; luoi = None; n0 = 0; toc = {}; im = {t: 0.0 for t in NICK}; cu = {}; ct = None; da = set()
     while True:
         m = ng.lay()
@@ -57,5 +59,5 @@ if __name__ == "__main__":
         T.append(r); print(os.path.basename(f)[9:15], f"rơi {r['roi']}, sót {r['sot']}, {r['giay']} s, đứng im {r['im']} |", " ".join(f"{o}: gần nhất {g} px, cần {c} s ({t})" for o, g, c, t in r["ly"]))
         if gon or not r["sot"]: continue
         for q in range(13):
-            print("   " + "".join("*" if (c, q) in r["do"] else "#" if r["luoi"][q * 15 + c] != "0" else next((chr((97 if t == "MxD" else 65) + min(25, int(r["luc"][t][(c, q)] * 2))) for t in NICK if (c, q) in r["luc"][t]), "!" if (c, q) in r["tia"] else ".") for c in range(15)))
+            print("   " + "".join("*" if (c, q) in r["do"] else "#" if r["luoi"][q * 15 + c] != "0" else next((chr((97 if t == NICK[0] else 65) + min(25, int(r["luc"][t][(c, q)] * 2))) for t in NICK if (c, q) in r["luc"][t]), "!" if (c, q) in r["tia"] else ".") for c in range(15)))
     if T: n = len(T); print(f"TỔNG {n} trận: sót trung bình {sum(r['sot'] for r in T) / n:.1f} / rơi {sum(r['roi'] for r in T) / n:.0f}; trận sạch {sum(not r['sot'] for r in T)}; món sót mà chạy thẳng tới chỉ cần <= 2 s: {sum(c <= 2 for r in T for _, _, c, _ in r['ly'])} / {sum(r['sot'] for r in T)}; đã từng vào tầm < {TAM} px mà vẫn còn: {sum(g < TAM for r in T for _, g, _, _ in r['ly'])}")

@@ -5,6 +5,7 @@ sys.path[:0] = [os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", x
 from doc import NguonPhatLai                      # trước nick: nick cất module của não khỏi bảng tên
 import nick as N
 N.so_luot, N.them_luot, N.da_het = (lambda: 0), (lambda *a: 1), (lambda: False)                 # không đụng sổ lượt thật
+N.DONG_DOI = tuple(os.environ.get("NHOM", "MxD,xyztt").split(","))      # NHOM=MxD,xyztt,xHyo: thử vòng chơi của nhóm 3 nick
 N.gui = lambda **d: print("  TIN", d, file=sys.stderr)
 ng0 = NguonPhatLai(f, 0); sk = collections.Counter(); loi = []
 
@@ -14,7 +15,7 @@ class G:
     def cho(self, dk, han): return self.s
     def su_kien(self, t, **k):
         sk[t] += 1
-        if t in ("nao_loi", "boss_chet", "xong", "do_roi"): print("  SK", t, str(k)[:200], file=sys.stderr)
+        if t in ("sam_guc", "dung_mon", "nao_loi", "boss_chet", "xong", "do_roi"): print("  SK", t, str(k)[:200], file=sys.stderr)
 
 
 class Ng:      # t = cửa sổ giả ở dưới

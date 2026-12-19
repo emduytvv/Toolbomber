@@ -64,8 +64,9 @@ def in_boss(b):
 
 
 def nhan_ban(s, d, dong_doi):
-    """loại bàn theo bộ nhớ. dong_doi = tên 2 nick của mình. Chỉ kết luận "thuong" khi MỌI dấu đều sạch; còn lại "chua_ro" (ở lại)."""
-    la = [n["ten"] for n in s["nguoi"] if n["ten"] not in dong_doi]; dau = []
+    """loại bàn theo bộ nhớ. dong_doi = tên các nick của mình. Chỉ kết luận "thuong" khi MỌI dấu đều sạch; còn lại "chua_ro" (ở lại)."""
+    ngoai = [n["ten"] for n in s["nguoi"] if n["ten"] not in dong_doi and str(n.get("ma") or "").startswith("C")]      # mã C.. = nhân vật của NGƯỜI CHƠI khác lọt vào phòng (20/12 01:58: chupedan2), boss là N..
+    la = [n["ten"] for n in s["nguoi"] if n["ten"] not in dong_doi and n["ten"] not in ngoai]; dau = []
     if la: dau.append(f"có người lạ trong danh sách: {la}")
     for k in ("boss", "ncap", "seal", "vng"):
         if d["tinh"][k][:1] not in (b"\0", b""): dau.append(f"vùng {k} bật")
@@ -75,7 +76,8 @@ def nhan_ban(s, d, dong_doi):
     if any(t in chu for t in TEN_BOSS) or "mons2" in chu: dau.append("tên map / chế độ: " + chu)
     if dau: return "boss", "; ".join(dau)
     sach = not d["chu"]["nhan_map"] and not d["chu"]["ma_map"] and d["chu"]["mode"] == "FFA" and d["tinh"]["phan"][:4] == b"\0" * 4
-    if sach and sorted(n["ten"] for n in s["nguoi"]) == sorted(dong_doi): return "thuong", "chỉ 2 nick mình, chế độ FFA, nhãn map + mã map rỗng, mọi vùng boss tắt"      # chữ ký đo 19/12/2026 05:31
+    if sach and ngoai and all(t in [n["ten"] for n in s["nguoi"]] for t in dong_doi): return "thuong", f"bàn thường, có người chơi lạ lọt vào phòng: {ngoai}"      # ra, tạo phòng khác
+    if sach and sorted(n["ten"] for n in s["nguoi"]) == sorted(dong_doi): return "thuong", f"chỉ {len(dong_doi)} nick mình, chế độ FFA, nhãn map + mã map rỗng, mọi vùng boss tắt"      # chữ ký đo 19/12/2026 05:31
     return "chua_ro", f"{len(s['nguoi'])} người, {d['chu']}"
 
 

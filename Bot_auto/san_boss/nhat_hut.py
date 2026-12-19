@@ -5,14 +5,14 @@ sau 0-0,25 s; KHÔNG hút món farm. Nên không đạp từng ô: đi đường
     NhatThuong(luoi, hut=True) trong nhat_thuong.py (map thưởng) và NhatHut ở dưới (5 s sau khi boss gục) dùng chung hàm này.
     python nhat_hut.py                              # mô phỏng map thưởng + lúc boss gục: cách cũ và cách mới
 Ô = (cột, hàng). Nick né tính cả đường nick đánh sẽ đi rồi bỏ phần đó ra, nên 2 nick tự chia vùng mà không cần nói chuyện."""
-import functools, math
+import functools, itertools, math
 HUT_PX, HUT_CHAC = 120, 108          # tầm hút đo được; tầm dùng để tính (trừ hao độ trễ hút + lệch tâm ô)
 DOI_HUT = 0.7                         # s chờ món đã vào tầm hút biến mất; quá mà còn thì tính lại như món chưa nhặt
 GIU = 0.97                           # đường đang đi còn được ngần này phần điểm của đường mới thì đi tiếp
 GIAM = 0.985                         # món tới sau 1 bước bị trừ ngần này lần
 MEP = 0.0                            # px; > 0: món cách tâm ô đường đi xa hơn MEP (vẫn <= HUT_CHAC) chỉ tính là hút được khi nằm trong tầm của 2 ô LIỀN NHAU trên đường (lướt qua mép tầm thì pet chưa kịp hút)
-PET_HUT = ("PET:Pet054",)
-LECH = LECH_CHAC = (); LECH_MEP = ()
+PET_HUT = ("PET:Pet054", "PET:Pet056", "PET:Pet057")          # 056 (.Marcelina), 057 (.xHL): đo 20/12, 16 / 16 và 18 / 21 món mất khi nick còn cách > 60 px, trung vị 121-123 px, như 054
+LECH = LECH_CHAC = (); LECH_MEP = (); LECH_TUI = frozenset((a, b) for a in range(-3, 4) for b in range(-3, 4) if (a * a + b * b) * 1600 <= 100 ** 2)      # LECH_TUI: ô mà đứng giữa thì túi nằm chắc trong tầm hút
 
 
 def dat_tam(chac=None, mep=None):
@@ -128,13 +128,73 @@ class ChiaTui:
         return frozenset(ra[0]), frozenset(ra[1])
 
 
+class ChiaNhieu:
+    """CHIA TÚI ĐỎ LÚC GỤC CHO 3 NICK TRỞ LÊN: mỗi nick CHƯA có Rương được giao đúng 1 túi sao cho nhiều nick kịp nhất, rồi tổng số ô phải đi ít nhất. 2 nick vẫn dùng ChiaTui.
+    3 nick: rơi 4 túi = 3 Rương + 1 túi thường (2 trận đầu 20/12 02:00; 2 nick: 3 túi = 2 Rương + 1).
+    Mọi tiến trình cùng tính từ một bộ nhớ, không có trí nhớ về lần chia trước nên lệch nhau vài ms cũng tự khớp lại. tam = px ăn được món của từng nick: CHAC_HUT nếu mang pet hút, CHAC_CHAM nếu không (phải chạm)."""
+    TU_CHOI, CHAC_HUT, CHAC_CHAM, DU_MAT = 0.45, 100, 14, 35
+
+    def __init__(self, tam): self.tam = tuple(tam); n = len(self.tam); self.co = [0] * n; self.hong = [set() for _ in range(n)]; self.vao = {}; self.cu = set(); self.biet = set(); self.giao = [None] * n; self.kh = None
+
+    def _buoc(self, trong, m, k):
+        """{ô: số ô phải đi tới chỗ ăn được túi m} cho nick k"""
+        if self.tam[k] >= self.CHAC_HUT: q = [p for p in trong if (m[0] - p[0], m[1] - p[1]) in LECH_TUI]
+        else: q = [m] if m in trong else []
+        kc = dict.fromkeys(q, 0)
+        for p in q:
+            for n in ((p[0] + 1, p[1]), (p[0] - 1, p[1]), (p[0], p[1] + 1), (p[0], p[1] - 1)):
+                if n in trong and n not in kc: kc[n] = kc[p] + 1; q.append(n)
+        return kc
+
+    def co_ruong(self, k):
+        """chắc chắn đã có Rương: ăn 2 túi (chỉ 1 túi là túi thường), hoặc đứng trên túi mà game không cho ăn. Không suy từ số túi đếm được: túi rơi sát chân boss mất ngay nhịp đầu nên hay đếm thiếu 1"""
+        return self.co[k] > 1 or bool(self.hong[k])
+
+    def chia(self, tui, vt, now, trong, o_v, con, tat=()):
+        """tui, tat như ChiaTui.chia; vt = [(x, y) | None] theo thứ tự nick; trong = tập ô đi được -> [túi | None] của từng nick"""
+        N = range(len(vt)); kc = lambda m, k: math.hypot(m[0] * 40 + 20 - vt[k][0], m[1] * 40 + 20 - vt[k][1]) if vt[k] else 1e9
+        self.cu |= set(tat) - self.biet; moi = set(tat) - self.biet; self.biet |= moi
+        for m in self.cu - set(tui):
+            ds = [(self.co_ruong(k), kc(m, k), k) for k in N if kc(m, k) <= self.tam[k] + self.DU_MAT]
+            if ds: self.co[min(ds)[2]] += 1
+        self.cu = set(tui)
+        for m in tui:
+            for k in N:
+                if kc(m, k) > self.tam[k]: self.vao.pop((m, k), None)
+                elif now - self.vao.setdefault((m, k), now) > self.TU_CHOI: self.hong[k].add(m)
+        o = [v and (int(v[0] // 40), int(v[1] // 40)) for v in vt]; trong = frozenset(trong) | {p for p in o if p}; ban = {}; b = {}; kh = (tuple(tui), tuple(o), trong, tuple(self.co), sum(map(len, self.hong)), int(con * 4), len(self.biet))
+        if kh == self.kh: return self.giao                 # chưa ai sang ô khác, chưa túi nào mất: như nhịp trước
+        self.kh = kh
+        for m in tui:
+            for k in N:
+                if not vt[k] or m in self.hong[k]: continue
+                z = (m, self.tam[k] >= self.CHAC_HUT); ban[z] = ban.get(z) or self._buoc(trong, m, k); x = ban[z].get(o[k], 99)
+                if x < 99: b[k, m] = x
+        can = [k for k in N if vt[k] and not self.co_ruong(k)]; tui = sorted(tui); tot = None; ds = tui + [None] * len(can)
+        for p in set(itertools.permutations(ds, len(can))) if len(can) <= 4 and len(tui) <= 5 else ():
+            if any(m and (k, m) not in b for k, m in zip(can, p)): continue
+            kip = [(k, m) for k, m in zip(can, p) if m and b[k, m] / o_v <= con]; co = [(k, m) for k, m in zip(can, p) if m]
+            z = (-sum(not self.co[k] for k, _ in kip), -len(kip), -len(co), sum(b[x] for x in co), tuple(m or (99, 99) for m in p))
+            if tot is None or z < tot[0]: tot = (z, p)
+        ra = [None] * len(vt)
+        for k, m in zip(can, tot[1] if tot else ()): ra[k] = m
+        for m in tui:                                    # túi thừa (500 vàng, hoặc tính nhầm nick đã có Rương): nick rảnh gần nhất
+            if m in ra: continue
+            k = min((k for k in N if ra[k] is None and (k, m) in b and b[k, m] / o_v <= con), key=lambda k: (b[k, m], k), default=None)
+            if k is not None: ra[k] = m
+        for k in can:                                    # chưa chắc có Rương mà hết phần: túi còn lại cứ cùng chạy tới, ai thiếu thì ăn được (015234: lần lượt từng nick thử thì hết giờ). Chừa túi của nick chưa có túi nào
+            if ra[k] is None: ra[k] = min((m for m in tui if (k, m) in b and b[k, m] / o_v <= con and not any(ra[j] == m and not self.co[j] for j in N)), key=lambda m: (b[k, m], m), default=None)
+        self.giao = ra; return ra
+
+
 class DiHut:
     """giữ đường đang đi của 1 nick: cho(o, mon, buoc, ban, truoc) -> đường [ô...]; chỉ tính lại khi sang ô khác hoặc món trên đường đã mất"""
     def __init__(self, di, rong=24): self.di, self.rong = di, rong; self.kh = None; self.d = []; self.gan = {}; self.bo = set(); self.hut_tu = {}
 
     def cho(self, o, mon, buoc, now, ban=None, truoc=True, mon_ban=None, rieng=frozenset(), hen=None):
         """mon_ban: món nick kia nhặt được (None = như mon); rieng: món CỦA MÌNH, nick kia có đi ngang cũng không nhường (Rương Hero mỗi người 1 cái);
-        hen = (ô nick không đánh, túi chỉ nó lấy được): chắc chắn nó chạy tới đó, món quanh đường ấy nick đánh khỏi lo"""
+        hen = (ô nick không đánh, túi chỉ nó lấy được): chắc chắn nó chạy tới đó, món quanh đường ấy nick đánh khỏi lo; nhiều nick phụ: danh sách các cặp đó"""
+        hen = hen if isinstance(hen, list) else [hen] if hen else []
         for m in list(self.gan):
             if m not in mon: self.gan.pop(m)
         for a, b in LECH:                                # nằm trong tầm 1 s mà không mất: không hút được, bỏ
@@ -146,9 +206,9 @@ class DiHut:
             m = (o[0] + a, o[1] + b)                     # tới 4 s liền (lô 7-8: sót 9-13 món mỗi trận)
             if m in mon and now - self.hut_tu.get(m, -9.0) > DOI_HUT + 1.0: self.hut_tu[m] = now
         mon = {m: g for m, g in mon.items() if not 0 <= now - self.hut_tu.get(m, -9.0) < DOI_HUT}
-        kh = (o, ban if not truoc else None, len(mon), len(self.bo), rieng, hen and hen[1])
+        kh = (o, ban if not truoc else None, len(mon), len(self.bo), rieng, tuple(z[1] for z in hen))
         if kh != self.kh:
-            self.kh = kh; co_hen = quet(duong_qua(self.di, hen[0], hen[1], mon, int(buoc), self.rong, self.bo, False)) - {hen[1]} if hen else frozenset()
+            self.kh = kh; co_hen = frozenset().union(*(quet(duong_qua(self.di, a, b, mon, int(buoc), self.rong, self.bo, False)) - {b} for a, b in hen))
             phan = quet(duong_hut(self.di, ban, mon if mon_ban is None else mon_ban, buoc, self.rong, self.bo | co_hen)) - rieng if ban and not truoc else co_hen - rieng; bo = frozenset(self.bo)
             moi = duong_hut(self.di, o, mon, buoc, self.rong, bo | phan) or (duong_hut(self.di, o, mon, buoc, self.rong, bo) if phan else []); cu = self.d[self.d.index(o):] if o in self.d else []
             for r in (rieng - quet(moi) if rieng else ()):                               # túi của riêng mình ở xa
