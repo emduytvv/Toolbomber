@@ -1,6 +1,6 @@
 # Bot_auto · Đang ở đâu (đọc file này TRƯỚC khi làm tiếp)
 
-Cập nhật: **19/12/2026 ~09:50**. File này chỉ giữ TRẠNG THÁI HIỆN TẠI, ngắn; xong việc thì sửa lại, chuyện cũ chuyển sang [NHAT_KY.md](NHAT_KY.md).
+Cập nhật: **19/12/2026 ~10:25**. File này chỉ giữ TRẠNG THÁI HIỆN TẠI, ngắn; xong việc thì sửa lại, chuyện cũ chuyển sang [NHAT_KY.md](NHAT_KY.md).
 Luật người dùng chốt: [CHOT.md](CHOT.md) (mục 2: cứ chủ động làm tiếp, không cần xin phép; mục 8: món; mục 11: hai não).
 
 ## Tóm tắt
@@ -17,15 +17,17 @@ Luật người dùng chốt: [CHOT.md](CHOT.md) (mục 2: cứ chủ động l�
 | Nick | Việc | PID | Ghi nhớ |
 |---|---|---|---|
 | BLUEE (tên trận `MxD`) | đánh boss | 26282 | Siêu Lucy, **pet hút vàng (từ 19/12 ~10:02, không còn Thủy Long cứu)**; 8 ô: Radar, Keo, Đinh, Kim, Sâm, Bóng điều khiển, Khiên đội, Khiên |
-| xyztt | đi cùng, chỉ né | 54943 | Lucy, pet Cún Mali, không Radar; ~1.015 Khiên; Rương Hero để nguyên, không mở |
-| HLM36 (`xHyo`) | não chuyên nghiệp | 64142 | Siêu Thiên Sứ; ĐANG XẾP LẠI 8 ô: Lò xo, Khiên Plus, Khiên, Kim, Bóng điều khiển, Đinh, Phi tiêu, Sâm; bảng V: Radar, Khoan, Keo, Bẫy chuột, Bóng tàng hình… (bảng ở cuối `nao_chuyen_nghiep.md`) |
+| xyztt | đi cùng, chỉ né | 54943 | Lucy, **pet hút vàng (Pet054, từ 19/12)**, không Radar; ~1.015 Khiên; Rương Hero để nguyên, không mở |
+| HLM36 (`xHyo`) | não chuyên nghiệp | 64142 | Siêu Thiên Sứ; 8 ô (xếp 10:02): Lò xo, Khiên Plus, Khiên, Kim, Bóng điều khiển, Đinh, Phi tiêu, Sâm; bảng V: Radar, Khoan, Keo, Bẫy chuột, Bóng tàng hình… (bảng ở cuối `nao_chuyen_nghiep.md`) |
 
 ## Đang chạy: 3 agent (tiếp tục bằng SendMessage theo mã, mất thì giao agent mới đọc file này)
 | Agent | Mã | Đang làm | Xong thì |
 |---|---|---|---|
-| Săn boss | `ad13f3a853b6d0687` | Nối phần 2 nick chia món map vàng, `--cho-xem` mặc định, nhận "hết lượt Bonus" bằng chữ; rồi đánh nốt **17 trận lô 4** (đã 3: hạ 2, hoà 1), log `san_boss/ban_ghi/lo4.log` | Codex phân tích trận thua / hoà |
-| Não boss mới | `a843a28e5978d7b94` | `nao_boss_moi/`: (1) chiêu rơi ngay sau vụ nổ bật khiên sớm, (2) ca khiên dùng dở 053810, (3) **Dark Hero yếu giữa trận** (092703), (4) chạy đủ bộ kiểm. Không đụng `nao_boss/` | Đạt kiểm + lô 4 đã xong → đổi chỗ vào `nao_boss/`, commit, săn lô 5 |
-| Não chuyên nghiệp | `a3e30df975f4bbcf0` | 2 trận đầu của lô (092944, 093258): 0 dính, 3 máy chết, nhưng **nối chỉ 4 và 2 đòn, chưa dùng món tấn công** (người dùng thấy và nhắc). Đang đổi: nối bom thành đòn CÓ KẾ HOẠCH (≥ 10 đòn / trận) + dùng ngay Bóng điều khiển, Phi tiêu, Đinh + Khiên (≥ 6 món / trận) | Lô 2 trận (trần 8), Codex phân tích, sửa |
+| Săn boss | `ad13f3a853b6d0687` | Lô 4 phần sau (8 trận, pet hút vàng Pet054 cả 2 nick), chạy từ 10:06, log `san_boss/ban_ghi/lo4.log`; đo tầm hút, sửa đường nhặt. Phần đầu (pet cũ, 11 trận): Super Fighter 4 / 4, Dark Hero 5 / 7 | Review độc lập |
+| Não boss mới | `a843a28e5978d7b94` | `nao_boss_moi/`: **nối sát gốc (~0,3–0,5 s), giữ 1–2 suất, bịt lối, hết món xịt** (cuối `nao_san_boss.md`); rồi các việc dở cũ. Không đụng `nao_boss/` | Đạt kiểm + lô 4 xong → đổi chỗ vào `nao_boss/`, commit, săn lô 5, so giây hạ boss |
+| Não chuyên nghiệp | `a3e30df975f4bbcf0` | Đã xếp ô + đo bảng V (V → mũi tên → Ctrl = 0,21–0,36 s; `SO_DO.md` mục H). Lô đóng băng 4 trận: dính 0, 0, 0, 1; máy chết 2, 1, 0, 1. Đang nối Radar / Khoan qua bảng V, thêm Lò xo + Khiên Plus | Lô 2 trận → review độc lập |
+
+**Review sau mỗi lô (CHOT mục 2): người review khác người viết code, tìm lỗi liên tục.** Codex đang review lô 4 → `tai_lieu/phan_tich/20261219_boss_lo4.md`; có kết quả thì chuyển lỗi cho agent não boss mới.
 
 ## Việc tiếp theo
 **Não săn boss** (tư duy: [tai_lieu/thiet_ke/nao_san_boss.md](tai_lieu/thiet_ke/nao_san_boss.md), số đo: [bo_nho/BOSS.md](bo_nho/BOSS.md))

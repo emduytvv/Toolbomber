@@ -34,6 +34,10 @@ ngoặc), chỉ giữ TƯ DUY + LUẬT GAME, bỏ phần riêng của bot nhìn 
   chốt LỐI CHƠI hoặc việc khó lùi lại.
 - **Có thông tin gì thì ghi vào folder này, gọn và sạch**, để dùng lâu dài và sau khi compact vẫn làm tiếp được (người dùng 19/12/2026;
   cách ghi: README.md).
+- **REVIEW SAU MỖI LÔ TRẬN PHẢI CÔNG TÂM, TÌM LỖI LIÊN TỤC ĐỂ SỬA, không đánh giá cho xong** (người dùng 19/12/2026):
+  - Người review KHÔNG phải người viết code đó; tự mổ bản ghi, không lấy kết luận của agent viết code.
+  - Xem cả trận THẮNG: thắng chậm, món xịt, bom phí, nước đi thừa đều là lỗi. Mỗi lỗi: trận, giây, số đo, nguyên nhân trong code, cách sửa, đáng mấy giây / mấy lần dính.
+  - Kiểm lỗi lô trước đã hết THẬT chưa bằng số. Không có lỗi mới thì phải nói đã soi những gì. Vòng lặp: đánh → review → sửa → đánh, không dừng ở "đạt".
 - Tự làm, không nhờ người dùng việc lặt vặt (đưa nick về sảnh / phòng, chạy lại sau khi sửa); chỉ hỏi khi cần quyết lối
   chơi / rủi ro lớn (20). Chỗ chưa rõ về cách chơi: đọc ghi chú trước, rồi hỏi người dùng (8).
 

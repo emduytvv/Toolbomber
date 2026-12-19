@@ -51,3 +51,20 @@ Vậy có ~20 s miễn nước và 6 đòn nổ chủ động; Dark Hero trong v
 - Đinh là đòn tốt nhất: 13 cái, 6–7 lần nhốt. Boss dính Keo mà không bám đánh thì phí (mất ~10 s / 21,6 s).
 - Dark Hero rơi **chìa khoá (mã 99)** → nhặt thì 2 nick vào map thưởng 75 s; có giới hạn lượt mỗi ngày (có vẻ 5).
 - **Túi đỏ: nhặt càng nhiều càng tốt** (đo lô 2, 6 trận): BLUEE ~5.600 vàng mỗi túi, 7 túi = 51.210. "Mỗi người 1 cái" là của RƯƠNG, không phải túi đỏ.
+
+## Đánh boss quá chậm (người dùng 19/12/2026 ~10:15): NỐI SÁT GIỜ NỔ, thôi thả hết bom rồi chạy
+"Dùng bị xịt, hay kiểu đặt full bom rồi chạy đi, nó né dễ quá, phải nối sát nó mới không né được."
+
+**Đo (Claude, `san_boss/mo_bom.py`, 36 trận 19/12, nhiều bản code lẫn nhau):**
+- Boss đang trong vùng nổ lúc bóng hiện thì rời ra sau: trung vị **0,17 s (Super Fighter), 0,19 s (Dark Hero)**; p75 ~0,35 s; p90 0,59 / 0,73 s.
+- Bom chờ đủ ~3 s: Dark Hero 487 quả trúng 12 (2 %), Super Fighter 177 quả trúng 14 (8 %). Lô 4 (9 trận): Dark Hero 201 quả trúng 2.
+- Nối khi gốc còn < 0,5 s, boss trong vùng: 5 / 19 trúng. Nối còn 0,8–1,5 s: Dark Hero 0 / 25, Super Fighter 7 / 21 → với Dark Hero coi như vô ích.
+- Dark Hero dính nhờ: bom của CHÍNH NÓ 31, Đinh 19, bom đủ giờ của mình 11, Bóng điều khiển 5, nối 2. Khoảng cách 2 lần dính: trung vị 7,6 s, dài nhất 82 s.
+- Món xịt: 31 / 80 lần bấm Keo không thấy Keo trên sàn sau 0,3 s (5 lần vì ô đã có bẫy). Trận 095341 giây 14,9: bấm Đinh lên ô đang có Keo → từ chối, phí luôn 1 khiên.
+
+**Cách đánh mới:**
+1. Bom thường là GỐC, không phải đòn: rải gốc lệch giờ quanh boss, **luôn giữ 1–2 suất để nối**; cấm thả hết suất rồi bỏ đi.
+2. Nối khi gốc còn ~0,3–0,5 s, đúng lúc boss trong vùng; chấm bằng **giờ boss cần để ra hết vùng nổ từ chỗ nó đứng** so với giờ còn lại, không chấm bằng đoán vị trí.
+3. Ưu tiên chỗ boss khó ra: hành lang, sát tường, hai bom chéo hàng + cột bịt cả lối bước ngang.
+4. Keo trước rồi nối: boss còn ~65 px/s thì ra vùng mất lâu hơn nhiều lần. Không đặt Đinh / Keo lên ô đã có bẫy; món hụt thì đổi ô, không bấm lại chỗ cũ.
+5. Gài để boss dính bom của chính nó (nguồn dính số 1): khi nó vừa thả, bịt lối ra của nó.
