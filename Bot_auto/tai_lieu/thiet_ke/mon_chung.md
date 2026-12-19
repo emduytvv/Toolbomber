@@ -76,3 +76,10 @@ Thay cho `tinh_don.py` (boss) và `dich_pro.py` (máy). Xác suất ăn = 2 nử
 **Chưa có bằng chứng nối sát (< 0,6 s) ăn tốt:** boss 1 / 17 lượt, máy 9 / 134 lượt. Mẫu quá ít vì 2 não hầu như chưa nối sát.
 Kiểm: `kiem_noi.py` (bàn dựng tay + phát lại mọi bom thường của mình). Trên trận chưa dùng để chỉnh, bom đủ giờ: boss đoán 4,2 % thật 4,3 %; máy đoán 1,4 % thật 1,6 %. Các tham số nền lấy từ chính bộ bản ghi này.
 
+## `mon/vong.py`: VÒNG NỐI SÁT NÚT, chung 2 não (người dùng 19/12 ~12:20)
+"Boss hay né những bom đã đặt rồi, nhưng các bom sát nút thì nó không phản ứng kịp." → Cả 2 não đánh theo VÒNG: gốc → quay lại đúng lúc → kéo 1–3 quả nối → thoát.
+- **Nhắm đâu:** địch biết né vùng của GỐC nên nó đứng ở ô sạch ngay ngoài vùng đó. Quả nối phải phủ đúng các ô sạch ấy (vùng mới − vùng gốc), lúc gốc còn ~0,3–0,5 s.
+- **Phải tính trước:** chờ có gốc rồi mới tìm ô nối thì 584 cụm chỉ 1 cửa (Codex lô 6). Chọn ô nối + đường quay lại + lối thoát NGAY LÚC thả gốc.
+- **Tham số đối thủ:** boss phản ứng ~0,18 s, chạy ~320 px/s (dính Keo ~65); máy Cực khó ~0,23 s. Mình thoát được khi gốc còn ~0,3 s (tốc 10), có khiên thì sát hơn.
+- **Chưa có số hiệu quả thật với boss:** quả sống < 0,6 s mới 17 quả, nhốt 1, và chưa quả nào đặt theo vòng có tính trước. Phải đo lại sau khi làm.
+- Chủ module: agent HLM36 (`a3e30df975f4bbcf0`); não boss gọi lại, chỉ khác tham số + ngưỡng liều.
