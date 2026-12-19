@@ -6,7 +6,7 @@
     l = m.nhip(tt)                              # mỗi nhịp khi m.dang: -> Lenh(bam = món cần bấm, space, o = ô phải đứng yên, roi = vùng phải chạy ra, xong = None | "an" | "nem"... | "xit:<lý do>")
 An toàn của MÌNH (đường lui, khiên đủ không theo lịch nguy) não vẫn phải duyệt lần cuối bằng cửa của nó trước khi gửi Space: Lenh.space chỉ nghĩa là đúng lúc về phía địch."""
 from typing import NamedTuple
-from chung import BEN, MAI, TS, VEC, ban_trong, canh, kip, o_cua, p_an, ra_khoi, tam_px, trong, vung
+from chung import BEN, MAI, TS, VEC, ban_trong, canh, kip, o_cua, p_an, p_vao, ra_khoi, tam_px, trong, vung
 
 KHIEN = ("shield", "shieldplus", "tshield")                                # thứ tự mặc định: loại 3 s trước, để dành Khiên đội 5 s
 
@@ -29,7 +29,7 @@ def xet_dich(tt, v, thay, luc):
 
 
 def _xet(tt, w, thay, luc, v, theo, ra=0.0):
-    du = xet_dich(tt, v, thay, luc); D = {d.id: d for d in tt.dich}; return Xet(True, "", w, du, v, tuple(theo), ban_trong(tt, v), ra, {i: p_an(k, D[i]) for i, k in du.items()})
+    du = xet_dich(tt, v, thay, luc); D = {d.id: d for d in tt.dich}; return Xet(True, "", w, du, v, tuple(theo), ban_trong(tt, v), ra, {i: max(p_an(k, D[i]), p_vao(tt, D[i], v)) for i, k in du.items()})
 
 
 def con(tt, mon): return tt.tui.get(mon, 0)

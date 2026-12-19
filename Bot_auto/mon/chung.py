@@ -2,7 +2,7 @@
 
     tt = TinhThe(now=..., luoi=..., x=..., y=..., ...)          # não tự điền từ bộ nhớ mỗi nhịp
     vung(tt, ô, tầm, lúc) -> ({ô: giờ tia tới}, [ô bóng nổ theo])
-    p_an(kip, dich) -> xác suất ăn theo đường đo được (1 biến "dư" đúng cho cả Đinh lẫn Bóng điều khiển)
+    p_an(kip, dich) -> xác suất ăn vì không ra kịp (1 biến "dư", đúng cho cả boss lẫn máy);  p_vao(tt, dich, vùng) -> xác suất tự bước vào tia còn cháy
     kip(tt, dich, vùng, thấy_lúc) -> Kip(dinh, du, loi)          # dinh: ngay lúc tia tới nó còn trong vùng; du = giây nó còn thiếu (+) / thừa (−)
 Ô = chỉ số hàng * 15 + cột (nao/duong.py). Giờ = giây máy, cùng đồng hồ với tt.now."""
 import json, os, sys
@@ -19,9 +19,9 @@ TS = json.load(open(os.path.join(D, "thong_so_mon.json"), encoding="utf-8")); MA
 class Dich:
     """1 đối thủ. Khác nhau giữa boss / máy / người nằm HẾT ở đây, không có code riêng"""
     id: str; x: float; y: float; v: float; h: int = None               # px, px/s, hướng đang chạy (0 phải 1 trái 2 xuống 3 lên) hoặc None
-    phan_xa: float = 0.11                                              # phản xạ thuần: giây từ lúc thấy bóng tới lúc bắt đầu chạy (thong_so_mon.json doi_thu)
+    phan_xa: float = 0.15                                              # phản xạ thuần: giây từ lúc thấy bóng tới lúc bắt đầu chạy (thong_so_mon.json doi_thu)
     mien: float = 0.0                                                  # giờ máy hết khiên / bất tử (0 = không che)
-    nhot: bool = False; thu: str = ""; keo: bool = False               # thu: đang cưỡi thú -> trúng chỉ mất thú
+    nhot: bool = False; thu: str = ""; keo: bool = False; mat: int = None; loai: str = "boss"      # mat: hướng đang QUAY MẶT kể cả khi đứng; loai: khoá trong thong_so_mon.json doi_thu; thu: đang cưỡi thú -> trúng chỉ mất thú
     @property
     def o(self): return o_cua(self.x, self.y)
 
@@ -96,14 +96,33 @@ def kip(tt, d, v, thay, cam=()):
     return Kip(tot[0] > 0, tot[0], tot[1])
 
 
-def p_an(k, d):
-    """xác suất đòn ăn địch `d` theo số đo (an_theo_du); k = Kip của nó. Dùng để CHẤM; não tự đặt ngưỡng"""
-    if k.loi < 0: return TS["an_theo_du"][0][1]
-    if k.du <= -90 * 0.2 or d.o == k.loi: return 0.0                   # đang ở ngoài vùng
-    s = d.phan_xa - k.du; b = TS["an_theo_du"]                         # dư, chưa trừ phản xạ
+def noi_suy(b, s):
     if s <= b[0][0]: return b[0][1]
     for (a, x), (c, y) in zip(b, b[1:]):
         if s <= c: return x + (y - x) * (s - a) / (c - a)
+    return b[-1][1]
+
+
+def p_an(k, d):
+    """xác suất đòn ăn địch `d` vì nó KHÔNG RA KỊP; k = Kip của nó. Ngoài vùng: 0 (xem p_vao). Để CHẤM; não tự đặt ngưỡng"""
+    if d.o == k.loi: return 0.0                                        # đang ở ngoài vùng
+    return (0.97 if k.loi < 0 else noi_suy(TS["con_trong"], d.phan_xa - k.du)) * TS["an_neu_con"]
+
+
+def p_vao(tt, d, v):
+    """xác suất địch đang NGOÀI vùng lúc nổ tự bước vào tia còn cháy rồi dính (boss hay vậy, máy Cực khó thì không)"""
+    c = TS["doi_thu"][d.loai]["vao"]; o = d.o
+    if o in v: return 0.0
+    ke = [(h, j) for h, j in BEN[o] if j in v]
+    if ke: return c["mat"] if any(h == d.mat for h, _ in ke) else c["khac"]
+    thay = {o}; lop = [o]
+    for b in (1, 2, 3, 4):
+        moi = []
+        for a in lop:
+            for _, j in BEN[a]:
+                if j in v: return 0.0 if b > 4 else c["xa2_chay" if d.h is not None else "xa2_dung"] if b == 2 else c["xa3"]
+                if j not in thay and tt.luoi[j] == "0" and j not in tt.bong: thay.add(j); moi.append(j)
+        lop = moi
     return 0.0
 
 

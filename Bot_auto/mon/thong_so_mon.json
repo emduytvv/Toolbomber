@@ -12,11 +12,12 @@
   "bay": {"quen_o_hut": 4.0, "cho_len": 0.35, "keo_dai": 12.0, "keo_toc": 65, "_": "ô đã có bẫy thì game từ chối món đặt sàn (5 Keo, 1 Đinh). Keo: tốc còn 63-66 px/s tối đa 12 s; tia nước rửa mất"},
   "lo_xo": {"tre": 0.06, "bay": 0.33, "o": 2, "_": "nhảy qua đúng 1 ô vật cản, đáp ô sau nó; đang bay thì tia không chạm (3/3), ô đáp phải sạch"},
   "bat_tu": 0.96, "_bat_tu": "giây bất tử sau khi thoát nhốt",
-  "an_theo_du": [[-0.05, 0.87], [0.02, 0.72], [0.07, 0.6], [0.12, 0.45], [0.25, 0.29], [0.37, 0.12], [0.6, 0.05]],
-  "_an_theo_du": "xác suất ĂN theo dư = báo trước - giờ địch cần để chạy ra khỏi tia (CHƯA trừ phản xạ). Đo 121 lượt boss đứng trong vùng, không che (Đinh + Bóng điều khiển, 85 trận 19/12): 38 lượt dư < 0 ăn 33; 0-0,05: 9/13; 0,05-0,1: 6/10; 0,1-0,15: 5/11; 0,2-0,3: 4/13; 0,3-0,45: 2/17; > 0,45: 1/18. Máy 20 lượt đi cùng chiều, quá ít để có đường riêng",
+  "con_trong": [[0.0, 0.95], [0.05, 0.8], [0.1, 0.68], [0.15, 0.51], [0.2, 0.37], [0.25, 0.32], [0.3, 0.19], [0.4, 0.11], [0.5, 0.06], [0.7, 0.03]], "an_neu_con": 0.88,
+  "_con_trong": "xác suất địch CÒN trong tia lúc nổ theo dư = báo trước - giờ nó cần để chạy ra. ĐO 3.287 lượt (653 boss, 2.634 máy Cực khó; do_thoat.py), boss và máy đi cùng 1 đường. Thử trên trận giữ lại: Brier boss 0,161 (tinh_don tốt nhất 0,169, bảng kep của nao_pro 0,167), máy 0,134 (0,131 và 0,134: ngang). an_neu_con: còn trong tia thì dính (đòn Đinh / Bóng điều khiển: dư < 0 ăn 33/38)",
+  "lau_tu": 0.6, "ket_lau": 0.05, "_noi_lau": "nối vào gốc, nằm 0,6-2,7 s: boss 30/382 = 7,9 %, máy 61/1755 = 3,5 % (gộp mọi trận)", "_lau": "quả nằm > lau_tu giây: chỗ địch lúc thả không nói được gì nữa, chỉ còn tỉ lệ nền theo loại (trong / ngoài tia lúc thả; kiem_noi.py: boss 22/478, 18/441; máy 28/567, 15/1621). Địch tưởng hết lối mà quả còn nằm lâu: 1/28 lượt dính thật -> gần như không tin (ket_lau)",
   "doi_thu": {
-    "boss": {"phan_xa": 0.11, "_": "phản xạ THUẦN (chưa tính chạy) = chỗ đường an_theo_du cắt 50 %"},
-    "may_cuc_kho": {"phan_xa": 0.15, "_": "TẠM: rời vùng trung vị 0,23 s kể cả chạy (boss 0,17-0,19); chưa có đường riêng"},
-    "nguoi": {"phan_xa": null, "_": "CHƯA ĐO: não phải tự đưa số"}
+    "boss": {"phan_xa": 0.15, "vao": {"mat": 0.28, "khac": 0.11, "xa2_chay": 0.10, "xa2_dung": 0.01, "xa3": 0.014}, "lau": {"trong": 0.046, "ngoai": 0.041}, "noi_lau": {"trong": 0.085, "ngoai": 0.075}, "_": "Dark Hero + Super Fighter. vao = xác suất TỰ BƯỚC VÀO rồi dính trong 0,76 s tia còn, lúc nổ đang đứng ngoài (do_vao.py, 2.740 lượt, đã loại nhốt do nguồn khác ~4 %): cách 1 ô quay mặt vào tia 40/142, quay chỗ khác 61/546; cách 2 ô đang chạy 14/140, đứng 2/253; cách 3-4 7/500"},
+    "may_cuc_kho": {"phan_xa": 0.15, "vao": {"mat": 0.09, "khac": 0.083, "xa2_chay": 0.018, "xa2_dung": 0.003, "xa3": 0.001}, "lau": {"trong": 0.049, "ngoai": 0.009}, "noi_lau": {"trong": 0.085, "ngoai": 0.02}, "_": "16.015 lượt: quay mặt vào tia 9,2 % (611), quay chỗ khác 8,3 % (2.446) -> máy KHÔNG có thói quen bước vào như boss, đừng chép số của boss"},
+    "nguoi": {"phan_xa": null, "vao": {"mat": 0.0, "khac": 0.0, "xa2_chay": 0.0, "xa2_dung": 0.0, "xa3": 0.0}, "lau": {"trong": 0.0, "ngoai": 0.0}, "noi_lau": {"trong": 0.0, "ngoai": 0.0}, "_": "CHƯA ĐO: não phải tự đưa phản xạ; coi như không tự bước vào"}
   }
 }

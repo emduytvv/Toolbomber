@@ -1,6 +1,6 @@
 """VÒNG TÌM BOSS (người dùng đồng ý 19/12/2026): BLUEE tạo phòng Đại chiến, xyztt vào bằng mã phòng, vào trận, nhận bàn bằng bộ nhớ.
 
-    python tim_boss.py --chu 26282 --khach 54943 [--so 60] [--boss 1] [--giu] [--dung-khi-mo-cua-so] [--nao nao_boss_moi]
+    python tim_boss.py --chu 26282 --khach 54943 [--so 60] [--boss 1] [--giu] [--dung-khi-mo-cua-so] [--nao nao_boss_moi | --ab NAO_A,NAO_B]
 Bàn thường (CẢ 2 nick cùng thấy chữ ký bàn thường, qua 3 gói trạng thái liền) -> cả 2 thoát, tạo lại. Còn lại (boss / chưa rõ / 2 nick thấy khác nhau) -> Ở LẠI, cả 2
 chơi não né tới hết trận, ghi thô + ảnh. Dừng: đủ --so lần vào, đủ --boss trận boss, hỏng 5 lần liền, có file DUNG, Ctrl+C / SIGTERM,
 người dùng BẤM PHÍM hướng trong game (nick.py CanhPhim). Người dùng mở cửa sổ game lên xem thì KHÔNG dừng (--dung-khi-mo-cua-so: dừng như cũ).
@@ -94,7 +94,9 @@ def mot_vong(a, b, n, ar):
 
 
 def main(ar):
-    if not os.path.exists(os.path.join(D, "..", ar.nao, "vong_boss.py")): sys.exit(f"không có não {ar.nao}")
+    ab = ar.ab.split(",") if ar.ab else [ar.nao]; ar.nao = ab[0]
+    for n in ab:
+        if not os.path.exists(os.path.join(D, "..", n, "vong_boss.py")): sys.exit(f"không có não {n}")
     os.environ["NAO_BOSS"] = ar.nao; log("não boss:", ar.nao)
     if os.path.exists(DUNG): os.remove(DUNG)
     ar.nd = NguoiDung((ar.chu, ar.khach)) if ar.dung_khi_mo_cua_so else None; ar.nd_co = None; ban = ma_ban(); ban_js = ma_ban((".json",)); log("bản code", ban); lien = lien_max = guc = 0; ds_guc = []; truot = dh = 0; ar.mang = []; t_cb = 0
@@ -107,12 +109,12 @@ def main(ar):
                 hong += 1; lien = 0; log(f"HỎNG ({hong}/5): {e}"); r = {"vong": so + 1, "luc": time.strftime("%Y%m%d_%H%M%S"), "loai": "hong", "ly_do": str(e)}
                 if any(m.p.poll() is not None for m in (a, b)): ly = "tiến trình nick chết"; break
                 time.sleep(2)
-            r["ban"] = ban
+            r["ban"] = ban; r["nao"] = ar.nao
             with open(NHAT_KY, "a") as f: f.write(json.dumps(r, ensure_ascii=False) + "\n")
             if r["loai"] == "thuong": log(f"vòng {r['vong']}: thường {r['vong_ms']} ms (nhịp {r['nhip_ms']}) | {r['ms']} thoát {[x['ms'] for x in r['thoat']]}"); ar.mang.append(r.get("mang"))
             if so % 10 == 0 and r["loai"] == "thuong": log("mạng 10 vòng:", tom_mang(ar.mang))
             if sum(bool(x) and (x["ho_max"] > 0.5 or (x["tre"] or 0) > 0.3) for x in ar.mang[-6:]) >= 2 and time.time() - t_cb > 60: t_cb = time.time(); log("CẢNH BÁO MẠNG GIẬT:", tom_mang(ar.mang))
-            elif r["loai"] in ("boss", "chua_ro"):
+            if r["loai"] in ("boss", "chua_ro"):
                 if any(k.get("bo_do") for k in r["kq"]): ly = "rời trận giữa chừng mà bot không bấm (người dùng THOÁT RA tay / rớt mạng): không tính trận này"; break
                 boss += 1; log(f"BOSS {boss}/{ar.boss}: {(r.get('chu') or {}).get('ma_map')} | vòng liền không hỏng {lien}"); guc = guc + 1 if (r["kq"] or [{}])[0].get("guc") is not None else 0
                 for m in (a, b): subprocess.Popen(f"nice -n 15 {sys.executable} ../{ar.nao}/mo_don.py ban_ghi/{r['file']}_{m.ten}.jsonl.gz > ban_ghi/{r['file']}_{m.ten}.don.txt 2>&1", shell=True, cwd=D)
@@ -124,6 +126,9 @@ def main(ar):
                 if guc >= 2: ly = f"{a.ten} gục 2 trận boss liền"; break
                 if any(x["tin"] == "nao_loi" for m in (a, b) for x in m.tin) or not all(k.get("ok") for k in r["kq"]): ly = "lỗi code trong trận"; break
                 if ma_ban((".json",)) != ban_js: ly = "thông số .json của não bị đổi giữa lô"; break
+                if len(ab) > 1 and not (boss >= ar.boss and dh >= ar.dh or boss >= max(ar.tran, ar.boss)) and not ar.nd_co and not os.path.exists(DUNG):      # A/B: trận boss kế dùng não kia (não nạp lúc mở tiến trình nick nên phải mở lại)
+                    ar.nao = ab[boss % len(ab)]; a.dong(); b.dong(); os.environ["NAO_BOSS"] = ar.nao; ban = ma_ban(); ban_js = ma_ban((".json",)); T_CU[0] = None
+                    a, b = May(ar.chu, ar.ten_chu, log), May(ar.khach, ar.ten_khach, log); log("đổi não boss:", ar.nao, "bản code", ban); continue
                 if ma_ban() != ban: log("chú ý: có file .py bị sửa, lô vẫn chạy bản đã nạp từ đầu")
                 if boss >= ar.boss and dh >= ar.dh or boss >= max(ar.tran, ar.boss): ly = f"đủ {boss} trận ở lại (boss / chưa rõ), {dh} trận Dark Hero"; break
             if not ar.nd_co and ar.nd: ar.nd_co = ar.nd.co
@@ -138,5 +143,5 @@ if __name__ == "__main__":
     ap.add_argument("--chu", type=int, required=True); ap.add_argument("--khach", type=int, required=True); ap.add_argument("--ten-chu", default="MxD"); ap.add_argument("--ten-khach", default="xyztt")
     ap.add_argument("--so", type=int, default=60); ap.add_argument("--boss", type=int, default=1); ap.add_argument("--dh", type=int, default=0, help="đánh tiếp quá --boss tới khi có ít nhất ngần này trận Dark Hero"); ap.add_argument("--tran", type=int, default=0, help="trần số trận khi dùng --dh")
     ap.add_argument("--dung-guc", type=int, default=0, help="dừng khi nick đánh gục tổng cộng ngần này lần"); ap.add_argument("--dung-truot", type=int, default=0, help="dừng khi ngần này trận liền không hạ được boss")
-    ap.add_argument("--nao", default="nao_boss", help="thư mục não boss trong Bot_auto"); ap.add_argument("--giu", action="store_true", help="giữ bản ghi cả bàn thường"); ap.add_argument("--dung-khi-mo-cua-so", action="store_true", help="cửa sổ game lên trước cùng là dừng (mặc định không)"); ap.add_argument("--cho-xem", action="store_true", help="mặc định rồi, giữ cho dễ gọi")
+    ap.add_argument("--nao", default="san_boss/ban_ghi/nao_dong_bang/moi_5ba59ccd", help="thư mục não boss trong Bot_auto; mặc định = nao_boss_moi đóng băng ở commit 441dc19 (bỏ não cũ từ 19/12 12:10 vì BLUEE hay gục); lùi lại: nao_boss"); ap.add_argument("--ab", default="", help="2 thư mục não cách nhau dấu phẩy: đổi não sau mỗi trận boss để so cùng thời điểm"); ap.add_argument("--giu", action="store_true", help="giữ bản ghi cả bàn thường"); ap.add_argument("--dung-khi-mo-cua-so", action="store_true", help="cửa sổ game lên trước cùng là dừng (mặc định không)"); ap.add_argument("--cho-xem", action="store_true", help="mặc định rồi, giữ cho dễ gọi")
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(143)); main(ap.parse_args())

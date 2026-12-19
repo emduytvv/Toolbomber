@@ -17,7 +17,7 @@ class G:
         if t in ("nao_loi", "boss_chet", "xong", "do_roi"): print("  SK", t, str(k)[:200], file=sys.stderr)
 
 
-class Ng:
+class Ng:      # t = cửa sổ giả ở dưới
     mang = staticmethod(lambda: None); vung = None; phong = {"players": [{"name": ten, "deco": [os.environ.get("PET", "PET:Pet054@3")]}]}; trung = staticmethod(N.NguonMauBoss.trung)
     def cho(self, t):
         while True:
@@ -27,7 +27,7 @@ class Ng:
                 s = dict(ng0.s); s["tui"] = s.get("tui") or {}; G.s = s; g.kieu_bong = ng0.kieu_bong; return s
 
 
-g = G(); n = N.Nick.__new__(N.Nick); n.ten = ten; n.g = g; n.ng = Ng(); n.dk = N.DieuKhien(); n.q = queue.Queue(); G.s = n.ng.cho(0); tm = tempfile.mkdtemp(); t0 = time.time(); kq = n.choi(anh=tm)
+g = G(); n = N.Nick.__new__(N.Nick); n.ten = ten; n.t = type("Tab", (), {"chup": lambda s: None})(); n.g = g; n.ng = Ng(); n.dk = N.DieuKhien(); n.q = queue.Queue(); G.s = n.ng.cho(0); tm = tempfile.mkdtemp(); t0 = time.time(); kq = n.choi(anh=tm)
 print(kq, file=sys.stderr); print("sự kiện:", dict(sk), "| cờ NHANH còn:", os.path.exists(tm + "/NHANH"), f"| {time.time() - t0:.0f} s", file=sys.stderr)
 # map thưởng: khung hình giả từ du_lieu/bonusdark01.json
 import json

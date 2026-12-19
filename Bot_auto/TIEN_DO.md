@@ -1,6 +1,6 @@
 # Bot_auto · Đang ở đâu (đọc file này TRƯỚC khi làm tiếp)
 
-Cập nhật: **19/12/2026 ~11:50**. File này chỉ giữ TRẠNG THÁI HIỆN TẠI, ngắn; xong việc thì sửa lại, chuyện cũ chuyển sang [NHAT_KY.md](NHAT_KY.md).
+Cập nhật: **19/12/2026 ~12:15**. File này chỉ giữ TRẠNG THÁI HIỆN TẠI, ngắn; xong việc thì sửa lại, chuyện cũ chuyển sang [NHAT_KY.md](NHAT_KY.md).
 Luật người dùng chốt: [CHOT.md](CHOT.md) (mục 2: cứ chủ động làm tiếp, không cần xin phép; mục 8: món; mục 11: hai não).
 
 ## Tóm tắt
@@ -23,9 +23,9 @@ Luật người dùng chốt: [CHOT.md](CHOT.md) (mục 2: cứ chủ động l�
 ## Đang chạy: 3 agent (tiếp tục bằng SendMessage theo mã, mất thì giao agent mới đọc file này)
 | Agent | Mã | Đang làm | Xong thì |
 |---|---|---|---|
-| Săn boss | `ad13f3a853b6d0687` | Lô 6 xong (số: `bo_nho/BOSS.md` LÔ 6): não mới đỡ bỏ trống sân (47 → 13 %), ít dính, nhưng **Dark Hero chưa nhanh hơn** → CHƯA thay `nao_boss/`. Đang đánh **20 trận A/B xen kẽ** não cũ / não mới đóng băng (commit `441dc19`), log `lo7_ab.log`; song song viết `mon/` (chung 2 não) | Đủ mẫu thì chốt bản nào |
-| Não boss mới | `a843a28e5978d7b94` | Mổ quãng trống ~50 s của Dark Hero, nghĩ cách TẠO cơ hội (dồn 2 cụm rồi nối / Đinh, chia đồ cả trận), sửa kẹt ranh ô (112007 giây 82,6). Codex review độc lập lô 6 → `tai_lieu/phan_tich/20261219_boss_lo6.md` | Đối chiếu 2 bên rồi viết bản sau |
-| Não chuyên nghiệp | `a3e30df975f4bbcf0` | **Bản tốt nhất: `9dde2c68` = commit `c1e5321`** (lô 111312, 111626: nối trúng 13 / 22, dính 0, hoà 1, thắng 1). Đang đổi farm sang "độ muốn farm" trượt mượt (cuối `nao_chuyen_nghiep.md`); lặp lô 2 trận → mổ → sửa, không trần | Review độc lập sau 2 lô nữa |
+| Săn boss | `ad13f3a853b6d0687` | **Lô 7 A/B xong** (10 trận mỗi não): não mới `5ba59ccd` Super Fighter nhanh hơn rõ (8–16 s so với 14–125 s), ít dính hơn (1 so với 6), Dark Hero chưa kết luận → **não mới là mặc định** (bản đóng băng `san_boss/ban_ghi/nao_dong_bang/moi_5ba59ccd`, chép từ commit `441dc19`). Đang săn nền: lô 8 + 3 cụm 10 trận (`san_cum.sh`, log `lo8.log`, `san_cum.log`). `mon/` phần 1 (món) + 2 (nối bom) xong, chưa nối vào não | Viết phần 3 chống bịt lối; có bản mới hơn thì dừng (tạo `DUNG`) rồi chạy lại với `--nao` |
+| Não boss mới | `a843a28e5978d7b94` | Bản kế trong `nao_boss_moi/`: chạm cuối, KHÔNG XỊT ĐINH, Phi tiêu + Lò xo, đặt gốc đón đầu (cuối `nao_san_boss.md`) | Đạt kiểm → đóng băng, thay vào vòng săn, review độc lập |
+| Não chuyên nghiệp | `a3e30df975f4bbcf0` | Bản tốt nhất `9dde2c68` = commit `c1e5321`. Đang đổi bộ đồ (bỏ Khiên Plus, Kim sang V), farm ước lượng theo trận, mổ 2 lần dính trận 114418 | Lô 2 trận lặp lại; review độc lập |
 
 **Review sau mỗi lô (CHOT mục 2): người review khác người viết code, tìm lỗi liên tục.** Lô 4 boss: xong, lỗi xếp theo giây ở cuối `nao_san_boss.md`, đã giao agent não boss mới.
 
@@ -58,3 +58,4 @@ Luật người dùng chốt: [CHOT.md](CHOT.md) (mục 2: cứ chủ động l�
 - **Lỗi đã biết trong `nao/` (bản khoá, chưa sửa, không gấp):** `nguy.py:92` + `cua.py:26` để quả ĐÃ nổ kéo nổ quả mới thả sau nó → báo nhầm "nổ ngay" (26 trận: 66 quả, 0 nổ thật).
   Sửa đúng = tính riêng bóng đã nổ và bóng đang nằm như `_lich` trong `nao_boss_moi/cua_boss.py`; thêm 1 điều kiện ở dòng 92 KHÔNG đủ (còn 6 / 14 ca). Dùng chung với `nao_pro/cua_pro.py:86`.
 - Sau lô 6: áp `sua_sau.py` (chỉ sửa bàn thử `kiem_boss.py`) ở scratchpad `nao_choi/ban_sau/`; hỏi agent não boss nếu mất file.
+- **Bot đang đánh mà bảng V bị mở thì nhân vật đứng im** (115418: 8 s rồi chết). Bot săn boss đã tự đóng bảng; não chuyên nghiệp chưa có.

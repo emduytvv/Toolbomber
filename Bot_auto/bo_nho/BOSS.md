@@ -181,6 +181,23 @@ Trận 100102 không tính: 2 nick rời trận ở giây 35–37 mà bot không
   Não cũ cũng có: 104054 giây 58,2, 2,8 s.
 - 5 s nhặt sau khi boss gục sót trung bình 10 món (lô 5: 4,4): `nhat_hut.py` đổi qua lại giữa 2 đường ngang điểm (111817 mất ~1 s). Đã sửa sau lô, mới mô phỏng (2,6 → 0,7 món).
 
+## LÔ 7 A/B (11:39–12:09, xen kẽ từng trận não cũ `0f53171b` / não mới `5ba59ccd`, pet + đường nhặt như nhau), bảng: `san_boss/bang_ab.py 20261219_113800 20261219_120900`
+| 10 trận mỗi bên | Não cũ | Não mới |
+|---|---|---|
+| BLUEE gục / dính (xyztt dính) | 2 / 6 (2) | 0 / 1 (0) |
+| Dark Hero: giây HẠ | 3 / 4: 71,5 86,6 103,0, hoà 1 | 5 / 5: 51,5 64,5 67,6 85,9 107,4 |
+| Super Fighter: giây HẠ | 6 / 6: 14,0 14,2 23,6 40,2 69,3 125,2 | 5 / 5: 8,4 8,8 9,5 11,5 15,5 |
+| Giây tới lần nhốt thứ 3 (trung vị) DH / SF | 22,0 / 30,1 | 30,1 / 8,2 |
+| Lúc boss đánh được: bom BLUEE phủ nó / sân không có bom BLUEE | 10 % / 33 % | 10 % / 12 % |
+| Đinh bấm / lên / nổ ngay / nhốt | 20 / 19 / 15 / 10 | 19 / 19 / 15 / 13 |
+| Bóng điều khiển nổ / nhốt | 18 / 1 | 18 / 7 |
+| Keo lên / boss dính | 27 / 4 | 17 / 8 |
+- Super Fighter: não mới nhanh hơn (hoán vị 2 phía p = 0,017, riêng lô 7). Dark Hero: chưa kết luận (lô 7 p = 0,19; gộp lô 5–7 p = 0,75).
+- An toàn, gộp lô 5 + 6 + 7 (20 trận mỗi bên): gục 3 so với 0, dính 10 so với 2. **1 trong 3 lần gục của não cũ (115418) không phải do não:** bảng V bị mở bằng tay ở giây 57,8 nên BLUEE đứng im
+  8 s rồi chết. Bỏ trận đó: gục 2 / 19 so với 0 / 20 (p = 0,23, chưa chắc về mặt thống kê), dính 8 so với 2.
+- **Mang mà KHÔNG BAO GIỜ dùng (cả 2 não, 40 / 40 trận): Phi tiêu 3, Lò xo 3, Bóng tàng hình 3.** Kim thừa ở phần lớn trận.
+- Vàng 20 trận: BLUEE +210.180, xyztt +93.390.
+
 ## Chìa khoá + MAP THƯỞNG (hạ Dark Hero)
 - Lúc gục, **chìa khoá mã 99** rơi đúng ô boss, người đứng sát nhặt ngay. Có người nhặt thì sau bảng kết quả CẢ 2 nick vào **`BonusDark01`** (chế độ `BOSS`).
 - 19 × 19 ô, 75 giây, không bóng không boss, 288 món nằm sẵn: 31 × 50, 32 × 185, 30 (xu đồng) × 13, 33 × 8, 34 × 16, 35 × 8, **96 (rương xanh) × 8** ở giữa.

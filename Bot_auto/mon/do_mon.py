@@ -71,7 +71,7 @@ def nap(f):
         if m > 5 and s["gio"] < m - 3: break
         m = max(m, s["gio"]); xa = {b[0] for b in s["bong"] if s["tho_bong"].get(str(b[0]), "")[0xb8:0xba] not in ("", "00")}
         co = {n["id"]: s["tho_nguoi"].get(str(i), "") for i, n in enumerate(s["nguoi"])}; bat = lambda h, o: h[2 * o:2 * o + 2] not in ("", "00")
-        L.append(dict(t=s["t"], gio=s["gio"], luoi=luoi, ng=s["nguoi"], bong={b[0]: (b[1], b[2]) for b in s["bong"]}, xa=xa, tia=gom(s["tia"]), bay=bay_cua(s), tui=s.get("tui") or {}, pw={b[0]: b[5] for b in s["bong"]}, xong=s.get("xong"),
+        L.append(dict(t=s["t"], gio=s["gio"], luoi=luoi, ng=s["nguoi"], bong={b[0]: (b[1], b[2]) for b in s["bong"]}, xa=xa, tia=gom(s["tia"]), bay=bay_cua(s), tui=s.get("tui") or {}, pw={b[0]: b[5] for b in s["bong"]}, kieu={b[0]: b[6] for b in s["bong"]}, xong=s.get("xong"),
                       keo={i for i, h in co.items() if bat(h, 0xd4)}, chuot={i for i, h in co.items() if bat(h, 0xd3)}))
     return L, ev
 

@@ -24,7 +24,7 @@ def luoi(*dat):
 
 
 def tt_(c=5, r=5, dx=0, dy=0, **k): d = dict(now=100.0, luoi=RONG, x=c * 40 + 20 + dx, y=r * 40 + 20 + dy, v=200.0, suc=3, tui={"pin": 2, "shield": 2, "remote": 2, "dart": 2, "glue": 2, "trap": 1, "spring": 2}); d.update(k); return TinhThe(**d)
-def boss(c, r, dx=0, dy=0, **k): d = dict(id="b", x=c * 40 + 20 + dx, y=r * 40 + 20 + dy, v=265.0, phan_xa=0.11); d.update(k); return Dich(**d)
+def boss(c, r, dx=0, dy=0, **k): d = dict(id="b", x=c * 40 + 20 + dx, y=r * 40 + 20 + dy, v=265.0, phan_xa=0.15); d.update(k); return Dich(**d)
 
 
 class Game:
@@ -103,7 +103,7 @@ def ban_tay():
     xem("đang đếm ngược thì món nào cũng không", not any([Dinh().xet(tt_(vao_game=False)).duoc, BongDieuKhien().xet(tt_(vao_game=False)).duoc, Bay().xet("glue", tt_(vao_game=False))[0]]))
     od = ["spring", "shieldplus", "shield", "needle", "dart", "remote", "pin", "", "", "", "", "drill", "", "glue", "", "trap"]; xem("đường bấm: ô số / Ctrl / bảng V / không mang", [cach_bam("pin", od), cach_bam("glue", od, "glue"), cach_bam("drill", od), cach_bam("can", od)] == [("so", 7), ("ctrl",), ("bang", [TRAI, TRAI, LEN, LEN]), None] and giay_bam(cach_bam("trap", od)) < 0.36, cach_bam("drill", od))
     p = [round(BongDieuKhien().xet(tt_(suc=3, het_khien=k, dich=[boss(6, 5, v=v)])).p["b"], 2) for k, v in ((0.0, 265), (0.0, 65), (102.0, 265))]; xem("Bóng ĐK: điểm tăng khi địch dính Keo, và khi mình có khiên đứng kích liền", p[0] < 0.15 < p[1] and p[2] > 0.45, p)
-    p = [Dinh().xet(tt_(het_khien=102.0, dich=[boss(6, 5, phan_xa=x)])).p["b"] for x in (0.11, 0.23)]; xem("Đinh: điểm cao với cả boss lẫn máy, chỉ đổi tham số", min(p) > 0.6, p)
+    p = [Dinh().xet(tt_(het_khien=102.0, dich=[boss(6, 5, phan_xa=x)])).p["b"] for x in (0.15, 0.23)]; xem("Đinh: điểm cao với cả boss lẫn máy, chỉ đổi tham số", min(p) > 0.6, p)
 
 
 def ban_ghi(fs, phan_xa):
@@ -150,6 +150,6 @@ def bay_that(fs):
 
 
 if __name__ == "__main__":
-    if "--ban-ghi" in sys.argv: ban_ghi([a for a in sys.argv if a.endswith(".gz")], float(sys.argv[sys.argv.index("--phan-xa") + 1]) if "--phan-xa" in sys.argv else 0.11)
+    if "--ban-ghi" in sys.argv: ban_ghi([a for a in sys.argv if a.endswith(".gz")], float(sys.argv[sys.argv.index("--phan-xa") + 1]) if "--phan-xa" in sys.argv else 0.15)
     elif "--bay" in sys.argv: bay_that([a for a in sys.argv if a.endswith(".gz")])
     else: ban_tay(); print(f"{'HỎNG ' + str(len(HONG)) if HONG else 'TẤT CẢ ĐÚNG'}"); sys.exit(bool(HONG))

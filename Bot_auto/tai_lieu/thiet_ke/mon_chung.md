@@ -56,3 +56,23 @@ Thứ tự: món → nối bom + giờ thoát → chống bịt lối → thư�
 **Đã thử, bỏ:** luật "0,07 s nữa còn trong ô mới mở Đinh" (bắt 3 / 33 ca rời ô, chặn oan 16 / 104 đòn tốt); "không đặt Keo lên ô đang có tia" (vẫn sống bình thường, 15 cái).
 
 **Chưa chắc:** Phi tiêu (2 điểm đo), Vỏ chuối (chưa có mẫu), Bẫy chuột (2 cái), Lò xo với ô đáp bị chặn; phản xạ của người; phản xạ thuần của máy (0,15 là tạm).
+
+## Phần 2: nối bom + địch kịp thoát, `mon/noi_bom.py` (19/12/2026 ~12:10), chưa nối vào não nào
+Thay cho `tinh_don.py` (boss) và `dich_pro.py` (máy). Xác suất ăn = 2 nửa, đối thủ chỉ khác THAM SỐ (`thong_so_mon.json` → `doi_thu`):
+
+1. **Đang trong tia mà không ra kịp** (`p_an`): 1 đường theo dư = báo trước − giờ chạy ra. Đo 3.287 lượt (`do_thoat.py`), **boss và máy chung 1 đường**. Chấm trên trận giữ lại (Brier, thấp là tốt; 2 mô hình cũ
+   đã cho chọn độ lệch có lợi nhất cho chúng): boss 0,161 so với `tinh_don` 0,169 và bảng `kep` 0,167; máy 0,134 so với 0,131 và 0,134 (ngang nhau).
+2. **Đang ngoài tia mà tự bước vào tia còn cháy 0,76 s** (`p_vao`, `do_vao.py`, 18.755 lượt, đã loại nhốt do nguồn khác): **thói quen riêng của boss, không chép sang máy.**
+
+| Lúc nổ địch đứng | Boss | Máy Cực khó |
+|---|---|---|
+| cách 1 ô, quay mặt vào tia | 28 % (142 lượt) | 9 % (611) |
+| cách 1 ô, quay chỗ khác | 11 % (546) | 8 % (2.446) |
+| cách 2 ô, đang chạy / đứng | 10 % / 1 % | 1,8 % / 0,3 % |
+| cách 3–4 ô | 1,4 % | 0,1 % |
+
+**Quả nằm > 0,6 s thì chỗ địch lúc thả không còn nói được gì**, chỉ còn tỉ lệ nền: nối 0,6–2,7 s boss 7,9 %, máy 3,5 %; đủ 3 s boss ~4 %, máy ~1,6 %.
+**Bỏ kiểu "bịt lối" của 2 bản cũ:** 28 lượt tưởng địch hết lối, dính thật 1.
+**Chưa có bằng chứng nối sát (< 0,6 s) ăn tốt:** boss 1 / 17 lượt, máy 9 / 134 lượt. Mẫu quá ít vì 2 não hầu như chưa nối sát.
+Kiểm: `kiem_noi.py` (bàn dựng tay + phát lại mọi bom thường của mình). Trên trận chưa dùng để chỉnh, bom đủ giờ: boss đoán 4,2 % thật 4,3 %; máy đoán 1,4 % thật 1,6 %. Các tham số nền lấy từ chính bộ bản ghi này.
+
