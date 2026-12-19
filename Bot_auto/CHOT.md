@@ -129,6 +129,7 @@ ngoặc), chỉ giữ TƯ DUY + LUẬT GAME, bỏ phần riêng của bot nhìn 
   - **Bỏ món vô dụng:** Bình oxy (pet cứu hay không là tính ngay lúc bị nhốt, nằm lâu thêm không ích gì), Thuốc (thuật toán phải không bao giờ nhặt trúng đồ xấu).
   - **Bẫy chuột: phải có 2 THÙNG ĐỐI DIỆN NHAU mới đặt được** (người dùng; Claude còn phải đo lại điều kiện đúng).
   - **Lò xo:** (1) thoát khi bị bịt hết lối, (2) đặt bom rồi nhảy qua chính quả đó để đổi bên.
+  - **Khiên đội (khiên đỏ có cánh, 5 s) PHẢI DÙNG** (người dùng 19/12 ~11:50 thấy bot bỏ quên: code thiếu món này). Claude đổi: ô 8 = Khiên đội, Sâm sang bảng V.
   - **Khiên (Plus + thường): không chia cứng.** Dùng khi HẾT ĐƯỜNG hoặc khi CHỦ ĐỘNG lao vào dame.
 
 ## 9. Thiết kế não: NGƯỜI DÙNG DUYỆT (18/12/2026 tối)
