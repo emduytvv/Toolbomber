@@ -3,8 +3,9 @@
 Cập nhật: **19/12/2026 ~13:30**. File này chỉ giữ TRẠNG THÁI HIỆN TẠI, ngắn; xong việc thì sửa lại, chuyện cũ chuyển sang [NHAT_KY.md](NHAT_KY.md).
 Luật người dùng chốt: [CHOT.md](CHOT.md) (mục 2: cứ chủ động làm tiếp, không cần xin phép; mục 8: món; mục 11: hai não).
 
-## KHÔNG ĐÁNH TRẬN MỚI (người dùng 14:48, 19/12): chỉ sửa nốt lỗi offline, rồi CHỜ báo cáo video
-- Áp cho cả 3 nick. `san_boss/DUNG` đã tạo. Được đánh lại khi người dùng duyệt xong phần học từ video (hoặc nói đánh).
+## ĐÁNH TRẬN CHỈ ĐỂ SỬA NỐT VIỆC DỞ (người dùng 14:50, 19/12), rồi chờ báo cáo video
+- Không săn nền dài, không đánh tràn lan. HLM36: lô 2 trận → mổ → sửa tới hết danh sách dở. Boss: chỉ đánh khi có bản não mới đạt kiểm, tối đa 10 trận (đang có file `san_boss/DUNG`, xoá khi đánh).
+- Xong danh sách dở thì dừng, chờ tổng hợp video → người dùng duyệt option.
 
 ## CODEX CÓ LẠI (14:44, 19/12): đang chạy 2 việc, không cần Claude trông
 - **Video pro:** `tai_lieu/video_pro2/codex_cap.sh` (19 cặp, xong cặp 1), log `scratchpad/codex_video.log`, báo cáo `tai_lieu/phan_tich/video/tran_XX_YY.md`. Hết usage thì tự dừng; người dùng báo đổi tài khoản thì chạy lại cùng
