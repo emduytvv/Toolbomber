@@ -3,6 +3,8 @@
 Lịch sử theo mốc, số liệu và sự cố cũ. **Trạng thái hiện tại xem [TIEN_DO.md](TIEN_DO.md)**; file này chỉ tra khi cần. Mốc mới thêm vào mục đầu.
 
 ## Mốc mới (mới nhất ở trên)
+- **19/12 09:07–09:21** Săn boss lô 3 (bản `0f53171b189a`): **hạ 9 / 10** (Super Fighter 8 / 8, Dark Hero 1 / 2; thua 1 do mạng giật). Vàng BLUEE +242.512, xyztt +51.640
+  trong 834 s (~1,05 triệu / giờ cho BLUEE). 191 vòng tìm liền không hỏng. Hết lượt map thưởng thì vào vẫn mất 85 s mà 0 vàng.
 - **19/12 08:22–08:30** Săn boss lô 2 (bản `dfe8a264bda5`): **hạ 5 / 5**, BLUEE nhốt 1 (pet cứu), xyztt 0. Vàng BLUEE +188.117, xyztt +42.290. 110 vòng tìm liền không hỏng.
   9 / 20 lần boss bị nhốt là do bóng / chiêu của chính nó. Hết 5 lượt map thưởng trong ngày.
 - **19/12 07:02–07:53** Não chuyên nghiệp bước 1 (`nao_pro/`, HLM36, Thuyền Chiến 15, 4 máy Cực khó): 8 trận, sửa code giữa các lô 2 trận. Mình dính 1, 1, 1, 0, 0, 0, 1, 0;

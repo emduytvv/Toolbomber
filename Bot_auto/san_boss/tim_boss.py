@@ -87,7 +87,7 @@ def mot_vong(a, b, n, ar):
 
 def main(ar):
     if os.path.exists(DUNG): os.remove(DUNG)
-    ar.nd = NguoiDung((ar.chu, ar.khach)); ban = ma_ban(); ban_js = ma_ban((".json",)); log("bản code", ban); lien = lien_max = guc = 0
+    ar.nd = NguoiDung((ar.chu, ar.khach)); ban = ma_ban(); ban_js = ma_ban((".json",)); log("bản code", ban); lien = lien_max = guc = guc_dau = 0
     a, b = May(ar.chu, ar.ten_chu, log), May(ar.khach, ar.ten_khach, log); so = boss = hong = 0; ly = "đủ số lần vào"
     try:
         while so < ar.so:
@@ -103,6 +103,8 @@ def main(ar):
             elif r["loai"] in ("boss", "chua_ro"):
                 boss += 1; log(f"BOSS {boss}/{ar.boss}: {(r.get('chu') or {}).get('ma_map')} | vòng liền không hỏng {lien}"); guc = guc + 1 if (r["kq"] or [{}])[0].get("guc") is not None else 0
                 for m in (a, b): subprocess.Popen(f"nice -n 15 {sys.executable} ../nao_boss/mo_don.py ban_ghi/{r['file']}_{m.ten}.jsonl.gz > ban_ghi/{r['file']}_{m.ten}.don.txt 2>&1", shell=True, cwd=D)
+                guc_dau += guc > 0 and boss <= 5
+                if guc_dau >= 2 and boss <= 5: ly = f"{a.ten} gục 2 trận trong 5 trận đầu"; break
                 if guc >= 2: ly = f"{a.ten} gục 2 trận boss liền"; break
                 if any(x["tin"] == "nao_loi" for x in r["tin"]) or not all(k.get("ok") for k in r["kq"]): ly = "lỗi code trong trận"; break
                 if ma_ban((".json",)) != ban_js: ly = "thông số .json của não bị đổi giữa lô"; break

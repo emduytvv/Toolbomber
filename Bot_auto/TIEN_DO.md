@@ -9,7 +9,7 @@ Luật người dùng chốt: [CHOT.md](CHOT.md). Mục 2 có quyền chủ đ�
 | Đọc bộ nhớ | `bo_nho/` | XONG, chỉ đọc |
 | Não né + farm | `nao/` | XONG, **BẢN KHOÁ** (10 trận 0 dính, commit `1ed8d52`); 19/12 sửa 1 dòng `nguy.py` (thùng bị 2 quả với tới), chưa đánh lại chuỗi |
 | Tìm boss 2 nick | `san_boss/` | XONG: ~1,7 s / vòng, 54 vòng liền không hỏng; gặp boss ~12 % số lần vào; có nhặt map thưởng (`nhat_thuong.py`) |
-| Não săn boss | `nao_boss/` | **Lô 2 hạ 5 / 5**, không ai gục (tổng 11 trận: hạ 9, hoà 2). Đang chỉnh 3 điểm trước lô 3 |
+| Não săn boss | `nao_boss/` | **CHẠY TỐT**, bản `0f53171b189a`. Lô 2 + 3: hạ 14 / 15 (Super Fighter 11 / 11, Dark Hero 3 / 4), BLUEE ~1 triệu vàng / giờ. Bản mới viết ở `nao_boss_moi/` |
 | Não chuyên nghiệp | `nao_pro/` | BƯỚC 1 (múa bom + nối sát nút): 8 trận, nhốt máy nhiều nhưng còn dính 4; đang sửa theo Codex, kế tiếp lô 4 trận |
 
 ## Nick (PID đổi khi mở lại game)
@@ -21,9 +21,8 @@ Luật người dùng chốt: [CHOT.md](CHOT.md). Mục 2 có quyền chủ đ�
 
 ## Việc tiếp theo
 **Não săn boss** (tư duy: [tai_lieu/thiet_ke/nao_san_boss.md](tai_lieu/thiet_ke/nao_san_boss.md), số đo: [bo_nho/BOSS.md](bo_nho/BOSS.md))
-1. Lô 2 (bản `dfe8a264bda5`): 3 Super Fighter + 2 Dark Hero, hạ hết; BLUEE nhốt 1, xyztt 0; vàng +188.117 / +42.290.
-2. **Đang săn lô 3 = 10 trận** bằng bản `0f53171b189a` (nhặt mọi túi đỏ, bám boss dính Keo; đánh gắt hơn). BLUEE gục 2 trận trong 5 trận đầu thì quay về bản lô 2
-   (`git checkout 24c96f2 -- Bot_auto/nao_boss`). Còn biết: đi vào ngõ cụt sát boss, boss thả bóng gây nổ dây chuyền.
+1. **Đang săn lô 4 = 20 trận** bằng bản `0f53171b189a` (lấy lại bản này: `git checkout 210048c -- Bot_auto/nao_boss`). Trận thua duy nhất của lô 3 là do mạng giật.
+2. Bản mới (`nao_boss_moi/`, không sửa `nao_boss/` khi đang săn): chịu mạng giật, mạnh hơn sau khi hết Sâm, tránh ngõ cụt sát boss.
 3. Ổn rồi mới cho xyztt đánh cùng.
 
 **Não chuyên nghiệp** (tư duy v1 + mọi ý người dùng: [tai_lieu/thiet_ke/nao_chuyen_nghiep.md](tai_lieu/thiet_ke/nao_chuyen_nghiep.md))

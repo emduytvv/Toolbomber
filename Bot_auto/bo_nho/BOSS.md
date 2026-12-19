@@ -59,14 +59,36 @@ máu; đếm số lần nhốt ở 0x7bb550 theo id. Bóng máy xyztt nhìn từ
 - **Keo:** 5 đoạn, boss chậm 64–68 px/s trong 1,3 / 5,1 / 11,9 / 4,9 / 12,0 s; hết khi nó bị nhốt, không thì đủ ~12 s. Thời gian có bóng BLUEE phủ tới lúc đó: 1,2 / 2,2 / 6,3 / 0,9 / 0 s.
 - **Chiêu nổ sớm** 3 / 5 quả (1,22 / 2,68 / 2,83 s) vì tia khác chạm.
 
-## Túi đỏ = tiền: nhặt CÀNG NHIỀU CÀNG TỐT (đối chiếu 6 trận thắng)
-Số túi mã 35 BLUEE nhặt → vàng bảng kết quả: 1 → 17.387, 2 → 19.372, 2–3 → 27.855, 4 → 35.320, 4 → 34.650, **7 → 51.210**: mỗi túi ~5.600 vàng (tương quan 0,98). xyztt chỉ ~1.000 mỗi túi (tương quan 0,69), chưa rõ vì sao thấp hơn. Giới hạn 1 cái / người là của RƯƠNG HERO, không phải của
-túi đỏ. Kể cả túi rơi lúc boss bị nhốt cũng đáng nhặt. (Tương quan, chưa tách riêng xu / túi khác.)
+## Túi đỏ (mã 35) → vàng, 16 trận thắng (06:46 + lô 1, 2, 3)
+- Vàng BLUEE ≈ **4.400 × số túi đỏ + 12.800** (tương quan 0,73): 7 túi 51.210, 6 túi 44.122, 4 túi 26.910–35.320, 2 túi 19.372–20.877. Ngoại lệ lớn: 1 túi mà được 33.997 (091449,
+  chưa rõ). Vậy nhặt nhiều túi có lợi, nhưng **không phải mỗi túi một giá cố định** (sửa lại con số 5.600 ghi sau lô 2, lúc đó mới 6 trận).
+- Giới hạn 1 cái / người là của RƯƠNG HERO, không phải túi đỏ. xyztt được ít hơn nhiều (2.110–7.460 mỗi trận), chưa rõ vì sao.
+
+## LÔ 3 (09:07–09:20, não `0f53171b189a`, 10 trận): hạ 9 / 10
+| Bản ghi `20261219_…` | Boss | Hạ giây | Boss nhốt (giây) | BLUEE / xyztt nhốt | Túi đỏ BLUEE / xyztt | Vàng BLUEE / xyztt |
+|---|---|---|---|---|---|---|
+| 090704 | SF 02 | 22,0 | 14,8 18,2 21,5 | 0 / 0 | 6 / 3 | 44.122 / 5.410 |
+| 090801 | SF 02 | 20,4 | 1,5 14,3 17,9 | 0 / 0 | 4 / 4 | 26.910 / 7.460 |
+| 090906 | SF 01 | 15,3 | 6,5 9,9 13,5 | 0 / 0 | 5 / 3 | ~27.380 / ? |
+| 090955 | SF 04 | 22,8 | 15,3 18,6 22,0 | 0 / 0 | 3 / 1 | 16.412 / 5.420 |
+| 091044 | SF 03 | **170,9** | 2,7 165,8 169,3 | 0 / 0 | 2 / 1 | 20.877 / 5.420 |
+| 091358 | SF 01 | 18,8 | 11,3 14,8 18,3 | 1 / 1 (chiêu) | 3 / 5 | 19.637 / 7.260 |
+| 091449 | SF 04 | **7,8** | 1,7 3,7 7,3 | 0 / 0 | 1 / 2 | 33.997 / 6.460 |
+| 091523 | Dark Hero | **hoà**, BLUEE gục 50,6 | 13,2 | 1 / 0 | 1 / 0 | 3.577 / 30 |
+| 091739 | SF 04 | 11,2 | 4,3 7,3 10,7 | 0 / 0 | 4 / 1 | 29.200 / 3.760 |
+| 091822 | Dark Hero | 42,9 | 7,0 8,1 32,8 34,6 41,6 | 0 / 0 | 3 / 1 | 20.400 / 4.010 |
+- **Trận thua 091523 là do MẠNG GIẬT:** từ giây 36 tới 50 cả 2 nick cùng mất gói server từng đợt 0,6–2,2 s (trễ mạng lên 0,6–0,7 s; trận khác không có đợt nào > 0,25 s). Đinh bấm 11 lần,
+  Keo 12 lần mà server chưa nhận, Kim bấm rồi mà gục sau 0,03 s.
+- **Sau khi Sâm hết (giây 15) BLUEE chỉ còn 2 bóng, tầm 2** gần như suốt trận. Boss chưa chết trước đó thì kéo dài: SF 091044 cách nhau 163 s giữa lần nhốt 1 và 2.
+- Super Fighter: từ lần nhốt 1 sang 2, 2 sang 3 thường chỉ ~3,5 s, vì chính CHIÊU nó ra sau mỗi lần nhốt lại làm nó dính.
+- **Hết lượt map thưởng mà vẫn hạ Dark Hero:** game VẪN đưa vào `BonusDark01`, đủ 75 s, nhặt được 287 / 288 món, nhưng báo "Hết lượt Bonus hôm nay — trận này không nhận thưởng" và
+  trả 0 vàng. → thoát ngay khi vào map thưởng lúc hết lượt, đỡ mất ~85 s.
+- Túi món BLUEE sau lô: Sâm 8.208, Khiên 9.453, Khiên đội 667, Đinh 9.369, Keo 1.246, Bóng điều khiển 5.182, Kim 694, Radar 824. Dùng mỗi trận: 1 / 1,4 / 1 / 1,4 / 1,6 / 0,6 / 0,1 / 1,7.
 
 ## Chìa khoá + MAP THƯỞNG (hạ Dark Hero)
 - Lúc gục, **chìa khoá mã 99** rơi đúng ô boss, người đứng sát nhặt ngay. Có người nhặt thì sau bảng kết quả CẢ 2 nick vào **`BonusDark01`** (chế độ `BOSS`).
 - 19 × 19 ô, 75 giây, không bóng không boss, 288 món nằm sẵn: 31 × 50, 32 × 185, 30 (xu đồng) × 13, 33 × 8, 34 × 16, 35 × 8, **96 (rương xanh) × 8** ở giữa.
-  Bản đồ: `san_boss/du_lieu/bonusdark01.json`. **Giới hạn lượt mỗi ngày**: sau lần 2 game ghi "còn 3 lượt hôm nay" → 5 lượt / ngày (lô 2 dùng lượt cuối, game ghi "còn 0 lượt hôm nay"; hạ Dark Hero lúc hết lượt thì sao: chưa gặp).
+  Bản đồ: `san_boss/du_lieu/bonusdark01.json`. **Giới hạn lượt mỗi ngày**: sau lần 2 game ghi "còn 3 lượt hôm nay" → 5 lượt / ngày (lô 2 dùng lượt cuối, game ghi "còn 0 lượt hôm nay"; hạ Dark Hero lúc hết lượt: xem lô 3).
 - Bàn khác 15 × 13 nên não né / não boss không chạy được: dùng `san_boss/nhat_thuong.py`. Lần chạy đúng đầu tiên: 2 nick nhặt **287 / 288 món**, xyztt 11.000 vàng.
 
 ## Super Fighter: diễn biến có mốc (giây trận)
