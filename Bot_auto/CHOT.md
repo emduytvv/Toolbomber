@@ -174,7 +174,7 @@ Khác nhau ở cách gây dame:
   **ÁP CHO CẢ NÃO BOSS** (người dùng ~12:20): "boss né những bom đã đặt rồi, nhưng bom sát nút thì nó không phản ứng kịp" → quả nối phải phủ ô địch đang đứng AN TOÀN ngoài vùng quả gốc.
   **Học từ 8 video người pro (người dùng 19/12/2026 ~12:50):** họ KHÔNG đúng 100 %, chỉ tham khảo và học điều mình chưa biết: tư duy, cách dùng item, di chuyển. Phong cách giữ của mình:
   **di chuyển chủ động, tự do hơn họ; timing bom phải hơn họ** vì mình có thông số. Chủ yếu cho não chuyên nghiệp, phần di chuyển + item dùng chung với boss. Phần nào đưa sang boss thì Claude tự quyết (~13:10).
-  Cách làm: cắt từng trận → **Codex phân tích 5 trận một lượt** cho nhanh (người dùng ~15:00, thay 2 trận) → tổng hợp.
+  Cách làm: cắt từng trận → **Codex phân tích 3 trận một lượt, 1 luồng** (người dùng ~17:05, thay 5 trận vì nhanh hết usage) → tổng hợp.
 - **"2 tab" = 2 agent, mỗi agent lo 1 não, làm song song; nhưng BÀN NÃO SĂN BOSS TRƯỚC** (người dùng 19/12/2026).
 - **Nick:** não săn boss = **BLUEE + xyztt** (phòng boss phải có 2 nick); não chuyên nghiệp = **HLM36**. Mật khẩu để ở
   `treo/tai_khoan.json`, không ghi vào .md.

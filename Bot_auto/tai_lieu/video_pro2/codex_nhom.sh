@@ -1,5 +1,5 @@
 #!/bin/bash
-# Codex phân tích video pro theo NHÓM 5 trận (người dùng 19/12 15:00). Mỗi tham số = 1 nhóm, chạy lần lượt; nhiều luồng = chạy nhiều lần với nhóm khác nhau.
+# Codex phân tích video pro theo NHÓM 3 trận, 1 luồng (người dùng 19/12 17:05; 5 trận nhanh hết usage). Mỗi tham số = 1 nhóm, chạy lần lượt; nhiều luồng = chạy nhiều lần với nhóm khác nhau.
 #   python3 ../../do_dac/chay_roi.py /tmp/codex_roi.log bash ./codex_nhom.sh "36 08 20 34 38" "31 06 26 41 23"      Dừng êm: tạo file DUNG_VIDEO.
 # ĐỨT GIỮA CHỪNG: chạy lại cùng lệnh là LÀM TIẾP. Codex ghi báo cáo sau từng trận, phiên mới giữ các trận đã ghi, dùng lại ảnh đã cắt + lời nhận xét rút từ phiên cũ (rut_phien.py).
 # Không dùng `codex exec resume` cho video: phiên toàn ảnh (27 MB) bị server cắt kết nối (19/12 15:31–15:42). Báo cáo đủ = có dòng <!-- DU -->.
