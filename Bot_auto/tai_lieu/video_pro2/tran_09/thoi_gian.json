@@ -1,0 +1,27 @@
+{
+ "id": "tran_09",
+ "video": "Screen Recording 2026-12-19 at 11.58.25.mov",
+ "cd0": 109.1,
+ "cd1": 111.4,
+ "ov": 286.4,
+ "r0": null,
+ "r1": null,
+ "kq": "thua",
+ "ghi_chu": "duoi: cua so game bi doi cho ~289 s, khong thay bang ket qua",
+ "clip0": 108.1,
+ "clip1": 289.0,
+ "dong_ho": {
+  "a": 112.085,
+  "s": 1.001,
+  "sai": 0.069,
+  "n": 133,
+  "e_dau": 0,
+  "e_cuoi": 173,
+  "t_dau": 111.517,
+  "t_cuoi": 285.167
+ },
+ "t0": 112.08,
+ "toc_do": 1.0007,
+ "thieu_dau_s": 0.0,
+ "giay_ket": 174.32
+}

@@ -5,3 +5,7 @@ san_boss/ban_ghi/
 san_boss/nhat_ky.jsonl
 san_boss/DUNG
 bo_nho/do/*.npz
+# video pro 19/12/2026: file nang
+tai_lieu/video_pro2/tran_*/anh/
+tai_lieu/video_pro2/**/*.mp4
+tai_lieu/video_pro2/**/*.npz

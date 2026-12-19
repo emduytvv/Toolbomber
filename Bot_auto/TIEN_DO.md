@@ -3,6 +3,14 @@
 Cập nhật: **19/12/2026 ~13:30**. File này chỉ giữ TRẠNG THÁI HIỆN TẠI, ngắn; xong việc thì sửa lại, chuyện cũ chuyển sang [NHAT_KY.md](NHAT_KY.md).
 Luật người dùng chốt: [CHOT.md](CHOT.md) (mục 2: cứ chủ động làm tiếp, không cần xin phép; mục 8: món; mục 11: hai não).
 
+## TẠM DỪNG 13:30 (Claude hết usage, người dùng: 14:40 làm tiếp; trong lúc đó CHỈ Codex phân tích video)
+- **4 agent Claude đã dừng**, nối lại bằng SendMessage theo mã (bảng dưới; agent cắt video: `ab648567404bfc672`). 3 nick đứng yên, KHÔNG có tiến trình đánh nào chạy. Sửa dở chưa commit: `nao_boss_moi/nao_boss.py`,
+  `nao_pro/vong_noi.py`, `thong_so_pro.json`, `san_boss/thu_nhat.py`, `do_dac/doc_game.py` → chủ từng phần tự xem lại trước khi chạy.
+- **Codex đang chạy một mình:** `tai_lieu/video_pro2/codex_cap.sh` (44 trận trong 5 video; mỗi lượt 2 trận, 19 cặp trận dài / đủ đầu đuôi), log `scratchpad/codex_video.log`, báo cáo `tai_lieu/phan_tich/video/tran_XX_YY.md`.
+  Dừng êm: tạo `tai_lieu/video_pro2/DUNG_VIDEO`. Chạy lại cùng lệnh thì tự bỏ qua cặp đã xong.
+- **Phải làm khi quay lại:** (1) Codex review lô 9 boss (đề bài `scratchpad/codex_lo9.txt`, bị dừng giữa chừng); (2) não boss: gắn vòng nối, Phi tiêu; (3) HLM36: 2 trận bản chốt mạng (132145, 132359) chưa mổ;
+  (4) săn boss tiếp 20 trận não `1ceffab7` để đủ mẫu Dark Hero.
+
 ## Tóm tắt
 | Phần | Thư mục | Trạng thái |
 |---|---|---|
