@@ -47,7 +47,7 @@ Cày vàng BLUEE + xyztt: `san_boss/cay_vang.sh` (não `1ceffab7`, chạy rời;
 - Đọc thêm: [ban_giao/phan_chung.md](tai_lieu/ban_giao/phan_chung.md).
 
 ### 4. Video pro · XONG 38 / 38 (22:57)
-- Tổng hợp: [tai_lieu/VIDEO_PRO2.md](tai_lieu/VIDEO_PRO2.md), đang hỏi người dùng (mục A, B). CHƯA duyệt thì chưa đưa vào não. Codex rảnh, dành để review lô.
+- Tổng hợp đầy đủ: [TONG_HOP_38.md](tai_lieu/phan_tich/video/TONG_HOP_38.md) (mục 9 = bảng 28 chiêu), bản rút [VIDEO_PRO2.md](tai_lieu/VIDEO_PRO2.md). Đang chờ người dùng duyệt chiêu MỚI; đừng hỏi lại điều đã chốt. CHƯA duyệt thì chưa đưa vào não. Codex rảnh, dành để review lô.
 
 ### Luật chạy chung
 - Việc lâu (Codex, đánh trận) mở bằng `do_dac/chay_roi.py LOG lenh…` để không chết theo phiên. 2 agent không sửa chung 1 file: `nao_boss_moi/` của boss; `nao_pro/`, `mon/vong.py`, `mon/don_no.py` của HLM36; phần `mon/` còn lại + `san_boss/` của phần chung.

@@ -1,7 +1,8 @@
 # Học từ 38 trận Leo hạng 1 đấu 1 của người pro (video người dùng gửi, 19/12/2026)
 
 Codex xem từng trận ([phan_tich/video/](phan_tich/video/), bỏ 6 trận cụt 07, 10, 11, 17, 25, 44), Claude tổng hợp. Dùng cho não chuyên nghiệp HLM36.
-**Cách đọc:** số trong ngoặc là trận có bằng chứng. Gần như toàn trận họ THẮNG và được chọn để đăng → chỉ nói "có xảy ra", KHÔNG suy ra tỉ lệ thành công. Số món và chỗ nhốt lấy từ script bị sót nhiều, đã kiểm lại bằng mắt ở các pha chính.
+**Cách đọc:** số trong ngoặc là trận có bằng chứng. 30 ván thắng, 5 thua (08 09 14 20 36), 3 không rõ; được chọn để đăng → chỉ nói "có xảy ra", KHÔNG suy ra tỉ lệ thành công. Số món và chỗ nhốt lấy từ script bị sót nhiều, đã kiểm lại bằng mắt ở các pha chính.
+**BẢN ĐẦY ĐỦ: [phan_tich/video/TONG_HOP_38.md](phan_tich/video/TONG_HOP_38.md)** (mở trận từng trận, 115 pha nhốt, 73 pha tự dính, hiệu quả từng món, bảng 28 chiêu). File này chỉ là bản rút; chỗ nào khác nhau thì tin bản đầy đủ (kết quả: 30 thắng, 5 thua, 3 không rõ).
 Trạng thái: **CHỜ NGƯỜI DÙNG DUYỆT**, chưa đưa vào não. Video cũ: [VIDEO_PRO.md](VIDEO_PRO.md).
 
 ## A. Nên lấy (trùng hướng đang làm, ít tranh cãi)
@@ -15,10 +16,8 @@ Trạng thái: **CHỜ NGƯỜI DÙNG DUYỆT**, chưa đưa vào não. Video c�
 8. **Mở bảng V ngay sau khi thả cụm và đã rẽ ra ô sạch** (04 29 39 30 13), lúc địch phải lo né.
 9. **Đinh không kích được thì vẫn nằm đó:** coi là ô nguy của mình (14 15 35 03 19 36 08 38).
 
-## B. Cần người dùng chọn
-1. **Nhốt được NGƯỜI rồi làm gì.** Pro áp sát ở đa số ván thắng, từ bọc cuối tới vỡ ~1–6 s, thường ~2 s. Nhưng người ta thoát sau 0,3–1,8 s bằng Kim / pet, và 3 trận (36, 08, 38) cả hai cùng bị nhốt, ai ra trước được áp lại.
-2. **Lò xo dùng chủ động hay để dành.** Nhảy qua trụ / tường đổi phía TRƯỚC khi kẹt: 8 trận (03 05 26 28 32 33 37 39). Cái giá: 28 phí 2 cái đầu trận.
-3. **Vừa thoát bọc thì đánh lại ngay hay giãn ra.** Được ở 19, 28, 29, 33; lọt hoặc gặp khiên ở 03, 39.
+## B. Không hỏi lại: đã chốt từ trước
+Nhốt người: chỉ lao chạm khi hết hẳn đồ cứu. Lò xo: thoát kẹt + đổi bên. Địch vừa thoát: giãn ra múa tiếp. Mình vừa thoát: mặc định cũng giãn (chiêu 23 trong bảng là ngoại lệ chờ duyệt).
 
 ## C. Không lấy
 - Xả hết món trong một lần khiên (09 hai lần đều không nhốt; 19 tốn 6 món sau bọc cuối mà bọc vẫn vỡ từ xa).
