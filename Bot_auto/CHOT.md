@@ -59,6 +59,7 @@ ngoặc), chỉ giữ TƯ DUY + LUẬT GAME, bỏ phần riêng của bot nhìn 
 - Nhặt Nước có làm dài tầm bóng ĐÃ đặt không (13, trước giả định CÓ): **đo 18/12: KHÔNG (26/26 quả)**.
 - **Địch / boss đang bị NHỐT: chạy tới CHẠM vào là CHẾT NGAY** (người dùng 19/12/2026, gồm cả boss). Ngược lại mình bị nhốt thì địch chạm
   cũng chết → thoát nhốt phải thật nhanh.
+  **ĐO LẠI:** với boss chỉ đúng ở LẦN NHỐT CUỐI (Dark Hero lần 5 hoặc 6, Super Fighter lần 3); máy thường: 3 ca chạm đều chết.
 - **Bóng điều khiển: đặt xong bấm SPACE là NỔ** (người dùng xác nhận 19/12/2026). Còn quả này trên sân thì đừng bấm Space khi mình đang trong tia.
   **Dùng kiểu NHANH: đặt là cho nổ gần như ngay, KHÔNG đặt rồi chờ** (người dùng 19/12: "chờ lộ liễu lắm, không ai dùng chờ cả", "kể cả bot").
   Khớp video pro: từ lúc đặt tới lúc nổ trung vị 0,42 s. Áp cho cả 2 não.
@@ -141,9 +142,10 @@ Khác nhau ở cách gây dame:
   chạy nhanh), lấy trong số nhân vật nick đang có.
 - **Boss chết thì rơi vàng. TÚI VÀNG MÀU ĐỎ = 100.000 vàng, MỖI NGƯỜI CHỈ NHẶT ĐƯỢC 1 TÚI** (người dùng 19/12/2026). → Boss gục: mỗi
   nick lấy 1 túi đỏ trước (2 nick 2 túi khác nhau), có túi rồi thì bỏ túi đỏ còn lại, đi nhặt vàng lẻ. Vẫn né tia.
+  **ĐO LẠI (đã báo người dùng): nhặt được NHIỀU túi đỏ**, mỗi túi thêm ~4.400 vàng cho BLUEE; cái giới hạn mỗi người 1 là Rương Hero → nhặt hết túi đỏ.
 - **Đánh boss: VÔ TRẬN DÙNG SÂM LUÔN để giết cho dễ** (người dùng 19/12/2026).
-- Săn boss tiếp: **đợi não đánh boss viết xong rồi chạy một thể** (người dùng 19/12/2026).
 - **VÀNG CÓ LÀ NHẶT HẾT** (người dùng 19/12/2026): Super Fighter đánh xong là hết trận; **Dark Hero xong còn vào map vàng, phải nhặt sạch cả map**.
   (Đo: mỗi ngày 5 lượt có thưởng; hết lượt thì game báo không nhận thưởng, 0 vàng → đang cho thoát ngay.)
 - **Tìm trận phải THẬT NHANH, KHÔNG DELAY; sửa xong phần này rồi mới train** (người dùng 19/12/2026).
 - **Super Fighter dùng Kim (nước phủ gần cả bàn): BẬT KHIÊN SẴN trước khi đánh trúng**, nó dùng Kim thì bù thêm khiên ngay.
+  **ĐO LẠI:** chiêu nổ ~2,98 s sau khi nó thoát nhốt, khiên chỉ ~2,97 s và không nối chồng → phải canh bật cho phủ đúng lúc nổ, không bật ngay.
