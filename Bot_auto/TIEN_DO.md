@@ -37,6 +37,13 @@ lô xong → Codex review độc lập NGAY → chuyển lỗi cho agent → m�
 | Video pro | – | 2 trận / lượt khi agent cắt xong từng cặp |
 
 ## Việc tiếp theo
+**Thứ tự người dùng chốt (19/12 ~13:05): làm xong các việc đang dở TRƯỚC, rồi mới cập nhật não theo phân tích video pro.** Các việc dở:
+1. Não boss `1ceffab7` đánh thử → đổi ô BLUEE (khiên ô 2–3, Radar ra V) → 10 trận → Codex review.
+2. HLM36: Keo / thú không tự hại, quả nối phải có mục tiêu, chốt mạng, Phi tiêu.
+3. Gắn `mon/vong.py` (nối sát) + `mon/di_dung.py` vào não boss; Đinh lên bom có sẵn (đòn B, C).
+4. Đo Kim bằng Ctrl; nhặt vàng hết sót; gộp nốt phần chung 2 não.
+Song song (không đụng não): cắt video + Codex phân tích 2 trận / lượt. Xong cả hai thì tổng hợp → hỏi người dùng dạng option → mới sửa não.
+
 **Não săn boss** (tư duy: [tai_lieu/thiet_ke/nao_san_boss.md](tai_lieu/thiet_ke/nao_san_boss.md), số đo: [bo_nho/BOSS.md](bo_nho/BOSS.md))
 - Tổng từ lô 2: Super Fighter 12 / 12, Dark Hero 4 / 6 (hoà vì thiếu sức đánh sau khi hết Sâm, hoặc mạng giật). Trọng tâm: Dark Hero.
 - Chỉ BLUEE dame, xyztt chỉ né + nhặt (người dùng 19/12 ~11:00).
