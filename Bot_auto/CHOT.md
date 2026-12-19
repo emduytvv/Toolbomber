@@ -34,6 +34,11 @@ ngoặc), chỉ giữ TƯ DUY + LUẬT GAME, bỏ phần riêng của bot nhìn 
   chốt LỐI CHƠI hoặc việc khó lùi lại.
 - **Có thông tin gì thì ghi vào folder này, gọn và sạch**, để dùng lâu dài và sau khi compact vẫn làm tiếp được (người dùng 19/12/2026;
   cách ghi: README.md).
+- **CỨ CHƠI RỒI TỰ CẢI THIỆN QUA CÁC TRẬN, KHÔNG GÒ BÓ QUÁ** (người dùng 19/12/2026 ~12:00). Áp cho cả 2 não:
+  - Con số người dùng nêu (vd 7 / 6 / 8) là điểm xuất phát; bot và Claude tự chỉnh theo kết quả trận, không hỏi lại từng số.
+  - Ưu tiên chấm điểm trượt mượt thay cho "đủ X thì mới được làm Y". Thêm luật cấm chỉ khi bản ghi chứng minh cần.
+  - Chỉnh theo xu hướng nhiều trận, không chạy theo may rủi của 1–2 trận. Giữ bản tốt nhất để lùi lại.
+  - Vẫn cứng: không để dính bom, bộ nhớ chỉ đọc, luật an toàn.
 - **REVIEW SAU MỖI LÔ TRẬN PHẢI CÔNG TÂM, TÌM LỖI LIÊN TỤC ĐỂ SỬA, không đánh giá cho xong** (người dùng 19/12/2026):
   - Người review KHÔNG phải người viết code đó; tự mổ bản ghi, không lấy kết luận của agent viết code.
   - Xem cả trận THẮNG: thắng chậm, món xịt, bom phí, nước đi thừa đều là lỗi. Mỗi lỗi: trận, giây, số đo, nguyên nhân trong code, cách sửa, đáng mấy giây / mấy lần dính.
