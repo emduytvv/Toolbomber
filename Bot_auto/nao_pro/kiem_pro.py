@@ -1,0 +1,97 @@
+"""KIỂM OFFLINE não chuyên nghiệp (không đụng game, không gửi phím).
+
+    python nao_pro/kiem_pro.py --ban-tay                  bàn dựng tay: nối gốc, nối nhiều gốc, kích bom địch, bịt lối, không tự hại; đo nối sát nhất
+    python nao_pro/kiem_pro.py --giong FILE ...           danh = false: từng nhịp giống hệt não né?
+    python nao_pro/kiem_pro.py --ban-ghi FILE ...         chấm đường đi bằng TIA THẬT (nao/kiem_choi.py) với não pro bật tấn công
+"""
+import argparse, copy, os, sys
+D = os.path.dirname(os.path.abspath(__file__)); NAO = os.path.join(D, "..", "nao"); sys.path.insert(0, NAO); sys.path.insert(0, D)
+import kiem_choi as kc, mo_xe
+from nao_pro import NaoPro
+from vong_pro import doc_tsp
+from viec import BoNao
+from duong import o_, cs, COT, o_cua
+from kieu import SoDo
+from doc import NguonPhatLai
+from ban import Ban
+from tam import Tam
+
+
+def ban_tay(hang, dem=None, **k):
+    """như kiem_choi.ban_tay nhưng não pro; dem(nao) chỉnh não trước nhịp cuối"""
+    goc = kc.BoNao; nho = []
+    def tao(so, ts, xem):
+        n = NaoPro(so, copy.deepcopy(ts), doc_tsp(), lambda ten, **kw: nho.append((ten, kw)), xem); n.tt.goc_that = [9, 8, 10]; return n
+    kc.BoNao = tao
+    try: r = kc.ban_tay(hang, **k)
+    finally: kc.BoNao = goc
+    return (*r, nho)
+
+
+def kiem_tay():
+    loi = []; ô = lambda c, r: (4 + r) * COT + 3 + c
+    def xem(ten, dung, *ct): print("ĐẠT " if dung else "SAI ", ten, *ct); loi.append(ten) if not dung else None
+    def don(n, i, t=None): return n.td.don(i, n.now if t is None else t, n.suc)
+    H = kc.ve("#.#######", "M........", "#.#######", "#.#######")
+    # hành lang ngang, địch ở giữa hành lang; gốc của mình ở cột 1 còn 0,6 s; mình đứng ở ngã tư
+    n, ban, tam, q, s, sk = ban_tay(H, bong=[(4, 4, 2.375, 3)], suc=7, so_bong=9, toc=10, may=[(9, 5)]); d = don(n, ô(1, 1)); xem("nối 1 gốc: quả mới nổ theo gốc, địch giữa hành lang không kịp ra", d and d.kieu in ("noi_1", "kich_dich") and 0.4 < d.w < 0.65 and d.p > 0.8, d)
+    d = n.td.no_luc(ô(1, 1), n.now, 7); xem("giờ nổ quả nối = giờ gốc", abs(d[0] - (s["t"] + 0.6)) < 0.03, round(d[0] - s["t"], 3))
+    n, ban, tam, q, s, sk = ban_tay(kc.ve("#.#####.#", "M........", "#.#####.#"), bong=[(4, 4, 0.5, 3)], suc=7, so_bong=9, toc=10, may=[(8, 5)]); n.ban.minh; d = don(n, ô(1, 1)); xem("gốc còn 2,5 s, địch còn lối bên kia: chỉ là lùa, không tính là đòn", d is None or d.p < 0.3, d)
+    n, ban, tam, q, s, sk = ban_tay(H, bong=[(4, 4, 2.375, 3), (7, 5, 1.0, 5)], suc=7, so_bong=9, toc=10, may=[(10, 5)]); d = don(n, ô(1, 1)); xem("nối kéo thêm quả giữa hành lang nổ sớm: noi_nhieu", d and (d.som >= 1), d)
+    n, ban, tam, q, s, sk = ban_tay(kc.ve("M........", "#########"), suc=7, so_bong=9, toc=10, may=[(11, 4)]); d = don(n, ô(3, 0)); xem("địch trong ngõ cụt: 1 quả đủ giờ cũng là bịt lối", d and d.kieu == "bit_loi" and d.p > 0.3, d)
+    xem("ngõ cụt của chính mình: cửa không cho thả", not n.cua.duyet_don(n.ban.minh.x, n.ban.minh.y, None, 2)[0] or any(i not in n.phu(ô(0, 0))[0] for i in n.kq.sach), n.cua.duyet_don(n.ban.minh.x, n.ban.minh.y, None, 2))
+    n, ban, tam, q, s, sk = ban_tay(["..............."] * 6 + [".......M......."] + ["..............."] * 6, bong=[(7, 3, 2.3, 5)], suc=7, so_bong=9, toc=10, may=[(11, 6)]); d = don(n, 6 * COT + 7); xem("bàn trống, địch bước ngang 1 ô là thoát, còn 0,6 s: điểm thấp", d is None or d.p < 0.5, d)
+    # 2 quả cùng với tới 1 thùng, giờ nổ chồng nhau: ô sau thùng phải bị báo (lỗi nao/nguy.py, dính thật 19/12)
+    import nguy, nguy_pro
+    for ta, tb in ((2.45, 2.6), (2.6, 2.45)):
+        n, ban, tam, q, s, sk = ban_tay(kc.ve("#M....", "#x....", "#.####", "#.####"), bong=[(4, 7, ta, 5), (7, 5, tb, 5)]); o = (4, 4); a, b = (bool(g.tinh(ban, tam, n.so, s["t"]).o.get(o)) for g in (nguy, nguy_pro)); xem(f"thùng bị 2 quả với tới (tuổi {ta} / {tb}): ô sau thùng phải báo nguy", b, "| bản gốc báo:", a)
+    # đứng trú: khối cứng bên phải, làn dưới trống -> lệch 8 px không được ép vào khối đó
+    from nao_pro import huong_dung
+    n, ban, tam, q, s, sk = ban_tay(["..............."] * 4 + ["...#.#........."] + ["....M#........."] + ["..............."] * 7, lech=(0, 8)); xem("đứng trú lệch 8 px cạnh khối có làn bên trống: về tâm trước, không ép", huong_dung(n.ts, n.san, n.san.v, ban.minh.x, ban.minh.y, None) == 3, huong_dung(n.ts, n.san, n.san.v, ban.minh.x, ban.minh.y, None))
+    n, ban, tam, q, s, sk = ban_tay(["..............."] * 6 + ["M.............."] + ["..............."] * 6, lech=(0, 8)); xem("đứng sát mép bàn: ép mép, không trượt", huong_dung(n.ts, n.san, n.san.v, ban.minh.x, ban.minh.y, None) == 1)
+    n, ban, tam, q, s, sk = ban_tay(["xxxxxxxx.M.xxxx", "x#xxxxxxxxxxx#x", "xxxxxxxx.x.xxxx", "xxxxxxxx...xxxx"] + ["xxxxxxxxxxxxxxx"] * 9); n.o_do, n.tui = ["radar", "drill"], {"drill": 3}; xem("khoan: chọn thùng nối sang vùng trống", n._tim_khoan(9) and n._tim_khoan(9)[1] in (cs((9, 1)), cs((8, 1)), cs((10, 1))), [o_(i) for i in n._tim_khoan(9)[:2]])
+    # nối sát nhất: giảm dần giờ còn lại của gốc tới khi cửa không cho thả; mình đứng ngã tư, đang chạy ra khỏi ô theo hướng dọc / ngang
+    print("\nNỐI SÁT NHẤT cửa còn cho (giây từ lúc BẤM tới giờ nổ trung vị của gốc):")
+    for toc in (6, 8, 10):
+        for ten, lech, h in (("đứng giữa ô", (0, 0), None), ("nửa ô: lệch 10 px theo hướng chạy", (10, 0), 0)):
+            nho = None
+            for k in range(90, 10, -1):
+                n, ban, tam, q, s, sk = ban_tay(["..............."] * 6 + [".......M......."] + ["..............."] * 6, bong=[(7, 4, 2.975 - k / 100, 5)], suc=7, so_bong=9, toc=toc, lech=lech); ok = n.cua.duyet_don(n.ban.minh.x, n.ban.minh.y, h, 5)
+                if not ok[0]: break
+                nho = k / 100
+            print(f"  tốc {toc}, {ten}: {nho} s (cửa bác ở {k / 100}: {ok[1]})")
+    print("\nĐẠT HẾT" if not loi else "\nCÒN SAI: " + "; ".join(loi)); return not loi
+
+
+def giong(files):
+    tsp = doc_tsp(); tsp["danh"] = False; ok = True
+    for f in files:
+        so = SoDo(); ts = mo_xe.doc_json("thong_so_choi.json"); ng = NguonPhatLai(f, 0); a = [Ban(so), Tam(so), BoNao(so, copy.deepcopy(ts), True)]; b = [Ban(so), Tam(so), NaoPro(so, copy.deepcopy(ts), tsp, None, True)]; g1 = g2 = None; n = khac = 0
+        while True:
+            m = ng.lay()
+            if m is None:
+                if ng.het: break
+                continue
+            n += 1
+            if n % 2: pass
+            s1 = a[0].cap_nhat(m); a[1].cap_nhat(a[0], s1); q1 = a[2].quyet(a[0], a[1], ng.s, s1, g1); g1 = q1.huong
+            s2 = b[0].cap_nhat(m); b[1].cap_nhat(b[0], s2); q2 = b[2].quyet(b[0], b[1], ng.s, s2, g2); g2 = q2.huong; khac += q1 != q2
+            if n >= 12000: break
+        print(os.path.basename(f), n, "nhịp, khác", khac); ok &= not khac
+    return ok
+
+
+def cham(files):
+    tsp = doc_tsp()
+    class Pro(NaoPro):
+        def __init__(self, so, ts, xem=False): super().__init__(so, ts, tsp, None, xem)
+        def quyet(self, *a): q = super().quyet(*a); return q._replace(viec="farm") if q.viec in ("don", "mua", "khoan") else q      # tới nơi là thả rồi đi, không trú
+    mo_xe.BoNao = Pro; kc.BoNao = Pro; kc.cham_ban_ghi(files)
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(); ap.add_argument("--ban-tay", action="store_true"); ap.add_argument("--giong", nargs="*"); ap.add_argument("--ban-ghi", nargs="*"); a = ap.parse_args(); ok = True
+    if a.ban_tay: ok &= kiem_tay()
+    if a.giong: ok &= giong(a.giong)
+    if a.ban_ghi: cham(a.ban_ghi)
+    sys.exit(0 if ok else 1)

@@ -1,0 +1,47 @@
+"""THỬ KHÔ: chạy đúng vòng Nick.choi trên bản ghi boss cũ, KHÔNG gửi phím, không đụng game.   python thu_kho.py ban_ghi/<giờ>_MxD.jsonl.gz TEN [O_DO,...]"""
+import collections, queue, sys, time, tempfile, os
+f, ten = sys.argv[1], sys.argv[2]; o_do = (sys.argv[3] if len(sys.argv) > 3 else "radar,shieldplus,pin,needle,ginseng,remote,tshield,shield").split(",")
+sys.path[:0] = [os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", x) for x in ("nao", "do_dac")]
+from doc import NguonPhatLai                      # trước nick: nick cất module của não khỏi bảng tên
+import nick as N
+N.gui = lambda **d: print("  TIN", d, file=sys.stderr)
+ng0 = NguonPhatLai(f, 0); sk = collections.Counter(); loi = []
+
+
+class G:
+    s = None; doc_o = o_do; kieu_bong = {}
+    def cho(self, dk, han): return self.s
+    def su_kien(self, t, **k):
+        sk[t] += 1
+        if t in ("nao_loi", "boss_chet", "xong", "do_roi"): print("  SK", t, str(k)[:200], file=sys.stderr)
+
+
+class Ng:
+    vung = None; phong = None; trung = staticmethod(N.NguonMauBoss.trung)
+    def cho(self, t):
+        while True:
+            m = ng0.lay()
+            if m is None and ng0.het: return {**G.s, "man": 2, "t": G.s["t"] + 1}
+            if m is not None and ng0.s["man"] == 4 and ng0.s["nguoi"]:
+                s = dict(ng0.s); s["tui"] = s.get("tui") or {}; G.s = s; g.kieu_bong = ng0.kieu_bong; return s
+
+
+g = G(); n = N.Nick.__new__(N.Nick); n.ten = ten; n.g = g; n.ng = Ng(); n.dk = N.DieuKhien(); n.q = queue.Queue(); G.s = n.ng.cho(0); tm = tempfile.mkdtemp(); t0 = time.time(); kq = n.choi(anh=tm)
+print(kq, file=sys.stderr); print("sự kiện:", dict(sk), "| cờ NHANH còn:", os.path.exists(tm + "/NHANH"), f"| {time.time() - t0:.0f} s", file=sys.stderr)
+# map thưởng: khung hình giả từ du_lieu/bonusdark01.json
+import json
+J = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "du_lieu", "bonusdark01.json"))); mau = {**G.s, "man": 4, "xong": 0}; k = [0]
+
+
+class Ng2(Ng):
+    vung = {"chu": {"ma_map": "BonusDark01"}}; luoi_to = J["luoi"]
+    def cho(self, t):
+        k[0] += 1; s = {**mau, "t": t + 0.01, "gio": k[0] * 0.01, "do": [tuple(d) + (-1,) for d in J["do"]][k[0] // 10:], "nguoi": [{**n, "x": 180.0, "y": 740.0} for n in mau["nguoi"]], "man": 4 if k[0] < 800 else 3}; G.s = s; return s
+
+
+class P:
+    def huong(self, h): sk["huong"] += 1
+    def __getattr__(self, x): return lambda *a, **q: None
+
+
+n.ng = Ng2(); G.s = n.ng.cho(0); n.dk.p = P(); print("THƯỞNG", n.choi(), sk["huong"], file=sys.stderr)

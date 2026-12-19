@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+do_dac/ban_ghi/
+san_boss/ban_ghi/
+san_boss/nhat_ky.jsonl
+san_boss/DUNG
+bo_nho/do/*.npz

@@ -1,0 +1,24 @@
+{
+  "_ghi_chu": "Thông số phần TỰ CHƠI. Số đo game ở so_do.json. Luật cứng duy nhất là cửa an toàn (nhóm bien); nhóm diem chỉ là SỞ THÍCH để chọn nước đi.",
+  "_bien": "TỔNG BIÊN trước giờ nổ: so_do cho giờ nổ sớm nhất sớm hơn trung vị thật 115 ms (1050 bóng, ca sớm nhất vẫn dư 40 ms); bot_bien_no lấy lại 30 ms trùng; + tre_server 86 ms (trễ thật, đo) + du_qua 30 ms (phím ăn 6-16 ms + nhịp tính 8 ms + rẽ). Thân phải ra trước giờ nổ trung vị ~200 ms, trong đó 86 ms là trễ mạng thật",
+  "tre_server": 0.086, "bot_bien_no": 0.03, "du_qua": 0.03,
+  "bien_vao": -0.07, "_bien_vao": "s. so_do.bien_tan cộng 100 ms sau khi tia tắt, mà server thấy mình tới trễ 86 ms nên bớt lại 70 ms",
+  "bien_than": 2, "_bien_than": "px ngoài vùng trúng đo được (trúng xa nhất 14,8 / thoát gần nhất 15-16)",
+  "bien_than_gap": 0, "tre_server_gap": 0.05, "bot_bien_no_gap": 0.08, "_gap": "chỉ khi không còn đường nào ở mức thường: thu biên của MÌNH, không thu tầm bóng; có ghi lại",
+  "px_moi_toc": 33.3, "he_so_toc": 0.96, "toc_thap": 0.9,
+  "cho_o_ban": 0.05, "uu_tien_sach": 0.4,
+  "lech_re": 6, "du_doan": 0.012, "tam_xet": 0.03, "lac": 11,
+  "bien_space": 8, "cho_hien_bong": 0.25, "nghi_space": 0.12, "du_dat": 0.15, "han_no_dat": 2.87,
+  "nhot_buoc_may": 3, "day_thung": 0.55,
+  "tran_bong": 9, "tran_nuoc": 8, "tran_giay": 10, "gan_o": 7,
+  "diem": {
+    "_": "điểm 1 đích = giá trị / (giờ tới + goc) + chỗ đứng. Tăng số nào thì bot thích việc đó hơn. co_viec: cộng cho mọi việc nhặt / farm, để còn việc an toàn thì không đứng chỗ thoáng. Khi rảnh: di_dao thưởng chỗ cách tới 1 s đường, dung_yen trừ ô đang đứng, quay_ranh trừ đích phải quay đầu, xa_giua trừ chỗ sát góc",
+    "goc": 0.6, "co_viec": 2.0, "mon_1": 14, "mon_gan": 9, "mon_xa": 4, "chay_mon": -2.5, "kinh": 1.2, "thung": 1.0, "thung_mon": 1.0, "day": 0.35,
+    "loi": 0.12, "xa_may": 0.08, "thang_may": -0.2, "nhot": -2.5, "noi_no": -0.6, "giay_di": -0.3, "qua_vung_no": -0.3, "thieu_du": -4, "nhot_duong": -0.6, "giu_dich": 0.9, "qua_khi_ranh": -2.0, "di_dao": 1.2, "dung_yen": -1.2, "xa_giua": 0.04, "quay_ranh": -0.7, "cho_tia": -1.5, "quanh_farm": 0.12, "may_tranh": -1.0
+  },
+  "dung_radar": true, "radar_con_ms": 180, "nghi_radar": 0.35, "dung_kinh": true, "kinh_toi_gio": 25, "nghi_mon": 1.5, "dung_kim_khi_nhot": true,
+  "cong_tac": {
+    "_": "chưa kiểm nghĩa trong trận: tắt; bật lên chỉ làm cửa chặt hơn",
+    "bay": false, "tre_mang": false
+  }
+}

@@ -1,0 +1,129 @@
+# Não chuyên nghiệp (đánh người): TƯ DUY V1 ĐÃ DUYỆT, ĐANG LÀM BƯỚC 1
+Bắt đầu 19/12/2026. Luật chốt chung: [CHOT.md](../../CHOT.md) mục 11. Nick: HLM36.
+Cách làm: thảo luận TỪNG PHẦN, tư duy xong mới làm ("phải thật ổn thì mới đánh được người"). Học **từng item một**.
+
+## Tư duy của người dùng (19/12/2026; "có thể sửa nếu có cách ổn hơn")
+1. **Đầu game:** bật **full Khoan** rồi đặt bom farm như bình thường.
+2. **Farm vừa đủ:** tới mức tạm ổn là thôi, không cắm mặt vào farm; rồi **xen kẽ dame + farm item**; full thì không farm nữa, chỉ
+   **né và dame**.
+3. **Dùng item:** tận dụng và học cách dùng từng item một.
+4. **Dame bằng đặt bom là quan trọng nhất.**
+5. **Đi nửa ô:** đứng vắt 2 ô thì không nhận dame → nhân vật nên thường xuyên ở trạng thái nửa ô, cũng dễ đặt bom.
+6. **Luôn chủ động:** lúc nào cũng trong trạng thái đặt bom, dùng tối ưu số bom.
+7. **Không cần đuổi người để dame** (dễ lộ); đánh xen kẽ, tự do.
+8. **Nối sát giờ nổ:** mình biết chính xác giờ nổ → nối quả mới sát lúc nổ để họ bất ngờ. Nối từ **1 tới nhiều gốc bom**, không chỉ 1
+   gốc, để tự do nối và khó đoán.
+9. **Không lộ liễu, không dễ đọc / dễ đoán:** phải có tư duy đấu trí với người.
+10. Video người pro chỉ để tham khảo, học hỏi; đích là **đánh hay hơn họ**.
+
+## Đã biết từ số đo (SO_DO.md)
+- Vùng trúng: lệch ngang ≥ 15 px so với tâm ô tia thì không dính; dọc: thân ở trên tâm ô tia tới 29 px vẫn dính, ở dưới từ 6 px là
+  thoát. Theo mã game: chồng ≥ 316 px² mới dính. → Nửa ô NGANG có cơ sở, nửa ô DỌC lệch về một phía.
+- Nổ sau 2,975 s (2,87–3,07); dây chuyền nổ cùng nhịp; bóng hiện sau khi bấm ~83–90 ms. → Nối sát giờ nổ: phải bấm trước ≥ ~0,2 s.
+
+## Học từ 2 video pro (19/12/2026)
+Nguồn: 2 file `~/Desktop/Screen Recording 2026-12-19` (05.25.07 dài 113 s; 05.30.40 dài 67 s): game Boom đời cũ, đánh 1 đấu 1, cơ chế gần giống
+nhưng KHÔNG chắc số giống game mình. Xem bằng khung cắt: cả video thưa, các đoạn chính 2–2,5 hình/giây; chưa đo từng px.
+- **Farm ngắn:** video 1 phá gần hết thùng sau ~20–28 s, rải 3–6 quả / lượt sát nhau, vừa phá vừa nhặt; không quay lại vét thùng lẻ ở góc.
+- **Lúc giao tranh trên bàn luôn có 4–7 quả, chia 2–4 CỤM** cách xa nhau, giờ nổ khác nhau; nổ cụm này thì cụm kia đã đặt xong.
+- **Hai kiểu cụm:** (a) HÀNG 3–5 quả sát nhau → nổ thành 3–5 dải tia song song, lấp cả mảng; (b) BẬC THANG / quả lẻ chéo nhau → cắt lối, khó đoán.
+- **Giữ khoảng cách ~4–8 ô là chính**, lâu lâu cắt ngang sát đối thủ, thả 3–4 quả chéo quanh nó rồi chạy ra hướng khác ngay.
+- **Pha nhốt (video 1, ~105 s):** người thắng áp sát thả chéo 5 quả ở rìa trái → đối thủ bị đẩy xuống hàng dưới → đã có cụm dọc ở bên phải
+  → nổ ra 3 dải ngang liền nhau phủ đúng hàng đối thủ chạy. Tức là **cụm trước để LÙA, cụm sau để BẮT**, không phải 1 quả trúng.
+- **Nhốt xong không lao vào:** lùi ra, tiếp tục thả bom chặn quanh.
+- ~~Đứng sát mép tia rất nhiều~~: SAI, đo lại chỉ 3–23 % lần nổ họ ở trong 0,25 ô, trung vị cách 1,1 ô.
+- Video 2: đánh gần hơn, có dùng khiên và thú cưỡi; thả liền 4–6 quả thành hàng rồi đi song song với hàng đó.
+
+## Đối chiếu ý người dùng với số đo
+- **Nửa ô:** ô rộng 40 px, đứng vắt đúng giữa 2 CỘT (lệch 20 px mỗi bên) thì thoát tia DỌC của cả 2 cột; **không thoát tia NGANG chạy qua hàng đang
+  đứng**. Vắt 2 HÀNG để thoát tia NGANG của cả 2 hàng: chỉ có khe hẹp, đứng THẤP hơn
+  tâm hàng trên khoảng 6–11 px (tính từ vùng trúng −29 < dy < +6; chưa thử cố ý đứng vào khe này). → Nửa ô là trạng thái ưa thích khi nguy chính là tia dọc,
+  không phải miễn dame mọi hướng. Phải kiểm thêm trong game trước khi dựa hẳn.
+- **Nối sát giờ nổ:** đặt sớm hơn lúc nổ ~0,25–0,3 s là sát nhất hợp lý (trễ bóng hiện ~0,09 s + giờ nổ lệch ±0,1 s). Người thường không kịp
+  phản ứng với khoảng đó.
+
+## Người dùng chốt, lượt hỏi 1 (19/12/2026)
+- **Khoan:** vào trận dùng hết 3 cái ngay để thoát hốc, rồi đặt bom farm.
+- **Mức farm "đủ":** 5 bóng, tầm 5, tốc 8 → chuyển sang xen kẽ dame + farm; full thì chỉ né + dame.
+- **Nhặt:** món có lợi đều nhặt, gồm **Găng / Giày đá bóng** và **cuỗm món địch đang cần**; TRỪ thú cưỡi / pet. (Chỉ cho não chuyên nghiệp.)
+- **Kiểu đặt bom: KHÔNG được chỉ 1 tư duy** ("phải làm nhiều tư duy chứ không phải 1 tư duy, kiểu rộng lên") → nhiều lối đánh khác nhau,
+  đổi qua lại theo tình huống cho khó đoán. "Cụm lùa + cụm bắt" chỉ là MỘT trong số đó.
+- **Phân tích video phải từng khung một, không bỏ sót.** Video thứ 3: `Screen Recording 2026-12-19 at 05.51.38.mov`.
+- **Người trong video chỉ là pro, chưa phải master** (người dùng 19/12): học chỗ hay, nhưng phải tìm cả chỗ họ đánh dở để bot làm hơn.
+
+## TRỌNG TÂM: TIMING (người dùng 19/12/2026 ~06h)
+"Họ kém ở phần timing vì không biết thời gian bom nổ, nên mình phải làm mạnh phần thuật toán boom: múa bom, timing sát nút… luôn trong trạng thái
+chủ động và không để họ lùa vào góc."
+- **Vũ khí chính = biết chính xác giờ nổ từng quả**, gồm cả dây chuyền. Người chỉ ước chừng.
+- **Luôn chủ động:** mình là bên ra bom trước, địch phải phản ứng.
+- **Không bao giờ để bị lùa vào góc:** chống bị ép là yêu cầu ngang với gây dame.
+
+### Cách hiểu của Claude (đề xuất, chưa duyệt, chưa thử)
+1. **Nối sát nút:** gốc sắp nổ → thả quả mới nằm trong tia gốc. Địch tưởng quả mới còn 3 s, thật ra nổ gần như ngay. Tốc 10 đi 0,12 s / ô, người
+   phản ứng ~0,2–0,25 s → quả mới xuất hiện trước lúc nổ dưới ~0,4 s là rất khó né.
+2. **Cái khó là chính mình thoát kịp:** thả xong phải ra khỏi hàng + cột của nó. Giới hạn do mình, không do địch: trễ server ~0,09 s + giờ nổ lệch
+   ±0,1 s + thời gian ra khỏi ô. Ước 0,35–0,45 s trước lúc nổ; phải đo.
+3. **Nửa ô giúp đúng chỗ này:** thả bóng khi thân đã vắt sang ô bên thì chỉ cần nhích thêm là ra khỏi tia → nối sát hơn được.
+4. **Nhiều gốc:** giữ 2–3 gốc nổ lệch giờ ở các chỗ khác nhau; lúc nào cũng có 1 gốc sắp nổ để nối → địch không biết chỗ nào nổ trước.
+5. **Đảo giờ:** cùng hình bom nhưng lúc nối sớm, lúc sát nút, lúc không nối → địch không học được nhịp.
+6. **Chống bị lùa:** mỗi nhịp tính số lối thoát của mình nếu địch thả quả tệ nhất; còn ít lối thì ra chỗ rộng TRƯỚC, hoặc cho nổ gốc để mở lối.
+7. **Tính cho địch y như cho mình:** dùng bản đồ nguy + tìm đường từ chỗ ĐỊCH để biết quả nào làm nó hết đường thoát → thả quả đó.
+
+## Người dùng chốt, lượt hỏi 2 (19/12/2026)
+- **Nhốt được địch → chạm vào là chết ngay.**
+- **Tập với máy khó nhất (Cực khó) trước, ổn định rồi nâng lên BOT ĐẤU BOT**: 2 bot đánh nhau thật, không phải một bên chỉ né.
+- **Kiểu trận đích: 1 đấu 1.**
+- **Đổi mạng (nhốt được địch mà mình cũng có thể dính 1 quả): chỉ khi có khiên.** Không có khiên thì bỏ qua, chờ cơ hội khác.
+- **Ban đầu train 1 ĐẤU 4** (người dùng 19/12/2026, nguyên văn "ban đầu train 1vs4 boss trước nhé"; Claude hiểu: 1 nick HLM36 đấu 4 máy Cực khó).
+  Thứ tự: 1 đấu 4 máy Cực khó → bot đấu bot 1 đấu 1 → người thật 1 đấu 1.
+  Người dùng xác nhận thêm: máy ở mức KHÓ NHẤT (= Cực khó, nấc cuối, CHOT mục 3).
+
+## Kết quả phân tích từng khung 3 video (19/12/2026): [../VIDEO_PRO.md](../VIDEO_PRO.md)
+7 trận, 1.225 quả bom, 21 ca nhốt. Bản này thay nhận xét sơ bộ ở trên khi hai bên khác nhau. Dữ liệu gọn: `tai_lieu/video_pro/`.
+- **Bom giết người là bom nổ SỚM hơn giờ của nó:** 18 / 21 ca nhốt, quả trúng hiện ra < 1 s trước khi tia tới. Báo trước < 1 s: dính 6 / 47; 1–1,5 s:
+  1 / 14; ≥ 1,5 s: 0 / 29. → Ủng hộ trọng tâm TIMING của người dùng.
+- Số bom không quyết định thắng (87 so với 86 quả / phút). Họ bỏ khoảng 45 / 56 cơ hội nối gốc sắp nổ (ước); hầu như không nối nhiều cụm.
+- Nổ sớm chủ động bằng **Bóng điều khiển, Phi tiêu**: 5 / 24 cụm nhốt được (cụm khác 2–3 %).
+- Người sai timing: rời ô sớm thừa ~1,16 s, vào lại trễ ~1,07 s. Phản xạ không đo được.
+- **Kim cứu 14 / 14 lần trong 0,3–0,8 s** → thường phải nhốt 2 lần. Chỉ 2 lần họ chạy tới chạm.
+- Tự hại: 6 / 21 ca dính bom của chính mình. Bị ép góc: dấu hiệu sớm nhất là quả thứ 2–3 thẳng hàng hướng về tường.
+
+## Người dùng chốt, lượt hỏi 3 (19/12/2026)
+- **Mở trận: Sâm + 3 Khoan.** "Họ chỉ là tham khảo, mình thì tìm cách TỐI ƯU 100 %."
+- **Món làm nổ sớm: cả Bóng điều khiển, Phi tiêu, Đinh.**
+- **Lúc chưa có cơ hội: cứ RẢI KIỂU MÚA 2–3 chỗ**, "vui vui chờ thời cơ" (giữ ~2 quả để nối).
+- **Địch có nhiều Kim, khiên, pet** → đánh theo kiểu TÌM THỜI ĐIỂM để dame. **Chỉ lao vào chạm kết liễu khi địch đã HẾT HẲN** đồ cứu và chắc chết.
+- **Item: không xả quá nhanh, cũng không ôm khư khư**; chủ động lúc dùng lúc không, tìm thời điểm; train dần.
+
+# BẢN TƯ DUY V1 (Claude viết 19/12/2026; người dùng: "cứ chủ động làm tiếp, không cần xin phép")
+**Một câu:** luôn có 2–3 chỗ bom lệch giờ trên bàn, đợi lúc địch đứng trong vùng nổ được, rồi cho nổ sớm trong 0,25–0,8 s; còn lại thì múa, né, không bị ép góc.
+
+1. **Mở trận (0–15 s):** Sâm + 3 Khoan thoát hốc, farm bằng hàng 3–5 quả. Radar bật suốt trận.
+2. **Farm đủ** (5 bóng, tầm 5, tốc 8): chuyển sang xen kẽ; có cơ hội dame tốt hơn món gần nhất thì dame. Full thì chỉ né + dame.
+3. **Nền: múa bom.** Nuôi 2–3 gốc lệch giờ ở hàng / cột khác nhau, giữ ~2 quả để nối, di chuyển tự nhiên quanh cự ly vừa, không bám đuổi.
+4. **Chấm cơ hội mỗi nhịp:** với từng cách ra đòn, tính từ chỗ địch: sau khi thả nó còn mấy ô thoát kịp, báo trước bao lâu, mình có thoát chắc không, tốn món gì.
+   Nối sát gốc (một hoặc nhiều gốc) · Bóng điều khiển trong cụm · Phi tiêu từ xa · khiên + Đinh áp sát · tường ép mép · lùa rồi bắt · kích bom của địch · đá / đấm bom.
+   Chọn cách điểm cao nhất; không lặp 1 kiểu 2 lần liền; thỉnh thoảng ra đòn giả (rải mà không nối).
+5. **Món:** mỗi món có "giá" tăng khi sắp hết, giảm khi sắp hết trận hoặc khi địch đã cạn đồ cứu → không xả vội, không ôm.
+6. **Theo dõi đồ cứu của địch:** đếm số lần nó thoát nhốt (Kim / pet / khiên). Còn đồ cứu: nhốt để bào, không lao vào. Hết hẳn: lao vào chạm nếu đường an toàn.
+7. **Mình:** né + chống ép góc chạy song song mọi lúc (đếm ô thoát của mình nếu địch ra quả hiểm nhất hoặc kích bom ngay); pet, Superman, khiên tính vào độ liều;
+   đổi đòn chỉ khi có khiên; trước mỗi quả kiểm "cụm này bị kích ngay thì mình có dính không".
+8. **Học dần:** mỗi trận ghi mọi đòn (kiểu, báo trước, trúng / trượt, địch thoát bằng gì) → Codex phân tích, Claude sửa điểm.
+
+**Các bước làm:** (1) nối sát gốc + múa, không item → (2) thêm Bóng điều khiển → (3) Phi tiêu, Đinh + khiên → (4) theo dõi đồ cứu, chạm kết liễu → (5) đổi kiểu, đòn giả.
+Mỗi bước xong khi: số lần nhốt máy mỗi trận tăng mà số lần mình dính không tăng. Sân: HLM36, 1 đấu 4 máy Cực khó.
+
+## Người dùng chốt thêm (19/12/2026)
+- **Bóng điều khiển dùng kiểu NHANH, không đặt rồi chờ** (chờ rất lộ liễu, không ai dùng vậy): đặt → thoát tia → Space trong ~0,2–0,5 s. Nút kích = SPACE.
+
+# KẾT QUẢ BƯỚC 1 (Claude, 19/12/2026 07:02–07:53, 8 trận 1 đấu 4 máy Cực khó)
+Code: `nao_pro/`. Mổ lại: `python nao_pro/mo_tran.py do_dac/ban_ghi/20261219_07*_pro.jsonl.gz --chi-tiet`. Code đổi giữa các lô nên KHÔNG gộp 8 trận thành 1 tỉ lệ của 1 bản.
+- **Cách chấm đòn:** quả thả ở ô i nổ lúc nào (nối gốc) → địch cần bao lâu để thân ra khỏi mọi ô sẽ nổ → so với giờ báo trước.
+- **Đòn nối (37 quả nổ): trúng 25.** Theo báo trước: 0,3–0,5 s 9 / 12; 0,5–0,8 s 2 / 4; 0,8–1,2 s 4 / 6; 1,2–1,6 s 8 / 9; 1,6–3 s 2 / 5. Mẫu ít, và 2 quả cùng 1 vụ nổ tính riêng.
+- **Múa (nổ đủ giờ) trúng 127 / 1.263 quả**, farm 19 / 374: phần lớn số lần máy dính tới từ SỐ LƯỢNG quả múa, không phải từ đòn nối. Đòn nối ra ít: 0–12 quả mỗi trận.
+- **Nối sát nhất:** cửa còn cho khi gốc còn 0,37 s (tốc 10, giữa ô) / **0,32 s (nửa ô, lệch 10 px)**; tốc 6: 0,47 / 0,40 s (tính trên bàn tay). Trận thật: quả nối hiện trước lúc nổ ít nhất
+  0,29 s mà mình vẫn thoát; sát nhất cách mép vùng nổ 6 px.
+- **Khiên tự động của máy bật tới ~0,25 s TRƯỚC khi nổ.** Máy bị nhốt thường tự thoát sau 0,3–0,66 s; 28 trận cũ gần như không con nào chết dù bị nhốt tới 24 lần / trận.
+- **4 lần mình dính, 4 nguyên nhân:** lịch nguy báo thiếu ô sau thùng (đã sửa) · ép phím vào khối cứng lúc lệch tâm nên bị trượt sang hàng đang nổ (đã sửa) · rải 3 quả sau lưng thành tường,
+  trước mặt 2 máy (đã sửa: đếm ô thoát sau khi thả) · băng qua ô sắp nổ ngay trước mặt máy, bị bịt lối (thêm điểm trừ SAU trận 8, chưa đánh thật).
+- **Găng / Giày đá: chưa nhặt.** Chưa gặp bóng bị đá / đấm trong bộ nhớ nên chưa tính đúng được chỗ bóng dừng.

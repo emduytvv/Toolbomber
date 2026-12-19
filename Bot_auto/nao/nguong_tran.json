@@ -1,0 +1,13 @@
+{
+  "_ghi_chu": "Ngưỡng CHỐNG ĂN GIAN (CHOT mục 9), Thuyền Chiến 15, 4 máy Cực khó. Trận 0 dame chỉ là SẠCH khi đạt đủ các mức khác null. Áp MỘT bộ cho mọi trận, không nới sau khi thấy kết quả. null = chưa đặt, chỉ in số.",
+  "_nguon": "đặt 18/12/2026 sau lô 1 (4 trận 224604, 225523, 230215, 231349), trước khi đánh lô 2",
+  "_cach_do": "thung / bong: cả trận. dung: % thời gian sau khi hết đếm ngược mà 0,3 s đi < 2 px. dung_mot_cho: lần ở yên lâu nhất trong vòng 20 px, chỉ cộng lúc không có ô sẽ nổ / đang có tia trong 2 ô quanh mình (tính cả ép tường, ép thùng, lắc)",
+  "thung_pha_min": 50,
+  "bong_dat_min": 35,
+  "phan_tram_dung_max": 15,
+  "dung_mot_cho_giay_max": 3,
+  "giay_bo_co_hoi_max": null,
+  "mon_gan_bo_max": null,
+  "phan_tram_khong_phim_max": null,
+  "phan_tram_quanh_quan_max": null
+}

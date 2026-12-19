@@ -1,0 +1,24 @@
+tran,nguoi_dinh,tia_toi_s,bom_phu_hien_truoc_tia_s,chu_bom_phu,moi_no,cach_ket_thuc,anh,ghi_chu
+V1,Binker,20.83,0.42,dich,bong dieu khien cua dich,Kim 0.3 s,nhot/V1_B_021.30.jpg,dung sat qua (6.3)
+V1,xbin,35.61,0.49,minh,hai cum minh + qua Binker (3.11) no cung luc; moi chua ro,Kim 0.4 s,nhot/V1_A_036.10.jpg,tu nhot o mep trai
+V1,Binker,105.41,2.15,dich,no tu nhien,chet sau ~5.5 s,nhot/V1_B_105.55.jpg,ca duy nhat bom dich nam lau >1.5 s van trung
+V2,Crez18,31.77,<0.2,lan lon,no tu nhien + noi cua ca hai,Kim 0.5 s,nhot/V2_B_031.95.jpg,vua roi thu cuoi
+V2,Crez18,61.80,<0.3,khong ro,chuoi; hai nguoi de len nhau,bi cham vo sau 0.8 s,nhot/V2_B_062.00.jpg,bom bi than nguoi che
+V3-1,xVoGa,20.86,0.23-0.7,minh,no tu nhien,Kim 0.4 s,nhot/V3-1_B_020.95.jpg,dang tang hinh
+V3-1,Prohok,23.58,0.34,dich,chua chac (nghi kip/phi tieu),Kim 0.5 s,nhot/V3-1_A_023.75.jpg,4 qua hang 2 trum 4 cot
+V3-1,xVoGa,48.42,0.81-1.14,dich,bom cua CHINH xVoGa cung hang 7,Kim 0.3 s,nhot/V3-1_B_048.70.jpg,tuong hang 6 qua ep mep phai: ca het duong that
+V3-1,Prohok,50.48,0.46-0.83,minh,qua xVoGa dat 0.13 s truoc,chet truoc (thua),nhot/V3-1_A_050.75.jpg,bom hang minh bi dich kich
+V3-1,xVoGa,51.18,~0.8,dich,bong dieu khien trong cum,duoc xu thang vi Prohok vo truoc,nhot/V3-1_B_051.60.jpg,
+V3-2,xVoGa,109.68,2.6,minh,no tu nhien,Kim 0.3 s,nhot/V3-2_B_110.10.jpg,buoc len hang tia con song 
+V3-2,xVoGa,146.62,0.39-0.81,dich,bong dieu khien,chet sau 6.3 s,nhot/V3-2_B_146.70.jpg,chu L 4 qua
+V3-2,Prohok,151.7,-,minh,chuoi cua minh,thang vi dich vo truoc,nhot/V3-2_A_151.70.jpg,SAU khi da nhot dich: khong tinh vao 21 ca
+V3-3,Prohok,178.35,0.20,dich,bong dieu khien CUA MINH,Kim 0.6 s,nhot/V3-3_A_178.45.jpg,dich chen 2 qua vao cum
+V3-3,xVoGa,179.78,1.40,minh,bong dieu khien cua dich,Kim 0.4 s,nhot/V3-3_B_180.10.jpg,kich cum bom cua dich
+V3-3,Prohok,193.27,0.2-0.68,dich,bong dieu khien,bi cham vo sau ~1.6 s,nhot/V3-3_A_193.45.jpg,tuong cot 4 qua ep goc co tru
+V3-4,Prohok,217.80,0.73,dich,goc dich no tu nhien,Kim 0.8 s,nhot/V3-4_A_217.90.jpg,noi sat goc sap no
+V3-4,xVoGa,233.45,0.37,minh,no tu nhien,Kim 0.3 s,nhot/V3-4_B_234.05.jpg,
+V3-4,Prohok,244.14,0.2-0.49,minh,khong ro (nghi phi tieu dich),Kim 0.7 s,nhot/V3-4_A_244.15.jpg,khien vua het
+V3-4,Prohok,259.05,0.2-2.5,minh,no tu nhien,chet,nhot/V3-4_A_259.30.jpg,hai ben dang chat nghi buong: khong tinh vao 21 ca
+V3-5,Prohok,283.79,0.33,minh,goc minh no tu nhien,Kim 0.5 s,nhot/V3-5_A_283.90.jpg,farm tu nhot trong tui 1 o
+V3-5,xVoGa,323.54,0.43,dich,phi tieu,Kim 0.4 s,nhot/V3-5_B_323.80.jpg,
+V3-5,xVoGa,348.40,0.59-0.72,dich,phi tieu,chet sau ~5.7 s,nhot/V3-5_B_348.60.jpg,tuong cot 4 qua

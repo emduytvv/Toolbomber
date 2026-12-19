@@ -1,0 +1,147 @@
+# Bot_auto · Người dùng chốt
+
+Luật cho bot tự chơi mới (ưu tiên hơn mọi đề xuất / số đo không chắc). Người dùng là người chơi lâu năm, biết chơi pro.
+Lấy từ những gì người dùng đã chốt 15–18/12/2026 (bản gốc kèm ngữ cảnh: `train/tai_lieu/NGUOI_DUNG_CHOT.md`, số trong
+ngoặc), chỉ giữ TƯ DUY + LUẬT GAME, bỏ phần riêng của bot nhìn ảnh cũ. **Điều mới ghi vào đúng mục, kèm ngày; chưa chốt thì mục 10.**
+
+## 1. Mục tiêu
+- **Đích xa:** chơi như người pro, đánh người (PvP) (8, 51).
+- **Đích tạm:** hạ boss **Dark Hero** và **Super Fighter** ("Chiến binh truyền thuyết"); gặp con nào đánh con đó (51, 52).
+- **Thứ tự:** NÉ + DI CHUYỂN + FARM ổn hẳn trên sân test → săn boss (53). **19/12/2026: người dùng xem 2 trận, nói "quá ổn rồi"**
+  → sang chặng đánh, rẽ 2 NÃO, **làm NÃO SĂN BOSS trước** (săn Super Fighter…), não chuyên nghiệp sau.
+- **"Né ổn hẳn" = 0 lần dính dame trong 10 trận liên tiếp** trên sân test, kể cả lần khiên tự động / pet / Kim cứu
+  (người dùng 18/12/2026). "Có dữ liệu, có hết thông số rồi thì phải ổn hơn
+  rất nhiều."
+
+## 2. Cách làm bot
+- **KHÔNG GÒ BÓ, TỰ DO, CHƠI HAY** (người dùng 18/12/2026 ~22h: "không được quá gò bó… đích đến là tự do và chơi hay chứ
+  không phải gò bó vô các luật"). **Luật cứng duy nhất: không để dính bom.** Mọi điều khác trong file này (thứ tự nhặt, farm,
+  chỗ vắng, giữ phím…) là SỞ THÍCH để chấm điểm chọn nước đi, không phải lệnh cấm; nước nào an toàn + có lợi hơn thì làm.
+  Không thêm luật vá lẻ từng ca. Hai giới hạn của người dùng vẫn giữ: bộ nhớ chỉ đọc, không khiên tay ở sân test.
+- Làm trước: NÉ, dame để sau (18/12/2026): **đã xong phần né**, giờ làm dame (mục 11).
+- **Chỉ dùng DỮ LIỆU BỘ NHỚ game trong trận, không nhìn ảnh** (53). Đọc bộ nhớ: **CHỈ ĐỌC, KHÔNG GHI / sửa giá trị** (51).
+- **Viết lại thuật toán từ đầu**, không dùng lại code não / nhận diện của `train/`; chỉ giữ tư duy (file này) (53).
+- Ngoài trận (đăng nhập, dựng phòng): tạm dùng công cụ sẵn có (`treo/dang_nhap.py`, `train/dieu_khien/dung_phong.py`) tới
+  khi đọc được màn sảnh từ bộ nhớ (53).
+- **Cửa sổ NÃO** để người dùng theo dõi trực tiếp: cửa sổ phụ vẽ bàn từ bộ nhớ (ô nguy hiểm tô đỏ, đường bot định đi,
+  tầm từng máy…), cập nhật liên tục; kèm log ngắn mỗi quyết định (người dùng 18/12/2026).
+- **Phân tích bằng SCRIPT tự động**: bot ghi toàn bộ trạng thái bộ nhớ mỗi nhịp; mỗi lần dính dame script tự chỉ ra bóng
+  nào, bot đã biết chưa, lẽ ra đi ô nào; Codex chỉ đọc tóm tắt khi cần (người dùng 18/12/2026).
+- **KHÔNG làm sân giả lập**: thử thẳng trên game thật và theo dõi trực tiếp (người dùng 18/12/2026, bỏ hẳn ý giả lập cũ).
+- Không dùng AI (Claude / ChatGPT) chơi trực tiếp: quá chậm; AI để viết thuật toán (19).
+- **CỨ CHỦ ĐỘNG LÀM TIẾP, KHÔNG CẦN XIN PHÉP** (người dùng 19/12/2026): viết code, đánh trận tập / săn boss, xếp ô đồ, mua món đang dùng bằng vàng
+  thì làm luôn rồi báo. Vẫn giữ: bộ nhớ chỉ đọc, không Xu, không XÓA đồ, không tự commit git, không chiếm máy của người dùng. Chỉ hỏi khi cần
+  chốt LỐI CHƠI hoặc việc khó lùi lại.
+- **Có thông tin gì thì ghi vào folder này, gọn và sạch**, để dùng lâu dài và sau khi compact vẫn làm tiếp được (người dùng 19/12/2026;
+  cách ghi: README.md).
+- Tự làm, không nhờ người dùng việc lặt vặt (đưa nick về sảnh / phòng, chạy lại sau khi sửa); chỉ hỏi khi cần quyết lối
+  chơi / rủi ro lớn (20). Chỗ chưa rõ về cách chơi: đọc ghi chú trước, rồi hỏi người dùng (8).
+
+## 3. Nick, nhân vật, sân test
+- 2 nick: **BLUEE** (Siêu Lucy) và **HLM36** (Siêu Thiên Sứ); 2 nhân vật chỉ số như nhau; tool kiểm nhân vật trước trận (44).
+- Chỉ số đầu: Bóng 2, Sức nước (tầm) 2, Tốc 6; tối đa 9 / 8 / 10 (1).
+- **Sân test né: CHỈ 1 NICK BLUEE (Siêu Lucy), 1 MAP Thuyền Chiến 15**, Đấu trường, 4 máy **Cực khó** (43). Đổi từ HLM36
+  sang BLUEE 18/12/2026 21:3x: HLM36 không còn Siêu Thiên Sứ trong lưới nhân vật (chỉ có Thiên Sứ); người dùng chọn BLUEE.
+  (người dùng 18/12/2026: "có dữ liệu thì 1 map đủ rồi, cần gì 2 map"). Sau này nhiều nick: não mỗi nick chỉ dùng dữ liệu
+  của chính nó (34).
+- Ở sân test **chưa đánh máy**: chỉ né + di chuyển + farm + nhặt đồ (người dùng 18/12/2026).
+- **1 lô = 2 trận mỗi nick**, rồi phân tích + sửa, không chạy lặp nhiều lô khi chưa sửa gì (37).
+- Săn boss: 2 nick BLUEE + xyztt (19/12/2026, mục 11; thay ý 1 nick cũ (52)). Map nào tỉ lệ cũng như nhau, cứ tạo phòng lại
+  liên tục (53).
+
+## 4. Luật game người dùng xác nhận
+- Tia còn trên ô sau khi nổ VẪN gây dame (~0,5 s): cấm bước vào ô có tia tới khi tan hẳn (10).
+- Đứng nửa ô (thân vắt 2 ô): tia ở 1 trong 2 ô có thể không trúng; chỉ dùng làm chỗ trú CUỐI CÙNG (9).
+- Bóng của nick bạn cũng gây trúng (5).
+- **Máy Cực khó: tầm nổ TĂNG KHI NHẶT NƯỚC** như người (người dùng 18/12/2026). Bộ nhớ không lưu tầm máy → bot tự tính:
+  đếm Nước / Ultra từng máy nhặt (đồ biến mất ở ô máy đứng) + học từ tia thật mỗi lần bóng máy nổ; chưa biết thì giả
+  định dài cho an toàn. Đồng thời cho dò thêm bộ nhớ tìm tầm máy ở chỗ khác.
+- Nhặt Nước có làm dài tầm bóng ĐÃ đặt không (13, trước giả định CÓ): **đo 18/12: KHÔNG (26/26 quả)**.
+- **Địch / boss đang bị NHỐT: chạy tới CHẠM vào là CHẾT NGAY** (người dùng 19/12/2026, gồm cả boss). Ngược lại mình bị nhốt thì địch chạm
+  cũng chết → thoát nhốt phải thật nhanh.
+- **Bóng điều khiển: đặt xong bấm SPACE là NỔ** (người dùng xác nhận 19/12/2026). Còn quả này trên sân thì đừng bấm Space khi mình đang trong tia.
+  **Dùng kiểu NHANH: đặt là cho nổ gần như ngay, KHÔNG đặt rồi chờ** (người dùng 19/12: "chờ lộ liễu lắm, không ai dùng chờ cả", "kể cả bot").
+  Khớp video pro: từ lúc đặt tới lúc nổ trung vị 0,42 s. Áp cho cả 2 não.
+- Số đo thật (tốc, nổ, tia, vùng trúng, tầm máy…): [do_dac/SO_DO.md](do_dac/SO_DO.md).
+- Khiên bị động: chỉ **Khiên tự động xanh lá** có tác dụng, mỗi cái đỡ 1 lần (x2 = 2 dame); rồi Kim; Pet Thủy Long có thể
+  cứu thêm tới 2 lần theo tỉ lệ (36, 45, 14). → So bản bằng **số lần dính dame**, không bằng sống bao lâu (45).
+- Chữ S + vòng tim = Superman (pet), tăng chỉ số tạm (12). Mỗi map rơi kiểu đồ khác nhau (50).
+
+## 5. Né + di chuyển
+- **NÉ = KHÔNG BAO GIỜ BƯỚC VÀO Ô NGUY HIỂM**, đi tự do giữa các ô an toàn; ô nguy = ô có / sẽ có tia từ bóng đã biết. Không
+  thêm luật rắc rối (38).
+- **ĐƯỢC ĐI QUA Ô SẼ NỔ KHI CHƯA TỚI GIỜ NỔ** (người dùng 18/12/2026 ~22h: "bom đặt lúc nào ở đâu check được hết, tự tính
+  được thời điểm nổ… dựa vào đó để move qua những tia chưa nổ"). "Ô nguy hiểm" ở luật 38 = ô nguy hiểm **vào lúc mình ở đó**.
+  Điều kiện: ra khỏi ô đó trước giờ nổ SỚM NHẤT có thể (tính cả nổ lây, trễ server ~0,1 s, biên) và sau khi qua vẫn còn
+  đường trú. Chỉ đi QUA, không dừng / trú trong vùng sẽ nổ. Không biết chắc giờ nổ thì không qua.
+- **LUÔN GIỮ ≥ 1 PHÍM HƯỚNG, KHÔNG BAO GIỜ DỪNG / NHẢ HẾT PHÍM** (người dùng rất nhấn mạnh): đổi hướng = bấm phím mới trước
+  rồi mới nhả phím cũ; cần đứng thì giữ phím ép vào tường; đặt bóng vẫn giữ phím (48, 22).
+- Hết đường (ô đang đứng sắp nổ, ô kề đều nguy, không tường kề): **lắc trong 1 ô**; không lắc được mới đứng yên (48).
+- Chủ động ra **chỗ vắng** (xa máy, ít bóng cùng hàng / cột, nhiều lối thoát, không ngõ cụt), không chờ nguy tới mới chạy
+  (26, 29). Có nhiều ô an toàn rộng thì cứ chạy ra đó, không khựng (39).
+- Ngoại lệ đứng yên duy nhất: đang dùng vật phẩm qua bảng V (nếu bảng V cho đi thì vẫn đi) (24).
+
+## 6. Farm (đặt bóng phá thùng)
+- Còn thùng thì LUÔN farm; không có lúc "rảnh đứng chờ" (23).
+- **Có bao nhiêu suất bóng thì đặt hết**, không giữ suất; đặt nhiều / full bóng ở chỗ nhiều thùng, thùng lẻ 1 quả (28, 39, 40).
+- Farm chậm là lỗi nặng nhất: quyết đặt nhanh, nối việc liền mạch (25). **Đặt khi đang chạy** (đi ngang ô cần đặt thì bấm
+  Space, không dừng) (48).
+- Hốc kín: **1 ô an toàn tới kịp là đủ để đặt** (33). Xuất phát / hốc bị thùng bao kín: **đẩy thùng** nếu sau thùng có ô trống (21, 41).
+- Đầu trận dùng **Kính soi** ngay (soi vài ô quanh người), ưu tiên phá thùng có món còn cần (2, 32). **Mới (18/12/2026):**
+  dò trước xem bộ nhớ có sẵn đồ trong thùng không; có thì BỎ Kính soi / Radar, không thì vẫn dùng Kính rồi đọc kết quả
+  từ bộ nhớ.
+
+## 7. Nhặt đồ
+- **Thứ tự: NÉ > Ultra = Kim = Quỷ đỏ (mọi khoảng cách, chưa trần) > Bóng / Nước / Giày trong 7 ô > FARM > món > 7 ô**;
+  Kính soi chỉ tiện đường (40, 47, 49).
+- Món đã đầy (Bóng 9 / Nước 8 / Giày 10; Ultra khi Nước 8; Quỷ đỏ khi Giày 10) thì bỏ, coi như sàn (49).
+- **Cấm** (ô cấm, tránh hẳn): thú cưỡi, quỷ tím / xanh, Găng, Phi tiêu, Giày đá bóng, món lạ / chưa rõ (4, 49).
+- Quỷ đỏ (PC): bước vào bóng có thể đá bóng đi: não phải biết (49).
+
+## 8. Vật phẩm chủ động
+- **Sân test né: KHÔNG khiên tay** (người dùng 18/12/2026); khiên tự động / pet / Kim cứu vẫn tính là 1 lần dính dame.
+- **LUÔN NHỚ MÌNH CÓ PET THỦY LONG, phải biết TẬN DỤNG** (người dùng 19/12/2026; [PETS.md](../PETS.md)): bị nhốt thì pet cứu 60 % mỗi lần, tối
+  đa 2 lần / trận; cứu xong 60 % bật Superman (đo: 12 s, chỉ số 9 / 8 / 10). Áp cho CẢ 2 NÃO:
+  - Đếm số lần pet đã cứu trong trận (còn 2 / 1 / 0) và tính vào độ liều.
+  - Superman bật = 12 s mạnh nhất: lao vào đánh, đừng né suông; tìm đường / tầm bóng dùng chỉ số mới.
+  - Pet chỉ là lưới đỡ (40 % không cứu): không cố ý dính vì trông vào pet.
+- **Săn boss: được dùng HẾT, tuỳ bot** (Sâm, Khiên, Kim, Đinh, Keo, Bẫy, hẹn giờ…) (52). Đồ rẻ: chọn cách nhanh nhất.
+- **KIM PLUS KHÔNG DÙNG ĐƯỢC trong trận: bỏ qua hẳn món này** (người dùng 19/12/2026). Thoát nhốt chỉ tính Kim thường.
+
+## 9. Thiết kế não: NGƯỜI DÙNG DUYỆT (18/12/2026 tối)
+Bản duyệt: [tai_lieu/thiet_ke/nao_tong_hop.md](tai_lieu/thiet_ke/nao_tong_hop.md). Trả lời 1A 2A 3A 5A:
+- Radar đọc đúng tầm bóng máy thì **bật suốt trận** khi còn Radar (dùng Radar không phải khiên, được dùng ở sân test).
+- "Món trong 7 ô" = **7 ô theo đường an toàn đi được thật** (thay bán kính thẳng ở luật cũ 27).
+- Hai món cùng ưu tiên: lấy món **tới nhanh hơn, đường rút tốt hơn**.
+- Bản đã ổn thì **được đánh liền tới đủ 10 trận** không sửa giữa chừng (vẫn phân tích từng lô 2 trận).
+- **KHÔNG ĂN GIAN trận sạch** ("không ăn gian, bạn phải kiểm soát điều này chứ"): trốn một góc, đứng yên, bỏ farm để khỏi
+  dính dame thì trận đó KHÔNG tính. Claude tự đo và tự kiểm mỗi trận (thùng phá, bóng đặt, cơ hội đặt an toàn bị bỏ, món
+  cần mà không nhặt, thời gian đứng), tự đặt mức sau lô đầu, không hỏi lại người dùng.
+- Cho **mua 1000 Radar bằng vàng** cho BLUEE và kéo Radar vào ô đồ mang theo.
+
+## 10. Đang bàn (chưa chốt)
+Tư duy trước, làm sau: bàn xong từng câu thì ghi kết quả vào mục trên, xoá khỏi đây.
+- Thiết kế săn boss: [tai_lieu/thiet_ke/boss_tong_hop.md](tai_lieu/thiet_ke/boss_tong_hop.md) (nghiên cứu nền); **bản ĐÃ DUYỆT 19/12:
+  [tai_lieu/thiet_ke/nao_san_boss.md](tai_lieu/thiet_ke/nao_san_boss.md)**.
+
+## 11. HAI NÃO (người dùng 19/12/2026)
+**Não chuyên nghiệp: đã thảo luận 3 lượt, bản tư duy v1 coi như DUYỆT (19/12/2026), đang viết bước 1.** Não săn boss: đang săn thật.
+Tư duy người dùng đã nêu + chỗ đang bàn: [tai_lieu/thiet_ke/nao_chuyen_nghiep.md](tai_lieu/thiet_ke/nao_chuyen_nghiep.md).
+Chung: cùng phần đọc bộ nhớ, bản đồ nguy hiểm, cửa an toàn; **cần né thì vẫn né**; cả 2 não được dùng BẤT KỲ item nào khi cần.
+Khác nhau ở cách gây dame:
+- **Não 1: SĂN BOSS (Dark Hero / Super Fighter). Làm trước.** Xả item để dame NHANH: bật khiên, Đinh, Bóng điều khiển… tiêu thoải
+  mái, hạ nhanh để khỏi phải né lâu.
+- **Não 2: CHUYÊN NGHIỆP (đánh người / máy).** Dame mục tiêu bằng **múa bom**; giữ item cẩn thận, dùng đúng lúc; né bom; quan trọng
+  nhất là **tư duy đặt bom liên tục** để tận dụng hết suất bóng.
+- **"2 tab" = 2 agent, mỗi agent lo 1 não, làm song song; nhưng BÀN NÃO SĂN BOSS TRƯỚC** (người dùng 19/12/2026).
+- **Nick:** não săn boss = **BLUEE + xyztt** (phòng boss phải có 2 nick); não chuyên nghiệp = **HLM36**. Mật khẩu để ở
+  `treo/tai_khoan.json`, không ghi vào .md.
+- **Tìm boss: phòng ĐẠI CHIẾN, map bất kỳ, không cần chọn map**, 2 nick (thay ý Rừng 1 / Golem).
+- **xyztt đổi sang nhân vật "2 tốc độ chạy"** (người dùng 19/12/2026). Claude hiểu: kiểu Siêu Lucy / Siêu Thiên Sứ / Thiên Sứ (2 bóng,
+  chạy nhanh), lấy trong số nhân vật nick đang có.
+- **Boss chết thì rơi vàng. TÚI VÀNG MÀU ĐỎ = 100.000 vàng, MỖI NGƯỜI CHỈ NHẶT ĐƯỢC 1 TÚI** (người dùng 19/12/2026). → Boss gục: mỗi
+  nick lấy 1 túi đỏ trước (2 nick 2 túi khác nhau), có túi rồi thì bỏ túi đỏ còn lại, đi nhặt vàng lẻ. Vẫn né tia.
+- **Đánh boss: VÔ TRẬN DÙNG SÂM LUÔN để giết cho dễ** (người dùng 19/12/2026).
+- Săn boss tiếp: **đợi não đánh boss viết xong rồi chạy một thể** (người dùng 19/12/2026).
+- **Tìm trận phải THẬT NHANH, KHÔNG DELAY; sửa xong phần này rồi mới train** (người dùng 19/12/2026).
+- **Super Fighter dùng Kim (nước phủ gần cả bàn): BẬT KHIÊN SẴN trước khi đánh trúng**, nó dùng Kim thì bù thêm khiên ngay.
