@@ -130,3 +130,19 @@ Code: `nao_pro/`. Mổ lại: `python nao_pro/mo_tran.py do_dac/ban_ghi/20261219
 - **Phi tiêu: chủ yếu BẮN BOM CỦA MÌNH cho nổ nhanh**, địch không kịp phản ứng. Bắn bom của địch thì hơi khó, thỉnh thoảng thôi; tập trung bom mình trước.
 - **Đánh người: KHÔNG dùng Keo** (họ nhìn là thấy, không dính). Keo chỉ dùng với máy / boss.
 - **Địch vừa thoát nhốt: GIÃN RA RỒI MÚA TIẾP**, không tham đánh ngay.
+
+# SỬA TRƯỚC LÔ KẾ (Claude, 19/12/2026 ~08:30, mới kiểm offline, CHƯA đánh thật)
+- **Chạm lúc địch đang nhốt = chết, có bằng chứng (3 / 3):** trận 072921, 3 máy chết đúng lúc mình ở sát: lệch (7, 8), (0, 9), (1, 20) px, sau khi bị nhốt 1,48 / 2,00 / 0,52 s. 2 ca đầu do
+  não ra lệnh lao tới, ca thứ ba tình cờ. Ca chết thứ 4 (Ghost, 072606) là nằm 5,98 s tự chết, mình không chạm.
+- **Cửa sổ chạm máy rất ngắn** (104 lần thoát): còn nhốt sau 0,2 / 0,3 / 0,4 / 0,5 / 0,6 s = 86 / 79 / 61 / 29 / 17 %. 98 % số lần có điểm chạm ngoài tia (máy hay bị nhốt ở mép vùng nổ).
+  Mình ở trong 100 px lúc nó bị nhốt: 12 / 108 lần (~1,5 lần / trận).
+- **Chạm sớm (chỉ đấu MÁY, `doi_thu` = "may"):** cách <= 100 px, xác suất nó còn nhốt lúc tới >= 35 %, đường thẳng không chạm tia, tới nơi còn đường sống. `doi_thu` = "nguoi": chỉ khi hết đồ cứu.
+  Mỗi lần ghi `pro_cham`: chết / thoát, gần nhất mấy px, đã được cứu mấy lần, mấy khiên.
+- **Chỗ đứng sẵn (`rinh`):** gốc còn 0,75–1,9 s → cộng điểm cho ô SẠCH cách ô thả <= 2 bước, ô thả phủ được vùng địch và có lối ra nghiêng.
+- **Giãn ra:** trừ điểm mọi ô trong 4 ô quanh địch vừa thoát nhốt (~1 s bất tử).
+- **Nhịp nặng tách đôi:** nhịp đã dài thì việc duyệt đặt bom dời sang nhịp sau (trễ thêm ~8 ms).
+
+## Rút ra sau 8 trận đầu (Codex 19/12, Claude chốt cách sửa)
+- Máy có khiên tự động bật sớm: đòn báo trước < 0,8 s chỉ lấy được KHIÊN của máy (14 / 14), không nhốt. Với máy: đòn nhanh bào khiên trước, rồi mới nhốt. Người thì khác.
+- Múa gần (≤ 4 ô) mới ăn: múa xa hơn thì máy dính giảm 62 % dù số bom gần như cũ.
+- Mình dính chủ yếu do bị máy bịt lối lúc băng qua vùng sắp nổ hoặc tự rải tường chữ L.

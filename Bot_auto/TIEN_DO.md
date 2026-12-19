@@ -10,7 +10,7 @@ Luật người dùng chốt: [CHOT.md](CHOT.md). Mục 2 có quyền chủ đ�
 | Não né + farm | `nao/` | XONG, **BẢN KHOÁ** (10 trận 0 dính, commit `1ed8d52`); 19/12 sửa 1 dòng `nguy.py` (thùng bị 2 quả với tới), chưa đánh lại chuỗi |
 | Tìm boss 2 nick | `san_boss/` | XONG: ~1,7 s / vòng, 54 vòng liền không hỏng; gặp boss ~12 % số lần vào; có nhặt map thưởng (`nhat_thuong.py`) |
 | Não săn boss | `nao_boss/` | **Lô 2 hạ 5 / 5**, không ai gục (tổng 11 trận: hạ 9, hoà 2). Đang chỉnh 3 điểm trước lô 3 |
-| Não chuyên nghiệp | `nao_pro/` | BƯỚC 1 (múa bom + nối sát nút): 8 trận, nhốt máy nhiều nhưng còn dính 4; chờ Codex phân tích rồi sửa |
+| Não chuyên nghiệp | `nao_pro/` | BƯỚC 1 (múa bom + nối sát nút): 8 trận, nhốt máy nhiều nhưng còn dính 4; đang sửa theo Codex, kế tiếp lô 4 trận |
 
 ## Nick (PID đổi khi mở lại game)
 | Nick | Việc | PID | Ghi nhớ |
@@ -22,12 +22,13 @@ Luật người dùng chốt: [CHOT.md](CHOT.md). Mục 2 có quyền chủ đ�
 ## Việc tiếp theo
 **Não săn boss** (tư duy: [tai_lieu/thiet_ke/nao_san_boss.md](tai_lieu/thiet_ke/nao_san_boss.md), số đo: [bo_nho/BOSS.md](bo_nho/BOSS.md))
 1. Lô 2 (bản `dfe8a264bda5`): 3 Super Fighter + 2 Dark Hero, hạ hết; BLUEE nhốt 1, xyztt 0; vàng +188.117 / +42.290.
-2. Đang sửa: nhặt MỌI túi đỏ (~5.600 vàng / túi với BLUEE), tận dụng lúc boss dính Keo (đang phí ~70 %), Dark Hero chết ở lần nhốt 5 hoặc 6. Xong → lô 3 = 10 trận.
+2. **Đang săn lô 3 = 10 trận** bằng bản `0f53171b189a` (nhặt mọi túi đỏ, bám boss dính Keo; đánh gắt hơn). BLUEE gục 2 trận trong 5 trận đầu thì quay về bản lô 2
+   (`git checkout 24c96f2 -- Bot_auto/nao_boss`). Còn biết: đi vào ngõ cụt sát boss, boss thả bóng gây nổ dây chuyền.
 3. Ổn rồi mới cho xyztt đánh cùng.
 
 **Não chuyên nghiệp** (tư duy v1 + mọi ý người dùng: [tai_lieu/thiet_ke/nao_chuyen_nghiep.md](tai_lieu/thiet_ke/nao_chuyen_nghiep.md))
-1. Bước 1 đã đánh 8 trận (07:02–07:53): mình dính 4 (khiên tự động đỡ), máy dính có bom mình 99 lần, máy chết 4, đều hoà. CHƯA đạt: còn dính, p99 ~7–8 ms,
-   ít đòn nối. Codex đang phân tích (`tai_lieu/phan_tich/20261219_pro_lo1.md`) → sửa → lô tiếp.
+1. Bước 1 đã đánh 8 trận (07:02–07:53): mình dính 4 (khiên tự động đỡ), máy dính có bom mình 99 lần, máy chết 4, đều hoà. [Phân tích Codex](tai_lieu/phan_tich/20261219_pro_lo1.md).
+   **Đang gộp sửa rồi đánh lô 4 trận đóng băng code.** Đạt bước 1 khi: mình dính ≤ 1 cả lô, máy dính > 8 / trận, p99 ≤ 6 ms.
 2. Bước 2–5: Bóng điều khiển → Phi tiêu, Đinh + khiên → đếm đồ cứu, chạm kết liễu → đổi kiểu, đòn giả. Rồi bot đấu bot, rồi người thật 1 đấu 1.
 
 **Rương Hero: KHÔNG mở, không cần quan tâm, cứ train** (người dùng 19/12).
