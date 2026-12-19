@@ -191,3 +191,6 @@ Chưa có lượt nào đứng giữa 2 ô mà CẢ 2 đều có tia → phải 
 (lệch ngang ≥ 15 VÀ lệch xuống ≥ 6 px), đúng lời người dùng "giẫm ở góc"; đang đo. Space → tia hiện (202 lần Đinh): trung vị 0,059–0,071 s, p05 0,039, p95 0,118 s. Tia chấm theo x, y trên máy mình; chạm 1 khung hình là dính.
 **Thứ tự làm:** (1) đo dải giữa 2 cột và góc dưới trên game thật, lúc còn khiên tự động / có khiên dự phòng; (2) kiểu "lướt" trong lớp Dinh, dùng chung 2 não: chọn hướng chạy + điểm bấm theo tốc lúc đó, kiểm cả lúc nổ SỚM nhất và
 trễ phím; (3) không đủ điều kiện (tốc thấp, bị chặn, lệch) thì mới dùng kiểu khiên; (4) không giảm tỉ lệ nổ 100 % của Đinh.
+
+**ĐINH LƯỚT: lần đầu làm được thật (155450_luot, 15:55):** Đinh ở ô P, đứng lệch xuống 15 px, chạy NGANG, Space lúc lệch ngang 13,6 px → nổ sau 0,073 s lúc thân đã lệch (28,6 ; 15) px → chạy tới cột bên rồi rẽ xuống: **không dính, không khiên**, tốc 6.
+Đứng yên ở góc dưới (18 ; 13,1) suốt lúc tia cháy: cũng không dính. Mỗi kiểu mới 1 lượt. Ô bom theo (y + 4) // 40: lệch xuống ≤ 15 px thì bom vẫn vào ô P, ~17 px là rơi ô dưới. Cần ô bên và 2 ô dưới trống.

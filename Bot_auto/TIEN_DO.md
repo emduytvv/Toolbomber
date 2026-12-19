@@ -20,6 +20,14 @@ Luật người dùng chốt: [CHOT.md](CHOT.md) (mục 2 cách làm + review; m
 | 6 | Nhặt vàng sau khi boss chết hết sót (đang ~5 / 75 món) | `a4cf…` | Sửa offline bằng `san_boss/thu_nhat.py`, kiểm thật chung lô boss kế |
 | 7 | Gộp phần chung 2 não vào `mon/`: Kim / pet, chống bịt lối, TinhDon (cửa an toàn để cuối, main duyệt mới gộp) | `a4cf…` | Đã chung: bảng V, vòng nối, dùng món (lớp tính), di_dung. Não chưa gắn hết (bảng ở cuối `mon_chung.md`) |
 
+## TẠM DỪNG 15:56 (người dùng: sắp hết usage, fable tốn)
+**Không gọi agent dậy tới khi người dùng cho.** Nối lại bằng SendMessage đúng mã (trí nhớ còn), không mở agent mới. Cho chạy TỪNG agent một để đỡ tốn.
+| Agent | Xong (ước lượng) | Còn lại | Bản nháp ngoài git |
+|---|---|---|---|
+| HLM36 `ae4ed5f9a1952a8b0` | Đinh lướt ~50 %: đo thật 1 / 1 lượt lướt nổ đúng ô mà KHÔNG dính, không khiên (155450_luot, tốc 6); đứng yên góc dưới 1 / 1 không dính; giữa 2 cột dính 2 / 2. Đã gắn noi_vong, sửa lây nổ | đo thêm, code kiểu lướt vào `mon/don_no.py`; giữ lối ra sau từng quả; chốt mạng; quả cuối có mục tiêu thật; lô 2 trận | `nao_dong_bang/dang_do_1556/dl` |
+| Não boss `a74959d5822e6145f` | ~75 %: 6 mục lô 9 đã viết trong bản nháp `nao_moi`, đang thêm bài kiểm lô 9 | chạy đủ bộ kiểm 2 bộ ô, đưa vào `nao_boss_moi/`, đóng băng, đánh thật | `nao_dong_bang/dang_do_1556/boss2/nao_moi` (gốc: `scratchpad/boss2/`) |
+| Phần chung `a4cf6ccc8ad8453d8` | ~65 %: bảng V, Radar, Kính, lây nổ xong; đề xuất cửa an toàn đã viết | nhặt vàng (đang thử biến thể đường nhặt, `san_boss/thu_duong.py`), gộp Kim / lối thoát / TinhDon vào 2 não | `nao_dong_bang/dang_do_1556/chung` |
+
 ## Đang chạy
 | Cái gì | Mã / lệnh | Xong thì |
 |---|---|---|
