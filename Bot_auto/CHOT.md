@@ -34,7 +34,7 @@ ngoặc), chỉ giữ TƯ DUY + LUẬT GAME, bỏ phần riêng của bot nhìn 
   chốt LỐI CHƠI hoặc việc khó lùi lại.
 - **Có thông tin gì thì ghi vào folder này, gọn và sạch**, để dùng lâu dài và sau khi compact vẫn làm tiếp được (người dùng 19/12/2026;
   cách ghi: README.md).
-- **CỨ CHƠI RỒI TỰ CẢI THIỆN QUA CÁC TRẬN, KHÔNG GÒ BÓ QUÁ** (người dùng 19/12/2026 ~12:00). Áp cho cả 2 não:
+- **CỨ CHƠI RỒI TỰ CẢI THIỆN QUA CÁC TRẬN, KHÔNG GÒ BÓ QUÁ** (người dùng 19/12/2026 ~11:18). Áp cho cả 2 não:
   - Con số người dùng nêu (vd 7 / 6 / 8) là điểm xuất phát; bot và Claude tự chỉnh theo kết quả trận, không hỏi lại từng số.
   - Ưu tiên chấm điểm trượt mượt thay cho "đủ X thì mới được làm Y". Thêm luật cấm chỉ khi bản ghi chứng minh cần.
   - Chỉnh theo xu hướng nhiều trận, không chạy theo may rủi của 1–2 trận. Giữ bản tốt nhất để lùi lại.

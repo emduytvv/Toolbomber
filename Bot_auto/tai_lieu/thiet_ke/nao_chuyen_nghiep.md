@@ -172,7 +172,7 @@ Bảng V: Radar, Khoan, Keo, Bẫy chuột, Bóng tàng hình, Vỏ chuối, Khi
 4. **Phải nhận ra người thật trong phòng** và áp luật chạm của người (chỉ khi hết đồ cứu) cho riêng người đó; hiện `doi_thu` đặt chung cả trận.
 5. p99 6,1 / 6,5 ms, quá đích 6.
 
-## Farm tới đâu: ƯỚC LƯỢNG THEO TRẬN, không mốc cứng (người dùng 19/12/2026 ~11:50; THAY mốc 5 bóng / tầm 5 / tốc 8)
+## Farm tới đâu: ƯỚC LƯỢNG THEO TRẬN, không mốc cứng (người dùng 19/12/2026 ~11:15; THAY mốc 5 bóng / tầm 5 / tốc 8)
 "Tăng mốc vừa đủ lên 7-6-8, trong lúc đó vừa farm vừa đánh. Ước lượng tuỳ trận chứ không cố định; map còn ít thùng thì đi đánh luôn. Chỉ số cố định thì luật cứng quá."
 
 **7 / 6 / 8 chỉ là điểm tựa.** Bỏ 4 pha nhảy bậc, thay bằng 1 số "độ muốn farm" từ 0 tới 1, tính lại liên tục, trượt mượt:
