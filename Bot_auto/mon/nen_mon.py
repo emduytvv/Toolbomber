@@ -32,6 +32,8 @@ class TinhThe:
     h: int = None                                                      # hướng đang chạy (kể cả trớn); None = đứng yên
     suc: int = 2; suat: int = 1
     bong: dict = field(default_factory=dict)                           # {ô: (giờ nổ dự kiến, tầm, của mình?)}; Bóng điều khiển: giờ nổ = None
+    hien: dict = field(default_factory=dict)                           # {ô: giờ máy bóng ở đó HIỆN trong bộ nhớ}
+    cho_space: frozenset = frozenset()                                 # ô vừa bấm Space mà bóng chưa hiện (~0,08 s): coi như đã có bóng
     xa_minh: frozenset = frozenset()                                   # ô các Bóng điều khiển của mình đang nằm
     bay: dict = field(default_factory=dict)                            # {ô: "pin" | "glue" | "net" | "banana"} mọi bẫy đang trên sàn
     tia: dict = field(default_factory=dict)                            # {ô: giờ tia tan}

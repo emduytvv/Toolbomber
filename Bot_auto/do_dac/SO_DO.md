@@ -43,6 +43,10 @@ Không có tăng tốc: 50 ms đầu không chậm hơn lúc chạy đều. Vị
 | trống | chặn | **luôn rẽ được**, game tự trượt về tâm (11 / 11, lệch tới 18,8 px), mất 25–78 ms |
 | trống | trống | đi luôn, **giữ nguyên độ lệch**, không về tâm (9 / 11; 2 ca trượt, chưa rõ) |
 | chặn | trống | lệch **≥ 10 px: tự trượt SANG làn bên** rồi đi (8 / 8, mất 75–148 ms); < 10 px: đứng yên (4 / 5) |
+- **SỬA 19/12 (14 trận HLM36, `nao_pro/cua_pro.py` hàm `truot`): trượt sang làn bên KHÔNG đối xứng.** Làn mình bị chặn (tường / thùng / bóng), ô bên + ô chéo trống:
+  ép phím NGANG mà lệch XUỐNG ≥ ~2 px → trượt xuống ngay (6 / 6, sau 5–30 ms); lệch LÊN tới 9 px → đứng yên (0 / 19). Ép phím DỌC: lệch ngang 1–5 px đứng yên (0 / 27), ≥ 6 px trượt (2 / 2).
+  Ép mép bàn: không trượt. Hay chết vì: đang ép thùng đứng trú, bom nổ làm vỡ thùng CHÉO → làn dưới vừa mở vừa có tia → bị trượt vào (trận 114418: giây 4,0, 38,9, 120,3). Dùng chung được cho `nao/`.
+  **Kiểm lại bằng 70 trận BLUEE (`mon/do_truot.py`): ép ngang lệch XUỐNG trượt 82 / 83, kể cả chỉ 0,5–1,5 px (8 / 8)** → coi như lệch xuống chút nào cũng trượt; lệch lên và ép dọc < 4,5 px: như nhiễu (~7 %). Hàm chung: `mon/di_dung.py`.
 - **Phím bấm SAU thắng** khi giữ 2 phím (cả ngược chiều). Bấm mới trước rồi nhả cũ: **không khựng** (≤ 16 ms, 17 / 19; lớn nhất 33 ms).
 - Nhả trước 30 ms rồi mới bấm: khựng 39–46 ms. Đúng ý "luôn giữ ≥ 1 phím".
 
@@ -173,6 +177,20 @@ Công thức dựng xong ở trận thứ 5; 3 trận sau là kiểm độc lậ
 - **Bóng điều khiển:** bấm → hiện 0,06–0,08 s; Space → nổ 0,12–0,18 s; cả đòn 0,25–0,34 s (4 đòn). 1 lần Space đầu không kích, bấm lại sau 0,36 s mới nổ.
 - **Máy Cực khó rời vùng nổ của bom mình sau khi bóng hiện:** p25 0,17 / **trung vị 0,23** / p75 0,33 / p90 0,53 s (2.718 lượt, 14 trận; đo theo ô của x2, y2). Còn trong vùng lúc nổ: báo trước < 0,5 s 9 / 46,
   0,5–0,8 s 3 / 48, 0,8–2 s 17 / 179.
+
+- **Phi tiêu, thêm số (19/12, 4 trận 104934 / 105248 / 111312 / 111626):** bấm → bom nổ 0,20 s (cách 2), 0,21 s (cách 3), 0,29 s (cách 4), 0,33 s (cách 5), 0,36 s (cách 6), 0,36 và 0,45 s (cách 7). 1 lần bom không nổ theo
+  (cách 4), 1 lần ném xong bom tự nổ đúng giờ (0,82 s). Chưa rõ vì sao.
+- **Bóng điều khiển:** 12 đòn / 4 trận: cả đòn 0,28–0,44 s, kích → nổ 0,14–0,19 s.
+- **Phi tiêu bay theo hướng MẶT lúc game nhận món, không phải lúc bấm** (soi 6 lần ném ở 114733, 120700, 121015): 2 lần đổi phím hướng 6 và 10 ms sau khi bấm → bom nhắm tới KHÔNG nổ; 4 lần đổi sau 13–55 ms →
+  nổ đúng. → Giữ nguyên hướng ≥ 50 ms sau khi bấm ném (chưa thử riêng từng mốc, mẫu ít). Không cần đứng yên.
+- **Phi tiêu trúng ít với máy là do NGƯỠNG XẢ:** 12 lần ném / 4 trận, 4 lần ném khi xác suất ăn ~0 (chỉ vì phủ nhiều ô).
+- **Bẫy chuột của MÌNH nhốt được chính mình** (121015: đặt ô 162 giây 26,4, giẫm lại giây 27,9 → nhốt, Khiên tự động KHÔNG bật). Với máy: 0 / 3. Vỏ chuối: lên sàn vài lần, chưa thấy máy nào trượt.
+- **Keo, đặt qua bảng V:** 9 lần lên sàn (0,28–0,30 s từ lúc mở bảng), máy dính 6 (0,1–1,1 s sau). Các lần hụt trước đó là bot tự đóng bảng, chưa tốn món. Keo làm máy chậm bao nhiêu: CHƯA đo.
+- **Bẫy chuột:** lên sàn 2, máy dính 0. **Bóng tàng hình:** tác dụng chưa đo được. **Vỏ chuối:** chưa dùng.
+- **Bảng V đang mở thì phím số bị nuốt** (trận 105248 giây 43,9: khiên không lên).
+
+- **MÁY CỰC KHÓ CHỈ TỰ THOÁT NHỐT ĐÚNG 3 LẦN** (19/12, 18 trận HLM36, 293 lần nhốt): đã thoát 0 / 1 / 2 lần → còn nhốt sau 0,7 s chỉ 4 / 2 / 3 %, chết 1 / 193. Đã thoát ≥ 3 lần → sau 0,7 s còn 65–100 %, sau 1 s 42–75 %,
+  chết 39 / 100; phần còn lại thoát chủ yếu nhờ MÁY KHÁC TỚI CHẠM (34). → Lần nhốt thứ 4 trở đi: lao tới chạm ngay, chọn con ở xa đồng đội nó.
 
 ## K. Đá bóng: lần đầu gặp (19/12/2026, trận 101333, giây 32–180, 32 cú)
 - **Quỷ đỏ (mã 13) cho ĐÁ ĐƯỢC BÓNG:** nhặt xong người +0xa4 (`kick`) = 1 tới hết trận (không chỉ tăng tốc). Khớp lời người dùng ở CHOT mục 7. Giày đá (mã 5) có thể giống, chưa đo.

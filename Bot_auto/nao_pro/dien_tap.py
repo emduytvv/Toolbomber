@@ -12,7 +12,7 @@ from nguy import trung_nhieu
 from kieu import SoDo, COT, HANG
 from duong import BEN, VEC, N, cs, o_, o_cua, tam_px, o_phu
 
-O_DO = ["spring", "shieldplus", "shield", "needle", "remote", "pin", "dart", "ginseng", "radar", "tshield", "autoshield", "drill", "hbomb", "banana", "glue", "trap", "scanner", "cautoshield"] + [""] * 6      # bộ 19/12 10:02
+O_DO = ["spring", "tshield", "shield", "glue", "remote", "pin", "dart", "ginseng", "radar", "", "autoshield", "drill", "", "banana", "needle", "trap", "scanner", "cautoshield"] + [""] * 6      # bộ 19/12 12:00: không Khiên Plus
 
 
 class Phim(DieuKhien):
@@ -25,7 +25,7 @@ def chay(giay=60, hat=1, ke=False, luoi=None, toc_pt=18.0):
     rd = random.Random(hat); random.seed(hat); luoi = luoi or "".join("1" if (i % COT, i // COT) in ((6, 6), (7, 6), (8, 6), (1, 1), (13, 1), (1, 11), (13, 11)) else "0" for i in range(N)); so = SoDo(); dk = Phim(); sk = []; t0 = 1000.0; t = t0; dt = 0.0083
     v = VongPro(dk, None, "diễn tập", lambda ten, **k: sk.append((round(t - t0, 2), ten, k)))
     trong = [i for i in range(N) if luoi[i] == "0" and sum(luoi[j] == "0" for _, j in BEN[i]) >= 2]; gan = lambda o: min(trong, key=lambda i: abs(i % COT - o[0]) + abs(i // COT - o[1])); x, y = tam_px(gan((3, 3))); may = [dict(id=f"m{k}", x=float(tam_px(i)[0]), y=float(tam_px(i)[1]), h=rd.randrange(4)) for k, i in enumerate((gan((11, 3)), gan((11, 9)), gan((4, 9)), gan((9, 2))))]
-    bong = []; tia = []; hen = []; dinh = set(); khien = 0.0; tui = {"radar": 6, "shieldplus": 3, "spring": 3, "shield": 2, "needle": 1, "dart": 3, "remote": 3, "pin": 3}; sid = 0; bst = 0; dem = Counter(); dinh_truoc = False; bay = []; hit_cu = -9; radar = t0; bay_den = None
+    bong = []; tia = []; hen = []; dinh = set(); khien = 0.0; tui = {"radar": 6, "tshield": 1, "spring": 3, "shield": 2, "needle": 1, "dart": 3, "remote": 3, "pin": 3}; sid = 0; bst = 0; dem = Counter(); dinh_truoc = False; bay = []; hit_cu = -9; radar = t0; bay_den = None
     def no(ds, t):
         hang = list(ds); xong = []
         while hang:
@@ -34,6 +34,8 @@ def chay(giay=60, hat=1, ke=False, luoi=None, toc_pt=18.0):
             bong.remove(b); xong.append(b); phu = o_phu(luoi, b["o"], b["suc"])[0]
             for j in phu: k = abs(j % COT - b["o"] % COT) + abs(j // COT - b["o"] // COT); tia.append((j, t + 0.033 * max(0, k - 1), t + 0.033 * max(0, k - 1) + 0.76))
             hang += [z for z in bong if z["o"] in phu]
+        tuoi = [t - b["t"] for b in xong]
+        if xong and max(tuoi) >= 2.7 and not any(b["xa"] for b in xong): g = sum(x < 0.6 for x in tuoi); dem["goc"] += 1; dem["goc_bo_trong"] += len(xong) == 1; dem["goc_noi_sat"] += g > 0; dem["goc_keo2"] += g > 1      # cùng thước dem_noi.py
         return xong
     while t - t0 < giay:
         t += dt; gio = t - t0 + 5
@@ -44,6 +46,7 @@ def chay(giay=60, hat=1, ke=False, luoi=None, toc_pt=18.0):
             elif k == "dinh_no": dinh.discard(e[2]); sid += 1; b = dict(id=sid, o=e[2], t=t, suc=8, xa=False, bst=0); bong.append(b); no([b], t); bst += 1
             elif k == "dinh": dinh.add(e[2])
             elif k == "khien": khien = t + 2.97
+            elif k == "khien5": khien = t + 4.97
             elif k == "dart": no([b for b in bong if b["id"] == e[2]], t)
         no([b for b in bong if not b["xa"] and t - b["t"] >= 2.975], t); tia = [z for z in tia if z[2] > t]; bay = [z for z in bay if z[5] > t]
         o_tia = {}
@@ -89,6 +92,7 @@ def chay(giay=60, hat=1, ke=False, luoi=None, toc_pt=18.0):
             if mon == "remote": hen.append((t + 0.08, "bong", i, True))
             elif mon == "pin": hen.append((t + 0.08, "dinh", i))
             elif mon in ("shield", "shieldplus"): hen.append((t + 0.08, "khien"))
+            elif mon == "tshield": hen.append((t + 0.08, "khien5"))
             elif mon == "radar": radar = t + 30
             elif mon == "spring" and h is not None: bay_den = (t + 0.06, t + 0.39, x, y, h)
             elif mon == "dart" and h is not None:

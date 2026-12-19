@@ -97,7 +97,7 @@ def tim(tt, goc=(), toi_da=3, chi_goc=None):
     v = max(tt.v, 60.0); nhip = max(40.0 / v + T["du_nhip"], T["nghi_space"]); suat = min(tt.suat - len(goc), toi_da); now = tt.now; ra = []
     if suat <= 0: return ra
     C = cum(tt, [(o, t + TRE_HIEN) for o, t in goc]); moi_o = {o for o, _ in goc}; cx, cy = tam_px(tt.o); lech0 = 0.0 if goc else 0.5 * (abs(tt.x - cx) + abs(tt.y - cy))
-    cam0 = sum(1 << i for i, k in tt.bay.items() if k in ("net", "glue", "pin")); o0, t0 = goc[0] if goc else (tt.o, now); xa = None; nb = cam0
+    cam0 = sum(1 << i for i in tt.bay); o0, t0 = goc[0] if goc else (tt.o, now); xa = None; nb = cam0
     for i in tt.bong: nb |= 1 << i
     for i in moi_o: nb |= 1 << i
     for n0, (no, vg, os_) in enumerate(C):
@@ -107,7 +107,7 @@ def tim(tt, goc=(), toi_da=3, chi_goc=None):
             if n1 == n0: continue
             if no - 0.95 < a < no + T["sach_sau"]: sau |= m          # trú ở đó thì dính cụm khác (tia còn cháy / sắp nổ)
             if no - 1.6 < a < no - 0.03: chan |= m                           # quả nối đặt vào vùng cụm nổ trước: nổ theo nó mất
-        if xa is None: xa = _buoc(tt, o0, T["xa_o"], cam0)
+        if xa is None: xa = _buoc(tt, o0, T["xa_goc"] if goc else T["xa_o"], cam0)
         for i, b in xa.items():
             if not (vg & ~chan & ~nb) >> i & 1: continue
             toi = t0 + (b * 40 + lech0) / v * 1.05
@@ -140,6 +140,58 @@ def cham(tt, v):
         if gm >> o & 1: q -= p_an(kip(tt, e, {i: v.no for i in o_trong(gm)}, tt.now - 9), e)
         xa = v.gio[0] - tt.now
         if xa > 0.35: q *= max(0.15, 1.35 - xa)                        # đoán chỗ địch càng xa càng kém tin
+        if q > 0.01: p[d.id] = round(min(q, 0.97), 3)
+    return p
+
+
+class Nem(NamedTuple): dung: int; h: int; bom: int; d: int; toi: float; bay: float; vung: int; tranh: int; som: float
+
+
+def chuoi(tt, o):
+    """mặt nạ vùng nổ nếu quả ở ô o nổ NGAY, kéo theo mọi quả trong tia"""
+    m = phu(tt.luoi, o, tt.bong[o][1]); con = {i: phu(tt.luoi, i, b[1]) for i, b in tt.bong.items() if i != o and b[0] is not None}
+    while True:
+        them = [i for i in con if m >> i & 1]
+        if not them: return m
+        for i in them: m |= con.pop(i)
+
+
+def tim_nem(tt, xa=4, cua_minh=True):
+    """KẾT VÒNG KIỂU "NÉM CHO NỔ": mọi chỗ đứng ném Phi tiêu làm cụm đang nằm nổ sớm -> [Nem]. Bom nổ sau `bay` giây kể từ lúc bấm, địch không có báo trước nào ngoài lúc tiêu bay.
+    dung, h = ô đứng + hướng quay mặt; bom = ô quả trúng tiêu, cách d ô, đường trống; toi = giờ tới chỗ đứng; tranh = -1 nếu chỗ đứng đã sạch, không thì ô phải bước NGANG sang ngay sau khi ném (bom tầm dài: ô thẳng
+    hàng gần như luôn trong tia); som = nổ sớm hơn giờ tự nổ bao nhiêu giây. Có khiên che thì khỏi tránh. Chấm bằng cham_nem"""
+    c = TS["phi_tieu"]; v = max(tt.v, 60.0); ra = []; di = _buoc(tt, tt.o, xa, sum(1 << i for i in tt.bay)); cx, cy = tam_px(tt.o); lech = 0.5 * (abs(tt.x - cx) + abs(tt.y - cy)); C = cum(tt); no = {i: a for a, _, os_ in C for i in os_}
+    for o, b in tt.bong.items():
+        if b[0] is None or cua_minh and b[2] is False: continue
+        m = None
+        for h in range(4):                                              # đi từ quả bom ra theo hướng h; người đứng đó ném theo hướng ngược lại
+            i = o
+            for d in range(1, c["xa_nhat"] + 1):
+                i = next((j for g, j in BEN[i] if g == h), None)
+                if i is None or tt.luoi[i] != "0" or i in tt.bong: break
+                if d < c["gan_nhat"] or i not in di: continue
+                toi = tt.now + (di[i] * 40 + lech) / v * 1.05; bay = c["goc"] + c["moi_o"] * d
+                if no[o] - toi < bay + T["nem_som"]: continue            # sắp tự nổ rồi: ném phí
+                if m is None: m = chuoi(tt, o)
+                khac = 0
+                for a, z, _ in C:
+                    if a < toi + bay + 0.9 and not z >> o & 1: khac |= z
+                if tt.het_khien > toi + bay + TS["tia"] + 0.1 or not (m | khac) >> i & 1: tranh = -1
+                else:
+                    tranh = next((j for g, j in BEN[i] if g // 2 != h // 2 and tt.luoi[j] == "0" and j not in tt.bong and not (m | khac) >> j & 1 and tt.tia.get(j, 0) < toi + 0.05), None)
+                    if tranh is None or T["nem_tranh"][0] + T["nem_tranh"][1] / v > bay - c["bien"] * 0.5: continue
+                ra.append(Nem(i, h ^ 1, o, d, toi, bay, m, tranh, no[o] - toi - bay))
+    return ra
+
+
+def cham_nem(tt, n):
+    """{id: xác suất ăn} của 1 cú ném: địch chỉ biết từ lúc tiêu bay"""
+    vd = {i: n.toi + n.bay for i in o_trong(n.vung)}; p = {}
+    for d in tt.dich:
+        if trong(tt, d, n.toi + n.bay): continue
+        e = cho_dich(tt, d, max(n.toi - tt.now, 0.0))
+        if not n.vung >> e.o & 1: continue
+        q = p_an(kip(tt, e, vd, n.toi), e) * max(0.15, min(1.0, 1.35 - (n.toi - tt.now)))
         if q > 0.01: p[d.id] = round(min(q, 0.97), 3)
     return p
 

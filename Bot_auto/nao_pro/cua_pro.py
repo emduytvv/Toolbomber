@@ -5,12 +5,14 @@
   - no_som = {id bóng: (sớm, muộn)}: quả sẽ nổ sớm vì mình kích / ném phi tiêu.
 """
 import copy
+from nap_mon import nap_mon
 import nguy
 from cua import Cua, BanThem, TamThem, bong_gia
-from duong import San, MAI, BEN, VEC, phu_nho, gop, o_cua, tam_px
+from duong import San, MAI, BEN, VEC, o_phu, phu_nho, gop, o_cua, tam_px
 from kieu import Khoang, COT
 from tam import TamBong
 
+di_dung = nap_mon("di_dung")[0]
 NGAY = 2.99                                                 # bóng giả định "đặt từ ngần này giây trước" = sắp nổ ngay
 
 
@@ -77,13 +79,29 @@ class CuaPro(Cua):
         if self.kich_space: self.kich_space = False; return            # Space này là lệnh KÍCH: không có bóng mới
         super().da_bam_space(i, t, tam)
 
+    tach = True
+    def _tinh(self, bt, tam, now):
+        """nguy.tinh nhưng tính RIÊNG bóng đã nổ và bóng đang nằm: quả đã nổ (nao/ giữ thêm 0,5 s để dự báo tia) KHÔNG kéo nổ quả thả sau nó. Trộn chung thì quả vừa thả cạnh vụ nổ bị tưởng là
+        nổ ngay (agent não boss tìm ra 19/12). Thùng quả đã nổ với tới: coi như đã vỡ khi tính tia của bóng đang nằm (báo rộng hơn, không hẹp hơn)"""
+        het = bt.bong; cu = {i: b for i, b in het.items() if b.mat}
+        if not cu or not self.tach or len(cu) == len(het): return nguy.tinh(bt, tam, self.so, now)
+        luoi = bt.luoi; vo = set()
+        try:
+            bt.bong = cu; a = nguy.tinh(bt, tam, self.so, now); bt.bong = {i: b for i, b in het.items() if not b.mat}
+            for b in cu.values(): vo |= {j for j in o_phu(b.luoi_no or luoi, b.r * COT + b.c, tam.tam_ne(b.id)[0])[1] if luoi[j] == "2"}
+            if vo: bt.luoi = "".join("0" if i in vo else z for i, z in enumerate(luoi))
+            lich = nguy.tinh(bt, tam, self.so, now)
+        finally: bt.bong = het; bt.luoi = luoi
+        for o, ks in a.o.items():
+            for k in ks:
+                if k.nguon != -1: lich.them(o, k)
+        lich.du_bao.update(a.du_bao); return lich
+
     def _lich(self, them=(), no_som=None):
         ban, tam, now = self.ban, self.tam, self.now
-        if not (self.dinh or self.xa or self.dang_no or no_som or self.dinh_ke):
-            bt, lich = super()._lich(them); return bt, self._them_lan(lich) if self.lan else lich
         gia = {}; tb = {}; ns = {**self.dang_no, **(no_som or {})}
         for n, (i, t, s) in enumerate(self.cho + list(them)): gia[-10 - n] = bong_gia(-10 - n, i, now - NGAY if i in self.dinh else t); tb[-10 - n] = TamBong(-10 - n, (), s, "minh", True, s, None, True)
-        bt = BanPro(ban, gia, now, self.xa, ns); lich = nguy.tinh(bt, TamThem(tam, tb), self.so, now)
+        bt = BanPro(ban, gia, now, self.xa, ns); lich = self._tinh(bt, TamThem(tam, tb), now)
         yen = {i for i in self.xa if i not in ns and i in lich.du_bao and not lich.du_bao[i][2]}
         if yen:
             for o in list(lich.o): lich.o[o] = [k for k in lich.o[o] if k.nguon not in yen]
@@ -95,7 +113,10 @@ class CuaPro(Cua):
 
     def _san(self, bt, lich, gap=False):
         """+ khiên; nhớ sân của lần thử gần nhất (đã có quả định đặt) để đếm ô thoát sau khi thả"""
-        san = self.san_thu = super()._san(bt, lich, gap); e = self.het_khien
+        self.tt.duoc_giam = gap
+        try: san = self.san_thu = super()._san(bt, lich, gap)
+        finally: self.tt.duoc_giam = False
+        e = self.het_khien
         if e > self.now:
             for i, ks in enumerate(san.khoang):
                 if ks:
@@ -112,6 +133,11 @@ class CuaPro(Cua):
         for c in phu_nho(san.luoi, p, tam)[0]: k = gop([list(z) for z in san.khoang[c]] + [[a, a + dai]]); s.khoang[c] = k; s.sach_tu[c] = k[-1][1]
         return s
 
+    def diem_toi(self, x, y, h, dt=None):
+        """+ game TỰ TRƯỢT sang làn bên khi ép vật cản lúc lệch tâm (luật + số đo: ../mon/di_dung.py; trận 114418 bị trượt 3 lần vào làn vừa nổ). Cộng 0,035 s: đổi phím xong 1-2 khung hình sau mới hết trượt"""
+        if h is None or di_dung.truot(self.san, x, y, h, self.now) is None: return super().diem_toi(x, y, h, dt)
+        return di_dung.diem_truot(self.san, x, y, h, self.tt.toc(self.now) * ((self.ts["tam_xet"] if dt is None else dt) + 0.035), self.now)
+
     def duyet_don(self, x, y, h, suat):
         """như duyet_dat, cho phép thả lúc thân đã gần ra khỏi ô (nửa ô) và dư ít hơn -> (được, lý do, dư giây lớn nhất)"""
         ts = self.ts; cu = ts["bien_space"], ts["du_dat"]; ts["bien_space"], ts["du_dat"] = self.tsp["bien_space"], self.tsp["du_don"]
@@ -121,17 +147,20 @@ class CuaPro(Cua):
         if not ok: return False, vi, 0.0
         return True, "", min(9.0, max(kq.du(j) for j in kq.sach))
 
-    def duyet_no(self, x, y, h, no_som):
+    def duyet_no(self, x, y, h, no_som, du=None):
         """các quả trong no_som nổ SỚM trong khoảng đã cho thì mình còn đường sống (tính cả trôi theo hướng đang giữ) không"""
         bt, l = self._lich((), no_som); san = self._san(bt, l); x1, y1 = self.diem_toi(x, y, h, self.ts["du_doan"])
         if san.cham(x1, y1, self.now)[0]: return False
-        kq = self.kq_thu = san.tim2(x1, y1); return any(kq.du(j) >= self.tsp["du_don"] for j in kq.sach)
+        du = self.tsp["du_don"] if du is None else du; kq = self.kq_thu = san.tim2(x1, y1); return any(kq.du(j) >= du for j in kq.sach)
 
-    def duyet_dinh(self, x, y, i):
+    def duyet_dinh(self, x, y, i, sap_dat=False):
         """thả bóng lên ô Đinh mình đang đứng: nổ dưới chân sau 58-73 ms. Chỉ khi khiên ĐÃ XÁC NHẬN còn đủ lâu và hết khiên vẫn có đường"""
         if o_cua(x, y) != i or max(abs(x - tam_px(i)[0]), abs(y - tam_px(i)[1])) > 20 - self.tsp["bien_space"]: return False
-        if self.khien_con() < self.tsp["mon"]["khien_can"]: return False
-        bt, l = self._lich([(i, self.now, self.tt.minh["suc"])]); san = self._san(bt, l)
+        if self.khien_con() < self.tsp["mon"]["khien_can" if sap_dat else "khien_tha"]: return False
+        cu = self.dinh; self.dinh = cu | {i}                                  # sap_dat: thử như Đinh đã nằm đó
+        try: bt, l = self._lich([(i, self.now, self.tt.minh["suc"])])
+        finally: self.dinh = cu
+        san = self._san(bt, l)
         return not san.cham(x, y, self.now)[0] and bool(san.tim2(x, y).sach)
 
     def gio_bi_kich(self, i):

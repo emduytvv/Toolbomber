@@ -12,7 +12,7 @@ HUONG = {"Right": 0, "Left": 1, "Down": 2, "Up": 3}                   # trườn
 class DocTinhThe:
     def __init__(self, phe, phan_xa=None, loai="boss"): self.phe = set(phe); self.loai = loai; self.phan_xa = TS["doi_thu"][loai]["phan_xa"] if phan_xa is None else phan_xa; self.hien = {}; self.mien = {}; self.kh = 0.0
 
-    def nhip(self, now, luoi, nguoi, bong, tia=None, bay=None, tui=None, pw=None, xa=(), keo=(), suat=1, xa_minh=None, het_khien=None, h="do", gio=1.0):
+    def nhip(self, now, luoi, nguoi, bong, tia=None, bay=None, tui=None, pw=None, xa=(), keo=(), suat=1, xa_minh=None, het_khien=None, h="do", gio=1.0, cho_space=()):
         for i in bong: self.hien.setdefault(i, now)
         self.hien = {i: t for i, t in self.hien.items() if i in bong}; m = next((n for n in nguoi if n["minh"]), None)
         if m is None: return None
@@ -31,4 +31,4 @@ class DocTinhThe:
         for i, (c, r) in bong.items(): o = r * COT + c; t = None if i in xa else max(self.hien[i] + TS["no_thuong"], now + 0.01); B[o] = (t, (pw or {}).get(i) or max(m["suc"], 2), None)
         xo = frozenset(bong[i][1] * COT + bong[i][0] for i in (xa if xa_minh is None else xa_minh) if i in bong)
         return TinhThe(now, luoi, m["x"], m["y"], max(m["toc"], 1) * TS["px_moi_nac"], (HUONG.get(m["huong"]) if m["di"] else None) if h == "do" else h, m["suc"] or 2, suat, B, xo, {r * COT + c: k for (c, r), k in (bay or {}).items()},
-                       {r * COT + c: now + z for (c, r), z in (tia or {}).items()}, het_khien, tui or {}, dich, ban, gio > 0.1)
+                       {r * COT + c: now + z for (c, r), z in (tia or {}).items()}, het_khien, tui or {}, dich, ban, gio > 0.1, hien={r * COT + c: self.hien[i] for i, (c, r) in bong.items()}, cho_space=frozenset(cho_space))

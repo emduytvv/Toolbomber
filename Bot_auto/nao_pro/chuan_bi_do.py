@@ -2,6 +2,7 @@
 
     python chuan_bi_do.py PID thu                           mở bảng mua từng món, gõ 999, lưu ảnh bảng_<món>.png rồi HỦY (không mua)
     python chuan_bi_do.py PID mua MON --co N --vang V       mua đúng 1 lần; chặn nếu số đang có / vàng khác, hoặc bảng khác ảnh duyet_<món>.png (người xem rồi chép)
+    python chuan_bi_do.py PID xep_1200                      bộ 19/12 ~12:00 từ bộ 10:00 (bỏ Khiên Plus, 2 Khiên đội, 4 Keo, Kim ra góc)
     python chuan_bi_do.py PID xep                           xếp bộ 19/12 ~10:00 từ bộ 06:50; kiểm từng cú kéo, lệch là dừng
 Ảnh ở $ANH_DO. Không bấm XÓA / TRANG BỊ, không trả Xu. Dựa trên do_dac/mua_radar.py, do_dac/xep_radar.py, treo/xep_do.py.
 """
@@ -87,10 +88,26 @@ def xep(pid):
     b = anh(cs, "xep_sau"); xd.log("sau:", xd.doc_o(b)); cs.bam(*xd.DONG_LAI); time.sleep(0.5); xd.log("KẾT QUẢ:", "được" if ok else "HỎNG"); return 0 if ok else 1
 
 
+def xep_1200(pid):
+    """Bộ người dùng chốt 19/12/2026 ~12:00: bỏ Khiên Plus khỏi mọi ô (kéo về túi, KHÔNG XÓA), 2 Khiên đội, 4 Keo, Kim ra ô góc. Chạy ở phòng chờ. Từng cú kéo lệch dự tính là dừng"""
+    cmd = xd.M.cmd_file(pid)
+    if os.path.exists(f"/tmp/sacnuoc_autoclick_{pid}"): xd.M.ONCE.add(cmd)
+    cs = xd.cua_so.CuaSo(xd.M.find_wid(pid), cmd, xd.M.click, pid)
+    if not xd.mo_bang(cs): xd.log("không mở được bảng Vật dụng"); return 1
+    a = anh(cs, "x12_truoc"); o = xd.doc_o(a); ok = True; xd.log("trước:", o); G = lambda k: ("g", k); tui = (xd.O_TUI[0][0] + 33, xd.O_TUI[0][1] + 28)
+    if o.get(1) != "lo_xo" and o.get(3) != "khien" or any(trong(a, p) for p in (2, 4, G(2), G(4))): xd.log("ô khác bộ 10:02: dừng, không kéo"); ok = False
+    for ten, tu, den, doi in (("Khiên đội đổi chỗ Khiên Plus", G(2), 2, (2, G(2))), ("Keo đổi chỗ Kim", G(4), 4, (4, G(4))), ("Khiên Plus về túi", G(2), None, (G(2),))):
+        if not ok: break
+        x, y = xd.toa_do(tu); x2, y2 = tui if den is None else (xd.toa_do(den)[0] + 15, xd.toa_do(den)[1] + 14); cs.keo(x + 15, y + 14, x2, y2); time.sleep(0.6); b = anh(cs, "x12_" + ten.replace(" ", "_")); d = khac(a, b)
+        dung = set(d) == set(doi) and (trong(b, tu) if den is None else not trong(b, den)); xd.log(f"kéo {ten}: ô đổi {d} {'đúng' if dung else 'KHÔNG như dự tính: dừng'}"); a = b; ok = dung
+    b = anh(cs, "x12_sau"); xd.log("sau:", xd.doc_o(b)); cs.bam(*xd.DONG_LAI); time.sleep(0.5); xd.log("KẾT QUẢ:", "được" if ok else "HỎNG"); return 0 if ok else 1
+
+
 if __name__ == "__main__":
     v = sys.argv
-    if len(v) < 3 or v[2] not in ("thu", "mua", "xep"): print(__doc__); sys.exit(2)
+    if len(v) < 3 or v[2] not in ("thu", "mua", "xep", "xep_1200"): print(__doc__); sys.exit(2)
     if v[2] == "thu": sys.exit(shop(int(v[1]), "thu", CHO_MUA))
+    if v[2] == "xep_1200": sys.exit(xep_1200(int(v[1])))
     if v[2] == "xep": sys.exit(xep(int(v[1])))
     if v[3] not in CHO_MUA: sys.exit("chỉ được mua radar / khoan")
     sys.exit(shop(int(v[1]), "mua", (v[3],), int(v[v.index("--co") + 1]), int(v[v.index("--vang") + 1])))

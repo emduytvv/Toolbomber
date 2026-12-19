@@ -23,11 +23,15 @@ class TinhDon:
         ts = self.ts; self.san, self.now, self.dich, self.luoi = san, now, dich, ban.luoi; ds = []
         for b in ban.bong.values():
             if b.mat: continue
-            z = tam.tam_cua(b.id); r = (z.tam_uoc or z.tam_ne) if z else 2; i = cs(b.o); ds.append([b.id, i, phu_nho(ban.luoi, i, min(r, 14))[0], max(b.t_dau + ts["no"], now + 0.02) if not dac_biet or b.id not in dac_biet else max(dac_biet[b.id], now + 0.02), b.id in la_minh])
+            z = tam.tam_cua(b.id); r = (z.tam_uoc or z.tam_ne) if z else 2; i = cs(b.o); ds.append([b.id, i, phu_nho(ban.luoi, i, min(r, 14))[0], max(b.t_dau + ts["no"], now + 0.02) if not dac_biet or b.id not in dac_biet else max(dac_biet[b.id], now + 0.02), b.id in la_minh, min(r, 14)])
         ds.sort(key=lambda z: z[3])
-        for a in ds:                                                        # dây chuyền đang có sẵn
-            for b in ds:
-                if b[3] > a[3] and b[1] in a[2]: b[3] = a[3]
+        for _ in range(len(ds)):                                            # dây chuyền đang có sẵn: lan tới khi ổn định (1 lượt thì chuỗi >= 3 quả đặt ngược thứ tự ra giờ nổ sai)
+            doi = False
+            for a in ds:
+                for b in ds:
+                    if b[3] > a[3] and b[1] in a[2]: b[3] = a[3]; doi = True
+            if not doi: break
+        ds.sort(key=lambda z: z[3])
         self.bong = ds; self.chay = {cs((x.c, x.r)): now + max(x.con, 0.0) + 0.12 for x in ban.tia}; self.o_bong = {b[1] for b in ds}
 
     def cum(self, cach=0.25, minh=True):

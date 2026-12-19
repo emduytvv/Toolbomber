@@ -4,7 +4,7 @@
     python nao_pro/vong_pro.py --xem FILE                                                tính lại trên bản ghi, không gửi phím
 Bản ghi: do_dac/ban_ghi/<giờ>_pro.jsonl.gz. Hết trận tự chạy mo_tran.py (đòn, nguồn dính) + nao/mo_xe.py (mình dính vì sao).
 """
-import argparse, hashlib, json, os, signal, struct, subprocess, sys, threading, time
+import argparse, hashlib, json, os, shutil, signal, struct, subprocess, sys, threading, time
 D = os.path.dirname(os.path.abspath(__file__)); NAO = os.path.join(D, "..", "nao")
 for p in (NAO, D):
     if p not in sys.path: sys.path.insert(0, p)
@@ -14,11 +14,12 @@ from duong import VEC, o_cua
 from giu_phim import MA_PHIM
 from nao_pro import NaoPro
 import phong_khoa
-from bang_v import BamMon, DieuKhienPro
+from nap_mon import nap_mon
+_bv = nap_mon("bang_v")[0]; BamMon, DieuKhienV, CanhBang = _bv.BamMon, _bv.DieuKhienV, _bv.CanhBang      # bấm món + bảng V: 1 bản chung ../mon/bang_v.py
 from vat_pham import VatPham
 
 TEN = "xHyo"
-BAN = hashlib.md5(b"".join(open(os.path.join(x, f), "rb").read() for x in (D, NAO) for f in sorted(os.listdir(x)) if f.endswith((".py", ".json")))).hexdigest()[:8]      # dấu bản code: để biết cả lô cùng 1 bản
+BAN = hashlib.md5(b"".join(open(os.path.join(x, f), "rb").read() for x in (D, NAO, os.path.join(D, "..", "mon")) for f in sorted(os.listdir(x)) if f.endswith((".py", ".json")))).hexdigest()[:8]      # dấu bản code: để biết cả lô cùng 1 bản
 
 
 def doc_tsp():
@@ -31,12 +32,13 @@ class NguonMauPro(choi.NguonMau):
         super().__init__(g); truoc = g.doc.doc; self.xong = threading.Event(); self.xong.set()
 
         def doc():
-            s = truoc()
+            s = truoc(); NguonMauPro.xong_that = bool(s and s.get("xong")) or NguonMauPro.xong_that and bool(s and s.get("man") == 4)
             if s is not None and s["man"] == 4 and self.s is not None: self.s = {**self.s, "phi_tieu": self._phi_tieu(g.doc), "ctrl": self._ctrl(g.doc)}
             if s is not None and self.cho_mau: self.cho_mau = False; self.xong.clear(); self.xong.wait(0.012)
             return s
         g.doc.doc = doc
 
+    xong_that = False                                                      # mẫu cuối của trận có cờ xong (nao/choi.py bỏ qua mẫu đó nên não không thấy)
     cho_mau = False; pt_tho = None; ten_mon = None
     def _ctrl(self, doc):
         """tên món đang ở ô Ctrl (0x7b5804: số thứ hai; -1 thì số thứ nhất). CHỈ ĐỌC"""
@@ -81,7 +83,7 @@ class VatPhamPro(VatPham):
         nao = self.nao; gio = ban.mau.gio; m = ban.minh
         if gio < 0.1 or qd.viec == "ngoai" or m is None: return None      # đang đếm ngược: game từ chối món, bảng V không mở
         if qd.viec == "nhot":
-            o = self._muon("needle", o_do, tui, now, 0.35) if nao.kim_ngay(now, ban) else None
+            o = self._muon("needle", o_do, tui, now, 0.35) if nao.kim_ngay(now, ban) else None      # ô số -> phím; ô Ctrl đang là Kim -> Ctrl; không thì bảng V (BamMon). Quá 0,35 s chưa thoát: thử lại, xem _kim
             if o: nao.t_kim_bam = now
             return o
         if gio < 4 and nao.tt.sam_tu is None and self.lan.get("ginseng", 0) < 4 and "ginseng" in o_do[:8]:
@@ -99,8 +101,8 @@ class VatPhamPro(VatPham):
 
 class VongPro(VongChoi):
     def __init__(self, dk, cs=None, ten_nguon="", su_kien=None, xem=False, tsp=None):
-        super().__init__(dk, cs, ten_nguon, su_kien, xem); self.bm = BamMon(dk, self._sk); self.o_do = (); self.tsp = tsp or doc_tsp(); self.nao = NaoPro(self.so, self.ts, self.tsp, self._sk, xem)
-        self.so_nhot = 0; self.nhot_cu = False
+        super().__init__(dk, cs, ten_nguon, su_kien, xem); self.bm = BamMon(dk, self._sk); self.cb = CanhBang(dk, self.chup, self._sk, self.bm) if self.chup else None; self.o_do = (); self.tsp = tsp or doc_tsp(); self.nao = NaoPro(self.so, self.ts, self.tsp, self._sk, xem)
+        self.so_nhot = 0; self.nhot_cu = False; self.t_mau = 0.0; self.dut = []; self.tai = os.getloadavg()[0]
         if self.tsp["danh"]: self.vp = VatPhamPro(self.ts); self.vp.nao = self.nao; self.vp.bam_ten = lambda mon: self._bam(mon, self.o_do)
 
     def _sap_no(self, now, gan=1.1):
@@ -108,7 +110,22 @@ class VongPro(VongChoi):
         m = self.ban.minh; san = self.nao.san
         return m is None or san is None or any(a - now < gan and b > now for a, b in san.khoang[o_cua(m.x, m.y)])
 
+    chup = None                                                            # hàm chụp cửa sổ (choi_that gắn vào): để nhận ra bảng V do NGƯỜI DÙNG mở giữa trận rồi đóng lại
+    kim_lan = 0; dang_nhot = False; ctrl_cu = None; auto_cu = None; mat_auto = 0
+    def _nhot(self, s, now):
+        """đang bị nhốt: ghi ô Ctrl đổi sang món gì, sau bao lâu (người dùng: bị nhốt thì Ctrl tự hiện Kim; bộ nhớ có đổi theo không thì CHƯA đo). Đếm Khiên tự động mất = số lần dính thật"""
+        m = self.ban.minh; nh = bool(m and m.nhot); c = self.nao.ctrl; a = (s.get("tui") or {}).get("autoshield")
+        if nh and (not self.dang_nhot or c != self.ctrl_cu): self.sk("pro_ctrl_nhot", ctrl=c, sau=round(now - (self.nao.t_minh_nhot or now), 3), gio=round(s["gio"], 2))
+        if not nh: self.kim_lan = 0
+        self.dang_nhot = nh; self.ctrl_cu = c
+        if a is not None and 0 < s["gio"] < 179:
+            if self.auto_cu is not None and a == self.auto_cu - 1: self.mat_auto += 1; self.sk("pro_mat_auto", con=a, gio=round(s["gio"], 2))
+            self.auto_cu = a
+
     def _bam(self, mon, o_do):
+        if mon == "needle":
+            self.kim_lan += 1
+            if self.kim_lan % 2 == 0 and mon not in list(o_do)[:8] and self.nao.ctrl != mon and not self.bm.ban: self.dk.ctrl(); self.sk("pro_bam", mon=mon, cach="ctrl_mu", gio=round(self.ban.mau.gio, 2)); return      # bảng V vừa thử không thoát: bấm Ctrl theo lời người dùng dù bộ nhớ chưa báo
         c = self.bm.bam(mon, o_do, self.nao.ctrl)
         if c: self.sk("pro_bam", mon=mon, cach=c, gio=round(self.ban.mau.gio, 2))
 
@@ -117,17 +134,27 @@ class VongPro(VongChoi):
         if m.khien and not self.tt_cu[1] and self.tsp["danh"] and now - self.nao.mon.khien_tay < 0.6: self.tt_cu = (self.tt_cu[0], 1)      # khiên do MÌNH bấm: không phải dính
         super()._ghi(mau, q, sks, now)
 
-    t_bam_lai = -9.0
+    t_bam_lai = -9.0; t_mat = None; t_thu = None
     def _phim_la(self, s, now):
-        """game về (0, 0) trong khi bot vẫn giữ phím = cửa sổ vừa đổi tiêu điểm, game xoá trạng thái phím (19/12 trận 094239, 131,2 s): nhấn lại ngay. Hướng KHÁC (0, 0) thì là người dùng bấm: giữ luật dừng"""
-        hn = s.get("huong_nhan"); ph = self.dk.phim
-        if hn is not None and tuple(hn) == (0, 0) and ph is not None and self.dk.p is not None and s["gio"] >= 0.5 and self.ban.minh is not None and not self.ban.minh.nhot:
-            self.t_mat = self.t_mat or now
-            if now - self.t_mat > 0.06 and now - self.t_bam_lai > 0.12: self.t_bam_lai = now; self.dk.p.len(MA_PHIM[ph]); self.dk.p.xuong(MA_PHIM[ph]); self.sk("pro_phim_lai", huong=ph)
-            if now - self.t_mat < 4.0: self.t_lech = None; return
-        else: self.t_mat = None
-        super()._phim_la(s, now)
-    t_mat = None
+        """Người dùng BẤM CHUỘT vào cửa sổ để xem thì chơi tiếp (main 19/12 11:40); chỉ dừng khi họ GIỮ PHÍM HƯỚNG > 1 s (cách của san_boss/nick.py CanhPhim).
+        Game nhận (0, 0) trong khi bot giữ phím = cửa sổ vừa đổi tiêu điểm, game xoá phím: nhấn lại ngay. Hướng KHÁC quá 1 s: nhả hết 0,4 s, game vẫn nhận hướng = người dùng bấm -> dừng; hết = phím kẹt -> chơi tiếp"""
+        hn = s.get("huong_nhan"); ph = self.dk.phim; m = self.ban.minh; dk = self.dk
+        if self.t_thu is not None:
+            if now - self.t_thu < 0.4: return
+            dk.thu = False; self.t_thu = self.t_lech = None
+            if hn is not None and tuple(hn) != (0, 0): raise DungLai("người dùng đang giữ phím hướng")
+            self.sk("pro_phim_ket"); return
+        if hn is None or ph is None or dk.p is None or s["gio"] < 0.5 or m is None or m.nhot or tuple(hn) == VEC[ph]: self.t_lech = self.t_mat = None; return
+        if tuple(hn) == (0, 0):
+            self.t_lech = None; self.t_mat = self.t_mat or now
+            if now - self.t_mat > 0.06 and now - self.t_bam_lai > 0.12: self.t_bam_lai = now; dk.p.len(MA_PHIM[ph]); dk.p.xuong(MA_PHIM[ph]); self.sk("pro_phim_lai", huong=ph)
+            return
+        self.t_mat = None; self.t_lech = self.t_lech or now
+        if now - self.t_lech > 1.0: self.t_thu = now; dk.nha_het(); dk.thu = True; self.sk("pro_phim_thu", nhan=list(hn), giu=ph)
+
+    def bo_tran(self):
+        """trận đứt giữa chừng khi mình còn sống và còn địch: người dùng tự thoát (hoặc mất mạng)"""
+        m = self.ban.minh; return bool(not NguonMauPro.xong_that and m and not m.guc and m.song and self.ban.mau.gio < 178 and any(n.song and not n.guc for n in self.ban.may))
 
     def _sk(self, ten, **kw):
         self.sk(ten, **kw)
@@ -136,15 +163,28 @@ class VongPro(VongChoi):
 
     def xu_ly(self, s, kieu_bong=None, o_do=(), mau=None):
         self.nao.dat_do(o_do, s.get("tui") or {}); self.nao.ctrl = s.get("ctrl"); self.nao.mo_bang = self.bm.ban; self.o_do = list(o_do); tiep = super().xu_ly(s, kieu_bong, o_do, mau); n = bool(self.ban.minh and self.ban.minh.nhot); self.so_nhot += n and not self.nhot_cu; self.nhot_cu = n
+        self._nhot(s, s["t"]); m = self.ban.minh
+        if 0.5 < s["gio"] < 179 and s["t"] - self.t_mau > 0.06 and self.t_mau > 0: self.dut.append(round((s["t"] - self.t_mau) * 1e3))      # đứt mẫu: game hoặc máy nghẽn
+        self.t_mau = s["t"]
+        if self.cb and not self.xem and self.cb.nhip(s["t"], s.get("huong_nhan"), bool(m and not m.nhot and not m.guc and s["gio"] > 0.5)):
+            h = self.dk.giu; self.dk.nha_het(); self.dk.huong(h)                 # bảng vừa đóng: nhả rồi giữ lại từ đầu
         if not self.xem:
             if self.bm.ban and self.q and not self.bm._huy and self.q.viec != "nhot" and (self.q.muc or self._sap_no(s["t"])): self.bm.huy(); self.nao.mon.bang_huy = self.nao.mon.cho_bay is not None      # nguy GẦN trong lúc mở bảng: đóng ngay
             for mon in self.nao.bam: self._bam(mon, self.o_do)
         return tiep
 
 
+def cat_ban():
+    """đóng băng bản code sắp đánh (nao_pro + nao + mon) vào do_dac/ban_ghi/nao_dong_bang/pro_<mã>: lùi lại / so lại được"""
+    k = os.path.join(D, "..", "do_dac", "ban_ghi", "nao_dong_bang", "pro_" + BAN)
+    if os.path.isdir(k): return
+    for x in ("nao_pro", "nao", "mon"): shutil.copytree(os.path.join(D, "..", x), os.path.join(k, x), ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+
+
 def choi_that(a):
-    choi.TEN_NHAN_VAT = TEN; choi.VongChoi = VongPro; choi.NguonMau = NguonMauPro; choi.DieuKhien = DieuKhienPro; PhongDo = choi.nap_phong(); os.environ["NHAN_VAT"] = a.nhan_vat
-    sys.setswitchinterval(0.0005); choi.uu_tien(); ph = phong_khoa.khoa(PhongDo(a.choi, "hlm36"), in_log); cs = choi.CuaSoNhanh() if a.cua_so else None; nd = None if a.cho_xem else choi.NguoiDung(a.choi); guc = 0; mo = []
+    cat_ban()
+    choi.TEN_NHAN_VAT = TEN; choi.VongChoi = VongPro; choi.NguonMau = NguonMauPro; choi.DieuKhien = DieuKhienV; PhongDo = choi.nap_phong(); os.environ["NHAN_VAT"] = a.nhan_vat
+    sys.setswitchinterval(0.0005); choi.uu_tien(); ph = phong_khoa.khoa(PhongDo(a.choi, "hlm36"), in_log); VongPro.chup = staticmethod(ph.t.chup); cs = choi.CuaSoNhanh() if a.cua_so else None; nd = choi.NguoiDung(a.choi) if a.dung_khi_bam else None; guc = 0; mo = []
     try:
         for i in range(a.so):
             if not ph.dung(4, "cuc_kho", moi=i == 0 and ph.trong_phong() and not a.giu_phong): in_log("dựng phòng hỏng, dừng"); return 1
@@ -155,7 +195,8 @@ def choi_that(a):
             v = choi.mot_tran(a.choi, ph, cs, f, nd)
             if v is None: return 1
             la = [n.ten for n in v.ban.may if not v.nao.la_may(n)]; la and in_log(f"CÓ NGƯỜI THẬT trong trận: {la} -> KHÔNG TÍNH trận này")
-            mo.append(f); sys.stdout.flush()
+            in_log(f"tải máy đầu {v.tai:.0f} cuối {os.getloadavg()[0]:.0f}; đứt mẫu > 60 ms: {len(v.dut)} lần, lâu nhất {max(v.dut, default=0)} ms"); in_log(f"Khiên tự động mất {v.mat_auto} (= dính thật), bị nhốt {v.so_nhot}"); mo.append(f); sys.stdout.flush()
+            if v.bo_tran(): raise DungLai("trận đứt giữa chừng lúc còn đang đánh: người dùng tự rời trận?")
             if v.so_nhot >= 2: raise DungLai(f"mình bị nhốt {v.so_nhot} lần trong 1 trận")
             in_log(f"về phòng: {ph.cho_phong(30)}"); guc = guc + 1 if v.guc else 0
             if guc >= 2: raise DungLai("gục 2 trận liền")
@@ -181,7 +222,7 @@ def xem(f, tsp=None, im=False):
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); ap.add_argument("--choi", type=int); ap.add_argument("--xem"); ap.add_argument("--so", type=int, default=2); ap.add_argument("--giu-phong", action="store_true"); ap.add_argument("--cua-so", action="store_true"); ap.add_argument("--cho-xem", action="store_true"); ap.add_argument("--nhan-vat", default="sieu_lucy,sieu_thien_su"); a = ap.parse_args()
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); ap.add_argument("--choi", type=int); ap.add_argument("--xem"); ap.add_argument("--so", type=int, default=2); ap.add_argument("--giu-phong", action="store_true"); ap.add_argument("--cua-so", action="store_true"); ap.add_argument("--cho-xem", action="store_true", help="(cũ, giờ là mặc định)"); ap.add_argument("--dung-khi-bam", action="store_true", help="bấm chuột vào cửa sổ game là dừng (luật cũ)"); ap.add_argument("--nhan-vat", default="sieu_lucy,sieu_thien_su"); a = ap.parse_args()
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
     try: sys.exit(choi_that(a) if a.choi else xem(a.xem) and 0)
     except KeyboardInterrupt: sys.exit(130)

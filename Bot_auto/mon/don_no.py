@@ -12,7 +12,7 @@ KHIEN = ("shield", "shieldplus", "tshield")                                # th�
 
 
 class Xet(NamedTuple):
-    duoc: bool; ly_do: str = ""; w: float = 0.0; du: dict = {}; vung: dict = {}; theo: tuple = (); ban: bool = False; ra: float = 0.0; p: dict = {}      # p = {id địch: xác suất ăn}
+    duoc: bool; ly_do: str = ""; w: float = 0.0; du: dict = {}; vung: dict = {}; theo: tuple = (); ban: bool = False; ra: float = 0.0; kieu: str = "A"; p: dict = {}      # p = {id địch: xác suất ăn}
     @property
     def dinh(self): return [i for i, k in self.du.items() if k.dinh]        # địch không kịp ra theo số đo trung vị
 
@@ -28,8 +28,8 @@ def xet_dich(tt, v, thay, luc):
     return {d.id: kip(tt, d, v, thay) for d in tt.dich if not trong(tt, d, luc)}
 
 
-def _xet(tt, w, thay, luc, v, theo, ra=0.0):
-    du = xet_dich(tt, v, thay, luc); D = {d.id: d for d in tt.dich}; return Xet(True, "", w, du, v, tuple(theo), ban_trong(tt, v), ra, {i: max(p_an(k, D[i]), p_vao(tt, D[i], v)) for i, k in du.items()})
+def _xet(tt, w, thay, luc, v, theo, ra=0.0, kieu="A"):
+    du = xet_dich(tt, v, thay, luc); D = {d.id: d for d in tt.dich}; return Xet(True, "", w, du, v, tuple(theo), ban_trong(tt, v), ra, kieu, {i: max(p_an(k, D[i]), p_vao(tt, D[i], v)) for i, k in du.items()})
 
 
 def con(tt, mon): return tt.tui.get(mon, 0)
@@ -71,7 +71,8 @@ class Dinh(Mon):
         if tt.xa_minh: return Xet(False, "con_bong_dieu_khien")                 # Space lúc này = kích quả đó
         if not san and con(tt, "pin") <= 0: return Xet(False, "het_dinh")
         if tt.suat <= 0: return Xet(False, "het_suat")
-        if o in tt.bong or tt.luoi[o] != "0": return Xet(False, "o_khong_trong")
+        if o in tt.cho_space: return Xet(False, "cho_bom_hien")                 # vừa Space, bóng chưa hiện trong bộ nhớ: ô này KHÔNG trống
+        if o in tt.bong or tt.luoi[o] != "0": return Xet(False, "o_khong_trong")      # ô đang có bom: xem xet_len_bom
         if not san and o in tt.bay: return Xet(False, "o_co_bay")
         if tt.now - self.hut_o.get(o, -9.0) < TS["bay"]["quen_o_hut"]: return Xet(False, "o_vua_hut")
         if 0 < tt.khien <= c["khien_can"]: return Xet(False, "khien_cu_sap_het")      # bấm khiên mới bây giờ bị từ chối
@@ -80,12 +81,35 @@ class Dinh(Mon):
         luc = tt.now + (0 if tt.khien else TS["tre_mon"]) + (0 if san else TS["tre_mon"]) + c["no"]; v, theo = vung(tt, o, tt.suc, luc)
         return _xet(tt, c["no"], luc - c["no"], luc, v, theo)
 
+    def xet_len_bom(self, tt):
+        """đang đứng TRÊN ô có bom đã hiện: bấm Đinh là quả đó nổ ngay (~0,07 s). Không tốn suất bóng; khiên phải ĐANG bật đủ qua nổ + tia. kieu "B" bom mình, "C" bom người khác (khi não có ghi chủ)"""
+        o = tt.o; c = TS["dinh"]; d = c["len_bom"]; b = tt.bong.get(o)
+        if not tt.vao_game: return Xet(False, "dang_dem_nguoc")
+        if con(tt, "pin") <= 0: return Xet(False, "het_dinh")
+        if b is None: return Xet(False, "cho_bom_hien" if o in tt.cho_space else "o_khong_co_bom")
+        if b[0] is None: return Xet(False, "la_bong_dieu_khien")
+        if o in tt.bay: return Xet(False, "o_co_bay")
+        if tt.now - self.hut_o.get(o, -9.0) < TS["bay"]["quen_o_hut"]: return Xet(False, "o_vua_hut")
+        hien = tt.hien.get(o)
+        if hien is None or tt.now - hien < d["bom_hien"]: return Xet(False, "bom_vua_hien")      # không biết hiện lúc nào thì cũng không bấm
+        if tt.lech() > d["lech"]: return Xet(False, "lech_tam")
+        if tt.se_o(c["truot"]) != o: return Xet(False, "dang_truot")
+        if tt.khien < c["khien_can"]: return Xet(False, "khien_chua_du")
+        if b[0] - tt.now < TS["tre_mon"] + d["no"] + 0.1: return Xet(False, "bom_sap_tu_no")
+        luc = tt.now + TS["tre_mon"] + d["no"]; v, theo = vung(tt, o, b[1], luc); return _xet(tt, d["no"], luc - d["no"], luc, v, theo, 0.0, "C" if b[2] is False else "B")      # địch biết bom nằm đó, nhưng chỉ biết nó nổ SỚM lúc Đinh hiện
+
+    def mo_len_bom(self, tt): self.dang = "len_bom"; self.o = tt.o; self.t = self.t0 = self.t_pin = tt.now; self.roi = self.space = None; return Lenh("pin", o=self.o)
+
     def mo(self, tt): self.dang = "khien"; self.o = tt.o; self.t = self.t0 = tt.now; self.t_pin = None; self.roi = None; self.space = None
 
     def nhip(self, tt, chot=True):
         """chot: não cho phép bước kế (bấm Đinh / thả) ở nhịp này không"""
         if not self.dang: return Lenh()
         c = TS["dinh"]; cho = tt.now - self.t; self.khien.len(tt)
+        if self.dang == "len_bom":
+            if self.o not in tt.bong: return self._xong("an")
+            if cho > c["cho_dinh"]: self.hut_o = {**self.hut_o, self.o: tt.now}; return self.bo("len_bom_khong_no")
+            return Lenh(o=self.o)
         if self.dang == "no":
             if tt.bay.get(self.o) != "pin": return self._xong("an")             # Đinh biến mất = đã nổ
             return self.bo("khong_no") if cho > 0.6 else Lenh(o=self.o)

@@ -42,6 +42,8 @@ class Game:
         for v in [v for v in self.viec if v[0] <= tt.now]:
             self.viec.remove(v); _, k, o = v
             if k in ("shield", "shieldplus", "tshield"): tt.het_khien = tt.now + TS["khien"][k]; tt.tui[k] -= 1
+            elif k == "pin" and o in tt.bong: tt.tui[k] -= 1; self.viec.append((tt.now + 0.06, "no_bom", o))
+            elif k == "no_bom": tt.bong.pop(o, None); self.no.append((tt.now, o))
             elif k == "pin": tt.bay[o] = "pin"; tt.tui[k] -= 1
             elif k == "remote": tt.bong[o] = (None, tt.suc, True); tt.xa_minh = frozenset({o}); tt.tui[k] -= 1
             elif k == "kich": tt.bong.pop(o, None); tt.xa_minh = frozenset(); self.no.append((tt.now, o))
@@ -80,6 +82,13 @@ def ban_tay():
     def truot(tt):
         if tt.bay: tt.x = 6 * 40 + 20
     g = Game(tt_(), chay=truot); m = Dinh(); m.mo(g.tt); xem("Đinh: đã đặt mà rời ô thì bỏ", choi(m, g, chot=lambda tt: not tt.bay) == "xit:roi_o")
+    xem("Đinh: vừa Space mà bom chưa hiện thì ô không trống", Dinh().xet(tt_(cho_space=frozenset({O(5, 5)}))).ly_do == "cho_bom_hien")
+    LB = dict(bong={O(5, 5): (102.0, 4, True), O(8, 5): (102.4, 3, False)}, hien={O(5, 5): 99.0}, het_khien=102.8); lb = lambda **k: Dinh().xet_len_bom(tt_(**{**LB, **k}))
+    x = lb(dich=[boss(6, 5)]); xem("Đinh lên bom: tầm của quả đang nằm, kéo dây chuyền, không cần suất, kiểu B", x.duoc and x.kieu == "B" and x.theo == (O(8, 5),) and O(9, 5) in x.vung and x.p["b"] > 0.6 and lb(suat=0).duoc, x)
+    xem("Đinh lên bom: bom người khác là kiểu C", lb(bong={O(5, 5): (102.0, 4, False)}).kieu == "C")
+    xem("Đinh lên bom: các ca phải chặn", [lb(**k).ly_do for k in (dict(hien={O(5, 5): 99.96}), dict(hien={}), dict(dx=13), dict(het_khien=0.0), dict(het_khien=101.0), dict(bong={O(5, 5): (100.2, 4, True)}), dict(bong={}), dict(bong={O(5, 5): (None, 4, True)}), dict(tui={"pin": 0}), dict(dx=9, h=0, v=800.0))] == ["bom_vua_hien", "bom_vua_hien", "lech_tam", "khien_chua_du", "khien_chua_du", "bom_sap_tu_no", "o_khong_co_bom", "la_bong_dieu_khien", "het_dinh", "dang_truot"], [lb(**k).ly_do for k in (dict(hien={O(5, 5): 99.96}), dict(dx=13), dict(dx=9, h=0, v=800.0))])
+    g = Game(tt_(**{k: dict(z) if isinstance(z, dict) else z for k, z in LB.items()})); m = Dinh(); g.buoc(m.mo_len_bom(g.tt)); kq = choi(m, g); xem("Đinh lên bom: bấm 1 lần, bom nổ thì ăn", kq == "an" and g.bam == ["pin"] and O(5, 5) not in g.tt.bong, kq, g.bam)
+    g = Game(tt_(**{k: dict(z) if isinstance(z, dict) else z for k, z in LB.items()}), hong=("pin",)); m = Dinh(); g.buoc(m.mo_len_bom(g.tt)); kq = choi(m, g); xem("Đinh lên bom: không nổ thì xịt, không bấm lại ở ô đó", kq == "xit:len_bom_khong_no" and g.bam == ["pin"] and m.xet_len_bom(g.tt).ly_do == "o_vua_hut", kq, m.xet_len_bom(g.tt).ly_do)
     k = Khien(); t = tt_(tui={"shield": 2, "tshield": 1}); a = k.bam(t); b2 = k.bam(t); t.now += 0.4; c = k.bam(t); xem("Khiên: chờ xác nhận, hụt thì đổi loại", (a, b2, c) == ("shield", None, "tshield"), a, b2, c)
     xem("Khiên: khiên cũ còn thì không bấm", Khien().bam(tt_(het_khien=100.2)) is None)
     def ra(tt):

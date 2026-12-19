@@ -1,0 +1,136 @@
+"""ĐÁNH THEO VÒNG (người dùng 19/12/2026, ưu tiên số 1): mỗi quả gốc phải có quả nối sát nút. Phần tìm vòng là ../mon/vong.py (chung 2 não); ở đây chỉ có TƯ DUY của não chuyên nghiệp: chọn vòng nào, gốc nào, đi đứng ra sao.
+
+  _ke_hoach   chọn 1 vòng cho gốc đang nằm -> self.kh = {no, day, gio, k (quả thứ mấy), o, tha, cho, p, goc, ...}
+  _uv_noi     chưa tới giờ thì quanh quẩn chỗ SẠCH quay lại kịp, tới giờ mới vào vùng
+  _gia_vong   giá của 1 ô thả GỐC MỚI = có vòng không, phủ được chỗ địch không, lệch giờ với các gốc đang có không. Không có vòng = 0 = không thả
+  _dat_vong   đúng ô + đúng giờ thì thả quả nối (cửa an toàn duyệt từng quả)
+Không có ngưỡng "địch chắc kẹt mới nối": xác suất chỉ là điểm cộng."""
+import time
+from nap_mon import nap_mon
+vong, _nen = nap_mon("vong", "nen_mon"); Dich, TinhThe = _nen.Dich, _nen.TinhThe
+from duong import BEN, MAI, buoc_tu, o_cua
+from kieu import COT, O_PX
+from dich_pro import Don
+T_TRUOC = _nen.TS["vong"]["truoc"]
+
+
+class VongNoi:
+    kh = None; gia_goc = {}; t_goc_cuoi = -9.0
+
+    def _tt_chung(self, suat):
+        """tình thế theo khuôn chung của mon/ (nhớ trong nhịp)"""
+        if self._tt and self._tt[0] == (self.now, suat): return self._tt[1]
+        td = self.td; m = self.ban.minh; xa = self.cua.xa
+        tt = TinhThe(self.now, self.ban.luoi, m.x, m.y, self.san.v, self.giu_h, self.suc, suat, {b[1]: (None if b[0] in xa else b[3], b[5], b[4]) for b in td.bong}, bay=self.mon.o_bay, tia=td.chay, het_khien=self.cua.het_khien,
+                     dich=[Dich(e["id"], e["x"], e["y"], e["v"], e["h"], mien=e["mien"], loai="may_cuc_kho") for e in td.dich])
+        self._tt = ((self.now, suat), tt); self._gan = vong.gan_dich(tt, 2) if tt.dich else 0
+        self._cho = 0                                                       # ô địch đang đứng / sắp tới (0,2 và 0,4 s nữa) + 1 bước quanh đó
+        for e in td.dich:
+            if e["mien"] > self.now + 1.0: continue
+            for i in {o_cua(e["x"], e["y"]), o_cua(*td.cho_dich(e, 0.2)), o_cua(*td.cho_dich(e, 0.4))}:
+                self._cho |= 1 << i
+                for _, j in BEN[i]:
+                    if tt.luoi[j] == "0": self._cho |= 1 << j
+        return tt
+    _tt = None; _gan = _cho = 0
+
+    def _diem_vong(self, tt, v):
+        """điểm chưa tính xác suất: phủ thêm bao nhiêu ô địch hay trú, kéo mấy quả, phải đợi bao lâu"""
+        c = self.tsp["vong"]; n = bin(v.moi & self._gan).count("1"); return c["phu"] * min(bin(v.moi & self._cho).count("1"), 6) / 6 + c["o_dich"] * min(n, 10) / 10 + c["keo"] * (len(v.day) - 1) - c["doi"] * (v.gio[0] - tt.now)
+
+    def _gia_dich(self, i):
+        """nhốt được máy đã hết kim thì gần như chắc có mạng; máy còn kim thì mới bào được 1 cái"""
+        z = self.dich_tt.get(i) or {}; return self.tsp["vong"]["gia_het_kim"] if z.get("cuu", 0) >= self.tsp["cham"]["het_kim"] else 1.0
+
+    def _toi(self, kq, het):
+        toi = {}
+        for k, v in kq.moi_nut():
+            i = k >> 4
+            if v[0] < het and (i not in toi or v[0] < toi[i]): toi[i] = v[0]
+        return toi
+
+    _cho_cham = None
+    def _ke_hoach(self, kq, suat):
+        """chia 2 nhịp cho nhẹ: nhịp này tìm mọi vòng + xếp theo điểm rẻ, nhịp sau mới tính xác suất của vài vòng đầu rồi chọn"""
+        c = self.tsp["vong"]; now = self.now; kh = self.kh
+        if kh and (now > kh["no"] - 0.12 or not any(abs(b[3] - kh["no"]) < 0.09 for b in self.td.bong)): self._bo_vong("het_gio" if now > kh["no"] - 0.12 else "goc_mat"); kh = None
+        if kh and kh["k"] and now > kh["tha"] + c["tre_nhat"]: self._bo_vong("lo_qua_sau"); kh = None
+        if self.mon.kip or suat <= 0 or self.nhe or kh and (kh["k"] or kh["tha"] - now < 0.12): self._cho_cham = None; return
+        if self._cho_cham:
+            t0, ds = self._cho_cham; self._cho_cham = None
+            if now - t0 > 0.06: return
+            tt = self._tt_chung(suat); tot = None
+            for x, v in ds:
+                if v.gio[0] < now - 0.02: continue
+                p = sum(q * self._gia_dich(i) for i, q in vong.cham(tt, v).items()) if tt.dich else 0.0; x += c["p"] * min(p, 1.5)
+                if p < 0.03 and not v.moi & self._cho: continue               # PHẢI CÓ MỤC TIÊU: không phủ ai ở ô sạch thì giữ suất (84 / 142 quả nối sát của 4 trận đầu đánh theo vòng không phủ máy nào)
+                if tot is None or x > tot[0]: tot = (x, v, p)
+            if not tot: self._bo_vong("khong_muc_tieu") if kh else None
+            else: x, v, p = tot; self.kh = {"no": v.no, "day": v.day, "gio": v.gio, "k": 0, "ra": v.ra, "o": v.day[0], "tha": v.gio[0], "cho": v.cho, "moi": v.moi, "buoc": buoc_tu(self.san, [v.day[0]], 10), "p": p, "x": x, "goc": v.goc, "tao": kh["tao"] if kh and abs(kh["no"] - v.no) < 0.09 else now}
+            return
+        if self.luot % 3 != 1 or now - self.t_ke < c["nghi"] or not any(T_TRUOC[0] < b[3] - now < T_TRUOC[1] for b in self.td.bong): return
+        self.t_ke = now; tt = self._tt_chung(suat); toi = self._toi(kq, now + 2.0); mep = 14 / self.san.v; da = {round(k, 1) for k, n in self.noi_dem.items() if n >= c["toi_da"]}
+        ds = [v for v in vong.tim(tt) if round(v.no, 1) not in da and toi.get(v.day[0], MAI) - mep <= v.gio[0] - c["du_toi"]]
+        if not ds: self._bo_vong("het_vong") if kh else None; return
+        self._cho_cham = (now, sorted(((self._diem_vong(tt, v) + (c["giu"] if kh and v.day == kh["day"] and abs(v.no - kh["no"]) < 0.09 else 0.0), v) for v in ds), key=lambda z: -z[0])[:c["xet"]])
+
+    def _bo_vong(self, vi):
+        kh = self.kh; self.kh = None
+        if kh: self.sk("pro_vong", gio=round(self.ban.mau.gio, 2), vi=vi, tha=kh["k"], du=len(kh["day"]), o=kh["o"], p=round(kh["p"], 2), x=round(kh["x"], 2), bac=self.vi_don if self.now - self.t_vi < 0.3 else "")
+    t_vi = -9.0
+
+    def _sat_noi(self):
+        """sắp tới giờ thả quả nối: đừng thả gì khác (Space vừa bấm là phải nghỉ 0,12 s, lỡ giờ nối), đừng quét việc khác"""
+        return self.kh is not None and (self.kh["k"] > 0 or -0.12 < self.kh["tha"] - self.now < 0.2)
+
+    def _uv_noi(self, kq, nen, ds):
+        kh = self.kh
+        if not kh: return
+        c = self.tsp["vong"]; now = self.now; d = self.d; i = kh["o"]; T = O_PX / self.san.v; nd = [v[0] for k, v in kq.moi_nut() if k >> 4 == i and v[0] < kh["tha"] + c["tre_nhat"] + 14 / self.san.v]      # thả được từ lúc qua mép ô ~5 px, không cần tới tâm
+        if nd:
+            t = max(min(nd) - 14 / self.san.v, now); ranh = kh["tha"] - t                                # giây rảnh nếu chạy thẳng vào ngay bây giờ
+            if kh["k"] or ranh <= c["vao_som"] or kh["tha"] - now < 0.15:
+                ds.append((nen.get(i, 0.0) + d["co_viec"] + d["noi"] * (0.7 + 0.3 * min(max(kh["x"], 0.0), 2.0)) + 3.0, "noi", i, f"vòng: nối {kh['k'] + 1}/{len(kh['day'])}, gốc còn {kh['no'] - now:.2f} s, kẹt {kh['p']:.2f}", (0, t, kh["no"], max(t, kh["tha"])))); return
+        for k, z in enumerate(ds):                                          # chưa tới giờ: làm gì cũng được miễn quay lại kịp; đứng chờ thì chờ ở ô sạch gần ô nối
+            if z[1] in ("cho", "mua", "farm", "nhat") and z[2] in kq.sach:
+                b = kh["buoc"].get(z[2], 12); tre = kq.sach[z[2]] + b * T * 1.15 - kh["tha"]
+                if tre > 0: ds[k] = (z[0] - c["xa"] * min(tre / 0.25, 1.0), *z[1:])
+                elif z[1] == "cho": ds[k] = (z[0] + c["gan_cho"] / (1 + b), *z[1:])
+
+    # ---- gốc mới ----
+    def _gia_vong(self, i, t, g, suat):
+        """hệ số 0..~1,6 của 1 ô thả gốc: 0 = không có vòng nào. Nhớ nho_goc giây; mỗi nhịp chỉ tính thêm 1-2 ô"""
+        c = self.tsp["vong"]; r = self.gia_goc.get(i)
+        if r and self.now - r[0] < c["nho_goc"]: return r[1]
+        if self.so_tinh >= c["moi_nhip"] or self.luot % 3 == 1 or self._cho_cham or time.perf_counter() - self.t_dau_nhip > c["tran"]: return r[1] if r else None
+        self.so_tinh += 1; tt = self._tt_chung(suat); ds = vong.tim(tt, goc=[(i, max(t, self.now))])
+        x = max((c["nen_goc"] + c["keo_goc"] * (len(v.day) - 1) + c["dich_goc"] * min(bin(v.moi & self._gan).count("1"), 10) / 10 for v in ds if v.moi & self._gan), default=0.0); self.gia_goc[i] = (self.now, x); return x
+
+    def _gia_goc(self, i, t, g, suat):
+        """giá thả gốc mới ở ô i lúc t = phủ quanh địch (g) x có vòng nối x lệch giờ với gốc đang có"""
+        l = self._lech_gio(t)
+        if l <= 0 or g <= 0 or any(abs(a - i % COT) + abs(b - i // COT) < 3 for a, b in self.gian): return 0.0      # địch vừa thoát nhốt, đang bất tử: giãn ra rồi mới đánh tiếp
+        x = self._gia_vong(i, t, g, suat); return g * x * l if x else 0.0
+
+    def _lech_gio(self, t):
+        """gốc thả lúc t nổ lệch các gốc đang có bao nhiêu: sát nhau quá thì không kịp nối cả hai"""
+        no = t + 0.09 + self.tsp["no"]; g = min((abs(b[3] - no) for b in self.td.bong if b[4]), default=9.0); a, z = self.tsp["vong"]["lech"]; return min(max((g - a) / (z - a), 0.0), 1.0)
+
+    # ---- thả ----
+    def _dat_vong(self, x, y, h, i0, suat, n):
+        """-> (n, Space?, lý do) hoặc None nếu chưa phải lúc"""
+        kh = self.kh; c = self.tsp["vong"]; now = self.now
+        if not kh or i0 != kh["o"] or not kh["tha"] - c["som"] <= now <= kh["tha"] + c["tre_nhat"]: return None
+        no, goc, _, som = self.td.no_luc(i0, now, self.suc)
+        if not goc or abs(no - kh["no"]) > 0.09: return None
+        if self.bac_dat[0] == i0 and now - self.bac_dat[1] < 0.012: return n, False, self.bac_dat[2]
+        ok, vi, du = self.cua.duyet_don(x, y, h, suat)
+        if ok and not self._con_thoat(i0, self.tsp["thoat"]["vong"]): ok, vi = False, "ep_goc"
+        if ok and self._bit_sau_tha(x, y): ok, vi = False, "bit_cua"
+        if not ok: self.bac_dat = (i0, now, vi); self.vi_don = vi; self.t_vi = now; self.dem_bac[vi] = self.dem_bac.get(vi, 0) + 1; return n, False, vi
+        K = len(kh["day"]); d = Don(i0, now, no, no - now - self.tsp["tre_hien"], kh["p"], f"vong{K}", tuple(g[0] for g in goc), (), som)
+        o = [o_cua(e["x"], e["y"]) for e in self.td.dich]; self.sk("pro_vong_tha", k=kh["k"] + 1, K=K, sach=sum(kh["moi"] >> i & 1 for i in o), dich=len(o), p=round(kh["p"], 2), w=round(d.w, 2), du=round(du, 3))      # sach: số máy đang ở ô SẠCH (ngoài vùng gốc) mà vòng này phủ tới
+        self._ghi_don(d, i0, x, y, du, f"vong{K}", n, kh["x"]); k = round(no, 1); self.noi_dem[k] = self.noi_dem.get(k, 0) + 1; kh["k"] += 1
+        if kh["k"] >= K or suat <= 1: self._bo_vong("xong")
+        else: kh["o"] = kh["day"][kh["k"]]; kh["tha"] = max(kh["gio"][kh["k"]], now + self.ts["nghi_space"])
+        return n, True, ""

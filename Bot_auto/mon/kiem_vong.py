@@ -4,7 +4,7 @@ import os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kiem_mon import O, boss, luoi, tt_, xem, HONG
 import vong
-from vong import cham, cum, gan_dich, o_trong, tim
+from vong import cham, cham_nem, cum, gan_dich, o_trong, tim, tim_nem
 
 
 def di_thu(t, v):
@@ -32,6 +32,11 @@ def ban_tay():
     g = tim(tt_(**X), goc=[(O(8, 6), 100.0)]); xem("gốc mới giữa bàn trống: có vòng", any(len(v.day) >= 2 for v in g), len(g))
     xem("ô có Bẫy chuột / Keo: không đi, không thả", all(O(7, 5) not in v.day + v.ra for v in tim(tt_(bong=t.bong, bay={O(7, 5): "net"}, **X))))
     d = tt_(bong=t.bong, dich=[boss(7, 7)], **X); m = max(((sum(cham(d, v).values()), v) for v in tim(d)), key=lambda z: z[0]); xem("địch đứng ô sạch sát ngoài vùng gốc: vòng tốt nhất phủ đúng ô đó", m[1].vung >> O(7, 7) & 1 and m[0] > 0, m[0], m[1].day)
+    n_ = tt_(bong={O(5, 5): (102.5, 5, True)}, dich=[boss(5, 7)], **{**X, "x": 340, "y": 220}); z = tim_nem(n_); xem("ném: mọi chỗ đứng thẳng hàng với bom, cách >= 2 ô, quay đúng mặt", z and all((i.dung // 15 == i.bom // 15 or i.dung % 15 == i.bom % 15) and i.d >= 2 and (i.h != 1 or i.dung > i.bom) for i in z), len(z))
+    xem("ném: đứng trong tia thì phải có ô bước ngang SẠCH", all(i.tranh < 0 and not i.vung >> i.dung & 1 or i.tranh >= 0 and not i.vung >> i.tranh & 1 for i in z) and any(i.tranh >= 0 for i in z))
+    m = max((sum(cham_nem(n_, i).values()) for i in z), default=0); xem("ném: địch đứng trong vùng, không kịp ra vì chỉ biết lúc tiêu bay", m > 0.3, m)
+    xem("ném: bom sắp tự nổ thì thôi; thùng chắn giữa thì không ném xuyên", tim_nem(tt_(bong={O(5, 5): (100.5, 5, True)}, **X)) == [] and all(i.dung // 15 != 5 or i.dung % 15 < 7 for i in tim_nem(tt_(luoi=luoi((7, 5, "1")), bong={O(5, 5): (102.5, 5, True)}, **X))))
+    xem("ném: tầm 2 (nick boss): có chỗ đứng sạch, khỏi bước ngang", any(i.tranh < 0 for i in tim_nem(tt_(bong={O(5, 5): (102.5, 2, True)}, **{**X, "v": 265, "suc": 2}))))
     q = gan_dich(d); xem("gan_dich: ô địch và 2 bước quanh nó", q >> O(7, 7) & 1 and q >> O(7, 9) & 1 and not q >> O(7, 10) & 1)
     a = time.perf_counter(); [tim(t2) for _ in range(40)]; a = (time.perf_counter() - a) / 40 * 1e3; xem("nhanh: <= 1,5 ms với 2 cụm, bàn trống (nặng nhất)", a < 1.5, round(a, 2), "ms")
 

@@ -19,9 +19,24 @@ CUA = ((0, 0.25), (0.25, 0.5), (0.5, 0.8), (0.8, 1.2), (1.2, 2.0), (2.0, 2.8), (
 NGUON = ("minh", "chung", "moi", "may", "khong_ro")
 
 
+def mat_auto(file):
+    """giây Khiên tự động giảm trong túi = lần dính thật (khiên tay bấm cùng lúc không che được số này)"""
+    cu = None; gio = 0.0; ra = []
+    with gzip.open(file, "rt") as f:
+        try:
+            for l in f:
+                if '"sk"' in l[:60] or '"gio":' not in l[:60] and '"tui":' not in l: continue
+                d = json.loads(l); gio = d.get("gio", gio); a = (d.get("tui") or {}).get("autoshield")
+                if a is None: continue
+                if cu is not None and a == cu - 1 and 0 < gio < 178: ra.append(round(gio, 1))
+                cu = a
+        except (EOFError, OSError, ValueError): pass
+    return ra
+
+
 class MoTran:
     def __init__(self, file):
-        self.file = file; so = SoDo(); ng = NguonPhatLai(file, 0); self.ban = b = Ban(so); self.tam = tam = Tam(so); self.dinh = []; self.chet = []; self.thoat = []; self.no = []; self.xet = []; self.don = []; self.sk = []; self.vet = []; self.t_vet = -9.0
+        self.toc_minh = []; self.file = file; so = SoDo(); ng = NguonPhatLai(file, 0); self.ban = b = Ban(so); self.tam = tam = Tam(so); self.dinh = []; self.chet = []; self.thoat = []; self.no = []; self.xet = []; self.don = []; self.sk = []; self.vet = []; self.t_vet = -9.0
         cu = {}; cho_gan = []; self.gio = 0.0; self.t0 = None; self.het = "mat_mau"; self.ten = {}; gc.disable(); t_nhot = {}
         while True:
             m = ng.lay()
@@ -33,8 +48,12 @@ class MoTran:
             if not b.trong_tran or not b.minh: continue
             if b.xong:
                 if self.het != "minh_guc": self.het = "xong"
+                for n in b.nguoi:                                           # mạng cuối gục đúng mẫu báo xong (113057 giây 168,28 từng bị bỏ sót)
+                    c = cu.get(n.id)
+                    if c and not c[2] and (n.guc or not n.song): self.chet.append((round(m.gio, 1), n.id)); cu[n.id] = (c[0], c[1], True)
                 continue
-            self.gio = m.gio; t = m.t
+            self.gio = m.gio; t = m.t; me = next((n for n in ng.s["nguoi"] if n["minh"]), None)
+            if me and not me.get("nguyen") and (not self.toc_minh or self.toc_minh[-1][1] != me["toc"]): self.toc_minh.append((m.gio, me["toc"] or 0))
             if t - self.t_vet > 0.03: self.t_vet = t; self.vet.append((t, {n.id: (*n.vt, bool(n.nhot or n.khien or n.bat_tu or n.guc or not n.song)) for n in b.nguoi}))
             moi = [k.du["id"] for k in sks if k.loai == "bong_mat"]
             if moi: self._no(moi, t)
@@ -153,6 +172,10 @@ def bang_mon(mt):
 
 def in_ra(mt, chi_tiet=False):
     r = mt.tom_tat(); print(f"\n=== {r['file']} · {r['giay']} s · hết: {r['het']}"); print(f"  MÌNH dính {len(r['minh_dinh'])}: {r['minh_dinh']}")
+    print("  Khiên tự động bị trừ lúc giây:", mat_auto(mt.file)); bo = [(round(g, 1), d["buoc"], d["vi"]) for g, d in mt.sk if d["sk"] == "pro_dinh_bo"]; dat = sum(d["sk"] == "pro_bam" and d["mon"] == "pin" for _, d in mt.sk); no = sum(d["sk"] == "pro_mon" and d["kieu"] == "dinh" for _, d in mt.sk)
+    vt = [d for _, d in mt.sk if d["sk"] == "pro_vong_tha"]
+    if vt: print(f"  QUẢ NỐI THEO VÒNG: {len(vt)}, phủ máy ở ô sạch {sum(d['sach'] > 0 for d in vt)} ({100 * sum(d['sach'] > 0 for d in vt) // len(vt)} %), p = 0: {sum(d['p'] < 0.03 for d in vt)}; giữ Keo: tự giẫm {sum(b[1] <= 3 < a[1] for a, b in zip(mt.toc_minh, mt.toc_minh[1:]))} lần")
+    print(f"  ĐINH: đặt {dat}, có bom nổ {no}, XỊT {dat - no}; bỏ đòn: {bo}")
     print(f"  MÁY dính (khiên + nhốt) theo nguồn {r['may_dinh']}; trong đó nhốt {r['may_nhot']}; từng máy {r['may_dinh_tung_may']}"); print(f"  máy chết {r['may_chet']}; bóng mình {r['bong_minh']}; báo trước các lần dính có phần mình {r['truoc_dinh_minh']}")
     ds = bang_don(mt); r["don"] = ds
     if ds:
@@ -169,7 +192,7 @@ def in_ra(mt, chi_tiet=False):
         r["cham"] = [d for _, d in mt.sk if d["sk"] == "pro_cham"]; print(f"  chạm: nhắm {sum(d['nham'] for d in r['cham'])}, chết {sum(d['chet'] for d in r['cham'])}")
         c = sorted(d["cach_tia"] for d in ds if "cach_tia" in d and d["kieu"] not in ("farm", "mua")); print(f"  mình cách mép vùng nổ lúc đòn nổ (px, {len(c)} đòn): {c}")
         for g, d in mt.sk:
-            if d["sk"] not in ("pro_don", "pro_mon", "pro_bam", "pro_ke", "pro_bang"): print(f"  [{g:5.1f}] {d['sk']}", {a: b for a, b in d.items() if a not in ("t", "sk")})
+            if d["sk"] not in ("pro_don", "pro_mon", "pro_bam", "pro_ke", "pro_bang", "bang_v", "pro_vong", "pro_vong_tha", "pro_muon"): print(f"  [{g:5.1f}] {d['sk']}", {a: b for a, b in d.items() if a not in ("t", "sk")})
         if chi_tiet:
             for d in ds: print("     ", {k: v for k, v in d.items() if k != "t"})
     return r
