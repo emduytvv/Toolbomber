@@ -64,3 +64,4 @@ lô xong → Codex review độc lập NGAY → chuyển lỗi cho agent → m�
   Sửa đúng = tính riêng bóng đã nổ và bóng đang nằm như `_lich` trong `nao_boss_moi/cua_boss.py`; thêm 1 điều kiện ở dòng 92 KHÔNG đủ (còn 6 / 14 ca). Dùng chung với `nao_pro/cua_pro.py:86`.
 - Sau lô 6: áp `sua_sau.py` (chỉ sửa bàn thử `kiem_boss.py`) ở scratchpad `nao_choi/ban_sau/`; hỏi agent não boss nếu mất file.
 - **Bot đang đánh mà bảng V bị mở thì nhân vật đứng im** (115418: 8 s rồi chết). Bot săn boss đã tự đóng bảng; não chuyên nghiệp chưa có.
+- **Việc nặng (phân tích, phát lại, bộ kiểm) phải chạy qua `do_dac/nang.sh <lệnh>`** khi có nick đang đánh: cả máy tối đa 3 việc một lúc. 19/12 12:42 tải máy lên 46 trên 10 nhân, HLM36 trận 123628 đứt mẫu 0,1 s và dính.
