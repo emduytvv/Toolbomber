@@ -151,8 +151,8 @@ class ChiaNhieu:
         return self.co[k] > 1 or bool(self.hong[k])
 
     def chia(self, tui, vt, now, trong, o_v, con, tat=()):
-        """tui, tat như ChiaTui.chia; vt = [(x, y) | None] theo thứ tự nick; trong = tập ô đi được -> [túi | None] của từng nick"""
-        N = range(len(vt)); kc = lambda m, k: math.hypot(m[0] * 40 + 20 - vt[k][0], m[1] * 40 + 20 - vt[k][1]) if vt[k] else 1e9
+        """tui, tat như ChiaTui.chia; vt = [(x, y) | None] theo thứ tự nick; o_v = ô / giây (1 số, hoặc riêng từng nick: nick còn Sâm đi túi xa, nick hết Sâm đi túi gần); trong = tập ô đi được -> [túi | None] của từng nick"""
+        N = range(len(vt)); o_v = list(o_v) if isinstance(o_v, (list, tuple)) else [o_v] * len(vt); kc = lambda m, k: math.hypot(m[0] * 40 + 20 - vt[k][0], m[1] * 40 + 20 - vt[k][1]) if vt[k] else 1e9
         self.cu |= set(tat) - self.biet; moi = set(tat) - self.biet; self.biet |= moi
         for m in self.cu - set(tui):
             ds = [(self.co_ruong(k), kc(m, k), k) for k in N if kc(m, k) <= self.tam[k] + self.DU_MAT]
@@ -162,7 +162,7 @@ class ChiaNhieu:
             for k in N:
                 if kc(m, k) > self.tam[k]: self.vao.pop((m, k), None)
                 elif now - self.vao.setdefault((m, k), now) > self.TU_CHOI: self.hong[k].add(m)
-        o = [v and (int(v[0] // 40), int(v[1] // 40)) for v in vt]; trong = frozenset(trong) | {p for p in o if p}; ban = {}; b = {}; kh = (tuple(tui), tuple(o), trong, tuple(self.co), sum(map(len, self.hong)), int(con * 4), len(self.biet))
+        o = [v and (int(v[0] // 40), int(v[1] // 40)) for v in vt]; trong = frozenset(trong) | {p for p in o if p}; ban = {}; b = {}; kh = (tuple(tui), tuple(o), trong, tuple(self.co), sum(map(len, self.hong)), int(con * 4), len(self.biet), tuple(o_v))
         if kh == self.kh: return self.giao                 # chưa ai sang ô khác, chưa túi nào mất: như nhịp trước
         self.kh = kh
         for m in tui:
@@ -173,27 +173,29 @@ class ChiaNhieu:
         can = [k for k in N if vt[k] and not self.co_ruong(k)]; tui = sorted(tui); tot = None; ds = tui + [None] * len(can)
         for p in set(itertools.permutations(ds, len(can))) if len(can) <= 4 and len(tui) <= 5 else ():
             if any(m and (k, m) not in b for k, m in zip(can, p)): continue
-            kip = [(k, m) for k, m in zip(can, p) if m and b[k, m] / o_v <= con]; co = [(k, m) for k, m in zip(can, p) if m]
-            z = (-sum(not self.co[k] for k, _ in kip), -len(kip), -len(co), sum(b[x] for x in co), tuple(m or (99, 99) for m in p))
+            kip = [(k, m) for k, m in zip(can, p) if m and b[k, m] / o_v[k] <= con]; co = [(k, m) for k, m in zip(can, p) if m]
+            z = (-sum(not self.co[k] for k, _ in kip), -len(kip), -len(co), round(sum(b[k, m] / o_v[k] for k, m in co), 3), tuple(m or (99, 99) for m in p))
             if tot is None or z < tot[0]: tot = (z, p)
         ra = [None] * len(vt)
         for k, m in zip(can, tot[1] if tot else ()): ra[k] = m
         for m in tui:                                    # túi thừa (500 vàng, hoặc tính nhầm nick đã có Rương): nick rảnh gần nhất
             if m in ra: continue
-            k = min((k for k in N if ra[k] is None and (k, m) in b and b[k, m] / o_v <= con), key=lambda k: (b[k, m], k), default=None)
+            k = min((k for k in N if ra[k] is None and (k, m) in b and b[k, m] / o_v[k] <= con), key=lambda k: (b[k, m], k), default=None)
             if k is not None: ra[k] = m
         for k in can:                                    # chưa chắc có Rương mà hết phần: túi còn lại cứ cùng chạy tới, ai thiếu thì ăn được (015234: lần lượt từng nick thử thì hết giờ). Chừa túi của nick chưa có túi nào
-            if ra[k] is None: ra[k] = min((m for m in tui if (k, m) in b and b[k, m] / o_v <= con and not any(ra[j] == m and not self.co[j] for j in N)), key=lambda m: (b[k, m], m), default=None)
+            if ra[k] is None: ra[k] = min((m for m in tui if (k, m) in b and b[k, m] / o_v[k] <= con and not any(ra[j] == m and not self.co[j] for j in N)), key=lambda m: (b[k, m], m), default=None)
         self.giao = ra; return ra
 
 
 class DiHut:
     """giữ đường đang đi của 1 nick: cho(o, mon, buoc, ban, truoc) -> đường [ô...]; chỉ tính lại khi sang ô khác hoặc món trên đường đã mất"""
-    def __init__(self, di, rong=24): self.di, self.rong = di, rong; self.kh = None; self.d = []; self.gan = {}; self.bo = set(); self.hut_tu = {}
+    bo_lan = 0                                           # > 0: vào tầm ngần này lượt mà món vẫn còn thì thôi trông vào pet (map thưởng: nhat_thuong.py đi đạp)
+    def __init__(self, di, rong=24): self.di, self.rong = di, rong; self.kh = None; self.d = []; self.gan = {}; self.bo = set(); self.hut_tu = {}; self.lan = {}
 
-    def cho(self, o, mon, buoc, now, ban=None, truoc=True, mon_ban=None, rieng=frozenset(), hen=None):
+    def cho(self, o, mon, buoc, now, ban=None, truoc=True, mon_ban=None, rieng=frozenset(), hen=None, tru=None, khoa=None, giup=True):
         """mon_ban: món nick kia nhặt được (None = như mon); rieng: món CỦA MÌNH, nick kia có đi ngang cũng không nhường (Rương Hero mỗi người 1 cái);
-        hen = (ô nick không đánh, túi chỉ nó lấy được): chắc chắn nó chạy tới đó, món quanh đường ấy nick đánh khỏi lo; nhiều nick phụ: danh sách các cặp đó"""
+        hen = (ô nick không đánh, túi chỉ nó lấy được): chắc chắn nó chạy tới đó, món quanh đường ấy nick đánh khỏi lo; nhiều nick phụ: danh sách các cặp đó;
+        tru = hàm trả tập món các nick được ƯU TIÊN vàng sắp quét tới (chỉ gọi khi tính lại đường; khoa = dấu để biết phải tính lại), giup = False: hết phần mình thì đứng yên, không giành"""
         hen = hen if isinstance(hen, list) else [hen] if hen else []
         for m in list(self.gan):
             if m not in mon: self.gan.pop(m)
@@ -204,13 +206,15 @@ class DiHut:
             if (m[0] - o[0], m[1] - o[1]) not in LECH: self.gan.pop(m)
         for a, b in LECH_CHAC:                           # vào tầm hút là coi như đã nhặt: món biến mất TRỄ 0,05-0,35 s, không trừ thì vừa sang ô kế đã thấy "còn món" ở ô cũ nên quay lại, giật ở ranh 2 ô
             m = (o[0] + a, o[1] + b)                     # tới 4 s liền (lô 7-8: sót 9-13 món mỗi trận)
-            if m in mon and now - self.hut_tu.get(m, -9.0) > DOI_HUT + 1.0: self.hut_tu[m] = now
+            if m in mon and now - self.hut_tu.get(m, -9.0) > DOI_HUT + 1.0:
+                self.hut_tu[m] = now; self.lan[m] = self.lan.get(m, 0) + 1
+                if self.bo_lan and self.lan[m] >= self.bo_lan: self.bo.add(m)      # quay lại lần nữa mà nó vẫn còn: pet không hút món này
         mon = {m: g for m, g in mon.items() if not 0 <= now - self.hut_tu.get(m, -9.0) < DOI_HUT}
-        kh = (o, ban if not truoc else None, len(mon), len(self.bo), rieng, tuple(z[1] for z in hen))
+        kh = (o, ban if not truoc else None, len(mon), len(self.bo), rieng, tuple(z[1] for z in hen), khoa, giup)
         if kh != self.kh:
             self.kh = kh; co_hen = frozenset().union(*(quet(duong_qua(self.di, a, b, mon, int(buoc), self.rong, self.bo, False)) - {b} for a, b in hen))
-            phan = quet(duong_hut(self.di, ban, mon if mon_ban is None else mon_ban, buoc, self.rong, self.bo | co_hen)) - rieng if ban and not truoc else co_hen - rieng; bo = frozenset(self.bo)
-            moi = duong_hut(self.di, o, mon, buoc, self.rong, bo | phan) or (duong_hut(self.di, o, mon, buoc, self.rong, bo) if phan else []); cu = self.d[self.d.index(o):] if o in self.d else []
+            phan = quet(duong_hut(self.di, ban, mon if mon_ban is None else mon_ban, buoc, self.rong, self.bo | co_hen)) - rieng if ban and not truoc else co_hen - rieng; phan = tru() - rieng if tru else phan; bo = frozenset(self.bo)
+            moi = duong_hut(self.di, o, mon, buoc, self.rong, bo | phan) or (duong_hut(self.di, o, mon, buoc, self.rong, bo) if phan and giup else []); cu = self.d[self.d.index(o):] if o in self.d else []
             for r in (rieng - quet(moi) if rieng else ()):                               # túi của riêng mình ở xa
                 z = duong_qua(self.di, o, r, mon, int(buoc), self.rong, bo | phan - {r})
                 if z and self.gia_duong(z, mon, bo | phan) > self.gia_duong(moi, mon, bo | phan) * 1.001: moi = z

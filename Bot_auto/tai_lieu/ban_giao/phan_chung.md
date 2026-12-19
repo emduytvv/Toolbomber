@@ -11,7 +11,17 @@
   Vàng trung bình mỗi trận ~11.000 / 25.800 / 22.400. Đứng 5–10 s: ~18 boss / giờ (mẫu 5 trận), thoát ngay 2 nick ~41.
 - Dòng "túi theo vị trí" trong log hay ghi nhầm người khi 2 nick đứng sát nhau; dòng `RƯƠNG` (theo ảnh) mới đúng.
 - Bảng quà "NHẬN KỸ NĂNG" che hộp nhập số phòng của .Marcelina: `nick._lat_the` lật thẻ giữa, CHƯA gặp lại để kiểm.
-- Chưa làm: lượt map thưởng là của từng nick nhưng sổ `luot_thuong.json` ghi chung: MxD hết lượt thì cả 3 cùng bỏ map.
+- Map thưởng: sổ `luot_thuong.json` giờ RIÊNG từng nick, theo ngày; nick hết lượt ra ngay, nick còn lượt ở lại. Rương xanh 96 pet không hút, phải đạp lên (`nhat_thuong.buoc`, chế độ `cham`): trước sót 1–7 món và đứng hết 75 s, giờ sạch trong ~25 s.
+  2 lượt đo (02:54, 03:01): .xHL +12.220, +12.190; .Marcelina +6.240, +6.590 (dòng "Bonus" trên ảnh `ban_ghi/ket/*_thuong_*`).
+- Còn 30 / 20 s mà boss chưa gục: nick phụ 1 / 2 vào đánh (`nick._vao_danh`, `--vao-danh 30,20`). Mốc so: não `1ceffab7`, 199 trận Dark Hero, 78 trận tới mốc còn 30 s mà boss chưa gục, về sau hạ 30, hoà / thua 48; Super Fighter 200 trận chỉ 3 trận tới mốc đó.
+  Phát lại 3 trận (2 trận là hoà 025459): không lỗi, p99 5,1–5,7 ms (bình thường 3,9–4,5).
+- **Bản 03:35 (mốc vào đánh 60 / 30 s):**
+  - Sót túi 032003, 032645 (cả 2 là MxD không có rương, 2 nick phụ đều có): ở 032003 MxD đứng chờ ô CHÌA KHOÁ đang có tia 3,1 s rồi mới đi lấy túi, trúng túi thường, không kịp tới túi thứ hai; 032645 chưa mổ hết, chắc cùng kiểu.
+    Sửa: `nick._lo_chia`, nick còn túi phải lấy thì không chờ chìa. Sau sửa 4 / 4 trận sạch túi, đủ rương.
+  - Vàng lẻ dồn cho 2 nick phụ (`--vang-cho phu`, `nick._duong_uu_tien`). Vàng bảng kết quả / giá trị món: nick phụ cao hơn MxD khoảng 3–4 lần (ước chừng, hồi quy 12 trận), nên vàng lệch chủ yếu do hệ số của nick.
+    Vàng TB MxD / .xHL / .Marcelina: trước 9.265 / 23.915 / 19.405 (12 trận), sau 6.870 / 24.470 / 18.270 (3 trận, mẫu quá ít).
+  - Vào đánh chung, mốc 60 s: 032645 hạ, 033359 hạ, 034324 hoà. Mốc so: 116 trận Dark Hero chỉ MxD đánh mà còn 60 s boss chưa gục thì hạ 68 (59 %). Nick phụ dính 2 lần, chưa ai gục; p99 nick phụ 6–9 ms, MxD ~10 ms.
+  - Chưa làm: cứu đồng đội bị nhốt khi đánh boss; đứng tản ra 3 phía lúc boss sắp gục.
 - Còn lại: gặp THẮNG lúc thoát thì mất ~2,5 s (trước 9 s); 4 nick chưa thử; `mon/bang_v.py` đang khoá món thụ động sau khi boss gục theo kết luận cũ, `nick._sam_guc` tự vượt qua.
 
 ## 0. CẬP NHẬT 19/12 22:40 (agent Opus nối tiếp; các mục dưới là bản 15:16, chỗ nào khác thì theo mục này)

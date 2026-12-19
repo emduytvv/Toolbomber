@@ -4,7 +4,7 @@ f, ten = sys.argv[1], sys.argv[2]; o_do = (sys.argv[3] if len(sys.argv) > 3 else
 sys.path[:0] = [os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", x) for x in ("nao", "do_dac")]
 from doc import NguonPhatLai                      # trước nick: nick cất module của não khỏi bảng tên
 import nick as N
-N.so_luot, N.them_luot, N.da_het = (lambda: 0), (lambda *a: 1), (lambda: False)                 # không đụng sổ lượt thật
+N.so_luot, N.them_luot, N.da_het = (lambda t: 0), (lambda *a: 1), (lambda t: False)                 # không đụng sổ lượt thật
 N.DONG_DOI = tuple(os.environ.get("NHOM", "MxD,xyztt").split(","))      # NHOM=MxD,xyztt,xHyo: thử vòng chơi của nhóm 3 nick
 N.gui = lambda **d: print("  TIN", d, file=sys.stderr)
 ng0 = NguonPhatLai(f, 0); sk = collections.Counter(); loi = []
@@ -15,7 +15,7 @@ class G:
     def cho(self, dk, han): return self.s
     def su_kien(self, t, **k):
         sk[t] += 1
-        if t in ("sam_guc", "dung_mon", "nao_loi", "boss_chet", "xong", "do_roi"): print("  SK", t, str(k)[:200], file=sys.stderr)
+        if t in ("sam_guc", "dung_mon", "vao_danh", "nao_loi", "boss_chet", "xong", "do_roi"): print("  SK", t, str(k)[:200], file=sys.stderr)
 
 
 class Ng:      # t = cửa sổ giả ở dưới
@@ -28,7 +28,12 @@ class Ng:      # t = cửa sổ giả ở dưới
                 s = dict(ng0.s); s["tui"] = s.get("tui") or {}; G.s = s; g.kieu_bong = ng0.kieu_bong; return s
 
 
-g = G(); n = N.Nick.__new__(N.Nick); n.ten = ten; n.t = type("Tab", (), {"chup": lambda s: None})(); n.g = g; n.ng = Ng(); n.dk = N.DieuKhien(); n.q = queue.Queue(); G.s = n.ng.cho(0); tm = tempfile.mkdtemp(); t0 = time.time(); kq = n.choi(anh=tm)
+g = G(); n = N.Nick.__new__(N.Nick); n.ten = ten; n.t = type("Tab", (), {"chup": lambda s: None})(); n.g = g; n.ng = Ng(); n.dk = N.DieuKhien(); n.q = queue.Queue(); G.s = n.ng.cho(0); tm = tempfile.mkdtemp(); t0 = time.time(); GIO = []; xl = N.VongSan.xu_ly
+def do_gio(v, *a): t = time.process_time(); r = xl(v, *a); GIO.append((bool(n.da_vao), time.process_time() - t)); return r
+N.VongSan.xu_ly = do_gio; kq = n.choi(anh=tm, vao=float(os.environ["VAO"]) if os.environ.get("VAO") else None)      # VAO=30: nick phụ vào đánh lúc còn 30 s
+for k in (False, True):
+    L = sorted(t for c, t in GIO if c == k)
+    if L: print("đánh chung" if k else "như thường", len(L), "nhịp, p50 %.1f p99 %.1f max %.1f ms" % (L[len(L) // 2] * 1e3, L[int(len(L) * .99)] * 1e3, L[-1] * 1e3), file=sys.stderr)
 print(kq, file=sys.stderr); print("sự kiện:", dict(sk), "| cờ NHANH còn:", os.path.exists(tm + "/NHANH"), f"| {time.time() - t0:.0f} s", file=sys.stderr)
 # map thưởng: khung hình giả từ du_lieu/bonusdark01.json
 import json
@@ -47,4 +52,4 @@ class P:
 
 
 n.ng = Ng2(); G.s = n.ng.cho(0); n.dk.p = P(); print("THƯỞNG", n.choi(), sk["huong"], file=sys.stderr)
-N.da_het = lambda: True; k[0] = 0; n.ng = Ng2(); G.s = n.ng.cho(0); n.thoat = lambda: {"ok": True, "gia": 1}; print("HẾT LƯỢT", n.choi(), file=sys.stderr)
+N.da_het = lambda t: True; k[0] = 0; n.ng = Ng2(); G.s = n.ng.cho(0); n.thoat = lambda: {"ok": True, "gia": 1}; print("HẾT LƯỢT", n.choi(), file=sys.stderr)

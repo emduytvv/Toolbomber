@@ -43,6 +43,7 @@ r = nh(ChiaNhieu((HUT, HUT, CHAM)), [A], [(14, 12), (2, 3), (3, 3)]); xem("1 tú
 c = ChiaNhieu((HUT, HUT, CHAM)); xem("pet hút 2,5 ô đã ăn được, không pet phải tới tận ô", c._buoc(TR, B, 0)[(7, 3)] == 0 and c._buoc(TR, B, 2)[(7, 3)] == 2)
 r = nh(ChiaNhieu((HUT, HUT, CHAM, CHAM)), [A, B, C, E], [(0, 1), (14, 1), (7, 4), (7, 9)]); xem("4 nick 4 túi", r == [A, C, B, E], r)
 r = nh(ChiaNhieu((HUT, HUT, CHAM, CHAM)), [A, B, C], [(0, 1), (14, 1), (7, 4), (7, 9)]); xem("4 nick 3 túi: đủ 3 túi có người lấy", sorted(m for m in r if m) == [A, B, C], r)
+r = ChiaNhieu((CHAM, CHAM)).chia([(4, 6), (14, 6)], [P(7, 6), P(7, 7)], 0.0, TR, [5.0, 7.5], 4.5); xem("nick hết Sâm đi túi gần, nick còn Sâm đi túi xa", r == [(4, 6), (14, 6)], r)
 import time; t0 = time.process_time(); sai = kho = 0
 for _ in range(400):
     n = rd.choice((3, 4)); ds = rd.sample(sorted(DI), n + 4); c = ChiaNhieu([rd.choice((HUT, CHAM)) for _ in range(n)]); r = nh(c, ds[:n], ds[n:n + n], con=9.0); sai += len({m for m in r if m}) != n

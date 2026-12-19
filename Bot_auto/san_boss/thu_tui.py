@@ -14,7 +14,7 @@ class GG:
 
 
 NICK = [x.split(":")[0] for x in os.environ.get("NICK", "MxD,xyztt").split(",")]; KHONG_HUT = {x.split(":")[0] for x in os.environ.get("NICK", "").split(",") if x.endswith(":cham")}; N.DONG_DOI = tuple(NICK)      # NICK=MxD,xyztt,xHyo:cham = thêm nick giả xHyo không có pet hút
-KQ = {}; TUI = int(os.environ.get("TUI", 3))                        # số túi đỏ lúc gục; số Rương = số nick (nhiều nhất = số túi)
+KQ = {}; N.Nick.vang = None if os.environ.get("VANG") is None else [x for x in os.environ["VANG"].split(",") if x]; TUI = int(os.environ.get("TUI", 3))                        # số túi đỏ lúc gục; số Rương = số nick (nhiều nhất = số túi)
 
 
 def nick(ten):
@@ -35,6 +35,8 @@ def tran(g, hat=0, dai=4.95):
     def them(s):                                         # nick giả: đứng yên ở góc trống tới lúc boss gục
         nonlocal gia
         if len(NICK) == 2 or not s["nguoi"]: return s
+        co_ = {n["ten"] for n in s["nguoi"]}
+        if all(t in co_ for t in NICK): return s              # bản ghi có đủ 3 nick thật
         x = next(n for n in s["nguoi"] if n["ten"] == "xyztt")
         if gia is None and s["luoi"]: tr = [i for i in range(195) if s["luoi"][i] == "0"]; gia = [(t, rd.choice(tr)) for t in NICK[2:]]
         return {**s, "nguoi": s["nguoi"] + [{**x, "ten": t, "id": "gia" + t, "minh": False, "guc": 0, "nhot": 0, **{k: i % 15 * 40 + 20.0 for k in ("x", "x2")}, **{k: i // 15 * 40 + 20.0 for k in ("y", "y2")}} for t, i in gia or ()]}
@@ -61,7 +63,7 @@ def tran(g, hat=0, dai=4.95):
         if ng.s["man"] != 4 or ng.s["xong"] or ng.s["gio"] < s0["gio"]: break
         that.append((ng.s["gio"], ng.s["bong"], ng.s["tia"]))
     s = copy.deepcopy(s0); kt = 0; s["do"] = [tuple(d) for d in s["do"]]; p = {n["ten"]: [n["x"], n["y"], n["toc"] * 33.3] for n in s["nguoi"] if n["ten"] in ds}; vao = {}; vet = {t: [] for t in ds}; dao = 0; luc = {t: {} for t in ds}; im = {t: 0.0 for t in ds}; tia_o = set(); viec = {t: {} for t in ds}; khoa = None if any(d[2] == 99 for d in s["do"]) else "-"; t0 = s["gio"]; luoi = s["luoi"] or ng.s["luoi"]; n0 = sum(d[2] in VANG for d in s["do"])
-    cu_vt = {}; moi35 = sorted({d[:2] for d in s["do"] if d[2] == 35} - cu35); co = {}; vao_r = {}
+    KQ["v"] = {t: 0 for t in ds}; cu_vt = {}; moi35 = sorted({d[:2] for d in s["do"] if d[2] == 35} - cu35); co = {}; vao_r = {}
     if TUI > 3: moi35 += rd.sample([(i % 15, i // 15) for i in range(195) if luoi[i] == "0" and not any((i % 15, i // 15) == d[:2] for d in s["do"])], TUI - 3); s["do"] += [(*m, 35, -1) for m in moi35[3:]]
     ruong = [m for k, m in enumerate(moi35) if k != hat % 3] if len(NICK) == 2 else [m for k, m in enumerate(moi35) if len(moi35) <= len(NICK) or k != hat % len(moi35)]; tam = {t: 16 if t in KHONG_HUT else 112 for t in ds}
     while s["gio"] < tc + dai:
@@ -87,7 +89,8 @@ def tran(g, hat=0, dai=4.95):
                 if an: co[d[:2]] = an; continue
                 con.append(d); continue
             if d[2] in VANG and min(math.hypot(d[0] * 40 + 20 - a, d[1] * 40 + 20 - b) + (104 if t in KHONG_HUT else 0) for t, (a, b, _) in p.items()) <= 120:
-                if s["t"] - vao.setdefault(d[:2], (s["t"], 0.05 + rd.random() * 0.3))[0] >= vao[d[:2]][1]: continue
+                if s["t"] - vao.setdefault(d[:2], (s["t"], 0.05 + rd.random() * 0.3))[0] >= vao[d[:2]][1]:
+                    t = min(p, key=lambda t: math.hypot(d[0] * 40 + 20 - p[t][0], d[1] * 40 + 20 - p[t][1])); KQ["v"][t] += N.GIA.get(d[2], 0); continue
             else: vao.pop(d[:2], None)
             if d[2] == 99 and min(math.hypot(d[0] * 40 + 20 - a, d[1] * 40 + 20 - b) for a, b, _ in p.values()) < 40: khoa = round(s["gio"] - tc, 1); continue      # chìa khoá: chưa biết pet có hút không, coi như phải chạm
             con.append(d)
@@ -106,5 +109,5 @@ if __name__ == "__main__":
     for g in G:
         for h in range(int(os.environ.get("HAT", 3))):
             r = tran(g, h + int(g[-2:]))
-            if r: print(g[9:], h, f"rơi {r[0]}, sót lẻ {r[1]}, đảo {r[2]}, chìa {r[3]}, Rương {r[4]} / {r[5]} |", *[f"{t}:{sum(x == t for x in KQ['ai'].values())}" for t in NICK], flush=True); T.append(r)
+            if r: print(g[9:], h, f"rơi {r[0]}, sót lẻ {r[1]}, đảo {r[2]}, chìa {r[3]}, Rương {r[4]} / {r[5]} |", *[f"{t}:{sum(x == t for x in KQ['ai'].values())}" for t in NICK], "| vàng lẻ", *[f"{t}:{KQ['v'][t]:.0f}" for t in NICK], flush=True); T.append(r)
     if T: n = len(T); print(f"TB {n} lượt: sót lẻ {sum(r[1] for r in T) / n:.2f}, đảo {sum(r[2] for r in T) / n:.1f}, Rương {sum(r[4] for r in T)} / {sum(r[5] for r in T)}")

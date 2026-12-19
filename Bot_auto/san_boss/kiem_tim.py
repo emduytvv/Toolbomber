@@ -31,7 +31,7 @@ class May:
 
 T.May = May; GIAY = []
 def lo(phu, kich=None, boss=2, so=30, o_lai=None, mau=()):
-    May.ds = []; May.kich = kich; LOG.clear(); ar = argparse.Namespace(chu=1, ten_chu="MxD", khach=[(k + 2, t) for k, t in enumerate(phu)], so=so, boss=boss, dh=0, tran=0, dung_guc=0, dung_truot=4, nao="nao_boss", ab="", giu=False, o_lai=o_lai, mau_doi=list(mau), dung_khi_mo_cua_so=False); T.main(ar); return next(x for x in LOG if "DỪNG" in x)
+    May.ds = []; May.kich = kich; LOG.clear(); ar = argparse.Namespace(chu=1, ten_chu="MxD", khach=[(k + 2, t) for k, t in enumerate(phu)], so=so, boss=boss, dh=0, tran=0, dung_guc=0, dung_truot=4, nao="nao_boss", ab="", giu=False, o_lai=o_lai, vao_danh=[30, 20], vang_cho="phu", mau_doi=list(mau), dung_khi_mo_cua_so=False); T.main(ar); return next(x for x in LOG if "DỪNG" in x)
 
 
 ten = lambda m: [x for x, _ in m.lenh]
@@ -43,6 +43,7 @@ for phu in (["xyztt"], ["xyztt", "xHyo"], ["xyztt", "xHyo", "bb"]):
 d = lo(["xyztt", "xHyo"], boss=1, o_lai=T.khoang('5-10')); xem("--o-lai 5-10: bàn thường đứng lại 5-10 s rồi thoát, boss thì chơi ngay", all(ten(m).count("o_lai") == 1 and ten(m).index("o_lai") < ten(m).index("thoat") for m in May.ds) and len(set(GIAY)) == 1 and 5 <= GIAY[0] <= 10, GIAY, ten(May.ds[0]))
 d = lo(["xyztt"], lambda m, l, n: {"ban": "boss"} if l == "o_lai" and m.ten == "MxD" and n == 1 else None, boss=1, o_lai=T.khoang('5-10')); xem("  boss hiện trễ trong lúc đứng: ở lại đánh", "đủ 1 trận" in d and "thoat" not in ten(May.ds[0]), d)
 d = lo(["xyztt", "xHyo"], boss=1, mau=(0, 5, 1)); L = [[k["o"] for x, k in m.lenh if x == "mau_doi"] for m in May.ds]; xem("màu đội: 3 nick 3 màu, chọn trước khi sẵn sàng", L == [[0, 0], [5, 5], [1, 1]] and all(ten(m).index("mau_doi") < ten(m).index("san_sang") for m in May.ds[1:]), L)
+L = [[k.get("vao") for x, k in m.lenh if x == "choi"] for m in May.ds]; xem("còn 30 / 20 s: nick phụ 1 rồi nick phụ 2 vào đánh, nick đánh không đổi", L == [[None], [30], [20]], L)
 xem("khoảng giây đứng lại", (T.khoang("5-10"), T.khoang("10"), T.khoang("0")) == ((5, 10), (10, 10), None))
 h = lambda m, l, n: {"ok": False, "ly_do": "hỏng thử"} if m.ten == "xHyo" and l == "vao_ma" else None
 d = lo(["xyztt", "xHyo"], h); xem("xHyo hỏng 3 vòng liền: bỏ ra, lô chạy tiếp 2 nick", "đủ 2 trận" in d and any("BỎ RA nick phụ xHyo" in x for x in LOG) and May.ds[0].nhom == ["MxD", "xyztt"] and May.ds[1].nhom == ["MxD", "xyztt"] and ten(May.ds[2])[-1] == "DONG", d, LOG[-5:])

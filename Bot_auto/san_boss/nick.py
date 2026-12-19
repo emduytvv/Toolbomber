@@ -8,7 +8,7 @@ Lệnh {"lenh": ...} -> trả {"ok": ..., ...}; đang chơi thì tự gửi thê
   choi {giay}    chơi não săn boss (nao_boss/ hoặc thư mục trong biến NAO_BOSS: MxD đánh, nick kia chỉ né; không thấy boss thì y não né) tới khi RỜI MÀN TRẬN, ghi thô vùng boss; anh = thư mục ảnh (tạo cờ NHANH lúc boss gục / map thưởng); giay = chỉ chơi bấy nhiêu giây; "ngung" = dừng chơi sớm
 Không sửa nao/, nao_boss/. Bộ nhớ chỉ đọc; phím vào PID, chuột qua dylib. Không bấm (717, 609) khi không ở trong trận, không bấm (764, 615).
 """
-import gc, json, os, queue, signal, struct, sys, threading, time
+import gc, json, math, os, queue, signal, struct, sys, threading, time
 import cv2
 D = os.path.dirname(os.path.abspath(__file__)); BOT = os.path.dirname(D); GOC = os.path.dirname(BOT)
 NAO_BOSS = os.environ.get("NAO_BOSS") or "nao_boss"            # thư mục não boss: tim_boss.py --nao đặt biến này
@@ -19,7 +19,7 @@ from choi import DieuKhien, DungLai
 from vong_boss import VongBoss, NguonMauBoss
 from ghi import BoGhi
 from vung_boss import VungBoss, doc_phong, nhan_ban
-from nhat_hut import ChiaNhieu, ChiaTui, DiHut, PET_HUT, buoc_toi_hut
+from nhat_hut import ChiaNhieu, ChiaTui, DiHut, PET_HUT, buoc_toi_hut, duong_hut, duong_qua, quet
 from nhat_vang import NhatVang
 from bang_v import CanhBang
 from nhat_thuong import GIA, NhatThuong, PHIM, la_thuong, so_luot, them_luot, da_het
@@ -151,13 +151,18 @@ class VongSan(VongBoss):
 
 class NhomTui:
     """phần chung của 2 lớp nhặt khi nhóm có 3 nick trở lên (nhat_hut.ChiaNhieu). nhom = tên theo thứ tự (nick đánh đầu), tam = px ăn được món của từng nick"""
-    nhom = (); tam = (); cn = None; hang = 0
+    uu_tien = ()                                                # hàng (trong nhom) của các nick được ưu tiên vàng lẻ; trống = chia như cũ (nick đánh trước)
+    nhom = (); tam = (); cn = None; hang = 0; la_chinh = None            # la_chinh: nick đánh thật sự (nao.danh của nick phụ bật tạm lúc sắp hết giờ, Nick._vao_danh)
     def giao(self, ban, san, now, con):
         """-> ([túi | None] của từng nick, [(x, y) | None] của từng nick)"""
         if self.cn is None: self.cn = ChiaNhieu(self.tam)
         ng = {n["ten"]: n for n in (self.nao.tt.s or {}).get("nguoi") or ()}; vt = [None if (n := ng.get(t)) is None or n["guc"] or n["nhot"] else (n["x"], n["y"]) for t in self.nhom]
+        le = {(d.c, d.r): GIA[d.ma] for d in ban.mau.do if d.ma in GIA and d.r * 15 + d.c not in self.tui_guc}; cu, self.le_cu = getattr(self, "le_cu", {}) if self.cn.biet or self.cn.kh else {}, le; self.da = getattr(self, "da", None) if cu else None; self.da = self.da or [0.0] * len(self.nhom)
+        for p in cu.keys() - le.keys():                          # món vừa mất: tính cho nick gần nhất (đếm chừng, để biết ai đang được ít)
+            g = min(((math.hypot(p[0] * 40 + 20 - v[0], p[1] * 40 + 20 - v[1]), k) for k, v in enumerate(vt) if v), default=(999, 0))
+            if g[0] < 150: self.da[g[1]] += cu[p]
         trong = {(i % 15, i // 15) for i in range(195) if ban.luoi[i] == "0" and i not in san.bong}; o = lambda i: (i % 15, i // 15)
-        return self.cn.chia([(d.c, d.r) for d in ban.mau.do if d.ma == 35 and d.r * 15 + d.c in self.tui_guc], vt, now, trong, 6.0, con, [o(i) for i in self.tui_guc]), vt      # 6 ô / s cho mọi nick: tốc của nick khác đọc không chắc, mà các tiến trình phải ra cùng phép chia
+        return self.cn.chia([(d.c, d.r) for d in ban.mau.do if d.ma == 35 and d.r * 15 + d.c in self.tui_guc], vt, now, trong, [7.5 if t >= 8 else 5.8 if t == 7 else 5.0 for t in ((ng.get(x) or {}).get("toc") or 6 for x in self.nhom)], con, [o(i) for i in self.tui_guc]), vt      # tốc nick khác chỉ đọc được tới 8 (mình 10 thì nick kia thấy 8): gộp từ 8 trở lên là 1 mức để các tiến trình ra cùng phép chia
 
 
 class NhatTui(NhomTui, NhatVang):
@@ -179,13 +184,14 @@ class NhatHut(NhomTui, NhatVang):
     def tui_cua_minh(self, *a, **k): return None if self.t_chet is not None else super().tui_cua_minh(*a, **k)
     def ung_vien(self, ban, kq, nen, now, goc, co_viec, tui):
         if self.t_chet is None: return super().ung_vien(ban, kq, nen, now, goc, co_viec, tui)
-        m = ban.minh; o = (int(m.x // 40), int(m.y // 40)); san = self.nao.san; con = self.cfg["giay_nhat"] - (now - self.t_chet); chinh = self.nao.danh; diem = co_viec + self.cfg["diem_tui"]
+        m = ban.minh; o = (int(m.x // 40), int(m.y // 40)); san = self.nao.san; con = self.cfg["giay_nhat"] - (now - self.t_chet); chinh = self.nao.danh if self.la_chinh is None else self.la_chinh; diem = co_viec + self.cfg["diem_tui"]
         dd = next((n for n in ban.may if n.song and not n.guc and not n.nhot and n.id in self.dong_doi), None); ob = dd and (int(dd.vt[0] // 40), int(dd.vt[1] // 40))
         nhieu = len(self.nhom) > 2; chia = None
-        if nhieu: giao, vt = self.giao(ban, san, now, con); dau = next((k for k, v in enumerate(vt) if v), self.hang); ob = next((v for k, v in enumerate(vt) if v and k != self.hang), None); ob = ob and (int(ob[0] // 40), int(ob[1] // 40))      # ob: nick đánh, hoặc nick phụ đầu nếu mình là nick đánh
-        for d in () if nhieu and dau != self.hang else ban.mau.do:      # 3 nick trở lên: chỉ nick đầu còn sống lo chìa khoá
+        if nhieu: giao, vt = self.giao(ban, san, now, con); dau = self._lo_chia(ban, giao, vt); ob = next((v for k, v in enumerate(vt) if v and k != self.hang), None); ob = ob and (int(ob[0] // 40), int(ob[1] // 40))      # ob: nick đánh, hoặc nick phụ đầu nếu mình là nick đánh
+        for d in () if nhieu and dau != self.hang else ban.mau.do:      # 3 nick trở lên: 1 nick lo chìa khoá (_lo_chia)
             if d.ma == 99 and d.r * 15 + d.c in kq.sach:
                 a = abs(d.c - o[0]) + abs(d.r - o[1]); b = abs(d.c - ob[0]) + abs(d.r - ob[1]) if ob and not nhieu else 99
+                if nhieu and giao[self.hang] and kq.sach[d.r * 15 + d.c] - now > a * 40 / san.v + 0.15: continue      # còn túi phải lấy thì không đứng chờ tia ở ô chìa
                 if (a, not chinh) < (b, chinh) and kq.sach[d.r * 15 + d.c] - now > max(0.4, a * 40 / san.v + 0.25) and con > 2.5: chia = (d.c, d.r); continue      # ô chìa còn lâu mới hết tia: quét vàng quanh đó đã, đừng đứng lắc chờ (122042: mất 1,4 s)
                 if (a, not chinh) < (b, chinh): return [(nen.get(d.r * 15 + d.c, 0.0) + 2 * diem, "vang", d.r * 15 + d.c, "chìa khoá", None)]
         trong = {(i % 15, i // 15) for i in range(195) if ban.luoi[i] == "0" and i not in san.bong and (chia is None or abs(i % 15 - chia[0]) + abs(i // 15 - chia[1]) <= 3)} | {o}
@@ -195,13 +201,40 @@ class NhatHut(NhomTui, NhatVang):
         else: d, mon = self._duong_hai(ban, san, now, o, con, trong, dd, ob, m, chinh)
         return self._di(d, mon, o, kq, nen, now, diem, san)
 
+    @staticmethod
+    def _lo_chia(ban, giao, vt):
+        """nick nào đi lấy chìa khoá: nick gần nhất trong số KHÔNG còn túi phải lấy; ai cũng còn túi thì chỉ nick đứng cách <= 2 ô tiện chân lấy. -1 = chưa ai.
+        Rương quý hơn chìa: 032003 MxD đứng chờ ô chìa 3,1 s rồi mới đi lấy túi, trúng túi thường, không kịp tới túi thứ hai"""
+        c = next(((d.c, d.r) for d in ban.mau.do if d.ma == 99), None)
+        if c is None: return -1
+        ds = sorted((abs(int(v[0] // 40) - c[0]) + abs(int(v[1] // 40) - c[1]), k) for k, v in enumerate(vt) if v)
+        return next((k for a, k in ds if giao[k] is None), ds[0][1] if ds and ds[0][0] <= 2 else -1)
+
     def _duong_nhieu(self, ban, san, now, o, con, trong, giao, vt, ob):
         """3 nick trở lên. Nick phụ: lấy xong túi được giao rồi mới nhặt món lẻ. Nick đánh: túi được giao + món lẻ, trừ phần nằm quanh đường các nick phụ sắp chạy"""
         le = {(x.c, x.r): GIA[x.ma] for x in ban.mau.do if x.ma in GIA and x.r * 15 + x.c not in self.tui_guc}; toi = giao[self.hang]; buoc = max(1, con * san.v / 40)
+        if self.uu_tien: return self._duong_uu_tien(now, o, con, giao, vt, le, toi, buoc)
         if self.hang and toi: mon = {toi: self.GIA_TUI}; return self.hut.cho(o, mon, buoc, now, None, True, None, frozenset({toi})), mon
         mon = {**le, toi: self.GIA_TUI} if toi else le; a = giao[0]; ob = ob if ob in trong else None
         if self.hang: return self.hut.cho(o, mon, buoc, now, ob, False, {**le, a: self.GIA_TUI} if a else le), mon
         hen = [(p, g) for v, g in zip(vt[1:], giao[1:]) if v and g and (p := (int(v[0] // 40), int(v[1] // 40))) in trong]; return self.hut.cho(o, mon, buoc, now, ob, True, None, frozenset({toi} if toi else ()), hen), mon
+
+    def _duong_uu_tien(self, now, o, con, giao, vt, le, toi, buoc):
+        """vàng lẻ dồn cho các nick ưu tiên (hệ số vàng của họ cao gấp 3-4 lần nick đánh, đo 12 trận 20/12), giữa họ thì nick đang được ít chọn trước; nick còn lại chỉ lo túi được giao và món mà họ không quét kịp. 2 s cuối thì ai gần cứ nhặt: sạch sân quan trọng hơn"""
+        ut = [k for k in self.uu_tien if vt[k]]; giay = int(now)
+        if getattr(self, "tt_giay", None) != giay: self.tt_giay = giay; self.tt = sorted(ut, key=lambda k: (round(self.da[k] / 8), k))
+        tt = [k for k in self.tt if k in ut]; truoc = tt[:tt.index(self.hang)] if self.hang in tt else tt; di = self.hut.di
+
+        def tru():
+            bo = frozenset()
+            for k in truoc:
+                p = (int(vt[k][0] // 40), int(vt[k][1] // 40)); b = max(1, int(con * self.V_SAM))
+                if p in di: bo |= quet((duong_qua(di, p, giao[k], le, b, 12, bo) if giao[k] else []) or duong_hut(di, p, le, b, 12, bo))
+            return bo
+        if self.hang in ut and toi: mon = {toi: self.GIA_TUI}; return self.hut.cho(o, mon, buoc, now, None, True, None, frozenset({toi})), mon
+        mon = {**le, toi: self.GIA_TUI} if toi else le
+        return self.hut.cho(o, mon, buoc, now, None, True, None, frozenset({toi} if toi else ()), None, tru if truoc else None, tuple(truoc), self.hang in ut or con < 2.0), mon
+    V_SAM = 7.0                                                  # ô / giây dự tính cho nick ưu tiên (có Sâm lúc boss gục)
 
     def _duong_hai(self, ban, san, now, o, con, trong, dd, ob, m, chinh):
         mon = {(x.c, x.r): GIA[x.ma] for x in ban.mau.do if x.ma in GIA}; tui = [p for p in mon if p[1] * 15 + p[0] in self.tui_guc]; vt = [(m.x, m.y), dd and tuple(dd.vt[:2])]
@@ -401,8 +434,11 @@ class Nick:
     def cho_du(self, ten, han=3, **k):
         """chủ: chờ thấy khách `ten` (1 tên hoặc danh sách) trong phòng và cả phòng đã sẵn sàng"""
         ten = {ten} if isinstance(ten, str) else set(ten); la = lambda: sorted(set(self.ma_phong()[1]) - ten - {self.ten, ""})      # tên rỗng = đọc trúng lúc gói phòng đang đổi, chưa phải người lạ
-        ok = self.cho(lambda s: la() or ten <= set(self.ma_phong()[1]) and "" not in self.ma_phong()[1] and self.ma_phong()[2] and self.ma_phong()[3] == "WAITING", han)
-        if la(): return {"ok": False, "ly_do": f"NGƯỜI LẠ trong phòng {la()}: không F5, bỏ phòng"}
+        for lan in range(3):
+            ok = self.cho(lambda s: la() or ten <= set(self.ma_phong()[1]) and "" not in self.ma_phong()[1] and self.ma_phong()[2] and self.ma_phong()[3] == "WAITING", han)
+            x = la()
+            if not x: break
+            if not self.cho(lambda s: la() != x, 0.4): return {"ok": False, "ly_do": f"NGƯỜI LẠ trong phòng {x}: không F5, bỏ phòng"}      # tên rác đọc trúng lúc gói phòng đang đổi ("Slot/Slot06_0040", 03:33) thì tự mất
         return {"ok": ok}
 
     def f5(self, **k):
@@ -475,12 +511,49 @@ class Nick:
         if hasattr(v, "pet_phong"): v.pet_phong = self.pet() or ""      # não mới tự xét pet theo chuỗi này mỗi nhịp
         if (self.pet() or "").startswith(PET_HUT): v.nao.nv = NhatHut(v.nao, v.nao.nv.cfg, v.nao.nv.sk)
         elif len(DONG_DOI) > 2: v.nao.nv = NhatTui(v.nao, v.nao.nv.cfg, v.nao.nv.sk)
+        v.nao.nv.la_chinh = self.ten == DONG_DOI[0]
+        if len(DONG_DOI) > 2: v.nao.nv.uu_tien = tuple(k for k, t in enumerate(DONG_DOI) if t in (self.vang or ()) or self.vang is None and k)
         if len(DONG_DOI) > 2: v.nao.nv.nhom = DONG_DOI; v.nao.nv.hang = DONG_DOI.index(self.ten); v.nao.nv.tam = tuple(ChiaNhieu.CHAC_HUT if (self.pet(t) or "").startswith(PET_HUT) else ChiaNhieu.CHAC_CHAM for t in DONG_DOI)
         if hasattr(bang_v, "noi_vong") and hasattr(v, "bm"):                # bảng V đang mở thì không đặt bóng hụt, không mở bảng lúc dở đòn, boss chết thì thôi Radar, Sâm + Radar + Kính đầu trận bấm liền 1 lần khoá (mon/bang_v.py)
             don = lambda: bool(v.nao.don.buoc or getattr(v.nao, "tieu", None) or v.nao.cua.xa_minh); gom = ("ginseng",) + (("radar",) if v.ts.get("dung_radar") else ()) + (("scanner",) if v.ts.get("dung_kinh") else ())
             try: bang_v.noi_vong(v, don, ngung=lambda: v.nao.t_chet is not None, gom=gom)
             except TypeError: bang_v.noi_vong(v, don)                        # mon/ đóng băng bản cũ
         return v      # không phải Thủy Long: không tính lượt pet cứu, bị nhốt là Kim ngay
+
+    def _vao_danh(self, v):
+        """nick phụ: trận còn <= self.vao giây mà boss chưa gục thì bật não ĐÁNH (chính não boss đang chạy: Sâm ngay, rồi Đinh / Bóng điều khiển / Phi tiêu / Keo / nối theo ô đồ thật của nick). Boss gục thì về lại nick phụ để nhặt túi"""
+        n = v.nao
+        if not self.vao or not hasattr(n, "d_boss") or not hasattr(n, "_gio_con"): return
+        if self.da_vao:
+            if n.danh and n.t_chet is not None: n.danh = False; n.d_boss = v.ts["diem"]
+            return
+        if n.danh or n.boss is None or n.t_chet is not None or v.ban.mau is None: return
+        con = n._gio_con(v.ban)
+        if con > self.vao: return
+        n.danh = True; n.d_boss = {**v.ts["diem"], **v.tsb["diem"]}; self.da_vao = round(con, 1); goc = n._dat
+
+        def dat(x, y, h, i0, *a):
+            q = goc(x, y, h, i0, *a)
+            return (q[0], False, "bit_dong_doi") if q[1] and self._bit_ban(n, i0) else q
+        n._dat = dat; self.g.su_kien("vao_danh", con=self.da_vao, so_nhot=n.so_nhot, tui=dict(n.don.tui)); gui(tin="vao_danh", con=self.da_vao, boss_nhot=n.so_nhot)
+
+    @staticmethod
+    def _bit_ban(n, i0):
+        """thả bóng ở ô i0 thì có nick mình nào đang còn lối thành hết lối không (không còn ô nào ngoài mọi tia mà đi bộ tới được trong 7 ô)"""
+        bong = {z[1] for z in n.td.bong}; tia = set().union(*(z[2] for z in n.td.bong)) if n.td.bong else set(); moi = set(n.phu(i0)[0])
+        def con(o, chan, nguy):
+            kc = {o: 0}; q = [o]
+            for i in q:
+                if i not in nguy: return True
+                if kc[i] < 7:
+                    for j in (i - 15, i + 15, *((i - 1,) if i % 15 else ()), *((i + 1,) if i % 15 < 14 else ())):
+                        if 0 <= j < 195 and j not in kc and n.ban.luoi[j] == "0" and j not in chan: kc[j] = kc[i] + 1; q.append(j)
+            return False
+        for p in n.ban.may:
+            if not p.song or p.guc or p.nhot or p.id not in n.nv.dong_doi: continue
+            o = int(p.vt[1] // 40) * 15 + int(p.vt[0] // 40)
+            if con(o, bong, tia) and not con(o, bong | {i0}, tia | moi): return True
+        return False
 
     def _sam_guc(self, v, s, m):
         """boss vừa gục mà còn Nhân sâm: bấm ngay để chạy nhanh tới túi (tốc 6 -> 10, 15 s; người dùng 20/12: game cho dùng sau khi boss gục). Tối đa 3 lần bấm, cách nhau 0,35 s; ghi lại ăn sau bao lâu"""
@@ -505,13 +578,16 @@ class Nick:
 
     def _xem_het_luot(self):
         """chữ "Hết lượt Bonus hôm nay" hiện +0,2 tới +3,1 s sau khi map thưởng xong: thấy thì ghi sổ, các lần sau thoát luôn"""
-        het = time.perf_counter() + 3.2
+        self._anh_ket("thuong_dau"); het = time.perf_counter() + 3.2; giua = time.perf_counter() + 1.6
         while time.perf_counter() < het:
             a = self.t.chup()
-            if a is not None and float(cv2.matchTemplate(a[540:600, 120:420], MAU["het_luot"], cv2.TM_CCOEFF_NORMED).max()) > 0.85: self.het_luot = True; them_luot(0, True); self.g.su_kien("het_luot_thuong"); gui(tin="het_luot_thuong"); return
+            if a is not None and float(cv2.matchTemplate(a[540:600, 120:420], MAU["het_luot"], cv2.TM_CCOEFF_NORMED).max()) > 0.85: self.het_luot = True; them_luot(self.ten, 0, True); self.g.su_kien("het_luot_thuong"); gui(tin="het_luot_thuong"); return
+            if giua and time.perf_counter() > giua: giua = None; self._anh_ket("thuong")      # ảnh dòng "Bonus: +N vàng · còn K lượt hôm nay"
             time.sleep(0.15)
 
-    def choi(self, giay=None, anh=None, **k):
+    vao = None; da_vao = None; vang = None                       # vang: tên các nick được ưu tiên vàng lẻ; None = mọi nick phụ, [] = không ưu tiên ai
+    def choi(self, giay=None, anh=None, vao=None, vang=None, **k):
+        self.vao, self.da_vao, self.vang = vao, None, vang
         g, ng, dk = self.g, self.ng, self.dk; v = self._vong(); day = False; nt = v0 = nhot0 = None; bo_thuong = False; mon_dau = mon_cuoi = 0; t = 0.0; cu = None; bo = im = lech = 0; roi = xong = False; t0 = time.perf_counter(); guc = None; ly = "hết trận"; canh = CanhPhim(); h_th = luong = None; self.sam_bam = None; self.sam_xong = False; cb = CanhBang(dk, self.t.chup, lambda ten, **kw: (g.su_kien(ten, **kw), gui(tin=ten, **kw))); nguoi_dung = self.het_luot = False
         s = g.cho(lambda s: s["man"] == 4 and s["nguoi"] and s["luoi"] and g.doc_o, 12)
         if s is None: return {"ok": False, "ly_do": "không thấy dữ liệu trận"}
@@ -534,7 +610,7 @@ class Nick:
                         xong = True
                         if v0 is None: v0, nhot0, gio0, guc0 = v, s["so_nhot"], s["gio"], guc       # kết quả trận chính, giữ lại khi sang map thưởng (sang đó nhân vật sống lại, guc bị xoá)
                         g.su_kien("xong", gio=s["gio"], dang_nhat=v.dang_nhat); gui(tin="xong", gio=round(s["gio"], 1), thuong=nt is not None and mon_cuoi); dk.nha_het()
-                        if nt is not None and self.ten == DONG_DOI[0]: luong = threading.Thread(target=self._xem_het_luot, daemon=True); luong.start()
+                        if nt is not None: luong = threading.Thread(target=self._xem_het_luot, daemon=True); luong.start()
                     continue                                    # đo 19/12 06:46: có cờ xong là game KHÔNG nhận phím hướng nữa (8 s liền hướng nhận = 0), nhặt thêm không được
                 elif xong: xong = False; v = self._vong(); gui(tin="tran_noi", chu=(ng.vung or {}).get("chu"))
                 if bo < 3 and ng.trung(cu, s): bo += 1; dk.nhip(); continue
@@ -548,11 +624,12 @@ class Nick:
                     if p in ("cho", "thu"): continue
                 if thuong:                                      # map thưởng: chỉ đi nhặt
                     cu = s; bo = 0; mon_cuoi = len(s["do"]); mon_dau = max(mon_dau, mon_cuoi)
-                    if nt is None and da_het():      # game đã báo hết lượt hôm nay: đi nhặt cũng 0 vàng -> thoát luôn
-                        g.su_kien("bo_map_thuong", luot=so_luot()); dk.nha_het(); kt = self.thoat(); gui(tin="bo_map_thuong", thoat=kt); bo_thuong = True; ly = "hết lượt map thưởng: thoát"; break
+                    if nt is None and da_het(self.ten):      # game đã báo hết lượt hôm nay: đi nhặt cũng 0 vàng -> thoát luôn
+                        g.su_kien("bo_map_thuong", luot=so_luot(self.ten)); dk.nha_het(); kt = self.thoat(); gui(tin="bo_map_thuong", thoat=kt); bo_thuong = True; ly = "hết lượt map thưởng: thoát"; break
                     if ng.luoi_to and m and s["gio"] > 0.02:
                         if nt is None: nt = NhatThuong(ng.luoi_to, (self.pet() or "").startswith(PET_HUT)); self._co_anh(anh, True); g.su_kien("map_thuong", mon=mon_cuoi); gui(tin="map_thuong", mon=mon_cuoi)
-                        h = nt.buoc(m, s["do"], s["t"], min((n for n in s["nguoi"] if n["ten"] in DONG_DOI and not n["minh"]), key=lambda n: DONG_DOI.index(n["ten"]), default=None), self.ten == DONG_DOI[0])
+                        con = sorted((n for n in s["nguoi"] if n["ten"] in DONG_DOI), key=lambda n: DONG_DOI.index(n["ten"])); dau = con[0]["minh"]      # nick đứng đầu trong số còn ở map đi tự do, nick sau chừa phần của nó (nick đánh hết lượt thì đã ra)
+                        h = nt.buoc(m, s["do"], s["t"], con[1] if dau and len(con) > 1 else None if dau else con[0], dau)
                         if h is not None: dk.p.huong(h); h_th = h
                     continue
                 cu = s; bo = 0
@@ -564,7 +641,7 @@ class Nick:
                 if not roi and sum(d[2] >= 31 and d[2] <= 35 for d in s["do"]) >= 5: roi = True; g.su_kien("do_roi", do=[d[:3] for d in s["do"]]); gui(tin="do_roi", gio=round(s["gio"], 2), ma={str(x): sum(d[2] == x for d in s["do"]) for x in range(31, 36)}, tui_do=[d[:2] for d in s["do"] if d[2] == 35])
                 b = v.nao.boss; bat = v.dang_nhat
                 if bat != day: day = bat; self._co_anh(anh, bat)
-                try: v.xu_ly(s, g.kieu_bong, g.doc_o); self._sam_guc(v, s, m)
+                try: self._vao_danh(v); v.xu_ly(s, g.kieu_bong, g.doc_o); self._sam_guc(v, s, m)
                 except DungLai as e: dk.nha_het(); v.t_lech = None; g.su_kien("phim_lech", ly_do=str(e))      # chỉ còn ở não né dự phòng
                 except (KeyError, IndexError, ValueError, TypeError, AttributeError, ZeroDivisionError) as e:      # não đánh lỗi: ghi lại, chơi tiếp bằng não né gốc
                     import traceback
@@ -575,7 +652,7 @@ class Nick:
         if luong: luong.join(3.5)
         bo_do = v0 is None and ly == "hết trận"                 # rời trận mà game chưa báo xong, bot không bấm: có người bấm THOÁT RA tay (19/12 10:01) hoặc rớt mạng
         if v0 is None: v0, nhot0, gio0, guc0 = v, g.s["so_nhot"], g.s["gio"], guc
-        v = v0; tre = sorted(v.tre); kq = {"ok": True, "ly_do": ly, "bo_do": bo_do, "nguoi_dung": nguoi_dung, "phim_lech": lech, "dinh": v.dinh, "guc": guc0, "gio": round(gio0, 1), "nhip": len(tre), "p99_ms": round(tre[int(len(tre) * .99)] * 1e3, 1) if tre else None, "so_nhot": nhot0, "thuong": {"mon_dau": mon_dau, "mon_con": mon_cuoi, "luot": them_luot() if self.ten == DONG_DOI[0] else None, "het_luot": self.het_luot} if nt else "bỏ, hết lượt" if bo_thuong else None, "mang": ng.mang(), "nuot": v.nuot, "boss_chet": v.dang_nhat, "boss_so_nhot": v.nao.db.so_nhot, "tui_guc": self._ke_tui(v), "pet": {x["name"]: [y for y in x.get("deco") or () if "PET" in str(y)] for x in (self.ng.phong or {}).get("players") or ()}}
+        v = v0; tre = sorted(v.tre); kq = {"ok": True, "ly_do": ly, "bo_do": bo_do, "nguoi_dung": nguoi_dung, "phim_lech": lech, "dinh": v.dinh, "guc": guc0, "gio": round(gio0, 1), "nhip": len(tre), "p99_ms": round(tre[int(len(tre) * .99)] * 1e3, 1) if tre else None, "so_nhot": nhot0, "thuong": {"mon_dau": mon_dau, "mon_con": mon_cuoi, "luot": them_luot(self.ten), "het_luot": self.het_luot} if nt else "bỏ, hết lượt" if bo_thuong else None, "mang": ng.mang(), "nuot": v.nuot, "boss_chet": v.dang_nhat, "boss_so_nhot": v.nao.db.so_nhot, "tui_guc": self._ke_tui(v), "vao_danh": self.da_vao, "pet": {x["name"]: [y for y in x.get("deco") or () if "PET" in str(y)] for x in (self.ng.phong or {}).get("players") or ()}}
         g.su_kien("het_tran", **{k: kq[k] for k in ("dinh", "nuot")}); return kq
 
     def _ke_tui(self, v):
