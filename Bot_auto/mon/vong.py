@@ -1,0 +1,152 @@
+"""VÒNG NỐI SÁT NÚT, chung 2 não (người dùng 19/12/2026): gốc -> chờ ở ô SẠCH cạnh đó -> vào đúng lúc, kéo 1-3 quả liền nhau trên đường chạy ra -> thoát. Không đọc game, không bấm, không có ngưỡng liều.
+
+    ds = tim(tt)                       # mọi vòng khả thi cho các gốc đang nằm (bom của ai cũng được) -> [Vong]
+    ds = tim(tt, goc=[(o, t)])         # như trên nhưng giả sử thả thêm GỐC MỚI ở ô o lúc t: dùng để chọn chỗ thả gốc. Rỗng = gốc đó sẽ bị bỏ trống, đừng thả
+    p = cham(tt, v)                    # {id địch: xác suất ăn} của 1 vòng (tính kỹ hơn, chỉ gọi cho vài vòng tốt nhất)
+Vong: goc, no (giờ nổ) · day = ô nối theo thứ tự thả · gio = giờ BẤM Space từng quả (muộn nhất mà còn thoát; sớm hơn vẫn được) · cho = ô sạch đứng chờ · ra = (các ô chạy ra) · vung = mặt nạ ô cả vòng phủ ·
+      moi = phần phủ THÊM ngoài vùng gốc (địch biết né vùng gốc nên đứng ở đây) · du = giây rảnh trước khi phải vào · bien = giây dư lúc thoát
+Mặt nạ = số nguyên, bit i = ô i (hàng * 15 + cột): `v.moi >> o & 1`; o_trong(m) -> danh sách ô. NÃO PHẢI duyệt lại cửa an toàn của mình trước từng Space.
+
+Giờ giấc: quả cuối bấm trước giờ nổ `ra_noi[0] + px phải chạy / tốc` (0,37 s ở tốc 10, 0,47 s ở tốc 6: do HLM36 đo, gồm trễ server + biên giờ nổ); các quả trước sớm hơn mỗi quả 1 ô đường. Có khiên che qua lúc nổ thì sát hơn."""
+from typing import NamedTuple
+from chung import BEN, TS, VEC, kip, o_cua, p_an, tam_px, trong
+from noi_bom import TRE_HIEN, cho_dich
+
+T = TS["vong"]; _nho = {"luoi": None}
+
+
+class Vong(NamedTuple): goc: int; no: float; day: tuple; gio: tuple; cho: int; ra: tuple; vung: int; moi: int; du: float; bien: float
+
+
+def o_trong(m):
+    ra = []
+    while m: b = m & -m; ra.append(b.bit_length() - 1); m ^= b
+    return ra
+
+
+def phu(luoi, o, tam):
+    """mặt nạ chữ thập của quả ở ô o; nhớ theo lưới"""
+    if _nho["luoi"] != luoi: _nho.clear(); _nho["luoi"] = luoi
+    k = o * 16 + min(tam, 15); m = _nho.get(k)
+    if m is None:
+        m = 1 << o
+        for h in range(4):
+            i = o
+            for _ in range(min(tam, 15)):
+                i = next((j for g, j in BEN[i] if g == h), None)
+                if i is None or luoi[i] != "0": break
+                m |= 1 << i
+        _nho[k] = m
+    return m
+
+
+def cum(tt, them=()):
+    """[(giờ nổ, mặt nạ vùng nổ, [ô bóng])] từng cụm nổ cùng lúc, sớm trước; tính cả dây chuyền. them = [(ô, giờ hiện)] gốc giả định"""
+    ds = [[b[0], i, phu(tt.luoi, i, b[1])] for i, b in tt.bong.items() if b[0] is not None] + [[t + TS["no_thuong"], i, phu(tt.luoi, i, tt.suc)] for i, t in them]; ds.sort(); ra = []
+    while ds:
+        no, i, m = ds.pop(0); o = [i]; hang = [m]
+        while hang:
+            z = hang.pop(); con = []
+            for b in ds:
+                if z >> b[1] & 1: o.append(b[1]); m |= b[2]; hang.append(b[2])
+                else: con.append(b)
+            ds = con
+        ra.append((no, m, o))
+    return ra
+
+
+def _day(luoi, i, tam):
+    """các dãy ô nối bắt đầu ở i: 1-3 ô liền nhau, thẳng hoặc rẽ 1 góc. [(dãy, mặt nạ vùng, mặt nạ các ô của dãy)]; nhớ theo lưới"""
+    phu(luoi, i, tam); k = ("d", i, tam); r = _nho.get(k)
+    if r is not None: return r
+    r = [((i,), phu(luoi, i, tam), 1 << i)]
+    for _, a in BEN[i]:
+        if luoi[a] != "0": continue
+        m2 = phu(luoi, i, tam) | phu(luoi, a, tam); r.append(((i, a), m2, 1 << i | 1 << a))
+        for _, b in BEN[a]:
+            if luoi[b] == "0" and b != i: r.append(((i, a, b), m2 | phu(luoi, b, tam), 1 << i | 1 << a | 1 << b))
+    _nho[k] = r; return r
+
+
+def _buoc(tt, o0, xa, cam):
+    ra = {o0: 0}; lop = [o0]
+    for b in range(1, xa + 1):
+        moi = []
+        for a in lop:
+            for _, j in BEN[a]:
+                if j not in ra and tt.luoi[j] == "0" and j not in tt.bong and not cam >> j & 1: ra[j] = b; moi.append(j)
+        lop = moi
+        if not lop: break
+    return ra
+
+
+def _thoat(tt, e, xau, cam, no):
+    """ô chạy ra từ quả cuối e: 1 bước nếu ô kề đã sạch, không thì 2 bước rẽ góc -> (các ô, px phải chạy) | None"""
+    hai = None
+    for _, j in BEN[e]:
+        if tt.luoi[j] != "0" or cam >> j & 1 or tt.tia.get(j, 0) > no - 0.3: continue
+        if not xau >> j & 1: return (j,), T["ra_noi"][1] - 25
+        if hai: continue
+        for _, k in BEN[j]:
+            if k != e and tt.luoi[k] == "0" and not (cam | xau) >> k & 1 and tt.tia.get(k, 0) <= no - 0.2: hai = (j, k); break
+    return (hai, T["ra_noi"][1]) if hai else None
+
+
+def tim(tt, goc=(), toi_da=3, chi_goc=None):
+    """goc = [(ô, giờ bấm)] gốc mới giả định: chỉ trả vòng của gốc mới đó. toi_da = số quả nối tối đa. chi_goc = chỉ xét các giờ nổ này (lệch < 0,05 s)"""
+    v = max(tt.v, 60.0); nhip = max(40.0 / v, T["nghi_space"]); suat = min(tt.suat - len(goc), toi_da); now = tt.now; ra = []
+    if suat <= 0: return ra
+    C = cum(tt, [(o, t + TRE_HIEN) for o, t in goc]); moi_o = {o for o, _ in goc}; cx, cy = tam_px(tt.o); lech0 = 0.0 if goc else 0.5 * (abs(tt.x - cx) + abs(tt.y - cy))
+    cam0 = sum(1 << i for i, k in tt.bay.items() if k in ("net", "glue", "pin")); o0, t0 = goc[0] if goc else (tt.o, now); xa = None; nb = cam0
+    for i in tt.bong: nb |= 1 << i
+    for i in moi_o: nb |= 1 << i
+    for no, vg, os_ in C:
+        if moi_o and not moi_o & set(os_) or chi_goc is not None and all(abs(no - z) > 0.05 for z in chi_goc) or no - now < T["truoc"][0] or not moi_o and no - now > T["truoc"][1]: continue
+        kn = tt.het_khien > no + TS["tia"] + 0.1; sau = chan = 0
+        for a, m, _ in C:
+            if a == no: continue
+            if no - 0.95 < a < no + T["sach_sau"]: sau |= m          # trú ở đó thì dính cụm khác (tia còn cháy / sắp nổ)
+            if no - 1.6 < a < no: chan |= m                           # quả nối đặt vào vùng cụm nổ trước: nổ theo nó mất
+        if xa is None: xa = _buoc(tt, o0, T["xa_o"], cam0)
+        for i, b in xa.items():
+            if not (vg & ~chan & ~nb) >> i & 1: continue
+            toi = t0 + (b * 40 + lech0) / v * 1.05
+            if toi > no - T["ra_noi"][0]: continue
+            cho = -2; xau0 = vg | sau; tranh = nb | chan
+            for day, vd, md in _day(tt.luoi, i, tt.suc):
+                K = len(day)
+                if K > suat or tranh & md or toi > no - T["ra_noi"][0] - (K - 1) * nhip: continue
+                U = vg | vd; cam = nb | md
+                if kn: duong, cuoi = (day[-1],), no - T["khien_sat"]
+                else:
+                    z = _thoat(tt, day[-1], xau0 | vd, cam, no)
+                    if z is None: continue
+                    duong, cuoi = z[0], no - T["ra_noi"][0] - z[1] / v
+                g0 = cuoi - (K - 1) * nhip
+                if toi > g0 or g0 < now - 0.02: continue
+                if cho == -2: cho = next((j for _, j in BEN[i] if tt.luoi[j] == "0" and not (nb | vg | chan) >> j & 1), -1)
+                ra.append(Vong(next((o for o in os_ if o in moi_o), os_[0]), no, day, tuple(g0 + n * nhip for n in range(K)), cho if cho not in day else -1, duong, U, vd & ~vg, g0 - toi, no - cuoi))
+    return ra
+
+
+def cham(tt, v):
+    """{id: xác suất ăn}: địch thấy quả nối đầu tiên phủ ô nó rồi chạy ra khỏi CẢ vùng, kịp không. Địch đang nằm trong vùng gốc từ trước: nó đã biết, chỉ tính phần bị quả mới bịt thêm"""
+    vd = {i: v.no for i in o_trong(v.vung)}; p = {}; gm = v.vung & ~v.moi
+    for d in tt.dich:
+        if trong(tt, d, v.no): continue
+        e = cho_dich(tt, d, max(v.gio[0] - tt.now, 0.0)); o = e.o
+        if not v.vung >> o & 1: continue
+        k = next((n for n, j in enumerate(v.day) if phu(tt.luoi, j, tt.suc) >> o & 1), len(v.day) - 1); q = p_an(kip(tt, e, vd, v.gio[k] + TRE_HIEN), e)
+        if gm >> o & 1: q -= p_an(kip(tt, e, {i: v.no for i in o_trong(gm)}, tt.now - 9), e)
+        xa = v.gio[0] - tt.now
+        if xa > 0.35: q *= max(0.15, 1.35 - xa)                        # đoán chỗ địch càng xa càng kém tin
+        if q > 0.01: p[d.id] = round(min(q, 0.97), 3)
+    return p
+
+
+def gan_dich(tt, buoc=2):
+    """mặt nạ các ô địch đang đứng + tới được trong `buoc` bước: (v.moi & mặt nạ này) càng nhiều thì vòng càng trúng chỗ địch hay trú"""
+    m = 0
+    for d in tt.dich:
+        for i in _buoc(tt, d.o, buoc, 0): m |= 1 << i
+    return m

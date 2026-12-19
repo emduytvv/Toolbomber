@@ -1,0 +1,62 @@
+"""BỘ KIỂM của vong.py.   python kiem_vong.py            # bàn dựng tay + mô phỏng mình chạy đúng giờ: không lần nào còn trong vùng lúc nổ
+    python kiem_vong.py --ban-ghi FILE ...               # trong bản ghi: bao nhiêu gốc của mình có vòng khả thi, mất mấy ms"""
+import os, sys, time
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from kiem_mon import O, boss, luoi, tt_, xem, HONG
+import vong
+from vong import cham, cum, gan_dich, o_trong, tim
+
+
+def di_thu(t, v):
+    """mình đi đúng đường của vòng ở tốc t.v: từng quả thả lúc đang ở đúng ô, ra khỏi mọi tia trước giờ nổ sớm nhất (biên 0,12 s)"""
+    B = 40 / t.v; ra = v.gio[-1] + 0.02 + (len(v.ra) * 40 - 15) / t.v                # ra được khi tâm vượt ranh ô + 5 px
+    return all(b - a >= max(B, 0.12) - 1e-6 for a, b in zip(v.gio, v.gio[1:])) and ra <= v.no - 0.12 and not v.vung >> v.ra[-1] & 1 and all(v.vung >> a & 1 for a in v.day)
+
+
+def ban_tay():
+    X = dict(x=8 * 40 + 20, y=6 * 40 + 20, v=334, suc=5, suat=5); t = tt_(bong={O(5, 5): (101.4, 5, True)}, **X); ds = tim(t); dem = lambda m: bin(m).count("1")
+    xem("có gốc còn 1,4 s, bàn trống: có vòng 1, 2 và 3 quả", {len(v.day) for v in ds} == {1, 2, 3}, len(ds))
+    xem("mọi vòng: đi đúng giờ thì ra kịp, không đứng trong vùng", all(di_thu(t, v) for v in ds), [v for v in ds if not di_thu(t, v)][:1])
+    xem("quả nối hiện ra lúc gốc còn 0,2-0,62 s (tốc 10)", all(0.2 <= v.no - g - 0.083 <= 0.62 for v in ds for g in v.gio), min(v.no - v.gio[-1] for v in ds), max(v.no - v.gio[0] for v in ds))
+    xem("mỗi quả nối nằm trong tia gốc hoặc tia quả trước", all(any(vong.phu(t.luoi, a, 5) >> b & 1 for a in (O(5, 5),) + v.day[:n]) for v in ds for n, b in enumerate(v.day)))
+    v3 = max(ds, key=lambda v: dem(v.moi)); xem("vòng phủ thêm nhiều ô nhất là kéo 3 quả", len(v3.day) == 3, v3.day, dem(v3.moi))
+    xem("ô chờ nằm ngoài vùng gốc", all(v.cho < 0 or not cum(t)[0][1] >> v.cho & 1 for v in ds) and any(v.cho >= 0 for v in ds))
+    xem("hết suất: không có vòng; 1 suất: chỉ vòng 1 quả", tim(tt_(bong=t.bong, **{**X, "suat": 0})) == [] and {len(v.day) for v in tim(tt_(bong=t.bong, **{**X, "suat": 1}))} == {1})
+    xem("gốc còn 0,3 s: muộn rồi, không có vòng", tim(tt_(bong={O(5, 5): (100.3, 5, True)}, **X)) == [])
+    xem("ở quá xa: không có vòng", tim(tt_(bong={O(1, 1): (100.9, 3, True)}, **{**X, "x": 580, "y": 460})) == [])
+    h = luoi(*[(c, r, "1") for c in range(15) for r in (4, 6)]); xem("hành lang 1 ô kín 2 bên, vùng gốc phủ hết: không có lối ra thì không có vòng", tim(tt_(luoi=h, bong={O(7, 5): (101.2, 9, True)}, **{**X, "y": 220, "suc": 9})) == [])
+    t2 = tt_(bong={O(5, 5): (101.4, 5, True), O(9, 6): (101.0, 5, True)}, **{**X, "y": 300}); xem("ô nằm trong vùng cụm nổ TRƯỚC thì không đặt quả nối của gốc sau", all(not vong.phu(t2.luoi, O(9, 6), 5) >> i & 1 for v in tim(t2) if abs(v.no - 101.4) < .01 for i in v.day))
+    yeu = tt_(bong=t.bong, x=340, y=260, v=200, suc=2, suat=2); d2 = tim(yeu); xem("ít bóng, tầm 2, tốc 6 (nick boss yếu): vẫn có vòng và vẫn ra kịp", bool(d2) and all(di_thu(yeu, v) for v in d2), len(d2))
+    xem("có khiên che: thả sát hơn", min(v.no - v.gio[-1] for v in tim(tt_(bong=t.bong, het_khien=103.0, **X))) < 0.2)
+    g = tim(tt_(**X), goc=[(O(8, 6), 100.0)]); xem("gốc mới giữa bàn trống: có vòng", any(len(v.day) >= 2 for v in g), len(g))
+    xem("ô có Bẫy chuột / Keo: không đi, không thả", all(O(7, 5) not in v.day + v.ra for v in tim(tt_(bong=t.bong, bay={O(7, 5): "net"}, **X))))
+    d = tt_(bong=t.bong, dich=[boss(7, 7)], **X); m = max(((sum(cham(d, v).values()), v) for v in tim(d)), key=lambda z: z[0]); xem("địch đứng ô sạch sát ngoài vùng gốc: vòng tốt nhất phủ đúng ô đó", m[1].vung >> O(7, 7) & 1 and m[0] > 0, m[0], m[1].day)
+    q = gan_dich(d); xem("gan_dich: ô địch và 2 bước quanh nó", q >> O(7, 7) & 1 and q >> O(7, 9) & 1 and not q >> O(7, 10) & 1)
+    a = time.perf_counter(); [tim(t2) for _ in range(40)]; a = (time.perf_counter() - a) / 40 * 1e3; xem("nhanh: <= 1,5 ms với 2 cụm, bàn trống (nặng nhất)", a < 1.5, round(a, 2), "ms")
+
+
+def ban_ghi(fs):
+    from do_mon import PHE, nap
+    from tinh_the import DocTinhThe
+    for f in fs:
+        dt = DocTinhThe(PHE, loai="may_cuc_kho" if f.endswith("_pro.jsonl.gz") else "boss"); L, _ = nap(f); pw = {}; co = {}; ms = []; cu = -9; minh = set(); thay = set()
+        for s in L:
+            pw.update({i: p for i, p in s["pw"].items() if p > 0}); m = next((n for n in s["ng"] if n["minh"]), None)
+            if m:
+                for i, o in s["bong"].items():
+                    if i not in thay and abs(m["x"] - o[0] * 40 - 20) < 26 and abs(m["y"] - o[1] * 40 - 20) < 26: minh.add(i)
+                    thay.add(i)
+            if s["t"] - cu < 0.1: continue
+            cu = s["t"]; tt = dt.nhip(s["t"], s["luoi"], s["ng"], s["bong"], s["tia"], s["bay"], s["tui"], pw, s["xa"], s["keo"], gio=s["gio"])
+            if tt is None or s["gio"] < 1: continue
+            tt.suat = max(0, (m["bong"] or 1) - sum(i in minh for i in s["bong"])); a = time.perf_counter(); ds = tim(tt); ms.append(time.perf_counter() - a); om = {o[1] * 15 + o[0]: i for i, o in s["bong"].items() if i in minh}
+            for no, _, os_ in cum(tt):
+                n = max((len(v.day) for v in ds if abs(v.no - no) < 0.05), default=0)
+                for o in os_:
+                    if o in om: co[om[o]] = max(co.get(om[o], 0), n)
+        ms.sort(); n = len(co) or 1; print(f"  {os.path.basename(f)[:15]}: {len(co)} quả của mình; có vòng {100 * sum(v > 0 for v in co.values()) // n} %, có vòng 2+ quả {100 * sum(v > 1 for v in co.values()) // n} %; tính p50 {ms[len(ms) // 2] * 1e3:.2f} p99 {ms[int(len(ms) * .99)] * 1e3:.2f} ms")
+
+
+if __name__ == "__main__":
+    if "--ban-ghi" in sys.argv: ban_ghi([a for a in sys.argv if a.endswith(".gz")])
+    else: ban_tay(); print(f"{'HỎNG ' + str(len(HONG)) if HONG else 'TẤT CẢ ĐÚNG'}"); sys.exit(bool(HONG))

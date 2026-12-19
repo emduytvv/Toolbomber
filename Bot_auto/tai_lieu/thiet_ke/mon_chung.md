@@ -83,3 +83,6 @@ Kiểm: `kiem_noi.py` (bàn dựng tay + phát lại mọi bom thường của m
 - **Tham số đối thủ:** boss phản ứng ~0,18 s, chạy ~320 px/s (dính Keo ~65); máy Cực khó ~0,23 s. Mình thoát được khi gốc còn ~0,3 s (tốc 10), có khiên thì sát hơn.
 - **Chưa có số hiệu quả thật với boss:** quả sống < 0,6 s mới 17 quả, nhốt 1, và chưa quả nào đặt theo vòng có tính trước. Phải đo lại sau khi làm.
 - Chủ module: agent HLM36 (`a3e30df975f4bbcf0`); não boss gọi lại, chỉ khác tham số + ngưỡng liều.
+- **ĐÃ XONG LÕI (19/12 12:30):** `vong.tim(tt)` = vòng cho gốc đang nằm; `vong.tim(tt, goc=[(ô, giờ bấm)])` = thử gốc mới, rỗng thì đừng thả gốc đó; `vong.cham(tt, v)` = {địch: xác suất}; `vong.gan_dich(tt)`
+  = ô địch hay trú quanh gốc. Cách dùng trong não: đứng ở ô chờ SẠCH (`v.cho`), chỉ vào khi tới giờ; mỗi Space vẫn phải qua cửa an toàn của não. Tham số ở `thong_so_mon.json` mục `vong`. Kiểm: `kiem_vong.py`.
+  Phát lại 2 trận HLM36: 83–85 % quả của mình có vòng khả thi, 72–77 % kéo được 2+ quả, tính p99 1,4 ms.
