@@ -12,7 +12,7 @@ Luật người dùng chốt: [CHOT.md](CHOT.md) (mục 2 cách làm + review; m
 | # | Việc | Ai | Tình trạng |
 |---|---|---|---|
 | 1 | HLM36 nối cực sát: quả cuối hiện lúc gốc còn 0,28–0,35 s (đang trung vị ~0,47 s), quả nối phải phủ ô địch, rút ngay nếu trễ | `a3e3…` | Vừa giao 14:53. Đo: `nao_pro/dem_sat.py`, `dem_noi.py` |
-| 2 | HLM36 dừng kéo đúng lúc (2 lần dính ở 132145 giây 78,3; 132359 giây 86,2), chốt mạng từ lần nhốt thứ 4 | `a3e3…` | Bản `6e01ea43` đang đánh lô 144738, 145019 |
+| 2 | HLM36 dừng kéo đúng lúc (2 lần dính ở 132145 giây 78,3; 132359 giây 86,2), chốt mạng từ lần nhốt thứ 4 | `a3e3…` | Bản `6e01ea43` đánh xong 144738, 145019: nối theo vòng phủ địch 136 / 154 quả (88 %), nhưng quả cuối còn sớm (~0,5 s) |
 | 3 | Phi tiêu: giữ hướng ≥ 0,05 s sau khi bấm; kiểu "ném cho nổ" (ném rồi bước ngang) | `a3e3…` + `a843…` | Boss: cửa an toàn từ chối 234 / 234 vì coi bom nổ ngay (thật 0,18–0,27 s) |
 | 4 | Kim bằng ô Ctrl lúc bị nhốt (người dùng: ô Ctrl tự hiện Kim) | `a3e3…` | Chưa đo được, đang dự phòng qua bảng V |
 | 5 | Não boss: gắn `mon/vong.py` (nối sát), tránh Keo mình (cờ `"bay"` trong `nao/` đang tắt), Phi tiêu | `a843…` | Bản nháp thả 0 quả nối; đạt kiểm thì báo mã → main cho đánh ≤ 10 trận |
@@ -25,8 +25,8 @@ Luật người dùng chốt: [CHOT.md](CHOT.md) (mục 2 cách làm + review; m
 | Agent săn boss + `mon/` | `ad13f3a853b6d0687` | Chờ main chuyển mã não boss mới → xoá `san_boss/DUNG`, đánh 2 rồi ≤ 10 trận |
 | Agent não boss | `a843a28e5978d7b94` | Báo mã bản đạt kiểm |
 | Agent HLM36 | `a3e30df975f4bbcf0` | Lô 2 trận → mổ → sửa, tới hết danh sách thì dừng |
-| **Codex: video pro** | `tai_lieu/video_pro2/codex_cap.sh` (chạy rời) | Log `scratchpad/codex_video.log`, báo cáo `tai_lieu/phan_tich/video/tran_XX_YY.md`. Xong cặp 02 + 09, còn 18 cặp |
-| **Codex: review lô 9 boss** | log `scratchpad/codex_lo9.log` | `tai_lieu/phan_tich/20261219_boss_lo9.md` → đối chiếu, chuyển lỗi cho `a843…` |
+| **Codex: video pro** | `tai_lieu/video_pro2/codex_cap.sh` (chạy rời) | Log `scratchpad/codex_video.log`, báo cáo `tai_lieu/phan_tich/video/tran_XX_YY.md`. 19 cặp = 38 trận (bỏ 6 trận cụt: 07, 10, 11, 17, 25, 44). Xong 1 cặp (02 + 09); khoảng 25 phút / cặp. Từ 15:00 chạy 2 luồng: luồng 2 bắt đầu từ cặp 31 + 06 |
+| **Codex: review HLM36 lô 3** (7 trận 130044 → 145019) | đề bài `tai_lieu/de_bai/codex_pro3.txt`, log `scratchpad/codex_pro3.log` | `tai_lieu/phan_tich/20261219_pro_lo3.md` → chuyển lỗi cho `a3e3…` |
 | Trích sẵn dữ liệu 44 trận video | `video_pro2/trich_het.sh` (không AI) | – |
 
 - Nối agent bằng SendMessage theo mã; mất thì giao agent mới đọc file này.
@@ -38,8 +38,8 @@ Luật người dùng chốt: [CHOT.md](CHOT.md) (mục 2 cách làm + review; m
 Lô xong → Codex review độc lập → chuyển lỗi cho agent → mới đánh lô kế của bản sửa.
 | Não | Đã review | Kế tiếp |
 |---|---|---|
-| Boss | lô 1, 4, 6 | lô 9 (đang chạy) |
-| HLM36 | lô 1; 11 trận 111312 → 124610 | 130044, 130312, 131158, 132145, 132359, 144738, 145019 + lô nối cực sát |
+| Boss | lô 1, 4, 6, 9 (đã chuyển lỗi: 6 mục cho `a843…`, bảng V nuốt Space + Radar + Kính cho `ad13…`) | lô của bản não kế |
+| HLM36 | lô 1; 11 trận 111312 → 124610 | lô 3: 130044 → 145019 (đang chạy); rồi tới lô nối cực sát |
 
 ## Kết quả mới nhất
 **HLM36** (1 đấu 4 máy Cực khó, không Khiên Plus):
@@ -49,7 +49,7 @@ Lô xong → Codex review độc lập → chuyển lỗi cho agent → mới đ
 | `620f66c3` | 130044, 130312 | 3 | 1 / 2 | 0 |
 | `0ca4d951` | 131158 | 4 | 1 / 1 | 0 |
 | `cf952d71` (chốt mạng) | 132145 (thắng giây 120, nhanh nhất), 132359 | 3,5 | 1 / 2 | 2 |
-| `6e01ea43` (dừng kéo) | 144738, 145019 | đang đánh | | |
+| `6e01ea43` (dừng kéo) | 144738 (thắng giây 146), 145019 (hết giờ, còn 1 máy) | 3,5 | 1 / 2 | 1 (khiên đỡ) |
 Bản cất ở `do_dac/ban_ghi/nao_dong_bang/pro_<mã>` (ngoài git).
 
 **Boss** (BLUEE dame một mình):
