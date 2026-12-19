@@ -18,7 +18,7 @@ from choi import DieuKhien, DungLai
 from vong_boss import VongBoss, NguonMauBoss
 from ghi import BoGhi
 from vung_boss import VungBoss, doc_phong, nhan_ban
-from nhat_hut import DiHut, PET_HUT
+from nhat_hut import ChiaTui, DiHut, PET_HUT, buoc_toi_hut
 from nhat_vang import NhatVang
 from bang_v import CanhBang
 from nhat_thuong import GIA, NhatThuong, PHIM, la_thuong, so_luot, them_luot, da_het
@@ -141,8 +141,8 @@ class NhatHut(NhatVang):
     """5 s sau khi boss gục với pet hút vàng: đi theo đường quét 3 ô của nhat_hut.py. Chìa khoá (99, mở map thưởng) chưa thấy pet hút: nick gần hơn tới tận ô.
     Ô đích vẫn phải nằm trong danh sách ô an toàn kq.sach của não (bóng còn trên sàn sau khi boss gục)"""
     def __init__(self, nao, cfg, sk): self.nao = nao; self.hut = None; super().__init__(cfg, sk)
-    vong = None
-    def xoa(self): super().xoa(); self.hut = self.vong = None
+    vong = None; GIA_TUI = 60            # túi đỏ lúc gục (Rương Hero, người dùng: 100.000 vàng): hơn mọi món lẻ quanh đó
+    def xoa(self): super().xoa(); self.hut = self.vong = None; self.ct = ChiaTui()
 
     def tui_cua_minh(self, *a, **k): return None if self.t_chet is not None else super().tui_cua_minh(*a, **k)
     def ung_vien(self, ban, kq, nen, now, goc, co_viec, tui):
@@ -158,10 +158,14 @@ class NhatHut(NhatVang):
         trong = {(i % 15, i // 15) for i in range(195) if ban.luoi[i] == "0" and i not in san.bong and (chia is None or abs(i % 15 - chia[0]) + abs(i // 15 - chia[1]) <= 3)} | {o}
         if self.hut is None: self.hut = DiHut({})
         self.hut.di = {(c, r): tuple(x for x in ((c + 1, r), (c - 1, r), (c, r + 1), (c, r - 1)) if x in trong) for c, r in trong}
-        d = self.hut.cho(o, {(x.c, x.r): GIA[x.ma] for x in ban.mau.do if x.ma in GIA}, max(1, con * san.v / 40), now, ob if ob in trong else None, chinh)
+        mon = {(x.c, x.r): GIA[x.ma] for x in ban.mau.do if x.ma in GIA}; tui = [p for p in mon if p[1] * 15 + p[0] in self.tui_guc]; vt = [(m.x, m.y), dd and tuple(dd.vt[:2])]
+        cua = self.ct.chia(tui, vt if chinh else vt[::-1], now, self.hut.di, san.v / 40, con, [(i % 15, i // 15) for i in self.tui_guc]); cua = cua if chinh else cua[::-1]
+        op, hen = (ob, cua[1] - cua[0]) if chinh else (o, cua[0] - cua[1]); hen = (op, min(hen, key=lambda p: (buoc_toi_hut(self.hut.di, op, p), p))) if hen and op in trong else None
+        mon, mon_ban = ({p: self.GIA_TUI if p in c else g for p, g in mon.items() if p in c or p not in tui} for c in cua)
+        d = self.hut.cho(o, mon, max(1, con * san.v / 40), now, ob if ob in trong else None, chinh, mon_ban, cua[0], hen)
         i = d.index(o) if o in d else 0
         ds = [(k, p) for k, p in enumerate(d[i + 1:i + 6], 1) if p[1] * 15 + p[0] in kq.sach]; ra = lambda p, chu: [(nen.get(p[1] * 15 + p[0], 0.0) + diem, "vang", p[1] * 15 + p[0], chu, None)]
-        gi = lambda p: self.hut.gia_duong([p], mon) - self.hut.gia_duong([o], mon) * 0.5; mon = {(x.c, x.r): GIA[x.ma] for x in ban.mau.do if x.ma in GIA}
+        gi = lambda p: self.hut.gia_duong([p], mon) - self.hut.gia_duong([o], mon) * 0.5
         if self.vong and self.vong != o and (q := self.vong[1] * 15 + self.vong[0]) in kq.sach and kq.sach[q] - now <= 1.2 and gi(self.vong) > 1: return ra(self.vong, "vòng qua chỗ khác hút vàng")      # đã chọn đi vòng thì đi cho tới, đổi đích mỗi nhịp là giật tại chỗ
         self.vong = None
         for k, p in ds:                                          # ô gần nhất trên đường mà tới được NGAY. Ô sắp có tia thì kq.sach = giờ tia tan: đưa làm đích là đứng đợi 2-3 s (125256, 130313), trong khi chạy ngang chỉ mất 0,2 s

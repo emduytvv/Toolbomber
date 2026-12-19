@@ -1,5 +1,34 @@
 # Bàn giao phần chung `mon/` + `san_boss/` (19/12/2026, viết sau khi bị ngắt lúc 15:16)
 
+## 0. CẬP NHẬT 19/12 22:40 (agent Opus nối tiếp; các mục dưới là bản 15:16, chỗ nào khác thì theo mục này)
+
+**Số thật của đường nhặt mới** (174 trận hạ boss 17:15–22:00, so 21 trận đường cũ cùng não `1ceffab7` 13:03–14:47; 75 món rơi mỗi trận, có đúng 5,0 s)
+| | Cũ | Mới |
+|---|---|---|
+| Dark Hero: món sót | 5,9 (8 trận) | 2,4 (80) |
+| Super Fighter: món sót | 2,5 (13 trận) | 3,7 (94), không hơn |
+| Chìa khoá lỡ | 0 | 0 |
+
+Túi đỏ nhặt lúc trung vị ~1,0 s sau khi gục; món cuối ~4,6 s, tức là dùng hết 5 s. Còn lại trung bình 43–48 món ở giây 1, 7–8 món ở giây 4.
+Vàng thật cả lô: BLUEE ~10.400 + xyztt ~4.100 mỗi trận. Món lẻ sót ước 500–700 vàng / trận (4–5 %), không đáng sửa thêm.
+
+**PHÁT HIỆN: mất Rương Hero ở nửa số trận.** Lúc boss gục rơi 3 túi mã 35, 2 trong đó là Rương Hero, mỗi người 1 cái (BOSS.md "Túi đỏ: 2 loại"). 151 trận 18:00–22:00: 76 trận bỏ lại 1 túi,
+57 trận trong đó 1 nick ăn 2 túi rồi đứng lên túi thứ ba không ăn được, nick kia không tới. Lỗi có từ lúc có `NhatHut` (10:22): nó bỏ luật "nick né giữ 1 túi" của `nhat_vang.py`.
+Người dùng nói túi này 100.000 vàng; CHƯA đo, vàng mỗi trận ở bảng kết quả KHÔNG có nó (nằm trong Túi đồ).
+Sửa (chép đè 22:43, từ cụm mở SAU giờ đó mới có hiệu lực): `nhat_hut.ChiaTui` + `DiHut.cho(mon_ban, rieng, hen)`, gọi ở `nick.NhatHut.ung_vien`. Nick chưa có túi nào được giữ riêng 1 túi; nick đã ăn 2 túi,
+hoặc đứng trong tầm 0,45 s mà không ăn, thì nhường; nick đánh bỏ qua món quanh đường nick kia chắc chắn sẽ chạy.
+| Mô phỏng 39 trận (não thật, tia thật, có luật Rương) | Cũ | Mới |
+|---|---|---|
+| Rương lấy được | 47 / 63 (75 %, khớp trận thật) | 61 / 63 |
+| Món lẻ sót | 2,8 | 3,0 |
+| Đổi hướng qua lại | 14,8 | 8,3 |
+**Trận thật sau sửa (7 trận hạ boss 22:46–22:53, não `48d21383`):** bỏ lại túi 0 / 7 trận (trước: 76 / 151); món sót 3,4; không lỗi. Mẫu ít. 1 trận xyztt được ghi ăn cả 3 túi (trước đó 6 / 151 trận cũng vậy): luật "mỗi người 1 Rương" chưa chắc tuyệt đối.
+Kiểm: `kiem_nhat.py` (bàn tay), `thu_tui.py` (mô phỏng), `thu_kho.py` 4 bản ghi không lỗi, giờ tính p99 3,2 → 4,1 ms (mức ưu tiên thấp). Đo trận thật: `do_tui.py ban_ghi/…_MxD.jsonl.gz`. Lùi: `git checkout san_boss/nick.py san_boss/nhat_hut.py`.
+
+**Bảng V, Kính, Sâm, Radar ở trận thật; cách gắn Kim / TinhDon:** `tai_lieu/thiet_ke/mon_chung.md` mục "Bảng V" và "GẮN VÀO NÃO". `kiem_bang_v.py` đo theo giờ thật: chạy thẳng, qua `nang.sh` lúc máy bận thì báo HỎNG oan.
+
+**Còn lại:** (1) đo `do_tui.py` trên lô mới; (2) người dùng mở thử 1 Rương Hero xem được gì (quyết định `GIA_TUI`); (3) vì sao Radar bấm Ctrl bị từ chối liền 24–28 lần ở 4 / 201 trận; (4) gộp cửa an toàn: chưa duyệt.
+
 Viết từ trí nhớ, không chạy lại gì. **[ĐO]** = có số từ bản ghi / phát lại / trận thật. **[ĐOÁN]** = chưa kiểm.
 Chưa có sửa đổi nào dưới đây được đánh trận thật. Nháp: `N` = `/private/tmp/claude-501/s/756992140192/scratchpad/boss` (có thể bị dọn).
 

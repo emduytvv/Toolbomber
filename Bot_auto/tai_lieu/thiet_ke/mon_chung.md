@@ -142,15 +142,45 @@ Boss: đã gọi từ `san_boss/nick.py` (`_vong`), kèm `ngung` = boss đã ch�
 Trận thật trước khi sửa (`do_bang_v.py dem`): BLUEE 39 / 920, HLM36 6 / 723, mọi lệnh mất đều lúc bảng mở. Bấm gom (kèm bộ ô `moi2`): Sâm, Radar, Kính xong lúc giây 0,38 / 0,63 / 0,88 thay cho 0,48 / 0,78–0,90 / 1,2–1,6;
 tổng giờ khoá 0,83 → 0,69 s (6 trận phát lại; chưa đánh thật). Phát lại không cho game "trả lời" phím nên 2 / 12 trận não bấm lại Radar / Kính lần hai: lỗi của cách thử, trận thật túi vơi thì không bấm lại.
 
-## Còn lại sau lượt 19/12 16:30: việc của từng não (phần `mon/` đã xong + có bộ kiểm)
+**Trận THẬT 17:15–22:00 (201 trận BLUEE, não đóng băng `1ceffab7`, `mon/` của nó CHƯA có `noi_vong`; `do_bang_v.py dem`):**
 
-| Phần chung | Pro (`nao_pro/`) | Boss (`nao_boss_moi/`) |
-|---|---|---|
-| `bang_v.noi_vong` | CHƯA: 1 dòng cuối `VongPro.__init__` (xem mục Bảng V) | xong, gọi từ `san_boss/nick.py` |
-| `don_no.Kim` | xong (`nao_pro.py` gọi `self.kim.nhip / bam_ngay / da_bam`) | CHƯA: thay `bam_kim` + đoạn ghi `minh_thoat` + `_pet_cuu`: `self.kim = Kim()` trong `xoa()`; mỗi nhịp `e = self.kim.nhip(now, nhot, chuỗi pet, [(x2, y2) địch không cùng phe], m.x, m.y, có hiệu ứng Pet, guc)`; `vp.kim = lambda now, ban: nao.kim.bam_ngay()`; `vp.da_kim = nao.kim.da_bam` |
-| `noi_bom.TinhDon` | CHƯA: `from noi_bom import TinhDon`, `TinhDon(tsp, "may_cuc_kho")`; bỏ `kep` (xác suất lấy số đo chung) | CHƯA: `TinhDon(tsb["noi"], "boss")`; `p_du`, `mep`, `gio_thoat` giữ tên; `o_lai` không còn (không ai gọi) |
-| `loi_thoat.tre / bit` | CHƯA, chỉ nên gọi `bit` 1 lần cho ô sắp thả, làm điểm trừ | CHƯA, lợi ít (bảng Phần 3) |
-| `nen_mon.vung`: Bóng điều khiển bị lây | tự hưởng qua `don_no`, `noi_bom` | tự hưởng |
+| | Số đo |
+|---|---|
+| Lệnh đặt mất Space | 211 / 8.612 (2,4 %), CẢ 211 lúc bảng V mở; 113 / 201 trận có mất; 184 lệnh ở 5 s đầu (Sâm 109, Radar 50, Kính 25), 27 lúc nối Radar / Kính giữa trận |
+| Sâm ăn / Radar có, trung vị (p90) | giây 0,44 (0,53) / 0,86 (1,16) |
+| Kính soi ra ô | 139 / 201 trận, trung vị giây 1,15 |
+| Radar bấm bằng Ctrl mà không ăn, bấm lại mỗi 0,35 s | 5 trận; 4 trận nặng bấm 24–28 lần, mù tầm tới cuối trận. Lần hỏng đầu bấm lúc Radar cũ còn ~0,16 s, như các lần ăn khác: CHƯA rõ vì sao. `noi_vong` chỉ giãn lần bấm, không chữa gốc |
+
+**Trận thật CÓ `noi_vong`** (7 trận 22:46–22:53, não `48d21383` kèm `mon/` mới): mất Space **0 / 232**, Sâm ăn giây 0,36–0,42, Kính ra ô 5 / 7 trận (giây 0,63–1,30), bảng V 0,50 s mỗi trận (trước ~0,9 s).
+
+## GẮN VÀO NÃO (19/12 22:20, chủ từng não tự gắn; đã thử trên bản chép, CHƯA đánh trận)
+
+Đã gắn sẵn: `noi_vong` ở boss (từ `san_boss/nick.py`) và pro; `Kim` ở pro. Bóng điều khiển bị lây (`nen_mon.vung`): tự hưởng qua `don_no`, `noi_bom`.
+
+**Boss, `Kim` + `TinhDon`** (bản chép của `nao_boss_moi/`: `kiem_boss.py --ban-tay` ĐẠT HẾT, 48 / 48 như bản chưa gắn)
+1. `nao_boss.py` đầu file: bỏ `from tinh_don import TinhDon`; SAU dòng thêm `mon/` vào `sys.path`: `from don_no import PhiTieu, Kim` và `from noi_bom import TinhDon`.
+2. `__init__`: `self.td = TinhDon(tsb["noi"], "boss")`. `don`, `p_du`, `mep`, `gio_thoat`, `danh_gia`, `vung_no` gọi như cũ; `o_lai` bỏ; `p_du` nhận thêm tốc (không đưa = 265).
+3. `xoa()`: thay `self.pet = 0; self.t_minh_nhot = None` bằng `self.kim = Kim(**{k: self.tsb["pet"][k] for k in ("cho", "toi_da", "dich_kip")})`; cho `pet`, `t_minh_nhot` thành property đọc `self.kim.pet`, `self.kim.tu`.
+4. `_theo_minh`: giữ phần Superman, thay 2 khối `t_minh_nhot` bằng:
+   ```python
+   dich = [(n.x2, n.y2) for n in ban.may if n.song and not n.guc and not n.nhot and n.id not in self.phe_minh]
+   hieu = any(h and h[0] == m.id and "Pet" in (h[1] or "") for h in s.get("hieu_ung") or ())
+   e = self.kim.nhip(now, bool(m.nhot), self.tsb["pet"]["ma_cuu"][0] if self.co_pet else "", dich, m.x, m.y, hieu, bool(m.guc))
+   if e: self.sk("minh_thoat", **e)
+   ```
+5. `bam_kim(now, ban)`: `return self.kim.bam_ngay()`. `vong_boss.py`: `self.vp.da_kim = lambda now: (self.nao.don.t_mon.__setitem__("needle", now), self.nao.kim.da_bam(now))`.
+6. `kiem_boss.py`: 2 ca Kim đang gán thẳng `t_minh_nhot`, `pet` → gọi `n.kim.nhip(giờ, True, "Pet051" hoặc "", địch, x, y)` trước khi hỏi `bam_kim`, và gán `n.kim.pet`.
+Được gì: quá 0,35 s chưa thoát thì bấm Kim lại, gục trong bọt không bị ghi là "thoát". Não săn boss đang mang pet hút nên phần chờ pet không đổi gì.
+
+**Pro, `TinhDon`** (bản chép của `nao_pro/`: `kiem_pro.py --ban-tay` còn 2 ca SAI, đều do đổi luật, xem dưới)
+1. `nao_pro.py`: bỏ `from dich_pro import TinhDon, Don`; `di_dung, _dn, _nb = nap_mon("di_dung", "don_no", "noi_bom"); Kim, TinhDon = _dn.Kim, _nb.TinhDon`; `self.td = TinhDon(tsp, "may_cuc_kho")`.
+2. `vong_noi.py`: `from noi_bom import DonNoi as Don` (đặt sau dòng `nap_mon`). `thong_so_pro.json["kep"]` không còn ai đọc.
+3. Ca "địch trong ngõ cụt: 1 quả đủ giờ cũng là bịt lối": bỏ ca này (bản chung cố ý bỏ kiểu bịt lối: 28 lượt tưởng hết lối, dính 1). Ca "bảng xác suất": đổi `td.kep(q, w)` thành `td.p_du(w - q)` và so `>=` (đường dư chạm trần 0,84 khi dư < −0,1 s).
+Được gì: chuỗi ≥ 3 quả ra đúng giờ nổ (bản pro chỉ lan 1 lượt). Xác suất trúng KHÔNG tốt hơn rõ (Brier máy 0,134 so với 0,134): nếu pro đang có lô so sánh thì để sau lô đó.
+
+**`loi_thoat.bit`**: lợi ít ở cả 2 não (bảng Phần 3), không cần gắn gấp. Nếu thử: `goc, xau, o = loi_thoat.bit(tt, [(ô, tầm, giờ nổ)])` gọi 1 lần cho ô SẮP thả (pro: trong `_dat`, dùng `self._tt_chung(suat)`), `xau < 0` thì trừ điểm, không cấm.
+
+**Bản đóng băng:** `dong_bang_1ceffab7/mon` chưa có `noi_vong`. Đóng băng não mới phải kèm `mon/` + `nao/` cùng lúc (số đo thật của lỗi này: mục Bảng V).
 
 ## ĐỀ XUẤT gộp cửa an toàn (CHỜ MAIN DUYỆT, chưa viết dòng code nào)
 
