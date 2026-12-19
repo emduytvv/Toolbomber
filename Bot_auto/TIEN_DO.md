@@ -29,7 +29,8 @@ Cày vàng BLUEE + xyztt: `san_boss/cay_vang.sh` (não `1ceffab7`, chạy rời;
 **CODEX HẾT USAGE 23:38 (mở lại 3:01 sáng 20/12 hoặc khi người dùng đổi tài khoản).** Hai bài soi dở, NỐI TIẾP, không làm lại; chạy HLM36 trước:
 - HLM36 lô 4: `codex exec resume -m gpt-6.3-astra -c model_reasoning_effort="high" --skip-git-repo-check 01a28f28-aadc-7292-95df-abef21ac4cb4 -` (báo cáo mới có phần mở đầu; dữ liệu đã tính ở `scratchpad/rvp4/`; đề `scratchpad/de_rv_pro4.txt`).
 - Boss lô 10: cùng lệnh, id `01a28f20-c61a-70c1-b97c-c9b1b2af3b7d` (báo cáo đã có 69 dòng; đề `scratchpad/de_review_boss10.txt`).
-Trong lúc đợi: agent HLM36 sửa phủ thật quả cuối, chỉ offline, chưa đánh trận.
+Đã hẹn tự nối lúc 03:02 (`scratchpad/hen3h.sh`).
+**Người dùng hỏi đổi 2 nick cày vàng (00:45):** đang chờ họ thêm nick vào `treo/tai_khoan.json` + chọn nick chính; phải sửa tên gắn cứng ở `san_boss/nick.py` (DONG_DOI) và tham số `--ten-chu / --ten-khach`, rồi đăng nhập bằng `mo_nick.py`, xếp đồ `xep_boss.py bo moi`.
 
 ### 1. Não boss · mã agent `ae52e09bfea5379ac` (đã báo xong 23:15, gọi lại bằng SendMessage)
 - `48d21383` đánh thật 10 trận (224304 → 225304): Dark Hero 6/6, trung bình 47 s (bản cũ 93/115, 73 s); Super Fighter 4/4. Mình dính 2, không gục. Mẫu ít.
@@ -38,11 +39,11 @@ Trong lúc đợi: agent HLM36 sửa phủ thật quả cuối, chỉ offline, c
 - `bang_ab.py`, `bang_lo.py` chỉ nhận bom `Bomb271`, MxD giờ là `Bomb648`: cột phủ / hở sai, cần sửa.
 
 ### 2. HLM36 · ƯU TIÊN SỐ 1 · mã agent `a46e822ba82aa9654` (gọi lại bằng SendMessage)
-- Bản `9bab793c` (commit f6d4e46), trận 232433 + 232748: thắng 1/2, 6 máy chết, dính 0, quả cuối trung vị 0,32 s (cũ 0,37). **Đinh lướt XONG**: phòng tập 10/10 không dính không khiên, trận thật 6/7 rồi 4/4.
-- **Chưa đạt: quả cuối phủ thật chỉ 19/58 (33 %).** Chốt mạng đã viết, chưa đo. Đã sửa lỗi nhận nhầm skin bóng của mình (2 kiểu xen kẽ).
-- **Đang chờ Codex review** `tai_lieu/phan_tich/20261219_pro_lo4.md` (log `scratchpad/rvp4.log`) → chuyển lỗi cho agent → lô kế.
-- Sau đó mới tới các chiêu video người dùng duyệt (mục 4), từng chiêu một, đánh thử phòng khoá.
-- Chi tiết: [ban_giao/hlm36.md](tai_lieu/ban_giao/hlm36.md) mục 6.
+- Đánh thật gần nhất: `9bab793c` (f6d4e46), 232433 + 232748: thắng 1/2, dính 0, quả cuối trung vị 0,32 s. Đinh lướt XONG (phòng tập 10/10, trận 6/7 rồi 4/4).
+- Bản trên đĩa `89d8ada2`, CHƯA đánh, chỉ đo offline: quả cuối chấm theo giây dư để địch ra khỏi cụm (phủ thật 41 → 59 %), chỗ thả gốc chấm theo lợi ích cả vòng (giá trị gốc +40 %, gốc được nối ở diễn tập 29 → 35 %), sửa đứng im + lỗi văng, hệ số chốt mạng. Cần để ý: 1 lần dính + 1 lần hết đường trong ~165 lượt diễn tập, chưa rõ gốc; p99 tới 6,7 ms.
+- **Đợi Codex soi lô 4** (hẹn 03:02: `scratchpad/hen3h.sh`; chạy ngay: tạo `scratchpad/CHAY_NGAY`) → sửa lỗi nặng → đánh 2 trận bản mới nhất → review.
+- Sau đó mới tới các chiêu video người dùng duyệt (mục 4), từng chiêu một.
+- Chi tiết: [ban_giao/hlm36.md](tai_lieu/ban_giao/hlm36.md) mục 6–8.
 
 ### 3. Phần chung `mon/` + nhặt vàng · còn ~35 % · mã cũ `a4cf6ccc8ad8453d8`
 - Xong: bảng V hoãn Space (phát lại mất 0), Radar, Kính soi, Bóng điều khiển lây nổ, lớp Kim / `TinhDon` / `loi_thoat` chung.
