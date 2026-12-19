@@ -30,7 +30,7 @@ Cày vàng BLUEE + xyztt: `san_boss/cay_vang.sh` (não `1ceffab7`, chạy rời;
 - HLM36 lô 4: `codex exec resume -m gpt-6.3-astra -c model_reasoning_effort="high" --skip-git-repo-check 01a28f28-aadc-7292-95df-abef21ac4cb4 -` (báo cáo mới có phần mở đầu; dữ liệu đã tính ở `scratchpad/rvp4/`; đề `scratchpad/de_rv_pro4.txt`).
 - Boss lô 10: cùng lệnh, id `01a28f20-c61a-70c1-b97c-c9b1b2af3b7d` (báo cáo đã có 69 dòng; đề `scratchpad/de_review_boss10.txt`).
 Đã hẹn tự nối lúc 03:02 (`scratchpad/hen3h.sh`).
-**Người dùng hỏi đổi 2 nick cày vàng (00:45):** đang chờ họ thêm nick vào `treo/tai_khoan.json` + chọn nick chính; phải sửa tên gắn cứng ở `san_boss/nick.py` (DONG_DOI) và tham số `--ten-chu / --ten-khach`, rồi đăng nhập bằng `mo_nick.py`, xếp đồ `xep_boss.py bo moi`.
+**CÀY VÀNG 3 NICK (người dùng 01:45):** MxD đánh chính + 2 nick phụ, mỗi nick phụ chỉ cần nhặt được 1 Rương Hero (túi đỏ lúc boss gục). Đang thử với xyztt + HLM36 (tên trong trận `xHyo`), agent phần chung `a25708d8128877d3e` sửa tool + tự mở HLM36 + đánh thử ≤ 10 trận. Khi cần HLM36 để thử não chuyên nghiệp thì cho cày về 2 nick (lệnh ở `san_boss/THEM_NICK.md`).
 
 ### 1. Não boss · mã agent `ae52e09bfea5379ac` (đã báo xong 23:15, gọi lại bằng SendMessage)
 - `48d21383` đánh thật 10 trận (224304 → 225304): Dark Hero 6/6, trung bình 47 s (bản cũ 93/115, 73 s); Super Fighter 4/4. Mình dính 2, không gục. Mẫu ít.
@@ -87,7 +87,7 @@ Bản cất ở `do_dac/ban_ghi/nao_dong_bang/pro_<mã>` (ngoài git).
 |---|---|---|---|
 | BLUEE (`MxD`) | đánh boss, dame một mình | 26282 | Siêu Lucy, pet hút vàng (Pet054); 8 ô: Lò xo, Khiên đội, Khiên, Keo, Bóng điều khiển, Đinh, Phi tiêu, Kim; bảng V: Radar, Sâm, Khoan |
 | xyztt | đứng cho đủ người, chỉ né + nhặt | 54943 | Lucy, pet hút vàng; không mua đồ, không dạy thêm |
-| HLM36 (`xHyo`) | chuyên nghiệp, sau này đánh rank | 64142 | Siêu Thiên Sứ, pet Thủy Long; 8 ô: Lò xo, Khiên đội, Khiên, Keo, Bóng điều khiển, Đinh, Phi tiêu, Sâm; bảng V: Kim, Radar, Khoan…; KHÔNG Khiên Plus; phòng tập phải KHOÁ |
+| HLM36 (`xHyo`) | chuyên nghiệp, sau này đánh rank; tạm làm nick phụ cày vàng | đổi khi mở lại (64142 đã tắt) | Siêu Thiên Sứ, pet Thủy Long; 8 ô: Lò xo, Khiên đội, Khiên, Keo, Bóng điều khiển, Đinh, Phi tiêu, Sâm; bảng V: Kim, Radar, Khoan…; KHÔNG Khiên Plus; phòng tập phải KHOÁ |
 
 ## Thư mục code
 | Phần | Ở đâu |
