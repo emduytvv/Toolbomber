@@ -1,0 +1,22 @@
+{
+  "_": "SỐ ĐO MÓN dùng chung cho mọi não. KHÔNG có ngưỡng liều ở đây (ngưỡng xả là của từng não). Nguồn: do_dac/SO_DO.md mục 6, H, I; bo_nho/BOSS.md; do_mon.py chạy trên 75 bản ghi BLUEE + 4 bản ghi HLM36 (19/12/2026, game 3.0.1)",
+  "tre_mon": 0.08, "_tre_mon": "bấm phím số -> món ăn: 0,065-0,086 s",
+  "cho_mon": 0.35, "_cho_mon": "quá ngần này mà bộ nhớ chưa thấy thì coi là bấm hụt",
+  "cach_mon": 0.08, "_cach_mon": "2 món khác nhau cách nhau tối thiểu; CHƯA ĐO server có từ chối món bấm sát nhau không",
+  "lan_tia": 0.033, "_lan_tia": "tia tới ô cách k sau 0,033 x (k - 1) s (SO_DO mục 6); tia sống 0,758 s",
+  "tia": 0.76, "no_thuong": 2.975, "px_moi_nac": 33.3, "_px_moi_nac": "tốc 6 = 200, 8 = 265, 10 = 334 px/s",
+  "khien": {"shield": 2.97, "shieldplus": 2.97, "tshield": 4.87, "autoshield": 2.97, "bien": 0.12, "_": "giây sống; khiên đang bật thì cái mới bị TỪ CHỐI (3/3)"},
+  "dinh": {"no": 0.07, "khien_can": 1.45, "cho_khien": 0.45, "cho_dinh": 0.45, "canh": 0.8, "cho_ve_o": 0.25, "truot": 0.02, "lech": 12, "_": "Space trên ô Đinh -> nổ 0,058-0,073 s. khien_can = khiên còn tối thiểu lúc thả (tia 0,62 + lan + biên). truot: nhả phím là dừng trong 1 ms, trôi ~2 px (SO_DO mục 2) nên chỉ cần còn 0,02 s trong ô. Luật 0,07 s cũ: bắt 3/33 ca rời ô, chặn oan 16/104 đòn tốt"},
+  "bdk": {"kich": 0.145, "kich_max": 0.2, "cho_hien": 0.4, "cho_kich": 0.35, "bien_ra": 0.05, "_": "Bóng điều khiển: Space -> nổ 0,084-0,19 s, trung vị 0,145; bấm kích lại sau cho_kich"},
+  "phi_tieu": {"goc": 0.08, "moi_o": 0.042, "bien": 0.12, "gan_nhat": 2, "xa_nhat": 14, "lech": 12, "_": "2 điểm đo: 0,16 s cách 2 ô, 0,37 s cách 7 ô; 1 lần ném cách 1 ô bom không nổ. MẪU ÍT"},
+  "bay": {"quen_o_hut": 4.0, "cho_len": 0.35, "keo_dai": 12.0, "keo_toc": 65, "_": "ô đã có bẫy thì game từ chối món đặt sàn (5 Keo, 1 Đinh). Keo: tốc còn 63-66 px/s tối đa 12 s; tia nước rửa mất"},
+  "lo_xo": {"tre": 0.06, "bay": 0.33, "o": 2, "_": "nhảy qua đúng 1 ô vật cản, đáp ô sau nó; đang bay thì tia không chạm (3/3), ô đáp phải sạch"},
+  "bat_tu": 0.96, "_bat_tu": "giây bất tử sau khi thoát nhốt",
+  "an_theo_du": [[-0.05, 0.87], [0.02, 0.72], [0.07, 0.6], [0.12, 0.45], [0.25, 0.29], [0.37, 0.12], [0.6, 0.05]],
+  "_an_theo_du": "xác suất ĂN theo dư = báo trước - giờ địch cần để chạy ra khỏi tia (CHƯA trừ phản xạ). Đo 121 lượt boss đứng trong vùng, không che (Đinh + Bóng điều khiển, 85 trận 19/12): 38 lượt dư < 0 ăn 33; 0-0,05: 9/13; 0,05-0,1: 6/10; 0,1-0,15: 5/11; 0,2-0,3: 4/13; 0,3-0,45: 2/17; > 0,45: 1/18. Máy 20 lượt đi cùng chiều, quá ít để có đường riêng",
+  "doi_thu": {
+    "boss": {"phan_xa": 0.11, "_": "phản xạ THUẦN (chưa tính chạy) = chỗ đường an_theo_du cắt 50 %"},
+    "may_cuc_kho": {"phan_xa": 0.15, "_": "TẠM: rời vùng trung vị 0,23 s kể cả chạy (boss 0,17-0,19); chưa có đường riêng"},
+    "nguoi": {"phan_xa": null, "_": "CHƯA ĐO: não phải tự đưa số"}
+  }
+}

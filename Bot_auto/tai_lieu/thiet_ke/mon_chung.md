@@ -28,3 +28,31 @@ từ loại đối thủ này sang loại khác.
 | Tư duy: khi nào xả, liều, giữ đồ, chọn đòn, khó đoán; riêng boss: chiêu, số lần nhốt, thú, nhặt vàng | từng não | GIỮ RIÊNG |
 
 Thứ tự: món → nối bom + giờ thoát → chống bịt lối → thước đo. Nối từng phần, mỗi lần nối phải qua bộ kiểm của CẢ 2 não và không làm tăng số lần dính.
+
+## Phần 1: `mon/` đã viết (19/12/2026 ~11:50), chưa nối vào não nào
+
+| File | Việc |
+|---|---|
+| `mon/chung.py`, `thong_so_mon.json` | Tình thế, địch (mọi khác biệt boss / máy / người là tham số), vùng nổ, địch kịp ra không, xác suất ăn |
+| `mon/don_no.py` | Đinh, Bóng điều khiển, Phi tiêu: `xet` (được không, địch kịp không) → `mo` → `nhip` (bước kế, đã ăn / xịt vì sao) |
+| `mon/dat_san.py`, `mon/bam.py` | Keo, Bẫy chuột, Vỏ chuối, Bóng tàng hình, Lò xo; đường bấm (ô số / Ctrl / bảng V) |
+| `mon/tinh_the.py` | Bộ nhớ thô → `TinhThe`, dùng chung cho lúc chơi thật và phát lại |
+| `mon/do_mon.py` | Thước đo món từ trạng thái thật (dựng lại tia từng khung), không tin sự kiện não tự ghi |
+| `mon/kiem_mon.py` | Bàn dựng tay; `--ban-ghi` đoán so với thật; `--bay` phát lại mọi lần bấm Keo / Đinh / Bẫy |
+
+**So 2 bên, cùng một thước** (BLUEE: 85 trận boss; HLM36: 4 trận Cực khó, mẫu ít)
+
+| Món | BLUEE | HLM36 | Vì sao |
+|---|---|---|---|
+| Đinh: nổ → nhốt | 106 → 71 (67 %) | 8 → 6 (75 %) | Ngang nhau. Báo trước chỉ 0,07 s nên đối thủ nào cũng khó ra |
+| Đinh không nổ ngay | 35 / 135 | 5 / 12 | **Cùng 1 lỗi: rời ô sau khi đặt** (27 / 35 và 4 / 5) |
+| Bóng điều khiển: nổ → nhốt | 118 → 12 (10 %) | 12 → 3 (25 %) | Địch thấy quả 0,26–0,4 s nên chạy kịp. HLM36 cao hơn vì 4 địch + kéo nhiều bom nổ theo, không phải do thao tác |
+| Keo: lên sàn → địch dính | 137 → 41 | 3 → 2 | 48 / 51 lần có người dính là trong 1 s đầu; nằm lâu hơn gần như phí |
+| Món đặt sàn bấm không lên | 29 / 298 | 0 | 22 / 29 chặn trước được bằng luật "ô có bẫy / có bom / vừa hụt". 5 lần HLM36 ghi "hụt" Keo là não tự đóng bảng V vì nguy |
+
+**1 biến giải thích cả Đinh lẫn Bóng điều khiển, cả boss lẫn máy:** dư = báo trước − giờ địch cần để chạy khỏi tia. Dư < 0: ăn 33 / 38; 0–0,1 s: 15 / 23; 0,1–0,3 s: 9 / 25; > 0,3 s: 3 / 35
+(121 lượt boss). Máy 20 lượt, cùng chiều nhưng chưa đủ để có đường riêng.
+
+**Đã thử, bỏ:** luật "0,07 s nữa còn trong ô mới mở Đinh" (bắt 3 / 33 ca rời ô, chặn oan 16 / 104 đòn tốt); "không đặt Keo lên ô đang có tia" (vẫn sống bình thường, 15 cái).
+
+**Chưa chắc:** Phi tiêu (2 điểm đo), Vỏ chuối (chưa có mẫu), Bẫy chuột (2 cái), Lò xo với ô đáp bị chặn; phản xạ của người; phản xạ thuần của máy (0,15 là tạm).
