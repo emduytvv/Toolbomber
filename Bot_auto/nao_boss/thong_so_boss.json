@@ -11,7 +11,7 @@
   "bat_tu_boss": 0.96, "_bat_tu_boss": "ĐO 0,96 s sau khi boss thoát nhốt (3 trận)",
   "nghi_mon": 0.35, "_nghi_mon": "s giữa 2 lần bấm cùng món khi chưa thấy xác nhận. CHƯA ĐO",
   "cach_mon": 0.08, "_cach_mon": "s tối thiểu giữa 2 món khác nhau: không bấm 2 món cùng nhịp. CHƯA ĐO server có từ chối món bấm sát nhau không",
-  "ma_boss": {"N18": {"ten": "Super Fighter", "co_chieu": true, "so_chet": 3}, "N07": {"ten": "Dark Hero", "co_chieu": false, "so_chet": 5}}, "_ma_boss": "bo_nho/BOSS.md 19/12/2026: Super Fighter 1 trận (tên đọc ra None, nhận bằng mã), Dark Hero 2 trận (không ra chiêu, có khiên 3 s, trận 120 s). Boss lạ: coi như CÓ chiêu",
+  "ma_boss": {"N18": {"ten": "Super Fighter", "co_chieu": true, "so_chet": 3, "chac_chet": 3}, "N07": {"ten": "Dark Hero", "co_chieu": false, "so_chet": 5}}, "_ma_boss": "bo_nho/BOSS.md 19/12/2026: Super Fighter 1 trận (tên đọc ra None, nhận bằng mã), Dark Hero 2 trận (không ra chiêu, có khiên 3 s, trận 120 s). Boss lạ: coi như CÓ chiêu",
   "chieu": {
     "_": "CHIÊU Super Fighter, đo 2 lần trong 1 TRẬN (19/12/2026 05:38): bóng dưới chân nó đúng lúc thoát nhốt, nổ hình chữ nhật xuyên vật cản",
     "cot": 10, "hang": 10, "_cot_hang": "|lệch cột| <= 10; |lệch hàng| <= 10 có thể chỉ do bàn cao 13 ô, chưa chắc hết hình",
@@ -29,9 +29,9 @@
   "vang": {
     "_": "Sau khi boss gục. Mã + số lượng: bo_nho/BOSS.md (1 trận). Túi đỏ = 100.000 vàng, mỗi người 1 túi (người dùng 19/12/2026)",
     "tui_do": [35], "gia": {"34": 6, "33": 4, "32": 2, "31": 1}, "gia_la": 2, "_gia": "giá trị TƯƠNG ĐỐI của túi tím / túi xanh / xu vàng / xu bạc: CHƯA ĐO vàng thật",
-    "cua_so_guc": 0.6, "_cua_so_guc": "s sau lúc gục: túi đỏ mới hiện trong khoảng này là loại có Rương",
+    "cua_so_guc": 0.6, "giay_nhat": 4.9, "o_giay": 5.0, "_giay_nhat": "s từ lúc gục tới lúc hết trận (đo 5,0); o_giay = ô/s giả định chung của 2 nick khi chia túi", "_cua_so_guc": "s sau lúc gục: túi đỏ mới hiện trong khoảng này là loại có Rương",
     "khong_an_sau": 0.6, "_khong_an_sau": "s đứng giữa món mà món không mất = mình không nhặt được loại đó nữa. CHƯA ĐO",
-    "diem_tui": 40, "gia_tui_cu": 5, "_gia_tui_cu": "túi mã 35 rơi từ lúc boss bị nhốt (không ra Rương)", "diem_day": 0.15, "goc": 0.15, "khien_khi_toi_trong": 1.8
+    "diem_tui": 40, "gia_tui_cu": 5, "_gia_tui_cu": "túi mã 35 rơi từ lúc boss bị nhốt (không ra Rương)", "diem_day": 0.15, "goc": 0.15, "khien_khi_toi_trong": 1.8, "nhuong": -4, "_nhuong": "giữa trận nick né chỉ lấy túi khi gần hơn nick đánh ít nhất ngần này bước"
   },
   "_tui_giua_tran": "3 trận thật 19/12/2026: MỖI LẦN boss bị nhốt rơi ngay 1 món mã 35 ở / sát ô nó (6/6 lần), boss tự nhặt lại sau 0,4-7,7 s. Cùng mã với túi đỏ lúc gục; KHÔNG ra Rương (trận 064603). Túi mới hiện LÚC GỤC mới ra Rương Hero. tui_som = điểm nhặt túi giữa trận, chỉ khi tiện đường",
   "cham": {
@@ -48,10 +48,10 @@
   "keo": {"p": 0.55, "toc_dinh": 65, "cach": 12, "cuoi_tran": 25, "_": "KEO DÍNH: ĐO lô 1: boss còn 63-66 px/s trong 2,3-12 s (tới khi bị nhốt / hết 12 s); tia nước rửa mất keo trên sàn. Thả lúc p >= 0,6 ăn 3/4, dưới 0,6 ăn 1/7. cach = s giữa 2 tuýp, cuoi_tran = còn ít giây hơn thì xả hết"},
   "mon_bo_qua": ["needleplus"], "_mon_bo_qua": "KIM PLUS không dùng được trong trận (người dùng 19/12/2026): không bấm, không tính vào số lần thoát nhốt. Khiên Plus (shieldplus) vẫn dùng",
   "cho_mat_boss": 0.3, "_cho_mat_boss": "s boss biến mất khỏi danh sách mới coi là đã chết (có cờ gục thì ngay)",
-  "giu_mang_o": 4.5, "diem_giu_mang": {"xa_may": 0.2, "thang_may": -0.3, "nhot": -3.0, "nhot_duong": -0.8, "_": "hết đồ cứu (khiên, Kim; pet chỉ 60%): giữ cách boss >= giu_mang_o ô, sợ bị nhốt góc. BLUEE gục = mất trận (2/5 trận lô 1)"},
+  "giu_mang_o": 4.5, "giu_mang_o_keo": 1.5, "diem_yeu": {"thung": 1.0, "thung_mon": 1.5}, "diem_giu_mang": {"xa_may": 0.2, "thang_may": -0.3, "nhot": -3.0, "nhot_duong": -0.8, "_": "hết đồ cứu (khiên, Kim; pet chỉ 60%): giữ cách boss >= giu_mang_o ô, sợ bị nhốt góc. BLUEE gục = mất trận (2/5 trận lô 1)"},
   "diem": {
     "_": "ghi đè điểm của não né khi CÓ boss",
     "xa_may": 0.02, "thang_may": -0.05, "nhot": -1.2, "nhot_duong": -0.3, "thung": 0.4, "giay_di": -0.2, "di_dao": 0.6,
-    "ap_sat": 12, "chan": 5, "he_so_sam": 1.6, "tui_som": 3, "danh": 30, "cho_roi": 0.25, "gan_boss": -0.06, "noi_no": -7.0, "he_so_keo": 1.6, "keo": 8, "tia_xa": -5, "roi_tia": 6, "dat_xa": 8, "tia_dinh": -5, "giu_mang": 1.2
+    "ap_sat": 12, "chan": 5, "he_so_sam": 1.6, "tui_som": 12, "noi_day": 9, "danh": 30, "cho_roi": 0.25, "gan_boss": -0.06, "noi_no": -7.0, "he_so_keo": 1.6, "keo": 12, "tia_xa": -5, "roi_tia": 6, "dat_xa": 8, "tia_dinh": -5, "giu_mang": 1.2
   }
 }

@@ -55,6 +55,11 @@ class MoHinhBoss:
 
     def o_sau(self, tau):
         if self.b.nhot or self.dung_yen: return self.buoc[0]
+        if self.keo and tau >= 0.6:                                  # dính keo nó hay đứng / quay đầu: sau 1 / 2 / 3 s chỉ lệch 0,8 / 1,4 / 1,9 ô (trung vị, 7 trận), không phải 1,6 ô/s
+            k = ((0.4, 0.45, 0.15, 0.0), (0.3, 0.35, 0.25, 0.1), (0.2, 0.3, 0.3, 0.2))[0 if tau < 1.5 else 1 if tau < 2.4 else 2]; ra = {}
+            for w, o in zip(k, self.buoc + [self.buoc[-1]] * 4):
+                for i, p in o.items(): ra[i] = ra.get(i, 0.0) + w * p
+            return ra
         n = (max(tau, 0.0) * self.v + self.lech) / O_PX + 0.5; return self.buoc[min(max(int(n), 0), len(self.buoc) - 1)]
 
     def p_qua(self, i, t0, t1):

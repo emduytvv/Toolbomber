@@ -112,16 +112,17 @@ class Don:
         if b.nhot and self.buoc: self.bo(now, "boss_da_dinh")      # dính rồi: bỏ đòn; lần chết được thì lao tới chạm (nao_boss.py "cham"), lần khác thì chuẩn bị đòn kế
         if b.nhot: self._keo(now, b, mh, x, y, i0, giua, cua, ds); return ds, False
         no = self._don1(now, b, mh, cua, x, y, i0, suc_phu, suat, giua, sach, ds); self._xa(now, b, mh, cua, x, y, i0, suc_phu, suat, giua, sach, ds)
-        self._keo(now, b, mh, x, y, i0, giua, cua, ds)
+        self._keo(now, b, mh, x, y, i0, giua, cua, ds, suat)
         return ds, no
 
     def keo_san(self, now, gio_con):
         """được xả 1 tuýp keo bây giờ không: chia 3 tuýp ra cả trận, không chồng lên lúc boss còn dính"""
         c = self.tsb["keo"]; return self.con("glue") > 0 and not self.dang_keo and (now - self.t_keo > c["cach"] or gio_con < c["cuoi_tran"])
 
-    def _keo(self, now, b, mh, x, y, i0, giua, cua, ds):
+    def _keo(self, now, b, mh, x, y, i0, giua, cua, ds, suat=1):
         """thả KEO ở ô đang đứng khi boss sắp chạy qua đúng ô này"""
         c = self.tsb["keo"]
+        if suat <= 0 and not self.con("pin"): return                  # không có gì đánh tiếp thì đừng phí keo
         if ds or self.buoc or not giua or not self.keo_san(now, getattr(cua.ban.mau, "con", 99)) or now - self.t_bat < 0.2: return
         if b.nhot: p = max((o.get(i0, 0.0) for o in mh.buoc[1:4]), default=0.0)      # đang nhốt: thả sẵn ở lối nó sẽ chạy ra
         else: p = mh.p_qua(i0, 0.15, 1.2)
@@ -199,6 +200,7 @@ class Don:
         no = max(ra, 0.02) + ts["tre_mon"] + ts["tre_kich"] if co else max(ra, ts["tre_mon"]) + ts["tre_kich"]
         if self.ho_luc - now > no + 0.05: return                    # boss còn khiên / bất tử lúc nổ: đừng phí
         if any(a < now + no + 0.2 for a, _ in cua.san.khoang[i0]): return      # ô sắp bị bóng khác nổ tới: quả này sẽ nổ lây, không kích được theo ý
+        if not co and any(a < now + no + 0.25 for j in mh.o_sau(0.1) if j in phu for a, _ in cua.san.khoang[j][:1]): return      # boss đứng chỗ sắp nổ, cùng hàng / cột: nó thả 1 quả là cả dây nổ sang quả này ngay
         p = min(mh.p_trung(phu, no), mh.p_trung(phu, no + 0.1))
         if p >= ts["p_dat_xa"] and not (not self.chac and self.dd_trong(phu)) and self._bam("remote", now, ds): self.o_xa = i0; self.sk("boss_xa_bam", o=i0, p=round(p, 2), ra=round(ra, 2))
 

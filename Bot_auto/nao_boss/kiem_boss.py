@@ -199,9 +199,9 @@ def ban_tay():
     b = BanTay(dat_m(RONG, 4, 6), qua_lai, tui={"remote": 3}, toc_boss=5, ma="N07", so_chet=9, cham=False); sai = 0
     for _ in range(int(25 / 0.0083)):
         co = {z[0] for z in b.bong if z[5]}; n0 = sum(e[1] == "boss_kich" for e in b.sk); q = b.nhip(); sai += bool(q.space and co and sum(e[1] == "boss_kich" for e in b.sk) == n0)
-    xem("còn bóng điều khiển trên sàn: mọi Space đều là lệnh kích có chủ ý", sai == 0 and b.dinh_khong_khien == 0 and b.bam["remote"] >= 2, "Space nhầm", sai, "đặt", b.bam["remote"], "kích", sum(e[1] == "boss_kich" for e in b.sk))
-    b = BanTay(dat_m(RONG, 4, 6), qua_lai, toc_boss=8, tui={"glue": 3}, ma="N07", so_chet=9).chay(40); kg = [e[0] for e in b.sk if e[1] == "boss_keo"]
-    xem("KEO: thả trên đường boss, ăn được, chia ra cả trận", b.so_keo >= 1 and len(kg) >= 2 and all(z - a > 11.9 for a, z in zip(kg, kg[1:])), "thả lúc", kg, "ăn", b.so_keo)
+    xem("còn bóng điều khiển trên sàn: mọi Space đều là lệnh kích có chủ ý", sai == 0 and b.dinh_khong_khien == 0 and b.bam["remote"] >= 1, "Space nhầm", sai, "đặt", b.bam["remote"], "kích", sum(e[1] == "boss_kich" for e in b.sk))
+    b = BanTay(dat_m(RONG, 4, 6), qua_lai, toc_boss=8, tui={"glue": 3, "needle": 2}, ma="N07", so_chet=9).chay(40); kg = [e[0] for e in b.sk if e[1] == "boss_keo"]
+    xem("KEO: thả trên đường boss, ăn được, không xả dồn (cách >= 12 s)", b.so_keo >= 1 and all(z - a > 11.9 for a, z in zip(kg, kg[1:])), "thả lúc", kg, "ăn", b.so_keo)
     b = BanTay(dat_m(RONG, 4, 6), yen, dd=lambda g: (6 * 40 + 20.0, 6 * 40 + 20.0), ma="N07", so_chet=9, cham=False, tui={"shield": 3, "pin": 3, "remote": 3}).chay(12)
     xem("đồng đội đứng trong tia: không đòn Đinh / kích nào nổ trúng nó", b.dd_dinh_ngay == 0, "trúng đồng đội", b.dd_dinh_ngay, dict(b.bam))
     b = BanTay(dat_m(RONG, 2, 2), [(12, 10)], so_chet=9, tui={}, toc=6).chay(0.1); b._boss_dinh(b.t); q = None
@@ -212,12 +212,13 @@ def ban_tay():
     xem("bị nhốt: chờ pet 0,12 s rồi Kim; địch sát / pet hết lượt / không có pet thì Kim ngay", (xa, tre, het, gan, kp) == (False, True, True, True, True), (xa, tre, het, gan, kp))
     # chia túi đỏ: 2 tiến trình (mỗi nick tự coi mình là "mình") phải ra 2 túi KHÁC nhau, mỗi người túi gần
     from types import SimpleNamespace as NS; from nhat_vang import NhatVang; from kieu import Do
-    def chia(a, b_, tui, mid):
+    def chia(a, b_, tui, mid, tuoi=0.0):
         n = {k: NS(id=k, x=o[0] * 40 + 20.0, y=o[1] * 40 + 20.0, vt=(o[0] * 40 + 20.0, o[1] * 40 + 20.0), song=1, guc=0, nhot=0) for k, o in (("p1", a), ("p2", b_))}
         nv = NhatVang(vong_boss.doc_tsb()["vang"], lambda *a, **k: None); nv.dong_doi = {"p1", "p2"} - {mid}; nv.tui_guc = {cs(z) for z in tui}; luoi = "".join("1" if k == "#" else "0" for h in RONG for k in h)
-        bn = NS(minh=n[mid], may=[n[k] for k in n if k != mid], mau=NS(do=[Do(c, r, 35, -1) for c, r in tui])); r = nv.tui_cua_minh(bn, NS(luoi=luoi, bong=set())); return r if r is None else o_(r)
+        bn = NS(minh=n[mid], may=[n[k] for k in n if k != mid], mau=NS(do=[Do(c, r, 35, -1) for c, r in tui])); nv.t_chet = 1.0; r = nv.tui_cua_minh(bn, NS(luoi=luoi, bong=set()), mid == "p1", 1.0 + tuoi); return (None if r is None else o_(r)), [o_(i) for i in nv.lo]
     ca = [((3, 3), (11, 9), [(4, 3), (10, 9)]), ((3, 3), (4, 3), [(5, 3), (11, 9)]), ((6, 6), (8, 6), [(7, 6)]), ((6, 6), (6, 6), [(3, 3), (9, 9), (12, 2)])]
-    kq = [(chia(a, b_, t, "p1"), chia(a, b_, t, "p2")) for a, b_, t in ca]; xem("2 nick chia túi đỏ: luôn 2 túi khác nhau; 1 túi thì chỉ 1 người đi", kq[0] == ((4, 3), (10, 9)) and all(x != y for x, y in kq) and (kq[2][0] is None) != (kq[2][1] is None), kq)
+    kq = [(chia(a, b_, t, "p1"), chia(a, b_, t, "p2")) for a, b_, t in ca]; xem("2 nick chia túi đỏ: không bao giờ chung túi; 1 túi thì nick đánh đi", all(not set(x[1]) & set(y[1]) for x, y in kq) and kq[2][0][0] == (7, 6) and kq[2][1][0] is None and all(y[0] for n, (x, y) in enumerate(kq) if n != 2), kq)
+    q7 = chia((6, 6), (12, 2), [(7, 6), (9, 6), (11, 6), (11, 8), (4, 9), (2, 2), (12, 3)], "p1"); xem("7 túi rải: nick đánh đi lộ trình nhiều túi trong 5 s", len(q7[1]) >= 5, q7)
     b = BanTay(dat_m(RONG, 4, 6), yen).chay(3); goc_mau = b.duong; n = b.nao; s_mon = {"g": None}; lay = n.quyet
 
     def chet(ban, tam, s, sks, giu):

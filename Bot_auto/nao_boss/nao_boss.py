@@ -17,7 +17,7 @@ from thong_tin import ThongTin
 import viec as _viec
 from viec import BoNao, NGOAI
 
-_viec.TEN_VIEC.update(ap_sat="ÁP SÁT BOSS", chan="chặn lối boss", danh="RA ĐÒN", vang="nhặt vàng", tui="LẤY TÚI ĐỎ", cham="LAO TỚI CHẠM", keo="đón đường thả KEO", dat_xa="tới chỗ thả bóng điều khiển", roi="RA KHỎI TIA")
+_viec.TEN_VIEC.update(ap_sat="ÁP SÁT BOSS", chan="chặn lối boss", danh="RA ĐÒN", vang="nhặt vàng", tui="LẤY TÚI ĐỎ", cham="LAO TỚI CHẠM", keo="đón đường thả KEO", dat_xa="tới chỗ thả bóng điều khiển", roi="RA KHỎI TIA", noi_day="NỐI DÂY TRÚNG BOSS")
 
 
 class TinBoss(ThongTin):
@@ -33,7 +33,7 @@ class NaoBoss(BoNao):
 
     def xoa(self):
         super().xoa()
-        if hasattr(self, "mh"): self.db.xoa(); self.mh.xoa(); self.don.xoa(); self.bam = []; self.boss = None; self.t_chet = self.t_mat = None; self.so_dinh = 0; self.xong_sam = True; self.tt.tran_toc = None; self.vung = {}; self.dang = (None, -1); self.ca_cham = None; self.pet = 0; self.t_minh_nhot = None; self.sup_tu = None; self.nv.xoa(); self.so_nhot = 0; self.keo_cu = False; self.dd_khien = {}; self.giu_mang = False
+        if hasattr(self, "mh"): self.db.xoa(); self.mh.xoa(); self.don.xoa(); self.bam = []; self.boss = None; self.t_chet = self.t_mat = None; self.so_dinh = 0; self.xong_sam = True; self.tt.tran_toc = None; self.vung = {}; self.dang = (None, -1); self.ca_cham = None; self.pet = 0; self.t_minh_nhot = None; self.sup_tu = None; self.nv.xoa(); self.so_nhot = 0; self.keo_cu = False; self.dd_khien = {}; self.giu_mang = False; self.yeu = False
 
     def dat_do(self, o_do, tui): self.don.o_do, self.don.tui = list(o_do), tui
 
@@ -50,10 +50,10 @@ class NaoBoss(BoNao):
         self.boss = b if co else None; self.cua.vang = self.t_chet is not None; self.d = self.d_boss if co else self.d_ne; bat = self.db.da_thay; cua = self.cua
         self.so_nhot = max(self.db.so_nhot, int((s.get("so_nhot") or {}).get(self.db.id, 0))); self.so_chet = self.tsb["ma_boss"].get(self.db.ma, {}).get("so_chet")
         self.cuoi = bool(self.so_chet) and self.so_nhot >= self.so_chet                  # lần nhốt này là lần CHẾT
-        self.sap_guc = co and b.nhot and self.db.t_nhot is not None and (self.cuoi or now - self.db.t_nhot > c["nam_chet"])
+        self.sap_guc = co and b.nhot and self.db.t_nhot is not None and (self.cuoi and self.so_chet == self.tsb["ma_boss"][self.db.ma].get("chac_chet") or now - self.db.t_nhot > c["nam_chet"])      # Dark Hero chết ở lần 5 hoặc 6: lần 5 chưa chắc, chỉ coi là gục khi nó nằm lâu
         if bat:
             self.tt.minh = next((n for n in s["nguoi"] if n["minh"]), {}); tam = TamBoss(tam, self.tsb["tam_boss"]); cua.dat_trang_thai(True, self.db.dinh, self.db.xa, now); self.don.theo_khien(now, cua.het_khien, now + (self.tt.minh.get("khien_ms") or 0) / 1000 if self.tt.minh.get("khien") else 0.0)
-            self._theo_dong_doi(s, now); self.don.chac = bool(self.so_chet) and self.so_nhot == self.so_chet - 1 and (self.keo_cu or b is not None and b.nhot)
+            self._theo_dong_doi(s, now); self.don.chac = bool(self.so_chet) and self.so_nhot >= self.so_chet - 1 and (self.keo_cu or b is not None and b.nhot)
             self.don.ho_luc = now + self.tsb["bat_tu_boss"] + max(0.0, c["thoat_nhot"] - (now - (self.db.t_nhot or now))) if co and b.nhot else now + max(b.khien, self.tsb["bat_tu_boss"] - (now - self.db.t_thoat) if b.bat_tu else 0.0, 0.3 if b.bat_tu and now - self.db.t_thoat > self.tsb["bat_tu_boss"] else 0.0) if co else 0.0      # giờ boss bắt đầu ăn được dame
             self._theo_keo(s, b, now, co); self.don.co_chieu = self.db.co_chieu; con_sam = self.don.sam_het - now if self.don.sam_het > now else self.sup_tu + self.tsb["pet"]["superman_dai"] - now if self.sup_tu else 0.0; self.tt.tran_toc = self.don.goc[2] * self.ts["px_moi_toc"] if self.don.goc and 0 < con_sam < self.tsb["sam_sap_het"] else None
             self.xong_sam = not (self.danh and co) or self.don.vao_tran(now, ban.mau.gio, self.tt.minh, self.bam)
@@ -65,8 +65,10 @@ class NaoBoss(BoNao):
                 if k.loai == "bong_mat" and k.du["id"] in self.tt.bong_minh: self.don.thay_no(k.du["id"], (k.du["c"], k.du["r"]), k.t)
         else: cua.dat_trang_thai(False, set(), set(), now); cua.chieu = {}; cua.che = False; cua.du_kien = cua.sap_thoat = None
         if co: self.mh.cap_nhat(b, now, self.keo_cu)
+        m_ = self.tt.minh; self.yeu = co and self.danh and not self.keo_cu and (self.don.co_sam(now) or (m_.get("suc") or 0) < 5 or (m_.get("bong") or 0) < 4)
         self.don.dang_keo = self.keo_cu; self.giu_mang = co and self.danh and self._cuu_con() < 1
         if co and self.danh: self.d = {**self.d_boss, **self.tsb["diem_giu_mang"]} if self.giu_mang else self.d_boss
+        if self.yeu: self.d = {**self.d, **self.tsb["diem_yeu"]}                    # hết Sâm mà chỉ còn 2 bóng / tầm 2 thì gần như không trúng ai (3 trận lô 2 đứng ở 2 / 2 suốt 50 s): phá thùng lấy đồ
         self._theo_minh(s, ban, now)
         if self.ca_cham and (not co or not b.nhot):                         # ghi mọi lần tới gần lúc boss bị nhốt: khoảng cách gần nhất + nó gục hay thoát
             if self.ca_cham[0] < 60: self.sk("boss_cham", px=self.ca_cham[1], sau=round(now - self.ca_cham[2], 2), guc=b is not None and not b.song)
@@ -164,7 +166,10 @@ class NaoBoss(BoNao):
         if ib not in kq.sach: kq.lay_dich(ib)
         return [(nen.get(ib, 0.0) + c["diem"], "cham", ib, f"boss đang nhốt, tới sau {t - now:.2f} s", None)]
 
-    def _chon(self, *a): r = super()._chon(*a); self.dang = (r[1], r[2]) if r else (None, -1); return r
+    def _chon(self, kq, *a):
+        r = super()._chon(kq, *a)
+        if r and r[1] == "noi_day" and r[2] not in kq.sach: kq.lay_dich(r[2])      # chỉ ô được CHỌN mới thành đích tạm; ô sắp nổ khác không được lẫn vào danh sách ô sạch
+        self.dang = (r[1], r[2]) if r else (None, -1); return r
 
     def _huong(self, duong, i0, x, y, v, giu):
         b = self.boss
@@ -188,10 +193,10 @@ class NaoBoss(BoNao):
                 c, r = o_(i); ng = min((abs(n.vt[0] / 40 - 0.5 - c) + abs(n.vt[1] / 40 - 0.5 - r) for n in self.ban.may if n.song and not n.guc), default=99)
                 if ng < 3.5:
                     for j in phu_nho(self.san.luoi, i, 10)[0]: phat[j] = min(phat.get(j, 0.0), d["tia_dinh"])
-        bam = -6.0 if self.keo_cu and self.danh and not self.giu_mang else 0.0      # boss dính keo: bám nó, thôi đi nhặt / farm xa (071332: 9,1 s boss hở mà không có bóng nào)
+        bam = -6.0 if self.keo_cu and self.danh else 0.0      # boss dính keo: bám nó, thôi đi nhặt / farm xa (071332: 9,1 s boss hở mà không có bóng nào)
         if not phat and not self.giu_mang and not bam: return ds
-        xa = self.tsb["giu_mang_o"]
-        return [(x + (bam if v in ("nhat", "farm", "tui") else 0.0) + (0.0 if v in ("danh", "cham") else phat.get(i, 0.0)) - (d["giu_mang"] * max(0.0, xa - abs(i % 15 - bo[0]) - abs(i // 15 - bo[1])) if self.giu_mang and v != "cham" else 0.0), v, i, chu, dl) for x, v, i, chu, dl in ds]
+        xa = self.tsb["giu_mang_o_keo" if self.keo_cu else "giu_mang_o"]                  # nó dính keo thì bò 65 px/s: lại gần được
+        return [(x + (bam if v in ("nhat", "farm") else 0.0) - (0.35 * max(0.0, abs(i % 15 - bo[0]) + abs(i // 15 - bo[1]) - 2) if bam else 0.0) + (0.0 if v in ("danh", "cham") else phat.get(i, 0.0)) - (d["giu_mang"] * max(0.0, xa - abs(i % 15 - bo[0]) - abs(i // 15 - bo[1])) if self.giu_mang and v != "cham" else 0.0), v, i, chu, dl) for x, v, i, chu, dl in ds]
 
     def _uv(self, kq, suat, giu, sach):
         if self.t_chet: return self._uv_vang(kq, giu, sach)
@@ -199,7 +204,7 @@ class NaoBoss(BoNao):
         if self.boss.nhot and (self.cuoi or not self.so_chet) or not self.danh:
             ds = super()._ung_vien(kq, suat if not self.boss.nhot else 0, giu, sach); cham = self._uv_cham(kq, {z[2]: z[0] for z in ds if z[1] == "cho"})
             if cham: self.don.bo(self.now, "lao_toi_cham"); return ds + cham
-            if not self.danh: return ds
+            if not self.danh: return ds + self._uv_tui(kq, {z[2]: z[0] for z in ds if z[1] == "cho"})
         if self.sap_guc:                                                    # nằm chờ chết ~6 s: thôi đánh, ra giữa bàn chờ (trận đã gặp món rơi RẢI KHẮP bàn)
             self.don.bo(self.now, "boss_sap_guc"); self.o_farm = -1
             return [(x - self.d["cho_roi"] * (abs(i % 15 - 7) + abs(i // 15 - 6)), v, i, "chờ món rơi", dl) for x, v, i, chu, dl in super()._ung_vien(kq, 0, giu, sach) if v == "cho"]
@@ -207,11 +212,9 @@ class NaoBoss(BoNao):
         giua = max(abs(m.x - cx), abs(m.y - cy)) <= 20 - self.ts["bien_space"]; phu = lambda i: self.phu(i)[0]; don = self.don
         don.ra_sau = lambda phu_: max(0.0, min((t for i, t in kq.sach.items() if i not in phu_ and i not in kq.o_qua), default=now + 9) - now - 18 / san.v)      # thân ra khỏi tia sớm hơn lúc tới tâm ô kế ~18 px
         mon, self.muon_no = don.nhip(now, b, mh, self.cua, m.x, m.y, i0, phu, suat, giua, sach); self.bam += mon
-        ds = super()._ung_vien(kq, suat, giu, sach); d, goc = self.d, self.d["goc"]; nen = {i: x for x, v, i, _, _ in ds if v == "cho"}; cv, co = self.dich
+        ds = super()._ung_vien(kq, suat, giu, sach); ds += self._uv_noi_day(kq, suat); d, goc = self.d, self.d["goc"]; nen = {i: x for x, v, i, _, _ in ds if v == "cho"}; cv, co = self.dich
         ib = o_cua(b.x, b.y); xb = buoc_tu(san, [ib], 3); tong = sum(1 / (1 + k) for k in xb.values()); self.vung = {i: 1 / (1 + k) / tong for i, k in xb.items()}
-        for x_ in self.ban.mau.do:                                          # túi đỏ giữa trận: không ra Rương, chỉ nhặt khi sát đường
-            j = cs((x_.c, x_.r))
-            if x_.ma in self.nv.ma_tui and j in kq.sach and j not in kq.o_qua and kq.sach[j] - now < 0.6: ds.append((nen.get(j, 0.0) + d["co_viec"] + d["tui_som"] / (kq.sach[j] - now + goc), "tui", j, "túi đỏ tiện đường", None))
+        ds += self._uv_tui(kq, nen)
         if don.phu_xa and self.cua.khien_con() < 1.0:                       # bóng điều khiển của mình vừa thả: ra khỏi tia nhanh nhất rồi Space
             ds += [(nen.get(i, 0.0) + d["co_viec"] + d["roi_tia"] / (t - now + 0.15), "roi", i, "ra khỏi tia rồi kích", None) for i, t in kq.sach.items() if i not in don.phu_xa and t - now < 1.2]
         if don.buoc:
@@ -235,17 +238,45 @@ class NaoBoss(BoNao):
             if z > 0.1 and suat > 0 and i not in san.bong: ds.append((x + d["co_viec"] + d["chan"] * sm * z / (q + goc) + (d["giu_dich"] if cv == "chan" and co == i else 0.0), "chan", i, f"phủ {z:.0%} lối boss", None))
         return ds
 
+    def _uv_tui(self, kq, nen):
+        """túi đỏ giữa trận (rơi lúc boss bị nhốt): mỗi túi ~5.600 vàng cho nick đánh, ~1.000 cho nick né (BOSS.md) -> nick đánh được ưu tiên, nick né chỉ lấy túi gần mình hơn hẳn"""
+        ds = []; d = self.tsb["diem"]; tui = [cs((x.c, x.r)) for x in self.ban.mau.do if x.ma in self.nv.ma_tui and x.dem_bay <= 0]
+        if not tui: return ds
+        ban_ = [n for n in self.ban.may if n.id != self.db.id and n.song and not n.guc]
+        xa = None if self.danh or not ban_ else (buoc_tu(self.san, [o_cua(*ban_[0].vt)], 40), buoc_tu(self.san, [kq.i0], 40))
+        for j in tui:
+            if j not in kq.sach or kq.sach[j] - self.now > 3.0 or xa and xa[0].get(j, 99) < xa[1].get(j, 99) + self.tsb["vang"]["nhuong"]: continue
+            ds.append((nen.get(j, 0.0) + self.d["co_viec"] + d["tui_som"] / (kq.sach[j] - self.now + self.d["goc"]) + (1.5 if self.dich == ("tui", j) else 0.0), "tui", j, "túi đỏ", None))
+        return ds
+
     def _uv_vang(self, kq, giu, sach):
         ds = [z for z in super()._ung_vien(kq, 0, giu, sach) if z[1] == "cho"]; self.o_farm = -1; d = self.d; nen = {z[2]: 0.0 for z in ds}      # o_farm = -1: không đi đẩy thùng
-        tui = self.nv.tui_cua_minh(self.ban, self.san); cv, co = self.dich
+        tui = self.nv.tui_cua_minh(self.ban, self.san, self.danh, self.now, kq.sach, self.san.v); cv, co = self.dich
         if tui is not None and self.cua.khien_con() <= 0:                   # túi nằm trong chỗ nguy mà gần: dùng nốt khiên
             m = self.ban.minh; buoc = buoc_tu(self.san, [o_cua(m.x, m.y)], 14).get(tui); T = 40 / self.san.v
             if buoc is not None and buoc * T <= self.tsb["vang"]["khien_khi_toi_trong"] and kq.sach.get(tui, MAI) - self.now > buoc * T + 0.6: self.don._bam_khien(("shield", "shieldplus", "tshield"), self.now, self.bam)
         return ds + [(x + (0.3 if cv == v and co == i else 0.0), v, i, chu, dl) for x, v, i, chu, dl in self.nv.ung_vien(self.ban, kq, nen, self.now, d["goc"], d["co_viec"], tui)]
 
+    def _uv_noi_day(self, kq, suat):
+        """ô SẮP NỔ mà thả 1 quả vào đó thì quả ấy nổ theo, trúng boss: chỉ xét ô còn đủ giờ thả rồi chạy (cửa duyet_dat kiểm lại lúc thả)"""
+        if suat <= 0 or self.cua.xa_minh or self.don.so_chieu_toi(o_(o_cua(self.boss.x, self.boss.y))): return []
+        ds = []; san = self.san; now = self.now; d = self.d; bo = (self.boss.x / 40 - 0.5, self.boss.y / 40 - 0.5)
+        for k, (t, _, _, du, _) in kq.moi_nut():
+            i, g = k >> 4, k & 15; ks = san.khoang[i]
+            if g or not ks or i in san.bong or t - now > 0.7 or not 0.45 < ks[0][0] - t < 1.4 or abs(i % 15 - bo[0]) + abs(i // 15 - bo[1]) > 9: continue
+            z = self.mh.p_trung(self.phu(i)[0], ks[0][0] - now + 0.1) if self.don.ho_luc < ks[0][0] + 0.2 else 0.0
+            if z > 0.4: ds.append((d["co_viec"] + d["noi_day"] * z / (t - now + d["goc"]) + (d["giu_dich"] if self.dich == ("noi_day", i) else 0.0), "noi_day", i, f"nối dây trúng boss {z:.0%}", None))
+        ds.sort(key=lambda z: -z[0]); return ds[:3]
+
     def chan(self, i):
         """phần lối quanh boss (3 bước) mà bóng đặt ở i phủ tới, trừ lối đã có bóng phủ sẵn. Boss dính keo: chỗ nó sẽ bò tới đúng lúc bóng nổ"""
-        if self.keo_cu: return self.mh.p_trung(self.phu(i)[0], 2.9)
+        phu = self.phu(i)[0]; ks = self.san.khoang[i]; a = ks[0][0] - self.now if ks else 9.0; ho = self.don.ho_luc - self.now
+        z = 0.0
+        if 0.2 < a < 1.6 and ho < a + 0.3: z = self.mh.p_trung(phu, a + 0.1)      # thả vào chỗ sắp nổ: nổ theo sau a giây, boss không kịp né -> đòn nhanh không tốn món
+        if self.keo_cu:
+            k = self.mh.p_trung(phu, 2.9) * (0.4 if ho > 3.3 else 1.0) * (0.5 if ks else 1.0)      # ô đã có bóng phủ: nổ chung 1 lúc, không nối được
+            return max(z, k)
+        if z > 0.45: return z
         return sum(self.vung.get(j, 0.0) for j in self.phu(i)[0] if not self.san.khoang[j])
 
     # ---- đặt ----
