@@ -1,58 +1,60 @@
 # Bot_auto · Đang ở đâu (đọc file này TRƯỚC khi làm tiếp)
 
-Cập nhật: **19/12/2026 ~15:00**. File này chỉ giữ TRẠNG THÁI HIỆN TẠI; xong việc thì sửa lại, chuyện cũ chuyển sang [NHAT_KY.md](NHAT_KY.md).
+Cập nhật: **19/12/2026 16:05**, viết để AGENT KHÁC / phiên khác làm tiếp được mà không cần trí nhớ cũ. File này chỉ giữ TRẠNG THÁI HIỆN TẠI; xong việc thì sửa lại, chuyện cũ chuyển sang [NHAT_KY.md](NHAT_KY.md).
 Luật người dùng chốt: [CHOT.md](CHOT.md) (mục 2 cách làm + review; mục 8 món, ô đồ; mục 11 hai não, nối sát). `scratchpad` = `/private/tmp/claude-501/s/756992140192/scratchpad`.
 
-## Người dùng đang muốn gì (theo thứ tự)
-1. **Sửa xong các việc dở** (danh sách dưới). Được đánh trận, nhưng CHỈ để kiểm bản sửa: không săn nền dài, không đánh tràn lan.
-2. **Chờ Codex phân tích xong video pro** (5 trận / lượt), Claude tổng hợp → **hỏi người dùng dạng option kèm lời khuyên** → duyệt rồi mới đưa vào não. Video là cho não CHUYÊN NGHIỆP; phần nào sang boss Claude tự quyết.
-3. HLM36 **nối bom CỰC SÁT** là trọng tâm (nhắc 3 lần).
+## BÀN GIAO · đọc mục này là làm tiếp được
+**Trạng thái:** 15:56 người dùng cho tạm dừng cả 3 agent vì Fable tốn usage. Không trận nào đang chạy, 3 nick còn mở game. Code trên đĩa = git HEAD, bộ kiểm `kiem_pro --ban-tay`, `kiem_mon`, `kiem_vong`, `kiem_loi` đều đúng lúc 16:00.
+**CHƯA bản sửa nào từ 15:10 về sau được đánh trận thật.**
 
-## Việc dở phải xong
-| # | Việc | Ai | Tình trạng |
-|---|---|---|---|
-| 1 | HLM36 nối cực sát: quả cuối hiện lúc gốc còn 0,28–0,35 s (đang trung vị ~0,47 s), quả nối phải phủ ô địch, rút ngay nếu trễ | `ae4e…` | Vừa giao 14:53. Đo: `nao_pro/dem_sat.py`, `dem_noi.py` |
-| 1b | **ĐINH LƯỚT**: dùng Đinh mà mình không ăn tia, không tốn khiên (người dùng 15:05; CHOT mục 8, `mon_chung.md` cuối) | `ae4e…` | Đo thật rồi mới code |
-| 2 | HLM36 dừng kéo đúng lúc (2 lần dính ở 132145 giây 78,3; 132359 giây 86,2), chốt mạng từ lần nhốt thứ 4 | `ae4e…` | Bản `6e01ea43` đánh xong 144738, 145019: nối theo vòng phủ địch 136 / 154 quả (88 %), nhưng quả cuối còn sớm (~0,5 s) |
-| 3 | Phi tiêu: giữ hướng ≥ 0,05 s sau khi bấm; kiểu "ném cho nổ" (ném rồi bước ngang) | `ae4e…` + `a749…` | Boss: cửa an toàn từ chối 234 / 234 vì coi bom nổ ngay (thật 0,18–0,27 s) |
-| 4 | Kim bằng ô Ctrl lúc bị nhốt (người dùng: ô Ctrl tự hiện Kim) | `ae4e…` | Chưa đo được, đang dự phòng qua bảng V |
-| 5 | Não boss: gắn `mon/vong.py` (nối sát), tránh Keo mình (cờ `"bay"` trong `nao/` đang tắt), Phi tiêu | `a749…` | Bản nháp thả 0 quả nối; đạt kiểm thì báo mã → main cho đánh ≤ 10 trận |
-| 6 | Nhặt vàng sau khi boss chết hết sót (đang ~5 / 75 món) | `a4cf…` | Sửa offline bằng `san_boss/thu_nhat.py`, kiểm thật chung lô boss kế |
-| 7 | Gộp phần chung 2 não vào `mon/`: Kim / pet, chống bịt lối, TinhDon (cửa an toàn để cuối, main duyệt mới gộp) | `a4cf…` | Đã chung: bảng V, vòng nối, dùng món (lớp tính), di_dung. Não chưa gắn hết (bảng ở cuối `mon_chung.md`) |
+**Người dùng đang muốn:**
+1. Sửa xong việc dở dưới đây. Được đánh trận nhưng CHỈ để kiểm bản sửa (lô 2 trận, boss ≤ 10 trận), không đánh tràn lan.
+2. Codex phân tích xong video pro → Claude tổng hợp → **hỏi người dùng dạng option kèm lời khuyên** → duyệt rồi mới đưa vào não.
+3. HLM36: **nối bom CỰC SÁT** (nhắc 3 lần) và **Đinh không ăn dame vào mình**.
 
-## TẠM DỪNG 15:56 (người dùng: sắp hết usage, fable tốn)
-**Không gọi agent dậy tới khi người dùng cho.** Nối lại bằng SendMessage đúng mã (trí nhớ còn), không mở agent mới. Cho chạy TỪNG agent một để đỡ tốn.
-| Agent | Xong (ước lượng) | Còn lại | Bản nháp ngoài git |
-|---|---|---|---|
-| HLM36 `ae4ed5f9a1952a8b0` | Đinh lướt ~50 %: đo thật 1 / 1 lượt lướt nổ đúng ô mà KHÔNG dính, không khiên (155450_luot, tốc 6); đứng yên góc dưới 1 / 1 không dính; giữa 2 cột dính 2 / 2. Đã gắn noi_vong, sửa lây nổ | đo thêm, code kiểu lướt vào `mon/don_no.py`; giữ lối ra sau từng quả; chốt mạng; quả cuối có mục tiêu thật; lô 2 trận | `nao_dong_bang/dang_do_1556/dl` |
-| Não boss `a74959d5822e6145f` | ~75 %: 6 mục lô 9 đã viết trong bản nháp `nao_moi`, đang thêm bài kiểm lô 9 | chạy đủ bộ kiểm 2 bộ ô, đưa vào `nao_boss_moi/`, đóng băng, đánh thật | `nao_dong_bang/dang_do_1556/boss2/nao_moi` (gốc: `scratchpad/boss2/`) |
-| Phần chung `a4cf6ccc8ad8453d8` | ~65 %: bảng V, Radar, Kính, lây nổ xong; đề xuất cửa an toàn đã viết | nhặt vàng (đang thử biến thể đường nhặt, `san_boss/thu_duong.py`), gộp Kim / lối thoát / TinhDon vào 2 não | `nao_dong_bang/dang_do_1556/chung` |
+**Cách làm cho đỡ tốn:** chạy TỪNG agent một, thứ tự đề nghị: não boss (gần xong nhất) → HLM36 → phần chung. Người dùng CHƯA chọn giữa: từng agent Fable / cả 3 Fable / chỉ HLM36 Fable; hỏi lại trước khi mở.
+Luật hiện hành: agent tư duy / code dùng `model: "fable"`, `effort: "high"`. Nếu vẫn ở phiên cũ (`204d1201…`) thì SendMessage theo mã để nối trí nhớ; phiên khác thì không nối được, mở agent mới và giao đúng mục của nó dưới đây.
 
-## Đang chạy
-| Cái gì | Mã / lệnh | Xong thì |
-|---|---|---|
-| Agent săn boss + `mon/` | `a4cf6ccc8ad8453d8` | Chờ main chuyển mã não boss mới → xoá `san_boss/DUNG`, đánh 2 rồi ≤ 10 trận |
-| Agent não boss | `a74959d5822e6145f` | Báo mã bản đạt kiểm |
-| Agent HLM36 | `ae4ed5f9a1952a8b0` | Lô 2 trận → mổ → sửa, tới hết danh sách thì dừng |
-| **Codex: video pro** | HẾT USAGE 15:55, mở lại 20:25. `scratchpad/cho_2026.sh` (PID 30910) tự chạy tiếp lúc 20:27; người dùng đổi tài khoản sớm hơn thì giết script đó rồi chạy 2 dòng `codex_nhom.sh` trong nó ngay | Log `scratchpad/codex_video.log`, báo cáo `tai_lieu/phan_tich/video/`. 38 trận: xong 11 (02 09, 15 14, nhóm 36, và 37 + 18 của nhóm 37); còn 27. Báo cáo đủ = có dòng `<!-- DU -->` |
+### 1. Não boss · còn ~25 % · mã cũ `a74959d5822e6145f`
+- **Bản nháp KHÔNG nằm trong `nao_boss_moi/`.** Nó ở `do_dac/ban_ghi/nao_dong_bang/dang_do_1556/boss2/nao_moi/` (ngoài git; `nao_goc` cạnh đó = bản để so). `nao_boss_moi/` trên đĩa vẫn gần như `1ceffab7`.
+- Đã viết đủ 6 mục lô 9 ([review](tai_lieu/phan_tich/20261219_boss_lo9.md)): nối theo vòng, giới hạn số quả nối theo tốc, phá thú, chống trượt tường, tránh hốc có Keo mình, Đinh tính giờ tia tới, Phi tiêu theo giờ nổ thật + giới hạn giờ ngắm, Bóng điều khiển lây nổ.
+- **Còn sai 2 bài kiểm:** "NỐI CỰC SÁT: quả nối phủ ô boss đứng, gốc còn < 0,5 s" (đo được 0,52 / 0,43, có lượt không nối); "boss bỏ chạy khỏi hàng ngay lúc đang đặt Đinh: huỷ đòn" (đang xem do não hay do bộ mô phỏng đổi).
+  Mô phỏng vẫn chỉ ra 1 quả nối trong khi boss hở 153 s, phủ 25 s: **mục nối sát chưa đạt**. Nhớ sửa 1 dòng `kq.lay_dich` (bàn giao cũ: 2 → 12 quả nối).
+- Làm tiếp: sửa 2 bài trên → chạy `kiem_boss.py --ban-tay` cả 2 bộ ô (`O_DO=moi`), `--giong`, `--ca-dinh` có 131718 → chép vào `nao_boss_moi/` → đóng băng, ghi mã → xoá `san_boss/DUNG`, đánh 2 rồi ≤ 10 trận → Codex review.
+- Đọc thêm: [ban_giao/nao_boss.md](tai_lieu/ban_giao/nao_boss.md) (cách đã thử hỏng, lệnh kiểm).
 
-- Nối agent bằng SendMessage theo mã; mất thì giao agent mới đọc file này.
-- **Agent tư duy / viết code: luôn `model: "fable"`, `effort: "high"`** (người dùng 19/12 ~15:15). Phiên khởi động lại lúc 15:16 làm mất 3 agent cũ; 3 agent trên là bản mới, đúng luật này.
-- **Phiên mở lại / reset: nối tiếp trước, đừng mở mới** (luật ở CLAUDE.md). 3 agent cũ bị ngắt 15:16 (`a3e30df975f4bbcf0` HLM36, `a843a28e5978d7b94` não boss, `ad13f3a853b6d0687` phần chung) đã được gọi dậy chỉ để bàn giao vào `tai_lieu/ban_giao/`; 3 agent fable làm tiếp.
-- Việc chạy lâu (Codex, đánh trận): mở bằng `do_dac/chay_roi.py LOG lenh…` để không chết theo phiên.
-- **Codex đứt giữa chừng thì LÀM TIẾP, đừng chạy lại từ đầu.** Video: chạy lại cùng lệnh `codex_nhom.sh` (báo cáo ghi dần sau từng trận, dùng lại ảnh đã cắt; `codex exec resume` không dùng được cho video vì phiên toàn ảnh 27 MB bị cắt kết nối). Việc ít ảnh (review bản ghi): `codex exec resume … <id> -`, id ở dòng `session id:` đầu log.
-- **Codex hết usage** ("out of credits") thì script tự dừng → báo người dùng; người dùng 15:24: ĐỢI họ đổi tài khoản, Claude KHÔNG làm thay phần phân tích. Người dùng báo đổi tài khoản → chạy lại (tự bỏ qua cặp đã có báo cáo):
-  `cd tai_lieu/video_pro2`, rồi mỗi dòng 1 luồng chạy rời:
-  `python3 ../../do_dac/chay_roi.py /tmp/codex_roi.log bash ./codex_nhom.sh "36 08 20 34 38" "37 18 32 28 33" "35 03 05 22 19" "16 24 01 12"`
-  `python3 ../../do_dac/chay_roi.py /tmp/codex_roi.log bash ./codex_nhom.sh "31 06 26 41 23" "27 30 42 13 43" "04 29 39 21 40"`
-  Dừng êm: tạo `tai_lieu/video_pro2/DUNG_VIDEO`. Đề bài review mẫu: `tai_lieu/de_bai/`.
+### 2. HLM36 · mã cũ `ae4ed5f9a1952a8b0`
+- **A. ĐINH LƯỚT (~50 %):** đo thật bằng `do_dac/do_dinh_luot.py 64142 1 3 - thuong` (cách dùng ở đầu file). Kết quả: lướt 1 / 1 nổ đúng ô, không dính, không khiên (tốc 6); đứng yên góc dưới 1 / 1 không dính; giữa 2 cột DÍNH 2 / 2. Cách làm + số ở cuối [mon_chung.md](tai_lieu/thiet_ke/mon_chung.md).
+  Còn: đo thêm (≥ 8 lượt lướt, cả tốc 9–10), rồi viết kiểu "lướt" vào lớp `Dinh` của `mon/don_no.py` + ca kiểm. Cần ô bên và 2 ô dưới trống; không đủ thì vẫn dùng khiên. Tính trên bản ghi: từ chỗ hay bấm 0 / 23 có đường, đứng sẵn lệch góc 8 / 23.
+- **B. Sửa theo [review lô 3](tai_lieu/phan_tich/20261219_pro_lo3.md) (chưa bắt đầu), đúng thứ tự:** (1) giữ lối ra sau TỪNG quả và trên đường tới ô nối, mọi nhánh dùng chung kết quả bác (3 / 4 lần dính là sau quả hai); (2) chốt mạng: sau farm chỉ 30 / 156 lần nhốt chết, rút về phía chạm được, so giờ với
+  máy tới cứu; (3) quả cuối có mục tiêu THẬT lúc gốc còn 0,28–0,35 s (phủ thật mới ~32 %, thước cũ 88 % là sai; đừng nhắm dưới 0,2 s).
+- Đã xong trên đĩa, chưa đánh: hoãn Space khi bảng V mở, Bóng điều khiển lây nổ, trừ điểm đường mỏng, không nối khi máy kề sát, chỗ ném Phi tiêu mới, Kim chung. Còn chưa chạy `--giong`, `--ban-ghi`, diễn tập.
+- Đánh: `nao_pro/vong_pro.py --choi 64142 --so 2`. Dính / hết đường tăng thì lùi `pro_3a635f4c`. Đọc thêm: [ban_giao/hlm36.md](tai_lieu/ban_giao/hlm36.md).
+
+### 3. Phần chung `mon/` + nhặt vàng · còn ~35 % · mã cũ `a4cf6ccc8ad8453d8`
+- Xong: bảng V hoãn Space (phát lại mất 0), Radar, Kính soi, Bóng điều khiển lây nổ, lớp Kim / `TinhDon` / `loi_thoat` chung.
+- **Nhặt vàng (dở):** mô phỏng 101 bàn bằng `san_boss/thu_duong.py`: đường mặc định sót trung bình 3,3 / 61 món, đường cũ trận thật 8,3; các biến thể đã thử chỉ 3,1–3,1 (không đáng). Đang định đo trần trên bằng tìm đường rộng. Cần trận thật để kiểm.
+- Gắn vào não: bảng "Còn lại sau lượt 19/12" trong [mon_chung.md](tai_lieu/thiet_ke/mon_chung.md) (riêng `noi_vong` bên pro đã gắn). Gộp cửa an toàn: đề xuất đã viết ở đó, **CHƯA duyệt**, chỉ làm khi 2 não đứng yên.
+- Đọc thêm: [ban_giao/phan_chung.md](tai_lieu/ban_giao/phan_chung.md).
+
+### 4. Codex: video pro · 11 / 38 trận
+- Hết usage tới **20:25**. `scratchpad/cho_2026.sh` (PID 30910) tự chạy tiếp lúc 20:27 bằng 2 luồng. Máy khởi động lại thì script đó mất: chạy tay 2 lệnh dưới. Người dùng đổi tài khoản sớm: `kill 30910` rồi chạy ngay:
+  `cd tai_lieu/video_pro2`
+  `python3 ../../do_dac/chay_roi.py /tmp/codex_roi.log bash ./codex_nhom.sh "37 18 32 28 33" "16 24 01 12" "27 30 42 13 43"`
+  `python3 ../../do_dac/chay_roi.py /tmp/codex_roi.log bash ./codex_nhom.sh "31 06 26 41 23" "35 03 05 22 19" "04 29 39 21 40"`
+- Chạy lại cùng lệnh là LÀM TIẾP: nhóm có `<!-- DU -->` thì bỏ qua, nhóm dở giữ các trận đã ghi. Log `scratchpad/codex_video.log`; báo cáo `tai_lieu/phan_tich/video/`. Dừng êm: tạo `tai_lieu/video_pro2/DUNG_VIDEO`.
+- Hết usage nữa: báo người dùng rồi ĐỢI họ đổi tài khoản, Claude không làm thay. Việc ít ảnh (review bản ghi) bị đứt: `codex exec resume … <id> -`.
+- Đủ 38 trận → tổng hợp cùng `VIDEO_PRO.md` cũ → hỏi người dùng dạng option.
+
+### Luật chạy chung
+- Việc lâu (Codex, đánh trận) mở bằng `do_dac/chay_roi.py LOG lenh…` để không chết theo phiên. 2 agent không sửa chung 1 file: `nao_boss_moi/` của boss; `nao_pro/`, `mon/vong.py`, `mon/don_no.py` của HLM36; phần `mon/` còn lại + `san_boss/` của phần chung.
 
 ## Review Codex: BẮT BUỘC sau mỗi lô, main tự làm (từng quên, người dùng nhắc 12:45)
 Lô xong → Codex review độc lập → chuyển lỗi cho agent → mới đánh lô kế của bản sửa.
 | Não | Đã review | Kế tiếp |
 |---|---|---|
-| Boss | lô 1, 4, 6, 9 (đã chuyển lỗi: 6 mục cho `a749…`, bảng V nuốt Space + Radar + Kính cho `a4cf…`) | lô của bản não kế |
-| HLM36 | lô 1; lô 2 (11 trận); lô 3 (9 trận 130044 → 150751, đã chuyển lỗi cho `ae4e…`) | lô bản kế sau `3a635f4c` |
+| Boss | lô 1, 4, 6, 9 (lỗi đã chuyển vào mục 1 và 3) | lô của bản não kế |
+| HLM36 | lô 1; lô 2 (11 trận); lô 3 (9 trận 130044 → 150751, lỗi ở mục 2B) | lô bản kế sau `3a635f4c` |
 
 ## Kết quả mới nhất
 **HLM36** (1 đấu 4 máy Cực khó, không Khiên Plus):
