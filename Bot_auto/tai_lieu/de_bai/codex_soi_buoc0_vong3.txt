@@ -1,0 +1,13 @@
+Bạn là PHIÊN CODEX SOI não HLM36 (báo cáo gần nhất: Bot_auto/tai_lieu/phan_tich/20261220_buoc0_vong2_soi.md, kết luận PHẢI SỬA 3 mục trước lô 10). Một phiên Codex khác đã sửa "bước 0 vòng 3" theo đúng 3 mục đó. Việc lần này: KIỂM NGẮN (mục tiêu ~15 phút) trước khi đánh lô 10. Viết tiếng Việt có dấu, câu ngắn. Đường dẫn tính từ ~/BomberTool/Bot_auto.
+
+BẢN SỬA: commit 07af325 so với 53fd1f3: `git diff 53fd1f3 07af325 -- nao_pro` (4 file: nao_pro.py, mon_danh.py, kiem_pro.py thêm kiem_v3, thong_so_pro.json thêm mon.nghi_ru_nem). Báo cáo người sửa: tai_lieu/phan_tich/20261221_buoc0_vong3_sua.md (bàn tay 91/91 ba lần; ca dựng trễ 160 ms không còn Space; nhớ khoá theo ô + ID; Phi tiêu xác nhận lại ô trú, hết lối thì cứu nguy). Đề bài họ nhận: tai_lieu/de_bai/codex_sua_buoc0_vong3.txt. Người điều phối đang chạy cham/kiem_nhanh.sh (40 lượt diễn tập + 187 cảnh, du_nem = 0,0) song song: lệnh qua do_dac/nang.sh có thể phải đợi chỗ.
+
+CÂU HỎI
+1. Mục 1 (P0 mạng trễ): thử lại ĐÚNG ca dựng của bạn (ô 97, bom máy ô 52, trễ 160 ms sau nhịp đã tính 3 ms): còn Space / pro_vong_tha không. Khi ngung_noi bật, còn đường nào khác thả quả nối hoặc nhận vòng mới không. Bản sửa có vô tình chặn cả lúc mạng SẠCH không (nhìn 6 trận phát lại: số quả nối, số vòng nhận có tụt bất thường không).
+2. Mục 2 (nhớ gốc khoá): ba ca dựng của bạn cho kết quả đúng chưa; lần bắt khoá thật đầu tiên có còn nguyên không.
+3. Mục 3 (Phi tiêu): mẫu 161448 giây 77,451 vẫn bị bác; "hết lối thì cứu nguy" có thể làm bot bấm khiên / Lò xo oan không; ba mẫu 164315 giây 56,91 vẫn duyệt với dư ~16–23 ms: nêu rõ đây là rủi ro còn lại, đề nghị số du_nem tối thiểu nếu muốn chặn cú này (chỉ đề nghị, người dùng đã chốt 0,0).
+4. Có thay đổi NGOÀI ba mục làm đổi cách đánh không.
+5. Kết luận một dòng: bản 07af325 ĐƯỢC ĐÁNH lô 10 (6 trận xen kẽ với fbbc6f8) / CHƯA (ghi đúng việc, tối đa 2 mục).
+
+LUẬT: CHỈ ĐỌC. Không sửa .py / .json, không commit. Không chạy tool đụng game (vong_pro.py --choi, danh_lo.py, phong_lo.py, truoc_tran.py, choi_lo.py), không gửi phím / chuột, không mở socket /tmp/sacnuoc_*, không đụng san_boss/ và các nick cày vàng. Lệnh nặng chạy từng cái một qua do_dac/nang.sh. Script tạm để thư mục con mới dưới /private/tmp, chạy python -I.
+CHỈ GHI ĐÚNG 1 FILE: tai_lieu/phan_tich/20261221_buoc0_vong3_soi.md (tối đa ~35 dòng). Dòng cuối file: <!-- DU -->
