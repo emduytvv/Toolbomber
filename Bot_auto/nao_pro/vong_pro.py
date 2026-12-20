@@ -375,6 +375,7 @@ def choi_that(a, lop=None, so_may=4, level="cuc_kho", duoi="_pro", mo_xe=True):
     fd = an_toan.giu_khoa_lo()
     if fd is None: in_log("BẬN: lô khác / việc nặng đang giữ khoá 'đang đánh': không đánh"); return dieu_phong.MA_BAN
     cong = dieu_phong.Cong(pid, "hlm36", in_log, so_may, level); canh = None; ph = None; ma_phong = None; ma = 3; guc = 0; mo = []
+    cong.lay_mau_cap = getattr(a, "lay_mau_cap", False)
     def dung(*_):
         cong.dung = True  # không cắt ngang gui() giữa ghi lệnh và cập nhật p.giu
     cu = signal.signal(signal.SIGTERM, dung)
@@ -385,6 +386,8 @@ def choi_that(a, lop=None, so_may=4, level="cuc_kho", duoi="_pro", mo_xe=True):
             return super().xu_ly(*args, **kw)
 
     try:
+        if cong.lay_mau_cap and (so_may != 2 or level != "rat_de"):
+            raise dieu_phong.Hong("lấy mẫu chỉ dùng phòng hai máy, hạ hai lần")
         if lop is None: cat_ban()
         import choi as _c
         canh = dieu_phong.CanhNguoi(pid, cong)
@@ -392,7 +395,7 @@ def choi_that(a, lop=None, so_may=4, level="cuc_kho", duoi="_pro", mo_xe=True):
         ph, lop_gac = choi_lo.chuan_bi(sys.modules[__name__], _c, pid, cong, VongDung)
         phong_khoa.khoa(ph, in_log, cong)
         ma_phong = dieu_phong.dung_phong(ph, cong, in_log, so_may, level)
-        for i in range(a.so):
+        for i in range(0 if cong.lay_mau_cap else a.so):
             m, kq = choi_lo.mot(sys.modules[__name__], _c, ph, cong, lop_gac, ma_phong, in_log, duoi)
             if kq.get("file"): mo.append(os.path.join(D, "..", "do_dac", "ban_ghi", kq["file"]))
             cong.co()
@@ -418,22 +421,27 @@ def choi_that(a, lop=None, so_may=4, level="cuc_kho", duoi="_pro", mo_xe=True):
         ma = 1
     finally:
         try:
-            if ph is not None and not cong.hong and ma != dieu_phong.MA_CAN_NGUOI:
-                if not dieu_phong.don(ph, cong, in_log, ma_phong, mo_bang=True):
-                    in_log("DỌN KHÔNG XÁC NHẬN ĐƯỢC: cần người xem game")
-                    ma = dieu_phong.MA_DON_HONG
+            try:
+                if ph is not None and not cong.hong and ma != dieu_phong.MA_CAN_NGUOI:
+                    if not dieu_phong.don(ph, cong, in_log, ma_phong, mo_bang=True):
+                        in_log("DỌN KHÔNG XÁC NHẬN ĐƯỢC: cần người xem game")
+                        ma = dieu_phong.MA_DON_HONG
+            finally:
+                if canh: canh.dung()
+                signal.signal(signal.SIGTERM, cu)
+            if cong.hong:
+                in_log(f"CẦN NGƯỜI CAN THIỆP: {cong.hong}")
+                ma = dieu_phong.MA_CAN_NGUOI
+            elif cong.dung and ma != dieu_phong.MA_DON_HONG: ma = 143
+            if cong.phong_mo:
+                cong.bao_phong_mo()
+                ma = dieu_phong.MA_PHONG_MO
+            if mo_xe and not getattr(a, "khong_mo", False):
+                for f in mo:
+                    for x in (os.path.join(D, "mo_tran.py"), os.path.join(NAO, "mo_xe.py")):
+                        subprocess.call(["nice", "-n", "10", sys.executable, x, f])
         finally:
-            if canh: canh.dung()
             os.close(fd)
-            signal.signal(signal.SIGTERM, cu)
-        if cong.hong:
-            in_log(f"CẦN NGƯỜI CAN THIỆP: {cong.hong}")
-            ma = dieu_phong.MA_CAN_NGUOI
-        elif cong.dung and ma != dieu_phong.MA_DON_HONG: ma = 143
-        if cong.phong_mo:
-            cong.bao_phong_mo()
-            ma = dieu_phong.MA_PHONG_MO
-        for f in mo if mo_xe and not getattr(a, "khong_mo", False) else (): [subprocess.call(["nice", "-n", "10", sys.executable, x, f]) for x in (os.path.join(D, "mo_tran.py"), os.path.join(NAO, "mo_xe.py"))]      # mổ SAU cả lô: không tranh CPU lúc đang đánh
     return ma
 
 

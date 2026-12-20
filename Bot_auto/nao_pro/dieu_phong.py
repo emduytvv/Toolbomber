@@ -10,10 +10,16 @@ Trong lúc bộ ghi trận mở (giữ socket đọc duy nhất), cổng đọc 
     xac_minh(ph, cong) -> (đúng?, lời, mã phòng)              mình là chủ, đủ máy, Cực khó, Thuyền Chiến 15, phòng KHOÁ, không người lạ
     don(ph, cong, log, ma_phong) -> True nếu đã XÁC NHẬN bằng bộ nhớ: ở sảnh + không hộp thoại. Chỉ rời đúng phòng ma_phong. Đang trận thì chờ hết trận.
 """
-import os, sys, threading, time
+import json, os, sys, threading, time
+from pathlib import Path
 D = os.path.dirname(os.path.abspath(__file__))
 if D not in sys.path: sys.path.append(D)
 import an_toan
+
+MAU_DUYET = Path(D) / "mau"
+NGUONG_CAP = Path(D) / "nguong_cap_may.json"
+MAU_CHUP = Path(D).parent / "do_dac" / "ban_ghi" / "mau_cap"
+CAC_CAP = ("thuong", "de", "rat_de")
 
 MA_CAN_NGUOI, MA_MAT_PHONG, MA_DON_HONG, MA_BAN, MA_PHONG_MO = 7, 8, 9, 10, 11
 
@@ -32,6 +38,7 @@ class Cong:
         self.so_may = so_may; self.level = level; self.so_lan = 0; self.phong_lo = None      # phong_lo: mã phòng do CHÍNH lô này tạo (phong_khoa ghi)
 
         self.phong_mo = None  # mã cảnh báo, không cấp quyền rời
+        self.lay_mau_cap = False
         self.bang_tao = self.cho_tao = self.cho_xn = False
         self.bang_map = self.cho_dong_map = False
         self.hop_map = None
@@ -298,6 +305,7 @@ def gac_phim(p, cong):
             else:
                 cong.co()
                 if ma == 96:  # F5
+                    if cong.lay_mau_cap: raise Hong("chỉ lấy mẫu cấp máy, cấm F5")
                     # F5 có thể bị nuốt. Đọc lại ảnh sau chọn nhân vật và mỗi lần thử.
                     ok, ly = kiem_anh(cong.ph, cong)
                     x = cong.kiem("F5", (3, 4), gui=True)
@@ -459,6 +467,43 @@ def _giong(m, n):
     return float(cv2.matchTemplate(m, n, cv2.TM_CCOEFF_NORMED)[0, 0])
 
 
+def _doc_mau_cap():
+    """Đọc lại cả ba mẫu đã duyệt kể cả khi thử lại F5. Hong vẫn cho dọn có kiểm."""
+    import cv2
+    try:
+        ts = json.loads(NGUONG_CAP.read_text(encoding="utf-8"))
+        nguong, bien = ts["nguong_rat_de"], ts["bien"]
+        if not all(type(v) in (float, int) and 0 < v <= 1 for v in (nguong, bien)):
+            raise ValueError("ngưỡng và biên phải thuộc (0, 1]")
+    except (OSError, ValueError, KeyError, TypeError) as e:
+        raise Hong(f"không đọc được {NGUONG_CAP}: {e}") from e
+    mau = []
+    for cap in CAC_CAP:
+        f = MAU_DUYET / f"level_{cap}.png"
+        m = cv2.imread(str(f), cv2.IMREAD_COLOR) if f.is_file() else None
+        if m is None or m.shape != (20, 20, 3) or m.std(axis=(0, 1)).max() <= 10:
+            raise Hong(f"thiếu hoặc sai mẫu {f}. Chạy do_dac/do_dinh_luot.py <PID> --lay-mau-cap rồi duyệt và chép đủ 3 mẫu")
+        mau.append(m)
+    return mau, nguong, bien
+
+
+def _luu_cap(thu_muc, x, moc, loai, a):
+    import cv2
+    f = thu_muc / f"o_{x:03d}_{moc}_level_{CAC_CAP[moc]}_{loai}.png"
+    try:
+        if a is None or not cv2.imwrite(str(f), a): raise Hong(f"không lưu được {f}")
+    except cv2.error as e:
+        raise Hong(f"không lưu được {f}: {e}") from e
+
+
+def _bang_cap(cong):
+    ds = [(f"{x}_{CAC_CAP[i]}", m) for x, (_, anh) in cong.cap_may.items() for i, m in enumerate(anh)]
+    cong.log("Điểm giống nhau giữa các biểu tượng, tên cấp theo thứ tự bấm, cần duyệt chữ vàng")
+    cong.log(" "*13 + "".join(f"{ten:>13}" for ten, _ in ds))
+    for ten, m in ds:
+        cong.log(f"{ten:>13}" + "".join(f"{_giong(m, n):13.4f}" for _, n in ds))
+
+
 def _theo_cap_may(ph, cong):
     """BOTS.md: máy mới ở Thường, mỗi lần hạ một cấp. Chỉ theo hai lệnh có sẵn
     của PhongDo, lưu ba biểu tượng trong RAM của chính phòng này."""
@@ -468,6 +513,20 @@ def _theo_cap_may(ph, cong):
     bam_den, bam = t.bam_den, t.bam
     cap = cong.cap_may = {}
     xs = dp.SLOT_X[:cong.so_may]
+    if cong.lay_mau_cap:
+        thu_muc = MAU_CHUP / time.strftime("%Y%m%d_%H%M%S")
+        try: thu_muc.mkdir(parents=True, exist_ok=False)
+        except OSError as e: raise Hong(f"không tạo được thư mục lấy mẫu: {e}") from e
+        cong.log(f"Ảnh cấp máy lưu tại {thu_muc}")
+
+    def chup_sau_bam(x, y, o, moc):
+        # Tab 1200 tự dời sau 0,1 s. Để doc() dời qua cổng sau ảnh toàn cửa sổ.
+        bam(x, y, dep=False)
+        time.sleep(.1)
+        a = t.chup()
+        cong.co()
+        if getattr(a, "shape", ()) != (632, 800, 3): raise Hong(f"ô {o}: thiếu ảnh toàn cửa sổ")
+        _luu_cap(thu_muc, o, moc, "cua_so", a)
 
     def doc(x):
         if not t.co_di: raise Hong("không thể dời con trỏ game khỏi biểu tượng cấp máy")
@@ -481,6 +540,7 @@ def _theo_cap_may(ph, cong):
                 or not _giong(m, n) >= .97):
             raise Hong(f"ô {x}: không đọc được biểu tượng cấp máy ổn định")
         cong.co()
+        if cong.lay_mau_cap: _luu_cap(thu_muc, x, len(cap[x][1]) if x in cap else 0, "bieu_tuong", n)
         return n
 
     def them(xy, *args, **kw):
@@ -496,13 +556,17 @@ def _theo_cap_may(ph, cong):
         return a
 
     def ha(x, y, *args, **kw):
+        if (cong.lay_mau_cap and y == 318 and x in xs and cong.phong_lo
+                and not cong.bang_map and not cong.dang_choi and not cong.don):
+            return chup_sau_bam(x, y, x, 0)
         o = x - 32
         if (y != dp.LV_XUONG_Y or o not in xs or not cong.phong_lo or cong.bang_map
                 or cong.dang_choi or cong.don):
             return bam(x, y, *args, **kw)
         ma, anh = cap.get(o, (None, []))
         if ma != cong.phong_lo or len(anh) not in (1, 2): raise Hong(f"ô {o}: thiếu mốc cấp máy")
-        bam(x, y, *args, **kw)
+        if cong.lay_mau_cap: chup_sau_bam(x, y, o, len(anh))
+        else: bam(x, y, *args, **kw)
         moi = doc(o)
         if not all(_giong(cu, moi) < .90 for cu in anh):
             raise Hong(f"ô {o}: chưa xác minh được lần hạ cấp thứ {len(anh)}")
@@ -524,6 +588,7 @@ def xac_minh(ph, cong, ma_phong=None):
     ok, ly = kiem_anh(ph, cong)
     if not ok: return False, ly, ma
     cap = {"rat_de": "Rất dễ", "cuc_kho": "Cực khó"}.get(cong.level, "chưa kiểm cấp")
+    if cong.lay_mau_cap: cap = "đã hạ hai lần, chờ duyệt mẫu"
     return True, f"phòng {ma} khoá, mình + {len(may)} máy, {cap}, {ph.d.ten_map}", ma
 
 
@@ -546,8 +611,11 @@ def kiem_anh(ph, cong):
     elif cong.level == "rat_de":
         if not cong.phong_lo or len(xs) != cong.so_may or not xs:
             return False, "thiếu phòng hoặc ô máy để xác minh Rất dễ"
+        cap_may = getattr(cong, "cap_may", {})
+        if not cap_may: return False, "thiếu bằng chứng hạ cấp máy"
+        if not cong.lay_mau_cap: mau, nguong, bien = _doc_mau_cap()
         for x in xs:
-            ma, anh = getattr(cong, "cap_may", {}).get(x, (None, []))
+            ma, anh = cap_may.get(x, (None, []))
             if ma != cong.phong_lo or len(anh) != 3:
                 return False, f"ô {x}: thiếu bằng chứng hạ từ Thường xuống Rất dễ"
             m = _bieu_tuong(a, x)
@@ -555,6 +623,11 @@ def kiem_anh(ph, cong):
                     or not dp.diem_ck(a, x) < (dp.NGUONG_CK if t.lon else ph.d.CK)
                     or not dp.diem_level(a, x) < dp.NGUONG_SK):
                 return False, f"ô {x}: ảnh không xác minh được cấp Rất dễ"
+            if not cong.lay_mau_cap:
+                thuong, de, rat_de = (_giong(m, n) for n in mau)
+                if not (rat_de >= nguong and rat_de - max(thuong, de) >= bien):
+                    return False, (f"ô {x}: Thường {thuong:.4f}, Dễ {de:.4f}, Rất dễ {rat_de:.4f}, "
+                                   f"cần Rất dễ ≥ {nguong} và hơn cả hai cấp ≥ {bien}")
     dung_map = ph.d.trong_phong_map if t.lon else ph.d.phong_dung
     if not dung_map(a):
         anh = t.luu("xac_minh_map")
@@ -573,6 +646,7 @@ def dung_phong(ph, cong, log, so_may=4, level="cuc_kho"):
     ok, ly, ma = xac_minh(ph, cong, cong.phong_lo)
     if not ok: cong._khoa(f"phòng vừa dựng không đạt: {ly}")
     cong.co()
+    if cong.lay_mau_cap: _bang_cap(cong)
     log(f"PHÒNG CỦA LÔ: {ly}"); return ma
 
 

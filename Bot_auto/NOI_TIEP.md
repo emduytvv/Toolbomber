@@ -4,8 +4,9 @@ Người dùng dặn 04:50: "note quá trình vào folder để tôi compact". F
 
 ## 0a. CẬP NHẬT 05:05 ngày 21/12 (đọc trước mục 0)
 - Phiên Codex sửa công cụ đo XONG 04:53 (mã 0). Claude chính chạy lại: `--tu-thu` 3.805 sai 0; `--kho` đủ 3 đợt (41 + 22 + 44 lượt); `kiem_ha_tang.py` 74/74; `kiem_pro.py --ban-tay` 91/91; `--xem` đọc được. **Đã commit `d393f9b`** (cây làm việc hết phần dở của mình). Báo cáo sửa: `tai_lieu/phan_tich/20261221_sua_cong_cu_do.md`.
-- **ĐANG CHẠY:** phiên Codex SOI `01a29274-…` kiểm lại ngắn bản sửa (đề bài `tai_lieu/de_bai/codex_soi_cong_cu_do_2.txt`, log `do_dac/ban_ghi/codex_log/soi_cong_cu_do_2.log`, xong có `HET ma`, báo cáo `tai_lieu/phan_tich/20261221_soi_cong_cu_do_2.md`).
-- Kế: soi nói ĐƯỢC → `truoc_tran.py` → 1 trận thử đợt 1 → đọc log → hết đợt 1 → đợt 2 → đợt 3 (mục 1 việc 3). Soi nói CHƯA → giao phiên Codex sửa `01a292e2-…` sửa tiếp (resume).
+- Phiên Codex SOI kiểm lại (05:03, `tai_lieu/phan_tich/20261221_soi_cong_cu_do_2.md`): nhả phím + trả quyền ĐẠT, chốt trước khi đặt ĐẠT, đường đánh lô ĐẠT; **vẫn CHƯA CHẠY THẬT** vì cách nhận cấp "Rất dễ" (gián tiếp, ba ảnh khác nhau) có thể nhận nhầm máy "Dễ" khi một lần hạ bị nuốt + ảnh lệch 1 px.
+- **ĐANG CHẠY (từ 05:06):** phiên Codex SỬA `01a292e2-…` vòng 2, 4 việc (đề bài `tai_lieu/de_bai/codex_sua_cong_cu_do_2.txt`, log `do_dac/ban_ghi/codex_log/sua_cong_cu_do_2.log`, xong có `HET ma`, báo cáo `tai_lieu/phan_tich/20261221_sua_cong_cu_do_2.md`): (1) chế độ LẤY MẪU cấp máy (dựng phòng khoá 2 máy, hạ 2 lần, lưu ảnh có chữ vàng tên cấp + biểu tượng, KHÔNG F5, rời phòng) và xác minh Rất dễ bằng 3 mẫu đã duyệt `level_thuong / level_de / level_rat_de`; (2) kiểu `noi` theo dõi lối rút tới khi ra khỏi tia; (3) bỏ 3 đối chứng chắc dính ở đợt 2, kế hoạch tay có `dkl` / `noi` < 0,20 đòi `--bo-bac`; (4) `choi_that` giữ khoá "đang đánh" tới hết mổ.
+- Kế: Codex sửa xong → Claude chính chạy lại 4 bộ thử → commit → **chạy LẤY MẪU thật 1 lần** (kiểm máy trước), tự xem ảnh có chữ vàng "Rất dễ", chép 3 file mẫu, chỉnh ngưỡng theo bảng điểm thật, commit → Codex soi kiểm ngắn (vòng 3, vòng cuối; còn lỗi nhỏ thì Claude chính quyết theo hướng an toàn) → 1 trận thử đợt 1 → đọc log → đợt 1 → 2 → 3.
 
 ## 0. Trạng thái lúc 04:50 ngày 21/12 (cũ hơn mục 0a)
 - **Đang ở BƯỚC 2 (nửa ô), gói A (đo số còn thiếu).** Bước 0 và bước 1 đã khép.

@@ -252,15 +252,18 @@ trận đầu mạng không sạch (`cham/sach_mang.py`) thì dừng (mã 6, `--
 Đề bài: [../thiet_ke/de_bai_buoc2_goi_a.md](../thiet_ke/de_bai_buoc2_goi_a.md). Code: `do_dac/do_dinh_luot.py` (kiểu mới `hang cot nemn nemd dk dkl datl noi`, nghĩa từng kiểu ở đầu file), kế hoạch 3 đợt
 `do_dac/ke_hoach_do_nua_o.json` (sửa được, không cần sửa code), đọc kết quả `do_dac/doc_do_luot.py`. Từ `Bot_auto/`, `PY` = `~/SacNuocAutoClick/.venv/bin/python`:
 - Thử không bấm: `PY do_dac/do_dinh_luot.py --kho [--dot N]` (in kế hoạch, điều kiện, phím + giờ; không nối game, không nạp não). Tự thử: `PY do_dac/do_dinh_luot.py --tu-thu` (game giả + 3 bản ghi `_luot` 19/12; phải ra `SAI 0`).
+- Lấy mẫu một lần trước khi đo Rất dễ. Dùng HLM36 ở sảnh Tự do – Kênh 6. Chạy `~/SacNuocAutoClick/.venv/bin/python do_dac/do_dinh_luot.py <PID> --lay-mau-cap`. Công cụ dựng phòng khoá hai máy, chụp sáu cặp ảnh, in bảng điểm rồi dọn về sảnh. Không F5.
+- Mở `do_dac/ban_ghi/mau_cap/<ngày_giờ>/`. Đọc chữ vàng trong từng ảnh `*_cua_so.png` để duyệt ảnh `*_bieu_tuong.png` cùng tên của cả hai ô. Tên mốc chỉ là cấp dự kiến. Nếu chữ không rõ hoặc sai cấp, chưa dùng ảnh đó.
+- Chép ba biểu tượng 20×20 đã duyệt vào `nao_pro/mau/`, đổi tên thành `level_thuong.png`, `level_de.png`, `level_rat_de.png`. Xem bảng điểm rồi kiểm ngưỡng và biên trong `nao_pro/nguong_cap_may.json`. Thiếu mẫu thì dừng và dọn.
 - Chạy thật (HLM36 ở sảnh Tự do – Kênh 6, đi qua `vong_pro.choi_that` → cổng an toàn như đánh lô; phòng khoá, 2 máy Rất dễ; trước đó `PY nao_pro/truoc_tran.py`):
   - Đợt 1 (N1, N2, N3, bom thường): `python3 do_dac/chay_roi.py do_dac/ban_ghi/do_nua_o_1.log PY -u do_dac/do_dinh_luot.py <PID> 2 2 --dot 1`
-  - Đợt 2 (N6 Phi tiêu): `... do_nua_o_2.log PY -u do_dac/do_dinh_luot.py <PID> 5 2 --dot 2` · Đợt 3 (N7 + N8): `... do_nua_o_3.log PY -u do_dac/do_dinh_luot.py <PID> 4 2 --dot 3`
+  - Đợt 2 (N6 Phi tiêu) dùng `... do_nua_o_2.log PY -u do_dac/do_dinh_luot.py <PID> 4 2 --dot 2`. Đợt 3 (N7 + N8) dùng `... do_nua_o_3.log PY -u do_dac/do_dinh_luot.py <PID> 4 2 --dot 3`.
   - Chạy tiếp phần dở: thêm `--da "do_dac/ban_ghi/20261221_*_luot.jsonl.gz"` (bỏ các lượt đã xong trong những bản ghi đó; hết món thì thứ tự làm khác thứ tự kế hoạch nên đừng dùng `--tu K`); lặp cả đợt: `--lap L`.
-    Dừng êm: SIGTERM. Kế hoạch tay như cũ: `<PID> 1 2 "nemn:12,hang:8"`.
+    Dừng êm bằng SIGTERM. Kế hoạch tay như `<PID> 1 2 "nemn:12,hang:8"`. Nếu có `dkl` hoặc `noi` dưới 0,20 s thì chỉ chạy khi thêm `--bo-bac` để xác nhận bỏ kiểm bậc. Cờ này không bỏ điều kiện của `--dot`.
 - Đọc: `PY do_dac/doc_do_luot.py do_dac/ban_ghi/<giờ>_luot.jsonl.gz ... [--chi-tiet]` → mỗi phép 1 bảng theo mức + 1 dòng KẾT LUẬN.
-- **Mỗi trận chỉ mang 3 Phi tiêu, 3 Bóng điều khiển, 3 Đinh, 2 Khiên tự động**, và 2 món đầu phải nằm ở ô 1–8 (công cụ bấm phím số, không mở bảng V). Nên: N6 = 3 cú ném / trận (14 mức = 5 trận; mỗi mức 3 lượt = 14 trận);
+- **Mỗi trận chỉ mang 3 Phi tiêu, 3 Bóng điều khiển, 3 Đinh, 2 Khiên tự động**, và 2 món đầu phải nằm ở ô 1–8 (công cụ bấm phím số, không mở bảng V). N6 có 11 cú ném, cần ít nhất 4 trận. Lặp 3 lượt mỗi mức cần ít nhất 11 trận.
   N7 = 3 quả / trận (30 lần `dk` = 10 trận); `hang cot noi dat datl` không tốn món (ước 8–15 lượt / trận loại chờ bom 3 s, ~20 lượt / trận loại `dat`: trận 155115 làm 22). Hết món thì lượt cần món tự lùi, lượt khác làm trước.
-- Lượt ĐỐI CHỨNG (đứng trong tia, công thức báo chắc dính: `hang:0`, `cot:10`, `nemn:0`, `nemd:0`, `nemd:10`, và kiểu cũ `bang:D`, `dai:D`) tốn 1 Khiên tự động mỗi lượt; hết 2 khiên là công cụ nghỉ tới hết trận. Đã để cuối mỗi đợt.
+- Đã bỏ các lượt đối chứng chắc dính khỏi đợt 1 và 2. Khi đo `noi`, nếu lối rút bị chặn sau Space thứ hai, công cụ đổi lối còn kịp hoặc nhả ngay cho não né.
 - **Chỗ kiểu cũ không đúng tên phép đo:** `bang` (bom dưới chân) và `dai` đều có tia ở CẢ HAI ô mình vắt nên chắc dính; "tia ngang chỉ ở hàng mình" (N2) và "tia dọc chỉ ở một cột" (N1) đo bằng `hang` / `cot` (bom cách 3 ô, tự nổ).
 - Chốt chặn: chỉ mở lượt khi còn Khiên tự động, đủ ô trống, không bom / tia / máy trong vùng, não không gấp; giữa lượt có gì lạ thì bỏ, nhả phím, trả quyền (`do_luot_bo`); lượt kiểu mới quá 9 s thì bỏ; ném 1 s chưa nổ = ghi hụt rồi trả quyền;
   Bóng điều khiển còn nằm lại (bỏ dở / rơi sai ô) thì công cụ tự Space cho nổ khi mình đã cách hàng và cột của nó ≥ 60 px (`do_luot_don_dk`). Không bao giờ bấm khiên tay, Kim, Lò xo.

@@ -127,6 +127,14 @@ class Thu(unittest.TestCase):
     def do_gia(self, tinh_huong):
         import vong_pro as v
         thu = []
+        mo_xe = tinh_huong in ("mổ", "lỗi mổ")
+        lay = tinh_huong == "lấy mẫu"
+        dung_goc, don_goc = p.dung_phong, p.don
+        def mo(cmd):
+            thu.append(Path(cmd[-2]).name)
+            if tinh_huong == "lỗi mổ": raise OSError("mổ giả")
+        def dong(fd):
+            if mo_xe: thu.append("nhả khoá")
         def canh(pid, cong):
             self.assertEqual(pid, PID)
             self.assertIs(cong, self.cong)
@@ -134,6 +142,9 @@ class Thu(unittest.TestCase):
             return NS(dung=lambda: thu.append("tắt"))
         def dung(ph, cong, *args):
             thu.append("dựng")
+            if tinh_huong in ("lấy mẫu", "thiếu mẫu"):
+                self.do_cap(cho_dung=True)
+                return dung_goc(ph, cong, *args)
             if tinh_huong == "mở":
                 cong.phong_mo = "R123"
                 cong._khoa("không chắc chủ")
@@ -151,9 +162,11 @@ class Thu(unittest.TestCase):
                 try: lop().xu_ly()
                 finally:
                     if 49 in giu: thu.append("Space lên")
-            return 0, {}
+            return 0, {"file": "gia.gz"} if mo_xe else {}
         def don(*args, **kw):
             thu.append("dọn")
+            if tinh_huong in ("lấy mẫu", "thiếu mẫu"):
+                return don_goc(*args, **kw)
             if tinh_huong == "TERM": term[0]()
             thu.append("xong")
             return True
@@ -162,14 +175,23 @@ class Thu(unittest.TestCase):
         with ExitStack() as st:
             for obj, ten, gia in (
                     (a,"kiem_nick_kenh",Mock(return_value=(True,""))), (a,"giu_khoa_lo",lambda: -3),
-                    (v,"os",NS(close=Mock())), (v,"in_log",self.cong.log),
+                    (v,"os",NS(close=dong, path=os.path)), (v,"in_log",self.cong.log),
+                    (v,"subprocess",NS(call=mo)),
                     (v,"signal",NS(SIGTERM=15,signal=lambda sig, ham: term.append(ham))),
                     (p,"Cong",Mock(return_value=self.cong)), (p,"CanhNguoi",canh),
                     (p,"dung_phong",dung), (p,"don",don), (h,"khoa",Mock()),
                     (c,"chuan_bi",lambda vp,choi,pid,cong,lop:(self.ph,lop)), (c,"mot",tran)):
                 st.enter_context(patch.object(obj, ten, gia))
-            ma = v.choi_that(NS(choi=PID,so=1), lop=object, so_may=2, level="rat_de", mo_xe=False)
+            self.thu_do = thu
+            ma = v.choi_that(NS(choi=PID,so=1,lay_mau_cap=lay), lop=object, so_may=2, level="rat_de", mo_xe=mo_xe)
         return ma, thu
+
+    def test_do_khoa_mo_xe(self):
+        """Tắt canh sau dọn nhưng giữ khoá đến hết cả hai lệnh mổ"""
+        self.assertEqual(self.do_gia("mổ"), (0, ["canh","dựng","đánh","dọn","xong","tắt",
+                                                 "mo_tran.py","mo_xe.py","nhả khoá"]))
+        with self.assertRaisesRegex(OSError, "mổ giả"): self.do_gia("lỗi mổ")
+        self.assertEqual(self.thu_do[-2:], ["mo_tran.py","nhả khoá"])
 
     def test_do_term(self):
         """Đo, TERM khi vừa gửi xuống phải nhả trước dọn, TERM lần hai không cắt dọn"""
@@ -210,7 +232,7 @@ class Thu(unittest.TestCase):
         self.phong_do_gia()
         self.assertFalse(p.xac_minh(self.ph, self.cong, "R123")[0])
 
-    def do_cap(self, nuot=False):
+    def do_cap(self, nuot=False, lech=False, cho_dung=False):
         self.phong_do_gia()
         t, cong = self.ph.t, self.cong
         dp = sys.modules["dieu_khien"].dung_phong
@@ -221,11 +243,33 @@ class Thu(unittest.TestCase):
         dp.co_may = lambda a,x: x in cap
         # Ba hoa văn độc lập, chỉ để kiểm bằng chứng chuyển cấp trong RAM.
         mau = np.random.default_rng(61).integers(0, 256, (3,20,20,3), dtype=np.uint8)
+        thu_muc = tempfile.TemporaryDirectory(dir="/private/tmp")
+        self.addCleanup(thu_muc.cleanup)
+        self.mau_gia = Path(thu_muc.name)
+        for ten, a in zip(p.CAC_CAP, mau):
+            if not cho_dung or (not cong.lay_mau_cap and ten != "de"):
+                self.assertTrue(cv2.imwrite(str(self.mau_gia / f"level_{ten}.png"), a))
+        for ten, gia in (( "MAU_DUYET", self.mau_gia), ("MAU_CHUP", self.mau_gia / "chup")):
+            va = patch.object(p, ten, gia)
+            va.start()
+            self.addCleanup(va.stop)
+        con_tro = []
         def chup():
+            if self.x["man"] == 2: return 0
             a = np.zeros((632,800,3), dtype=np.uint8)
-            for x,i in cap.items(): a[328:348,x+18:x+38] = mau[i]
+            if con_tro: a[0,0] = 255
+            for x,i in cap.items():
+                if lech and x == 181 and i == 1: m = np.roll(mau[1], 1, axis=1)
+                elif lech and x == 181 and i == 2: m = mau[1]
+                else: m = mau[i]
+                a[328:348,x+18:x+38] = m
             return a
         def bam(x,y,dep):
+            if (x,y) == CP.VE:
+                self.gui.append(CP.VE)
+                self.x.update(man=2,phong=None)
+                return
+            con_tro.append((x,y))
             if y == 318: cap[x] = 0
             if y == 349 and not nuot: cap[x-32] += 1
         def bam_den(xy, dk):
@@ -233,12 +277,61 @@ class Thu(unittest.TestCase):
             return chup() if dk(chup()) else None
         t.chup, t.bam, t.bam_den, t.co_di = chup, bam, bam_den, True
         sys.modules["dieu_khien"].nhan_vat.CHO_800 = (790,40)
-        with patch.object(CP, "chuot", NS(di=Mock()), create=True):
-            p.gan(self.ph, cong)
+        def dung(*args, **kw):
+            self.phong_do_gia()
             for x in dp.SLOT_X:
                 t.bam_den((x,318), lambda a: dp.co_may(a,x))
                 for _ in range(2): t.bam(x+32,349)
+            return True
+        for va in (patch.object(CP, "chuot", NS(di=lambda *a,**k:con_tro.clear()), create=True),
+                   patch.object(CP, "co_ban_do", lambda a:False)):
+            va.start()
+            self.addCleanup(va.stop)
+        self.ph.dung = dung
+        p.gan(self.ph, cong)
+        if cho_dung:
+            self.x.update(man=2,phong=None)
+            cong.phong_lo = None
+        else: dung()
         return cap
+
+    def test_do_lech_mot_px(self):
+        """Ô 181 nuốt lần hạ hai, ảnh Dễ mốc giữa lệch 1 px vẫn phải chặn"""
+        self.do_cap(lech=True)
+        self.assertGreater(p._giong(self.cong.cap_may[181][1][2], self.cong.cap_may[75][1][1]), .99)
+        ok, ly, _ = p.xac_minh(self.ph, self.cong, "R123")
+        self.assertFalse(ok)
+        self.assertIn("ô 181", ly)
+        with self.assertRaises(p.CanNguoi): p.gac_phim(PhimGia(self.phim), self.cong).bam(96)
+        self.assertEqual(self.phim, [])
+
+    def test_do_mau_thieu_don(self):
+        """Thiếu riêng mẫu Dễ thì báo lấy mẫu và dọn về sảnh"""
+        self.assertEqual(self.do_gia("thiếu mẫu"), (1, ["canh","dựng","dọn","tắt"]))
+        self.assertIn("--lay-mau-cap", str(self.cong.log.call_args_list))
+        self.assertEqual((self.gui,self.x["man"],self.phim), ([CP.VE],2,[]))
+
+    def test_do_lay_mau(self):
+        """Lấy sáu cặp ảnh, kiểm thứ tự con trỏ, không vào trận, dọn về sảnh"""
+        self.assertEqual(self.do_gia("lấy mẫu"), (0, ["canh","dựng","dọn","tắt"]))
+        self.assertEqual((self.gui,self.x["man"],self.phim), ([CP.VE],2,[]))
+        files = list((self.mau_gia / "chup").glob("*/*.png"))
+        self.assertEqual(len(files), 12)
+        for f in files:
+            a = cv2.imread(str(f))
+            if "cua_so" in f.name:
+                self.assertEqual(a.shape, (632,800,3))
+                self.assertEqual(a[0,0,0], 255)
+            else: self.assertEqual(a.shape, (20,20,3))
+        self.assertIn("181_rat_de", str(self.cong.log.call_args_list))
+        with self.assertRaisesRegex(p.Hong, "cấm F5"): p.gac_phim(PhimGia(self.phim), self.cong).bam(96)
+        self.assertFalse(self.phim)
+
+    def test_do_thieu_bien(self):
+        """Đúng mẫu Rất dễ nhưng trùng cả Dễ thì chặn"""
+        self.do_cap()
+        (self.mau_gia / "level_de.png").write_bytes((self.mau_gia / "level_rat_de.png").read_bytes())
+        self.assertFalse(p.kiem_anh(self.ph, self.cong)[0])
 
     def test_do_cap(self):
         """Đo, đủ hai lần hạ mỗi máy, ghi đúng Rất dễ, đổi cấp trước F5 phải chặn"""
@@ -249,6 +342,11 @@ class Thu(unittest.TestCase):
         self.assertNotIn("Cực khó", ly)
         phim = p.gac_phim(PhimGia(self.phim), self.cong)
         phim.bam(96)
+        f = self.mau_gia / "level_thuong.png"
+        cu = f.read_bytes()
+        f.unlink()
+        with self.assertRaisesRegex(p.Hong, "--lay-mau-cap"): phim.bam(96)
+        f.write_bytes(cu)
         cap[181] = 1
         with self.assertRaises(p.CanNguoi): phim.bam(96)
         self.assertEqual(self.phim, [(96,True),(96,False)])
