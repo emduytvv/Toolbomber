@@ -1,0 +1,12 @@
+Bạn là PHIÊN CODEX SOI hạ tầng (báo cáo gần nhất: Bot_auto/tai_lieu/phan_tich/20261220_soi_ha_tang_3.md, kết luận tool đánh lô CHƯA, 5 lỗ ở mục 3 + 1 mục P1 ở mục 4). Một phiên Codex khác đã sửa "hạ tầng vòng 4" theo đúng danh sách đó. Việc lần này: KIỂM NGẮN (mục tiêu ~15 phút, đừng soi lại những phần đã ĐẠT ở lần trước). Viết tiếng Việt có dấu, câu ngắn. Đường dẫn tính từ ~/BomberTool/Bot_auto.
+
+BẢN SỬA: commit 0bb6fc5 so với fbbc6f8, chỉ phần hạ tầng: `git diff fbbc6f8 0bb6fc5 -- nao_pro/an_toan.py nao_pro/dieu_phong.py nao_pro/choi_lo.py nao_pro/danh_lo.py nao_pro/phong_lo.py nao_pro/kiem_ha_tang.py cham`. Báo cáo người sửa: tai_lieu/phan_tich/20261221_sua_ha_tang_4.md (kiem_ha_tang 63/63, kiem_bang_diem 147/147). Đề bài họ nhận: tai_lieu/de_bai/codex_sua_ha_tang_4.txt. Các file não (nao_pro/nao_pro.py, mon_danh.py, kiem_pro.py, thong_so_pro.json) đang được phiên khác sửa dở trong cây làm việc: KHÔNG thuộc phạm vi.
+
+CÂU HỎI
+1. Bảy mục của đề bài vòng 4 (rời khi bảng bản đồ mở; báo phòng có thể mở, mã 11; kiểu bool của chủ + đủ 5 người + Space khi máy vắng; hạn đọc cây bộ nhớ; bản ghi mất đoạn; cảnh báo bảng V; dấu bắt buộc mới GIỮ / BỎ): từng mục ĐẠT / CHƯA, chỉ tới dòng code. Tự thử lại đúng các ca giả của bạn ở mục 3 báo cáo trước (bảng mở + TERM; locked = false + người lạ; host = False, id = 0; nút cây tự trỏ; ba mẫu mạng rồi xong ở 180 s).
+2. Bản sửa vòng 4 có thêm điểm DỪNG OAN nào trên đường chạy bình thường không (đặc biệt: chốt "đủ 5 người trước F5", chốt Space khi một máy đã bị loại, hạn đọc 3 giây / 2.048 vùng, khoảng trống mẫu ≥ 1 giây = THIẾU DỮ LIỆU). Đối chiếu với lo8.log, lo9.log và 12 bản ghi của hai lô.
+3. Có lỗ MỚI nào làm tool bấm sai chỗ, để lại phòng mở mà không báo, hoặc treo không.
+4. Kết luận một dòng: tool đánh lô ĐƯỢC DÙNG cho lô kế (người điều phối sẽ chạy theo thứ tự: thử khô → dựng phòng rồi rời → lô 6 trận, có đọc log sau từng nấc) / CHƯA (ghi đúng việc phải sửa, tối đa 3 mục).
+
+LUẬT: CHỈ ĐỌC. Không sửa .py / .json / .sh, không commit. Không chạy tool đụng game (vong_pro.py --choi, danh_lo.py kể cả --thu-kho, phong_lo.py, truoc_tran.py, choi_lo.py), không gửi phím / chuột, không mở socket /tmp/sacnuoc_*, không đọc ../treo/tai_khoan.json, không đụng san_boss/ và các nick cày vàng. Lệnh nặng chạy từng cái một qua do_dac/nang.sh (đứng chờ quá 2 phút = đang có trận thật: đợi). Script tạm để thư mục con mới dưới /private/tmp, chạy python -I.
+CHỈ GHI ĐÚNG 1 FILE: tai_lieu/phan_tich/20261221_soi_ha_tang_4.md (tối đa ~40 dòng). Dòng cuối file: <!-- DU -->
