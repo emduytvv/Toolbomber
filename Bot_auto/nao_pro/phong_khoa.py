@@ -56,19 +56,20 @@ def muc_o_nhap(a):
 def khoa(ph, log, cong):
     """tạo phòng có mật khẩu. Mọi cú bấm / phím qua CỔNG (dieu_phong.Cong: đúng nick + kênh + màn, ngay trước từng lần gửi).
     Ô mật khẩu phải ĐÃ TÍCH (ảnh) và ô nhập phải đã đổi sau khi gõ (ảnh) TRƯỚC khi bấm XÁC NHẬN; không chắc thì HUỶ bảng.
-    Tạo xong mà bộ nhớ không báo locked = true: RỜI NGAY (bấm ← một lần), trả False; nơi gọi (dieu_phong.don) xác nhận đã về sảnh."""
+    Chỉ nhận phòng có mã, đúng người. Nếu mở thì trả False để nơi gọi dọn đúng mã."""
     from phong_do import dung_phong, phong
     from phim import Phim
     import dieu_phong
     d = ph.d; t = ph.t; SO = dict(zip("1234567890", (18, 19, 20, 21, 23, 22, 26, 28, 25, 29)))
 
     def huy(ly):
-        log(f"{ly} (ảnh {t.luu('tao_phong_huy')}): HUỶ bảng tạo phòng"); cong.kiem("huỷ bảng tạo phòng", (2,)); t.bam(*phong.HUY_TAO); time.sleep(0.8); return False
+        log(f"{ly} (ảnh {t.luu('tao_phong_huy')}): HUỶ bảng tạo phòng"); t.bam(*phong.HUY_TAO); cong.bang_tao = False; time.sleep(0.8); return False
 
     def tao():
-        x = cong.kiem("bấm TẠO PHÒNG", (2,))
-        if x["hop"] != 0: log(f"KHÔNG tạo phòng: đang mở {an_toan.TEN_HOP.get(x['hop'], x['hop'])}"); return False
-        if t.bam_den(phong.TAO_PHONG, phong.co_tao_phong, ten="TẠO PHÒNG") is None: log(f"bấm TẠO PHÒNG không thấy bảng (ảnh {t.luu('khong_bang_tao')})"); return False
+        t.bam(*phong.TAO_PHONG)
+        cong.doi_tao()
+        if t.cho(phong.co_tao_phong, 3) is None:
+            cong._khoa("không thấy bảng tạo phòng trên ảnh")
         for _ in range(4):
             a = t.chup()
             if a is not None and dung_phong.the_dau_truong(a): break
@@ -78,7 +79,7 @@ def khoa(ph, log, cong):
         if a0 is None or a1 is None: return huy("không chụp được ô mật khẩu")
         m0, m1 = muc(a0, O_TICH), muc(a1, O_TICH); log(f"ô mật khẩu: mực trước {m0:.3f} sau {m1:.3f} (cần tăng >= {NGUONG_TICH})")
         if m1 - m0 < NGUONG_TICH: return huy("ô mật khẩu KHÔNG thấy được tích")
-        t.bam(*O_NHAP); time.sleep(0.35); b0 = t.chup(); p = dieu_phong._PhimGac(Phim(t.pid), cong, man=(2,))
+        t.bam(*O_NHAP); time.sleep(0.35); b0 = t.chup(); p = dieu_phong.gac_phim(Phim(t.pid), cong)
         try:
             for c in "".join(random.choice("123456789") for _ in range(4)): p.bam(SO[c], 0.1); time.sleep(0.14)
         finally: p.dong()
@@ -89,12 +90,13 @@ def khoa(ph, log, cong):
         if k1 - k0 < NGUONG_SO: return huy("ô nhập mật khẩu không đủ dấu * sau khi gõ số")
         a2 = t.chup()
         if a2 is None or muc(a2, O_TICH) - m0 < NGUONG_TICH: return huy("ô mật khẩu mất dấu tích trước XÁC NHẬN")
-        if t.bam_den(phong.XN_TAO, lambda a: not phong.co_tao_phong(a), ten="XÁC NHẬN") is None or t.cho(lambda a: t.trong_phong(), 6) is None:
-            log(f"tạo phòng hỏng sau XÁC NHẬN (ảnh {t.luu('tao_phong_hong')}): nơi gọi dọn"); return False
-        time.sleep(0.6); x = doc_phong(t.pid); cong.phong_lo = x and x.get("ma")      # phòng DO LÔ NÀY tạo: dọn chỉ được rời phòng này
-        if not x or not x["khoa"]:
-            log(f"PHÒNG MỞ: bộ nhớ báo locked = {x and x['khoa']} (ảnh {t.luu('phong_khong_khoa')}): RỜI NGAY")
-            cong.kiem("rời phòng mở", (3,)); t.bam(*phong.VE); time.sleep(1.5); return False
+        t.bam(*phong.XN_TAO)
+        if not cong.doi_tao():
+            log("phòng mở, dừng dựng và dọn theo mã vừa nhận")
+            return False
+        if t.cho(lambda a: t.trong_phong(), 6) is None: return False
+        time.sleep(.6)
+        cong.phong(cong.kiem("sau khi tạo", (3,)))
         log("đã tạo phòng Đấu trường CÓ KHOÁ (bộ nhớ: locked = true)"); return True
     d.tao_dau_truong = tao; return ph
 

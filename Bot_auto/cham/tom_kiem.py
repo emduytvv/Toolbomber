@@ -14,11 +14,12 @@ def doc(ten):
 
 
 def xong(s):
-    m = re.search(r"MA (\d+) GIAY (\d+)", s or ""); return (int(m.group(1)), int(m.group(2))) if m else (None, None)
+    ds = re.findall(r"^MA (\d+) GIAY (\d+)$", s or "", re.M)
+    return tuple(map(int, ds[0])) if len(ds) == 1 else (None, None)
 
 
 def thieu(ly):
-    global ma; ma = max(ma, 2); return f"THIẾU: {ly}"
+    global ma; ma = max(ma, 2); return f"KHÔNG · thiếu hoặc lỗi: {ly}"
 
 
 # 1. bàn tay
@@ -33,10 +34,17 @@ else:
 # 2. diễn tập 40 lượt
 T = [0, 0, 0]; gi = 0; co = Counter(); loi = []
 for f in sorted(glob.glob(os.path.join(K, "dien_tap_*.txt"))):
-    s = open(f, encoding="utf-8", errors="replace").read(); m, g = xong(s); gi = max(gi, g or 0); z = re.search(r"XONG (\d+) (\d+) dinh (\d+) het duong (\d+) vang (\d+)", s)
+    s = doc(os.path.basename(f)[:-4]) or ""
+    m, g = xong(s)
+    gi = max(gi, g or 0)
+    ds = list(re.finditer(r"^XONG (\d+) (\d+) dinh (\d+) het duong (\d+) vang (\d+)$", s, re.M))
+    z = ds[0] if len(ds) == 1 else None
     if m != 0 or not z: loi.append(f"{os.path.basename(f)} mã {m}{'' if z else ', không có dòng XONG'}"); continue
+    if not 1000 <= int(z[1]) < int(z[2]) <= 1040:
+        loi.append(f"{os.path.basename(f)} sai khoảng hạt")
+        continue
     co.update(range(int(z.group(1)), int(z.group(2)))); T = [a + int(b) for a, b in zip(T, z.groups()[2:])]
-du = set(co) == HAT and all(v == 1 for v in co.values())
+du = not loi and set(co) == HAT and all(v == 1 for v in co.values())
 dong = f"diễn tập: {len(co)}/{len(HAT)} lượt chạy xong: dính {T[0]}, hết đường {T[1]}, văng {T[2]} (lâu nhất {gi // 60} phút). Chỉ bắt lỗi tự gây (máy không thả bom)."
 if not du: dong += " " + thieu(f"hạt thiếu {sorted(HAT - set(co))[:10]}, lặp {[k for k, v in co.items() if v > 1][:10]}, lạ {sorted(set(co) - HAT)[:5]}" + (f"; {loi}" if loi else ""))
 ra.append(dong); ma = max(ma, 1 if any(T) else 0)
@@ -62,7 +70,9 @@ if s is None or m is None: ra.append("kiem_canh: " + thieu("không chạy xong")
 else:
     dat = len(re.findall(r"^ĐẠT", s, re.M)); sai = [l[:150] for l in s.splitlines() if l.startswith("SAI")]
     dong = f"kiem_canh (2 ca review lô 4): {dat} ĐẠT, {len(sai)} SAI" + "".join(f"\n    {x}" for x in sai)
-    if (m != 0 and not sai) or dat + len(sai) == 0: dong += " " + thieu(f"mã {m}, {dat + len(sai)} ca")
+    ca = re.findall(r"^(?:ĐẠT|SAI)\s+([AB])\b", s, re.M)
+    if (m != 0 and not sai) or sorted(ca) != ["A", "B"] or dat + len(sai) != 2:
+        dong += " " + thieu(f"mã {m}, cần A và B đúng một lần, thấy {ca}")
     ra.append(dong); ma = max(ma, 1 if sai else 0)
 # 6. 30 giây đầu
 s = doc("dau_tran"); m, _ = xong(s); z = re.search(r"dính (\d+) .*?hết đường (\d+)", s or "")

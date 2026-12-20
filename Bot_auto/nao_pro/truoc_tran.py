@@ -5,7 +5,7 @@ In từng dòng `ĐẠT` / `KHÔNG` / `LƯU Ý` + lý do bằng lời thường.
 CHƯA BIẾT = KHÔNG ĐÁNH (vòng 2a, soi Codex 20/12): lệnh ps / lsof / ping lỗi hoặc ra rỗng, không xác định được máy chủ game, mất cả 10 ping -> KHÔNG.
 --nhanh: bỏ ping.
 Kiểm: tải máy; game / ứng dụng khác (League of Legends, Riot: tên tiến trình CHÍNH XÁC, cộng CPU theo tên; chỉ in TÊN); ping máy chủ game; game HLM36: đúng 1 game
-dùng command3.txt + đúng nick + đúng kênh + ở sảnh / phòng + không hộp thoại + không cờ nhường; không việc nặng / bàn kiểm; không ai giữ khoá "đang đánh"; ô đồ, code (chỉ in).
+dùng command3.txt + đúng nick + đúng kênh + ở sảnh + không hộp thoại + không cờ nhường; không việc nặng / bàn kiểm; không ai giữ khoá "đang đánh"; ô đồ, code (chỉ in).
 """
 import argparse, json, os, re, subprocess, sys
 D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D)
@@ -63,7 +63,8 @@ def may_chu(pid):
     ds = sorted({(m.group(1).strip("[]"), int(m.group(2))) for m in re.finditer(r"->(\[?[\da-fA-F:.]+\]?):(\d+) \(ESTABLISHED\)", out)})
     ds = [x for x in ds if not x[0].startswith(("127.", "::1"))]
     if not ds: return None, "không thấy kết nối của game tới máy chủ"
-    if len(ds) > 1: ds = [x for x in ds if x[1] in CONG_GAME] if any(x[1] in CONG_GAME for x in ds) else ds
+    ds = [x for x in ds if x[1] in CONG_GAME]
+    if not ds: return None, "không thấy cổng máy chủ game đã biết"
     if len({x[0] for x in ds}) != 1: return None, f"nhiều kết nối, không xác định được máy chủ game: {ds}"
     return ds[0], ""
 
@@ -83,7 +84,7 @@ def kiem_ping(c, pid):
 def kiem_game(c, pid_tay):
     hs = an_toan.HO_SO["hlm36"]; pid, ly = an_toan.tim_pid(hs["lenh"], pid_tay)
     if pid is None: dong("game HLM36", False, f"{ly} (mở lại: cd san_boss && python mo_nick.py 3 HLM36)"); return None
-    ok, ly = an_toan.kiem_nick_kenh(pid, hs["ten"], hs["kenh"]); dong(f"game HLM36 (PID {pid})", ok, ly)
+    ok, ly = an_toan.kiem_nick_kenh(pid, hs["ten"], hs["kenh"], (2,)); dong(f"game HLM36 (PID {pid})", ok, ly)
     cn = an_toan.co_nhuong(pid); dong("cờ nhường quyền (người dùng cầm game)", not cn, "không" if not cn else f"CÒN: {cn}. Người dùng trả quyền: python nao_pro/an_toan.py --tra-quyen {pid}")
     if not ok: return None
     sys.path.append(an_toan.DO_DAC)

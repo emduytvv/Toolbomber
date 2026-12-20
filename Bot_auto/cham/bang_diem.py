@@ -1,284 +1,1069 @@
-"""BẢNG ĐIỂM nhiều thông số: so bản CŨ và bản MỚI đánh xen kẽ cùng buổi (người dùng chốt 20/12/2026 ~14:45). CHỈ ĐỌC bản ghi.
-Thước + ngưỡng + quy tắc kết luận: cham/quy_tac.json. Claude chính giữ file này và quy_tac.json; agent viết code não KHÔNG được sửa.
+"""Chấm bản ghi, không gọi não, không tạo bản gọn.
 
-    python cham/bang_diem.py --lo do_dac/ban_ghi/lo_<tên>.json          lô do nao_pro/danh_lo.py ghi (biết trận nào bản nào, tải máy)
-    python cham/bang_diem.py --cu 060434 060749 --moi 232433 232748     tự chọn trận (tên = giờ trong tên bản ghi, hoặc đường dẫn file)
-    python cham/bang_diem.py 060434 060749                              1 nhóm: chỉ in số, không kết luận
-    thêm --tung-tran: in cả cột từng trận;  --json RA.json: ghi số ra file
+    python cham/bang_diem.py --lo do_dac/ban_ghi/lo_A.json [--lo lo_B.json]
+    python cham/bang_diem.py --cu 060434 060749 --moi 232433 232748 091251 --tung-tran
+    python cham/bang_diem.py FILE... [--json RA.json]
 
-Nguồn mỗi số (cột "nguồn"):
-  BN   = đọc từ BỘ NHỚ game trong bản ghi (cờ nhốt / khiên / gục, túi đồ, bóng, tia, vị trí): tin được nhất
-  BN+  = bộ nhớ, nhưng gán nguồn (bom ai, nổ ở đâu) bằng bộ mổ nao_pro/mo_tran.py (suy luận từ bộ nhớ; mã băm in cuối bảng)
-  GH   = lệnh do bot tự ghi (pro_vong_tha, pro_mon) GHÉP với bóng thật hiện trong bộ nhớ (dem_sat / dem_phu / do/loai_goc)
-  TK   = bot TỰ KHAI (sự kiện não ghi). Đổi điều kiện ghi sự kiện là đổi được số: chỉ để hiểu, không dùng để kết luận
-Số nào bản ghi chưa đủ dữ liệu để tính thì để trống + ghi "cần" (không bịa).
-Trận không sạch (cham/sach_mang.py) bị LOẠI khỏi số gộp (vẫn in ở phần điều kiện trận). Ít mẫu: THIẾU MẪU, không kết luận.
+BN = suy từ bản ghi bộ nhớ. GH = ghép lệnh với bằng chứng BN. TK = tự khai.
+Chỉ lô đầy đủ, xác minh được hai bản, mới được quyết định.
 """
-import argparse, glob, hashlib, json, os, statistics, sys
-D = os.path.dirname(os.path.abspath(__file__)); BA = os.path.join(D, ".."); NP = os.path.join(BA, "nao_pro"); BG = os.path.join(BA, "do_dac", "ban_ghi")
-sys.path[:0] = [D, NP, os.path.join(BA, "nao")]
+import argparse
+import gzip
+import hashlib
+import json
+import math
+import re
+import statistics
+import sys
+import zlib
+from collections import Counter, defaultdict
+from pathlib import Path
+
+D = Path(__file__).resolve().parent
+BG = D.parent / "do_dac" / "ban_ghi"
+sys.path[:0] = [str(D), str(BG.parent)]
 import sach_mang
+from ghi import TRUONG
 
 TEN_MON = {"spring": "Lò xo", "tshield": "Khiên đội", "shield": "Khiên", "shieldplus": "Khiên Plus", "glue": "Keo dính", "remote": "Bóng điều khiển", "pin": "Đinh bẫy", "dart": "Phi tiêu",
            "ginseng": "Nhân sâm", "needle": "Kim", "needleplus": "Kim Plus", "cneedle": "Kim đôi", "drill": "Khoan", "radar": "Radar", "scanner": "Kính soi", "trap": "Bẫy chuột", "banana": "Vỏ chuối",
            "hbomb": "Bóng tàng hình", "autoshield": "Khiên tự động", "cautoshield": "Khiên tự động đôi", "sginseng": "Siêu nhân sâm"}
-KHIEN_TAY = ("shield", "shieldplus", "tshield"); KIM = ("needle", "needleplus", "cneedle"); MON_DANH = {"dinh": "pin", "nem": "dart", "kip": "remote"}
-DAU_TRAN = ("ginseng", "drill", "radar", "scanner", "sginseng"); BAY = ("glue", "trap", "banana", "hbomb")
-CT = {"nhot": "nhốt được máy", "chi_khien": "chỉ bào khiên", "tu_dinh": "mình tự dính vì nó", "van_dinh": "nhảy xong vẫn dính", "het_trong_tia": "hết khiên khi còn trong tia", "chet_truoc_kim": "chết trước khi kịp Kim"}
-BO_DO = ("mo_tran.py", "dat_lo.py", "dem_sat.py", "dem_phu.py", "do/loai_goc.py", "do/gon.py")      # bộ đo nằm trong nao_pro/ (agent sửa được về mặt kỹ thuật): in mã băm để biết có ai đổi
+KHIEN_TAY = ("shield", "shieldplus", "tshield")
+KIM = ("needle", "needleplus", "cneedle")
+MON_DANH = {"dinh": "pin", "nem": "dart", "kip": "remote"}
+DAU_TRAN = ("ginseng", "drill", "radar", "scanner", "sginseng")
+AUTO = ("autoshield", "cautoshield")
+HUONG = ((-1, 0), (0, -1), (1, 0), (0, 1))
+NGUON = {"minh": "mình", "may": "máy", "chung": "chung", "moi": "mồi", "khong_ro": "chưa rõ"}
 
 
-def bam(p): return hashlib.md5(open(p, "rb").read()).hexdigest()[:8] if os.path.exists(p) else "không có"
+def file_(ten):
+    p = Path(ten).expanduser()
+    if p.is_file():
+        return p.resolve()
+    if not re.fullmatch(r"[0-9]{6}", str(ten)):
+        raise ValueError(f"không thấy tệp {p}")
+    ds = list(BG.glob(f"????????_{ten}_pro.jsonl.gz"))
+    if len(ds) != 1:
+        raise ValueError(f"{ten} khớp {len(ds)} tệp. Cần đường dẫn đầy đủ.")
+    return ds[0].resolve()
 
 
-def file_(t):
-    if os.path.exists(t): return t
-    ds = sorted(glob.glob(os.path.join(BG, f"2026*_{t}_pro.jsonl.gz")))
-    if not ds: sys.exit(f"không thấy bản ghi của trận {t} trong {BG}")
-    return ds[-1]
+def o(x, y):
+    return int(y // 40) * 15 + int(x // 40)
 
 
-def trong_tia(x, y, tia):
-    """công thức dính tia của game (bo_nho/TOAN_BO.md mục 8): hộp [x-16, x+16] x [y+4, y+19] chồng ô tia >= 316 px²"""
-    s = 0.0
-    for c, r, *_ in tia:
-        dx = min(x + 16, c * 40 + 40) - max(x - 16, c * 40); dy = min(y + 19, r * 40 + 40) - max(y + 4, r * 40)
-        if dx > 0 and dy > 0: s += dx * dy
-    return s >= 316
+def cach(i, j):
+    return abs(i % 15 - j % 15) + abs(i // 15 - j // 15)
+
+
+def phu(luoi, i, tam):
+    v = {i}
+    for dc, dr in HUONG:
+        c, r = i % 15, i // 15
+        for _ in range(tam or 8):
+            c, r = c + dc, r + dr
+            if not (0 <= c < 15 and 0 <= r < 13) or luoi[r * 15 + c] != "0":
+                break
+            v.add(r * 15 + c)
+    return v
+
+
+def dien_tich(x, y, vung):
+    tong = 0.
+    for i in set(vung):
+        a, b = i % 15 * 40, i // 15 * 40
+        dx = min(x + 16, a + 40) - max(x - 16, a)
+        dy = min(y + 19, b + 40) - max(y + 4, b)
+        tong += max(0, dx) * max(0, dy)
+    return tong
+
+
+def tia_song(ds, tho):
+    # tho_tia là thay đổi theo (c, r, loại, hướng). Giây còn lấy ở tia từng mẫu.
+    for c, r, giay, loai, h in ds:
+        if giay > .25 and tho.get((c, r, loai, h)) == 0:
+            yield r * 15 + c, loai, h
+
+
+def mau(f, dau):
+    """Đọc đến EOF thật để lỗi gzip, JSON hoặc tệp bị cắt không thành số 0."""
+    s = {}
+    with gzip.open(f, "rb") as doc:
+        for dong in doc:
+            dau.update(dong)
+            d = json.loads(dong)
+            if "phim" in d or "sk" in d:
+                yield s, d
+                continue
+            if "nguoi" in d:
+                d["nguoi"] = [dict(zip(TRUONG, n)) for n in d["nguoi"]]
+            s.update(d)
+            yield s, d
+
+
+class San:
+    """Theo dõi lần hiện, mất và tia thực. Một tâm nổ tức thì có thể không có ID bóng."""
+    def __init__(self):
+        self.bong = {}
+        self.cu = {}
+        self.tam = []
+        self.tia = {}
+        self.thieu_nt = False
+        self.nt = {}
+        self.kieu = {}
+        self.kip = set()
+
+    def doc(self, s, d):
+        t, g = s["t"], s["gio"]
+        for k, raw in d.get("tho_tia", {}).items():
+            key = tuple(map(int, k.split(",")))
+            data = bytes.fromhex(raw)
+            self.nt[key] = data[0x31]
+            if key[2] == 0:
+                self.kieu[key[1]*15+key[0]] = 0 < data[0x2f] < 24
+        for k, raw in d.get("tho_bong", {}).items():
+            if bytes.fromhex(raw)[0x5c]:
+                self.kip.add(int(k))
+        if "tia" in d and any((c,r,l,h) not in self.nt for c,r,_,l,h in d["tia"]):
+            self.thieu_nt = True
+        song = set(tia_song(s["tia"], self.nt))
+        vung = {i for i, _, _ in song}
+        moi = {b[0]: b for b in s["bong"]}
+        mat = {}
+        for id_ in self.cu.keys() - moi.keys():
+            b = self.bong[id_]
+            b.update(mat=t, no=g)
+            mat[b["o"]] = b
+        for id_ in moi.keys() - self.cu.keys():
+            _, c, r, _, bay, pw, kieu, *_ = moi[id_]
+            i = r * 15 + c
+            v = phu(s["luoi"], i, pw)
+            cu = set(vung)
+            for j, a, z, _, _, tam, *_ in moi.values():
+                if j != id_:
+                    cu.update(phu(s["luoi"], z * 15 + a, tam))
+            may = {o(n["x2"], n["y2"]) for n in s["nguoi"] if not n["minh"] and n["song"]
+                   and not (n["nhot"] or n["khien"] or n["bat_tu"] or n["guc"])}
+            self.bong[id_] = dict(id=id_, t=t, hien=g, dat=i, o=i, minh=bool(kieu), pw=pw,
+                                  phu=bool((v - cu) & may), cu=bool(v & may & cu))
+        for j, c, r, *_ in moi.values():
+            self.bong[j]["o"] = r * 15 + c
+        self.cu = moi
+        # Ghi cả tâm của Đinh đặt và nổ giữa hai mẫu. Không tự tạo ID cho nó.
+        them = song - self.tia.keys()
+        for i, loai, h in sorted(them):
+            if loai == 0:
+                b = mat.get(i)
+                tam = dict(o=i, t=t, gio=g, id=b and b["id"], minh=b and b["minh"],
+                           kieu=self.kieu.get(i), tia={},
+                           vung=phu(s["luoi"], i, (b and b["pw"]) or 14), het=[15]*4)
+                self.tam.append(tam)
+        ht = {}
+        for k in sorted(song):
+            if k in self.tia:
+                ht[k] = self.tia[k]
+            else:
+                i, loai, h = k
+                ht[k] = []
+                uv = []
+                for a in reversed(self.tam):
+                    if t - a["t"] > .65:
+                        break
+                    j = a["o"]
+                    if not loai:
+                        if j != i or a["t"] != t:
+                            continue
+                    else:
+                        dc, dr = HUONG[h]
+                        n = cach(i, j)
+                        if not n or (i % 15 - j % 15, i // 15 - j // 15) != (dc*n, dr*n):
+                            continue
+                        if n > a["het"][h] or i not in a["vung"] or abs(t - a["t"] - (n-1)/30) > .15:
+                            continue
+                    uv.append(a)
+                if loai == 2 and uv:
+                    # Tia cùng hướng có thể chồng nhau. Một đầu mút chỉ thuộc
+                    # đợt lan tới đây, không cắt các tia khác đi qua sau đó.
+                    def lech(a):
+                        return abs(t - a["t"] - (cach(i, a["o"])-1)/30)
+                    gan = min(map(lech, uv))
+                    uv = [a for a in uv if lech(a) <= gan + 1/60]
+                    if len(uv) == 1:
+                        a = uv[0]
+                        if a["id"] is None or not self.bong[a["id"]]["pw"]:
+                            a["het"][h] = min(cach(i, a["o"]), a["het"][h])
+                for a in uv:
+                    khoang = [t, t]
+                    a["tia"][i] = khoang
+                    ht[k].append(khoang)
+            for khoang in ht[k]:
+                khoang[1] = t
+        self.tia = ht
+        return vung
+
+    def cum_no(self):
+        """Chỉ nối tâm nếu tia của quả trước tới tâm sau, trong cùng đợt mất bóng."""
+        for a in self.tam:
+            a["noi"] = [b for b in self.tam if b is not a and abs(a["t"] - b["t"]) < .05
+                        and b["o"] in a["tia"]]
+        for a in self.tam:
+            ds = [a]
+            thay = {id(a)}
+            for z in ds:
+                for b in z["noi"]:
+                    if id(b) not in thay and abs(b["t"] - a["t"]) < .05:
+                        thay.add(id(b))
+                        ds.append(b)
+            a["cum"] = {b["id"] for b in ds if b["id"] is not None}
+            a["lay"] = False
+            if a["id"] is not None:
+                self.bong[a["id"]]["cum"] = sorted(a["cum"])
+        for a in self.tam:
+            if a["minh"] is not False or a["t"] - self.bong[a["id"]]["t"] >= 2.85:
+                continue
+            a["lay"] = any(b["minh"] and a["id"] in b["cum"] and
+                           self.bong[b["id"]]["t"] < self.bong[a["id"]]["t"] for b in self.tam)
+
+
+def tiep_xuc(n, ds):
+    # Chưa có ID người hạ. Chỉ ghi bên chạm nếu đúng một bên ở sát khi gục.
+    ben = {m["minh"] for m in ds if m is not n and m["song"] and not (m["guc"] or m["nhot"])
+           and math.hypot(n["x2"] - m["x2"], n["y2"] - m["y2"]) <= 32}
+    return "minh" if ben == {True} else "may" if ben == {False} else "khong_ro"
+
+
+class DinhCu:
+    """Cùng mẫu, đồng hồ máy và cửa sổ với dat_lo.bang. Tách khỏi phép ghép món."""
+    def __init__(self):
+        self.nhot, self.bat, self.tay = [], [], []
+        self.auto = 0
+        self.me = self.cu_auto = self.cu_tay = None
+
+    def them(self, s, me):
+        if me is None:
+            self.me = None
+            return
+        if s.get("xong") or not .05 <= s["gio"] < 179.9:
+            return
+        t, tui = s["t"], s.get("tui") or {}
+        a = tui.get("autoshield")
+        if a is not None:
+            if self.cu_auto is not None:
+                self.auto += max(0, self.cu_auto - a)
+            self.cu_auto = a
+        if tui:
+            tay = sum(tui.get(k) or 0 for k in KHIEN_TAY)
+            if self.cu_tay is not None and tay < self.cu_tay:
+                self.tay.append(t)
+            self.cu_tay = tay
+        if self.me is not None and not me["guc"]:
+            if me["nhot"] and not self.me["nhot"]:
+                self.nhot.append(t)
+            if me["khien"] and (not self.me["khien"] or
+                   (me["khien_ms"] or 0) > (self.me["khien_ms"] or 0) + 500):
+                self.bat.append(t)
+        self.me = me
+
+    def dem(self):
+        bat = sum(not any(-1 <= z-t <= 1.5 for z in self.tay)
+                  and not any(0 <= z-t <= .5 for z in self.nhot) for t in self.bat)
+        return len(self.nhot), max(bat, self.auto)
 
 
 def doc_tho(f):
-    """1 lượt đọc thô bản ghi (BỘ NHỚ): túi bị trừ, nhốt / khiên của mình, bom mình đang đếm, đứng yên, khiên đỡ tia"""
-    o_do = []; ev = []; dung = []; tui_cu = None; me_cu = None; t_cu = None; gio = 0.0
-    bom_s = 0.0; yen_s = 0.0; yen_dai = 0.0; yen_dang = 0.0; tong_s = 0.0
-    khien = []; kh_dang = None; nhot = []; nh_dang = None
-    for s, e in sach_mang.doc(f):
-        if e is not None:
-            if e.get("sk") == "vao_tran": o_do = [x for x in (e.get("o_do") or [])[:8]]
-            if "sk" in e: ev.append((gio, e))
+    san = San()
+    dau = hashlib.sha256()
+    ds, sk, dung, guc, khien = [], [], [], [], []
+    cu, dang, tui, mang = {}, {}, {}, {}
+    loi = set()
+    cu_dinh = DinhCu()
+    thieu_tui = []
+    khoa_tui = set()
+    tong = bom = yen = lien = dai = gio = 0.
+    truoc = me_id = vao = None
+    xong = False
+    for s, d in mau(f, dau):
+        if "sk" in d:
+            if d["sk"] == "vao_tran":
+                if vao:
+                    loi.add("nhiều trận trong tệp")
+                vao = d
+                tui = {k:v for k,v in (d.get("tui") or {}).items() if k in TEN_MON and type(v) is int}
+                khoa_tui.update(tui)
+                mang.update(dict.fromkeys(k for k in d.get("o_do") or [] if k in TEN_MON))
+            if d["sk"].startswith("pro_"):
+                sk.append(d)
             continue
-        if s.get("man") != 4 or not s.get("nguoi") or s.get("xong") or not 0.05 <= (s.get("gio") or 0) < 179.9: me_cu = None; t_cu = None; continue
-        gio = s["gio"]; t = s["t"]; me = next((n for n in s["nguoi"] if n["minh"]), None); tui = s.get("tui") or {}
-        if tui_cu is not None:
-            for k, v in tui.items():
-                if isinstance(v, int) and isinstance(tui_cu.get(k), int) and v < tui_cu[k]: dung.append((k, gio, t, tui_cu[k] - v))
-        if tui: tui_cu = dict(tui)
-        if me is None: continue
-        dt = t - t_cu if t_cu is not None and 0 < t - t_cu < 0.5 else 0.0; t_cu = t; tong_s += dt
-        if any(b[6] for b in s.get("bong") or ()): bom_s += dt                        # bóng có kiểu (skin) = bóng của mình (đấu máy: máy luôn kiểu rỗng)
-        if me_cu is not None and not me["nhot"] and not me["guc"] and abs(me["x"] - me_cu["x"]) + abs(me["y"] - me_cu["y"]) < 0.5: yen_s += dt; yen_dang += dt; yen_dai = max(yen_dai, yen_dang)
-        else: yen_dang = 0.0
-        tt = trong_tia(me["x"], me["y"], s.get("tia") or ())
-        if me["khien"] and kh_dang is None: kh_dang = {"gio": gio, "t": t, "do": False, "het_trong": False}
-        if kh_dang is not None:
-            if me["khien"]: kh_dang["do"] |= tt; kh_dang["cuoi_tt"] = tt
-            else: kh_dang["het_trong"] = tt or kh_dang.get("cuoi_tt", False); kh_dang["t_het"] = t; khien.append(kh_dang); kh_dang = None
-        if me["nhot"] and nh_dang is None and not me["guc"]: nh_dang = {"gio": gio, "t": t}
-        if nh_dang is not None and (not me["nhot"] or me["guc"]): nh_dang["t_het"] = t; nh_dang["kq"] = "chet" if me["guc"] else "thoat"; nhot.append(nh_dang); nh_dang = None
-        me_cu = me
-    if kh_dang: khien.append(kh_dang)
-    if nh_dang: nh_dang["kq"] = "het_tran"; nhot.append(nh_dang)
-    for k in khien:                                                                 # khiên tay (túi khiên tay bị trừ quanh lúc bật) hay tự động (túi Khiên tự động bị trừ)
-        k["tay"] = any(m in KHIEN_TAY and -1.0 <= t - k["t"] <= 1.5 for m, _, t, _ in dung); k["auto"] = any(m in ("autoshield", "cautoshield") and -1.0 <= t - k["t"] <= 1.5 for m, _, t, _ in dung)
-    for n in nhot:
-        n["kim"] = any(m in KIM and n["t"] - 0.1 <= t <= n.get("t_het", 9e9) + 0.7 for m, _, t, _ in dung)
-    return {"o_do": o_do, "ev": ev, "dung": dung, "bom_pt": 100.0 * bom_s / max(tong_s, 1e-9), "yen_s": yen_s, "yen_dai": yen_dai, "tong_s": tong_s, "khien": khien, "nhot": nhot}
+        if xong or "phim" in d or s.get("man") != 4 or not s.get("nguoi"):
+            continue
+        g, t, ns = s["gio"], s["t"], s["nguoi"]
+        me = next((n for n in ns if n["minh"]), None)
+        cu_dinh.them(s, me)
+        if me is None or not s.get("luoi"):
+            continue
+        if not cu and g > .5:
+            loi.add("thiếu đầu trận")
+        if len(ns) != 5 or sum(bool(n["minh"]) for n in ns) != 1 or any(
+                not n["minh"] and not (n["ma"] or "").startswith("N") for n in ns):
+            loi.add("có người lạ hoặc thiếu máy")
+        if me_id and (me_id != me["id"] or cu.keys() != {n["id"] for n in ns}):
+            loi.add("đổi người trong trận")
+        me_id = me["id"]
+        xong = bool(s["xong"])
+        if not xong:
+            gio = g
+        if g > 0 or vao:
+            mau_tui = s.get("tui") or {}
+            if "tui" in d:
+                thieu = khoa_tui - {k for k,v in mau_tui.items() if type(v) is int}
+                if thieu or not mau_tui:
+                    thieu_tui.append(g)
+            for k, v in mau_tui.items():
+                if k not in TEN_MON or type(v) is not int:
+                    continue
+                if v > 0:
+                    mang[k] = None
+                if g > 0:
+                    for _ in range(tui.get(k, v) - v):
+                        dung.append(dict(mon=k, gio=g, t=t))
+                tui[k] = v
+                khoa_tui.add(k)
+        vung = san.doc(s, d)
+        for n in ns:
+            i = n["id"]
+            p = cu.get(i)
+            if not p or p["guc"] or not p["song"]:
+                continue
+            chet = n["guc"] or not n["song"]
+            x, y = (n["x"], n["y"]) if n["minh"] else (n["x2"], n["y2"])
+            vi_tri = dict(t=t, gio=g, ai=i, minh=n["minh"], x=x, y=y, hinh=(n["x"], n["y"]))
+            if n["nhot"] and not p["nhot"]:
+                dang[i] = dict(**vi_tri, loai="nhot", kq="het_tran")
+                ds.append(dang[i])
+            if chet or not n["nhot"]:
+                nh = dang.pop(i, None)
+                if nh:
+                    nh.update(het=t, ra=g, kq="chet" if chet else "thoat")
+                if chet:
+                    guc.append(dict(ai=i, gio=g, minh=n["minh"], nhot=nh and nh["gio"],
+                                    cham=tiep_xuc(n, ns) if nh else "khong_ro"))
+            if n["khien"] and not chet and (not p["khien"] or (n["khien_ms"] or 0) > (p["khien_ms"] or 0) + 500):
+                z = dict(**vi_tri, loai="khien", do=False, het_trong=False)
+                if n["minh"]:
+                    if khien and "het" not in khien[-1]:
+                        khien[-1]["het"] = t
+                    khien.append(z)
+                else:
+                    ds.append(z)
+        if khien and "het" not in khien[-1]:
+            z = khien[-1]
+            trung = dien_tich(me["x"], me["y"], vung) >= 316
+            if me["khien"]:
+                z["do"] |= trung
+            else:
+                z.update(het=t, het_trong=trung)
+        dt = t - truoc if truoc and 0 < t - truoc < .5 and g > .05 else 0
+        tong += dt
+        if any(b[6] for b in s["bong"]):
+            bom += dt
+        p = cu.get(me_id)
+        if dt and p and not (me["nhot"] or me["guc"]) and abs(me["x"]-p["x"]) + abs(me["y"]-p["y"]) < .5:
+            yen += dt
+            lien += dt
+            dai = max(dai, lien)
+        else:
+            lien = 0.
+        cu = {n["id"]: n for n in ns}
+        truoc = t
+    if not xong or not math.isfinite(gio) or gio <= 0 or not tong:
+        raise ValueError(f"{f}: thiếu trận hoặc thiếu mẫu xong")
+    kb = (vao or {}).get("kieu_bong") or {}
+    if not kb.get(me_id) or any(kb.get(i) != "" for i in cu if i != me_id):
+        loi.add("không xác minh được kiểu bóng")
+    if not tui or not san.nt or san.thieu_nt:
+        loi.add("thiếu túi hoặc byte tia")
+    san.cum_no()
+    return dict(san=san, sk=sk, mang=list(mang), dung=dung, ds=ds, guc=guc, khien=khien,
+                gio=gio, tong=tong, bom=100*bom/tong, yen=yen, dai=dai, loi=sorted(loi),
+                dau=dau.hexdigest(), ban=(vao or {}).get("ban"), dau_nao=(vao or {}).get("dau_nao"),
+                dinh_cu=cu_dinh.dem(), thieu_tui=thieu_tui)
+
+
+def ghep(ds, con, diem):
+    """Ghép một lần mỗi phía. None là cấm ghép. Ưu tiên bằng chứng gần nhất."""
+    uv = []
+    for i, d in enumerate(ds):
+        for j, c in enumerate(con):
+            w = diem(d, c)
+            if w is not None:
+                uv.append((w, i, j))
+    a, b = set(), set()
+    for _, i, j in sorted(uv):
+        if i not in a and j not in b:
+            a.add(i)
+            b.add(j)
+            yield ds[i], con[j]
+
+
+def cuu(r):
+    kh, ds = r["khien"], r["ds"]
+    nh = [z for z in ds if z["minh"]]
+    dung = r["dung"]
+    def diem(k, u):
+        dt = u["t"] - k["t"]
+        if -.4 <= dt <= (3.5 if u["mon"] in AUTO else 1.5):
+            return abs(dt)
+    tru = [u for u in dung if u["mon"] in KHIEN_TAY + AUTO]
+    for k, u in ghep(kh, tru, diem):
+        k["mon"] = u["mon"]
+        u.update(bat=k["gio"], ich=k["do"], het_trong=k["het_trong"])
+    for k in kh:
+        if k.get("mon") in KHIEN_TAY:
+            continue
+        if not any(0 <= z["t"] - k["t"] <= .5 for z in nh):
+            ds.append(k)
+    for u in tru:
+        if u["mon"] in AUTO and "bat" not in u and not any(0 <= z["t"]-u["t"] <= .5 for z in nh):
+            ds.append(dict(minh=True, loai="khien", t=u["t"], gio=u["gio"], mon=u["mon"]))
+    def diem_kim(z, u):
+        if "het" in z and z["t"] - .1 <= u["t"] <= z["het"] + .7:
+            return abs(u["t"] - z["het"])
+    for z, u in ghep(nh, [u for u in dung if u["mon"] in KIM], diem_kim):
+        z["kim"] = u["mon"]
+        u.update(ich=z["kq"] == "thoat", nhot=z["gio"])
+    for u in dung:
+        if u["mon"] == "spring":
+            u["ich"] = not any(z["minh"] and 0 <= z["t"] - u["t"] <= 2 for z in ds)
+            if u["ich"] and u["gio"] + 2 > r["gio"]:
+                u.pop("ich")
+    ds.sort(key=lambda d: d["t"])
+
+
+def gan_nguon(z, san):
+    """Chủ bóng theo BN. Không dùng lệnh, mục tiêu hay vùng dự báo của não."""
+    z.update(nguon="khong_ro", bong=[], tam=[], tranh=False)
+    if "x" not in z:
+        return []
+    x, y, t = z["x"], z["y"], z["t"]
+    som = .35 if z["loai"] == "khien" else .1
+    ung_vien = []
+    for a in san.tam:
+        if not -som <= t - a["t"] <= 1.1:
+            continue
+        v = {i for i, (dau, het) in a["tia"].items() if dau - som <= t <= het + .035}
+        if dien_tich(x, y, v) > 100:
+            ung_vien.append((a, v))
+    if not ung_vien:
+        return []
+    tam = [a for a, _ in ung_vien]
+    z["tam"] = [a["o"] for a in tam]
+    z["bong"] = [a["id"] for a in tam if a["id"] is not None]
+    z["px"] = round(dien_tich(x, y, set.union(*(v for _, v in ung_vien))), 2)
+    if z["loai"] == "khien" and not z["minh"]:
+        z["px"] = max(z["px"], dien_tich(*z["hinh"], set.union(*(v for _, v in ung_vien))))
+    chu = set()
+    for a in tam:
+        ben = a["minh"]
+        if ben is None and a["kieu"] and a["cum"] and all(san.bong[i]["minh"] for i in a["cum"]):
+            ben = True
+        chu.add(ben)
+    if chu == {True}:
+        z["nguon"] = "minh"
+    elif chu == {False}:
+        z["nguon"] = "moi" if any(a["lay"] for a in tam) else "may"
+    elif True in chu and False in chu:
+        z["nguon"] = "chung"
+    z["tranh"] = any(a is not b and b["o"] not in a["tia"] and a["o"] not in b["tia"]
+                     and not a["cum"] & b["cum"] for a in tam for b in tam)
+    return tam
+
+
+def kich(r):
+    """Mỗi lần tiêu món có tối đa một lệnh và một đợt kích thật."""
+    san = r["san"]
+    lenh = [e for e in r["sk"] if e["sk"] == "pro_mon" and e.get("kieu") in MON_DANH]
+    bam = [e for e in r["sk"] if e["sk"] == "pro_bam"]
+    dung = [u for u in r["dung"] if u["mon"] in MON_DANH.values()]
+    def diem(e, b):
+        dt = e["t"] - b["t"]
+        if MON_DANH[e["kieu"]] == b["mon"] and -.05 <= dt <= 1.5:
+            return abs(dt)
+    def tui(eb, u):
+        e, b = eb
+        dt = u["t"] - b["t"]
+        if b["mon"] == u["mon"] and -.1 <= dt <= 1.5:
+            return abs(dt)
+    don = []
+    for (e, b), u in ghep(list(ghep(lenh, bam, diem)), dung, tui):
+        k = u["mon"]
+        u.update(kich=e["gio"], o=e["o"], trung=[])
+        uv = []
+        for a in san.tam:
+            if not -.03 <= a["t"] - e["t"] <= .9:
+                continue
+            if k == "pin":
+                ok = a["o"] == e["o"] and a["kieu"]
+            else:
+                ok = a["id"] in (e.get("cum") or [])
+                if k == "remote":
+                    ok = ok and a["minh"] and a["id"] in san.kip
+                elif ok:
+                    ok = a["o"] == e["o"] and a["t"] - san.bong[a["id"]]["t"] < 2.85
+            if ok:
+                uv.append(a)
+        if len(uv) != 1:
+            continue
+        a = uv[0]
+        u.update(no=a["gio"], cum=sorted(a["cum"]), ich=False)
+        don.append((u, a, e))
+    for z in r["ds"]:
+        tt = gan_nguon(z, san)
+        if not tt:
+            continue
+        # Vùng dự báo chỉ dùng để phát hiện tranh chấp với đợt nổ khác.
+        for u, a, e in don:
+            if not -.35 <= z["t"] - a["t"] <= .9:
+                continue
+            khop = [b is a or b["id"] in a["cum"] for b in tt]
+            if z["minh"]:
+                if all(khop):
+                    u["tu_dinh"] = True
+                continue
+            if all(khop) and z["px"] >= 316 and not z["tranh"]:
+                z.setdefault("uv", []).append(u)
+            elif any(khop) or any(cach(o(z["x"], z["y"]), i) <= 1 for i in e.get("vung", [])):
+                u["tranh"] = True
+                z["tranh"] = True
+        uv = z.pop("uv", [])
+        if len(uv) == 1 and not z["tranh"]:
+            u = uv[0]
+            u["ich"] = True
+            u["trung"].append((z["gio"], z["ai"], z["loai"]))
+            z["don"] = (u["mon"], u["kich"])
+        elif uv:
+            z["tranh"] = True
+            for u in uv:
+                u["tranh"] = True
+    for u, _, _ in don:
+        if u.get("tranh") and not u["ich"]:
+            u.pop("ich")
+
+
+def noi(r, cua=.25):
+    """Ghép theo lệnh thả, giữ cả lệnh rơi và vòng rút sớm."""
+    B = r["san"].bong
+    ds, gm, cho = [], [], None
+    for e in r["sk"]:
+        if e["sk"] == "pro_vong_tha":
+            cho = dict(t=e["t"], k=e["k"])
+            ds.append(cho)
+        elif e["sk"] == "pro_don":
+            if e.get("kieu") == "mua":
+                gm.append(dict(t=e["t"], o=e["o"], gio=e["gio"]))
+            if cho and e.get("kieu", "").startswith("vong") and abs(e["t"] - cho["t"]) < .1:
+                cho.update(o=e["o"], gio=e["gio"], goc=e.get("goc") or [])
+                cho = None
+    for i, d in enumerate(ds):
+        d["cuoi"] = i+1 == len(ds) or ds[i+1]["k"] <= d["k"]
+
+    def diem(d, b):
+        dt = b["t"] - d["t"]
+        if "o" not in d or not b["minh"] or not -.02 <= dt <= cua:
+            return None
+        lech = cach(b["dat"], d["o"])
+        # Chỉ nhận lệch một ô nếu còn bằng chứng tia nối đến đúng gốc.
+        if lech == 0 or (lech == 1 and any(j in b.get("cum", []) and B[j]["minh"] and b["id"] in B[j].get("cum", []) for j in d.get("goc", []))):
+            return lech, abs(dt)
+    for d, b in ghep(ds + gm, list(B.values()), diem):
+        cum = b.get("cum", [])
+        d.update(id=b["id"], dat=b["dat"], hien=b["hien"], no=b.get("no"), lech=d["o"] != b["dat"], phu=b["phu"])
+        if "k" in d:
+            goc = [j for j in d["goc"] if j in B and b["id"] in B[j].get("cum", []) and j != b["id"]]
+            d["noi"] = bool(goc)
+            d["goc_may"] = bool(goc) and all(not B[j]["minh"] for j in goc)
+            if d["noi"]:
+                d["doi"] = round(b["mat"] - b["t"], 5)
+                d["sat"] = d["doi"] <= .35
+        else:
+            d["noi"] = any(j != b["id"] and B[j]["minh"] and .03 < b["mat"]-B[j]["t"] < .9 for j in cum)
+    return ds, gm
+
+
+def mon_tran(r):
+    mon = {}
+    for k in r["mang"]:
+        lan = [u for u in r["dung"] if u["mon"] == k]
+        x = dict(dung=len(lan), gio=[u["gio"] for u in lan], hieu_qua=None, phi=None)
+        if k in (*MON_DANH.values(), *KHIEN_TAY, *KIM, "spring"):
+            x["hieu_qua"] = sum(u.get("ich") is True for u in lan)
+            x["phi"] = sum(u.get("ich") is False for u in lan)
+            x["chua_ro"] = len(lan) - x["hieu_qua"] - x["phi"]
+        if k in MON_DANH.values():
+            x["nhot"] = sum(any(z[2] == "nhot" for z in u.get("trung", [])) for u in lan)
+            x["chi_khien"] = x["hieu_qua"] - x["nhot"]
+            x["tranh"] = sum(bool(u.get("tranh")) for u in lan)
+            x["tu_dinh"] = sum(bool(u.get("tu_dinh")) for u in lan)
+            x["no"] = sum("no" in u for u in lan)
+        elif k in KHIEN_TAY:
+            x["het_trong"] = sum(u.get("het_trong", False) for u in lan)
+        elif k in DAU_TRAN:
+            x["dau_tran"] = bool(lan and lan[0]["gio"] < 5)
+        mon[k] = x
+    return mon
+
+
+def ti(ds, dieu_kien):
+    return "ti", sum(bool(dieu_kien(x)) for x in ds), len(ds)
 
 
 def mot_tran(f, qt):
-    """số 1 trận -> {khoá: (kiểu, ...)}. kiểu: dem (n) · ti (a, b) · phut (n, phút) · ds [số] · chu (chữ)"""
-    import mo_tran, dat_lo, dem_sat, dem_phu
-    sm = sach_mang.mot(f, qt); cua = 0.25 if sm["tre_p95"] < 0.1 else min(sm["tre_p95"] + 0.35, 1.5)
-    mt = mo_tran.MoTran(f); r = mt.tom_tat(); tho = doc_tho(f); z = dat_lo.bang(f, {"tre_mang": 99, "tuoi_goi": 999, "lech_px": 1e9, "giu": 0})
-    sk = [d for _, d in mt.sk]; gio = mt.gio or 1.0; phut = gio / 60.0; S = {}
-    minh_id = mt.ban.minh.id if mt.ban.minh else None
-    # ---- kết quả
-    chet_may = sorted(g for g, i in mt.chet if i != minh_id)
-    S["thang"] = ("ti", int(z["thang"]), 1); S["may_chet_moi_tran"] = ("dem", len(chet_may)); S["minh_guc"] = ("ti", int(r["het"] == "minh_guc"), 1)
-    S["giay_ha_may_dau"] = ("ds", chet_may[:1]); S["giay_thang"] = ("ds", [z["gio"]] if z["thang"] else [])
-    # ---- tấn công (máy dính: bộ nhớ, gán nguồn bằng mo_tran)
-    may = [d for d in mt.dinh if not d["minh"]]; cua_minh = ("minh", "chung", "moi")
-    S["nhot_may_moi_phut"] = ("phut", sum(d["loai"] == "nhot" and d["nguon"] in cua_minh for d in may), phut)
-    S["nhot_may_chi_bom_minh"] = ("phut", sum(d["loai"] == "nhot" and d["nguon"] == "minh" for d in may), phut)
-    S["khien_may_bao_moi_phut"] = ("phut", sum(d["loai"] == "khien" and d["nguon"] in cua_minh for d in may), phut)
-    nh = [d for d in may if d["loai"] == "nhot"]; ket = []
-    for d in nh:
-        c = next((g for g, i in mt.chet if i == d["ai"] and 0 <= g - d["gio"] <= 6.5), None)
-        if c is not None: ket.append(c - d["gio"])
-    S["nhot_den_chet_pt"] = ("ti", len(ket), len(nh)); S["nhot_den_chet_s"] = ("ds", ket)
-    ch = [d for d in sk if d["sk"] == "pro_cham"]; S["cham_tu_khai"] = ("ti", sum(bool(d.get("chet")) for d in ch), sum(bool(d.get("nham")) for d in ch))
-    # ---- nối bom
-    try: a, cuoi = dem_sat.mot(f, cua)
-    except Exception: cuoi = None
-    S["qua_cuoi_sat_pt"] = ("ti", sum(w <= .35 for w in cuoi), len(cuoi)) if cuoi is not None else None; S["qua_cuoi_s"] = ("ds", cuoi or [])
-    try: p = dem_phu.mot(f, cua); S["phu_may_pt"] = ("ti", p[2], p[3])
-    except Exception: S["phu_may_pt"] = None
-    try: g = dat_lo.goc_noi(os.path.basename(f)[9:15], cua); S["goc_noi_pt"] = ("ti", g[0], g[1])
-    except Exception: S["goc_noi_pt"] = None
-    vt = [d.get("k", 0) for d in sk if d["sk"] == "pro_vong_tha"]; dai = [k for n, k in enumerate(vt) if n + 1 == len(vt) or vt[n + 1] <= k]
-    S["keo_1_2_3"] = ("chu", f"{sum(k <= 1 for k in dai)} / {sum(k == 2 for k in dai)} / {sum(k >= 3 for k in dai)}")
-    # ---- giữ mạng
-    S["dinh"] = ("dem", z["dinh"]); S["bi_nhot"] = ("dem", len(z["nhot"])); S["mat_khien_tu_dong"] = ("dem", max(len(z["khien_auto"]), z["tui_auto"]))
-    md = [d for d in mt.dinh if d["minh"]]; S["dinh_vi_bom_minh"] = ("dem", sum(d["nguon"] == "minh" for d in md)); S["dinh_vi_bom_may"] = ("dem", sum(d["nguon"] in ("may", "chung", "moi") for d in md))
-    S["het_duong"] = ("dem", z["het_duong"])
-    S["kim_cuu"] = ("dem", sum(n["kim"] and n["kq"] == "thoat" for n in tho["nhot"])); S["thoat_khong_kim"] = ("dem", sum(not n["kim"] and n["kq"] == "thoat" for n in tho["nhot"]))
-    S["pet_tu_khai"] = ("dem", sum(d["sk"] == "pro_thoat" and d.get("nho") == "pet" for d in sk))
-    # ---- nhịp
-    S["bom_dang_dem_pt"] = ("ds", [tho["bom_pt"]]); S["dung_yen_s"] = ("ds", [tho["yen_s"]]); S["dung_yen_dai_s"] = ("ds", [tho["yen_dai"]])
-    dau_danh = min((d["gio"] for d in may if d["nguon"] in cua_minh), default=None); S["giay_dinh_may_dau"] = ("ds", [dau_danh] if dau_danh is not None else [])
-    dd = min((g for g, e in tho["ev"] if e.get("sk") == "pro_don" and e.get("kieu") not in ("farm", None)), default=None); S["giay_don_dau_tu_khai"] = ("ds", [dd] if dd is not None else [])
-    # ---- món: mọi món mang (ô 1-8) + mọi món túi bị trừ
-    mon = {}; bm = mo_tran.bang_mon(mt)
-    for k in dict.fromkeys(list(tho["o_do"]) + [m for m, *_ in tho["dung"]]):
-        if not k or k in ("autoshield", "cautoshield"): continue
-        lan = [(g, t) for m, g, t, n in tho["dung"] if m == k for _ in range(n)]; x = {"dung": len(lan), "gio": [round(g, 1) for g, _ in lan]}
-        if k in MON_DANH.values():
-            ds = [d for d in bm if MON_DANH.get(d["kieu"]) == k]
-            x["don_tu_khai"] = len(ds); x["nhot"] = sum(any(t[1] == "nhot" for t in d["trung"]) for d in ds); x["chi_khien"] = sum(bool(d["trung"]) and not any(t[1] == "nhot" for t in d["trung"]) for d in ds)
-            x["hieu_qua"] = x["nhot"] + x["chi_khien"]; x["phi"] = max(x["dung"] - x["hieu_qua"], 0)
-            cum = {i for d in sk if d["sk"] == "pro_mon" and MON_DANH.get(d.get("kieu")) == k for i in d.get("cum") or ()}; x["tu_dinh"] = sum(bool(set(d["bong"]) & cum) for d in md)
-            x["cach"] = "dùng = túi trừ (BN); đòn + trúng = pro_mon (TK) ghép máy dính trong vùng nổ (BN+); phí = dùng - có hiệu quả"
-        elif k == "spring":
-            vd = [g for g, t in lan if any(0 <= n["t"] - t <= 2.0 for n in tho["nhot"]) or any(m in ("autoshield", "cautoshield") and 0 <= tt - t <= 2.0 for m, _, tt, _ in tho["dung"])]
-            x["hieu_qua"] = x["dung"] - len(vd); x["phi"] = None; x["van_dinh"] = len(vd)
-            x["cach"] = "hiệu quả = nhảy xong 2 s không dính (BN). Thoát khi hết đường / đổi bên rồi nối: CẦN lý do nhảy (pro_lo_xo chỉ TK) + bộ chấm ô an toàn riêng"
-        elif k in KHIEN_TAY:
-            kt = [c for c in tho["khien"] if c["tay"] and any(m == k and -1.0 <= t - c["t"] <= 1.5 for m, _, t, _ in tho["dung"])]
-            x["hieu_qua"] = sum(c["do"] for c in kt); x["phi"] = sum(not c["do"] for c in kt); x["het_trong_tia"] = sum(c["het_trong"] for c in kt)
-            x["cach"] = "đỡ được = lúc khiên bật có tia chồng hộp nhân vật (BN, công thức dính của game); phí = bật mà không tia nào tới; hết khiên khi còn trong tia"
-        elif k in KIM:
-            x["hieu_qua"] = sum(n["kim"] and n["kq"] == "thoat" for n in tho["nhot"]); x["phi"] = max(x["dung"] - x["hieu_qua"], 0); x["chet_truoc_kim"] = sum(n["kq"] == "chet" and not n["kim"] for n in tho["nhot"])
-            x["cach"] = "hiệu quả = bị nhốt, túi Kim trừ, rồi thoát (BN); chết trước khi kịp Kim = nhốt kết thúc bằng gục mà Kim chưa trừ"
-        elif k in BAY:
-            x["hieu_qua"] = None; x["phi"] = None
-            if k == "glue": x["tu_dinh"] = sum(b[1] <= 3 < a[1] for a, b in zip(mt.toc_minh, mt.toc_minh[1:]))
-            x["cach"] = "dùng (BN). Máy dính / trượt / bị bom ẩn nhốt: CẦN ghép chỗ đặt món với hiệu ứng trên từng máy (hàng đợi hiệu ứng 0x7bd310 có trong bản ghi 's.hieu_ung' nhưng chưa ghép)" + ("; tự giẫm Keo = tốc mình tụt <= 3 (BN)" if k == "glue" else "")
-        elif k in DAU_TRAN:
-            x["hieu_qua"] = None; x["phi"] = None; x["dau_tran"] = bool(lan and lan[0][0] < 5.0)
-            x["cach"] = "dùng lúc nào (BN, giây trong trận); đủ đầu trận = lần đầu trước giây 5"
-        else: x["hieu_qua"] = x["phi"] = None; x["cach"] = "chưa có cách chấm riêng"
-        mon[k] = x
-    S["mon"] = ("mon", mon); S["mon_khong_dung"] = ("chu", ", ".join(TEN_MON.get(k, k) for k in tho["o_do"] if k and mon.get(k, {}).get("dung", 0) == 0) or "không")
-    S["_sach"] = sm; S["_gio"] = gio
+    r = doc_tho(f)
+    sm = sach_mang.mot(f, qt)
+    if not sm["du"]:
+        r["loi"].append("bản ghi thiếu hoặc lỗi")
+    nhot_cu, auto_cu = r["dinh_cu"]
+    cuu(r)
+    kich(r)
+    vt, gm = noi(r, .25 if sm["tre_p95"] < .1 else min(sm["tre_p95"]+.35, 1.5))
+    may = [z for z in r["ds"] if not z["minh"]]
+    minh = [z for z in r["ds"] if z["minh"]]
+    chet = [z for z in r["guc"] if not z["minh"]]
+    guc = any(z["minh"] for z in r["guc"])
+    thang = len(chet) == 4 and not guc
+    nh = [z for z in may if z["loai"] == "nhot"]
+    tu = [z for z in minh if z["loai"] == "nhot"]
+    ket = [z for z in nh if z["kq"] == "chet"]
+    cham = [z for z in chet if z["cham"] == "minh"]
+    sk = r["sk"]
+    nham = [d for d in sk if d["sk"] == "pro_cham" and d.get("nham")]
+    mon = mon_tran(r)
+    phut = r["gio"] / 60
+    S = dict(_thieu_tui=r["thieu_tui"], _dau_nao=r["dau_nao"], _sach=sm, _gio=r["gio"], _loi=r["loi"], _dau=r["dau"], _ban=r["ban"],
+             _vet=dict(bong=r["san"].bong, dinh=r["ds"], guc=r["guc"], dung=r["dung"], vong=vt, goc=gm),
+             thang=("ti", int(thang), 1), minh_guc=("ti", int(guc), 1),
+             may_chet_moi_tran=("dem", len(chet)), giay_ha_may_dau=("ds", [z["gio"] for z in cham[:1]]),
+             giay_thang=("ds", [r["gio"]] if thang else []),
+             nhot_den_chet_pt=("ti", len(ket), len(nh)),
+             nhot_den_chet_s=("ds", [z["ra"]-z["gio"] for z in ket]),
+             nhot_den_cham_pt=("ti", len(cham), len(nh)),
+             nhot_den_cham_s=("ds", [z["gio"]-z["nhot"] for z in cham]),
+             cham_tu_khai=ti(nham, lambda e: e.get("chet")),
+             tranh_chap=("dem", sum(z["tranh"] for z in may)),
+             goc_noi_pt=ti([d for d in gm if d.get("no") is not None], lambda d: d["noi"]),
+             goc_roi=("dem", sum("id" not in d for d in gm)),
+             lenh_roi=("dem", sum("id" not in d for d in vt)),
+             khong_noi=("dem", sum("id" in d and not d["noi"] for d in vt)),
+             goc_may=("dem", sum(d.get("goc_may", False) for d in vt)),
+             dinh=("dem", nhot_cu + auto_cu), bi_nhot=("dem", nhot_cu),
+             mat_khien_tu_dong=("dem", auto_cu), dinh_ghep=("dem", len(minh)),
+             het_duong=("dem", sum(e["sk"] == "pro_het_duong" for e in sk)),
+             het_duong_bn=None,
+             kim_cuu=("dem", sum("kim" in n and n["kq"] == "thoat" for n in tu)),
+             chet_truoc_kim=("dem", sum("kim" not in n and n["kq"] == "chet" for n in tu)),
+             thoat_khong_kim=("dem", sum("kim" not in n and n["kq"] == "thoat" for n in tu)),
+             pet_tu_khai=("dem", sum(d["sk"] == "pro_thoat" and d.get("nho") == "pet" for d in sk)),
+             bom_dang_dem_pt=("ds", [r["bom"]]), dung_yen_s=("ds", [r["yen"]]),
+             dung_yen_dai_s=("ds", [r["dai"]]), hop_le_s=("ds", [r["tong"]]),
+             giay_dinh_may_dau=("ds", [z["gio"] for z in may if z["nguon"] == "minh"][:1]),
+             giay_don_dau_tu_khai=("ds", [e["gio"] for e in sk if e["sk"] == "pro_don" and e.get("kieu") not in ("farm", None)][:1]),
+             mon=("mon", mon))
+    S["mon_khong_dung"] = ("chu", ", ".join(TEN_MON.get(k, k) for k, v in mon.items() if not v["dung"]) or "không") if sm["sach"] and not r["loi"] else None
+    for ben in ("minh", "may", "khong_ro"):
+        S["ha_"+ben] = "dem", sum(z["cham"] == ben for z in chet)
+        S["dinh_vi_bom_"+ben] = "dem", sum((z["nguon"] if z["nguon"] in ("minh","may") else "khong_ro") == ben for z in minh)
+    for loai, key in (("nhot", "nhot_may_moi_phut"), ("khien", "khien_may_bao_moi_phut")):
+        dem = Counter(z["nguon"] for z in may if z["loai"] == loai)
+        S[key] = "phut", dem["minh"], phut
+        for ben in NGUON:
+            S[loai+"_"+ben] = "dem", dem[ben]
+    S["nhot_may_chi_bom_minh"] = S["nhot_may_moi_phut"]
+    vong = Counter(min(d["k"], 3) for d in vt if d["cuoi"])
+    S["keo_1_2_3"] = "bo", [vong[i] for i in (1, 2, 3)]
+    S["phu_dung_o"] = ti([z for z in vt if z.get("noi") and not z["lech"]], lambda d: d["phu"])
+    S["lech_o"] = "dem", sum(z.get("lech", False) for z in vt)
+    for loai, ten in (("qua_cuoi", "phu_may_pt"), ("moi_qua", "phu_moi_qua_pt")):
+        c = [d for d in vt if d.get("noi") and (loai == "moi_qua" or d["cuoi"])]
+        S[loai+"_sat_pt"] = ti(c, lambda d: d["sat"])
+        S[loai+"_s"] = "ds", [d["doi"] for d in c]
+        S[ten] = ti(c, lambda d: d["phu"])
     return S
 
 
-# (nhóm, khoá, tên hiện, nguồn, tốt khi: "cao" / "thap" / None, ghi chú cần gì)
-BANG = [
-    ("KẾT QUẢ", "thang", "thắng", "BN", "cao", ""), ("KẾT QUẢ", "may_chet_moi_tran", "máy chết / trận", "BN", "cao", ""), ("KẾT QUẢ", "minh_guc", "mình gục", "BN", "thap", ""),
-    ("KẾT QUẢ", "giay_ha_may_dau", "giây hạ máy đầu (trung vị)", "BN", "thap", ""), ("KẾT QUẢ", "giay_thang", "giây thắng (trung vị)", "BN", "thap", ""),
-    ("TẤN CÔNG", "nhot_may_moi_phut", "máy bị nhốt có bom mình / phút", "BN+", "cao", ""), ("TẤN CÔNG", "nhot_may_chi_bom_minh", "  trong đó chỉ bom mình / phút", "BN+", "cao", ""),
-    ("TẤN CÔNG", "khien_may_bao_moi_phut", "khiên máy bị bào (bom mình) / phút", "BN+", "cao", ""), ("TẤN CÔNG", "nhot_den_chet_pt", "máy bị nhốt -> chết (cơ hội chạm)", "BN", "cao", "chưa tách ai chạm (mình hay máy khác): cần vị trí mình lúc máy gục"),
-    ("TẤN CÔNG", "nhot_den_chet_s", "từ nhốt tới chết (giây, trung vị)", "BN", "thap", ""), ("TẤN CÔNG", "cham_tu_khai", "chạm chết / chạm nhắm", "TK", "cao", ""),
-    ("NỐI BOM", "goc_noi_pt", "gốc múa được nối", "GH", "cao", ""), ("NỐI BOM", "qua_cuoi_sat_pt", "quả cuối <= 0,35 s", "GH", "cao", ""), ("NỐI BOM", "qua_cuoi_s", "quả cuối còn (giây, trung vị)", "GH", "thap", ""),
-    ("NỐI BOM", "phu_may_pt", "quả cuối trúng chỗ có máy", "GH", "cao", ""), ("NỐI BOM", "keo_1_2_3", "vòng nối 1 / 2 / >=3 quả", "TK", None, ""),
-    ("GIỮ MẠNG", "dinh", "DÍNH (nhốt + mất khiên tự động)", "BN", "thap", ""), ("GIỮ MẠNG", "bi_nhot", "  bị nhốt", "BN", "thap", ""), ("GIỮ MẠNG", "mat_khien_tu_dong", "  mất khiên tự động", "BN", "thap", ""),
-    ("GIỮ MẠNG", "dinh_vi_bom_minh", "dính vì bom mình", "BN+", "thap", ""), ("GIỮ MẠNG", "dinh_vi_bom_may", "dính có bom máy", "BN+", "thap", ""),
-    ("GIỮ MẠNG", "het_duong", "hết đường", "TK", "thap", "đếm từ bộ nhớ CHƯA làm: cần bộ chấm ô an toàn độc lập với não"),
-    ("GIỮ MẠNG", "kim_cuu", "Kim cứu (nhốt, Kim trừ, thoát)", "BN", None, ""), ("GIỮ MẠNG", "thoat_khong_kim", "thoát nhốt không trừ Kim (pet / hết giờ)", "BN", None, ""), ("GIỮ MẠNG", "pet_tu_khai", "pet cứu", "TK", None, ""),
-    ("NHỊP", "bom_dang_dem_pt", "% thời gian có bom mình đang đếm", "BN", "cao", ""), ("NHỊP", "dung_yen_s", "đứng yên tổng (giây)", "BN", None, ""), ("NHỊP", "dung_yen_dai_s", "đứng yên lâu nhất (giây)", "BN", None, ""),
-    ("NHỊP", "giay_dinh_may_dau", "giây máy dính bom mình lần đầu", "BN+", "thap", ""), ("NHỊP", "giay_don_dau_tu_khai", "giây đòn đầu (không farm)", "TK", "thap", ""),
-]
+BANG = {
+    "KẾT QUẢ": [
+        ("thang", "Thắng suy từ cờ gục"), ("minh_guc", "Mình gục"),
+        ("may_chet_moi_tran", "Máy chết"),
+        ("ha_minh", "Mình chạm khi máy gục"), ("ha_may", "Máy khác chạm"), ("ha_khong_ro", "Chưa rõ ai hạ"),
+        ("giay_ha_may_dau", "Giây mình hạ máy đầu"), ("giay_thang", "Giây thắng")],
+    "TẤN CÔNG": [
+        ("nhot_may_moi_phut", "CHÍNH · nhốt do bom mình / phút"),
+        *[("nhot_"+k, "Nhốt · "+v) for k, v in NGUON.items()],
+        ("khien_may_bao_moi_phut", "Bào khiên do bom mình / phút"),
+        *[("khien_"+k, "Bào · "+v) for k, v in NGUON.items()],
+        ("tranh_chap", "Máy dính · tranh chấp đòn", "GH"),
+        ("nhot_den_chet_pt", "Nhốt → gục / mọi nhốt"), ("nhot_den_chet_s", "Nhốt → gục (s)"),
+        ("nhot_den_cham_pt", "Mình chạm hạ / mọi nhốt"), ("nhot_den_cham_s", "Nhốt → mình chạm hạ (s)"),
+        ("cham_tu_khai", "Chạm chết / lần nhắm", "TK")],
+    "NỐI BOM": [
+        ("goc_noi_pt", "Gốc múa đã nối", "GH"), ("goc_roi", "Lệnh múa rơi", "GH"),
+        ("qua_cuoi_sat_pt", "Quả cuối ≤ 0,35 s", "GH"), ("qua_cuoi_s", "Đời quả cuối (s)", "GH"),
+        ("phu_may_pt", "Quả cuối phủ mới", "GH"), ("moi_qua_sat_pt", "Mọi quả nối ≤ 0,35 s", "GH"),
+        ("moi_qua_s", "Đời mọi quả nối (s)", "GH"), ("phu_moi_qua_pt", "Mọi quả nối phủ mới", "GH"),
+        ("phu_dung_o", "Phủ mới · chỉ lệnh đúng ô", "GH"), ("lech_o", "Ghép lệch một ô", "GH"),
+        ("goc_may", "Quả nối vào gốc máy", "GH"), ("lenh_roi", "Lệnh nối rơi", "GH"),
+        ("khong_noi", "Có bóng, chưa xác nhận nối", "GH"), ("keo_1_2_3", "Vòng 1 / 2 / ≥3 quả", "TK")],
+    "GIỮ MẠNG": [
+        ("dinh", "DÍNH"), ("bi_nhot", "Bị nhốt"), ("mat_khien_tu_dong", "Mất khiên tự động"),
+        ("dinh_ghep", "Dính ghép từng lượt (phân nguồn)"),
+        ("dinh_vi_bom_minh", "Dính do bom mình"), ("dinh_vi_bom_may", "Dính do bom máy"),
+        ("dinh_vi_bom_khong_ro", "Dính chưa rõ"), ("het_duong_bn", "Hết đường (chưa đo)"),
+        ("het_duong", "Hết đường tự khai", "TK"), ("kim_cuu", "Kim trừ kèm thoát"),
+        ("chet_truoc_kim", "Chết trước khi kịp Kim"), ("thoat_khong_kim", "Thoát không trừ Kim"),
+        ("pet_tu_khai", "Pet cứu", "TK")],
+    "NHỊP": [
+        ("hop_le_s", "Thời lượng hợp lệ (s)"), ("bom_dang_dem_pt", "% thời gian có bóng mình"),
+        ("dung_yen_s", "Đứng yên tổng (s)"), ("dung_yen_dai_s", "Đứng yên lâu nhất (s)"),
+        ("giay_dinh_may_dau", "Giây máy dính bom mình đầu tiên"),
+        ("giay_don_dau_tu_khai", "Giây đòn đầu ngoài farm", "TK")]
+}
 
 
 def gop(ds):
-    """[(kiểu, ...)] các trận -> (giá trị số | None, chữ, số mẫu)"""
     ds = [x for x in ds if x is not None]
-    if not ds: return None, "—", 0
+    if not ds:
+        return "—"
     k = ds[0][0]
-    if k == "dem": n = [x[1] for x in ds]; v = sum(n) / len(n); return v, f"{sum(n)} ({v:.2f}/trận)", sum(n)      # số mẫu = số lần xảy ra
-    if k == "ti": a = sum(x[1] for x in ds); b = sum(x[2] for x in ds); return (a / b if b else None), (f"{a}/{b} = {100 * a / b:.0f} %" if b else f"{a}/0"), b
-    if k == "phut": a = sum(x[1] for x in ds); b = sum(x[2] for x in ds); return (a / b if b else None), (f"{a / b:.2f} ({a} lần / {b:.1f} phút)" if b else "—"), a
-    if k == "ds": v = [y for x in ds for y in x[1]]; return (statistics.median(v) if v else None), (f"{statistics.median(v):.2f} (n {len(v)})" if v else "—"), len(v)
-    if k == "chu": return None, " | ".join(x[1] for x in ds), len(ds)
-    return None, "?", 0
+    if k == "ds":
+        v = [y for _, a in ds for y in a]
+        return f"{statistics.median(v):.2f} (n={len(v)})" if v else "—"
+    if k == "bo":
+        return " / ".join(str(sum(c)) for c in zip(*(z[1] for z in ds)))
+    a = sum(z[1] for z in ds)
+    if k == "dem":
+        return str(a) if len(ds) == 1 else f"{a} ({a/len(ds):.2f}/trận)"
+    b = sum(z[2] for z in ds)
+    if not b:
+        return "—"
+    if k == "phut":
+        return f"{a/b:.2f} ({a} lần / {b:.2f} phút)"
+    return f"{a}/{b} ({100*a/b:.1f} %)"
 
 
-def so_sanh(cu, moi, tot, qt, n_cu, n_moi):
-    """-> chữ so sánh 1 dòng: TỐT LÊN / XẤU ĐI / ngang / THIẾU MẪU"""
-    m = qt["mau"]["su_kien_min"]
-    if cu[0] is None or moi[0] is None or tot is None: return ""
-    if min(cu[2], moi[2]) < m: return "THIẾU MẪU"
-    if cu[0] == 0 and moi[0] == 0: return "ngang"
-    d = (moi[0] - cu[0]) / max(abs(cu[0]), 1e-9); r = qt["ket_luan"]["tan_cong"]["tot_len_tuong_doi"]
-    if abs(d) < r: return "ngang"
-    return "TỐT LÊN" if (d > 0) == (tot == "cao") else "XẤU ĐI"
+def dong_mon(ds):
+    n = sum(x["dung"] for x in ds)
+    if not ds:
+        return "—"
+    s = f"dùng {n}"
+    if ds[0]["hieu_qua"] is None:
+        s += " · ích — · phí — (chưa đo)"
+    else:
+        h = sum(x["hieu_qua"] for x in ds)
+        s += f" · ích {h}" + (f" ({100*h/n:.1f} %)" if n else "")
+    for key, ten in [("phi","phí"), ("chua_ro","chưa rõ"), ("no","nổ"), ("nhot","nhốt"),
+                     ("chi_khien","chỉ bào"), ("tranh","có tranh chấp"), ("tu_dinh","tự dính"),
+                     ("het_trong","hết trong tia")]:
+        if ds[0].get(key) is not None:
+            s += f" · {ten} {sum(x[key] for x in ds)}"
+    if "dau_tran" in ds[0]:
+        s += f" · trước 5 s {sum(x['dau_tran'] for x in ds)}/{len(ds)} · giây {[t for x in ds for t in x['gio']]}"
+    return s
 
 
-def in_bang(nhom, qt, tung=False):
-    """nhom: {"cu": [(tên, S)], "moi": [...]} hoặc {"": [...]}"""
-    ten = list(nhom); rong = 46
-    print(f"\n{'':{rong}} | " + " | ".join(f"{('BẢN ' + k.upper()) if k else 'GỘP':>30}" for k in ten) + " | nguồn | so sánh (mới so với cũ)")
-    G = {}
-    for nh, k, hien, ng, tot, can in BANG:
-        g = [gop([S.get(k) for _, S in nhom[x] if S["_tinh"]]) for x in ten]; G[k] = g
-        ss = so_sanh(g[0], g[1], tot, qt, len(nhom[ten[0]]), len(nhom[ten[1]])) if len(ten) == 2 else ""
-        print(f"[{nh[:8]:8}] {hien[:35]:35} | " + " | ".join(f"{x[1][:30]:>30}" for x in g) + f" | {ng:5} | {ss}" + (f"   (cần: {can})" if can else ""))
+NHAN = {"cu": "Cũ", "moi": "Mới", "": "Gộp"}
+
+
+def in_bang(nhom, tung):
+    print("\nBN bộ nhớ · GH ghép lệnh với bản ghi · TK bot tự khai. Giây và % thời gian lấy trung vị.")
+    print(" " * 37 + " | ".join(f"{NHAN[x].upper():>27}" for x in nhom))
+    gop_tran = {x: [s for _, s in ds if s["_tinh"]] for x, ds in nhom.items()}
+    for muc, dong in BANG.items():
+        print(f"\n[{muc}]")
+        for k, ten, *ng in dong:
+            print(f"{(ng or ['BN'])[0]} {ten:32}  " + " | ".join(f"{gop([s[k] for s in ds]):>27}" for ds in gop_tran.values()))
+            if tung:
+                for x, ds in nhom.items():
+                    print("   ", NHAN[x], " · ".join(f"{t} {gop([s[k]])}" for t, s in ds))
+    print("\n[MÓN] Dùng theo túi BN. Nguồn đầu dòng áp dụng cho hiệu quả.")
+    def hien(s, k):
+        return k in s["mon"][1] and (s["mon_khong_dung"] or s["mon"][1][k]["dung"])
+    for k in dict.fromkeys(k for ds in nhom.values() for _, s in ds if tung or s["_tinh"]
+                           for k in s["mon"][1] if hien(s, k)):
+        ng = "GH" if k in MON_DANH.values() else "BN"
+        print(f"{ng} {TEN_MON.get(k, k):21} " + " | ".join(
+            f"{NHAN[x]} {dong_mon([s['mon'][1][k] for s in ds if hien(s, k)])}" for x, ds in gop_tran.items()))
         if tung:
-            for x in ten: print(f"{'':{rong}}   {x or 'trận'}: " + ", ".join(f"{t}: {gop([S.get(k)])[1]}" for t, S in nhom[x]))
-    print("\n[MÓN] mỗi món: dùng · có hiệu quả · tỉ lệ · phí (dùng mà không được gì) · chi tiết. Chỉ trận sạch.")
-    mons = list(dict.fromkeys(k for x in ten for _, S in nhom[x] if S["_tinh"] for k in S["mon"][1]))
-    for k in mons:
-        dong = []
-        for x in ten:
-            ds = [S["mon"][1][k] for _, S in nhom[x] if S["_tinh"] and k in S["mon"][1]]
-            if not ds: dong.append("—"); continue
-            u = sum(d["dung"] for d in ds); h = [d["hieu_qua"] for d in ds if d.get("hieu_qua") is not None]; p = [d["phi"] for d in ds if d.get("phi") is not None]
-            ct = {CT[c]: sum(d.get(c, 0) for d in ds) for c in CT if any(c in d for d in ds)}
-            dau = [d["dau_tran"] for d in ds if "dau_tran" in d]; gi = [g for d in ds for g in d["gio"]][:12]
-            s = f"dùng {u}" + (f" · hiệu quả {sum(h)}" + (f" ({100 * sum(h) // u} %)" if u else "") if h else " · hiệu quả —") + (f" · phí {sum(p)}" if p else "")
-            s += "".join(f" · {c} {v}" for c, v in ct.items()) + (f" · đủ đầu trận {sum(dau)}/{len(dau)}" if dau else "") + (f" · giây {gi}" if k in DAU_TRAN and gi else "")
-            dong.append(s)
-        cach = next((S["mon"][1][k]["cach"] for x in ten for _, S in nhom[x] if k in S["mon"][1]), "")
-        print(f"  {TEN_MON.get(k, k):16} | " + " | ".join(f"{'BẢN ' + x.upper() + ': ' if x else ''}{d}" for x, d in zip(ten, dong)) + f"\n  {'':16}   cách chấm: {cach}")
-    print("  món mang mà cả trận không dùng: " + " | ".join(f"{x or 'gộp'}: " + "; ".join(f"{t}: {S['mon_khong_dung'][1]}" for t, S in nhom[x]) for x in ten))
-    return G
+            for ds in nhom.values():
+                for t, s in ds:
+                    m = s["mon"][1].get(k)
+                    if hien(s, k):
+                        print(f"    {t} {dong_mon([m])}")
+    print("BN Món mang mà không dùng (chỉ trận sạch)")
+    for ds in nhom.values():
+        for t, s in ds:
+            if s["mon_khong_dung"]:
+                print("   ", t, s["mon_khong_dung"][1])
 
 
-def ket_luan(G, nhom, qt):
-    c = qt["ket_luan"]; n = {x: sum(S["_sach"]["sach"] for _, S in nhom[x]) for x in nhom}; can = qt["mau"]["tran_sach_moi_ben"]
-    print(f"\nKẾT LUẬN (máy tính theo cham/quy_tac.json; Claude chính đọc lại trước khi báo): trận sạch cũ {n['cu']}, mới {n['moi']}")
-    if min(n.values()) < can: print(f"  THIẾU MẪU: cần >= {can} trận sạch mỗi bên. Chưa kết luận."); return 2
-    xau = []
-    for k, ng in (("dinh", "dinh_moi_tran_them_toi_da"), ("het_duong", "het_duong_moi_tran_them_toi_da")):
-        a, b = G[k][0][0], G[k][1][0]
-        if a is not None and b is not None and b - a > c["giu_mang"][ng]: xau.append(f"{k} {a:.2f} -> {b:.2f}/trận")
-    tot = [k for k in c["tan_cong"]["so"] if so_sanh(G[k][0], G[k][1], "cao", qt, n["cu"], n["moi"]) == "TỐT LÊN"]
-    thieu = [k for k in c["tan_cong"]["so"] if so_sanh(G[k][0], G[k][1], "cao", qt, n["cu"], n["moi"]) == "THIẾU MẪU"]
-    print(f"  giữ mạng: {'XẤU ĐI (' + '; '.join(xau) + ')' if xau else 'không xấu đi'} (hết đường là số bot tự khai)")
-    print(f"  tấn công tốt lên: {tot or 'không số nào'}" + (f"; thiếu mẫu: {thieu}" if thieu else ""))
-    if xau: print("  => BỎ bản mới (giữ mạng xấu đi)"); return 1
-    if tot: print("  => GIỮ bản mới (giữ mạng không xấu đi, có số tấn công tốt lên)"); return 0
-    print("  => CHƯA ĐỦ để giữ (không số tấn công nào tốt lên rõ): đánh thêm lô hoặc xem nhóm khác để hiểu"); return 1
+def xet_cap(cap, qt):
+    """Chỉ lấy số BN từ các cặp đã kiểm tra đầu vào. Mã 0 giữ, 1 bỏ, 2 chưa rõ."""
+    c = qt["ket_luan"]
+    gm, tc = c["giu_mang"], c["tan_cong"]
+    if len(cap) < qt["mau"]["tran_sach_moi_ben"]:
+        return 2, f"thiếu cặp sạch ({len(cap)})"
+    ds = [s for p in cap for s in p]
+    if any(not s["_sach"]["sach"] or s["_loi"] or not s.get("dinh") or
+           not s.get(tc["so"]) or s[tc["so"]][2] <= 0 for s in ds):
+        return 2, "trận lỗi hoặc thiếu số BN"
+    tang = [b["dinh"][1]-a["dinh"][1] for a, b in cap]
+    xau = sum(v >= gm["bo_khi_tang_tu_lan_moi_cap"] for v in tang)
+    if xau >= gm["bo_tu_so_cap"]:
+        return 1, f"dính tăng ở {xau}/{len(cap)} cặp. Chênh từng cặp {tang}"
+    if sum(tang) > gm["dinh_them_toi_da"]:
+        return 2, f"dính tăng {sum(tang)} lần. Chênh từng cặp {tang}"
+    hd = [s.get("het_duong_bn") for s in ds]
+    if any(hd):
+        if not all(hd):
+            return 2, "thiếu số hết đường BN ở một số trận"
+        if sum(b["het_duong_bn"][1]-a["het_duong_bn"][1] for a,b in cap) > gm["het_duong_bn_them_toi_da"]:
+            return 2, "hết đường BN tăng"
+    def tong(ben):
+        v = [p[ben][tc["so"]] for p in cap]
+        return sum(z[1] for z in v), sum(z[2] for z in v)
+    a, ta = tong(0)
+    b, tb = tong(1)
+    if min(a,b) < qt["mau"]["su_kien_min"] or not a:
+        return 2, f"thiếu mẫu nhốt do bom mình ({a} và {b})"
+    hon = sum(y[tc["so"]][1]*x[tc["so"]][2] > x[tc["so"]][1]*y[tc["so"]][2] for x,y in cap)
+    ti_le = b*ta/(a*tb) - 1
+    ly_do = f"dính {sum(tang):+d}, nhốt/phút {a/ta:.3f} → {b/tb:.3f} ({ti_le:+.2%}), hơn {hon}/{len(cap)} cặp"
+    if ti_le + 1e-12 >= tc["tot_len_tuong_doi"] and hon*3 >= tc["cap_hon_moi_ba"]*len(cap):
+        return 0, ly_do
+    return 2, ly_do
+
+
+def doc_lo(p):
+    """Đối chiếu KQ_TRAN đúng tệp, cả chuỗi phải khớp. Không sửa JSON gốc."""
+    lo = json.loads(p.read_text(encoding="utf-8"))
+    if not p.stem.startswith("lo_"): return lo
+    log = p.with_name(p.stem[3:] + ".log")
+    if not log.is_file(): return lo
+    ds = []
+    for l in log.read_text(encoding="utf-8").splitlines():
+        if l.strip().startswith("KQ_TRAN "):
+            d = json.loads(l.strip()[8:])
+            if any(d.get("file") == t.get("file") for t in lo["tran"]):
+                ds.append(d)
+    if len(ds) != len(lo["tran"]):
+        raise ValueError("thiếu hoặc lặp KQ_TRAN trong nhật ký")
+    for d, t in zip(ds, lo["tran"]):
+        if (not d.get("ban") or any(d[k] != t[k] for k in ("file","ma","guc","so_nhot","nguoi_that"))
+                or t.get("dau_ban", d["ban"]) != d["ban"] or t.get("dau_nao") != d.get("dau_nao")):
+            raise ValueError("KQ_TRAN không khớp nhật ký lô")
+        if "dau_ban" not in t:
+            print(f"  Đối chiếu {log.name} · {d['file']} · dấu {d['ban']}")
+            t["dau_ban"] = d["ban"]
+    return lo
+
+
+def kiem_lo(lo, ds, qt, tham_khao=False):
+    """ds theo thứ tự chơi, gồm cả trận bẩn. Chỉ bù cùng bên."""
+    if not tham_khao and ("ma_ra" not in lo or "bo_kiem_may" not in lo):
+        raise ValueError("thiếu mã kết thúc hoặc cờ bỏ kiểm máy, chỉ dùng đối chiếu")
+    if "bo_kiem_may" in lo and lo["bo_kiem_may"] is not False:
+        raise ValueError("bỏ kiểm máy hoặc cờ không hợp lệ")
+    if not lo.get("xong") or lo.get("don") != "ok" or any(
+            type(lo[k]) is not int or lo[k] != 0 for k in ("ma","ma_ra") if k in lo):
+        raise ValueError("lô dở hoặc dọn phòng lỗi")
+    if not lo.get("cu") or not lo.get("moi") or lo["cu"] == lo["moi"]:
+        raise ValueError("thiếu bản hoặc hai bên cùng một bản")
+    for d in [lo, *lo["tran"]]:
+        if any(d.get(k) for k in ("chan_doan", "ca_khong_sach", "bo_kiem_may", "thu_kho", "thu_xem",
+                                   "bo_tran", "loi", "dung", "nguoi_that", "nguoi_la")):
+            raise ValueError("có cờ chẩn đoán, trận lỗi hoặc người lạ")
+    if len(ds) != len(lo["tran"]) or not ds:
+        raise ValueError("thiếu bản ghi của lô")
+    ten = ("cu", "moi") if lo["tran"][0]["ban"] == "cu" else ("moi", "cu")
+    sach = []
+    bu = False
+    dau = defaultdict(set)
+    for d, s in zip(lo["tran"], ds):
+        ben = d["ban"]
+        if d.get("nguoi_that") != [] or type(d.get("so_nhot")) is not int or not 0 <= d["so_nhot"] < 2:
+            raise ValueError("người lạ, nhốt ≥ 2 hoặc thiếu kết quả trận")
+        if ben != ten[len(sach)%2] or d.get("danh_bu") is not bu:
+            raise ValueError("sai thứ tự xen kẽ hoặc đánh bù")
+        if type(d.get("ma")) is not int or d["ma"] != 0 or s["_loi"] or d.get("sach") is not s["_sach"]["sach"]:
+            raise ValueError("trận lỗi hoặc độ sạch không khớp")
+        if d.get("commit") != lo[ben]:
+            raise ValueError("đổi bản giữa lô")
+        ban = d.get("dau_ban") or s.get("_ban")
+        if not ban or (s.get("_ban") and s["_ban"] != ban) or d.get("dau_nao") != s.get("_dau_nao"):
+            raise ValueError("dấu bản không khớp")
+        dau[ben].add(ban)
+        bu = not s["_sach"]["sach"]
+        if not bu:
+            sach.append(s)
+        elif not sach:
+            raise ValueError("trận đầu không sạch")
+    if bu or len(sach) != qt["danh_lo"]["so_tran"] or len(ds)-len(sach) > qt["danh_lo"]["danh_bu_toi_da"]:
+        raise ValueError("lô thiếu cặp sạch hoặc sai số trận bù")
+    if any(len(dau[x]) != 1 for x in ten):
+        raise ValueError("dấu bản thay đổi giữa lô")
+    ban = (next(iter(dau["cu"])), next(iter(dau["moi"])))
+    if not all(ban) or ban[0] == ban[1] or (
+            all(re.fullmatch("[0-9a-f]{7,40}", k) for k in ban)
+            and (ban[0].startswith(ban[1]) or ban[1].startswith(ban[0]))):
+        raise ValueError("hai bên cùng dấu bản")
+    cap = list(zip(sach[::2], sach[1::2]))
+    return cap if ten[0] == "cu" else [(b,a) for a,b in cap], ban, ten[0]
+
+
+def ket_luan(nhom, cac_lo, qt, chan_doan):
+    if chan_doan:
+        return 2, "dùng cờ chẩn đoán"
+    if not cac_lo:
+        n = [sum(s["_tinh"] for _,s in ds) for ds in nhom.values()]
+        return 2, f"sạch cũ {n[0]}, mới {n[1]}. Cần --lo để xác minh cặp, trạng thái lô và bản"
+    try:
+        cap, luu_y = kiem_cac_lo(cac_lo, qt)
+    except ValueError as e:
+        return 2, str(e)
+    if luu_y:
+        return 2, luu_y
+    return xet_cap(cap, qt)
+
+
+def kiem_cac_lo(cac_lo, qt):
+    """Kiểm trước khi in bất kỳ tổng gộp nào, kể cả khi chỉ đối chiếu."""
+    cap, nao, dau = [], None, None
+    gop_lo = len(cac_lo) > 1
+    dau_cac_lo = []
+    thieu = False
+    cung = {k: ds[0] for ds in qt.get("gop_tham_khao", {}).get("cung_nao", []) for k in ds}
+    da_doc = set()
+    for lo, ds in cac_lo:
+        for s in ds:
+            if s.get("_dau") in da_doc:
+                raise ValueError("trùng bản ghi")
+            if s.get("_dau"):
+                da_doc.add(s["_dau"])
+        p, b, ben = kiem_lo(lo, ds, qt, tham_khao=gop_lo)
+        thieu |= "ma_ra" not in lo or "bo_kiem_may" not in lo
+        dau_cac_lo.append(f"{lo.get('ten','lô')} cũ {b[0]}, mới {b[1]}")
+        an = []
+        for x, ma in zip(("cu", "moi"), b):
+            ds_nao = {t.get("dau_nao") for t in lo["tran"] if t["ban"] == x}
+            if len(ds_nao) != 1:
+                raise ValueError("đổi dấu não trong lô")
+            d = ds_nao.pop()
+            if d is not None and not re.fullmatch("[a-f0-9]{64}", d):
+                raise ValueError("dấu não không hợp lệ")
+            an.append(d or cung.get(ma, ma))
+        if an[0] == an[1]:
+            raise ValueError("hai bên cùng não")
+        if nao and (nao != an or dau == ben):
+            raise ValueError("lô bổ sung phải giữ hai não và đảo bên đánh trước")
+        cap.extend(p)
+        nao, dau = an, ben
+    if gop_lo:
+        ly = f"gộp có điều kiện · {len(cap)} cặp · " + " | ".join(dau_cac_lo)
+        if thieu: ly += " · thiếu mã kết thúc hoặc cờ bỏ kiểm máy"
+        return cap, ly
+    return cap, None
+
+
+def chay(a):
+    qt = sach_mang.quy_tac()
+    nhom, cac_lo = {}, []
+    tep, dau = set(), set()
+
+    def them(ben, f, d=None):
+        f = file_(f)
+        if f in tep:
+            raise ValueError(f"trùng tệp {f}")
+        tep.add(f)
+        s = mot_tran(f, qt)
+        if s["_dau"] in dau:
+            raise ValueError(f"trùng nội dung bản ghi {f}")
+        dau.add(s["_dau"])
+        s["_file"] = str(f)
+        s["_tinh"] = not s["_loi"] and (s["_sach"]["sach"] or a.ca_khong_sach)
+        ten = f.name.removesuffix("_pro.jsonl.gz")
+        nhom[ben].append((ten, s))
+        print(f"{NHAN[ben]} {ten} · BN {s['_gio']:.3f} s · {sach_mang.chu(s['_sach'])}")
+        if d:
+            print(f"  Nhật ký lô · tải {d.get('tai_dau')} → {d.get('tai_cuoi')}, mã con {d.get('ma')}, dấu {d.get('dau_ban') or s['_ban'] or '—'}")
+        if s["_thieu_tui"]:
+            print("  THIẾU MẪU TÚI · giây", ", ".join(map(str, s["_thieu_tui"])))
+        if s["_loi"]:
+            print("  LOẠI · " + ", ".join(s["_loi"]))
+        return s
+
+    if a.ca_khong_sach:
+        print("CHẨN ĐOÁN · Gộp cả trận không sạch. Không quyết định.")
+    if a.lo:
+        if a.tran or a.cu is not None or a.moi is not None:
+            raise ValueError("không trộn --lo với trận chọn tay")
+        nhom = {"cu": [], "moi": []}
+        for p in a.lo:
+            lo = doc_lo(Path(p))
+            print(f"Lô {p} · cũ {lo.get('cu')} · mới {lo.get('moi')}")
+            ds = []
+            for d in lo["tran"]:
+                if not d.get("file") or d.get("ma") != 0:
+                    raise ValueError(f"trận thiếu tệp hoặc tiến trình con lỗi (mã {d.get('ma')})")
+                ds.append(them(d["ban"], BG / d["file"], d))
+            cac_lo.append((lo, ds))
+    elif a.cu is not None or a.moi is not None:
+        if a.tran:
+            raise ValueError("không trộn trận lẻ với hai nhóm")
+        nhom = {"cu": [], "moi": []}
+        for ben, ds in (("cu", a.cu), ("moi", a.moi)):
+            for p in ds or []:
+                them(ben, p)
+    else:
+        nhom = {"": []}
+        for p in a.tran:
+            them("", p)
+    if not tep:
+        raise ValueError("chưa chọn trận")
+    if len(cac_lo) > 1:
+        _, ly = kiem_cac_lo(cac_lo, qt)
+        print(ly)
+    in_bang(nhom, a.tung_tran)
+    if a.json:
+        ra = Path(a.json).resolve()
+        if ra in tep or ra in {Path(p).resolve() for p in a.lo} or ra.suffix != ".json":
+            raise ValueError("cần tệp .json đầu ra riêng")
+        with ra.open("w", encoding="utf-8") as f:
+            json.dump(nhom, f, ensure_ascii=False, indent=2)
+    print("\nDấu SHA-256 của thước")
+    for p in (D/"quy_tac.json", D/"bang_diem.py", D/"sach_mang.py", BG.parent/"ghi.py", BG.parent/"doc_game.py"):
+        print(p.name, hashlib.sha256(p.read_bytes()).hexdigest())
+    if len(nhom) == 1:
+        return 2 if any(s["_loi"] for _,s in nhom[""]) else 0
+    ma, ly = ket_luan(nhom, cac_lo, qt, a.ca_khong_sach)
+    print("\nKẾT LUẬN ·", ["GIỮ", "BỎ", "CHƯA KẾT LUẬN"][ma], "·", ly)
+    if ma == 2 and len(cac_lo) < 2 and not any("ma_ra" not in lo or "bo_kiem_may" not in lo for lo, _ in cac_lo):
+        print("Khi đủ điều kiện, đánh thêm một lô đảo bên đánh trước.")
+    return ma
 
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); ap.add_argument("tran", nargs="*"); ap.add_argument("--lo"); ap.add_argument("--cu", nargs="*"); ap.add_argument("--moi", nargs="*")
-    ap.add_argument("--tung-tran", action="store_true"); ap.add_argument("--json"); ap.add_argument("--ca-khong-sach", action="store_true", help="CHẨN ĐOÁN: tính cả trận không sạch vào số gộp (kết luận vẫn chỉ đếm trận sạch)"); a = ap.parse_args()
-    qt = sach_mang.quy_tac(); tai = {}
-    if a.lo:
-        lo = json.load(open(a.lo, encoding="utf-8")); ds = {"cu": [], "moi": []}
-        for t in lo["tran"]:
-            if t.get("file"): ds[t["ban"]].append(os.path.join(BG, t["file"])); tai[t["file"]] = (t.get("tai_dau"), t.get("tai_cuoi"), t.get("dau_ban"))
-        print(f"LÔ {lo.get('ten')}: bản cũ {lo.get('cu')}, bản mới {lo.get('moi')}, bắt đầu {lo.get('bat_dau')}")
-    elif a.cu is not None or a.moi is not None: ds = {"cu": a.cu or [], "moi": a.moi or []}
-    else: ds = {"": a.tran}
-    if not any(ds.values()): print(__doc__); return 2
-    nhom = {}
-    for x, ts in ds.items():
-        nhom[x] = []
-        for t in ts:
-            f = file_(t); print(f"... đang tính {os.path.basename(f)}", file=sys.stderr, flush=True); S = mot_tran(f, qt); S["_tinh"] = S["_sach"]["sach"] or a.ca_khong_sach; nhom[x].append((os.path.basename(f)[9:15], S))
-    if a.ca_khong_sach: print("CHÚ Ý: --ca-khong-sach: số gộp có cả trận KHÔNG SẠCH (chỉ để chẩn đoán, không dùng để so bản)")
-    print("\nĐIỀU KIỆN TRẬN (không sạch = bị loại khỏi số gộp):")
-    for x in nhom:
-        for t, S in nhom[x]:
-            tt = tai.get(os.path.basename(file_(t)) if not os.path.exists(t) else os.path.basename(t))
-            print(f"  {('bản ' + x) if x else ''} {t}: {S['_gio']:.0f} s, {sach_mang.chu(S['_sach'])}" + (f"; tải máy {tt[0]} -> {tt[1]}, dấu bản {tt[2]}" if tt else "; tải máy: không có (chỉ lô do danh_lo.py ghi mới có)"))
-    G = in_bang(nhom, qt, a.tung_tran); ma = ket_luan(G, nhom, qt) if set(nhom) == {"cu", "moi"} else 0
-    print(f"\nMã băm: quy_tac.json {bam(os.path.join(D, 'quy_tac.json'))}, bang_diem.py {bam(os.path.abspath(__file__))}, sach_mang.py {bam(os.path.join(D, 'sach_mang.py'))}; bộ đo trong nao_pro: " + ", ".join(f"{x} {bam(os.path.join(NP, x))}" for x in BO_DO))
-    if a.json: json.dump({x: [(t, {k: v for k, v in S.items()}) for t, S in nhom[x]] for x in nhom}, open(a.json, "w"), ensure_ascii=False, default=str)
-    return ma
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("tran", nargs="*")
+    ap.add_argument("--lo", action="append", default=[])
+    ap.add_argument("--cu", nargs="+")
+    ap.add_argument("--moi", nargs="+")
+    ap.add_argument("--tung-tran", action="store_true")
+    ap.add_argument("--ca-khong-sach", action="store_true")
+    ap.add_argument("--json")
+    try:
+        return chay(ap.parse_args())
+    except (ValueError, KeyError, OSError, EOFError, TypeError, IndexError, AttributeError, zlib.error) as exc:
+        print(f"CHƯA KẾT LUẬN · {exc}", file=sys.stderr)
+        return 2
 
 
 if __name__ == "__main__":

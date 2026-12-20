@@ -27,15 +27,118 @@ def doc_tsp():
     with open(os.path.join(D, "thong_so_pro.json"), encoding="utf-8") as f: return json.load(f)
 
 
+class GhiOThem:
+    """Chỉ chạy trong luồng đọc của BoGhi. Không đưa các ô mới vào mẫu của não."""
+    def __init__(self, sk, ts):
+        self.sk, self.ts = sk, ts
+        self.dau = None
+        self.hong = False
+
+    @staticmethod
+    def _doc(doc, ds):
+        if any(a <= 0x10000 or n <= 0 for a, n in ds): raise ValueError("địa chỉ")
+        ra = doc.doc_nhieu(ds)
+        if len(ra) != len(ds) or any(not b or len(b) != n for b, (_, n) in zip(ra, ds)):
+            raise ValueError("thiếu byte")
+        return ra
+
+    def _chu(self, doc, b, o):
+        n = b[o + 23]
+        if n & 0x80:
+            a, n = struct.unpack_from("<QQ", b, o)
+            if not 0 < n <= self.ts["chuoi_max"]: raise ValueError("chuỗi dài")
+            d, = self._doc(doc, [(a, n)])
+        elif n <= 22: d = b[o:o + n]
+        else: raise ValueError("chuỗi ngắn")
+        return d.decode("utf-8")
+
+    def _map(self, doc, dau, vec):
+        # libc++ map<string, ...>. Gộp các cây theo tầng, không giữ con trỏ qua mẫu.
+        cho, da, ra, dem = [], set(), {}, {}
+        for k, b in dau.items():
+            _, a, n = struct.unpack("<3Q", b)
+            if n > self.ts["toi_da"]: raise ValueError("map quá dài")
+            ra[k], dem[k] = {}, n
+            if n: cho.append((k, a))
+        while cho or vec:
+            ds = [(a, 0x50 if k == "pet" else 0x40) for k, a in cho]
+            for k, a in cho:
+                if a & 7 or a in da or dem[k] <= 0: raise ValueError("nút map")
+                da.add(a)
+                dem[k] -= 1
+            buf = self._doc(doc, ds + ([vec] if vec else []))
+            if vec:
+                ra["thoat_vt"] = list(struct.iter_unpack("<ffII", buf.pop()))
+                vec = None
+            sau = []
+            for (k, _), b in zip(cho, buf):
+                i = self._chu(doc, b, 0x20)
+                if not i or i in ra[k]: raise ValueError("id map")
+                ra[k][i] = self._chu(doc, b, 0x38) if k == "pet" else struct.unpack_from("<I", b, 0x38)[0]
+                sau.extend((k, a) for a in struct.unpack_from("<2Q", b) if a)
+            cho = sau
+        if any(dem.values()): raise ValueError("map đổi giữa mẫu")
+        ra.setdefault("thoat_vt", [])
+        return ra
+
+    def _thua(self, doc, t):
+        pet = not self.cu.get("pet") and t - self.dau <= self.ts["thu_pet"]
+        ds = [(doc.goc + 0x7bd1f0, 72)]
+        if pet: ds.append((doc.goc + 0x7bd040, 24))
+        b, *p = self._doc(doc, ds)
+        dau = {"khien_doi": b[:24], "thoat": b[48:]}
+        if p: dau["pet"] = p[0]
+        a, z = struct.unpack_from("<QQ", b, 24)
+        n, du = divmod(z - a, 0x10)
+        if du or not 0 <= n <= self.ts["toi_da"]: raise ValueError("vector thoát")
+        return self._map(doc, dau, (a, z - a) if n else None)
+
+    def nhip(self, doc, s, phi):
+        try:
+            if s["man"] != 4:
+                self.dau = None
+                self.hong = False
+                return
+            if self.hong: return
+            t = s["t"]
+            if self.dau is None:
+                self.dau = self.tiep = t
+                self.cu = {}
+            moi = {} if phi is None else {"phi_tieu": phi}
+            if t >= self.tiep:
+                self.tiep = t + self.ts["chu_ky"]
+                moi.update(self._thua(doc, t))
+            doi = {k: v for k, v in moi.items() if self.cu.get(k) != v}
+            if doi:
+                self.sk("o_them", **doi)
+                self.cu.update(doi)
+        except Exception as e:
+            self.hong = True
+            try: self.sk("o_them_loi", loi=type(e).__name__)
+            except Exception: pass
+
+
 class NguonMauPro(choi.NguonMau):
     """luồng đọc giao mẫu xong thì ĐỢI não tính + gửi phím rồi mới nén / ghi file: hai luồng không tranh GIL (p99 mẫu -> phím). Não rảnh hoặc quá 12 ms thì không đợi"""
     def __init__(self, g):
         super().__init__(g); truoc = g.doc.doc; self.xong = threading.Event(); self.xong.set()
 
+        them = None
+        try:
+            opt = doc_tsp().get("o_them")
+            if opt and opt.get("bat"): them = GhiOThem(g.su_kien, opt)
+        except Exception as e:
+            try: g.su_kien("o_them_loi", loi=type(e).__name__)
+            except Exception: pass
+
         def doc():
             s = truoc(); NguonMauPro.xong_that = bool(s and s.get("xong")) or NguonMauPro.xong_that and bool(s and s.get("man") == 4)
-            if s is not None and s["man"] == 4 and self.s is not None: self.s = {**self.s, "phi_tieu": self._phi_tieu(g.doc), "ctrl": self._ctrl(g.doc)}
+            phi = None
+            if s is not None and s["man"] == 4 and self.s is not None:
+                phi = self._phi_tieu(g.doc)
+                self.s = {**self.s, "phi_tieu": phi, "ctrl": self._ctrl(g.doc)}
             if s is not None and self.cho_mau: self.cho_mau = False; self.xong.clear(); self.xong.wait(0.012)
+            if them is not None and s is not None: them.nhip(g.doc, s, phi)
             return s
         g.doc.doc = doc
 

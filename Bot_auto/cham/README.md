@@ -4,14 +4,14 @@ Lập 20/12/2026 theo báo cáo soát [../tai_lieu/phan_tich/20261220_soat_quy_t
 (6 trận xen kẽ cũ / mới, kiểm máy trước, thước nhiều thông số, phòng giả chỉ là bộ lọc ~15 phút).
 
 **Thư mục này và `quy_tac.json` chỉ Claude chính sửa. Agent viết code não KHÔNG sửa `cham/`, `nao_pro/dat_lo.py`, `nao_pro/dem_*.py`, `nao_pro/mo_tran.py`, `nao_pro/do/loai_goc.py`, `nao_pro/do/gon.py`.**
-`bang_diem.py` in mã băm của chúng ở cuối bảng: số băm đổi giữa 2 lần chấm = có người sửa thước.
+`bang_diem.py` in dấu các tệp trực tiếp dùng để chấm ở cuối bảng.
 
 Chạy từ `Bot_auto/`, python = `~/SacNuocAutoClick/.venv/bin/python` (gọi tắt `PY`).
 
 ## 1. Kiểm trước khi đánh: `nao_pro/truoc_tran.py` (chỉ đọc)
 `PY nao_pro/truoc_tran.py` → từng dòng `ĐẠT` / `KHÔNG` / `LƯU Ý` + lý do. Mã 0 = nên đánh, 1 = không (đọc dòng `KHÔNG`, báo người dùng tắt bớt).
 Kiểm: tải máy, League of Legends / Riot (chỉ in TÊN ứng dụng), ping máy chủ game, game HLM36 (tìm PID qua `command3.txt`) đúng nick `xHyo` + đúng kênh
-`free6` (Tự do · Kênh 6, đọc bộ nhớ 0x7bca38) + ở sảnh / phòng + không hộp thoại, không việc nặng / bàn kiểm nào đang chạy, không lô khác đang đánh.
+`free6` (Tự do · Kênh 6, đọc bộ nhớ 0x7bca38) + ở sảnh sạch, không hộp thoại, không việc nặng / bàn kiểm nào đang chạy, không lô khác đang đánh.
 Chỉ in: ô đồ 1-8, trễ game tự đo (ở sảnh là số cũ), file não sửa dở.
 
 ## 2. Đánh 1 lô 6 trận xen kẽ: `nao_pro/danh_lo.py`
@@ -19,36 +19,81 @@ Chỉ in: ô đồ 1-8, trễ game tự đo (ở sảnh là số cũ), file não
 python3 do_dac/chay_roi.py do_dac/ban_ghi/lo8.log PY -u nao_pro/danh_lo.py --cu d6f8b83 --moi cay --ten lo8
 ```
 - `--cu` commit bản cũ (xuất ra `do_dac/ban_ghi/ban_lo/<commit>/`, không đụng cây làm việc); `--moi cay` = cây làm việc (hoặc 1 commit).
-- Vòng 2a (soi Codex): giữ khoá flock `/tmp/sacnuoc_dang_danh` TRƯỚC mọi việc (bận → mã 10); hồ sơ cố định xHyo / command3.txt / free6, đúng 1 PID cho tệp lệnh.
-- Cha dựng + xác minh phòng KHOÁ bằng `nao_pro/dieu_phong.py`; mỗi trận 1 con `nao_pro/choi_lo.py --goc <bản>` chỉ chơi trong ĐÚNG phòng đó (mất phòng → con thoát mã 8, không dựng lại).
-- Mọi cú bấm / phím ngoài trận qua CỔNG: đọc bộ nhớ ngay trước từng lần gửi (nick, kênh, màn, cờ nhường quyền); sai 1 lần là khoá hẳn, mã 7 "cần người can thiệp".
-- Trận đầu không sạch → dừng lô (cả 2 bản). Sau đó không sạch → bù cùng bản, tối đa 2. Gục 2 trận liền → dừng. Con mã khác 0 → dừng.
+- Vòng 3 giữ khoá flock `/tmp/sacnuoc_dang_danh` TRƯỚC mọi việc (bận → mã 10); hồ sơ cố định xHyo / command3.txt / free6, đúng 1 PID cho tệp lệnh.
+- Cha dựng + xác minh phòng KHOÁ bằng `nao_pro/dieu_phong.py`; mỗi trận 1 con `nao_pro/choi_lo.py --goc <bản>` chỉ chơi trong ĐÚNG phòng đó (đã về sảnh → mã 8, sai phòng hoặc không đọc được → mã 7).
+- Chỉ dựng từ sảnh sạch. Mất phiên thì dừng. Không tự đăng nhập. Trước từng cú bấm, kể cả bấm lại, kiểm PID, nick, kênh, màn, hộp và cờ dừng. Trong phòng cần đúng mã, chủ và người. Trước mỗi F5 còn kiểm ảnh máy, cấp và bản đồ.
+- Sau XÁC NHẬN phải nhận được mã phòng. Nếu đang dừng thì vẫn chờ kết quả đến trễ. Chỉ đóng bảng tạo do lô mở. Không xác minh được thì báo cần người. Chỉ nhả phím đã giữ. Huỷ và chờ luồng V trước khi đóng phím.
+- Trận đầu không sạch → dừng lô (cả 2 bản). Sau đó không sạch → bù cùng bản, tối đa 2. Dừng khi gục 2 trận liền, mình bị nhốt từ 2 lần trong một trận, có người thật, thiếu bản ghi, tệp cụt hoặc con trả lỗi. Con chỉ nhận `--so 1`. Con mã 7 thì cha không bấm dọn. Hạn chờ một con là 330 giây, thêm 8 giây sau TERM rồi buộc dừng nếu treo.
 - Dừng êm: `kill -TERM <PID danh_lo>`: dừng + chờ con, rời ĐÚNG phòng của lô (đang trận thì chờ hết trận), XÁC NHẬN sảnh + không hộp thoại; không xác nhận được → mã 9.
-- Cờ nhường quyền `/tmp/sacnuoc_nhuong_<PID>` (người dùng cầm game: tool tự ghi khi thấy người giữ phím / rời trận / bấm vào cửa sổ lúc tool dựng / dọn). Trả quyền: `PY nao_pro/an_toan.py --tra-quyen <PID>`.
+- Cờ nhường quyền `/tmp/sacnuoc_nhuong_<PID>` (người dùng cầm game: tool tự ghi khi thấy người giữ phím / rời trận / bấm vào cửa sổ trong suốt lô, kể cả game đã ở trước lúc bắt đầu). Trả quyền: `PY nao_pro/an_toan.py --tra-quyen <PID>`.
 - Mã: 0 xong · 1 máy chưa sạch · 2 lỗi chuẩn bị · 3 dừng giữa lô · 7 cần người · 8 mất phòng · 9 dọn không xác nhận · 10 bận · 143 SIGTERM.
+- Thử giả bằng `do_dac/nang.sh "$PY" -I -B nao_pro/kiem_ha_tang.py`. Bộ thử chặn mở socket và chạy tiến trình ngoài. Mỗi ca in ĐẠT hoặc KHÔNG.
 - Thử từng chốt theo thứ tự an toàn: `PY nao_pro/phong_lo.py kho` (chỉ đọc) → `PY nao_pro/danh_lo.py --cu d6f8b83 --thu-kho --thu-xem do_dac/ban_ghi/20261220_091251_pro.jsonl.gz`
   (không bấm) → `PY nao_pro/phong_lo.py dung_roi` (dựng phòng khoá + rời + xác nhận, không đánh) → `PY nao_pro/vong_pro.py --choi <PID> --so 1` (1 trận) → lô 6 trận.
 
-## 3. Chấm: `cham/bang_diem.py` (chỉ đọc bản ghi)
-`PY cham/bang_diem.py --lo do_dac/ban_ghi/lo_<tên>.json` (hoặc `--cu GIO.. --moi GIO..`; 1 nhóm: `GIO ...`; thêm `--tung-tran`).
-In: điều kiện từng trận (sạch hay không, tải máy) → bảng 6 nhóm (kết quả, tấn công, nối bom, giữ mạng, nhịp, món) bản cũ / mới cạnh nhau, cột nguồn, cột so sánh
-→ bảng MÓN (mỗi món: dùng · hiệu quả · phí · chi tiết + cách chấm) → KẾT LUẬN theo `quy_tac.json` → mã băm.
-- Nguồn: `BN` bộ nhớ; `BN+` bộ nhớ, nguồn dính gán bằng `nao_pro/mo_tran.py`; `GH` lệnh của bot ghép bóng thật; `TK` bot tự khai (chỉ để hiểu).
-- Trận không sạch bị loại khỏi số gộp (`--ca-khong-sach` chỉ để chẩn đoán). Ít mẫu: `THIẾU MẪU`. Số chưa tính được: `—` + "cần ...".
-- Kết luận: GIỮ khi giữ mạng không xấu đi VÀ ít nhất 1 số tấn công tốt lên ≥ 15 % (đủ mẫu); cần ≥ 3 trận sạch mỗi bên. Mã 0 giữ, 1 không giữ, 2 thiếu mẫu.
-- `cham/sach_mang.py FILE...`: riêng phần "trận sạch" (trễ p95 < 100 ms, lệch vị trí p95 < 50 px, im gói < 1 s; chỉ số bộ nhớ).
-- `nao_pro/dat_lo.py` cũ giữ nguyên để so, không còn là thước chính.
+## 3. Chấm bản ghi ngoại tuyến
 
-**Món: "có hiệu quả" nghĩa là gì** (ghi cả trong bảng):
-| Món | Dùng | Có hiệu quả | Phí / khác |
-|---|---|---|---|
-| Đinh, Phi tiêu, Bóng điều khiển | túi trừ (BN) | đòn (pro_mon, TK) có máy dính trong vùng nổ (BN+): tách nhốt / chỉ bào khiên | phí = dùng − hiệu quả; mình tự dính vì bóng của đòn |
-| Lò xo | túi trừ | 2 s sau nhảy không dính | nhảy xong vẫn dính. "Thoát khi hết đường / đổi bên rồi nối": chưa (cần lý do nhảy + bộ chấm ô an toàn) |
-| Khiên, Khiên đội, Khiên Plus | túi trừ, khiên bật | lúc khiên bật có tia chồng hộp nhân vật (công thức dính của game) | phí = không tia nào tới; hết khiên khi còn trong tia |
-| Kim | túi trừ | bị nhốt, Kim trừ, rồi thoát | chết trước khi kịp Kim; thoát không trừ Kim = pet / khác |
-| Keo, Bẫy chuột, Vỏ chuối, Bóng tàng hình | túi trừ | **chưa tính**: cần ghép chỗ đặt với hiệu ứng trên từng máy (s["hieu_ung"]) | Keo: tự giẫm (tốc mình tụt) |
-| Sâm, Khoan, Radar, Kính soi | túi trừ + giây dùng | đủ đầu trận = lần đầu trước giây 5 | |
-| Món mang (ô 1-8) cả trận không dùng | liệt kê | | |
+Từ `Bot_auto/`, chạy từng lệnh qua bộ giữ khóa. Bộ này đợi khi đang có trận thật.
+
+```sh
+PY=~/SacNuocAutoClick/.venv/bin/python
+do_dac/nang.sh "$PY" -B cham/kiem_bang_diem.py
+do_dac/nang.sh "$PY" -B cham/bang_diem.py --lo do_dac/ban_ghi/lo_A.json
+do_dac/nang.sh "$PY" -B cham/bang_diem.py --lo do_dac/ban_ghi/lo_A.json --lo do_dac/ban_ghi/lo_B.json
+do_dac/nang.sh "$PY" -B cham/bang_diem.py --cu 060434 060749 --moi 232433 232748 091251 --tung-tran
+do_dac/nang.sh "$PY" -B cham/bang_diem.py do_dac/ban_ghi/20261220_153556_pro.jsonl.gz
+```
+
+- Một nhóm chỉ in số. Hai nhóm chọn tay dùng để đối chiếu. Cần `--lo` mới biết thứ tự chơi, trạng thái lô, mã con và bản.
+- Chọn bằng sáu số giờ chỉ khi khớp đúng một tệp. Nếu cùng giờ ở nhiều ngày, ghi cả đường dẫn. Từ nhật ký lô, tên tệp tương đối tính từ `do_dac/ban_ghi/`. Không tìm lại theo giờ.
+- `--tung-tran` hiện cả trận bẩn để kiểm tra. `--ca-khong-sach` gộp cả trận bẩn để chẩn đoán, khóa quyết định. `--json RA.json` xuất số và `_vet` gồm bóng theo ID, từng lần dính, gục, trừ túi, vòng và gốc. Thời gian `gio` là giây trận, `t` là đồng hồ máy. Ô số i có cột i % 15 và hàng i // 15, đánh từ 0.
+- Kiểm hồi quy in ĐẠT hoặc KHÔNG từng ca, trả khác 0 nếu sai. Các ca giả chỉ chạy trong RAM.
+
+### Cách quyết định
+
+Một lô đủ 6 trận sạch, xen kẽ 3 cặp. Ghép hai trận sạch liền nhau theo lượt chơi. Nếu có trận bẩn thì chỉ nhận trận bù cùng bên, tối đa 2 lần theo khối `danh_lo`. Trận đầu bẩn thì dừng. Khi đối chiếu nhiều lô, từng lô kế tiếp phải đảo bên mở đầu và giữ nguyên hai não. Phần **gộp có điều kiện** chỉ để so số, luôn trả 2. Mỗi lô in dấu bản của cả hai bên.
+
+1. Tệp trùng đường dẫn hoặc trùng nội dung giải nén, tệp hỏng, thiếu cặp, lô dở, mã con khác 0, có người lạ, cùng bản hoặc chẩn đoán đều trả **2 · CHƯA KẾT LUẬN**. Phòng cần đúng mình và 4 máy mã N, cùng danh sách suốt trận. Đối chiếu thêm thông tin người thật trong lô.
+2. **1 · BỎ** nếu bản mới dính nhiều hơn ít nhất 1 lần ở từng cặp trong ít nhất 2 cặp. Xét an toàn trước khi xét mẫu tấn công.
+3. **0 · GIỮ** khi tổng dính không tăng, tổng hết đường BN không tăng nếu đo được, và số nhốt do bom mình mỗi phút tăng ít nhất 15%. Mỗi bên cần ít nhất 10 lần nhốt do bom mình. Bản mới phải hơn ở ít nhất 2/3 số cặp (2/3 hoặc 4/6). Tính tổng số lần chia tổng phút, so trước khi làm tròn. Chỉ tiêu này là số tấn công duy nhất quyết định.
+4. Còn lại trả **2**. Nếu cần thêm số đối chiếu, dùng lô đảo bên mở đầu. Số tự khai không quyết định. Chạy một nhóm đọc được thì trả 0, mã này chỉ báo đã in bảng.
+
+### Cách đọc số
+
+BN là cờ, đồng hồ, túi, vị trí, bóng, tia và suy luận từ những dữ liệu bộ nhớ đó. `vao_tran` sao lại ô đồ và kiểu bóng. GH ghép lệnh với bằng chứng BN. TK là lời bot ghi. Mã con, dấu bản và tải đầu/cuối lấy riêng từ nhật ký lô. Số đếm in tổng và trung bình mỗi trận. Tỉ lệ gộp tử và mẫu. Các dãy thời gian in trung vị cùng số mẫu. Dấu — là thiếu dữ liệu hoặc không có mẫu số.
+
+| Nhóm | Ý nghĩa |
+|---|---|
+| Điều kiện BN | `sach_mang.py` đo trễ p50/p95, lệch vị trí p95, im gói dài nhất, số lần máy chủ sửa vị trí và khoảng đứt mẫu trên 60 ms. Sạch khi p95 trễ dưới 100 ms, lệch dưới 50 px và im gói dưới 1 s. Mặc định chỉ gộp trận sạch. |
+| Kết quả BN | Thắng suy từ đủ 4 máy gục và mình chưa gục. Giây thắng là mốc cuối trước cờ xong. Máy chết tính mọi nguồn. Ghi cả gục trước và ngay mẫu xong. Giây hạ đầu chỉ lấy lần mình chạm hạ. |
+| Chạm BN | Ghép một lần gục với lần nhốt còn mở của đúng ID. Thoát thì đóng ngay. Trong bán kính 32 px theo x2,y2 lúc gục, chỉ một bên còn sống và tự do thì ghi bên đó. Cả hai bên hoặc không bên nào thì chưa rõ. Đây là ước lượng. Mẫu số của nhốt → gục và nhốt → mình chạm là mọi lần máy bị nhốt. Khoảng giây chỉ tính các lần ghép được. Chạm TK chỉ đếm chết trong những lần đã nhắm. |
+| Tấn công BN | Tách lần lên cờ nhốt và lần bật hoặc gia hạn khiên máy. Tính theo phút của toàn trận. Chỉ lấy nguồn riêng mình cho nhốt và bào. Chủ bóng khác người kích. Khi đấu máy, máy có kiểu bóng rỗng, mình có thể xen kẽ hai kiểu. |
+| Nguồn BN | Lần theo tâm, hướng, tầm, lưới và tia đã thấy. So vị trí khi đổi cờ với từng nguồn chồng hơn 100 px². Dùng x,y cho mình và x2,y2 cho máy. Cho phép khiên báo trước tia 0,35 s, nhốt 0,10 s. Đây là cách gán nguồn sau khi đã thấy cờ. Hai bên cùng góp là chung. Bóng máy nổ sớm dưới 2,85 s có đường tia từ bóng mình cũ hơn là mồi. Thiếu bằng chứng thì chưa rõ. Tâm tức thì thiếu ID chỉ quy về mình khi có kiểu và cụm có ID toàn bóng mình. |
+| Nối GH | Lệnh ghép một lần với ID bóng mình hiện đúng ô trong −0,02 đến +0,25 s. Khi p95 ≥ 0,1 s nới đến p95 + 0,35 s, tối đa 1,5 s. Chỉ nhận lệch một ô nếu có tia nối đúng gốc. Đường nối cần các tâm nổ cách dưới 0,05 s và tia tới tâm kế. Gốc múa của mình được nối khi có bóng mình khác trong chuỗi, tuổi 0,03–0,9 s. |
+| Vòng GH và TK | Ghi lệnh rơi, đã hiện nhưng chưa xác nhận nối, và quả nối vào gốc máy. Quả cuối là lệnh thả cuối vòng, kể cả rút sớm. So riêng quả cuối và mọi quả nối xác nhận được. Dòng phủ mới đúng ô loại riêng lệnh ghép lệch. Sát là từ hiện đến mất ≤ 0,35 s theo t. Phủ mới lúc hiện là có máy sống không nhốt, khiên, bất tử ở ô phủ ngoài tia và vùng mọi bóng cũ. Tầm thiếu tạm lấy 8. Số vòng 1/2/≥3 quả lấy từ TK. |
+| Giữ mạng BN | DÍNH theo `dat_lo.bang` ở 0,05 ≤ giờ < 179,9 s trước mẫu xong. Cộng nhốt với số lớn hơn giữa lượt bật đã lọc và số Khiên tự động thường bị trừ. Tính cả gia hạn trên 500 ms. Loại lượt bật có giảm tổng khiên tay từ −1 đến +1,5 s hoặc nhốt trong 0,5 s sau đó. Dòng ghép từng lượt tính riêng, gồm khiên đôi. Ba nguồn mình, máy và chưa rõ thuộc dòng ghép. Hết đường và pet TK chỉ để xem. |
+| Nhịp BN và TK | Bỏ khoảng giữa mẫu ≥ 0,5 s. In thời lượng hợp lệ, phần trăm có bóng mình hiện, tổng đứng yên và chuỗi dài nhất khi tự do (dịch dưới 0,5 px mỗi mẫu). Giây máy dính bom mình đầu tiên là BN. Giây ra đòn đầu ngoài farm là TK. Hai mốc này chưa xác nhận chuyển pha. |
+
+### Từng món
+
+Dùng là số đơn vị túi giảm. Túi được lấy khoảng 0,3 s một lần, có thể trễ hơn lúc kích. Liệt kê mọi ô có tên và món có số lượng dương. Chỉ liệt kê món không dùng ở trận sạch. Tỉ lệ ích chia cho số dùng. Chưa rõ tách khỏi phí.
+
+| Món | Cách tính |
+|---|---|
+| Đinh, Phi tiêu, Bóng điều khiển GH | Ghép một lần trừ với một lần bấm và lệnh kích đúng loại. Cần tâm nổ thật tại ô Đinh, hoặc đúng ID và ô Phi tiêu, hoặc ID bóng mình có cờ điều khiển. Theo tia thực đến máy. Khi nhiều tia cùng hướng chồng nhau, so giờ đến với nhịp lan khoảng 1/30 s mỗi ô. Chỉ dùng đầu mút để giới hạn tầm chưa biết khi còn một tâm phù hợp. Có ích khi tia chồng đủ 316 px² ở vị trí máy (khiên bật sớm xét cả hình vẽ và vị trí báo về), có cờ dính và đòn duy nhất. Nhiều máy hoặc cả nhốt lẫn khiên vẫn chỉ tính một lần, ưu tiên nhốt. Nổ mà không trúng là phí. Thiếu khớp thì chưa rõ. In thêm số nổ, tự dính và tranh chấp. Một đòn có thể có lần trúng chắc và một lần tranh chấp khác. Vùng dự báo chỉ dùng để cảnh báo tranh chấp. |
+| Khiên tay, đội, Plus BN | Có ích khi đang bật và tia còn trên 0,25 s với byte nt bằng 0, mỗi ô tính một lần. Cộng diện tích chồng hộp [x−16,x+16] × [y+4,y+19] đạt 316 px². Phí nếu không đỡ. Hết trong tia chỉ xét mẫu đầu hết khiên. Tự động theo dõi riêng ở dính. |
+| Kim, Kim đôi, Kim Plus BN | Ghép đúng một lần trừ với một lần nhốt, thoát thì có ích. Gục chưa trừ là chết trước khi kịp Kim, kể cả khi đã hết Kim. Thoát không trừ Kim ghi riêng. Không cộng pet TK lần nữa. |
+| Lò xo BN | Không dính trong 2 s từ lúc thấy trừ thì có ích. Vẫn dính là phí. Thiếu đoạn sau thì chưa rõ. |
+| Sâm, Siêu sâm, Khoan, Radar, Kính BN | In giây thấy trừ và số trận dùng trước giây 5. Chưa đo ích và phí. |
+| Keo, Bẫy chuột, Vỏ chuối, Bóng tàng hình BN | Chưa đo ích, phí, tự dính. Tụt tốc không đủ chứng minh tự giẫm Keo. |
+
+### Dấu bản và giới hạn
+
+- `dau_ban` là BAN gốc. `dau_nao` băm tên và nội dung Python/JSON ngay dưới ba thư mục não, bỏ các tệp hạ tầng liệt kê trong `choi_lo.dau_nao`. Ghi cả hai vào `vao_tran` và JSON lô. Dấu não có thể đổi cả khi sửa phần khởi động trong `vong_pro.py`.
+- Khi có nhật ký `A.log` cùng thư mục với `lo_A.json`, đối chiếu KQ_TRAN theo đúng tên tệp và thứ tự. Lô 8 thiếu dấu nên lấy từ log trong bộ nhớ. Cặp dấu cũ `bee6fff4` và `c93cf7ee` dùng chung nhóm đối chiếu theo `gop_tham_khao`. Lô thiếu `ma_ra` hoặc `bo_kiem_may` không đủ điều kiện quyết định.
+- Bảng chỉ hiện món có tên trong `TEN_MON`. Mẫu túi thiếu khoá được báo theo giây. Không tự suy món bị trừ từ khoá biến mất. Tệp thiếu đầu, cuối, gói, vị trí hoặc lỗi gzip bị loại.
+- Cần khoá ID người hạ, kết quả chính thức, chủ và ID tâm nổ tức thì, lần kích được máy chủ nhận, sự kiện pet, lý do nhảy và liên kết đặt bẫy với hiệu ứng từng người. Cần bộ đo hết đường độc lập từ BN và mốc chuyển pha đáng tin.
+- Bảng đọc thẳng gzip. Không chạy tiến trình con, không tạo pkl, không nhập não. Cuối bảng in SHA-256 của quy tắc, mã chấm, mã sạch mạng và hai tệp định dạng. Cần khoá bản chuẩn chỉ đọc ngoài cây sửa để đối chiếu các dấu này.
 
 ## 4. Kiểm nhanh (phòng giả = bộ lọc): `cham/kiem_nhanh.sh`
 ```

@@ -14,7 +14,9 @@ def log(s): print(f"{time.strftime('%H:%M:%S')} [phòng] {s}", flush=True)
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); ap.add_argument("viec", choices=("kho", "dung_roi", "roi")); ap.add_argument("--pid", type=int); ap.add_argument("--ma-phong")
-    a = ap.parse_args(); hs = an_toan.HO_SO["hlm36"]
+    a = ap.parse_args()
+    if a.viec == "roi" and not a.ma_phong: ap.error("cần --ma-phong")
+    hs = an_toan.HO_SO["hlm36"]
     pid, ly = an_toan.tim_pid(hs["lenh"], a.pid); log(ly)
     if pid is None: return dieu_phong.MA_CAN_NGUOI
     if a.viec == "kho":
@@ -24,9 +26,12 @@ def main():
     if fd is None: log("BẬN: khoá 'đang đánh' đang bị giữ"); return dieu_phong.MA_BAN
     if an_toan.co_nhuong(pid): log(f"cờ nhường quyền còn: {an_toan.co_nhuong(pid)}"); return dieu_phong.MA_CAN_NGUOI
     cong = dieu_phong.Cong(pid, "hlm36", log); ph = None; ma = 1; canh = None
-    signal.signal(signal.SIGTERM, lambda *_: (setattr(cong, "dung", True), log("SIGTERM: dừng dựng, dọn")))
+    def term(*_):
+        if cong.dung or cong.don: cong.hong = "TERM khi đang dừng"
+        cong.dung = True
+    signal.signal(signal.SIGTERM, term)
     try:
-        canh = dieu_phong.CanhNguoi(pid); ph = dieu_phong.tao_ph(cong)
+        canh = dieu_phong.CanhNguoi(pid, cong); ph = dieu_phong.tao_ph(cong)
         if a.viec == "dung_roi":
             m = dieu_phong.dung_phong(ph, cong, log); log(f"dựng xong phòng {m}; giờ rời phòng"); ma = 0
         else: cong.phong_lo = a.ma_phong; ma = 0
@@ -34,10 +39,11 @@ def main():
     except dieu_phong.Hong as e: log(f"DỰNG HỎNG: {e}"); ma = 1
     except SystemExit: ma = 143
     finally:
-        if canh: canh.dung()
         if ph is not None and not cong.hong:
-            if not dieu_phong.don(ph, cong, log, cong.phong_lo, mo_bang=True): ma = dieu_phong.MA_CAN_NGUOI if cong.hong else dieu_phong.MA_DON_HONG
+            if not dieu_phong.don(ph, cong, log, cong.phong_lo): ma = dieu_phong.MA_CAN_NGUOI if cong.hong else dieu_phong.MA_DON_HONG
         elif cong.hong: ma = dieu_phong.MA_CAN_NGUOI
+        if canh: canh.dung()
+        if cong.dung and ma in (0, 1): ma = 143
         os.close(fd)
     return ma
 

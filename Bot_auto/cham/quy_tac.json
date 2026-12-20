@@ -13,16 +13,17 @@
     "su_kien_min": 10
   },
   "ket_luan": {
-    "_ghi_chu": "Bản mới được GIỮ khi nhóm giữ mạng KHÔNG XẤU ĐI và ÍT NHẤT MỘT số tấn công TỐT LÊN so với bản cũ đánh xen kẽ cùng buổi. Các nhóm khác chỉ để hiểu nguyên nhân. Không có ngưỡng tuyệt đối.",
+    "_ghi_chu": "Chỉ xét các cặp sạch xen kẽ, đủ lô và khác bản. Không dùng số tự khai. Thiếu bằng chứng thì đánh thêm một lô đảo bên đầu.",
     "giu_mang": {
-      "dinh_moi_tran_them_toi_da": 0.34,
-      "het_duong_moi_tran_them_toi_da": 0.67,
-      "_y": "xấu đi = trung bình mỗi trận sạch của bản mới lớn hơn bản cũ quá mức này (0,34 = hơn 1 lần dính trên 3 trận)"
+      "dinh_them_toi_da": 0,
+      "het_duong_bn_them_toi_da": 0,
+      "bo_khi_tang_tu_lan_moi_cap": 1,
+      "bo_tu_so_cap": 2
     },
     "tan_cong": {
-      "so": ["nhot_may_moi_phut", "khien_may_bao_moi_phut", "nhot_den_chet_pt", "may_chet_moi_tran"],
+      "so": "nhot_may_moi_phut",
       "tot_len_tuong_doi": 0.15,
-      "_y": "tốt lên = bản mới hơn bản cũ ít nhất 15 % (tương đối) VÀ cả hai bên đủ mẫu (sự kiện >= mau.su_kien_min)"
+      "cap_hon_moi_ba": 2
     }
   },
   "truoc_tran": {
@@ -40,6 +41,10 @@
     "nick": "xHyo",
     "kenh": "free6",
     "lenh_hlm36": "command3.txt"
+  },
+  "gop_tham_khao": {
+    "_nguon": "tai_lieu/phan_tich/20261220_pro_lo8.md mục 1, đối chiếu 2ea29e0 và 074e5fa. Chỉ so số, không cấp quyền kết luận.",
+    "cung_nao": [["bee6fff4", "c93cf7ee"]]
   },
   "danh_lo": {
     "so_tran": 6,

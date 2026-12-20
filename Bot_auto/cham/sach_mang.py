@@ -8,7 +8,7 @@ lech      = |x - x2| + |y - y2| của mình (hình vẽ và vị trí máy chủ
 im_goi    = khoảng lâu nhất không có gói mới từ máy chủ (s["goi"] đứng yên)
 dut       = khoảng giữa 2 mẫu bản ghi > 60 ms (máy / game nghẽn): chỉ để biết, không vào điều kiện sạch
 """
-import json, os, sys
+import gzip, json, math, os, sys, zlib
 D = os.path.dirname(os.path.abspath(__file__)); DO_DAC = os.path.join(D, "..", "do_dac")
 
 
@@ -20,30 +20,59 @@ def pt(a, p): a = sorted(a); return a[min(int(len(a) * p), len(a) - 1)] if a els
 
 
 def doc(f):
-    """phát lại thô bản ghi -> (trạng thái đầy đủ, dòng sự kiện | None); dùng do_dac/ghi.doc_ban_ghi (hạ tầng chung, không phải não)"""
+    """Đọc đúng định dạng ghi.py, để lỗi EOF và CRC tới được mot()."""
     if DO_DAC not in sys.path: sys.path.insert(0, DO_DAC)
-    from ghi import doc_ban_ghi
-    return doc_ban_ghi(f)
+    from ghi import TRUONG
+    s = {}
+    with gzip.open(f, "rb") as tep:
+        for dong in tep:
+            if not dong.endswith(b"\n"): raise ValueError("dòng cuối dở")
+            d = json.loads(dong)
+            if "phim" in d or "sk" in d:
+                yield s, d
+                continue
+            if "nguoi" in d:
+                d["nguoi"] = [dict(zip(TRUONG, n)) for n in d["nguoi"]]
+            s = {**s, **d}
+            yield s, None
 
 
 def mot(f, qt=None):
     c = (qt or quy_tac())["sach"]; tre = []; lech = []; goi = t_goi = None; so_goi = 0; im = 0.0; sua0 = sua1 = None; t_cu = None; dut = []
+    ly = []
+    dau = xong = False
+    vao = het = 0
     try:
         for s, ev in doc(f):
-            if ev is not None or s.get("man") != 4 or not s.get("nguoi") or s.get("xong") or not 0.5 < (s.get("gio") or 0) < 179: continue
+            if ev is not None:
+                vao += ev.get("sk") == "vao_tran"
+                het += ev.get("sk") == "het_tran"
+                continue
+            if s.get("man") != 4 or xong: continue
+            if not dau and s.get("nguoi") and s["gio"] <= .5: dau = True
+            if s["xong"]:
+                xong = True
+                continue
+            if not 0.5 < s["gio"] < 179: continue
             t = s["t"]; me = next((n for n in s["nguoi"] if n["minh"]), None)
+            if (not me or not all(math.isfinite(v) for v in
+                    (t, s["gio"], s["goi"], s["tre_mang"], me["x"], me["x2"], me["y"], me["y2"]))):
+                raise ValueError("thiếu mẫu mạng hoặc vị trí")
             if t_cu is not None and t - t_cu > 0.06: dut.append(t - t_cu)
             t_cu = t
             if s.get("tre_mang") is not None: tre.append(s["tre_mang"])
             if me and not me["nhot"] and not me["guc"]: lech.append(abs(me["x"] - me["x2"]) + abs(me["y"] - me["y2"]))
             if s.get("goi") != goi:
-                if t_goi is not None and so_goi >= 2: im = max(im, t - t_goi)
+                if t_goi is not None: im = max(im, t - t_goi)
                 goi = s.get("goi"); t_goi = t; so_goi += 1
             z = (s.get("sua_vt") or [0, 0])[1]; sua0 = z if sua0 is None else sua0; sua1 = z
-    except (OSError, EOFError, ValueError): pass
+    except (OSError, EOFError, ValueError, KeyError, TypeError, IndexError, AttributeError, OverflowError, zlib.error) as e:
+        ly.append(f"bản ghi lỗi hoặc cụt ({e})")
+    if not dau or not xong or vao != 1 or het != 1: ly.append("thiếu đầu/cuối hoặc sai số trận")
+    if not tre or not lech or so_goi < 3: ly.append("thiếu mẫu mạng, vị trí hoặc gói")
+    if t_goi is not None: im = max(im, t_cu - t_goi)
     r = {"tre_p50": pt(tre, .5), "tre_p95": pt(tre, .95), "lech_p95": pt(lech, .95), "im_goi": im, "sua_vt": (sua1 or 0) - (sua0 or 0), "dut_60": len(dut), "dut_max": max(dut, default=0.0), "n": len(tre)}
-    ly = []
-    if not tre: ly.append("bản ghi không có số trễ mạng (bản ghi cũ / hỏng)")
+    r["du"] = not ly
     if r["tre_p95"] >= c["tre_p95_s"]: ly.append(f"trễ p95 {r['tre_p95'] * 1e3:.0f} ms >= {c['tre_p95_s'] * 1e3:.0f}")
     if r["lech_p95"] >= c["lech_p95_px"]: ly.append(f"lệch vị trí p95 {r['lech_p95']:.0f} px >= {c['lech_p95_px']}")
     if r["im_goi"] >= c["im_goi_max_s"]: ly.append(f"im gói {r['im_goi']:.2f} s >= {c['im_goi_max_s']}")

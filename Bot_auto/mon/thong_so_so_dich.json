@@ -7,14 +7,14 @@
   "toi_da": {
     "_": "số TỐI ĐA mỗi món một người mang vào trận. 'nguoi' = người chơi (kể cả mình), 'may' = máy Đấu trường. Món nhặt trên sàn được cộng thêm. Biết túi thật của ai thì truyền toi_da_rieng cho SoDich",
     "may": {
-      "nguoi": {"kim": 1, "khien": 2, "khien_doi": 1, "khien_tu_dong": 2, "pet_luot": 2, "lo_xo": 3, "dinh": 3, "phi_tieu": 3, "bong_dk": 3, "bay_chuot": 2, "keo": 3, "vo_chuoi": 1, "tang_hinh": 3, "khoan": 3, "sam": 1, "radar": 6},
+      "nguoi": {"kim": 1, "khien": 2, "khien_plus": 3, "khien_doi": 1, "khien_tu_dong": 2, "pet_luot": 2, "lo_xo": 3, "dinh": 3, "phi_tieu": 3, "bong_dk": 3, "bay_chuot": 2, "keo": 3, "vo_chuoi": 1, "tang_hinh": 3, "khoan": 3, "sam": 1, "radar": 6},
       "may": {"kim": 3, "khien": 0, "khien_doi": 0, "khien_tu_dong": 3, "pet_luot": 0, "lo_xo": 3, "dinh": 0, "phi_tieu": 0, "bong_dk": 0, "bay_chuot": 0, "keo": 0, "vo_chuoi": 0, "tang_hinh": 0, "khoan": 0, "sam": 0, "radar": 0},
-      "_nguoi": "[LUẬT] ITEMS.md cột Tối đa; khien = Khiên 2 (Khiên Plus 3 cái không phân biệt được với Khiên: ai còn mang thì cộng vào đây)",
+      "_nguoi": "[LUẬT] ITEMS.md cột Tối đa; khien = Khiên 2 (cộng trần Khiên Plus khi được phép mang. Truyền khien_plus=0 nếu biết không mang)",
       "_may": "[ĐO] 46 bản ghi HLM36 (184 lượt máy, kiem_so_dich.py 20/12): 302 lần máy bật khiên, mỗi máy nhiều nhất 3 lần / trận; 710 lần bị nhốt, tự thoát (có bất tử) không lượt nào quá 3 + số Kim nhặt trên sàn (11 lượt thoát 4 lần, đều có nhặt Kim trước đó). Máy có nhảy Lò xo (30 lần / 45 trận), chưa biết mang mấy cái: để 3. Đề bài gọi khiên của máy là 'khiên tự động' nên đếm vào khien_tu_dong; thật ra máy BẬT TRƯỚC khi tia tới (trung vị 0,14-0,24 s)"
     },
     "rank": {
       "nguoi": {"kim": 1, "khien": 2, "khien_doi": 1, "khien_tu_dong": 0, "pet_luot": 2, "lo_xo": 3, "dinh": 3, "phi_tieu": 3, "bong_dk": 3, "bay_chuot": 2, "keo": 3, "vo_chuoi": 1, "tang_hinh": 3, "khoan": 3, "sam": 1, "radar": 6},
-      "may": {"kim": 3, "khien": 0, "khien_doi": 0, "khien_tu_dong": 3, "pet_luot": 0, "lo_xo": 3, "dinh": 0, "phi_tieu": 0, "bong_dk": 0, "bay_chuot": 0, "keo": 0, "vo_chuoi": 0, "tang_hinh": 0, "khoan": 0, "sam": 0, "radar": 0},
+      "may": {"kim": 3, "khien": 0, "khien_doi": 0, "khien_tu_dong": 0, "pet_luot": 0, "lo_xo": 3, "dinh": 0, "phi_tieu": 0, "bong_dk": 0, "bay_chuot": 0, "keo": 0, "vo_chuoi": 0, "tang_hinh": 0, "khoan": 0, "sam": 0, "radar": 0},
       "_nguoi": "[LUẬT] người dùng 20/12: rank không có khiên tự động, không mang được Khiên Plus"
     }
   },
@@ -26,16 +26,18 @@
     "chua_ro": {"ten": "chưa rõ (coi như Thủy Long)", "luot": 2, "ti_le": 0.6},
     "hinh_cuu": ["Pet_EffectSave"], "hinh_superman": ["LuckyEffectSuperMan"],
     "pet_tre": 0.3,
-    "_": "[LUẬT] PETS.md: Thủy Long cứu 60 %, tối đa 2 lượt, cứu xong 60 % bật Superman. Mã pet KHÔNG có trong bản ghi pro (phải truyền pet={id: mã} từ map 0x7bd040). Không truyền thì coi như Thủy Long cho an toàn; thấy hiệu ứng Pet_EffectSave thì chắc là pet cứu. pet_tre: bị nhốt quá ngần này mà chưa có hiệu ứng pet thì lượt đó trượt (C1; đo mình: pet cứu sau 0,01-0,10 s)"
+    "_": "[LUẬT] PETS.md: Thủy Long cứu 60 %, tối đa 2 lượt, cứu xong 60 % bật Superman. Mã pet từ o_them.pet hoặc tham số pet. Không truyền thì coi như Thủy Long cho an toàn; thấy hiệu ứng Pet_EffectSave thì chắc là pet cứu. pet_tre: bị nhốt quá ngần này mà chưa có hiệu ứng pet thì lượt đó trượt (C1; đo mình: pet cứu sau 0,01-0,10 s)"
   },
 
   "khien": {
+    "tre_ms": 150, "ghep_doi": 0.12, "_tre": "[ĐOÁN] Ngưỡng khiên thấy muộn và ghép cùng đội.",
     "doi_tu_ms": 3200, "bam_lai_ms": 300, "chong_px2": 316, "tay_ms": 2967, "doi_ms": 4967,
-    "_": "[ĐO] khiên 3 s bật lên đọc được 2955-2982 ms, Khiên đội 4932-4967 ms; game coi > 3,2 s là Khiên đội (TOAN_BO 0x7bd1f0). Khiên tự động của NGƯỜI (đo trên mình, 8 trận): 9 / 9 lần bật đúng lúc thân chồng tia >= 339 px² (ngưỡng dính của game 316); 32 lần bấm tay thì lúc bật chồng lớn nhất 142. bam_lai_ms: đang bật mà ms nhảy LÊN quá ngần này = có khiên mới nối liền khiên cũ (gặp 1 lần ở 091251: khiên tự động bật ngay lúc khiên trước vừa hết, rơi vào khe đứt mẫu 0,18 s). Thấy khiên muộn hơn 150 ms ở chế độ may thì không phân được tay / tự động"
+    "_": "[ĐO] khiên 3 s bật lên đọc được 2955-2982 ms, Khiên đội 4932-4967 ms; game coi > 3,2 s là Khiên đội (TOAN_BO 0x7bd1f0). Khiên tự động của NGƯỜI (đo trên mình, 8 trận): 9 / 9 lần bật đúng lúc thân chồng tia >= 339 px² (ngưỡng dính của game 316); 32 lần bấm tay thì lúc bật chồng lớn nhất 142. bam_lai_ms: đang bật mà ms nhảy LÊN quá ngần này = có khiên mới nối liền khiên cũ (gặp 1 lần ở 091251: khiên tự động bật ngay lúc khiên trước vừa hết, chưa rõ nguồn, mẫu trước cách 0,017 s). Thấy khiên muộn hơn 150 ms ở chế độ may thì không phân được tay / tự động"
   },
 
   "thoat": {
-    "cho": 0.12, "ban_px": 40,
+    "cho": 0.12, "ban_px": 40, "dut_mau": 0.1, "sua_muon": 1.0,
+    "_cho": "[ĐOÁN] Chờ ít nhất pet_tre sau nhả nếu có thể có pet. Cho sửa nhãn trong sua_muon giây. [LUẬT] C1 đứt mẫu quá dut_mau thì không trừ chắc.",
     "_": "[ĐO] 4 trận lô 4-5: 48 lần máy tự thoát đều có cờ bất tử ngay mẫu vừa nhả; 4 lần được bạn chạm cứu thì KHÔNG có bất tử, bạn cách <= 25 px mỗi trục; 13 lần chết. Khớp 29 lần Codex đã đếm ở review lô 4. cho: đợi ngần này sau khi nhả để thấy hiệu ứng pet / cờ bất tử rồi mới xếp loại (máy thấy bất tử là xếp ngay)"
   },
 
@@ -44,31 +46,41 @@
   "lo_xo": {"moc": [0.45, 0.615], "_": "[ĐO] tổng giây bay (+0x8c): 0,33-0,39 = qua 1 ô (mình 27 / 27 lần tốn đúng 1 cái); 0,51-0,57 = qua 2 ô; 0,66 = qua 3 ô (chỉ thấy ở máy, số cái tốn suy từ luật 'mỗi ô 1 lò xo', CHƯA kiểm bằng túi)"},
 
   "nhat": {
-    "chac_px": 26, "nghi_px": 64,
+    "chac_px": 26, "nghi_px": 64, "cho": 0.15, "gan_no": 0.3, "bien_px": 8,
+    "_cho": "[ĐOÁN] Dự phòng ngay, chờ tia và quỹ đạo trong cho giây. Nổ cách dưới gan_no giây có thể xoá món. Chênh dưới bien_px vẫn coi như cùng sát.",
     "ma": {"41": "kim", "45": "khien", "44": "lo_xo", "40": "phi_tieu", "50": "dinh", "51": "bong_dk", "52": "tang_hinh", "47": "bay_chuot", "48": "vo_chuoi", "49": "khoan", "54": "radar", "27": "sam"},
     "ma_khong_tinh": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 30, 31, 32, 33, 34, 35, 36, 37, 38, 43, 46, 67, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98],
     "nuoc": 2, "ultra": 4,
-    "kim_cam_toi_da": {"nguoi": 2, "may": null}, "_kim_cam_toi_da": "[ĐO] 2 trận 232433, 232748: mình nhặt 2 Kim trên sàn mà túi chỉ tăng 1 (1 -> 2 rồi đứng yên) => người cầm tối đa 2 Kim. Đang cầm đủ trần mà nhặt nữa thì sổ chỉ ghi vào 'nghi' (vẫn tính vào số còn TỐI ĐA cho an toàn). Máy: chưa thấy trần. Thêm: 3 lần mình đang có Kim nhặt mà nhặt Kính soi thì Kim nhặt đó mất (ô nhặt chỉ giữ 1 món); sổ CHƯA trừ theo luật này",
+    "kim_cam_toi_da": {"nguoi": 2, "may": null}, "_kim_cam_toi_da": "[ĐO] 2 trận 232433, 232748: mình nhặt 2 Kim trên sàn mà túi chỉ tăng 1 (1 -> 2 rồi đứng yên) → [ĐOÁN] có thể người cầm tối đa 2 Kim. Đang cầm đủ trần mà nhặt nữa thì sổ chỉ ghi vào 'nghi' (vẫn tính vào số còn TỐI ĐA cho an toàn). Máy: chưa thấy trần. Thêm: 3 lần mình đang có Kim nhặt mà nhặt Kính soi thì Kim nhặt đó mất (ô nhặt chỉ giữ 1 món); sổ CHƯA trừ theo luật này",
     "_": "món biến mất khỏi sàn: có tia ở ô đó = bị tia xoá; có đúng 1 người cách tâm ô <= chac_px (x2, y2; mình thêm x, y) = người đó nhặt; trong nghi_px = nghi. Mã không có trong 'ma' lẫn 'ma_khong_tinh' (vd 42, chưa biết là gì) mà địch nhặt thì coi như CÓ THỂ là Kim (luật một chiều C1). [ĐO] 4 trận: 9 Kim biến mất: 6 mình nhặt (7-23 px), 2 Zom Kang nhặt (18, 21 px), 1 bị tia xoá"
   },
 
   "tam": {
-    "dau": {"may": 2, "nguoi": null}, "toi_da": 9, "gia_dinh": 8, "do_sau": 0.36, "cung_hang": 0.15,
-    "_": "[ĐO] SO_DO mục 8: máy tầm gốc 2, Nước +1, Ultra = tối đa (9 / 9 / 8 / 8 tuỳ máy). Người: đọc thẳng +0xb0 nếu > 0; chưa có gì thì gia_dinh. do_sau: đo cánh tia ngần này giây sau khi bom mất (tia lan 33 ms / ô). cung_hang: 2 quả nổ cách nhau dưới ngần này trên cùng hàng / cột thì không đo cánh đó"
+    "ultra_duoi": 8, "_ultra": "[ĐO] SO_DO mục 8, bốn máy Cực khó HLM36 sau Ultra có tầm 8 hoặc 9.",
+    "dau": {"may": 2, "nguoi": null}, "toi_da": 9, "gia_dinh": 8, "do_sau": 0.52, "cung_hang": 0.15,
+    "_": "[ĐO] SO_DO mục 8: máy tầm gốc 2, Nước +1, Ultra = tối đa (9 / 9 / 8 / 8 tuỳ máy). Người: đọc thẳng +0xb0 nếu > 0; chưa có gì thì gia_dinh. do_sau: [ĐOÁN] tích luỹ cánh mới trong ngần này giây sau khi bom mất (tia lan 33 ms / ô). cung_hang: 2 quả nổ cách nhau dưới ngần này trên cùng hàng / cột thì không đo cánh đó"
   },
 
-  "bom": {"no": 2.975, "chu_px": 48, "no_som": 2.8, "cum": 0.06, "_": "[ĐO] SO_DO mục 6, F. no_som: mất trước ngần này giây là bị kích / lây"},
+  "bom": {"no": 2.975, "chu_px": 48, "diem": {"bst": 4, "kieu": 3, "de": 3, "pw": 2, "min": 2.5, "chenh": 2}, "_diem": "[ĐOÁN] trọng số nhận chủ cũ, cấm chốt nếu cùng ô cùng bst.", "no_som": 2.8, "cum": 0.06, "_": "[ĐO] SO_DO mục 6, F. no_som: mất trước ngần này giây là bị kích / lây"},
 
   "bay": {"pin": "dinh", "net": "bay_chuot", "trap": "bay_chuot", "glue": "keo", "banana": "vo_chuoi", "_": "[ĐO] tên loại trong danh sách bẫy 0x7bb468; +0x20 là id người đặt (kiểm trên Đinh, Keo, Vỏ chuối, Bẫy chuột của MÌNH; của người khác CHƯA kiểm)"},
 
   "dong_ho": {"sam": 14.97, "superman": 12.0, "radar": 30.0, "nguyen": 12.0, "keo": 12.0, "tang_hinh": 16.0, "_": "[ĐO] SO_DO, ITEMS.md"},
 
   "phan_xa": {
+    "buoc_px": 5, "bien_s": 0.05, "loi_s": 0.01, "goi_s": 0.042, "tre_mang_s": null, "den_dinh": 0.1, "bot_id": [],
+    "_do": "[ĐO] goi_s là dự phòng 42 ms khi chưa có hai gói. [ĐOÁN] bước dự phóng thân, biên va chạm, lợi thời gian tối thiểu, cửa nhận nhốt. Chưa đo trễ hai phía nên tre_mang_s để null. [LUẬT] bot_id là ID bot tập do người điều phối khai.",
     "noi_duoi": 1.0, "trung_hop": 0.06, "cho_kq": 0.9, "toi_da_mau": 400,
-    "_": "kích thích = bom mới mà chữ thập phủ ô người đó đang đứng (hoặc ô ngay trước mặt lúc đang chạy). Báo trước < noi_duoi giây là 'noi' (quả nối / bị kéo nổ sớm), còn lại 'goc'; Bóng điều khiển là 'dk' (tính từ lúc hộp hiện). Trễ < trung_hop coi là trùng hợp, không vào thống kê. Giờ đo theo gói server (~33 ms)"
+    "_": "[ĐOÁN] Chỉ mở khi nguy cơ mới cắt đường đang an toàn. Hộp tính từ khi hiện. Đổi hướng phải tăng dư, một lần chỉ gán một mốc."
   },
 
-  "phi_tieu": {"tam_o": 9, "truoc": [0.08, 0.6], "_": "[ĐOÁN] bom nổ sớm không do lây / Đinh / Bóng điều khiển, có đúng 1 người đứng thẳng hàng, quay mặt về nó, đường trống trong khoảng 'truoc' giây trước lúc nổ = người đó ném Phi tiêu. Mức chắc thấp"},
+  "phi_tieu": {"cho_no": 0.65, "_cho_no": "[ĐOÁN] Giây chờ nổ tại điểm cuối sau khi tiêu hiện.", "tam_o": 9, "truoc": [0.08, 0.6], "_": "[ĐOÁN] bom nổ sớm không do lây / Đinh / Bóng điều khiển, có đúng 1 người đứng thẳng hàng, quay mặt về nó, đường trống trong khoảng 'truoc' giây trước lúc nổ = người đó ném Phi tiêu. Mức chắc thấp"},
+
+  "kiem": {"kim_de": 3, "so_tran": 6, "so_may": 4, "khop_s": 0.02, "ghep_tieu": 0.75, "ghep_tui": 0.55, "tb_ms": 0.2, "p99_ms": 1.0, "toc_mau": 40,
+    "mau_phan_xa": 20, "_mau_phan_xa": "[ĐOÁN] Giữ ngưỡng của bộ kiểm cũ, áp dụng riêng từng ID cùng chế độ và nguồn.",
+    "_": "[LUẬT] đề bước 1, 6 trận và trần 3. [ĐOÁN] cửa ghép giờ nhốt, tiêu và túi, số mẫu tốc.",
+    "kim_soi": {"20261219_232433": {"Zom Kang": [10.934]}, "20261219_232748": {"Zom Kang": [18.534]}},
+    "_kim_soi": "[ĐO] Hai mốc mất 41 trong báo cáo soi. [ĐOÁN] Zom nhặt. Chỉ kiểm giả thuyết trên bốn trận chính."},
 
   "ho_so": {"giu_tran": 40, "_": "mỗi hồ sơ giữ mẫu thô của ngần này trận gần nhất"}
 }

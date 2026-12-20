@@ -29,7 +29,7 @@ def _lenh_cua(p):
     return next((x.split("=", 1)[1] for x in r.stdout.split() if x.startswith("AUTOCLICK_FILE=")), None)
 
 
-def tim_pid(lenh="command3.txt", pid=None):
+def tim_pid(lenh="command3.txt", pid=None, cmd=None):
     """-> (PID, lời) khi có ĐÚNG MỘT game dùng tệp lệnh .../<lenh> và không game nào khác dùng chung tệp đó; sai -> (None, lý do)"""
     try:
         r = subprocess.run(["pgrep", "-f", "SacNuocOnline.app/Contents/MacOS"], capture_output=True, text=True, timeout=10)
@@ -38,7 +38,9 @@ def tim_pid(lenh="command3.txt", pid=None):
     except (OSError, subprocess.TimeoutExpired, ValueError) as e: return None, f"không liệt kê được game: {e}"
     dung = [p for p, f in ds.items() if f and f.endswith("/" + lenh)]
     if len(dung) != 1: return None, f"cần đúng 1 game dùng {lenh}, thấy {len(dung)} (PID {dung})"
-    p = dung[0]; trung = [q for q, f in ds.items() if q != p and f == ds[p]]
+    p = dung[0]; trung = [q for q, f in ds.items() if q != p and f and os.path.realpath(f) == os.path.realpath(ds[p])]
+    if cmd is not None and os.path.realpath(ds[p]) != os.path.realpath(cmd):
+        return None, "đường dẫn tệp lệnh không khớp PID"
     if trung: return None, f"PID {p} dùng chung tệp lệnh với PID {trung}: chuột có thể đi nhầm game"
     if pid is not None and int(pid) != p: return None, f"PID nhập tay {pid} không phải game dùng {lenh} (là {p})"
     return p, f"PID {p} là game duy nhất dùng {lenh}"
@@ -102,8 +104,12 @@ def giu_khoa_lo():
     Đã có fd thừa kế từ cha (SACNUOC_KHOA_FD) thì dùng lại fd đó (cùng khoá)."""
     s = os.environ.get("SACNUOC_KHOA_FD")
     if s:
-        try: fd = int(s); fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB); return fd
-        except (ValueError, OSError): return None
+        try:
+            fd = int(s)
+            if not os.path.samestat(os.fstat(fd), os.stat(KHOA)): return None
+            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            return fd
+        except (ValueError, OverflowError, OSError): return None
     fd = os.open(KHOA, os.O_RDWR | os.O_CREAT, 0o644)
     try: fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except OSError: os.close(fd); return None
@@ -112,7 +118,7 @@ def giu_khoa_lo():
 
 def khoa_ban():
     """True nếu có ai đang giữ khoá (lô đánh hoặc việc nặng). Không giữ khoá sau khi hỏi"""
-    if os.environ.get("SACNUOC_KHOA_FD"): return False                    # chính lô cha của mình giữ
+    if os.environ.get("SACNUOC_KHOA_FD"): return giu_khoa_lo() is None                    # chính lô cha của mình giữ
     fd = os.open(KHOA, os.O_RDWR | os.O_CREAT, 0o644)
     try: fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB); return False
     except OSError: return True
@@ -138,8 +144,11 @@ def nhuong(pid, ly):
 
 
 def co_nhuong(pid):
-    try: return open(tep_nhuong(pid)).read().strip().splitlines()[-1]
-    except (OSError, IndexError): return None
+    try:
+        with open(tep_nhuong(pid)) as f:
+            return (f.read().strip() or "có cờ nhường quyền").splitlines()[-1]
+    except FileNotFoundError: return None
+    except (OSError, UnicodeError): return "không đọc được cờ nhường quyền"
 
 
 def tra_quyen(pid):
