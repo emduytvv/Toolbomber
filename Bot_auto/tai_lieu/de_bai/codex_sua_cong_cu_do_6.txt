@@ -1,0 +1,22 @@
+Bạn vẫn là PHIÊN CODEX SỬA hạ tầng / công cụ đo. Bản vòng 5 đã commit 21ce90f. Cảm ơn phần đối chiếu: 9 lượt bị bỏ ở trận 060913 đều do bom cùng hàng / cột thật, người điều phối đã đọc nhầm cặp P / bom. Việc lần này: VÒNG 6, tăng năng suất đo với 1 máy Cực khó mà vẫn an toàn. ~20 phút. Viết tiếng Việt có dấu, câu ngắn. Đường dẫn tính từ ~/BomberTool/Bot_auto.
+
+BỐI CẢNH
+- Từ nay đo bằng 1 máy Cực khó (máy yếu tự chết sớm). Máy Cực khó đặt bom liên tục. Trận 060913 (bản ghi do_dac/ban_ghi/20261221_060913_luot.jsonl.gz): 180 s, mở 10, xong 1, bỏ 9 vì bom cùng hàng / cột. Lượt đầu hàng `cot:24` bị thử lại 8 lần, chắn 25 lượt ngắn `dat` / `datl` phía sau.
+- Luật "cùng hàng / cột, không xét tầm, không xét tường" quá rộng trên bản đồ 15 × 13 khi lượt dài 3–5 s.
+
+VIỆC 1 · Xoay hàng: lượt bị bỏ thì nhường lượt khác
+Lượt bị bỏ vì lý do NGOÀI (bom lạ, tia lạ, máy tới gần) thì đưa về sau: lần mở kế tiếp ưu tiên lượt KHÁC KIỂU mở được ngay (nhất là kiểu ngắn `dat`, `datl`), lượt bị bỏ giữ nguyên tên phép, số lần hỏng, điều kiện bậc, và được thử lại sau. Không đổi thứ tự bậc của đợt 3. Không tính lần bỏ vì lý do ngoài vào giới hạn "hỏng 4 lần thì bỏ qua trong trận".
+
+VIỆC 2 · Bom lạ: xét theo VÙNG NỔ THẬT thay cho cả hàng / cả cột
+- Với mỗi bom lạ, lấy các ô nó sẽ phủ bằng đúng hàm phủ mà não dùng để né (nao/tam.py `tam_cua`, hàm phủ ô có xét tường / thùng chắn như `o_phu` / `phu_nho`; đọc code để dùng đúng), với tầm = max(tầm né, tầm ước) + 1 ô dư; không có ước tầm thì coi là tầm dài nhất (14). Có nổ dây chuyền thì cộng vùng của các bom bị kéo theo (dùng lịch nổ có sẵn của não nếu có).
+- CHẶN MỞ và BỎ GIỮA LƯỢT khi vùng đó chạm bất kỳ ô nào của lượt (ô bom đo P, ô đứng S / N, ô trên đường, ô rút / ô chéo), hoặc chạm ô P theo cách có thể kích nổ dây chuyền bom đo, hoặc bom nằm trong vòng 1 ô quanh thân (cả hai vị trí). Bom lạ không chạm thì lượt chạy tiếp; ghi số bom đã bỏ qua như vòng 5.
+- Tầm bom máy là số ƯỚC: ghi rõ trong kết quả lượt là "có bom lạ gần (không chạm theo ước tầm)" để người đọc loại được nếu nghi. Lượt mà nhân vật dính trong lúc có bom lạ như vậy phải được đánh dấu NHIỄU, không tính vào bảng dính / không dính.
+- Các chốt khác giữ nguyên (máy tới < 70 px, tia đang cháy chạm ô lượt, dính, mất khiên, quá hạn, hết Khiên tự động thì không mở).
+- Thử giả: bom lạ cùng cột nhưng sau tường / ngoài tầm + 1 → chạy tiếp; trong tầm → bỏ; đúng tầm + 1 → bỏ; không có ước tầm → coi 14, bỏ nếu không có tường; dây chuyền qua bom thứ ba chạm P → bỏ; dính lúc có bom lạ gần → kết quả mang cờ nhiễu. Phát lại 9 lượt bị bỏ của 060913 theo luật mới: bao nhiêu lượt vẫn bỏ, bao nhiêu được chạy (ghi bảng nhỏ).
+
+LUẬT (như các vòng trước)
+- Được sửa ĐÚNG: do_dac/do_dinh_luot.py, do_dac/doc_do_luot.py (cờ nhiễu), nao_pro/kiem_ha_tang.py, tai_lieu/ban_giao/hlm36.md (chỉ mục 14). KHÔNG sửa file não (chỉ GỌI hàm có sẵn của nao/ và nao_pro/), nao_pro/dieu_phong.py, nao_pro/vong_pro.py, cham/, san_boss/, do_dac/ghi.py, doc_game.py, phim.py, nao_pro/mau/, CLAUDE.md, CHOT.md. Không commit. Không tạo .bak.
+- KHÔNG chạy gì đụng game, không gửi phím / chuột, không mở socket /tmp/sacnuoc_*.
+- Lệnh nặng qua do_dac/nang.sh, từng cái một. Script tạm ở thư mục con mới dưới /private/tmp, chạy python -I. Sửa bằng apply_patch.
+- Xong chạy và ghi số: `do_dac/nang.sh PY do_dac/do_dinh_luot.py --tu-thu`, `PY do_dac/do_dinh_luot.py --kho`, `PY -I -B nao_pro/kiem_ha_tang.py`, `do_dac/nang.sh PY nao_pro/kiem_pro.py --ban-tay` (91/91). PY = ~/SacNuocAutoClick/.venv/bin/python.
+- BÁO CÁO: GHI NỐI vào cuối tai_lieu/phan_tich/20261221_sua_cong_cu_do_4.md một mục "Vòng 6" (tối đa ~14 dòng, đặt TRƯỚC dòng <!-- DU -->).

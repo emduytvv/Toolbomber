@@ -28,4 +28,18 @@
 - Đợt 2 dùng `python3 do_dac/chay_roi.py do_dac/ban_ghi/do_nua_o_2.log "$PY" -u do_dac/do_dinh_luot.py "$PID" 4 1 --dot 2 cuc_kho`
 - Đợt 3 dùng `python3 do_dac/chay_roi.py do_dac/ban_ghi/do_nua_o_3.log "$PY" -u do_dac/do_dinh_luot.py "$PID" 4 1 --dot 3 cuc_kho`
 - Đạt --tu-thu 3.922/3.922, --kho đủ 41 + 19 + 44 lượt, kiem_ha_tang 84/84, --ban-tay 91/91. Máy từ chối hạ ưu tiên nice. Chỉ thử giả, chưa có bằng chứng tăng năng suất trên 060913.
+
+## Vòng 6
+- `do_dinh_luot.py` · `bo`, `_chuyen`, `_mo` đưa lượt bị bom, tia hoặc máy phá về cuối. Giữ tên, số lỗi và bậc. Ưu tiên kiểu khác mở được ngay, nhất là dat/datl. Thử giả cot:24 → datl → cot:24 đạt.
+- `_vung_bom_la` dùng `tam_cua`, `tam_ne`, `phu_nho` và lịch nổ khi mở và giữa lượt. Xét tường, thùng, dây chuyền và hai vị trí thân. Tầm min(14, max(né, ước) + 1), thiếu ước dùng 14.
+- `_ghi_nhieu` đếm bom bỏ qua theo ID. Cùng hàng/cột nhưng không chạm thì cảnh báo. Nếu dính, ghi NHIỄU, loại khỏi bảng và tổng dính trong `doc_do_luot.py`, khỏi `--da` và xét bậc. Lượt noi bị phá vẫn rút rồi bỏ.
+- Phát 060913 từ đầu, lấy mẫu có đúng bom cách thời điểm bỏ tối đa 4,3 ms. Cả 9 đều có tầm né 14, ước 9, dùng 14. Bảng ghi bom → một ô trúng theo thứ tự bỏ.
+
+| Lượt 1–3 | Lượt 4–6 | Lượt 7–9 |
+|---|---|---|
+| 1. (14,7) → (9,7) | 4. (9,11) → (9,6) | 7. (12,7) → (5,7) |
+| 2. (8,12) → (8,7) | 5. (5,8) → (9,8) | 8. (10,12) → (10,6) |
+| 3. (14,9) → (5,9) | 6. (3,9) → (3,6) | 9. (11,8) → (5,8) |
+
+- **Vẫn bỏ 9, chạy tiếp 0.** Chưa đo năng suất thật sau xoay hàng. Đạt `--tu-thu` 3.979/3.979, `--kho` 41 + 19 + 44, hạ tầng 84/84, `--ban-tay` 91/91. Hệ thống từ chối hạ ưu tiên bằng nice.
 <!-- DU -->

@@ -78,9 +78,15 @@ def nguong(ds, khoa):
 
 
 def bang(phep, kieu, ds, bo, chi_tiet):
-    hop = [e for e in ds if e.get("den_noi") is not False and not e.get("khong_tha") and not e.get("sai_o")]; loai = len(ds) - len(hop); tk, ten_tg = MUC_TG.get(kieu, ("no_sau", "bấm → nổ"))
-    print(f"\n== {phep or '(không tên)'} · kiểu {kieu}: {len(ds)} lượt xong" + (f" ({loai} lượt loại: nổ lúc chưa tới nơi / không thả / sai ô)" if loai else "") + f", {len(bo)} lượt bỏ giữa chừng"
+    nhieu = [e for e in ds if e.get("nhieu")]
+    hop = [e for e in ds if not e.get("nhieu") and e.get("den_noi") is not False and not e.get("khong_tha") and not e.get("sai_o")]
+    loai = len(ds) - len(hop) - len(nhieu)
+    tk, ten_tg = MUC_TG.get(kieu, ("no_sau", "bấm → nổ"))
+    print(f"\n== {phep or '(không tên)'} · kiểu {kieu}: {len(ds)} lượt xong" + (f" · loại {len(nhieu)} lượt NHIỄU" if nhieu else "") + (f" ({loai} lượt loại: nổ lúc chưa tới nơi / không thả / sai ô)" if loai else "") + f", {len(bo)} lượt bỏ giữa chừng"
           + (" [" + ", ".join(f"{v} × {n}" for v, n in sorted(dem(b.get("vi") for b in bo).items(), key=lambda z: -z[1])) + "]" if bo else ""))
+    if chi_tiet:
+        for e in nhieu + [b for b in bo if b.get("nhieu")]:
+            print(f"   NHIỄU {e.get('file', '')} giây {e.get('gio', '–')} {e.get('canh_bao', '')}")
     nhom = {}
     for e in hop: nhom.setdefault(muc_cua(e), []).append(e)
     print(f"   {'mức':34s} {'lượt':>4s} {'dính':>5s}  {'lệch thật (px)':15s} {'chồng lớn nhất':>14s}  {ten_tg} (nhỏ nhất / p50 / lớn nhất, giây)   thêm")
@@ -88,6 +94,8 @@ def bang(phep, kieu, ds, bo, chi_tiet):
         lech = [e.get("lech", e.get("lech_bam")) for e in es if e.get("lech", e.get("lech_bam")) is not None]; ch = [e["chong"] for e in es if e.get("chong") is not None]; them = []
         if any(e.get("bom_la_bo_qua") for e in es):
             them.append(f"bom lạ bỏ qua {sum(e.get('bom_la_bo_qua', 0) for e in es)}")
+        gan = sum(bool(e.get("bom_la_gan")) for e in es)
+        if gan: them.append(f"{gan} lượt có bom lạ gần (không chạm theo ước tầm)")
         if kieu in ("nemn", "nemd"):
             them.append(f"đích nổ vì tiêu {sum(bool(e.get('trung')) for e in es)} / {len(es)}, thấy tiêu bay {sum(bool(e.get('tieu')) for e in es)}, túi trừ {[e.get('tui_tru') for e in es]}")
             gt = [e["giu_that"] for e in es if e.get("giu_that") is not None]
@@ -150,7 +158,8 @@ def main(av):
     for e in KQ: nhom.setdefault((e.get("phep", ""), e["kieu"]), []).append(e)
     for e in BO: nhom.setdefault((e.get("phep", ""), e["kieu"]), [])
     for (phep, kieu), ds in sorted(nhom.items()): bang(phep, kieu, ds, [b for b in BO if (b.get("phep", ""), b["kieu"]) == (phep, kieu)], chi_tiet)
-    print(f"\nTỔNG: {len(KQ)} lượt xong, {len(BO)} lượt bỏ, dính {sum(bool(e.get('dinh')) for e in KQ)} lượt, {len(fs)} file.")
+    sach = [e for e in KQ if not e.get("nhieu")]
+    print(f"\nTỔNG: {len(KQ)} lượt xong, {len(BO)} lượt bỏ, loại {len(KQ)-len(sach)} lượt NHIỄU, dính {sum(bool(e.get('dinh')) for e in sach)} lượt, {len(fs)} file.")
     return 0
 
 
