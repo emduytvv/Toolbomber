@@ -1,0 +1,13 @@
+Bạn là PHIÊN CODEX SOI bước 1 (sổ địch; báo cáo gần nhất của bạn: Bot_auto/tai_lieu/phan_tich/20261220_buoc1_soi2.md, kết luận ĐẠT CÓ ĐIỀU KIỆN + danh sách vòng sửa 2). Một phiên Codex khác đã làm vòng sửa 2. Việc lần này: KIỂM NGẮN (~15 phút, không soi lại phần đã đạt). Viết tiếng Việt có dấu, câu ngắn. Đường dẫn tính từ ~/BomberTool/Bot_auto.
+
+BẢN SỬA: commit 0487c3f so với fbbc6f8, chỉ các file: `git diff fbbc6f8 0487c3f -- mon nao_pro/vong_pro.py tai_lieu/ban_giao/so_dich.md` và khối "o_them" trong nao_pro/thong_so_pro.json. Báo cáo người sửa: tai_lieu/phan_tich/20261220_buoc1_sua2.md (bàn giả 77/77; phân loại thoát 14 trận 215/226 → 223/226, lô 10 117/117; trường mới dong_doi_kip_cuu; phần ghi thêm B vẫn TẮT, cần kênh đọc riêng). Đề bài họ nhận: tai_lieu/de_bai/codex_sua_buoc1_v2.txt. Bản ghi mới: 6 trận lô 10 trong do_dac/ban_ghi/lo_lo10.json.
+
+CÂU HỎI
+1. Năm ca P0 của bạn (pet mất ID; pet trễ 0,40 s; món 41 hiện lại; hẹn nhặt qua hồi sinh; rank mã N): tự thử lại, ĐẠT / CHƯA từng ca.
+2. Tám lượt hồi quy phân loại đã về đúng chưa; cách gỡ nghi bằng "dòng trống khớp giờ ShieldFlash / GinsengEffectOff" có thể gỡ NHẦM một lượt Kim / pet thật không.
+3. Trường dong_doi_kip_cuu và cờ het_han / het_sach mới: trên 24 trận (18 cũ + 6 lô 10) có lượt nào cờ "hết hẳn" còn bật ngay trước khi máy thoát không (phải là 0). Ước giờ chạm trên sân trống có lạc quan quá không (đề nghị số an toàn nếu cần).
+4. Phần B khi TẮT: vòng chơi có y như trước không (số lần đọc, không luồng phụ nào được tạo). Thiết kế kênh đọc riêng có hạn 3 ms: đúng hướng chưa; nên đặt hàm đọc riêng ở đâu để KHÔNG sửa do_dac/doc_game.py (file dùng chung với tool cày vàng).
+5. Kết luận một dòng: bước 1 ĐẠT cho việc GHI + PHÂN TÍCH (đủ để chuyển sang bước 2, phần dùng cờ để quyết định đánh sẽ kiểm tiếp ở bước 3–5) / CHƯA (tối đa 2 mục phải sửa).
+
+LUẬT: CHỈ ĐỌC. Không sửa .py / .json, không commit. Không chạy tool đụng game, không gửi phím / chuột, không mở socket /tmp/sacnuoc_*, không đụng san_boss/ và bản ghi các nick cày vàng. Lệnh nặng chạy từng cái một qua do_dac/nang.sh. Script tạm để thư mục con mới dưới /private/tmp, chạy python -I.
+CHỈ GHI ĐÚNG 1 FILE: tai_lieu/phan_tich/20261221_buoc1_soi3.md (tối đa ~35 dòng). Dòng cuối file: <!-- DU -->
