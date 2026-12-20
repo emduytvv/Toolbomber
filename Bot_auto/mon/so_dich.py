@@ -83,10 +83,33 @@ def _byte(h):
     except (ValueError, TypeError): return b""
 
 
+def _o_them_theo_gio(file):
+    """Luồng ghi có thể đến sau nhiều nhịp. Lập chỉ mục nhỏ trước khi phát."""
+    them = []
+    try:
+        with gzip.open(file, "rb") as f:
+            for l in f:
+                if b'"o_them"' not in l or b'"t_mau"' not in l: continue
+                d = json.loads(l)
+                if d.get("sk") == "o_them" and "t_mau" in d:
+                    # t của file có thể tính từ khi bắt đầu ghi trong khi
+                    # t_mau và t_gui là hai số perf_counter chưa trừ gốc.
+                    if d["t_mau"] > d["t"] + TS["ghi"]["sai_so_gio"] and "t_gui" in d:
+                        d["t_mau"] = d["t"] - (d["t_gui"] - d["t_mau"])
+                        d["quy_gio"] = True
+                    them.append(d)
+    except (EOFError, OSError, ValueError, zlib.error) as e:
+        raise ValueError(f"Bản ghi cụt hoặc hỏng {file}") from e
+    return iter(sorted(them, key=lambda d: d["t_mau"]))
+
+
 def phat_lai(file):
     """bản ghi do_dac/ghi.py -> (s, ev) từng dòng. s cùng dạng DocGame.doc(): nguoi = list dict, có s["tho"] = {"nguoi": [bytes], "bong": [bytes | None] xếp theo s["bong"], "bay": [bytes]}"""
     s = {k: None for k in ("nguoi", "bong", "tia", "do", "soi", "luoi", "con", "xong", "man", "soi_con", "tui", "huong_nhan", "gio_sv", "tre_mang", "so_nhot", "bong_cho", "mon_nhat", "het_dem", "sua_vt", "hieu_ung", "goi")}
     tn = []; tb = {}; bay = []; tbl = []; phat = []
+    truong = ("pet", "thoat", "thoat_vt", "khien_doi", "phi_tieu")
+    them = _o_them_theo_gio(file)
+    doi_gio = next(them, None)
     with gzip.open(file, "rt") as f:
         while True:
             try: l = f.readline()
@@ -95,10 +118,16 @@ def phat_lai(file):
             if not l: return
             try: d = json.loads(l)
             except ValueError as e: raise ValueError(f"Dòng JSON cụt trong {file}") from e
-            if d.get("sk") == "o_them":
+            if d.get("sk") == "o_them" and "t_mau" not in d:
                 if "phi_tieu" in d: phat.append((d["t"], d["phi_tieu"]))
-                s = {**s, **{k: d[k] for k in ("pet", "thoat", "thoat_vt", "khien_doi", "phi_tieu") if k in d}}
+                s = {**s, **{k: d[k] for k in truong if k in d}}
             if "phim" in d or "sk" in d: yield s, d; continue
+            while doi_gio is not None:
+                sai_so = TS["ghi"]["sai_so_gui" if doi_gio.get("quy_gio") else "sai_so_gio"]
+                if doi_gio["t_mau"] > d["t"] + sai_so: break
+                if "phi_tieu" in doi_gio: phat.append((doi_gio["t_mau"], doi_gio["phi_tieu"]))
+                s = {**s, **{k: doi_gio[k] for k in truong if k in doi_gio}}
+                doi_gio = next(them, None)
             doi = False
             if "nguoi" in d:
                 d["nguoi"] = [dict(zip(TRUONG, n)) for n in d["nguoi"]]
@@ -131,7 +160,7 @@ class So:
     __slots__ = ("id", "ten", "ma", "minh", "may", "doi", "td", "c_nhot", "c_khien", "c_kms", "c_bat_tu", "c_song", "c_toi_da", "c_thu", "c_nguyen", "c_radar", "c_mat", "tho",
                  "x2", "y2", "px", "py", "o", "hd", "goi_di", "goi_cu", "toc", "suc", "bong", "thu", "da", "nhat", "nghi", "lan_nhot", "nhot_game", "pet_da", "ban_cuu", "khac", "chet",
                  "t_nhot", "px_nhot", "t_thoat", "luot", "du_mau", "lan_cu", "t_bat_tu", "bt_dai", "het", "kh_loai", "dem_bst", "bom_song", "bom_max", "tam_moc", "nuoc", "ultra",
-                 "nhay_tg", "khoan", "sam", "keo", "roi", "t_roi", "t_an", "kt", "mau", "kh_cho", "vt", "lan_nhay", "hu_la", "sot", "ma_pet", "t_het_kim", "t_khien", "kt_dau", "nghi_dung", "kieu_ds", "bst_hang", "v_ls", "t_lech", "truoc", "biet", "thieu", "du_hu", "bst_nghi")
+                 "nhay_tg", "khoan", "sam", "keo", "roi", "t_roi", "t_an", "kt", "mau", "kh_cho", "vt", "lan_nhay", "hu_la", "sot", "ma_pet", "t_het_kim", "t_khien", "kt_dau", "nghi_dung", "kieu_ds", "bst_hang", "v_ls", "t_lech", "truoc", "biet", "thieu", "du_hu", "bst_nghi", "lot", "gio_lech", "tu_thoat")
 
     def __init__(self, n, la_may, td):
         self.id, self.ten, self.ma, self.minh, self.may, self.td = n["id"], n["ten"] or "?", n["ma"], bool(n["minh"]), la_may, td
@@ -153,6 +182,9 @@ class So:
         self.nhay_tg = 0.0; self.khoan = None; self.sam = self.keo = self.roi = 0; self.lan_nhay = 0
         self.kt = []; self.kh_cho = None; self.vt = []; self.hu_la = set(); self.sot = 0; self.ma_pet = None; self.t_het_kim = None; self.kt_dau = -INF; self.kieu_ds = set(); self.bst_hang = False; self.v_ls = []; self.t_lech = -INF
         self.truoc = (self.x2, self.y2)
+        self.lot = []
+        self.gio_lech = None
+        self.tu_thoat = 0
         self.mau = {"px": [], "kh": [], "kim": [], "nhay": [], "thu": []}                  # mẫu cho hồ sơ: phản xạ, khiên, thoát nhốt, Lò xo, rơi thú
 
 
@@ -180,6 +212,9 @@ class SoDich:
         self.phat_tieu = []
         self.tieu_cu = None
         self.mat_do = []; self.do = {}; self.do_cu = None; self.bay = {}; self.bay_cu = None; self.hu_cu = None; self.hu_roi = set()
+        self.dau_khac = {}
+        self.hinh_khac = tuple(self.ts["thoat"]["hinh_khac"])
+        self.do_thieu = False
         self.tia_cu = self.tia = (); self.luoi = self.luoi_cu = None; self.luoi_t = -INF; self.mat_ls = []; self.cum_het = -INF; self.no_vung = []
         self.hen = []; self.stt = 0; self.cho_sot = False; self.cho_tia = []; self.no_ls = []; self.dinh_gan = {}; self.doi_gan = {}
         self.nk = []; self.nk_tam = []; self.dem_la = {"no_som_khong_ro": 0, "mat_do_khong_ro": 0, "bom_khong_chu": 0, "bom_chu_chua_chac": 0, "dut_mau": 0}; self.dut_lon = 0.0; self.t_cu = 0.0; self.nh_cu = None      # nk: nhật ký sự kiện (ghi_kiem); nk_tam: tầm ước lúc đặt từng quả
@@ -210,6 +245,7 @@ class SoDich:
 
     def _khoi_tao_doi(self, so, n):
         """Lấy mẫu đầu đời làm mốc, không dựng lại sườn bật hoặc giờ đã mất."""
+        self._huy_nhat(so)
         for w in so.luot:
             if not w.get("e") and "ra" in w:
                 w["du"] = False
@@ -271,7 +307,9 @@ class SoDich:
         tho = s.get("tho") or {}; tn = tho.get("nguoi") or ()
         pet = s.get("pet")
         hu_ok = s.get("hieu_ung") is not None
-        hu_loi = {h[0] for h in s.get("hieu_ung") or () if not h[1] or h[1] == "?"}
+        hu = s.get("hieu_ung") or ()
+        hu_loi = self._loi_hieu_ung(hu, t)
+        mat_do = s.get("do") is None
         so_d = self.so
         for i, n in enumerate(ng):
             so = so_d.get(n["id"])
@@ -285,14 +323,17 @@ class SoDich:
                 if "pet_luot" not in so.biet and not so.td["pet_luot"]:
                     so.td["pet_luot"] = self.ts["pet"]["chua_ro"]["luot"]
             lien = so.lan_cu is None or (so.lan_cu == self.t_cu and t - so.lan_cu <= self.ts["thoat"]["dut_mau"])
-            so.du_hu = hu_ok and so.id not in hu_loi and "?" not in hu_loi
-            du = so.du_hu and lien
+            if mat_do and (gio > 0 or n["nhot"]):
+                so.du_mau = False
+                so.thieu.add("kim")
+            loi = hu_loi.get(so.id, ()) + hu_loi.get("?", ())
+            if loi: loi = tuple(k for k in loi if not self._khop_dau_khac(so, k, t))
+            so.du_hu = hu_ok and not loi
             so.lan_cu = t
-            if not du and (gio > 0 or n["nhot"] or so.c_nhot):
-                # Một hiệu ứng vô danh ngoài cửa cứu không làm mất cả trận.
-                # Khe mất mẫu có thể che một lần nhặt nên vẫn khoá C1.
-                if not lien or not hu_ok: so.du_mau = False
-                if not lien or not hu_ok or so.c_nhot or n["nhot"]: so.thieu.add("kim")
+            if (not lien or not hu_ok) and (gio > 0 or n["nhot"] or so.c_nhot):
+                # Khe mất mẫu có thể che một lần nhặt.
+                so.du_mau = False
+                so.thieu.add("kim")
                 for w in so.luot:
                     if not w.get("e"): w["du"] = False
             # ---- vị trí + hướng đi theo gói server
@@ -325,8 +366,9 @@ class SoDich:
             v = n["nhot"]
             if v != so.c_nhot:
                 so.c_nhot = v
-                if v: self._nhot(so, n, t, du)
+                if v: self._nhot(so, n, t, hu_ok and lien)
                 else: self._nha(so, n, t)
+            if loi: self._nghi_pet(so, loi, t)
             v = n["khien"]; kms = n["khien_ms"]
             if v != so.c_khien:
                 so.c_khien = v
@@ -342,9 +384,9 @@ class SoDich:
                     so.t_bat_tu = t; so.bt_dai = self.ts["bat_tu"]["roi_thu" if so.roi or t - so.t_roi < 0.2 else "thoat"]; so.het["bat_tu"] = t + so.bt_dai
                     if not so.c_nhot and so.luot:
                         w = so.luot[-1]
-                        if w.get("ra") is not None and w.get("e") is None and t - w["ra"] <= self.cho_thoat:
-                            w["bt"] = True
-                            if so.may: self._xep_thoat((so, w), t)        # máy không có pet: thấy bất tử là xếp loại ngay
+                        if w.get("ra") is not None and t - w["ra"] <= self.cho_thoat:
+                            self._dau_tu_thoat(so, w)
+                            if so.may and not w.get("e") and not self._pet(so)[1]: self._xep_thoat((so, w), t)
                 else: so.het.pop("bat_tu", None)
             if n["song"] != so.c_song or (n["guc"] and so.chet is None):
                 so.c_song = n["song"]
@@ -352,6 +394,7 @@ class SoDich:
                     for k in so.kt[:]:
                         if "tn" in k: self._ket_qua((so, k), t)
                     so.chet = t
+                    self._huy_nhat(so)
                     so.kt.clear()
                     so.het.clear()
                     self._sk("chet", so, gio=gio, lan=so.lan_nhot)
@@ -414,9 +457,11 @@ class SoDich:
         for tg, ds in s.get("phat_tieu", ()): self._tieu_bay(ds, tg)
         if s.get("phi_tieu") is not None: self._tieu_bay(s["phi_tieu"], t)
         # ---- đồ trên sàn, bẫy, hiệu ứng
-        do = s.get("do") or ()
-        if do is not self.do_cu and do != self.do_cu: self._do(do, t)
-        self.do_cu = do
+        if not mat_do:
+            do = s["do"]
+            if do is not self.do_cu and do != self.do_cu: self._do(do, t)
+            self.do_cu = do
+        self.do_thieu = mat_do
         if self.mat_do: self._theo_do(t)
         bay = tho.get("bay")
         if bay is None or any(not b or len(b) < 0x50 for b in bay):
@@ -425,7 +470,6 @@ class SoDich:
         else:
             if bay is not self.bay_cu and bay != self.bay_cu: self._bay(bay, t, self.bay_cu is None)
             self.bay_cu = bay
-        hu = s.get("hieu_ung") or ()
         if hu is not self.hu_cu and hu != self.hu_cu: self._hieu_ung(hu, t, self.hu_cu is None)
         self.hu_cu = hu
         nh = s.get("so_nhot")
@@ -435,9 +479,12 @@ class SoDich:
                 so = so_d.get(i)
                 if so is None: continue
                 so.nhot_game = v
-                if v - so.lan_nhot > so.sot and not self.giua_tran:               # game đếm nhiều lần nhốt hơn sổ thấy (đứt mẫu): lần sót CÓ THỂ đã tốn 1 Kim
-                    if so.t_lech < 0: so.t_lech = t; self.cho_sot = True
-                    elif t - so.t_lech > 0.2: so.nghi_dung["kim"] = so.nghi_dung.get("kim", 0) + v - so.lan_nhot - so.sot; so.sot = v - so.lan_nhot; so.t_lech = -INF; self._sk("sot_nhot", so, sot=so.sot)
+                if v - so.lan_nhot > so.sot and not self.giua_tran:
+                    if so.t_lech < 0:
+                        so.t_lech, so.gio_lech = t, gio
+                        self.cho_sot = True
+                    elif t - so.t_lech > self.ts["thoat"]["cho_sot"]:
+                        self._lot_nhot(so, v)
                     else: self.cho_sot = True
                 else: so.t_lech = -INF
         # ---- việc chờ: khiên chờ tia tới, việc hẹn giờ
@@ -445,6 +492,11 @@ class SoDich:
         hen = self.hen
         while hen and hen[0][0] <= t:
             _, _, viec, du = heapq.heappop(hen); viec(du, t)
+        # Chỉ xuất cờ sau khi đã xử lý cả hiệu ứng và đồ mất cùng nhịp.
+        for j, (ten, i, data) in enumerate(sk):
+            if ten in ("thoat", "sua_thoat"):
+                data["het_kim"] = self.het_kim(so_d[i])
+                if self.ghi_kiem: self.nk[j - len(sk)][4]["het_kim"] = data["het_kim"]
         self.tia_cu = tia
         return sk
 
@@ -632,6 +684,21 @@ class SoDich:
                        "lr": k["lr"], "km": k["km"], "sv": k["sv"], "xm": k["xm"], "tr": k["trong"], "cm": k["cua_minh"], "hd": k["hd"], "hm": k["hm"]})
 
     # ------------------------------------------------------------------ nhốt, thoát
+    def _lot_nhot(self, so, dem):
+        """Map nhốt tăng nhưng không thấy sườn. Không tạo lượt quan sát giả."""
+        thieu = dem - so.lan_nhot - so.sot
+        gan = self.ts["thoat"]["cho_sot"]
+        bt = (abs(so.t_bat_tu - so.t_lech) <= gan and abs(so.t_roi - so.t_bat_tu) > gan
+              and (so.t_thoat is None or abs(so.t_thoat - so.t_bat_tu) > gan))
+        for i in range(thieu):
+            so.sot += 1
+            e = dict(gio=so.gio_lech, t_dem=so.t_lech, lan_game=dem - thieu + i + 1,
+                     bat_tu=bool(bt and i == thieu - 1), nho="chua_ro")
+            so.lot.append(e)
+            self._sk("sot_nhot", so, sot=so.sot, **e)
+        so.nghi_dung["kim"] = so.nghi_dung.get("kim", 0) + thieu
+        so.t_lech = -INF
+
     def _nhot(self, so, n, t, du):
         so.lan_nhot += 1
         so.t_nhot = t
@@ -640,17 +707,27 @@ class SoDich:
         so.luot.append(dict(lan=so.lan_nhot, vao=t, mp=so.px_nhot, du=du, pet=False, bt=False))
         self._sk("nhot", so, gio=self.gio, lan=so.lan_nhot)
 
+    def _dau_tu_thoat(self, so, w):
+        if w["bt"] or w["chet"]: return
+        w["bt"] = True
+        if w.get("e"): w["e"]["tu_thoat"] = True
+        so.tu_thoat += 1
+        self._sk("tu_thoat", so, lan=w["lan"], gio=w["gio"])
+
     def _nha(self, so, n, t):
         if not so.luot or "ra" in so.luot[-1]: return
         w = so.luot[-1]
-        w.update(ra=t, gio=self.gio, bt=bool(n["bat_tu"]), chet=not n["song"] or bool(n["guc"]))
+        w.update(ra=t, gio=self.gio, chet=not n["song"] or bool(n["guc"]))
+        if n["bat_tu"]: self._dau_tu_thoat(so, w)
         w["ban"] = min((max(abs(x.px - so.px), abs(x.py - so.py)) for x in self.thu_tu
                         if x is not so and x.doi is not None and x.doi == so.doi and x.chet is None and not x.c_nhot), default=INF)
         so.t_thoat = t
         if w["chet"] or w["pet"] or (so.may and w["bt"] and not self._pet(so)[1]):
             self._xep_thoat((so, w), t)
         else:
-            cho = max(self.cho_thoat, self.ts["pet"]["pet_tre"]) if self._pet(so)[1] else self.cho_thoat
+            # C1 chỉ nói về lượt đang nhốt. Sau khi nhả phải giữ Kim
+            # đến hết cửa sửa nhãn nếu đối thủ có thể có pet.
+            cho = max(self.cho_thoat, self.ts["thoat"]["sua_muon"]) if self._pet(so)[1] else self.cho_thoat
             self._hen(t + cho, self._xep_thoat, (so, w))
 
     def _xep_thoat(self, du, t):
@@ -662,7 +739,7 @@ class SoDich:
         if not cu and so.lan_cu != t: w["du"] = False
         if w["chet"]: loai = "chet"
         elif w["pet"]: loai = "pet"
-        elif w["bt"]: loai = "kim" if w["du"] else "nghi_kim"
+        elif w["bt"]: loai = "kim" if w["du"] and not w.get("mo") else "nghi_kim"
         elif w["ban"] <= self.ban_px: loai = "ban_cuu"
         else: loai = "khac"
         if cu and cu["nho"] == loai: return
@@ -684,11 +761,12 @@ class SoDich:
                 self._hen(w["ra"] + 1.0, self._sau_thoat, (so, e, abs(so.px - m.px) + abs(so.py - m.py)))
         cong(loai, 1)
         w["e"]["nho"] = loai
+        w["e"]["tu_thoat"] = w["bt"] and not w["chet"]
         if self._kim(so)[1]: so.t_het_kim = None
         elif loai == "kim" and so.t_het_kim is None: so.t_het_kim = t
         if not w["chet"]:
             self._sk("sua_thoat" if cu else "thoat", so, gio=w["gio"], nho=loai, nhot_s=w["e"]["s"],
-                     lan=w["lan"], het_kim=self._kim(so)[1] == 0)
+                     lan=w["lan"], tu_thoat=w["e"]["tu_thoat"], het_kim=self.het_kim(so))
 
     def _pet_cuu(self, so, t, gio_hieu_ung):
         # Giờ hiệu ứng và goi cùng tính bằng ms. Nếu không phân biệt được
@@ -725,7 +803,11 @@ class SoDich:
             a = chong(so.px, so.py, self.tia); loai = "khien_tu_dong" if a >= self.chong_min else "khien"
             chua_ro = loai == "khien" and (lai or kms < self.ts["khien"]["tay_ms"] - self.ts["khien"]["tre_ms"])      # thấy muộn (đứt mẫu / nối liền khiên trước): không còn biết lúc bật thân có chồng tia không
         else: loai = "khien"
-        if chua_ro:                                                           # không trừ chắc cái nào; ghi 'có thể đã dùng' cho cả Khiên lẫn Khiên tự động
+        if (self.che_do == "rank" and so.may
+                and so.da[loai] >= so.td[loai] + so.nhat.get(loai, 0)):
+            # Có đồng hồ che chắn, chưa đủ dấu để quy món cho người này.
+            loai = "khien_chua_ro"
+        elif chua_ro:                                                           # không trừ chắc cái nào; ghi 'có thể đã dùng' cho cả Khiên lẫn Khiên tự động
             for k in ("khien", "khien_tu_dong"): so.nghi_dung[k] = so.nghi_dung.get(k, 0) + 1
             loai = "khien_chua_ro"
         else: so.da[loai] += 1
@@ -1031,22 +1113,40 @@ class SoDich:
     # ------------------------------------------------------------------ đồ trên sàn, bẫy, hiệu ứng
     def _do(self, do, t):
         moi = {(d[0], d[1]): d[2] for d in do}; cu = self.do; self.do = moi
+        for w in self.mat_do[:]:
+            if moi.get(w["o"]) == w["ma"]:
+                for so in list(w["gan"]): self._bo_du_phong(w, so)
+                self.mat_do.remove(w)
         if not cu: return
         for o, ma in cu.items():
             if moi.get(o) == ma: continue
             mon = self.ma_mon.get(ma, None if ma in self.ma_bo else "kim")
-            w = dict(o=o, ma=ma, mon=mon, t=t, gan={}, no=False, dut=False)
+            w = dict(o=o, ma=ma, mon=mon, t=t, gan={}, no=False, dut=self.do_thieu,
+                     bo={so for so in self.thu_tu if so.chet is not None})
             self.mat_do.append(w)
             self._hen(t + self.ts["nhat"]["cho"], self._mat_do, w)
+
+    def _bo_du_phong(self, w, so):
+        del w["gan"][so]
+        if w["mon"] == "kim":
+            so.nghi["kim"] -= 1
+            if not so.nghi["kim"]: del so.nghi["kim"]
+
+    def _huy_nhat(self, so):
+        for w in self.mat_do:
+            w["bo"].add(so)
+            if so in w["gan"]:
+                self._bo_du_phong(w, so)
+                w["dut"] = True
 
     def _theo_do(self, t):
         for w in self.mat_do:
             c, r = w["o"]
             cx, cy = c * 40 + 20, r * 40 + 20
             w["no"] |= any(y[0] == c and y[1] == r and y[2] > 0 for y in self.tia)
-            w["dut"] |= t - self.t_cu > self.ts["thoat"]["dut_mau"]
+            w["dut"] |= self.do_thieu or t - self.t_cu > self.ts["thoat"]["dut_mau"]
             for so in self.thu_tu:
-                if so.chet is not None: continue
+                if so.chet is not None or so in w["bo"]: continue
                 d = max(abs(so.x2 - cx), abs(so.y2 - cy))
                 if t == w["t"]: d = min(d, max(abs(so.truoc[0] - cx), abs(so.truoc[1] - cy)))
                 if so.minh: d = min(d, max(abs(so.px - cx), abs(so.py - cy)))
@@ -1064,6 +1164,7 @@ class SoDich:
         return sat[0] if len(sat) == 1 and w["gan"][sat[0]] <= self.nhat_chac else None
 
     def _mat_do(self, w, t):
+        if w not in self.mat_do: return
         self.mat_do.remove(w)
         c, r = w["o"]
         o = r * COT + c
@@ -1072,10 +1173,8 @@ class SoDich:
         gan = w["gan"]
         if not gan and not no: self.dem_la["mat_do_khong_ro"] += 1
         chu = self._nguoi_sat(w) if not no and not w["dut"] else None
-        for so, d in gan.items():
-            if w["mon"] == "kim":
-                so.nghi["kim"] -= 1
-                if not so.nghi["kim"]: del so.nghi["kim"]
+        for so, d in list(gan.items()):
+            self._bo_du_phong(w, so)
             if chu is so or (chu is None and (not no or d <= self.nhat_chac + ts["bien_px"] or w["dut"])):
                 self._nhat(so, w["ma"], w["t"], chu is so)
 
@@ -1107,6 +1206,41 @@ class SoDich:
                 if mon == "dinh": self.dinh_gan[r * COT + c] = (t, so)
                 if mon is not None and so is not None: so.da[mon] += 1; self._sk("mon", so, mon=mon, o=r * COT + c)
         self.bay = moi
+
+    def _loi_hieu_ung(self, hu, t):
+        """Chỉ ghép dòng rỗng khi có dấu không cứu rõ ID ở mẫu lân cận.
+        Giữ nghi nếu có tên hình cứu hoặc người có thể mang pet."""
+        loi = {}
+        if not hu: return loi
+        for h in hu:
+            i, hinh, gio, kieu = h
+            if hinh and hinh.endswith(self.hinh_khac) and i and i != "?":
+                self.dau_khac[gio, kieu] = t
+            elif not hinh or hinh == "?" or (i in ("?", "", None) and any(k in hinh for k in self.hinh_cuu)):
+                i = i or "?"
+                # Dòng trống nhưng có ID không được xoá bằng giờ của người khác.
+                k = (gio, kieu) if gio and i == "?" and not hinh else None
+                loi[i] = loi.get(i, ()) + (k,)
+        if hu is not self.hu_cu and hu != self.hu_cu and self.dau_khac:
+            for so in self.thu_tu:
+                for w in reversed(so.luot):
+                    if t - w.get("ra", t) > self.ts["thoat"]["sua_muon"]: break
+                    if not w.get("mo"): continue
+                    for k, luc in list(w["mo"].items()):
+                        if self._khop_dau_khac(so, k, luc): del w["mo"][k]
+                    if not w["mo"] and w.get("e"): self._xep_thoat((so, w), t)
+        return loi
+
+    def _khop_dau_khac(self, so, k, t):
+        return (k in self.dau_khac and so.may and not self._pet(so)[1]
+                and abs(self.dau_khac[k] - t) <= self.ts["thoat"]["ghep_flash"])
+
+    def _nghi_pet(self, so, loi, t):
+        for w in reversed(so.luot):
+            if t - w.get("ra", t) > self.ts["thoat"]["sua_muon"]: break
+            if w["pet"] or w.get("chet"): continue
+            for k in loi: w.setdefault("mo", {})[k] = t
+            if w.get("mo") and w.get("e"): self._xep_thoat((so, w), t)
 
     def _hieu_ung(self, hu, t, dau=False):
         roi = set()
@@ -1143,8 +1277,44 @@ class SoDich:
         if it and (so.c_nhot or so.sot or any("ra" in w and not w.get("e") for w in so.luot)): it = 0
         return (it if it > 0 else 0), co + so.nghi.get("kim", 0)
 
+    def _du_mau(self, so, t):
+        return (so.du_mau and so.du_hu and not self.do_thieu and so.lan_cu == self.now
+                and not so.sot and so.t_lech < 0 and t - self.now <= self.ts["thoat"]["dut_mau"]
+                and (not so.c_nhot or (so.luot[-1]["du"] and not so.luot[-1].get("mo"))))
+
     def het_kim(self, so):
-        return self._kim(so)[1] == 0
+        return self._du_mau(so, self.now) and self._kim(so)[1] == 0
+
+    def _kip_cuu(self, so):
+        """Ước lượng lại từ vị trí hiện tại. Thiếu đội hoặc vị trí thì chưa kết luận."""
+        m = self.minh
+        if so.doi is None or m is None or m.lan_cu != self.now or so.lan_cu != self.now: return None
+        # Đi bốn hướng. Dùng quãng đường ngắn nhất trên sân trống cho đồng đội.
+        def cach(x):
+            return max(0, abs(x.px - so.px) - self.ban_px) + max(0, abs(x.py - so.py) - self.ban_px)
+        toi = INF if m.chet is not None or m.c_nhot else cach(m) / self._v(m)
+        ro = True
+        for x in self.thu_tu:
+            if x is so or x is m: continue
+            if x.doi is not None and x.doi != so.doi: continue
+            if x.doi is None or x.lan_cu != self.now:
+                ro = False
+                continue
+            if x.chet is not None or not x.c_song or x.c_nhot: continue
+            if cach(x) / self._v(x) <= toi + self.ts["thoat"]["bien_cuu"]: return True
+        return False if ro else None
+
+    def co_cuu(self, so, t=None):
+        """Đọc nhanh cả hai cờ cùng nhịp, không cần dựng toàn bộ bảng món."""
+        if t is None: t = self.now
+        du = self._du_mau(so, t)
+        kim = du and self._kim(so)[1] == 0
+        truot = (so.c_nhot and t - so.t_nhot > self.ts["pet"]["pet_tre"]
+                 and not so.luot[-1]["pet"])
+        c1 = bool(kim and so.chet is None and so.c_song and (self._pet(so)[1] <= so.pet_da or truot))
+        kip = self._kip_cuu(so)
+        return dict(du_mau=du, het_kim=kim, het_han_c1=c1, dong_doi_kip_cuu=kip,
+                    het_han=c1 and kip is False)
 
     def xem(self, id, now=None):
         so = self.so.get(id) if not isinstance(id, So) else id
@@ -1161,24 +1331,21 @@ class SoDich:
         mon["phi_tieu"]["da"] = None                                          # không có dấu đọc thẳng; nghi_dung = số lần bom nổ sớm quy cho người này
         kim_it, kim_nhieu = self._kim(so); ten_pet, luot, chac_pet = self._pet(so); pet_con = max(luot - so.pet_da, 0)
         mon["kim"]["con"], mon["kim"]["con_toi_da"] = kim_it, kim_nhieu
-        het_kim = self.het_kim(so)
-        truot = bool(so.c_nhot) and t - so.t_nhot > self.ts["pet"]["pet_tre"] and bool(so.luot) and so.luot[-1]["du"] and not so.luot[-1]["pet"]
-        du_mau = so.du_mau and so.du_hu and so.lan_cu == self.now and not so.sot and so.t_lech < 0 and (not so.c_nhot or so.luot[-1]["du"]) and t - self.now <= self.ts["thoat"]["dut_mau"]
+        co = self.co_cuu(so, t)
         song = so.chet is None and bool(so.c_song)
-        het_han = song and du_mau and het_kim and (pet_con == 0 or truot)
         khien_con = sum(mon[k]["con_toi_da"] for k in ("khien", "khien_doi", "khien_tu_dong"))
         dh = {k: round(v - t, 3) for k, v in so.het.items() if v > t}
         dh_chac = {k: KHONG_DOC if k in so.thieu else DOC_THANG if k in ("khien", "radar") else GIA_DINH for k in dh}
         tam, tam_chac = self._tam_cua(so); vd = self.toc_do(so); nac = None if vd is None else round(vd / 33.3, 1)
-        return {"id": so.id, "ten": so.ten, "loai": "minh" if so.minh else "may" if so.may else "nguoi", "doi": so.doi, "song": song, "du_mau": du_mau,
+        return {"id": so.id, "ten": so.ten, "loai": "minh" if so.minh else "may" if so.may else "nguoi", "doi": so.doi, "song": song, **co,
                 "pet": {"ten": ten_pet, "ma": so.ma_pet, "da_cuu": so.pet_da, "con_toi_da": pet_con, "chac": chac_pet},
                 "do_cuu": {k: mon[k] for k in DO_CUU}, "do_danh": {k: mon[k] for k in DO_DANH},
-                "het_kim": het_kim, "het_khien": khien_con == 0, "het_pet": pet_con == 0,
-                "het_han": het_han,                                   # C1 "hết hẳn đồ cứu": bị nhốt là không còn gì gỡ (Kim 0 VÀ pet hết lượt / lượt này đã trượt). Khiên không tính: khiên phải bật TRƯỚC khi dính
-                "het_sach": het_han and pet_con == 0 and khien_con == 0,                          # không còn lớp đỡ nào, kể cả khiên
+                "het_khien": khien_con == 0, "het_pet": pet_con == 0,
+                "het_sach": co["het_han"] and pet_con == 0 and khien_con == 0,
                 "lop_do": khien_con + kim_nhieu + pet_con + (1 if so.thu else 0),
                 "nhot": {"lan": so.lan_nhot, "game_dem": so.nhot_game, "dang": bool(so.c_nhot), "da_s": round(t - so.t_nhot, 3) if so.c_nhot else None, "kim": so.da["kim"], "pet": so.pet_da, "ban_cuu": so.ban_cuu,
-                         "khac": so.khac, "sot": so.sot},      # sot: game đếm nhiều lần nhốt hơn sổ thấy (đứt mẫu)
+                         "khac": so.khac, "sot": so.sot, "lot_mau": [dict(w) for w in so.lot],
+                         "tong": so.lan_nhot + so.sot, "tu_thoat": so.tu_thoat},
                 "chi_so": {"toc": {"gia_tri": so.toc, "chac": DOC_THANG, "do_px_s": None if vd is None else round(vd, 1), "do_nac": nac, "lech": nac is not None and abs(nac - so.toc) >= 0.6},      # lech: ô nhớ khác tốc đo -> tin tốc đo
                            "tam": {"gia_tri": tam, "chac": tam_chac},
                            "bom": {"gia_tri": so.bong if so.bong > 0 else so.bom_max, "chac": DOC_THANG if so.bong > 0 else DEM_DUOC, "dang_nam": len(so.bom_song), "dinh_quan_sat": so.bom_max, "suc_chua": so.bong or None},
@@ -1199,8 +1366,10 @@ class SoDich:
             c = x["chi_so"]; n = x["nhot"]
             ra.append(f"{x['ten']} ({x['loai']}{'' if x['song'] else ', ĐÃ GỤC'}) · tốc {c['toc']['gia_tri']}" + (f" (ĐO {c['toc']['do_nac']})" if c["toc"]["lech"] else "") + f" · tầm {c['tam']['gia_tri']} [{c['tam']['chac']}] · bom {c['bom']['gia_tri']} [{c['bom']['chac']}]"
                       f"{' · cưỡi ' + c['thu']['gia_tri'] if c['thu']['gia_tri'] else ''} · pet {x['pet']['ten']}: cứu {x['pet']['da_cuu']}, còn ≤ {x['pet']['con_toi_da']} [{x['pet']['chac']}]")
+            kim = "HẾT KIM" if x["het_kim"] else "có thể còn Kim" if x["du_mau"] else "thiếu mẫu Kim"
+            kip = {True: "kịp", False: "không kịp", None: "chưa rõ"}[x["dong_doi_kip_cuu"]]
             ra.append("    đồ cứu: " + " · ".join(f"{TEN_MON[k]} dùng {v['da']}, còn {v['con']}" + (f"–{v['con_toi_da']}" if v["con_toi_da"] != v["con"] else "") + f" [{v['chac']}]" for k, v in x["do_cuu"].items())
-                      + f" → {'HẾT KIM' if x['het_kim'] else 'còn Kim'}{', NHỐT LÀ HẾT CỨU (C1)' if x['het_han'] else ''}{', HẾT SẠCH LỚP ĐỠ' if x['het_sach'] else ''}, lớp đỡ ≤ {x['lop_do']}")
+                      + f" → {kim}, C1 {x['het_han_c1']}, đồng đội cứu {kip}, hết hẳn {x['het_han']}, hết sạch {x['het_sach']}")
             ra.append(f"    nhốt {n['lan']} lần (game đếm {n['game_dem']}): Kim {n['kim']}, pet {n['pet']}, bạn cứu {n['ban_cuu']}, khác {n['khac']}" + (f", SÓT {n['sot']}" if n["sot"] else ""))
             ra.append("    đồ đánh / chạy: " + " · ".join(f"{TEN_MON[k]} " + (f"nghi {v['nghi_dung']}" if v["da"] is None else f"{v['da']}") + f" (còn {v['con']}" + (f"–{v['con_toi_da']}" if v["con_toi_da"] != v["con"] else "") + ")"
                                                          for k, v in x["do_danh"].items() if v["da"] or v["nghi_dung"] or v["toi_da"]))

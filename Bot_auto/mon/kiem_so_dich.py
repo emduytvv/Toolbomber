@@ -48,7 +48,8 @@ def pv(ds, q):
 def su_that(file):
     """-> dict: khien [(tên, giờ bật theo ms đếm ngược, gio, ms)], nhot [(tên, t vào, t ra, gio ra, bất tử lúc ra / 3 mẫu sau, sống)], tui (dùng, nhặt), bam, cham, toc [(t, tên, tốc)], nhay, ten, het"""
     ra = {"khien": [], "nhot": [], "bam": {}, "cham": [], "toc": [], "nhay": [], "so_nhot": {}, "gio_cuoi": 0.0, "t_gio": [], "doi_o_nhat": []}
-    ra.update(bam_tieu=[], giam_tieu=[], pet={}, cuu=set(), id={}, mau_tui=0, tho=set(), hu=False)
+    ra.update(bam_tieu=[], giam_tieu=[], pet={}, cuu=set(), id={}, mau_tui=0, tho=set(), hu=False,
+              dem_tang={}, bat_tu={}, co_do=False)
     lan = {}
     tn_cu = None; tui_cu = None; ten = {}; cu = {}; dang = {}; cho_bt = []; tui0 = None; tui = None; dung = {}; nhat = {}; minh = None
     for s, ev in doc_ban_ghi(file):
@@ -64,6 +65,7 @@ def su_that(file):
             continue
         if s["man"] != 4 or not s["nguoi"]: continue
         t = s["t"]; gio = s["gio"]; ra["gio_cuoi"] = gio
+        if s.get("do") is not None: ra["co_do"] = True
         if not ra["t_gio"] or t - ra["t_gio"][-1][0] > 0.25: ra["t_gio"].append((t, gio))
         for i, n in enumerate(s["nguoi"]):
             ten[i] = n["ten"]
@@ -89,7 +91,11 @@ def su_that(file):
                         if k == "dart": ra["giam_tieu"].extend([t] * (c - v))
                         dung[k] = dung.get(k, 0) + c - v       # dòng trên: món này giảm ĐÚNG LÚC món khác tăng = nhặt món mới đè lên món nhặt trước (ô nhặt chỉ giữ 1 món), không phải dùng
                 if v is not None: tui[k] = v
-        if s.get("so_nhot"): ra["so_nhot"] = {i: v for i, v in s["so_nhot"].items()}
+        if s.get("so_nhot"):
+            for i, v in s["so_nhot"].items():
+                if v > ra["so_nhot"].get(i, 0):
+                    ra["dem_tang"][i, v] = (t, gio)
+                ra["so_nhot"][i] = v
         tn = s.get("tho_nguoi")
         if tn is not None and tn is not tn_cu:
             tn_cu = tn
@@ -101,6 +107,7 @@ def su_that(file):
                 c = cu.get(i); nhot, song, bt, kh = b[0xa1], b[0xa2], b[0xa6], b[0xa7]; ms = struct.unpack_from("<i", b, 0xdc)[0]; toc = struct.unpack_from("<i", b, 0xb4)[0]
                 tg = struct.unpack_from("<f", b, 0x8c)[0]
                 if c is not None and i in ten:
+                    if bt and not c[2]: ra["bat_tu"].setdefault(ra["id"][i], []).append(t)
                     if kh and not c[3]: day = 4967 if ms > 3200 else 2967; ra["khien"].append((ten[i], t - max(day - ms, 0) / 1000.0, gio, ms, ra["id"][i]))
                     if nhot and not c[0]:
                         dang[i] = t
@@ -124,6 +131,7 @@ def su_that(file):
         if any(tui0.get(a) is None or tui.get(a) is None for a in TUI[k]):
             raise ValueError("thiếu số tồn trong túi " + k)
     if not ra["hu"]: thieu("không có khoá hieu_ung")
+    if not ra["co_do"]: thieu("không có nguồn đồ trên sàn")
     if not ra["tho"] or set(ten) - ra["tho"]: raise ValueError("thiếu tho_nguoi")
     ra["tui_dung"], ra["tui_nhat"], ra["tui0"], ra["minh"] = dung, nhat, tui0 or {}, minh
     return ra
@@ -133,6 +141,7 @@ def su_that(file):
 def song_moi(s):
     """chép s thành đối tượng MỚI như lúc đọc thẳng từ game (để đo giờ đường chậm nhất)"""
     z = dict(s); z["nguoi"] = [dict(n) for n in s["nguoi"]]; z["bong"] = [tuple(b) for b in s["bong"] or ()]; z["tia"] = [tuple(b) for b in s["tia"] or ()]; z["do"] = [tuple(b) for b in s["do"] or ()]
+    if s.get("do") is None: z["do"] = None
     if s.get("hieu_ung") is not None: z["hieu_ung"] = [tuple(b) for b in s["hieu_ung"]]
     th = s["tho"]
     z["tho"] = {"nguoi": [b[:1] + b[1:] if b else b for b in th["nguoi"]], "bong": [b[:1] + b[1:] if b else b for b in th["bong"]], "bay": [b[:1] + b[1:] for b in th["bay"]]}
@@ -149,8 +158,11 @@ def chay(file, in_sk=False, st=None):
     ten = os.path.basename(file)[:15]
     co = {}
     moc = {}
+    luot = {}
     for e in (st or {}).get("nhot", []):
         if e[4] and e[5]: moc.setdefault(e[6], []).append(e[2])
+        luot.setdefault(e[6], []).append(e)
+    vet = {}
     sd = SoDich("may", ghi_kiem=True); sd2 = SoDich("may", ghi_kiem=True); sd3 = SoDich("may")
     gio1 = []; gio3 = []; toc_sai = 0; toc_n = 0; cham = []; ns = time.perf_counter_ns; nhip = 0; toc_do = {}; vt = {}; bong_cu = None; s2b = None; do_minh = [0, 0]; vls_cu = None
     for s, ev in phat_lai(file):
@@ -167,11 +179,26 @@ def chay(file, in_sk=False, st=None):
             so = sd.so[n["id"]]
             if so.may and st is not None:
                 # Đối chứng từ byte nhả + bất tử. Không lấy trần, số dùng hoặc nhặt từ sổ.
-                ds = co.setdefault(so.id, dict(n=0, sai=0, sai_nhat=0, som=None, dung=0))
+                ds = co.setdefault(so.id, dict(n=0, sai=0, sai_nhat=0, som=None, dung=0, lan=0))
                 while ds["dung"] < len(moc.get(so.id, ())) and moc[so.id][ds["dung"]] <= s["t"]:
                     ds["dung"] += 1
                 nhat = sum(g <= s["gio"] for g in K["kim_soi"].get(ten, {}).get(so.ten, ()))
                 bat = sd.het_kim(so)
+                hang = luot.get(so.id, ())
+                if ds["lan"] < len(hang):
+                    e = hang[ds["lan"]]
+                    if s["t"] >= e[1]:
+                        # Cờ lúc nhả có thể vừa bật do tiêu Kim ở chính nhịp đó.
+                        # Chỉ xét trước nhả cho tự thoát, kiểm bạn cứu cả lúc nhả.
+                        v = vet.setdefault((so.id, e[7]), dict(tung=set(), cuoi={}, kip_ra=None))
+                        co_nay = sd.co_cuu(so)
+                        if co_nay["het_kim"] != bat: raise ValueError("hai đường đọc cờ Kim lệch")
+                        if s["t"] < e[2]:
+                            v["cuoi"] = co_nay
+                            v["tung"].update(k for k, dung in co_nay.items() if dung)
+                        else:
+                            v["kip_ra"] = co_nay["dong_doi_kip_cuu"]
+                            ds["lan"] += 1
                 ds["n"] += 1
                 ds["sai"] += bat != (ds["dung"] >= K["kim_de"])
                 ds["sai_nhat"] += bat != (ds["dung"] >= K["kim_de"] + nhat)
@@ -186,7 +213,7 @@ def chay(file, in_sk=False, st=None):
             if w is None or w[2] != goi: vt[n["id"]] = (n["x2"], n["y2"], goi, n["toc"])
     if in_sk:
         for t, g, ten, ai, kw in sd.nk: print("    g%7.2f %-16s %-10s %s" % (g, ten, ai or "", kw))
-    return sd, sd2, sd3, {"co": co, "gio1": gio1, "gio3": gio3, "toc_sai": toc_sai, "toc_n": toc_n, "cham": cham, "toc_do": toc_do, "do_minh": do_minh}
+    return sd, sd2, sd3, {"co": co, "vet": vet, "gio1": gio1, "gio3": gio3, "toc_sai": toc_sai, "toc_n": toc_n, "cham": cham, "toc_do": toc_do, "do_minh": do_minh}
 
 
 def cong(k, dat, tong=1, **them):
@@ -243,13 +270,18 @@ def kiem_tran(ten, file, o):
     for ai, g in c.get("khien", ()):
         gan = min((abs(x[2] - g) for x in so_kh if x[0] == ai), default=9.0); ok = gan <= 0.10; cong("codex", ok); print(f"   Codex: {ai} bật khiên giây {g:.3f} → sổ lệch {gan:.3f} s {'ĐÚNG' if ok else 'SAI'}")
     for e in them["cham"]:                                                      # sổ tay của não lúc nó ghi pro_cham: số khiên đã bật, số lần tự thoát (tính tới đúng giờ đó)
-        kh = sum(1 for a, t, _, _ in so_kh if a == e["ai"] and t <= e["t"] + 0.005); cuu = sum(1 for t, g, k, a, kw in sd.nk if k == "thoat" and a == e["ai"] and kw["nho"] in ("kim", "pet") and t <= e["t"] + 0.01)
+        kh = sum(1 for a, t, _, _ in so_kh if a == e["ai"] and t <= e["t"] + 0.005)
+        nhan = [w["nho"] for so in may if so.ten == e["ai"] for w in so.mau["kim"]
+                if w["t"] <= e["t"] + K["lech_nao"]]
+        cuu = nhan.count("kim") + nhan.count("pet")
+        ca_nghi = cuu + nhan.count("nghi_kim")
         if e.get("da_khien") is None or e.get("da_cuu") is None:
             thieu("pro_cham thiếu bộ đếm")
             continue
         ok = e["da_khien"] == kh; cong("nao_khien", ok)
         if not ok: print(f"   !! não ghi {e['ai']} da_khien {e.get('da_khien')} lúc t {e['t']:.2f}, sổ {kh}")
         ok = e["da_cuu"] == cuu; cong("nao_cuu", ok)
+        cong("nao_ca_nghi", e["da_cuu"] == ca_nghi)
         if not ok: print(f"   !! não ghi {e['ai']} da_cuu {e.get('da_cuu')} lúc t {e['t']:.2f}, sổ {cuu}")
     # ---- 2. thoát nhốt của máy
     so_th = [(ai, t, g, kw) for t, g, k, ai, kw in sd.nk if k == "thoat" and ai != minh]; so_ch = [(ai, t, g) for t, g, k, ai, kw in sd.nk if k == "chet" and ai != minh]
@@ -261,16 +293,43 @@ def kiem_tran(ten, file, o):
         uv = [(abs(e["t"] - t_ra), j) for j, (id_, e) in enumerate(con)
               if id_ == i and e["lan"] == lan and abs(e["s"] - (t_ra - t_vao)) <= K["khop_s"]
               and abs(e["t"] - t_ra) <= K["khop_s"]]
-        thay = con.pop(min(uv)[1])[1]["nho"] if uv else None
+        mau = con.pop(min(uv)[1])[1] if uv else {}
+        thay = mau.get("nho")
+        cong("dau_thoat", mau.get("tu_thoat") == bool(song and bt))
+        v = them["vet"].get((i, lan))
+        if not v or not v["cuoi"]:
+            thieu(f"{ten} {ai} lượt {lan} thiếu cờ trước nhả")
+        else:
+            for k in ("het_kim", "het_han_c1", "het_han"):
+                bat = k in v["tung"]
+                cong(k, bat, 1, tu=int(bat and song and bt), ban=int(bat and song and not bt),
+                     cuoi=int(v["cuoi"][k] and song and not bt), kip=int(bat and song and not bt and v["kip_ra"] is True))
+                if bat and song and bt: xem(f"{ten} {ai} tự thoát sau {k} lúc {g}", False)
+            if song and not bt and "het_kim" in v["tung"]:
+                print(f"   Sau cờ {ai} nhả {g:.3f} không bất tử, hết hẳn từng bật {'het_han' in v['tung']}, "
+                      f"trước nhả {v['cuoi']['het_han']}, đồng đội kịp lúc nhả {v['kip_ra']}")
+        if thay == "nghi_kim": print(f"   Giữ nghi Kim {ai} lượt {lan}, nhả {g:.3f}")
         loai[thay] = loai.get(thay, 0) + 1; lech_x += thay != dung_; khac += thay == "khac"
     print(f"2. THOÁT NHỐT MÁY: byte thô có {len(that)} lần nhốt = Kim (có bất tử) {n_that['kim']} + bạn cứu (không bất tử) {n_that['ban_cuu']} + chết {n_that['chet']}; sổ xếp {loai}, lệch {lech_x}, 'khac' {khac}")
     cong("thoat_xep", len(that) - lech_x, len(that) + len(con), khac=[khac])
+    cong("kim_chac", loai.get("kim", 0), n_that["kim"], nghi=loai.get("nghi_kim", 0))
     if con: print("   Dư lượt", [(i, e["lan"]) for i, e in con])
     for so in may:
         game = st["so_nhot"].get(so.id)
         if game is None: thieu(f"{ten} thiếu so_nhot của {so.ten}")
-        else: cong("nhot_dem", game == so.lan_nhot)
+        else:
+            cong("nhot_dem", game == so.lan_nhot)
+            cong("nhot_bu", game == so.lan_nhot + so.sot)
+        for lot in so.lot:
+            tg = st["dem_tang"].get((so.id, lot["lan_game"]))
+            bt = any(abs(t - lot["t_dem"]) <= K["khop_s"] for t in st["bat_tu"].get(so.id, ()))
+            dung = tg is not None and abs(tg[0] - lot["t_dem"]) <= K["khop_s"]
+            print(f"   Lọt mẫu {so.ten} lượt game {lot['lan_game']} tại {lot['gio']:.3f}, "
+                  f"bộ đếm khớp {dung}, bất tử gần đó {bt}, chưa biết cách thoát")
+            cong("lot_mau", dung, bt=int(bt))
+            if not dung: thieu("không thấy bước tăng bộ đếm trong file")
         d = them["co"][so.id]
+        cong("nhat_them", so.nhat.get("kim", 0), 1, nghi=so.nghi.get("kim", 0))
         cong("kim_de", max(d["dung"], so.da["kim"]) <= K["kim_de"])
         cong("kim_co", not d["sai"], 1, sai=d["sai"], n=d["n"])
         if ten in MAC_DINH:
@@ -299,6 +358,9 @@ def kiem_tran(ten, file, o):
     m = sd.minh; dong = []; sai4 = []
     for k in DO_CUU + DO_DANH:
         tui = sum(st["tui_dung"].get(a, 0) for a in TUI[k]); so_dem = m.nghi_dung.get(k, 0) if k == "phi_tieu" else m.da[k]; bam = sum(st["bam"].get(a, 0) for a in TUI[k]); ok = so_dem == tui
+        if k == "kim":
+            nghi = sum(w["nho"] == "nghi_kim" for w in m.mau["kim"])
+            cong("minh_kim_nghi", tui == so_dem + nghi, chac=so_dem, nghi=nghi, tui=tui)
         if tui or so_dem or bam: dong.append(f"{TEN_MON[k]} sổ {so_dem} / túi {tui} / bấm {bam}{'' if ok else ' ✗'}")
         cong("minh_" + ("4mon" if k in BAT_BUOC else "phi_tieu" if k == "phi_tieu" else "khac"), ok)
         if k in BAT_BUOC and not ok: sai4.append(k)
@@ -414,7 +476,7 @@ def thu_pet():
         som = False
         for _ in range(max(0, round(tre / .02) - 1)):
             b.nhip()
-            som |= tre <= .3 and b.xem()["het_kim"]
+            som |= b.xem()["het_kim"]
         b.hu = [("pB", "Pet_EffectSave", gio, 1)]
         b.chay(.34, nhot=0, bat_tu=1)
         b.chay(.36, nhot=1, bat_tu=0)
@@ -427,8 +489,9 @@ def thu_pet():
         if mat == "mất khoá": b.hu = None
         b.nhip(.18 if mat == "đứt mẫu" else .02, nhot=0, bat_tu=1)
         b.hu = []
-        b.chay(.5)
-        xem("A1 " + mat, b.xem()["do_cuu"]["kim"]["con_toi_da"] == 1)
+        b.chay(TS["thoat"]["sua_muon"])
+        xem("A1 " + mat, b.xem()["do_cuu"]["kim"]["con_toi_da"] == 1
+            and b.sd.so["pB"].mau["kim"][0]["nho"] == "nghi_kim")
     b = Ban()
     b.nhip(nhot=1)
     b.nhip(nhot=0, bat_tu=1)
@@ -436,16 +499,124 @@ def thu_pet():
     b.nhip(nhot=1, bat_tu=0)
     b.nhip(nhot=0, bat_tu=1)
     b.hu = [("pB", "Pet_EffectSave", gio, 1)]
-    b.chay(.5)
+    b.chay(TS["thoat"]["sua_muon"])
     xem("A1 hai lượt sát nhau", sorted((e["lan"], e["nho"]) for e in b.sd.so["pB"].mau["kim"]) == [(1, "pet"), (2, "kim")])
     b = Ban()
     b.nhip(nhot=1)
     b.nhip(nhot=0, bat_tu=1)
-    b.chay(.24)
+    b.chay(TS["thoat"]["sua_muon"] - .06)
     b.them = {"nguoi": [_nguoi("pA", "Minh", "C18", 100, 100, True)]}
     b.chay(.1)
     xem("A1 thiếu riêng người chờ pet lúc chốt", b.xem()["do_cuu"]["kim"]["con_toi_da"] == 1
         and b.sd.so["pB"].mau["kim"][0]["nho"] == "nghi_kim")
+
+
+def thu_vong_hai():
+    b = Ban("may", ma="N01", toi_da_rieng={"pB": {"kim": 1}})
+    b.do = [(7, 2, 41, 0)]
+    b.nhip(nhot=1)
+    b.do = []
+    sk = b.nhip(nhot=0, bat_tu=1)
+    xem("V2 nhả cùng nhịp mất 41, nhật ký không báo hết sớm",
+        not b.xem()["het_kim"] and [d["het_kim"] for k, _, d in sk if k == "thoat"] == [False])
+    b = Ban("may", ma="N01")
+    b.nhip(bat_tu=1)
+    b.them = {"so_nhot": {"pB": 1}}
+    b.chay(.4)
+    x = b.xem()["nhot"]
+    xem("V2 bộ đếm tăng sau bất tử, thiếu sườn nhốt", x.get("tong") == 1 and x["lan"] == 0
+        and x["lot_mau"][0]["bat_tu"] and x["kim"] == 0 and not b.xem()["het_han"])
+    b = Ban("may", ma="N01")
+    b.them = {"so_nhot": {"pB": 1}}
+    b.nhip()
+    b.chay(.35, nhot=1)
+    xem("V2 bộ đếm đến trước sườn nhốt không đếm đôi", b.xem()["nhot"]["sot"] == 0)
+    b = Ban(toi_da_rieng={"pB": {"kim": 0, "pet_luot": 0, "khien": 0, "khien_doi": 0}})
+    ban = _nguoi("pC", "Ban", "C01", 326, 100)
+    b.them = {"nguoi": [_nguoi("pA", "Minh", "C18", 100, 100, True),
+                         _nguoi("pB", "DoiThu", "C20", 300, 100, nhot=1), ban],
+              "tho": {"nguoi": [_tho(), _tho(doi=1), _tho(doi=1)], "bong": [], "bay": []}}
+    for thay, kip in (({}, True), ({"nhot": 1}, False), ({"nhot": 0, "song": 0}, False),
+                       ({"song": 1, "x2": 580}, False), ({"x2": 326}, True)):
+        ban.update(thay)
+        b.nhip()
+        x = b.xem()
+        xem(f"V2 đồng đội {thay} kịp cứu {kip}", x.get("dong_doi_kip_cuu") is kip and x.get("het_han_c1")
+            and x["het_kim"] and x["het_han"] != kip and x["het_sach"] != kip)
+    b = Ban("may", ma="N01")
+    b.nhip(nhot=1)
+    b.hu = [("?", "", b.goi, 1)]
+    b.nhip()
+    b.hu = [("pA", "ShieldFlash", b.hu[0][2], 1)]
+    b.nhip(nhot=0, bat_tu=1)
+    xem("V2 dòng trống khớp ShieldFlash gần kề", b.xem()["do_cuu"]["kim"]["da"] == 1)
+    b = Ban("may", ma="N01")
+    b.nhip(nhot=1)
+    b.hu = [("?", "", b.goi, 1)]
+    b.nhip()
+    b.hu = [("pA", "ShieldFlash", b.hu[0][2], 2)]
+    b.nhip(nhot=0, bat_tu=1)
+    xem("V2 trùng giờ khác dấu không tự gỡ nghi", not b.xem()["do_cuu"]["kim"]["da"])
+    b = Ban("may", ma="N01")
+    b.nhip(nhot=1)
+    b.nhip(nhot=0, bat_tu=1)
+    b.chay(.66)
+    b.hu = [("pB", "V/Item/ShieldFlash", b.goi, 2), ("pA", "V/Item/GinsengEffectOff", b.goi + 1, 2),
+            ("?", "", b.goi, 2), ("?", "", b.goi + 1, 2)]
+    b.nhip()
+    xem("V2 dòng trống lặp khiên và hết Sâm sau nhả", b.xem()["do_cuu"]["kim"]["da"] == 1)
+    b = Ban()
+    b.nhip(nhot=1)
+    b.nhip(nhot=0, bat_tu=1)
+    b.hu = [("pA", "ShieldFlash", b.goi, 2), ("?", "", b.goi, 2)]
+    b.nhip()
+    b.hu = []
+    b.chay(TS["thoat"]["sua_muon"])
+    x = b.xem()
+    xem("V2 người có thể mang pet, trùng khiên vẫn giữ Kim",
+        x["nhot"].get("tu_thoat") == 1 and x["nhot"]["kim"] == 0 and not x["het_kim"])
+    for ai, hinh in (("?", "Pet_EffectSave"), ("pB", ""), ("?", "")):
+        b = Ban(pet={"pB": "Pet051"})
+        b.chay(.1, nhot=1)
+        b.nhip(nhot=0, bat_tu=1)
+        gio = b.goi
+        b.chay(.14)
+        b.hu = [(ai, hinh, gio, 4)]
+        b.nhip()
+        b.hu = []
+        b.chay(TS["thoat"]["sua_muon"])
+        b.chay(.36, nhot=1, bat_tu=0)
+        x = b.xem()
+        xem(f"V2 pet lúc +0,18 s, ID {ai}, hình {hinh or 'trống'}", not x["het_kim"] and not x["het_han"]
+            and x["do_cuu"]["kim"]["con_toi_da"] == 1 and x["pet"]["da_cuu"] == 0
+            and b.sd.so["pB"].mau["kim"][0]["nho"] == "nghi_kim")
+    for mat in (None, []):
+        b = Ban()
+        b.do = [(7, 2, 41, 0)]
+        b.nhip()
+        b.them = {"do": mat}
+        b.nhip()
+        b.them.clear()
+        b.chay(.3)
+        xem(f"V2 41 hiện lại sau do={mat}", not b.xem()["nhat"] and not b.xem()["nghi"])
+    b = Ban(toi_da_rieng={"pB": {"kim": 0, "pet_luot": 0}})
+    b.them = {"do": None}
+    b.chay(.4, nhot=1)
+    xem("V2 thiếu nguồn đồ không kết luận hết", not any(b.xem()[k] for k in ("du_mau", "het_kim", "het_han", "het_sach")))
+    b = Ban()
+    b.do = [(7, 2, 41, 0)]
+    b.nhip()
+    b.do = []
+    b.nhip()
+    b.nhip(song=0, guc=1)
+    b.nhip(song=1, guc=0)
+    b.chay(.25)
+    xem("V2 huỷ hẹn nhặt qua hồi sinh", not b.xem()["nhat"] and not b.xem()["nghi"])
+    b = Ban(ma="N01")
+    b.nhip(khien=1, khien_ms=2967)
+    x = b.xem()
+    xem("V2 rank N có khiên nhưng trần tay bằng 0", x["do_cuu"]["khien"]["da"] == 0
+        and x["do_cuu"]["khien"]["con_toi_da"] == 0 and x["dong_ho"]["khien"] > 0)
 
 
 def thu_nhat():
@@ -514,7 +685,7 @@ def thu_rank():
         b.tia = [(7, 2, .6, 1, 0)]
         b.nhip(khien=1, khien_ms=2967)
         x = b.xem()["do_cuu"]
-        xem("A4 rank khoá khiên tự động " + ma, x["khien_tu_dong"]["toi_da"] == x["khien_tu_dong"]["da"] == 0 and x["khien"]["da"] == 1)
+        xem("A4 rank khoá khiên tự động " + ma, x["khien_tu_dong"]["toi_da"] == x["khien_tu_dong"]["da"] == 0 and x["khien"]["da"] == int(ma == "C20"))
     b = Ban(toi_da_rieng={"pB": {"kim": 0}})
     b.nhip(nhot=1)
     b.nhip(.645)
@@ -614,6 +785,7 @@ def thu_phan_xa():
 
 def ban_gia():
     print("Các phép mới chưa thẩm định")
+    thu_vong_hai()
     thu_phan_xa()
     b = Ban("may", ma="N01", toi_da_rieng={"pB": {"kim": 1}})
     lich = [(1, 0, False), (0, 1, True), (0, 0, True)]
@@ -642,7 +814,7 @@ def ban_gia():
     b.chay(0.1, khien=0, khien_ms=0); b.tia = [(7, 2, 0.6, 1, 0)]; b.chay(0.1, khien=1, khien_ms=2967); x = b.xem(); b.tia = []
     xem("rank: khiên bật lúc thân đang chồng tia vẫn là khiên BẤM TAY (rank không có khiên tự động) → Khiên hết", x["do_cuu"]["khien"]["da"] == 2 and x["do_cuu"]["khien_tu_dong"]["da"] == 0 and x["het_khien"], x["do_cuu"])
     b.chay(0.1, khien=0, khien_ms=0); xem("rank: chưa bị nhốt lần nào → chưa hết Kim, chưa hết hẳn đồ cứu", not b.xem()["het_kim"] and not b.xem()["het_han"])
-    b.chay(0.5, nhot=1); b.chay(0.34, nhot=0, bat_tu=1); x = b.xem()
+    b.chay(0.5, nhot=1); b.chay(TS["thoat"]["sua_muon"] + .02, nhot=0, bat_tu=1); x = b.xem()
     xem("rank: bị nhốt rồi thoát có bất tử, không hiệu ứng pet → Kim dùng 1, HẾT KIM, pet còn ≤ 2 nên chưa 'hết hẳn'", x["do_cuu"]["kim"]["da"] == 1 and x["het_kim"] and not x["het_han"] and x["pet"]["con_toi_da"] == 2, x["do_cuu"]["kim"], x["pet"])
     b.chay(0.1, bat_tu=0); b.chay(0.1, nhot=1); x1 = b.xem(); b.chay(0.3); x2 = b.xem()
     xem("rank: hết Kim, đang bị nhốt 0,1 s → chưa chắc (pet còn có thể cứu); quá 0,3 s không có hiệu ứng pet → HẾT HẲN ĐỒ CỨU", not x1["het_han"] and x2["het_han"], x1["het_han"], x2["het_han"])
@@ -655,8 +827,8 @@ def ban_gia():
     xem("địch nhảy Lò xo 0,33 s rồi 0,57 s → dùng 1 + 2 = 3 cái, còn 0", x["do_danh"]["lo_xo"]["da"] == 3 and x["do_danh"]["lo_xo"]["con"] == 0, x["do_danh"]["lo_xo"])
     b = Ban(); b.chay(0.1); b.do = [(7, 2, 41, 0)]; b.chay(0.1); b.do = []; b.chay(0.3); x = b.xem()
     xem("Kim trên sàn biến mất ngay chỗ địch đứng (không có vụ nổ) → địch còn tối đa 2 Kim", x["do_cuu"]["kim"]["con_toi_da"] == 2 and x["nhat"].get("kim") == 1, x["do_cuu"]["kim"], x["nhat"])
-    b.chay(0.3, nhot=1); b.chay(0.34, nhot=0, bat_tu=1); xem("... dùng 1 Kim thì chưa bật cờ hết Kim", not b.xem()["het_kim"] and b.xem()["do_cuu"]["kim"]["con_toi_da"] == 1)
-    b = Ban(); b.chay(0.1); b.do = [(7, 2, 42, 0)]; b.chay(0.1); b.do = []; b.chay(0.3); b.chay(0.3, nhot=1); b.chay(0.34, nhot=0, bat_tu=1); x = b.xem()
+    b.chay(0.3, nhot=1); b.chay(TS["thoat"]["sua_muon"] + .02, nhot=0, bat_tu=1); xem("... dùng 1 Kim thì chưa bật cờ hết Kim", not b.xem()["het_kim"] and b.xem()["do_cuu"]["kim"]["con_toi_da"] == 1)
+    b = Ban(); b.chay(0.1); b.do = [(7, 2, 42, 0)]; b.chay(0.1); b.do = []; b.chay(0.3); b.chay(0.3, nhot=1); b.chay(TS["thoat"]["sua_muon"] + .02, nhot=0, bat_tu=1); x = b.xem()
     xem("địch nhặt món LẠ (mã 42) rồi dùng 1 Kim → vẫn coi như có thể còn Kim (chưa chắc thì coi là còn)", not x["het_kim"] and x["do_cuu"]["kim"]["con"] == 0 and x["do_cuu"]["kim"]["con_toi_da"] == 1, x["do_cuu"]["kim"])
     def bay(c, r, loai, chu): z = bytearray(0x50); struct.pack_into("<2i", z, 0, c, r); z[8:8 + len(loai)] = loai.encode(); z[8 + 23] = len(loai); z[0x20:0x20 + len(chu)] = chu.encode(); z[0x20 + 23] = len(chu); return bytes(z)
     b = Ban(); b.chay(0.1); b.bay = [bay(7, 2, "pin", "pB")]; b.chay(0.1); b.bay = []; b.chay(0.1); b.bay = [bay(7, 3, "net", "pB"), bay(6, 3, "glue", "pA")]; b.chay(0.1); x = b.xem()
@@ -704,7 +876,20 @@ def bang_cuoi(n_tran):
     ra.append(("Khiên của máy", f"bắt {kh['dat']} / {kh['tong']} ({ti_le * 100:.0f} %), lệch giờ lớn nhất {max(lech, default=0):.3f} s, báo nhầm {nham} / {bao}; khớp sổ tay của não {g('nao_khien', 'dat')} / {g('nao_khien', 'tong')}", ok))
     def dem(k): return f"{g(k, 'dat')} / {g(k, 'tong')}"
     def du(k): return 0 < g(k, "tong") == g(k, "dat")
-    ra.append(("Thoát nhốt theo dấu", f"xếp loại {dem('thoat_xep')}, số lượt khớp game {dem('nhot_dem')}, cùng dấu với não {dem('nao_cuu')}", du("thoat_xep") and du("nhot_dem")))
+    def tong(k, truong): return sum(g(k, truong, []))
+    print("Vòng 2, chưa thẩm định. Cờ tự thoát khớp trên tất cả lượt", dem("dau_thoat"),
+          "| Kim chắc", dem("kim_chac"), "nghi", tong("kim_chac", "nghi"),
+          "| nhặt thêm chắc", g("nhat_them", "dat"), "nghi kể cả món lạ", tong("nhat_them", "nghi"))
+    print("So da_cuu của não, chắc", dem("nao_cuu"), "gồm nghi", dem("nao_ca_nghi"), "(cùng dấu, không tính điểm)")
+    print("Kim mình chắc / nghi / túi", *(tong("minh_kim_nghi", k) for k in ("chac", "nghi", "tui")),
+          "| khớp cả nghi", dem("minh_kim_nghi"), "trận")
+    print("Lượt lọt mẫu", dem("lot_mau"), "có bất tử gần đó", tong("lot_mau", "bt"),
+          "| cộng bộ đếm", dem("nhot_bu"), "(vòng tròn, không tính điểm)")
+    for k in ("het_kim", "het_han_c1", "het_han"):
+        print(k, "từng bật khi nhốt", dem(k), "| sau đó tự thoát", tong(k, "tu"),
+              "| nhả sống không bất tử", tong(k, "ban"), "| đồng đội kịp lúc nhả", tong(k, "kip"),
+              "| còn bật ngay trước nhả sống không bất tử", tong(k, "cuoi"))
+    ra.append(("Thoát nhốt theo dấu", f"xếp loại {dem('thoat_xep')}, số lượt thấy đủ sườn khớp game {dem('nhot_dem')}", du("thoat_xep") and du("nhot_dem") and du("dau_thoat")))
     ra.append(("Kim theo đề", f"≤ 3 ở {dem('kim_de')} lượt máy, cờ khớp mọi nhịp {dem('kim_co')}, lệch {sum(g('kim_co','sai',[]))}/{sum(g('kim_co','n',[]))} nhịp. Chưa thấy túi máy", du("kim_de") and du("kim_co")))
     if g("kim_nhat", "tong"):
         print(f"GIẢ THUYẾT 3 + nhặt (4 trận gốc, chưa thẩm định, không tính điểm) | trần {dem('kim_nhat')}, cờ {dem('co_nhat')}, lệch {sum(g('co_nhat','sai',[]))} nhịp")

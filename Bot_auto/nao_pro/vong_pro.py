@@ -28,16 +28,47 @@ def doc_tsp():
 
 
 class GhiOThem:
-    """Chỉ chạy trong luồng đọc của BoGhi. Không đưa các ô mới vào mẫu của não."""
+    """Tách việc đọc và ghi khỏi đường giao mẫu. Không dùng socket của não.
+
+    Cần doc_nhieu_rieng(ds, han=...) trên kênh độc lập, hạn tuyệt đối
+    perf_counter, đóng kênh nếu nhận dở. Thiếu giao diện này thì dừng.
+    """
     def __init__(self, sk, ts):
+        import queue, weakref
         self.sk, self.ts = sk, ts
         self.dau = None
         self.hong = False
+        self.hang = queue.SimpleQueue()
+        self.han_s = ts["han_ms"] / 1000
+        self.trong = False
+        self.ids = set()
+        weakref.finalize(self, self.hang.put, None)
+        threading.Thread(target=GhiOThem._chay, args=(weakref.ref(self), self.hang),
+                         daemon=True, name="ghi-o-them").start()
 
     @staticmethod
-    def _doc(doc, ds):
+    def _chay(ref, hang):
+        while True:
+            viec = hang.get()
+            self = ref()
+            if self is None or viec is None: return
+            try:
+                if isinstance(viec, Exception): raise viec
+                if self.hong: continue
+                self._ghi(*viec)
+            except Exception as e:
+                self.hong = True
+                try: self.sk("o_them_loi", loi=type(e).__name__, ly_do=str(e))
+                except Exception: pass
+                return
+            finally:
+                del self, viec
+
+    def _doc(self, doc, ds):
         if any(a <= 0x10000 or n <= 0 for a, n in ds): raise ValueError("địa chỉ")
-        ra = doc.doc_nhieu(ds)
+        if time.perf_counter() >= self.han: raise TimeoutError("hết hạn trước khi đọc")
+        ra = doc.doc_nhieu_rieng(ds, han=self.han)
+        if time.perf_counter() >= self.han: raise TimeoutError("hết hạn khi đọc")
         if len(ra) != len(ds) or any(not b or len(b) != n for b, (_, n) in zip(ra, ds)):
             raise ValueError("thiếu byte")
         return ra
@@ -82,40 +113,57 @@ class GhiOThem:
         return ra
 
     def _thua(self, doc, t):
-        pet = not self.cu.get("pet") and t - self.dau <= self.ts["thu_pet"]
+        da_co = self.cu.get("pet", {})
+        pet = (not self.ids or any(not da_co.get(i) for i in self.ids)) and t >= self.pet_tiep
         ds = [(doc.goc + 0x7bd1f0, 72)]
         if pet: ds.append((doc.goc + 0x7bd040, 24))
         b, *p = self._doc(doc, ds)
         dau = {"khien_doi": b[:24], "thoat": b[48:]}
-        if p: dau["pet"] = p[0]
+        if p:
+            dau["pet"] = p[0]
+            if t - self.dau >= self.ts["thu_pet"]: self.pet_tiep = t + self.ts["thu_pet"]
         a, z = struct.unpack_from("<QQ", b, 24)
         n, du = divmod(z - a, 0x10)
         if du or not 0 <= n <= self.ts["toi_da"]: raise ValueError("vector thoát")
         return self._map(doc, dau, (a, z - a) if n else None)
 
     def nhip(self, doc, s, phi):
+        if self.hong: return
         try:
-            if s["man"] != 4:
-                self.dau = None
-                self.hong = False
-                return
-            if self.hong: return
-            t = s["t"]
-            if self.dau is None:
-                self.dau = self.tiep = t
-                self.cu = {}
-            moi = {} if phi is None else {"phi_tieu": phi}
-            if t >= self.tiep:
-                self.tiep = t + self.ts["chu_ky"]
-                moi.update(self._thua(doc, t))
-            doi = {k: v for k, v in moi.items() if self.cu.get(k) != v}
-            if doi:
-                self.sk("o_them", **doi)
-                self.cu.update(doi)
+            # Không đợi luồng phụ, không giữ đối tượng mẫu có thể bị dùng lại.
+            trong = s["man"] == 4
+            if not trong and not self.trong: return
+            self.trong = trong
+            if self.hang.qsize() >= self.ts["hang_max"]: raise BufferError("hàng ghi đầy")
+            ids = tuple(n["id"] for n in s.get("nguoi") or ())
+            self.hang.put((doc, s["t"], trong, ids, phi, time.perf_counter() + self.han_s))
         except Exception as e:
             self.hong = True
-            try: self.sk("o_them_loi", loi=type(e).__name__)
-            except Exception: pass
+            self.hang.put(e)
+
+    def _ghi(self, doc, t, trong, ids, phi, han):
+        if not trong:
+            self.dau = None
+            return
+        if self.dau is None:
+            if not callable(getattr(doc, "doc_nhieu_rieng", None)):
+                raise RuntimeError("thiếu kênh đọc riêng có hạn")
+            self.dau = self.tiep = self.pet_tiep = t
+            self.cu = {}
+            self.ids.clear()
+        self.ids.update(ids)
+        self.han = han
+        if time.perf_counter() >= han: return
+        moi = {} if phi is None else {"phi_tieu": phi}
+        if t >= self.tiep:
+            self.tiep = t + self.ts["chu_ky"]
+            moi.update(self._thua(doc, t))
+        doi = {k: v for k, v in moi.items() if self.cu.get(k) != v}
+        gui = time.perf_counter()
+        if doi and not self.hong and gui < han:
+            # Giữ cả hai mốc để quy về giờ file nếu bộ ghi trừ gốc ở trường t.
+            self.sk("o_them", t_mau=t, t_gui=gui, **doi)
+            self.cu.update(doi)
 
 
 class NguonMauPro(choi.NguonMau):

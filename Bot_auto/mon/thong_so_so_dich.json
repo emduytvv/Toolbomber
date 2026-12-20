@@ -2,6 +2,7 @@
   "_": "THÔNG SỐ SỔ ĐỊCH (mon/so_dich.py). Bản đầu 20/12/2026, game 3.0.1. Số nào [ĐO] là đo trên bản ghi HLM36 đấu 4 máy Cực khó (do_dac/ban_ghi/*_pro.jsonl.gz); [LUẬT] là luật game / lời người dùng; [ĐOÁN] chưa kiểm. Đổi số thì ghi ngày + nguồn.",
 
   "che_do": "may",
+  "ghi": {"sai_so_gio": 0.000005, "sai_so_gui": 0.0005, "_": "[ĐO] Bản ghi t làm tròn 5 số lẻ. [ĐOÁN] Cho lệch 0,5 ms khi quy giờ từ lúc gửi sang giờ tương đối của file."},
   "_che_do": "may = đối thủ là máy Đấu trường (mình còn Khiên tự động); rank = đấu người: KHÔNG có khiên tự động, hết giờ là hoà (người dùng 20/12)",
 
   "toi_da": {
@@ -36,8 +37,12 @@
   },
 
   "thoat": {
+    "hinh_khac": ["ShieldFlash", "GinsengEffectOff"],
+    "_hinh_khac": "[ĐO] 160154, 160821 có dòng trống lặp đúng giờ và trường thứ tư của hiệu ứng khiên hoặc hết Sâm. [ĐOÁN] Chỉ ghép cho máy không có pet.",
+    "ghep_flash": 0.1, "bien_cuu": 0.042, "cho_sot": 0.2,
+    "_v2": "[ĐOÁN] 21/12. Ghép ShieldFlash với dòng rỗng theo giờ, trường thứ tư và mẫu gần. Đồng đội được thêm một gói khi so giờ tới. Đợi sườn nhốt trước khi ghi lượt lọt mẫu. [ĐO] Gói 091251 khoảng 42 ms.",
     "cho": 0.12, "ban_px": 40, "dut_mau": 0.1, "sua_muon": 1.0,
-    "_cho": "[ĐOÁN] Chờ ít nhất pet_tre sau nhả nếu có thể có pet. Cho sửa nhãn trong sua_muon giây. [LUẬT] C1 đứt mẫu quá dut_mau thì không trừ chắc.",
+    "_cho": "[ĐOÁN] Chờ hết sua_muon sau nhả nếu có thể có pet. [LUẬT] C1 đứt mẫu quá dut_mau thì không trừ chắc.",
     "_": "[ĐO] 4 trận lô 4-5: 48 lần máy tự thoát đều có cờ bất tử ngay mẫu vừa nhả; 4 lần được bạn chạm cứu thì KHÔNG có bất tử, bạn cách <= 25 px mỗi trục; 13 lần chết. Khớp 29 lần Codex đã đếm ở review lô 4. cho: đợi ngần này sau khi nhả để thấy hiệu ứng pet / cờ bất tử rồi mới xếp loại (máy thấy bất tử là xếp ngay)"
   },
 
@@ -78,6 +83,7 @@
 
   "kiem": {"kim_de": 3, "so_tran": 6, "so_may": 4, "khop_s": 0.02, "ghep_tieu": 0.75, "ghep_tui": 0.55, "tb_ms": 0.2, "p99_ms": 1.0, "toc_mau": 40,
     "mau_phan_xa": 20, "_mau_phan_xa": "[ĐOÁN] Giữ ngưỡng của bộ kiểm cũ, áp dụng riêng từng ID cùng chế độ và nguồn.",
+    "lech_nao": 0.01, "_lech_nao": "[ĐOÁN] Giữ cửa ghép 10 ms của vòng 1 cho da_cuu.",
     "_": "[LUẬT] đề bước 1, 6 trận và trần 3. [ĐOÁN] cửa ghép giờ nhốt, tiêu và túi, số mẫu tốc.",
     "kim_soi": {"20261219_232433": {"Zom Kang": [10.934]}, "20261219_232748": {"Zom Kang": [18.534]}},
     "_kim_soi": "[ĐO] Hai mốc mất 41 trong báo cáo soi. [ĐOÁN] Zom nhặt. Chỉ kiểm giả thuyết trên bốn trận chính."},
