@@ -1,0 +1,21 @@
+Bạn vẫn là PHIÊN CODEX SOI hạ tầng / an toàn. Lần trước (tai_lieu/phan_tich/20261221_soi_cong_cu_do_2.md) bạn kết luận CHƯA CHẠY THẬT vì cấp Rất dễ có thể nhận nhầm Dễ, kèm 3 góp ý. Phiên Codex sửa đã làm vòng 2 + 2b. Việc lần này: KIỂM LẠI NGẮN (~10–15 phút), vòng cuối. Viết tiếng Việt có dấu, câu ngắn. Đường dẫn tính từ ~/BomberTool/Bot_auto.
+
+BẢN CẦN KIỂM: commit c2cf160 so với d393f9b:
+`git diff d393f9b c2cf160 -- do_dac/do_dinh_luot.py do_dac/ke_hoach_do_nua_o.json nao_pro/dieu_phong.py nao_pro/vong_pro.py nao_pro/kiem_ha_tang.py nao_pro/nguong_cap_may.json`
+Báo cáo phiên sửa: tai_lieu/phan_tich/20261221_sua_cong_cu_do_2.md (cả mục "Vòng 2b").
+
+SỐ THẬT người điều phối đã lấy (chế độ `--lay-mau-cap`, dựng phòng khoá, KHÔNG vào trận):
+- Lần 1, 05:17, R371 (log do_dac/ban_ghi/lay_mau_cap_1.log): bản 6fb7c61 chặn oan ở lần hạ 2 của ô 75 (Dễ–Rất dễ giống 0,9150 > 0,90), tự dọn về sảnh đúng.
+- Lần 2, 05:24, R252 (log do_dac/ban_ghi/lay_mau_cap_2.log, ảnh do_dac/ban_ghi/mau_cap/20261221_052420/): bản 69f287f chạy trọn 2 ô, không F5, dọn về sảnh, mã 0. Hai ô cho biểu tượng giống nhau 1,0000 ở cả ba mốc. Màu nắp: Thường chênh 101,00 đỏ−lam −100,85; Dễ 105,55 / +103,82; Rất dễ 4,64 / −4,48. Người điều phối đã tự xem 6 ảnh toàn cửa sổ: sau lần hạ 1 chữ vàng là "Dễ", sau lần hạ 2 là "Rất dễ", ở cả hai ô.
+- Ba mẫu đã duyệt và commit: nao_pro/mau/level_thuong.png, level_de.png, level_rat_de.png (chép từ ô 75 của lần 2). Bạn được đọc các PNG này và ảnh trong thư mục lấy mẫu.
+- Bộ thử người điều phối chạy lại tại c2cf160: `--tu-thu` 3.824 sai 0; `kiem_ha_tang.py` 83/83; `kiem_pro.py --ban-tay` 91/91.
+
+CÂU HỎI (mỗi câu ĐẠT / CHƯA, kèm dòng code)
+1. Cấp máy: với 3 mẫu thật + phép kiểm màu nắp + ngưỡng trong nguong_cap_may.json, còn đường nào để máy Dễ / Thường / cấp cao hơn LỌT thành "Rất dễ" lúc dựng hoặc trước F5 không (thử lại ca nuốt lần hạ thứ hai, ca lệch ±1 px, và ca ảnh Dễ thật). Chặn oan thì chấp nhận.
+2. Kiểu `noi`: theo dõi lối rút tới khi ra khỏi tia đã đủ chưa; khi trả quyền cho não giữa chừng có còn phím nào bị giữ không.
+3. Kế hoạch: đợt 2 đã bỏ đối chứng chắc dính chưa; kế hoạch tay có `dkl` / `noi` < 0,20 có bị đòi `--bo-bac` không.
+4. `choi_that`: khoá "đang đánh" giữ tới hết mổ, canh người tắt sau dọn, thứ tự finally có lỗ nào làm kẹt khoá hoặc bỏ dọn không. Chế độ lấy mẫu có đường nào gửi được F5 không. Đường đánh lô (lớp vòng thường, 3 máy Cực khó) có đổi hành vi không.
+5. Kết luận một dòng: ĐƯỢC CHẠY THẬT theo thứ tự "1 trận thử đợt 1, đọc log → hết đợt 1 → đợt 2 → đợt 3" / CHƯA (tối đa 2 việc, ghi dòng code). Nếu ĐƯỢC: nêu tối đa 3 điều người điều phối phải nhìn trong log của trận thử đầu, và điều kiện phải DỪNG đo.
+
+LUẬT: CHỈ ĐỌC. Không sửa .py / .json, không commit. Không chạy tool đụng game (do_dinh_luot.py với PID thật hay --lay-mau-cap, vong_pro.py --choi, danh_lo.py, phong_lo.py, truoc_tran.py, choi_lo.py), không gửi phím / chuột, không mở socket /tmp/sacnuoc_*, không đụng san_boss/ và các nick cày vàng. Được chạy `do_dinh_luot.py --kho`, `--tu-thu`, `kiem_ha_tang.py` và thử giả của riêng bạn. Lệnh nặng chạy từng cái một qua do_dac/nang.sh (đứng chờ quá 2 phút = đang có trận thật: bỏ lệnh đó, ghi vào báo cáo). Script tạm để thư mục con mới dưới /private/tmp, chạy python -I. Đừng in nguyên văn các file log khác ra màn hình (chỉ trích dòng cần).
+CHỈ GHI ĐÚNG 1 FILE: tai_lieu/phan_tich/20261221_soi_cong_cu_do_3.md (tối đa ~30 dòng). Dòng cuối file: <!-- DU -->
