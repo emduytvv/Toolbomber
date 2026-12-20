@@ -37,4 +37,14 @@ Chỉ thử giả. Chưa chạy game, chưa tạo hoặc duyệt mẫu thật. K
 - `nao_pro/kiem_ha_tang.py` thử ảnh gốc và 8 hướng lệch 1 px. Rất dễ qua 9/9, Dễ và Thường mỗi cấp bị chặn 9/9. Nuốt lần hạ thứ hai cũng bị chặn.
 - Lấy mẫu giả đủ 2 ô, in 6 dòng màu và bảng 6×6, không F5, có dọn. Ô 181 dùng lại ảnh ô 75. Chưa kiểm ô 181 thật, chưa chép mẫu duyệt.
 - Thử ngoại tuyến đạt 3.824/3.824 với `--tu-thu`, 83/83 với `kiem_ha_tang.py` và 91/91 với `--ban-tay`.
+
+## Vòng 3
+- `do_dac/do_dinh_luot.py` · `main` chốt ngoại tuyến trước khi đọc giá trị. PID giả kèm `--dot 1 --da --kho` vẫn chạy khô, báo thiếu giá trị, trả mã 2. Không nạp vòng chơi.
+- `doc_lenh` chặn cờ lạ, thiếu giá trị, tham số thừa và PID sai. Cắt khoảng trắng ở cấp máy, chỉ nhận rat_de, thuong, cuc_kho. Có `--dot` phải dùng rat_de.
+- `nao_pro/dieu_phong.py` · `kiem_anh` chặn cấp lạ khi xác minh phòng và trước F5. Thêm ca ở `nao_pro/kiem_ha_tang.py`. Giữ cách kiểm Rất dễ và Cực khó.
+- `_nhip_moi` gọi `_canh_rut_noi` mỗi nhịp đến khi trả quyền, kể cả sau thoat_tia và khong_tha. `_di_ra` không ghi đè hướng rút.
+- noi:0.30 gặp bom (9,6) sau Space hai 250 ms. noi:0.25 gặp bom (8,7) ở 2,675 s rồi (9,6) sau 8,3 ms. Cả hai nhả hết phím, trả quyền ngay nhịp phát hiện bom chặn cuối.
+- Hai ca thay bom cuối bằng tia cũng trả ngay. Hai ca còn đường rút chuyển lối thành công, không mất khiên giả.
+- `--tu-thu` đạt 3.860/3.860. `--kho` đủ 41 + 19 + 44 lượt. `kiem_ha_tang.py` đạt 84/84. `kiem_pro.py --ban-tay` đạt 91/91.
+- Máy từ chối hạ ưu tiên bằng nice. Các lệnh qua nang.sh đều hoàn tất. Chỉ thử giả, chưa biết não có né kịp sau khi nhận lại quyền.
 <!-- DU -->

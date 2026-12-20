@@ -608,6 +608,9 @@ def _theo_cap_may(ph, cong):
     t.bam_den, t.bam = them, ha
 
 
+CAP_MAY = {"rat_de": "Rất dễ", "cuc_kho": "Cực khó", "thuong": "Thường (chưa kiểm bằng ảnh)"}
+
+
 def xac_minh(ph, cong, ma_phong=None):
     """(đúng?, lời, mã phòng). Chỉ ĐỌC: bộ nhớ (khoá, người, chủ) + ảnh (máy, level, map). Phòng phải: khoá, có mình, đúng so_may máy, không người lạ,
     mình là chủ (cần trường chủ trong bộ nhớ), đúng cấp máy, Thuyền Chiến 15; ma_phong (nếu có) phải trùng."""
@@ -620,13 +623,15 @@ def xac_minh(ph, cong, ma_phong=None):
     if ly: return False, ly, ma
     ok, ly = kiem_anh(ph, cong)
     if not ok: return False, ly, ma
-    cap = {"rat_de": "Rất dễ", "cuc_kho": "Cực khó"}.get(cong.level, "chưa kiểm cấp")
+    cap = CAP_MAY[cong.level]
     if cong.lay_mau_cap: cap = "đã hạ hai lần, chờ duyệt mẫu"
     return True, f"phòng {ma} khoá, mình + {len(may)} máy, {cap}, {ph.d.ten_map}", ma
 
 
 def kiem_anh(ph, cong):
     """Đối chiếu đủ máy, cấp và bản đồ bằng ảnh. Không bấm."""
+    if not isinstance(cong.level, str) or cong.level not in CAP_MAY:
+        return False, f"cấp máy lạ: {cong.level!r}"
     from dieu_khien import dung_phong as dp
     t = ph.t
     a = t.chup()

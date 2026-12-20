@@ -233,6 +233,21 @@ class Thu(unittest.TestCase):
         self.phong_do_gia()
         self.assertFalse(p.xac_minh(self.ph, self.cong, "R123")[0])
 
+    def test_do_cap_la(self):
+        """Cấp chưa chuẩn hoá hoặc không biết bị chặn cả ở phòng và trước F5"""
+        self.phong_do_gia()
+        self.gan(self.cong)
+        self.cong.level = "thuong"
+        self.assertTrue(p.xac_minh(self.ph, self.cong, "R123")[0])
+        for cap in ("rat_de ", "de", "", None):
+            self.cong.level = cap
+            ok, ly, _ = p.xac_minh(self.ph, self.cong, "R123")
+            self.assertFalse(ok)
+            self.assertIn("cấp máy lạ", ly)
+        with self.assertRaisesRegex(p.CanNguoi, "cấp máy lạ"):
+            p.gac_phim(PhimGia(self.phim), self.cong).bam(96)
+        self.assertEqual(self.phim, [])
+
     def do_cap(self, nuot=False, lech=False, cho_dung=False):
         self.phong_do_gia()
         t, cong = self.ph.t, self.cong
