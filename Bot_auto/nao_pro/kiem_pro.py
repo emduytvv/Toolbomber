@@ -157,6 +157,61 @@ def kiem_cu():
     return ok
 
 
+def kiem_v2():
+    """BƯỚC 0 VÒNG 2 (soi lô 8 + lô 9, tai_lieu/phan_tich/20261220_pro_lo8.md mục 5 dòng 4 và 5). Bàn dựng tay, không đụng game.
+    LỖI B: tự ném Phi tiêu kích bom máy rồi bí (161448 giây 77,45).  LỖI A: huỷ vòng lặp lại vì máy khoá trên cùng một gốc (160507 giây 145,87-146,16)"""
+    import contextlib, io
+    ok = True; im = lambda: contextlib.redirect_stdout(io.StringIO()); TRONG = ["..............."] * 6 + [".......M......."] + ["..............."] * 6; i0 = 6 * COT + 7
+    def xem(ten, dung, *ct): nonlocal ok; ok &= bool(dung); print("ĐẠT " if dung else "SAI ", ten, *(() if dung else ct))
+    def buoc(n, ban, tam, s, dt, giu=None, minh=None, may=None):
+        """thêm 1 nhịp; minh / may = (x, y) chỗ mới của mình / của máy 0"""
+        t = s["t"] + dt; ng = [dict(z) for z in s["nguoi"]]; doi = {0: minh, 1: may}
+        for k, p in doi.items():
+            if p: ng[k].update(x=p[0], y=p[1], x2=p[0], y2=p[1])
+        s = {**s, "t": t, "gio": s["gio"] + dt, "nguoi": ng}; cu = ban.mau
+        m = cu._replace(t=t, gio=s["gio"], nguoi=tuple(z._replace(x=doi[k][0], y=doi[k][1], x2=doi[k][0], y2=doi[k][1]) if doi.get(k) else z for k, z in enumerate(cu.nguoi)))
+        sks = ban.cap_nhat(m); tam.cap_nhat(ban, sks); return n.quyet(ban, tam, s, sks, giu), s
+    # ---- LỖI B1: cửa ném. Đứng giữa ô, bom máy vừa hiện cách 2 ô cùng hàng, mình nằm trong tầm nó, không khiên: ném là nó nổ sau ~0,11-0,31 s, còn phải giữ mặt 0,05 s rồi mới chạy
+    def nem(cot, toc, lech=(0, 0)):
+        with im(): n, ban, tam, q, s, sk = ban_tay(TRONG, bong=[(cot, 6, 0.05, 9)], suc=7, so_bong=9, toc=toc, may=[(cot + 1, 6)], lech=lech)
+        n.o_do, n.tui = ["dart"], {"dart": 3}; n.mon.khi.nem = lambda dg: True; del sk[:]; n.bam = []      # chỉ thử CỬA an toàn: phần chấm "đáng ném không" coi như đạt
+        with im(): r = n.mon._nem(ban.minh.x, ban.minh.y, 0, i0)
+        return r, list(n.bam), [k for k, _ in sk]
+    r, bam, ten = nem(9, 8, (0, 4)); xem("Phi tiêu: bom máy cách 2 ô, mình trong tầm nó (thân lệch xuống 4 px: cửa cũ cho, dư 0,048 s), không khiên (161448 giây 77,45): KHÔNG ném, có ghi pro_nem_khong", r is None and not bam and "pro_nem_khong" in ten, r, bam, ten)
+    r, bam, ten = nem(10, 8); xem("Phi tiêu: bom cách 3 ô, đứng giữa ô trong tầm nó (cửa cũ cho, dư 0,078 s; giữ mặt 0,05 s xong thì hết đường): KHÔNG ném", r is None and not bam, r, bam, ten)
+    r, bam, ten = nem(14, 10); xem("Phi tiêu: bom cách 7 ô ở chỗ thoáng (đủ giờ bước ngang ra sau khi giữ mặt): vẫn ném", r == (False, "nem") and bam == ["dart"], r, bam, ten)
+    # ---- LỖI B2: ném xong (quả cách 2 ô chưa nổ) mà đang có vòng nối ngay ô mình đứng trong vùng quả đó: phải bỏ việc nối, đi thẳng ra ngoài vùng, không thả gì
+    with im(): n, ban, tam, q, s, sk = ban_tay(TRONG, bong=[(7, 3, 1.9, 5), (12, 6, 0.05, 9)], suc=7, so_bong=9, toc=8, may=[(11, 9)])
+    now = s["t"]; b9 = next(i for i, z in ban.bong.items() if z.o == (12, 6)); no = next(b[3] for b in n.td.bong if b[1] == 3 * COT + 7); vung = frozenset(n.td.vung_no([6 * COT + 12], now + 0.1, 5)[0]); t1, t2 = n.mon.gio_nem(5)
+    n.cua.dang_no[b9] = (now + t1, now + t2); n.mon.cho_nem = {"id": b9, "t": now, "d": 5, "tn": now + 2.9, "vung": vung, "muon": now + t2, "ra": None}      # trạng thái ngay sau cú ném quả cách 5 ô (nổ sau 0,21-0,48 s)
+    n.kh = {"no": no, "day": (i0,), "gio": (now + 0.14,), "k": 0, "ra": (i0 - 1,), "o": i0, "tha": now + 0.14, "cho": -1, "moi": 0, "cuoi": 0, "v": None, "buoc": {}, "p": 0.5, "x": 1.5, "goc": 1, "tao": now}
+    x, y = ban.minh.x, ban.minh.y; giu = None; vs = []; sp = 0; doi = 0
+    with im():
+        for k in range(18):                                                  # 0,15 s: đi theo đúng hướng não chọn
+            q, s = buoc(n, ban, tam, s, 0.0083, giu, (x, y)); vs.append((q.viec, q.dich)); sp += q.space; doi += q.huong != giu and k > 0; giu = q.huong
+            if giu is not None: x += VEC[giu][0] * n.san.v * 0.0083; y += VEC[giu][1] * n.san.v * 0.0083
+    xem("ném Phi tiêu xong, quả chưa nổ: không nhận việc NỐI / chờ / múa trong vùng quả đó, không thả gì, sau 0,15 s thân đã ra khỏi vùng, không đổi hướng qua lại", all(d not in vung for _, d in vs) and not sp and o_cua(x, y) not in vung and doi <= 1 and i0 in vung, vs[:3], vs[-1], sp, o_(o_cua(x, y)), doi)
+    # ---- LỖI A: rút vì máy khoá -> huỷ vòng MỘT lần, rồi nhớ gốc đó tới khi nguy cơ đổi (không dựng lại rồi huỷ lại)
+    with im(): n, ban, tam, q, s, sk = ban_tay(TRONG, bong=[(7, 3, 1.7, 5)], suc=7, so_bong=9, toc=8, may=[(9, 6)])
+    now = s["t"]; no = next(b[3] for b in n.td.bong if b[1] == 3 * COT + 7); dich = 6 * COT + 10
+    def vong(): n.kh = {"no": no, "day": (i0 + 1,), "gio": (no - 0.4,), "k": 0, "ra": (i0 + 2,), "o": i0 + 1, "tha": no - 0.4, "cho": -1, "moi": 0, "cuoi": 0, "v": None, "buoc": {}, "p": 0.5, "x": 1.5, "goc": 1, "tao": n.now}
+    vong(); del sk[:]
+    with im(): t = n._rut_chac((1.0, "cho", dich, "", None), n.kq)
+    huy = [v.get("huy") for k, v in sk if k == "pro_rut_chac"]; cam = n.cam_goc
+    xem("máy đứng trên đường định đi, gốc còn ~1,3 s: rút đường chắc + huỷ vòng (ca khoá thật vẫn bắt được)", t[3] == "rút đường chắc" and huy == ["may0"] and n.kh is None, t[1:4], huy, n.kh)
+    xem("vừa huỷ vì máy khoá: gốc đó bị cấm dựng vòng lại (160507 giây 145,87-146,16 dựng lại rồi huỷ lại 3 lần trong 0,3 s)", abs(cam[0] - no) < 0.09 and cam[1] > n.now, [round(z - now, 3) for z in cam], round(no - now, 3))
+    with im():
+        con = []
+        for k in range(24): q, s = buoc(n, ban, tam, s, 0.0083); con.append(abs(n.cam_goc[0] - no) < 0.09 and n.cam_goc[1] > n.now and n.kh is None)      # 0,2 s máy vẫn đứng đó
+    xem("máy còn đứng chặn 0,2 s: lệnh cấm được giữ suốt, không có vòng nào của gốc đó", all(con), con.count(False), [k for k, v in sk if k in ("pro_vong", "pro_khoa_het")])
+    with im():
+        for k in range(6): q, s = buoc(n, ban, tam, s, 0.0083, may=(60.0, 500.0))
+        con = n.cam_goc[1] > n.now and not [v for k, v in sk if k == "pro_khoa_het"]      # máy vừa đi khỏi 0,05 s: chưa quên vội (rut.nho_s)
+        for k in range(52): q, s = buoc(n, ban, tam, s, 0.0083, may=(60.0, 500.0))
+    het = [v["vi"] for k, v in sk if k == "pro_khoa_het"]; xem("máy đó đi khỏi: 0,05 s sau còn nhớ; tới khi gốc còn < 0,75 s (hoặc máy đi đủ 0,5 s) thì thôi nhớ, có ghi pro_khoa_het, lệnh cấm hết", con and het in (["goc_gan"], ["het_khoa"]) and not n.cam_goc[1] > n.now, con, het, round(n.cam_goc[1] - n.now, 3), round(no - n.now, 3))
+    return ok
+
+
 def kiem_tay():
     loi = []; ô = lambda c, r: (4 + r) * COT + 3 + c
     def xem(ten, dung, *ct): print("ĐẠT " if dung else "SAI ", ten, *ct); loi.append(ten) if not dung else None
@@ -275,6 +330,7 @@ if __name__ == "__main__":
     if a.ban_tay: ok &= kiem_tay()
     if a.cu or a.ban_tay: ok &= kiem_cu()
     if a.ban_tay:
+        ok &= kiem_v2()
         ok &= kiem_kip()
         ok &= kiem_o_cu()
         ok &= kiem_goc()

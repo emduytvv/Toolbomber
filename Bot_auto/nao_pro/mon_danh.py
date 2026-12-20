@@ -66,7 +66,7 @@ class MonDanh:
     def __init__(self, nao): self.nao = nao; self.ts = nao.tsp["mon"]; self.sk = nao.sk; self.khi = KhiNao(self); self.toc_pt = None; self.tre_pt = None; self.xoa()
 
     def xoa(self):
-        self.dl = _dn.Dinh(); self.t_thu_luot = -9.0; self.vi_luot = ""; self.t_mon = {}; self.hut = {}; self.so = {"remote": 3, "dart": 3, "pin": 3, "khien": 3}; self.kip = None; self.t_kich = -9.0; self.buoc = None; self.t = 0.0; self.o = None; self.t_danh = -9.0; self.cho_nem = None; self.dinh_cu = set(); self.khien_tay = -9.0; self.luot = 0; self.kieu_cu = ""; self.da_dung = {}; self.t_bay = -9.0; self.cho_bay = None; self.o_bay = {}; self.het_tang = -9.0; self.hb = 0; self.dinh_bay = {}; self.t_mo_xong = -9.0; self.n_o_bay = True
+        self.dl = _dn.Dinh(); self.t_thu_luot = -9.0; self.vi_luot = ""; self.t_mon = {}; self.hut = {}; self.so = {"remote": 3, "dart": 3, "pin": 3, "khien": 3}; self.kip = None; self.t_kich = -9.0; self.buoc = None; self.t = 0.0; self.o = None; self.t_danh = -9.0; self.cho_nem = None; self.dinh_cu = set(); self.khien_tay = -9.0; self.luot = 0; self.kieu_cu = ""; self.da_dung = {}; self.t_bay = -9.0; self.cho_bay = None; self.o_bay = {}; self.het_tang = -9.0; self.hb = 0; self.dinh_bay = {}; self.t_mo_xong = -9.0; self.n_o_bay = True; self.nem_bo = None; self.t_nem_bo = (None, -9.0)
 
     # ---- đồ ----
     def con(self, mon):
@@ -219,8 +219,23 @@ class MonDanh:
         t1, t2 = self.gio_nem(d); dg = td.danh_gia([b[1]], now + (t1 + t2) / 2, (t1 + t2) / 2)
         tt = n._tt_chung(1); D_ = n._doan_dich(1); p = vong.p_kip_ra_than(tt, [z for z in D_.cho(0.0) if z[0].mien <= now + t1], sum(1 << i for i in dg[4]), b[1], (t1 + t2) / 2); dg = (min(sum(q * n._gia_dich(k) for k, q in p.items()), 1.0), *dg[1:])      # lô 5: nhánh rẽ + thân đúng giờ tia tới từng ô; tổng nhiều máy kẹp <= 1      # trước đây dự đoán lùi về đúng lúc bấm (t - w = bây giờ): nhắm ô cũ
         if not b[4]: dg = (dg[0] * 0.8, dg[1] * 0.6, *dg[2:])                      # ưu tiên bom của mình (người dùng 19/12)
-        if not self.khi.nem(dg) or not n.cua.duyet_no(x, y, h, {b[0]: (now + t1, now + t2)}) or not self._bam("dart", now): return None
-        n.cua.dang_no[b[0]] = (now + t1, now + t2); n.giu_mat = (now + ts["giu_mat"], h); self.cho_nem = {"id": b[0], "t": now, "d": d, "tn": b[3]}; self.ghi(now, "nem", dg, b[1], now + (t1 + t2) / 2, d=d, minh=b[4], muc="nhot", may_vung=sum(o_cua(e["x"], e["y"]) in dg[4] for e in td.dich), p_may={k: round(q, 2) for k, q in p.items()}); return False, "nem"
+        if not self.khi.nem(dg): return None
+        cua = n.cua; cua.kq_thu = None                                        # CỬA NÉM (soi lô 8, 161448 giây 77,45: tự ném kích bom máy cách 2 ô rồi bí): duyệt theo giờ nổ SỚM nhất t1, tính cả giu_mat giây còn giữ mặt (chưa chạy được), dư >= du_nem; thiếu thì KHÔNG ném
+        if not cua.duyet_no(x, y, h, {b[0]: (now + t1, now + t2)}, ts["du_nem"], ts["giu_mat"]):
+            self.t_nem_bo = (i0, now)                                         # chỗ đứng này vừa bị cửa bác: _cho_nem thôi rủ tới đây một lúc (không đứng im quay mặt vào bom chờ)
+            if self.nem_bo != b[0]: self.nem_bo = b[0]; kq = cua.kq_thu; self.sk("pro_nem_khong", gio=round(n.ban.mau.gio, 2), o=b[1], d=d, minh=i0, trong=i0 in dg[4], p=round(dg[0], 2), du=round(max((min(kq.du(j), 9.0) for j in kq.sach), default=-1.0), 3) if kq else None, som=round(t1, 3))
+            return None
+        kq = cua.kq_thu; ra = max((j for j in kq.sach if j not in dg[4] and kq.du(j) >= ts["du_nem"]), key=lambda j: (min(kq.du(j), 9.0), -kq.sach[j]), default=None)      # lối ĐÃ DUYỆT: ô trú ngoài vùng quả bị ném, dư nhiều nhất
+        if not self._bam("dart", now): return None
+        cua.dang_no[b[0]] = (now + t1, now + t2); n.giu_mat = (now + ts["giu_mat"], h); self.cho_nem = {"id": b[0], "t": now, "d": d, "tn": b[3], "vung": frozenset(dg[4]), "muon": now + t2, "ra": ra}; self.ghi(now, "nem", dg, b[1], now + (t1 + t2) / 2, d=d, minh=b[4], muc="nhot", may_vung=sum(o_cua(e["x"], e["y"]) in dg[4] for e in td.dich), p_may={k: round(q, 2) for k, q in p.items()}); return False, "nem"
+
+    nem_bo = None; t_nem_bo = (None, -9.0)
+    def vung_nem(self):
+        """vừa ném Phi tiêu, quả bị ném CHƯA nổ: vùng nổ của nó (frozenset ô) + ô trú đã duyệt lúc ném; không thì (None, None). Có khiên che hết vụ nổ thì thôi.
+        NaoPro dùng để ĐI THEO lối đã duyệt: không nhận việc nằm trong vùng này, không thả bom trong vùng này cho tới khi quả nổ (soi lô 8: 161448 giây 77,53 ném xong còn chọn NỐI ngay ô 71 trong vùng)"""
+        c = self.cho_nem; n = self.nao
+        if not c or not c.get("vung") or n.now > c["muon"] + 0.2 or n.cua.khien_con() >= c["muon"] - n.now + 0.9: return None, None
+        return c["vung"], c["ra"]
 
     def gio_nem(self, d):
         """(sớm, muộn) từ lúc bấm tới lúc quả cách d ô nổ"""
@@ -317,6 +332,7 @@ class MonDanh:
                 p = sum(q * n._gia_dich(k) for k, q in vong.cham_nem_du(tt, v).items())
                 if p >= ts["p_nem"] and p >= self.khi.nguong("dart") and (v.dung not in nho or p > nho[v.dung][0]): nho[v.dung] = (p, v.h, v.toi + v.bay + v.som)
         for i, (x, h, no) in nho.items():
+            if i == self.t_nem_bo[0] and now - self.t_nem_bo[1] < 0.6: continue      # cửa ném vừa bác đúng chỗ đứng này
             t = kq.sach.get(i); t = t if t is not None and t < no - 0.8 else min((v[0] for k, v in kq.moi_nut() if k >> 4 == i and v[0] < no - 0.8), default=None)
             if t is not None and t - now < 0.9: ds.append((nen.get(i, 0.0) + n.d["co_viec"] + n.d["don"] * min(x, 1.5) / (t - now + n.d["goc"]), "nem", i, "chỗ ném phi tiêu", (0, t, no, t)))
     t_tim_nem = -9.0

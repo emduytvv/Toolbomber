@@ -212,12 +212,20 @@ class CuaPro(Cua):
         if kq.sach and not all(self.song_neu_may_tha(san, x, y, z, t) for z in may): return -1.0      # may = [kịch bản máy thả bom]
         return max((min(kq.du(j), 9.0) for j in kq.sach), default=-1.0)
 
-    def duyet_no(self, x, y, h, no_som, du=None):
-        """các quả trong no_som nổ SỚM trong khoảng đã cho thì mình còn đường sống (tính cả trôi theo hướng đang giữ) không"""
-        bt, l = self._lich((), no_som); san = self._san(bt, l); x1, y1 = self.diem_toi(x, y, h, self.ts["du_doan"])
+    def duyet_no(self, x, y, h, no_som, du=None, giu=0.0):
+        """các quả trong no_som nổ SỚM trong khoảng đã cho thì mình còn đường sống (tính cả trôi theo hướng đang giữ) không.
+        giu > 0 (ném Phi tiêu; soi lô 8, 161448 giây 77,45: ném xong còn giữ mặt 0,05 s rồi mới chạy, cửa cũ coi như chạy được ngay -> bí): `giu` giây đầu thân còn bị GIỮ theo hướng h,
+        đường sống phải tính TỪ chỗ + TỪ lúc hết giữ (giờ nổ sớm nhất của no_som không đổi), suốt lúc giữ không chạm tia. giu = 0: y như cũ (kích Bóng điều khiển)"""
+        bt, l = self._lich((), no_som); san = self._san(bt, l); x1, y1 = self.diem_toi(x, y, h, self.ts["du_doan"] + giu)
         if san.cham(x1, y1, self.now)[0]: return False
         if o_cua(x1, y1) != o_cua(x, y) and not san.tim2(x, y).sach: return False      # sắp qua ranh ô mà chưa qua: chỗ ĐANG đứng cũng phải có đường sống (diễn tập hạt 340: kích xong nhịp sau thân chưa qua ranh, não báo bí, quay đầu, phí Lò xo)
-        du = self.tsp["du_don"] if du is None else du; kq = self.kq_thu = san.tim2(x1, y1); return any(kq.du(j) >= du for j in kq.sach)
+        du = self.tsp["du_don"] if du is None else du
+        if giu <= 0: kq = self.kq_thu = san.tim2(x1, y1); return any(kq.du(j) >= du for j in kq.sach)
+        if not san.doan([(x, y), (x1, y1)], self.now)[0]: return False
+        san.now = self.now + giu                                             # san này cũng là san_thu: trả giờ lại ngay sau khi tìm
+        try: kq = self.kq_thu = san.tim2(x1, y1)
+        finally: san.now = self.now
+        return any(kq.du(j) >= du for j in kq.sach)
 
     def duyet_dinh(self, x, y, i, sap_dat=False):
         """thả bóng lên ô Đinh mình đang đứng: nổ dưới chân sau 58-73 ms. Chỉ khi khiên ĐÃ XÁC NHẬN còn đủ lâu và hết khiên vẫn có đường"""
