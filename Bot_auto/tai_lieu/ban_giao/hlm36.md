@@ -248,20 +248,23 @@ An toàn mới trong `vong_pro.py` (cũng dùng khi gọi thẳng): đọc bộ 
 kiểm lại trước nút TẠO PHÒNG; dựng / khoá hỏng thì rời phòng về sảnh; `finally` rời phòng / đóng bảng (trừ khi đang trong trận hoặc người dùng cầm game; `--o-lai` để ở lại phòng);
 trận đầu mạng không sạch (`cham/sach_mang.py`) thì dừng (mã 6, `--ke-ban` để bỏ qua); khoá `/tmp/sacnuoc_dang_danh`. Thêm file vào `nao_pro/` làm dấu bản `BAN` của cây làm việc đổi.
 
-## 14. Đo nửa ô gói A (21/12/2026, đợt 1 đã chạy 4 trận trên bản 0e130b3)
+## 14. Đo nửa ô gói A (21/12/2026, công cụ đo vòng 5)
 Đề bài: [../thiet_ke/de_bai_buoc2_goi_a.md](../thiet_ke/de_bai_buoc2_goi_a.md). Code: `do_dac/do_dinh_luot.py` (kiểu mới `hang cot nemn nemd dk dkl datl noi`, nghĩa từng kiểu ở đầu file), kế hoạch 3 đợt
 `do_dac/ke_hoach_do_nua_o.json` (sửa được, không cần sửa code), đọc kết quả `do_dac/doc_do_luot.py`. Từ `Bot_auto/`, `PY` = `~/SacNuocAutoClick/.venv/bin/python`:
 - Thử không bấm: `PY do_dac/do_dinh_luot.py --kho [--dot N]` (in kế hoạch, điều kiện, phím + giờ; không nối game, không nạp não). Tự thử: `PY do_dac/do_dinh_luot.py --tu-thu` (game giả + 3 bản ghi `_luot` 19/12; phải ra `SAI 0`).
 - Lấy mẫu một lần trước khi đo Rất dễ. Dùng HLM36 ở sảnh Tự do – Kênh 6. Chạy `~/SacNuocAutoClick/.venv/bin/python do_dac/do_dinh_luot.py <PID> --lay-mau-cap`. Công cụ dựng phòng khoá hai máy, chụp sáu cặp ảnh, in bảng điểm rồi dọn về sảnh. Không F5.
 - Mở `do_dac/ban_ghi/mau_cap/<ngày_giờ>/`. Đọc chữ vàng trong từng ảnh `*_cua_so.png` để duyệt ảnh `*_bieu_tuong.png` cùng tên của cả hai ô. Tên mốc chỉ là cấp dự kiến. Nếu chữ không rõ hoặc sai cấp, chưa dùng ảnh đó.
 - Chép ba biểu tượng 20×20 đã duyệt vào `nao_pro/mau/`, đổi tên thành `level_thuong.png`, `level_de.png`, `level_rat_de.png`. Xem bảng điểm rồi kiểm ngưỡng và biên trong `nao_pro/nguong_cap_may.json`. Thiếu mẫu thì dừng và dọn.
-- Chạy thật (HLM36 ở sảnh Tự do – Kênh 6, đi qua `vong_pro.choi_that` → cổng an toàn như đánh lô; phòng khoá, 2 máy Rất dễ; trước đó `PY nao_pro/truoc_tran.py`):
-  - Đợt 1 (N1, N2, N3, bom thường): `python3 do_dac/chay_roi.py do_dac/ban_ghi/do_nua_o_1.log PY -u do_dac/do_dinh_luot.py <PID> 2 2 --dot 1`
-  - Đợt 2 (N6 Phi tiêu) dùng `... do_nua_o_2.log PY -u do_dac/do_dinh_luot.py <PID> 4 2 --dot 2`. Đợt 3 (N7 + N8) dùng `... do_nua_o_3.log PY -u do_dac/do_dinh_luot.py <PID> 4 2 --dot 3`.
-  - Chạy tiếp phần dở: thêm `--da "do_dac/ban_ghi/20261221_*_luot.jsonl.gz"` (bỏ các lượt đã xong trong những bản ghi đó; hết món thì thứ tự làm khác thứ tự kế hoạch nên đừng dùng `--tu K`); lặp cả đợt: `--lap L`.
-    Dừng êm bằng SIGTERM. Kế hoạch tay như `<PID> 1 2 "nemn:12,hang:8"`. Nếu có `dkl` hoặc `noi` dưới 0,20 s thì chỉ chạy khi thêm `--bo-bac` để xác nhận bỏ kiểm bậc. Cờ này không bỏ điều kiện của `--dot`.
+- Khuyên dùng **1 máy Cực khó** vì máy yếu tự chết sớm. Cả năm trận Rất dễ hoặc Thường trên bản 27403e7 đều kết thúc trước giây 70. Trận Cực khó 060913 đủ 180 s.
+- Khi chạy thật, dùng HLM36 ở sảnh Tự do – Kênh 6, phòng khoá, qua `vong_pro.choi_that` và cổng như đánh lô. Kiểm trước bằng `PY nao_pro/truoc_tran.py`. Đặt `PY=~/SacNuocAutoClick/.venv/bin/python` và `PID` là PID game HLM36. Chạy từng đợt riêng.
+  - Đợt 1 tiếp phần dở bằng `python3 do_dac/chay_roi.py do_dac/ban_ghi/do_nua_o_1e.log "$PY" -u do_dac/do_dinh_luot.py "$PID" 4 1 --dot 1 cuc_kho --da "do_dac/ban_ghi/20261221_*_luot.jsonl.gz"`
+  - Đợt 2 dùng `python3 do_dac/chay_roi.py do_dac/ban_ghi/do_nua_o_2.log "$PY" -u do_dac/do_dinh_luot.py "$PID" 4 1 --dot 2 cuc_kho`
+  - Đợt 3 dùng `python3 do_dac/chay_roi.py do_dac/ban_ghi/do_nua_o_3.log "$PY" -u do_dac/do_dinh_luot.py "$PID" 4 1 --dot 3 cuc_kho`
+  - `--dot` chỉ nhận `rat_de` (mặc định) hoặc `cuc_kho`. `--da` trừ lượt xong theo kiểu và số kể cả khi chạy tay. Chọn mẫu tên đúng đợt vì có mức trùng giữa các đợt. Thứ tự có thể đổi, đừng nối bằng `--tu K`. Lặp cả đợt bằng `--lap L`.
+    Dừng êm bằng SIGTERM. Kế hoạch tay như `<PID> 1 1 "nemn:12,hang:8" cuc_kho`. Nếu có `dkl` hoặc `noi` dưới 0,20 s thì chỉ chạy khi thêm `--bo-bac` để xác nhận bỏ kiểm bậc. Cờ này không bỏ điều kiện của `--dot`.
 - Đọc: `PY do_dac/doc_do_luot.py do_dac/ban_ghi/<giờ>_luot.jsonl.gz ... [--chi-tiet]` → mỗi phép 1 bảng theo mức + 1 dòng KẾT LUẬN.
-- Vòng 4 mới thử giả. Nếu đứng yên lệch làn ít nhất 1 giây và mọi chốt khác đều đạt, công cụ tự căn trước khi đo. Thiếu đường 6 giây thì thử kiểu khác đủ điều kiện, giữ lượt cũ và thứ tự bậc.
+- Nếu đứng yên lệch làn ít nhất 1 giây và mọi chốt khác đều đạt, công cụ tự căn trước khi đo. Thiếu đường 6 giây thì thử kiểu khác đủ điều kiện, giữ lượt cũ và thứ tự bậc.
+- Vòng 5 giữ chốt bom cùng hàng hoặc cột với bất kỳ ô nào của lượt, kể cả ô lệch và ô rút. Cũng chặn bom cách một ô kể cả chéo ở một trong hai vị trí thân, hoặc khi lịch não báo tia lạ. `bom_la_bo_qua` đếm theo ID trong từng lượt.
 - Dòng `[đo] cuối trận` ghi số mở / xong / bỏ và ba lý do chờ thường gặp nhất. Lượt dở khi hết trận tính vào số bỏ. Số lần chờ tính theo sự kiện ghi được, có gộp lý do lặp trong 5 giây.
 - **Mỗi trận chỉ mang 3 Phi tiêu, 3 Bóng điều khiển, 3 Đinh, 2 Khiên tự động**, và 2 món đầu phải nằm ở ô 1–8 (công cụ bấm phím số, không mở bảng V). N6 có 11 cú ném, cần ít nhất 4 trận. Lặp 3 lượt mỗi mức cần ít nhất 11 trận.
   N7 = 3 quả / trận (30 lần `dk` = 10 trận); `hang cot noi dat datl` không tốn món (ước 8–15 lượt / trận loại chờ bom 3 s, ~20 lượt / trận loại `dat`: trận 155115 làm 22). Hết món thì lượt cần món tự lùi, lượt khác làm trước.

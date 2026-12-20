@@ -86,6 +86,8 @@ def bang(phep, kieu, ds, bo, chi_tiet):
     print(f"   {'mức':34s} {'lượt':>4s} {'dính':>5s}  {'lệch thật (px)':15s} {'chồng lớn nhất':>14s}  {ten_tg} (nhỏ nhất / p50 / lớn nhất, giây)   thêm")
     for (ten, _), es in sorted(nhom.items(), key=lambda z: z[0][1]):
         lech = [e.get("lech", e.get("lech_bam")) for e in es if e.get("lech", e.get("lech_bam")) is not None]; ch = [e["chong"] for e in es if e.get("chong") is not None]; them = []
+        if any(e.get("bom_la_bo_qua") for e in es):
+            them.append(f"bom lạ bỏ qua {sum(e.get('bom_la_bo_qua', 0) for e in es)}")
         if kieu in ("nemn", "nemd"):
             them.append(f"đích nổ vì tiêu {sum(bool(e.get('trung')) for e in es)} / {len(es)}, thấy tiêu bay {sum(bool(e.get('tieu')) for e in es)}, túi trừ {[e.get('tui_tru') for e in es]}")
             gt = [e["giu_that"] for e in es if e.get("giu_that") is not None]

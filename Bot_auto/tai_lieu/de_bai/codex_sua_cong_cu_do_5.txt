@@ -1,0 +1,23 @@
+Bạn vẫn là PHIÊN CODEX SỬA hạ tầng / công cụ đo. Bản vòng 4 đã commit 27403e7. Người điều phối đã chạy thật thêm 6 trận (06:00–06:12), an toàn đạt hết (dính 0, mất khiên 0, về sảnh, mã 0). Việc lần này: VÒNG 5, hai sửa nhỏ theo số thật, ~15 phút. Viết tiếng Việt có dấu, câu ngắn. Đường dẫn tính từ ~/BomberTool/Bot_auto.
+
+SỐ THẬT (được đọc log và bản ghi; đừng in nguyên văn log)
+- 4 trận 2 máy Rất dễ (log do_dac/ban_ghi/do_nua_o_1b.log): hết trận ở giây 29,8 / 55,7 / 54,5 / 69,6, xong 0 lượt. 1 trận 2 máy Thường (do_nua_o_1c_thuong.log): hết ở giây 56,7, xong 0. Lý do: máy yếu tự nhốt mình bằng bom của chính nó (có con bị nhốt ở giây 7,7), không ai cứu thì 6 s sau chết, hết máy là hết trận. → Máy Rất dễ / Thường KHÔNG dùng được để đo.
+- 1 trận 1 máy CỰC KHÓ (do_nua_o_1d_ck1.log, bản ghi do_dac/ban_ghi/20261221_060913_luot.jsonl.gz): đủ 180 s, dính 0, mất khiên 0. Mở 10 lượt, xong 1 (cot:17 lệch thật 16,5 px, chồng 292, không dính), **bỏ 9, cả 9 đều vì `co_bom_la`** với bom ở rất xa lượt: ví dụ lượt ở P(8,4) N(8,1) bị bỏ vì bom (14,7); các bom khác: (8,12), (14,9), (9,11), (5,8), (3,9), (12,7), (10,12), (11,8). Máy Cực khó đặt bom liên tục khắp bản đồ nên lượt nào dài 3 s cũng bị bỏ.
+
+VIỆC 1 · `co_bom_la` giữa lượt chỉ bỏ khi bom đó THẬT SỰ đe doạ lượt (do_dac/do_dinh_luot.py)
+- Giữ nguyên tắc đang dùng lúc MỞ lượt ("không bom nào cùng hàng / cột với các ô của lượt"). Giữa lượt, bom lạ (không phải bom đo, không phải bom của lượt) chỉ làm bỏ lượt khi: nó cùng HÀNG hoặc cùng CỘT với bất kỳ ô nào của lượt (ô bom đo P, ô đứng S / N, các ô trên đường đi, ô rút / ô chéo), không cần xét tầm (coi như tia tới hết hàng / cột); HOẶC nó nằm trong vòng 1 ô (kể cả chéo) quanh thân nhân vật ở cả hai vị trí (x, y) và (x2, y2); HOẶC lịch nổ của não báo ô đang đứng / sắp đi sẽ có tia. Bom lạ khác thì lượt chạy tiếp, ghi vào kết quả lượt số bom lạ đã bỏ qua (để người đọc biết lượt đó có nhiễu xa).
+- Các chốt khác giữ nguyên: máy tới < 70 px, tia lạ chạm ô của lượt, dính, mất khiên, quá hạn → bỏ. Bom lạ cùng hàng / cột với bom đo P vẫn bỏ (có thể nổ dây chuyền làm sai giờ đo).
+- Lúc ĐANG CHỜ mở lượt: nếu hiện đang chặn mở vì "có bom lạ ở bất kỳ đâu" thì cũng đổi theo đúng nguyên tắc trên; còn nếu vốn chỉ chặn theo hàng / cột thì để nguyên.
+- Thử giả: bom lạ xa, khác hàng khác cột → lượt chạy tiếp và xong; bom lạ cùng hàng với S → bỏ; cùng cột với P → bỏ; cạnh chéo thân → bỏ; phát lại tư thế thật của lượt cot:24 lúc 06:10:49 (bom (8,12)) và ghi rõ theo luật mới nó bị bỏ hay được chạy, vì sao.
+
+VIỆC 2 · Cho `--dot` chạy với máy Cực khó
+- `--dot N` nhận cấp `rat_de` (mặc định) hoặc `cuc_kho` (hai cấp có xác minh bằng mẫu ảnh); `thuong` kèm `--dot` vẫn là lỗi. Số máy nhận từ dòng lệnh như cũ (sẽ dùng 1). `--da` hoạt động như cũ với cả hai cấp, và nhận cả các bản ghi chạy bằng kế hoạch tay (lượt xong tính theo "kiểu:số").
+- `--kho` và ghi chú trong ke_hoach_do_nua_o.json / mục 14 của hlm36.md: sửa câu "2 máy Rất dễ" thành khuyến nghị mới: **1 máy Cực khó** (máy yếu tự chết sớm), nêu lý do một dòng.
+- Thử giả cho bộ đọc lệnh: `PID 4 1 --dot 1 cuc_kho --da "<mẫu>"` hợp lệ; `--dot 1 thuong` lỗi.
+
+LUẬT (như các vòng trước)
+- Được sửa ĐÚNG: do_dac/do_dinh_luot.py, do_dac/ke_hoach_do_nua_o.json (chỉ ghi chú / số máy khuyến nghị), do_dac/doc_do_luot.py (nếu cần hiện số bom lạ đã bỏ qua), nao_pro/kiem_ha_tang.py, tai_lieu/ban_giao/hlm36.md (chỉ mục 14). KHÔNG sửa file não, nao_pro/dieu_phong.py, nao_pro/vong_pro.py, cham/, san_boss/, do_dac/ghi.py, doc_game.py, phim.py, nao_pro/mau/, CLAUDE.md, CHOT.md. Không commit. Không tạo .bak.
+- KHÔNG chạy gì đụng game, không gửi phím / chuột, không mở socket /tmp/sacnuoc_*.
+- Lệnh nặng qua do_dac/nang.sh, từng cái một. Script tạm ở thư mục con mới dưới /private/tmp, chạy python -I. Sửa bằng apply_patch.
+- Xong chạy và ghi số: `do_dac/nang.sh PY do_dac/do_dinh_luot.py --tu-thu`, `PY do_dac/do_dinh_luot.py --kho`, `PY -I -B nao_pro/kiem_ha_tang.py`, `do_dac/nang.sh PY nao_pro/kiem_pro.py --ban-tay` (91/91). PY = ~/SacNuocAutoClick/.venv/bin/python.
+- BÁO CÁO: GHI NỐI vào cuối tai_lieu/phan_tich/20261221_sua_cong_cu_do_4.md một mục "Vòng 5" (tối đa ~12 dòng, đặt TRƯỚC dòng <!-- DU -->), có LỆNH chạy đợt 1 / 2 / 3 mới chính xác.

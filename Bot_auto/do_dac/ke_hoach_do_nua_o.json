@@ -1,9 +1,9 @@
 {
-  "ghi_chu": "KẾ HOẠCH ĐO NỬA Ô (gói A bước 2, 21/12/2026) cho do_dac/do_dinh_luot.py --dot N. Mỗi lượt = [tên phép đo, 'kiểu:số[:số]']. Lượt hết món trong trận tự lùi sau. Mỗi trận chỉ mang 3 Phi tiêu, 3 Bóng điều khiển, 3 Đinh, 2 Khiên tự động. Đã bỏ các lượt đối chứng chắc dính.",
+  "ghi_chu": "KẾ HOẠCH ĐO NỬA Ô (gói A bước 2, 21/12/2026) cho do_dac/do_dinh_luot.py --dot N. Khuyên dùng 1 máy Cực khó vì máy yếu tự chết sớm. Mỗi lượt = [tên phép đo, 'kiểu:số[:số]']. Lượt hết món trong trận tự lùi sau. Mỗi trận chỉ mang 3 Phi tiêu, 3 Bóng điều khiển, 3 Đinh, 2 Khiên tự động. Đã bỏ các lượt đối chứng chắc dính.",
   "dot": {
     "1": {
       "ten": "N1 + N2 + N3 bằng bom thường (không tốn món)",
-      "tran": 2, "may": 2,
+      "tran": 2, "may": 1,
       "ghi_chu": "hang / cot = tia chỉ ở hàng / cột mình (N2, N1 'một cột' đúng nghĩa). dat = bom rơi ô nào lúc ĐỨNG YÊN, datl = lúc ĐANG ĐI. Bỏ đối chứng chắc dính. Hai lượt cot:15 ở sát ngưỡng, để cuối.",
       "luot": [
         ["N2", "hang:8"], ["N2", "hang:10"], ["N2", "hang:13"], ["N2", "hang:7"],
@@ -19,7 +19,7 @@
     },
     "2": {
       "ten": "N6 Phi tiêu từ tư thế lệch, không rẽ (3 Phi tiêu mỗi trận)",
-      "tran": 4, "may": 2,
+      "tran": 4, "may": 1,
       "ghi_chu": "11 cú ném cần ít nhất 4 trận. Hết Phi tiêu thì làm tiếp hang / cot (cùng tư thế, bom tự nổ) để lấy thêm mẫu dính / không dính.",
       "luot": [
         ["N6", "nemn:12"], ["N6", "nemd:17"], ["N6", "nemn:8"], ["N6", "nemd:19"], ["N6", "nemn:15"], ["N6", "nemd:15"], ["N6", "nemn:17"], ["N6", "nemn:19"],
@@ -29,7 +29,7 @@
     },
     "3": {
       "ten": "N7 Bóng điều khiển (3 quả mỗi trận) + N8 quả nối trễ (bom thường)",
-      "tran": 4, "may": 2,
+      "tran": 4, "may": 1,
       "ghi_chu": "Đo dk đứng yên và noi từ 0,30 xuống 0,20 trước. Chỉ mở bậc sau khi đủ kết quả đạt của bậc trước trong đợt hoặc bản ghi --da. N7 cần 30 lần dk, N8 cần khoảng 10 lượt mỗi mốc.",
       "can_dat": {
         "noi:0.15": ["noi:0.30", "noi:0.25", "noi:0.20"],

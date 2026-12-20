@@ -17,4 +17,15 @@
 - Giả giữ trái và đọc túi cách hơn 0,3 s như lúc ghi. Mở ở 1,208 s, Space ở 1,458 s khi cả hai vị trí lệch tâm 0,075 px, xong ở 5,483 s, dính 0.
 - `--tu-thu` đạt 3.891/3.891. `--kho` đủ 41 + 19 + 44 lượt. `kiem_ha_tang.py` đạt 84/84. `kiem_pro.py --ban-tay` đạt 91/91. Máy từ chối hạ ưu tiên nice, các lệnh qua nang.sh vẫn hoàn tất.
 - Chưa chạy thật bản sửa. Chưa biết năng suất thực tế. Hai trận 054240 và 054335 kết thúc sớm vẫn giới hạn thời gian đo. Không đổi não, ngưỡng an toàn, số máy hay cấp mặc định.
+
+## Vòng 5
+- Đối chiếu 060913 theo từng cặp mở và bỏ. Cả 9 bom vẫn phải chặn, 5 cùng hàng và 4 cùng cột. Bom (14,7) thuộc lượt P(9,7). Lượt P(8,4) → S(8,1) là cot:17 đã xong.
+- Phát lại cot:24 lúc 06:10:49, P(7,10) → S(7,7), hai vị trí thân đều x=322,4 và y=301,0 px. Bom (8,12) cùng cột với ô lệch (8,7) nên vẫn bỏ dù xa.
+- `do_dinh_luot.py` · `_bom_la` kiểm mỗi nhịp theo hàng/cột toàn vùng, một ô quanh cả hai vị trí và lịch có nguồn. Giữ chốt mở và lối rút noi. `doc_do_luot.py` hiện số bom xa bỏ qua, đếm theo ID trong lượt.
+- `doc_lenh` cho --dot dùng rat_de (mặc định) hoặc cuc_kho, chặn thuong. --da nhận kế hoạch tay theo kiểu và số. Riêng 060913 trừ đúng một cot:17. Khuyên 1 máy Cực khó vì máy yếu tự chết sớm.
+- Đặt `PY=~/SacNuocAutoClick/.venv/bin/python` và PID của HLM36. Chạy riêng từng đợt từ Bot_auto sau kiểm tra trước trận. Mẫu --da dưới đây dành cho phần dở đợt 1 ngày 21/12.
+- Đợt 1 dùng `python3 do_dac/chay_roi.py do_dac/ban_ghi/do_nua_o_1e.log "$PY" -u do_dac/do_dinh_luot.py "$PID" 4 1 --dot 1 cuc_kho --da "do_dac/ban_ghi/20261221_*_luot.jsonl.gz"`
+- Đợt 2 dùng `python3 do_dac/chay_roi.py do_dac/ban_ghi/do_nua_o_2.log "$PY" -u do_dac/do_dinh_luot.py "$PID" 4 1 --dot 2 cuc_kho`
+- Đợt 3 dùng `python3 do_dac/chay_roi.py do_dac/ban_ghi/do_nua_o_3.log "$PY" -u do_dac/do_dinh_luot.py "$PID" 4 1 --dot 3 cuc_kho`
+- Đạt --tu-thu 3.922/3.922, --kho đủ 41 + 19 + 44 lượt, kiem_ha_tang 84/84, --ban-tay 91/91. Máy từ chối hạ ưu tiên nice. Chỉ thử giả, chưa có bằng chứng tăng năng suất trên 060913.
 <!-- DU -->
