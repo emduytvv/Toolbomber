@@ -1,0 +1,16 @@
+Bạn vẫn là PHIÊN CODEX SOI hạ tầng / an toàn. Lần trước bạn soi công cụ đo nửa ô và kết luận CHƯA CHẠY THẬT, 3 việc phải sửa (báo cáo của bạn: tai_lieu/phan_tich/20261221_soi_cong_cu_do.md). Một phiên Codex KHÁC đã sửa. Việc lần này: KIỂM LẠI NGẮN (~15 phút) đúng 3 việc đó. Viết tiếng Việt có dấu, câu ngắn. Đường dẫn tính từ ~/BomberTool/Bot_auto.
+
+BẢN CẦN KIỂM: commit d393f9b so với 1ae86c7:
+`git diff 1ae86c7 d393f9b -- do_dac/do_dinh_luot.py do_dac/ke_hoach_do_nua_o.json nao_pro/dieu_phong.py nao_pro/vong_pro.py nao_pro/kiem_ha_tang.py`
+Báo cáo của phiên sửa: tai_lieu/phan_tich/20261221_sua_cong_cu_do.md.
+Người điều phối đã chạy lại: `do_dinh_luot.py --tu-thu` 3.805 phép sai 0; `--kho` in đủ 3 đợt; `kiem_ha_tang.py` 74/74; `kiem_pro.py --ban-tay` 91/91; `vong_pro.py --xem` đọc được bản ghi lô 10.
+
+CÂU HỎI (mỗi câu trả lời ĐẠT / CHƯA, kèm dòng code)
+1. Việc 1: `vong_pro.choi_that` có giữ canh người từ trước dựng tới hết dọn không; TERM có chỉ đặt cờ rồi thoát qua cổng, nhả phím trước dọn không; mã 11 khi phòng có thể còn mở. `dieu_phong.xac_minh` với level = rat_de: cách xác minh gián tiếp (ô trống → thêm máy → hai lần hạ cấp với ba biểu tượng LEVEL khác nhau, ngưỡng ổn định ≥ 0,97, khác cấp < 0,90) có LỌT máy cấp cao hơn không. Chặn oan thì chấp nhận được (tool dừng, về sảnh); lọt thì không.
+2. Việc 2: quyền đo đã tách khỏi phép thử người chưa; còn nhánh nào (bỏ lượt, quá hạn, hết trận, ngoại lệ, TERM, cổng ném giữa lượt) mà phím hướng / Space / phím món còn bị giữ hoặc quyền không trả cho não; công cụ còn tự Space lúc não cầm phím không.
+3. Việc 3: chặn mở lượt khi không còn Khiên tự động; kiểu `noi` kiểm lại đường rút trong 0,6 s cuối; xét cả x2, y2. Kế hoạch đo: đợt 1 đã bỏ 4 đối chứng, `cot:15` để cuối; đợt 2 VẪN CÒN 3 lượt đối chứng "đứng trong tia: chắc dính" ở cuối đợt (mỗi lượt tốn 1 Khiên tự động, trận mang 2 khiên): giữ hay bỏ; `dkl` và `noi:0.15` chỉ mở sau khi bậc trước đạt.
+4. Bản sửa có làm hỏng đường ĐÁNH LÔ của não không (`choi_that` với lớp vòng thường, level cuc_kho, so_may 3): so nhánh cũ / mới, có điểm nào đổi hành vi của lô không.
+5. Kết luận một dòng: ĐƯỢC CHẠY THẬT theo thứ tự "1 trận thử đợt 1, đọc log → hết đợt 1 → đợt 2 → đợt 3" / CHƯA (tối đa 3 việc, ghi dòng code). Nếu ĐƯỢC: nêu tối đa 3 điều người điều phối phải nhìn trong log của trận thử đầu.
+
+LUẬT: CHỈ ĐỌC. Không sửa .py / .json, không commit. Không chạy tool đụng game (do_dinh_luot.py với PID thật, vong_pro.py --choi, danh_lo.py, phong_lo.py, truoc_tran.py, choi_lo.py), không gửi phím / chuột, không mở socket /tmp/sacnuoc_*, không đụng san_boss/ và các nick cày vàng. Được chạy `do_dinh_luot.py --kho`, `--tu-thu`, `kiem_ha_tang.py` và thử giả của riêng bạn. Lệnh nặng chạy từng cái một qua do_dac/nang.sh (đứng chờ quá 2 phút = đang có trận thật: bỏ lệnh đó, ghi vào báo cáo). Script tạm để thư mục con mới dưới /private/tmp, chạy python -I.
+CHỈ GHI ĐÚNG 1 FILE: tai_lieu/phan_tich/20261221_soi_cong_cu_do_2.md (tối đa ~40 dòng). Dòng cuối file: <!-- DU -->

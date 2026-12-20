@@ -2,7 +2,12 @@
 
 Người dùng dặn 04:50: "note quá trình vào folder để tôi compact". File này là bản ghi đó. Số liệu từng lô + từng vòng sửa: bảng "Tiến độ" cuối [tai_lieu/thiet_ke/ke_hoach_pro_v2.md](tai_lieu/thiet_ke/ke_hoach_pro_v2.md). Bản NOI_TIEP dài của đêm 20 → 21/12 còn trong git (`git show cbd386d:Bot_auto/NOI_TIEP.md`).
 
-## 0. NGAY LÚC NÀY (04:50 ngày 21/12)
+## 0a. CẬP NHẬT 05:05 ngày 21/12 (đọc trước mục 0)
+- Phiên Codex sửa công cụ đo XONG 04:53 (mã 0). Claude chính chạy lại: `--tu-thu` 3.805 sai 0; `--kho` đủ 3 đợt (41 + 22 + 44 lượt); `kiem_ha_tang.py` 74/74; `kiem_pro.py --ban-tay` 91/91; `--xem` đọc được. **Đã commit `d393f9b`** (cây làm việc hết phần dở của mình). Báo cáo sửa: `tai_lieu/phan_tich/20261221_sua_cong_cu_do.md`.
+- **ĐANG CHẠY:** phiên Codex SOI `01a29274-…` kiểm lại ngắn bản sửa (đề bài `tai_lieu/de_bai/codex_soi_cong_cu_do_2.txt`, log `do_dac/ban_ghi/codex_log/soi_cong_cu_do_2.log`, xong có `HET ma`, báo cáo `tai_lieu/phan_tich/20261221_soi_cong_cu_do_2.md`).
+- Kế: soi nói ĐƯỢC → `truoc_tran.py` → 1 trận thử đợt 1 → đọc log → hết đợt 1 → đợt 2 → đợt 3 (mục 1 việc 3). Soi nói CHƯA → giao phiên Codex sửa `01a292e2-…` sửa tiếp (resume).
+
+## 0. Trạng thái lúc 04:50 ngày 21/12 (cũ hơn mục 0a)
 - **Đang ở BƯỚC 2 (nửa ô), gói A (đo số còn thiếu).** Bước 0 và bước 1 đã khép.
 - **ĐANG CHẠY đúng 1 việc:** phiên Codex SỬA `01a292e2-fd33-7122-b30c-357fbf6e34c5` làm nốt 3 việc an toàn của công cụ đo (nối lại 04:48 sau khi người dùng báo Codex có lại). Log `do_dac/ban_ghi/codex_log/sua_cong_cu_do.log` (tìm dòng `NOI LAI`; xong có dòng `HET2 ma`), đề bài `tai_lieu/de_bai/codex_sua_cong_cu_do.txt` + lời nối `codex_sua_cong_cu_do_noi.txt`, báo cáo sẽ ở `tai_lieu/phan_tich/20261221_sua_cong_cu_do.md`.
 - **Cây làm việc có phần sửa DỞ CHƯA commit** (của phiên Codex trên): `do_dac/do_dinh_luot.py`, `do_dac/ke_hoach_do_nua_o.json`, `nao_pro/dieu_phong.py`, `nao_pro/kiem_ha_tang.py`, `nao_pro/vong_pro.py` (hàm `choi_that`). → **KHÔNG đánh lô, KHÔNG chạy đo từ cây làm việc cho tới khi phiên này xong + được soi.** (`TIEN_DO.md` đang sửa là của phiên cày vàng, không commit hộ.)
