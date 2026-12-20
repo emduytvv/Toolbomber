@@ -248,7 +248,7 @@ An toàn mới trong `vong_pro.py` (cũng dùng khi gọi thẳng): đọc bộ 
 kiểm lại trước nút TẠO PHÒNG; dựng / khoá hỏng thì rời phòng về sảnh; `finally` rời phòng / đóng bảng (trừ khi đang trong trận hoặc người dùng cầm game; `--o-lai` để ở lại phòng);
 trận đầu mạng không sạch (`cham/sach_mang.py`) thì dừng (mã 6, `--ke-ban` để bỏ qua); khoá `/tmp/sacnuoc_dang_danh`. Thêm file vào `nao_pro/` làm dấu bản `BAN` của cây làm việc đổi.
 
-## 14. Đo nửa ô gói A (21/12/2026; công cụ ĐO, não không đổi; CHƯA chạy thật lần nào)
+## 14. Đo nửa ô gói A (21/12/2026, đợt 1 đã chạy 4 trận trên bản 0e130b3)
 Đề bài: [../thiet_ke/de_bai_buoc2_goi_a.md](../thiet_ke/de_bai_buoc2_goi_a.md). Code: `do_dac/do_dinh_luot.py` (kiểu mới `hang cot nemn nemd dk dkl datl noi`, nghĩa từng kiểu ở đầu file), kế hoạch 3 đợt
 `do_dac/ke_hoach_do_nua_o.json` (sửa được, không cần sửa code), đọc kết quả `do_dac/doc_do_luot.py`. Từ `Bot_auto/`, `PY` = `~/SacNuocAutoClick/.venv/bin/python`:
 - Thử không bấm: `PY do_dac/do_dinh_luot.py --kho [--dot N]` (in kế hoạch, điều kiện, phím + giờ; không nối game, không nạp não). Tự thử: `PY do_dac/do_dinh_luot.py --tu-thu` (game giả + 3 bản ghi `_luot` 19/12; phải ra `SAI 0`).
@@ -261,6 +261,8 @@ trận đầu mạng không sạch (`cham/sach_mang.py`) thì dừng (mã 6, `--
   - Chạy tiếp phần dở: thêm `--da "do_dac/ban_ghi/20261221_*_luot.jsonl.gz"` (bỏ các lượt đã xong trong những bản ghi đó; hết món thì thứ tự làm khác thứ tự kế hoạch nên đừng dùng `--tu K`); lặp cả đợt: `--lap L`.
     Dừng êm bằng SIGTERM. Kế hoạch tay như `<PID> 1 2 "nemn:12,hang:8"`. Nếu có `dkl` hoặc `noi` dưới 0,20 s thì chỉ chạy khi thêm `--bo-bac` để xác nhận bỏ kiểm bậc. Cờ này không bỏ điều kiện của `--dot`.
 - Đọc: `PY do_dac/doc_do_luot.py do_dac/ban_ghi/<giờ>_luot.jsonl.gz ... [--chi-tiet]` → mỗi phép 1 bảng theo mức + 1 dòng KẾT LUẬN.
+- Vòng 4 mới thử giả. Nếu đứng yên lệch làn ít nhất 1 giây và mọi chốt khác đều đạt, công cụ tự căn trước khi đo. Thiếu đường 6 giây thì thử kiểu khác đủ điều kiện, giữ lượt cũ và thứ tự bậc.
+- Dòng `[đo] cuối trận` ghi số mở / xong / bỏ và ba lý do chờ thường gặp nhất. Lượt dở khi hết trận tính vào số bỏ. Số lần chờ tính theo sự kiện ghi được, có gộp lý do lặp trong 5 giây.
 - **Mỗi trận chỉ mang 3 Phi tiêu, 3 Bóng điều khiển, 3 Đinh, 2 Khiên tự động**, và 2 món đầu phải nằm ở ô 1–8 (công cụ bấm phím số, không mở bảng V). N6 có 11 cú ném, cần ít nhất 4 trận. Lặp 3 lượt mỗi mức cần ít nhất 11 trận.
   N7 = 3 quả / trận (30 lần `dk` = 10 trận); `hang cot noi dat datl` không tốn món (ước 8–15 lượt / trận loại chờ bom 3 s, ~20 lượt / trận loại `dat`: trận 155115 làm 22). Hết món thì lượt cần món tự lùi, lượt khác làm trước.
 - Đã bỏ các lượt đối chứng chắc dính khỏi đợt 1 và 2. Khi đo `noi`, nếu lối rút bị chặn sau Space thứ hai, công cụ đổi lối còn kịp hoặc nhả ngay cho não né.

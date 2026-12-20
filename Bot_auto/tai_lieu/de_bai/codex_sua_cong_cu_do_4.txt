@@ -1,0 +1,31 @@
+Bạn vẫn là PHIÊN CODEX SỬA hạ tầng / công cụ đo. Bản vòng 3 đã commit 0e130b3. Người điều phối đã CHẠY THẬT 4 trận đo đợt 1 (05:38–05:48), an toàn đạt hết (dính 0, mất khiên 0, tự về sảnh, mã 0) nhưng NĂNG SUẤT rất thấp. Việc lần này: VÒNG 4, tìm nguyên nhân từ bản ghi thật rồi sửa cho công cụ làm được nhiều lượt hơn, KHÔNG nới chốt an toàn nào. ~20 phút. Viết tiếng Việt có dấu, câu ngắn. Đường dẫn tính từ ~/BomberTool/Bot_auto.
+
+SỐ THẬT (bạn được đọc các file này; đọc bằng do_dac/doc_do_luot.py hoặc script riêng, đừng in nguyên văn log)
+- Log: do_dac/ban_ghi/do_nua_o_1_thu.log, do_dac/ban_ghi/do_nua_o_1.log.
+- Trận 053823 (180 s): mở 8, xong 5 (4 hang + 1 cot), bỏ 3 (may_toi_gan × 2, co_bom_la × 1). Lý do chờ: chua_ngay_lan 34, may_gan 30, co_tia 29, vua_space 18.
+- Trận 054240: hết trận ở giây 40,6 (hai máy Rất dễ chết sớm). Trận 054335: hết ở giây 56,8. Mỗi trận mở 1 lượt, xong 0.
+- **Trận 054445 (đủ 180 s): mở 0 lượt.** Từ giây ~40 tới 180 lý do chờ DUY NHẤT là `chua_ngay_lan` (26 lần ghi, cứ ~5 s một lần). Não gần như đứng im (44 sự kiện `qd` cả trận, so với 231 ở trận 053823).
+- Kết quả: 4 trận chỉ xong 5 / 41 lượt đợt 1. Còn 36 lượt đợt 1 + 19 lượt đợt 2 + 44 lượt đợt 3.
+
+VIỆC 1 · Chẩn đoán trận 054445 từ bản ghi do_dac/ban_ghi/20261221_054445_luot.jsonl.gz
+Nhân vật đứng ở đâu (ô, lệch mấy px), não đang làm việc gì (`qd` cuối), vì sao không tự về làn, quanh đó có đủ ô trống cho kiểu đang đầu hàng (cot) và các kiểu kế (dat, datl) không. Ghi 3–5 dòng vào báo cáo.
+
+VIỆC 2 · Sửa do_dac/do_dinh_luot.py để công cụ không đứng chờ vô hạn
+a) Khi mọi điều kiện mở lượt khác đều đạt và chỉ còn `chua_ngay_lan` kéo dài (đề nghị ≥ 1,0 s, số để thành hằng dễ chỉnh), công cụ được nhận quyền và TỰ CĂN LÀN (đi vài px về tâm làn) như bước đầu của lượt, rồi làm lượt bình thường. Trong lúc căn làn mọi chốt giữa lượt vẫn chạy (bom lạ, tia lạ, máy tới gần, dính, quá hạn → bỏ lượt, nhả phím, trả quyền).
+b) Lượt đầu hàng không mở được vì lý do ĐỊA HÌNH (không đủ ô trống, không có đường 3 ô…) quá N giây (đề nghị 6 s) thì thử lượt kế trong kế hoạch có kiểu KHÁC mở được ngay tại chỗ (như cách đang làm khi hết món), lượt cũ giữ lại làm sau. Không đổi thứ tự bậc của đợt 3 (dkl sau dk, noi:0.15 sau các mốc lớn hơn).
+c) Nếu chẩn đoán ở việc 1 cho thấy nguyên nhân khác (ví dụ não bị giữ nhầm, cờ quyền không trả), sửa đúng nguyên nhân đó và nói rõ.
+d) Cuối mỗi trận in 1 dòng tóm tắt: số lượt mở / xong / bỏ và 3 lý do chờ nhiều nhất (để người điều phối đọc log là biết).
+KHÔNG làm: không nới ngưỡng máy gần / bom lạ / tia / khiên; không đổi não; không đổi số máy hay cấp máy mặc định.
+
+VIỆC 3 · Thử giả
+- Ca não đứng im lệch làn (dựng từ tư thế thật của trận 054445): trước sửa không mở lượt nào trong 20 s giả, sau sửa mở lượt trong ≤ 2 s và căn làn xong mới đặt bom.
+- Ca đang căn làn thì bom lạ / máy tới gần: bỏ lượt, nhả hết phím, trả quyền.
+- Ca lượt đầu hàng kẹt địa hình: sau N giây chuyển sang lượt kiểu khác, lượt cũ vẫn còn trong hàng.
+- Các ca cũ không đổi: `--tu-thu` sai 0.
+
+LUẬT (như các vòng trước)
+- Được sửa ĐÚNG: do_dac/do_dinh_luot.py, do_dac/doc_do_luot.py (nếu cần đọc dòng tóm tắt), nao_pro/kiem_ha_tang.py, tai_lieu/ban_giao/hlm36.md (chỉ mục 14). KHÔNG sửa file não, nao_pro/dieu_phong.py, nao_pro/vong_pro.py, cham/, san_boss/, do_dac/ghi.py, doc_game.py, phim.py, nao_pro/mau/, CLAUDE.md, CHOT.md. Không commit. Không tạo .bak.
+- KHÔNG chạy gì đụng game, không gửi phím / chuột, không mở socket /tmp/sacnuoc_*.
+- Lệnh nặng qua do_dac/nang.sh, từng cái một. Script tạm ở thư mục con mới dưới /private/tmp, chạy python -I. Sửa bằng apply_patch.
+- Xong chạy và ghi số: `do_dac/nang.sh PY do_dac/do_dinh_luot.py --tu-thu`, `PY do_dac/do_dinh_luot.py --kho`, `PY -I -B nao_pro/kiem_ha_tang.py`, `do_dac/nang.sh PY nao_pro/kiem_pro.py --ban-tay` (91/91). PY = ~/SacNuocAutoClick/.venv/bin/python.
+- BÁO CÁO: file mới tai_lieu/phan_tich/20261221_sua_cong_cu_do_4.md (tối đa ~25 dòng): chẩn đoán, sửa gì ở hàm nào, kết quả thử, điều chưa chắc. Dòng cuối: <!-- DU -->
