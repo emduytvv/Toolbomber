@@ -3,6 +3,7 @@ import gzip
 import io
 import json
 import os
+import struct
 import subprocess
 import sys
 import tempfile
@@ -24,6 +25,7 @@ import phong_khoa as h
 from ghi import TRUONG
 
 PID = -123456
+DOC_GOC = a.doc_sanh
 CP = NS(TAO_PHONG=(285,113), XN_TAO=(340,510), HUY_TAO=(457,510), VE=(116,615),
         CHON_BAN_DO=(706,484), XN_BAN_DO=(340,548), HUY_BAN_DO=(457,547),
         co_sanh=lambda x: x == 0, co_tao_phong=lambda x: x == 7,
@@ -61,6 +63,9 @@ def ban_ghi(ben, loi=""):
         dong.append(dict(man=4,xong=i==7 and loi!="xong",gio=.2*i,t=10+.2*i,
                          goi=i if loi!="goi" else None,tre_mang=.04,
                          nguoi=[[n.get(k) for k in TRUONG] for n in ns]))
+    if loi == "mat_doan":
+        dong = dong[:4] + [dict(dong[4], gio=t, t=10+t, goi=i) for i,t in enumerate((.6,.7,.8))]
+        dong.append(dict(dong[-1],gio=180,t=190,xong=True))
     dong.append(dict(sk="het_tran"))
     data = gzip.compress(b"".join(json.dumps(d).encode()+b"\n" for d in dong))
     return data[:-5] if loi=="cut" else data
@@ -216,6 +221,159 @@ class Thu(unittest.TestCase):
         self.assertFalse(self.don())
         self.assertNotIn(CP.VE,self.gui)
 
+    def mo_map(self, hop):
+        self.dung()
+        self.anh_map = False
+        self.ph.t.chup = lambda: 6 if self.anh_map else 0
+        def mo(xy):
+            if xy == CP.CHON_BAN_DO:
+                self.anh_map = True
+                self.x["hop"] = hop
+                self.lo._sigterm()
+        self.apres = mo
+        self.ph.t.bam(*CP.CHON_BAN_DO)
+
+    def bao_map(self):
+        self.assertFalse(self.don())
+        self.assertNotIn(CP.VE,self.gui)
+        self.assertIn("còn ở trong phòng R344, bảng đang mở",
+                      str(l.log.call_args_list)+str(self.cong.log.call_args_list))
+
+    def test_map_0(self):
+        """TERM sau mở bản đồ, hộp 0, ảnh còn bảng. Chỉ huỷ một lần"""
+        self.mo_map(0)
+        self.bao_map()
+        self.assertEqual(self.gui.count(CP.HUY_BAN_DO),1)
+
+    def test_map_33(self):
+        """TERM sau mở bản đồ, hộp 33 chưa nhận diện. Không huỷ hay rời"""
+        self.mo_map(33)
+        self.bao_map()
+        self.assertEqual(self.gui[-1],CP.CHON_BAN_DO)
+
+    def test_map_la(self):
+        """Ảnh có bảng bản đồ của người dù hộp 0"""
+        self.dung()
+        self.ph.t.chup = lambda:6
+        self.bao_map()
+        self.assertNotIn(CP.HUY_BAN_DO,self.gui)
+
+    def test_map_chua_gui(self):
+        """Chỉ kiểm trước CHỌN, chưa gửi lệnh thì không nhận quyền huỷ"""
+        self.dung()
+        self.cong.chuot(CP.CHON_BAN_DO)
+        self.ph.t.chup = lambda:6
+        self.bao_map()
+        self.assertNotIn(CP.HUY_BAN_DO,self.gui)
+
+    def test_map_xac_nhan(self):
+        """Lộ trình thường qua CHỌN, xác nhận bản đồ, rời một lần"""
+        t=self.ph.t
+        def bam_den(xy,dk):
+            t.bam(*xy)
+            return t.cho(dk,1)
+        t.bam_den=bam_den
+        self.dung()
+        def doi(xy):
+            if xy==CP.CHON_BAN_DO: self.x["hop"]=6
+            if xy==CP.XN_BAN_DO: self.x["hop"]=0
+        self.apres=doi
+        self.assertIsNotNone(t.bam_den(CP.CHON_BAN_DO,CP.co_ban_do))
+        self.assertIsNotNone(t.bam_den(CP.XN_BAN_DO,lambda a:not CP.co_ban_do(a)))
+        self.assertFalse(self.cong.bang_map)
+        self.assertTrue(self.don())
+        self.assertEqual(self.gui[-3:],[CP.CHON_BAN_DO,CP.XN_BAN_DO,CP.VE])
+
+    def test_map_huy_tre(self):
+        """Chờ ảnh và hộp hết bảng sau huỷ rồi mới rời"""
+        self.mo_map(0)
+        def huy(xy):
+            if xy == CP.HUY_BAN_DO:
+                self.x["hop"] = 33
+                anh = iter([6,0,0])
+                def chup():
+                    v = next(anh,None)
+                    if v is None:
+                        self.x["hop"] = 0
+                        return 0
+                    return v
+                self.ph.t.chup = chup
+        self.apres = huy
+        self.assertTrue(self.don())
+        self.assertEqual(self.gui[-2:],[CP.HUY_BAN_DO,CP.VE])
+
+    def test_map_chan_ve(self):
+        """Chặn ngay tại cổng VỀ dù ảnh chưa thấy bảng"""
+        self.mo_map(0)
+        self.anh_map = False
+        self.cong.don = True
+        with self.assertRaises(p.CanNguoi): self.ph.t.bam(*CP.VE)
+        self.assertNotIn(CP.VE,self.gui)
+
+    def test_map_doi_phong(self):
+        """Đổi phòng giữa lúc huỷ và rời"""
+        self.mo_map(0)
+        def doi(xy):
+            if xy==CP.HUY_BAN_DO:
+                self.anh_map=False
+                self.x.update(phong=phong("R156"))
+        self.apres=doi
+        self.assertFalse(self.don())
+        self.assertNotIn(CP.VE,self.gui)
+
+    def test_chu_bool(self):
+        """Không so host False với ID 0 hoặc host 1 với ID True"""
+        for host, ma in ((False,0),(1,True),(True,1),(0,False)):
+            x=phong()
+            x["room"]["host"]=host
+            x["players"][0]["id"]=ma
+            self.assertTrue(p.kiem_phong(x,self.cong,"R344")[0])
+        x["players"][0]["id"]=0
+        self.assertIsNone(p.kiem_phong(x,self.cong,"R344")[0])
+
+    def test_f5_thieu(self):
+        """Trước F5 chỉ có mình và ba máy"""
+        self.dung()
+        self.x["phong"]["players"].pop()
+        with self.assertRaises(p.CanNguoi): p.gac_phim(PhimGia(self.phim),self.cong).bam(96)
+        self.assertNotIn((96,True),self.phim)
+
+    def tao_mau(self):
+        class GhiGia:
+            def __init__(self,*args,**kw): self.chay=True
+        ghi=sys.modules["ghi"]
+        ghi.BoGhi=GhiGia
+        self.gan(self.cong)
+        self.cong.dang_choi=True
+        g=ghi.BoGhi(PID)
+        ds=[dict(id=str(i),minh=i==0,ten=str(i) if i else "xHyo",ma="N01",guc=0,song=1)
+            for i in range(5)]
+        def mau(ns):
+            g.s=dict(man=4,xong=False,t=time.perf_counter(),nguoi=ns)
+            g._kiem(g.s)
+        return ds,mau,p.gac_phim(PhimGia(self.phim),self.cong)
+
+    def test_space_thieu(self):
+        """Chỉ còn mình, chưa thấy máy bị loại. Không gửi Space"""
+        ds,mau,phim=self.tao_mau()
+        mau(ds[:1])
+        try: phim.bam(49)
+        except p.CanNguoi: pass
+        self.assertFalse(self.phim)
+
+    def test_space_guc(self):
+        """Đã thấy đúng ID bị loại thì vẫn có thể gửi Space"""
+        ds,mau,phim=self.tao_mau()
+        ds[-1].update(guc=1,song=0)
+        mau(ds)
+        mau(ds[:-1])
+        phim.bam(49)
+        self.assertEqual(self.phim,[(49,True),(49,False)])
+        mau(ds[:-2]+ds[-1:])
+        try: phim.bam(49)
+        except p.CanNguoi: pass
+        self.assertEqual(len(self.phim),2)
+
     def test_chu(self):
         """Thiếu chủ phòng, không đoán người đứng đầu"""
         self.dung()
@@ -230,6 +388,78 @@ class Thu(unittest.TestCase):
             canh.dung()
         with self.assertRaises(p.CanNguoi): self.dung()
         self.assertFalse(self.gui)
+
+    def bo_doc(self, lap=True):
+        def doc(ds):
+            doc.dem+=1
+            if doc.dem>5000: raise AssertionError("không có hạn đọc")
+            if len(ds)==3: return [bytes(24),struct.pack("<i",3),bytes(4)]
+            dia,n=ds[0]
+            if dia==0x7bca38: return [bytes(16)]
+            if dia==0x7bca58: return [struct.pack("<B7xQ",1,40)]
+            if dia==40: return [struct.pack("<3Q",0,80,2)]
+            if n==72: return [struct.pack("<2Q",0,dia if lap else dia+128)+bytes(56)]
+            return [bytes(n)]
+        doc.dem=0
+        return NS(goc=0,doc_nhieu=doc,_chu=lambda *args:"xHyo")
+
+    def test_cay_dung(self):
+        """Đọc hai nút hợp lệ và khôi phục hạn chờ của đầu đọc giả"""
+        g=self.bo_doc()
+        g.s=Mock()
+        g.s.gettimeout.return_value=5
+        doc=g.doc_nhieu
+        def hai(ds):
+            if ds==[(80,72)]: return [struct.pack("<2Q",160,0)+bytes(16)+b"a"+bytes(39)]
+            if ds==[(160,72)]: return [bytes(32)+b"b"+bytes(39)]
+            return doc(ds)
+        g.doc_nhieu=hai
+        g._chu=lambda b,o:b[o:o+1].decode()
+        self.assertEqual(a.doc_sanh_g(g,phong=True)["phong"],dict(a=None,b=None))
+        self.assertEqual(g.s.settimeout.call_args.args,(5,))
+
+    def test_cay_lap(self):
+        """Nút tự trỏ, cổng khoá trước khi bấm"""
+        g=self.bo_doc()
+        self.doc.side_effect=lambda *args,**kw:a.doc_sanh_g(g,phong=True)
+        with self.assertRaises(p.CanNguoi): self.dung()
+        self.assertLess(g.doc_nhieu.dem,10)
+        self.assertFalse(self.gui)
+
+    def test_cay_dai(self):
+        """Nút khác địa chỉ, khoá trùng. Không duyệt vô hạn"""
+        g=self.bo_doc(False)
+        self.assertIsNone(a.doc_sanh_g(g,phong=True))
+        self.assertLess(g.doc_nhieu.dem,5000)
+
+    def test_cay_cham(self):
+        """Đọc phòng quá hạn dù chưa hết lượt"""
+        g=self.bo_doc()
+        with patch.object(time,"monotonic",side_effect=range(0,1000,10)):
+            self.assertIsNone(a.doc_sanh_g(g,phong=True))
+        self.assertLess(g.doc_nhieu.dem,5)
+
+    def test_han_so_doc(self):
+        """Cùng hạn số đọc cho cả kênh và phòng"""
+        g=self.bo_doc()
+        with patch.object(a,"SO_DOC",4):
+            self.assertIsNone(a.doc_sanh_g(g,phong=True))
+        self.assertEqual(g.doc_nhieu.dem,2)
+
+    def test_cha_cho_co_han(self):
+        """Đầu đọc giả kẹt, cha vẫn dừng khi đến hạn"""
+        doi,xong=threading.Event(),threading.Event()
+        def doc(*args,**kw):
+            try: doi.wait(2)
+            finally: xong.set()
+            raise OSError()
+        with patch.dict(sys.modules,doc_game=NS(DocGame=doc)),patch.object(a,"HAN_DOC",.05):
+            try:
+                self.assertIsNone(DOC_GOC(PID,phong=True))
+                self.assertFalse(xong.is_set())
+            finally:
+                doi.set()
+                self.assertTrue(xong.wait(1))
 
     def test_fd(self):
         """FD thừa kế trỏ sai tệp"""
@@ -347,6 +577,48 @@ class Thu(unittest.TestCase):
         self.assertTrue(self.cong.hong)
         self.assertEqual(self.phim,[(124,True),(9,True),(9,False),(124,False)])
 
+    def test_v_dong(self):
+        """V rồi Ctrl và V rồi V đều xoá cảnh báo"""
+        ds,mau,phim=self.tao_mau()
+        mau(ds)
+        for dong in (59,9):
+            phim.bam(9)
+            self.assertTrue(self.cong.v_mo)
+            phim.bam(dong)
+            self.assertFalse(self.cong.v_mo)
+        phim.bam(49)
+        self.assertEqual(self.phim[-2:],[(49,True),(49,False)])
+
+    def test_v_term(self):
+        """TERM sau V, không bấm đóng. Cảnh báo trong log và KQ_TRAN"""
+        self.dung()
+        lop=NS(dang=None)
+        vp=NS(__file__=__file__,BAN="cu")
+        def tran(*args):
+            phim=p.gac_phim(PhimGia(self.phim),self.cong)
+            self.cong.ghi=NS(chay=True,s=dict(man=4,xong=False,t=time.perf_counter(),
+                              nguoi=[dict(minh=True,ten="xHyo")]))
+            def chay():
+                try:
+                    phim.bam(9)
+                    self.cong.dung=True
+                    phim.bam(9)
+                finally: bm.ban=False
+            bm=NS(ban=True,huy=Mock(),_chay=chay)
+            lop.dang=NS(bm=bm)
+            c._theo_bang_v(bm,self.cong)
+            th=threading.Thread(target=bm._chay)
+            th.start()
+            th.join(1)
+            c._cho_bang_v(lop,self.cong)
+        choi=NS(DungLai=RuntimeError,mot_tran=tran)
+        with patch.object(c,"dau_nao",return_value="a"*64),patch.object(sys,"stdout",io.StringIO()) as out:
+            with self.assertRaises(p.CanNguoi): c.mot(vp,choi,self.ph,self.cong,lop,"R344",self.cong.log)
+        self.assertEqual(self.phim[-2:],[(9,True),(9,False)])
+        self.assertIn("bảng V có thể còn mở",str(self.cong.log.call_args_list))
+        kq,=[json.loads(d[8:]) for d in out.getvalue().splitlines() if d.startswith("KQ_TRAN ")]
+        self.assertEqual((kq["ma"],kq["canh_bao"]),(7,"bảng V có thể còn mở"))
+
     def test_treo(self):
         """Con treo, TERM rồi kill có hạn, cấm dọn"""
         con = Mock()
@@ -372,6 +644,7 @@ class Thu(unittest.TestCase):
             thu.append(ben)
             kq = dict(file=lich["tran"][i]["file"],ma=0,ban=ben,dau_nao=ben,guc=False,so_nhot=0,nguoi_that=[])
             if loi=="7": return 7,None
+            if loi=="v": return 7,dict(kq,ma=7,canh_bao="bảng V có thể còn mở")
             if loi=="nhot": kq.update(so_nhot=2)
             if loi=="la": kq.update(nguoi_that=["lạ"])
             if loi=="ban":
@@ -389,6 +662,8 @@ class Thu(unittest.TestCase):
             luu = json.loads(Path(self.lo.file_lo()).read_text())
         self.assertEqual((luu["ma_ra"],luu["bo_kiem_may"]),(ma,False))
         self.assertEqual(ma,lo["ma_ra"])
+        if loi=="v": self.assertEqual(luu["tran"][0]["canh_bao"],"bảng V có thể còn mở")
+        if loi=="mo": self.assertEqual(luu["phong_co_the_mo"],"R344")
         self.assertEqual(thu,[x["ban"] for x in lich["tran"]][:len(thu)])
         if not loi:
             self.assertEqual(lo["don"],"ok")
@@ -396,6 +671,36 @@ class Thu(unittest.TestCase):
             self.assertEqual(self.gui,[CP.TAO_PHONG,h.O_TICH,h.O_NHAP,CP.XN_TAO,CP.VE])
             self.assertEqual(len(self.phim),8)
         return ma,len(thu)
+
+    def test_phong_mo(self):
+        """Xác nhận ra phòng mở có người lạ. Báo đúng mã, không nhận quyền"""
+        def la(xy):
+            if xy==CP.XN_TAO:
+                x=phong(khoa=False)
+                x["players"].append(dict(name="lạ"))
+                self.x.update(phong=x)
+        self.apres=la
+        self.assertEqual(self.danh("mo"),(11,0))
+        self.assertIsNone(self.lo.cong.phong_lo)
+        self.assertIn("PHÒNG CÓ THỂ ĐANG MỞ KHÔNG KHOÁ, mã R344, cần người xử lý",str(l.log.call_args_list))
+        self.assertEqual(self.gui[-1],CP.XN_TAO)
+
+    def test_mat_doan(self):
+        """Chỉ ba mẫu 0,6–0,8 rồi xong ở 180. Không bù hay mở lượt kế"""
+        self.assertEqual(self.danh("mat_doan"),(3,1))
+        self.assertIn("THIẾU DỮ LIỆU",str(l.log.call_args_list))
+
+    def test_moc_mang(self):
+        """Mất đầu, khoảng giữa, đuôi và trận kết thúc sớm đủ mẫu"""
+        def do(gio):
+            ds=[json.loads(d) for d in gzip.decompress(ban_ghi("cu")).splitlines()]
+            ds=ds[:2]+[dict(ds[1],t=10+g,gio=g,goi=i,xong=i==len(gio)-1) for i,g in enumerate(gio)]+ds[-1:]
+            return l.sach_mang.mot(io.BytesIO(gzip.compress(b"".join(json.dumps(d).encode()+b"\n" for d in ds))))
+        self.assertTrue(do([.6,.7,.8,.9])["sach"])
+        for ds in ([.6,.7,.8,180],[5,5.1,5.2,5.3],[.6,5,5.1,5.2]):
+            r=do(ds)
+            self.assertFalse(r["du"] or r["sach"])
+            self.assertIn("THIẾU DỮ LIỆU",l.sach_mang.chu(r))
 
     def test_lo8(self):
         """Lô 8 đi hết 6 lượt cũ trước, 4 số và về sảnh"""
@@ -408,6 +713,11 @@ class Thu(unittest.TestCase):
     def test_con_7(self):
         """Con mã 7, cha không dọn"""
         self.assertEqual(self.danh("7"),(7,1))
+        self.assertEqual(self.gui[-1],CP.XN_TAO)
+
+    def test_con_v(self):
+        """Con trả 7 khi ngắt V, cha lưu cảnh báo vào lô, không bấm dọn"""
+        self.assertEqual(self.danh("v"),(7,1))
         self.assertEqual(self.gui[-1],CP.XN_TAO)
 
     def test_nhot(self):
@@ -458,6 +768,7 @@ class Thu(unittest.TestCase):
     def test_don_hong(self):
         """Lưu mã cuối 9 khi dọn thất bại sau 6 trận"""
         self.assertEqual(self.danh("don"),(9,6))
+        self.assertEqual(self.gui.count(CP.VE),1)
 
     def test_duoi_gzip(self):
         """Chỉ mất đuôi gzip vẫn chặn"""

@@ -179,6 +179,43 @@ def gia():
     lo = dict(cu="cu",moi="moi",don="ok",xong=True,ma_ra=0,bo_kiem_may=False,tran=[
         dict(ban=x, ma=0, sach=True, dau_ban=x+"123",commit=x,danh_bu=False,nguoi_that=[],so_nhot=0) for x in ("cu","moi")*3])
     ds = [diem(n) for n in (20,25)*3]
+    for t,d in zip(lo["tran"],ds):
+        t["dau_nao"]=d["_dau_nao"]=("a" if t["ban"]=="cu" else "b")*64
+        d["_ban"]=t["dau_ban"]
+
+    def thieu_dau(k, bo=False):
+        x,y=deepcopy(lo),deepcopy(ds)
+        if bo:
+            for d in y[1::2]: d["dinh"]=("dem",1)
+        for t,d in zip(x["tran"],y):
+            if k=="soi":
+                d.pop("_ban")
+                d.pop("_dau_nao")
+                t.pop("dau_nao")
+            else:
+                (d if k.startswith("_") else t).pop(k)
+        m,ly=b.ket_luan({},[(x,y)],QT,False)
+        return m==2 and "thiếu dấu" in ly
+    for k in ("soi","_ban","_dau_nao","dau_ban","dau_nao"):
+        thu("giả · thiếu dấu "+k+" không GIỮ/BỎ",lambda:thieu_dau(k) and thieu_dau(k,True))
+
+    def dau_log():
+        x = deepcopy(lo)
+        nhat_ky = []
+        for i,t in enumerate(x["tran"]):
+            t.update(file=f"{i}.gz",guc=False)
+            d = dict(t,ban=t.pop("dau_ban"))
+            nhat_ky.append("KQ_TRAN "+b.json.dumps(d))
+        with tempfile.TemporaryDirectory(dir="/private/tmp") as tmp:
+            f = Path(tmp)/"lo_gia.json"
+            f.write_text(b.json.dumps(x))
+            (Path(tmp)/"gia.log").write_text("\n".join(nhat_ky))
+            with redirect_stdout(StringIO()):
+                doc_lai=b.doc_lo(f)
+            m,ly=b.ket_luan({},[(doc_lai,ds)],QT,False)
+            return m==2 and "thiếu dấu" in ly
+    thu("giả · dấu từ log không thay dấu gốc trong JSON",dau_log)
+
     def ma(l):
         try:
             return b.ket_luan({},[(l,ds)],QT,False)[0]
@@ -198,7 +235,9 @@ def gia():
             for t,d in zip(nhom["tran"], diem_):
                 dau = "a" if t["ban"]=="cu" else ("b" if not sau or not khac else "c")
                 d["_dau_nao"] = t["dau_nao"] = dau*64
-                if sau: t["dau_ban"] += "4"
+                if sau:
+                    t["dau_ban"] += "4"
+                    d["_ban"] = t["dau_ban"]
         m, ly = b.ket_luan({}, [(x,a),(y,z)], QT, False)
         return m == 2 and "gộp có điều kiện" in ly and "moi1234" in ly and "mới moi123 |" in ly
     thu("giả · khác dấu bản phải cùng dấu não",lambda:gop(False) and not gop(True))
@@ -255,6 +294,14 @@ def gia():
 
 
 def bien():
+    def mat_doan():
+        with patch.object(b.sach_mang,"mot",return_value={"du":False,"ly_do":["mất đoạn"]}), \
+                patch.object(b,"doc_tho",side_effect=AssertionError("đã chấm tệp thiếu")) as doc_tho:
+            try: b.mot_tran(None, QT)
+            except ValueError as e: return "THIẾU DỮ LIỆU" in str(e) and not doc_tho.called
+        return False
+    thu("giả · không chấm khi mất đoạn",mat_doan)
+
     def dinh(nhot, tru):
         dem = b.DinhCu()
         for t in (.2, 1., 1.1, 1.3, 5.):

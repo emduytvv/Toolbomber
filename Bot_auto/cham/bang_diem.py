@@ -618,10 +618,11 @@ def ti(ds, dieu_kien):
 
 
 def mot_tran(f, qt):
-    r = doc_tho(f)
     sm = sach_mang.mot(f, qt)
     if not sm["du"]:
-        r["loi"].append("bản ghi thiếu hoặc lỗi")
+        ly = ", ".join(sm["ly_do"]).removeprefix("THIẾU DỮ LIỆU · ")
+        raise ValueError(f"THIẾU DỮ LIỆU · {f} · {ly}")
+    r = doc_tho(f)
     nhot_cu, auto_cu = r["dinh_cu"]
     cuu(r)
     kich(r)
@@ -858,18 +859,27 @@ def doc_lo(p):
         raise ValueError("thiếu hoặc lặp KQ_TRAN trong nhật ký")
     for d, t in zip(ds, lo["tran"]):
         if (not d.get("ban") or any(d[k] != t[k] for k in ("file","ma","guc","so_nhot","nguoi_that"))
-                or t.get("dau_ban", d["ban"]) != d["ban"] or t.get("dau_nao") != d.get("dau_nao")):
+                or (t.get("dau_ban") and t["dau_ban"] != d["ban"])
+                or (t.get("dau_nao") and t["dau_nao"] != d.get("dau_nao"))):
             raise ValueError("KQ_TRAN không khớp nhật ký lô")
-        if "dau_ban" not in t:
+        if not t.get("dau_ban"):
             print(f"  Đối chiếu {log.name} · {d['file']} · dấu {d['ban']}")
-            t["dau_ban"] = d["ban"]
+            t["_dau_log"] = d["ban"]
     return lo
 
 
 def kiem_lo(lo, ds, qt, tham_khao=False):
     """ds theo thứ tự chơi, gồm cả trận bẩn. Chỉ bù cùng bên."""
-    if not tham_khao and ("ma_ra" not in lo or "bo_kiem_may" not in lo):
-        raise ValueError("thiếu mã kết thúc hoặc cờ bỏ kiểm máy, chỉ dùng đối chiếu")
+    if not tham_khao:
+        thieu = []
+        for d, s in zip(lo["tran"], ds):
+            dau = (d.get("dau_ban"), d.get("dau_nao"), s.get("_ban"), s.get("_dau_nao"))
+            if any(not isinstance(x, str) or not x.strip() for x in dau):
+                thieu.append("thiếu dấu")
+                break
+        if "ma_ra" not in lo or "bo_kiem_may" not in lo:
+            thieu.append("thiếu mã kết thúc hoặc cờ bỏ kiểm máy")
+        if thieu: raise ValueError(" · ".join(thieu))
     if "bo_kiem_may" in lo and lo["bo_kiem_may"] is not False:
         raise ValueError("bỏ kiểm máy hoặc cờ không hợp lệ")
     if not lo.get("xong") or lo.get("don") != "ok" or any(
@@ -897,7 +907,7 @@ def kiem_lo(lo, ds, qt, tham_khao=False):
             raise ValueError("trận lỗi hoặc độ sạch không khớp")
         if d.get("commit") != lo[ben]:
             raise ValueError("đổi bản giữa lô")
-        ban = d.get("dau_ban") or s.get("_ban")
+        ban = d.get("dau_ban") or d.get("_dau_log") or s.get("_ban")
         if not ban or (s.get("_ban") and s["_ban"] != ban) or d.get("dau_nao") != s.get("_dau_nao"):
             raise ValueError("dấu bản không khớp")
         dau[ben].add(ban)
@@ -993,7 +1003,7 @@ def chay(a):
         nhom[ben].append((ten, s))
         print(f"{NHAN[ben]} {ten} · BN {s['_gio']:.3f} s · {sach_mang.chu(s['_sach'])}")
         if d:
-            print(f"  Nhật ký lô · tải {d.get('tai_dau')} → {d.get('tai_cuoi')}, mã con {d.get('ma')}, dấu {d.get('dau_ban') or s['_ban'] or '—'}")
+            print(f"  Nhật ký lô · tải {d.get('tai_dau')} → {d.get('tai_cuoi')}, mã con {d.get('ma')}, dấu {d.get('dau_ban') or d.get('_dau_log') or s['_ban'] or '—'}")
         if s["_thieu_tui"]:
             print("  THIẾU MẪU TÚI · giây", ", ".join(map(str, s["_thieu_tui"])))
         if s["_loi"]:
@@ -1044,6 +1054,9 @@ def chay(a):
     if len(nhom) == 1:
         return 2 if any(s["_loi"] for _,s in nhom[""]) else 0
     ma, ly = ket_luan(nhom, cac_lo, qt, a.ca_khong_sach)
+    if ma == 2 and ly.startswith("thiếu dấu"):
+        print("\nKẾT LUẬN · CHƯA KẾT LUẬN (thiếu dấu)" + ly[len("thiếu dấu"):])
+        return ma
     print("\nKẾT LUẬN ·", ["GIỮ", "BỎ", "CHƯA KẾT LUẬN"][ma], "·", ly)
     if ma == 2 and len(cac_lo) < 2 and not any("ma_ra" not in lo or "bo_kiem_may" not in lo for lo, _ in cac_lo):
         print("Khi đủ điều kiện, đánh thêm một lô đảo bên đánh trước.")

@@ -103,6 +103,10 @@ def _cho_bang_v(lop, cong):
         if bm.luong_v.is_alive(): cong._khoa("chưa chờ được luồng V")
 
 
+def in_ket_qua(ma, kq):
+    print("KQ_TRAN " + json.dumps({**kq, "ma": ma}, ensure_ascii=False), flush=True)
+
+
 def mot(vp, choi, ph, cong, lop, ma_phong, log, duoi="_pro"):
     """1 trận trong phòng ma_phong đã xác minh -> (mã, kq dict). Không dựng phòng."""
     import dieu_phong
@@ -112,6 +116,7 @@ def mot(vp, choi, ph, cong, lop, ma_phong, log, duoi="_pro"):
     if not ma_phong or cong.phong_lo not in (None, ma_phong): cong._khoa("đổi phòng giữa lô")
     cong.phong_lo = ma_phong
     cong.dang_choi = True
+    cong.v_mo = False
     cong.dau_ban = vp.BAN
     cong.dau_nao = dau_nao(Path(vp.__file__).resolve().parents[1])
     x = cong.kiem("xác minh trước trận", (2, 3))
@@ -129,6 +134,9 @@ def mot(vp, choi, ph, cong, lop, ma_phong, log, duoi="_pro"):
         try:
             v = choi.mot_tran(cong.pid, ph, None, f, None)
         finally:
+            if cong.v_mo:
+                kq["canh_bao"] = "bảng V có thể còn mở"
+                log("CẢNH BÁO · " + kq["canh_bao"])
             cong.co()
         if v is None: return 1, kq
         la = [n.ten for n in v.ban.may if not v.nao.la_may(n)]
@@ -144,6 +152,12 @@ def mot(vp, choi, ph, cong, lop, ma_phong, log, duoi="_pro"):
     except DungLai as e:
         if "người dùng" in str(e): an_toan_nhuong(cong, str(e))
         log(f"DỪNG: {e}"); kq["dung"] = str(e); return 3, kq
+    except (dieu_phong.CanNguoi, SystemExit):
+        if "canh_bao" in kq:
+            # Nhánh dừng bỏ qua dòng KQ_TRAN thông thường ở main.
+            cong.hong = cong.hong or kq["canh_bao"]
+            in_ket_qua(dieu_phong.MA_CAN_NGUOI, kq)
+        raise
     finally: cong.dang_choi = False
 
 
@@ -178,7 +192,7 @@ def main():
         if os.getppid() != cha: cong._khoa("đã mất tiến trình cha")
         ma, kq = mot(vp, choi, ph, cong, lop, a.ma_phong, log)
         cong.co()
-        print("KQ_TRAN " + json.dumps({**kq, "ma": ma}, ensure_ascii=False), flush=True)
+        in_ket_qua(ma, kq)
         return ma
     except SystemExit:
         if cong.hong: return dieu_phong.MA_CAN_NGUOI

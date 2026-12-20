@@ -3,7 +3,7 @@
     python nao_pro/phong_lo.py kho [--pid PID]          chỉ đọc: PID đúng 1 game command3.txt, nick, kênh, màn, cờ nhường, khoá
     python nao_pro/phong_lo.py dung_roi [--pid PID]     giữ khoá -> dựng phòng KHOÁ + xác minh -> rời phòng -> xác nhận sảnh + không hộp thoại
     python nao_pro/phong_lo.py roi --ma-phong MA [--pid PID]   chỉ rời đúng phòng MA (đang trận thì chờ hết trận) + xác nhận
-Mã: 0 xong · 1 dựng hỏng (đã dọn) · 7 cần người · 9 dọn không xác nhận · 10 bận · 143 SIGTERM. SIGTERM bất kỳ lúc nào: dừng dựng, dọn, xác nhận."""
+Mã: 0 xong · 1 dựng hỏng (đã dọn) · 7 cần người · 9 dọn không xác nhận · 10 bận · 11 phòng có thể đang mở không khoá · 143 SIGTERM. SIGTERM bất kỳ lúc nào: dừng dựng, dọn, xác nhận."""
 import argparse, os, signal, sys, time
 D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D)
 import an_toan, dieu_phong
@@ -44,6 +44,9 @@ def main():
         elif cong.hong: ma = dieu_phong.MA_CAN_NGUOI
         if canh: canh.dung()
         if cong.dung and ma in (0, 1): ma = 143
+        if cong.phong_mo:
+            cong.bao_phong_mo()
+            ma = dieu_phong.MA_PHONG_MO
         os.close(fd)
     return ma
 

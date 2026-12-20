@@ -13,7 +13,7 @@
         Cha truyền fd khoá cho con (biến SACNUOC_KHOA_FD + pass_fds): khoá còn tới khi cả cha lẫn con đều dừng.
     CỜ NHƯỜNG QUYỀN: tệp /tmp/sacnuoc_nhuong_<pid>: người dùng đã cầm game -> mọi tool lô KHÔNG gửi gì nữa. Gỡ khi người dùng trả quyền: python nao_pro/an_toan.py --tra-quyen PID
 """
-import fcntl, json, os, struct, subprocess, sys, time
+import fcntl, json, os, struct, subprocess, sys, threading, time
 
 D = os.path.dirname(os.path.abspath(__file__)); DO_DAC = os.path.join(D, "..", "do_dac")
 KHOA = "/tmp/sacnuoc_dang_danh"
@@ -46,43 +46,107 @@ def tim_pid(lenh="command3.txt", pid=None, cmd=None):
     return p, f"PID {p} là game duy nhất dùng {lenh}"
 
 
+HAN_DOC = 3.0
+SO_DOC = 2048
+
+
+class _LuotDoc:
+    """Một hạn chung cho màn, kênh, phòng, các nhánh và chuỗi ở heap."""
+    def __init__(self, g, het):
+        self.g = g
+        self.het = het
+        self.con = SO_DOC
+        self.nut = set()
+        self.sock = getattr(g, "s", None)
+
+    def kiem(self):
+        con = self.het - time.monotonic()
+        if con <= 0: raise TimeoutError("quá hạn đọc phòng")
+        if self.con < 0: raise ValueError("quá số lần đọc phòng")
+        return con
+
+    def doc_nhieu(self, ds):
+        self.con -= len(ds)
+        con = self.kiem()
+        if self.sock is not None: self.sock.settimeout(con)
+        ra = self.g.doc_nhieu(ds)
+        self.kiem()
+        if len(ra) != len(ds) or any(not b or len(b) != n for b, (_, n) in zip(ra, ds)):
+            raise ValueError("thiếu byte khi đọc phòng")
+        return ra
+
+    def chu(self, b, o=0):
+        if b[o + 23] & 128:
+            p, n = struct.unpack_from("<2Q", b, o)
+            if not n: return ""
+            return self.doc_nhieu([(p, min(n, 256))])[0].decode("utf-8", "replace")
+        return self.g._chu(b, o)
+
+
 def _json(g, a, d=0):
-    """json của game (nlohmann) ở địa chỉ a -> dict / list / str / số. Cùng cách đọc với phong_khoa.doc_phong"""
+    """Duyệt theo số nút, không dựa vào số tên khoá khác nhau."""
+    if not isinstance(g, _LuotDoc): g = _LuotDoc(g, time.monotonic() + HAN_DOC)
     b = g.doc_nhieu([(a, 16)])[0]
-    if not b: return None
     k = b[0]; v = struct.unpack_from("<Q", b, 8)[0]
     if k == 1 and d < 4:
-        _, goc, n = struct.unpack("<3Q", g.doc_nhieu([(v, 24)])[0]); out = {}; cho = [goc]
-        while cho and len(out) < min(n, 60):
-            p = cho.pop(); e = g.doc_nhieu([(p, 0x48)])[0] if p else None
-            if e: cho += struct.unpack_from("<2Q", e, 0); out[g._chu(e, 0x20)] = _json(g, p + 0x38, d + 1)
+        _, goc, n = struct.unpack("<3Q", g.doc_nhieu([(v, 24)])[0])
+        out, cho = {}, [goc]
+        # Một nút cần ít nhất hai lần đọc (nút và giá trị).
+        if n > g.con // 2: raise ValueError("quá số nút trong đối tượng")
+        while cho:
+            p = cho.pop()
+            if not p: continue
+            if p in g.nut or len(out) >= n: raise ValueError("địa chỉ lặp hoặc thừa nút")
+            g.nut.add(p)
+            e = g.doc_nhieu([(p, 0x48)])[0]
+            cho.extend(struct.unpack_from("<2Q", e, 0))
+            ten = g.chu(e, 0x20)
+            if ten in out: raise ValueError("trùng khoá trong cây")
+            out[ten] = _json(g, p + 0x38, d + 1)
+        if len(out) != n: raise ValueError("thiếu nút trong cây")
         return out
     if k == 2 and d < 4:
-        a0, z = struct.unpack("<2Q", g.doc_nhieu([(v, 16)])[0]); return [_json(g, a0 + 16 * i, d + 1) for i in range(min((z - a0) // 16, 12))]
-    if k == 3: return g._chu(g.doc_nhieu([(v, 24)])[0])
+        a0, z = struct.unpack("<2Q", g.doc_nhieu([(v, 16)])[0])
+        return [_json(g, a0 + 16 * i, d + 1) for i in range(min((z - a0) // 16, 12))]
+    if k == 3: return g.chu(g.doc_nhieu([(v, 24)])[0])
     if k == 4: return bool(v & 255)
     return v if k in (5, 6) else None
 
 
-def doc_sanh_g(g, phong=False):
-    """đọc qua 1 kết nối DocGame có sẵn (dùng được cả trong luồng của bộ ghi). phong=True: thêm json phòng 0x7bca58"""
+def doc_sanh_g(g, phong=False, het=None):
+    """Dùng ngay kết nối đang đọc, trả lại hạn chờ cũ cho bộ ghi."""
+    luot = _LuotDoc(g, time.monotonic() + HAN_DOC if het is None else het)
+    sock = luot.sock
+    cu = sock.gettimeout() if sock is not None else None
     try:
-        b = g.doc_nhieu([(g.goc + 0x7bce30, 24), (g.goc + 0x7bc3fc, 4), (g.goc + 0x7bc3f0, 4)])
-        if not all(b): return None
-        k = _json(g, g.goc + 0x7bca38); k = k if isinstance(k, dict) else {}
-        x = {"ten": g._chu(b[0]), "kenh": k.get("id"), "ten_kenh": k.get("name"), "tab": k.get("tab"), "man": struct.unpack("<i", b[1])[0], "hop": struct.unpack("<i", b[2])[0], "t": time.perf_counter()}
-        if phong: x["phong"] = _json(g, g.goc + 0x7bca58)
+        b = luot.doc_nhieu([(g.goc + 0x7bce30, 24), (g.goc + 0x7bc3fc, 4), (g.goc + 0x7bc3f0, 4)])
+        k = _json(luot, g.goc + 0x7bca38); k = k if isinstance(k, dict) else {}
+        x = {"ten": luot.chu(b[0]), "kenh": k.get("id"), "ten_kenh": k.get("name"), "tab": k.get("tab"), "man": struct.unpack("<i", b[1])[0], "hop": struct.unpack("<i", b[2])[0], "t": time.perf_counter()}
+        if phong: x["phong"] = _json(luot, g.goc + 0x7bca58)
+        luot.kiem()
         return x
-    except (struct.error, TypeError, ValueError, OSError, AttributeError): return None
+    except (struct.error, TypeError, ValueError, OSError, AttributeError, IndexError): return None
+    finally:
+        if sock is not None: sock.settimeout(cu)
 
 
 def doc_sanh(pid, phong=False):
+    """Cha chờ có hạn kể cả khi khởi tạo DocGame hoặc một lệnh đọc bị kẹt."""
     if DO_DAC not in sys.path: sys.path.append(DO_DAC)
     from doc_game import DocGame
-    try: g = DocGame(int(pid), cho=3.0)
-    except (OSError, RuntimeError, ValueError): return None
-    try: return doc_sanh_g(g, phong)
-    finally: g.dong()
+    het = time.monotonic() + HAN_DOC
+    ket_qua = []
+    def doc():
+        try:
+            g = DocGame(int(pid), cho=HAN_DOC)
+            try: ket_qua.append(doc_sanh_g(g, phong, het))
+            finally: g.dong()
+        except (OSError, RuntimeError, ValueError): return
+    t = threading.Thread(target=doc, daemon=True)
+    t.start()
+    t.join(max(0., het - time.monotonic()))
+    if not t.is_alive() and ket_qua and time.monotonic() < het: return ket_qua[0]
+    return None
 
 
 def kiem_nick_kenh(pid, ten="xHyo", kenh="free6", man_duoc=(2, 3)):

@@ -21,12 +21,14 @@ python3 do_dac/chay_roi.py do_dac/ban_ghi/lo8.log PY -u nao_pro/danh_lo.py --cu 
 - `--cu` commit bản cũ (xuất ra `do_dac/ban_ghi/ban_lo/<commit>/`, không đụng cây làm việc); `--moi cay` = cây làm việc (hoặc 1 commit).
 - Vòng 3 giữ khoá flock `/tmp/sacnuoc_dang_danh` TRƯỚC mọi việc (bận → mã 10); hồ sơ cố định xHyo / command3.txt / free6, đúng 1 PID cho tệp lệnh.
 - Cha dựng + xác minh phòng KHOÁ bằng `nao_pro/dieu_phong.py`; mỗi trận 1 con `nao_pro/choi_lo.py --goc <bản>` chỉ chơi trong ĐÚNG phòng đó (đã về sảnh → mã 8, sai phòng hoặc không đọc được → mã 7).
-- Chỉ dựng từ sảnh sạch. Mất phiên thì dừng. Không tự đăng nhập. Trước từng cú bấm, kể cả bấm lại, kiểm PID, nick, kênh, màn, hộp và cờ dừng. Trong phòng cần đúng mã, chủ và người. Trước mỗi F5 còn kiểm ảnh máy, cấp và bản đồ.
-- Sau XÁC NHẬN phải nhận được mã phòng. Nếu đang dừng thì vẫn chờ kết quả đến trễ. Chỉ đóng bảng tạo do lô mở. Không xác minh được thì báo cần người. Chỉ nhả phím đã giữ. Huỷ và chờ luồng V trước khi đóng phím.
+- Chỉ dựng từ sảnh sạch. Mất phiên thì dừng. Không tự đăng nhập. Trước từng cú bấm, kể cả bấm lại, kiểm PID, nick, kênh, màn, hộp và cờ dừng. Trong phòng cần đúng mã, chủ và người. Trước mỗi F5 còn kiểm đủ mình và bốn máy, ảnh máy, cấp và bản đồ. Khi gửi Space, chỉ chấp nhận máy vắng nếu đã thấy đúng ID gục và hết sống. Không dùng giá trị đúng/sai làm ID chủ.
+- Một lượt đọc phòng có hạn 3 giây và 2.048 vùng đọc. Cây có địa chỉ lặp hoặc quá hạn làm khoá cổng.
+- Chỉ huỷ bản đồ khi có lệnh mở của lô và ảnh, hộp, phòng đều khớp. Chờ ảnh hết bảng và hộp về 0. Khi dọn, chỉ gửi VỀ một lần. Nếu phòng vừa tạo có thể còn mở không khoá, xem mã cảnh báo trong log và trường `phong_co_the_mo` của JSON lô.
+- Sau XÁC NHẬN phải nhận được mã phòng. Nếu đang dừng thì vẫn chờ kết quả đến trễ. Chỉ đóng bảng tạo do lô mở. Không xác minh được thì báo cần người. Chỉ nhả phím đã giữ. Huỷ và chờ luồng V trước khi đóng phím. Nếu bị ngắt sau V, xem cảnh báo trong log và trường `canh_bao` của trận.
 - Trận đầu không sạch → dừng lô (cả 2 bản). Sau đó không sạch → bù cùng bản, tối đa 2. Dừng khi gục 2 trận liền, mình bị nhốt từ 2 lần trong một trận, có người thật, thiếu bản ghi, tệp cụt hoặc con trả lỗi. Con chỉ nhận `--so 1`. Con mã 7 thì cha không bấm dọn. Hạn chờ một con là 330 giây, thêm 8 giây sau TERM rồi buộc dừng nếu treo.
 - Dừng êm: `kill -TERM <PID danh_lo>`: dừng + chờ con, rời ĐÚNG phòng của lô (đang trận thì chờ hết trận), XÁC NHẬN sảnh + không hộp thoại; không xác nhận được → mã 9.
 - Cờ nhường quyền `/tmp/sacnuoc_nhuong_<PID>` (người dùng cầm game: tool tự ghi khi thấy người giữ phím / rời trận / bấm vào cửa sổ trong suốt lô, kể cả game đã ở trước lúc bắt đầu). Trả quyền: `PY nao_pro/an_toan.py --tra-quyen <PID>`.
-- Mã: 0 xong · 1 máy chưa sạch · 2 lỗi chuẩn bị · 3 dừng giữa lô · 7 cần người · 8 mất phòng · 9 dọn không xác nhận · 10 bận · 143 SIGTERM.
+- Mã: 0 xong · 1 máy chưa sạch · 2 lỗi chuẩn bị · 3 dừng giữa lô · 7 cần người · 8 mất phòng · 9 dọn không xác nhận · 10 bận · 11 phòng có thể đang mở không khoá, cần người xử lý · 143 SIGTERM.
 - Thử giả bằng `do_dac/nang.sh "$PY" -I -B nao_pro/kiem_ha_tang.py`. Bộ thử chặn mở socket và chạy tiến trình ngoài. Mỗi ca in ĐẠT hoặc KHÔNG.
 - Thử từng chốt theo thứ tự an toàn: `PY nao_pro/phong_lo.py kho` (chỉ đọc) → `PY nao_pro/danh_lo.py --cu d6f8b83 --thu-kho --thu-xem do_dac/ban_ghi/20261220_091251_pro.jsonl.gz`
   (không bấm) → `PY nao_pro/phong_lo.py dung_roi` (dựng phòng khoá + rời + xác nhận, không đánh) → `PY nao_pro/vong_pro.py --choi <PID> --so 1` (1 trận) → lô 6 trận.
@@ -90,8 +92,8 @@ Dùng là số đơn vị túi giảm. Túi được lấy khoảng 0,3 s một 
 ### Dấu bản và giới hạn
 
 - `dau_ban` là BAN gốc. `dau_nao` băm tên và nội dung Python/JSON ngay dưới ba thư mục não, bỏ các tệp hạ tầng liệt kê trong `choi_lo.dau_nao`. Ghi cả hai vào `vao_tran` và JSON lô. Dấu não có thể đổi cả khi sửa phần khởi động trong `vong_pro.py`.
-- Khi có nhật ký `A.log` cùng thư mục với `lo_A.json`, đối chiếu KQ_TRAN theo đúng tên tệp và thứ tự. Lô 8 thiếu dấu nên lấy từ log trong bộ nhớ. Cặp dấu cũ `bee6fff4` và `c93cf7ee` dùng chung nhóm đối chiếu theo `gop_tham_khao`. Lô thiếu `ma_ra` hoặc `bo_kiem_may` không đủ điều kiện quyết định.
-- Bảng chỉ hiện món có tên trong `TEN_MON`. Mẫu túi thiếu khoá được báo theo giây. Không tự suy món bị trừ từ khoá biến mất. Tệp thiếu đầu, cuối, gói, vị trí hoặc lỗi gzip bị loại.
+- Khi có nhật ký `A.log` cùng thư mục với `lo_A.json`, đối chiếu KQ_TRAN theo đúng tên tệp và thứ tự. Lô 8 dùng log để đối chiếu. Muốn GIỮ hoặc BỎ, từng trận phải có cả dấu bản và dấu não trong `vao_tran` và JSON lô, khớp từng dấu. Thiếu thì chỉ in bảng và CHƯA KẾT LUẬN (thiếu dấu). Cặp dấu cũ `bee6fff4` và `c93cf7ee` dùng chung nhóm đối chiếu theo `gop_tham_khao`. Lô thiếu `ma_ra` hoặc `bo_kiem_may` không đủ điều kiện quyết định.
+- Bảng chỉ hiện món có tên trong `TEN_MON`. Mẫu túi thiếu khoá được báo theo giây. Không tự suy món bị trừ từ khoá biến mất. Tệp thiếu đầu, cuối, gói, vị trí hoặc lỗi gzip bị loại. Từ giây 0,5 đến mốc sớm hơn giữa giây 179 và kết thúc trận, khoảng trống mẫu từ 1 giây (`sach.im_goi_max_s`) kể cả hai biên là THIẾU DỮ LIỆU. Dừng lô và không chấm tệp này.
 - Cần khoá ID người hạ, kết quả chính thức, chủ và ID tâm nổ tức thì, lần kích được máy chủ nhận, sự kiện pet, lý do nhảy và liên kết đặt bẫy với hiệu ứng từng người. Cần bộ đo hết đường độc lập từ BN và mốc chuyển pha đáng tin.
 - Bảng đọc thẳng gzip. Không chạy tiến trình con, không tạo pkl, không nhập não. Cuối bảng in SHA-256 của quy tắc, mã chấm, mã sạch mạng và hai tệp định dạng. Cần khoá bản chuẩn chỉ đọc ngoài cây sửa để đối chiếu các dấu này.
 

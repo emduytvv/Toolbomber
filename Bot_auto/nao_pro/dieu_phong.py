@@ -15,7 +15,7 @@ D = os.path.dirname(os.path.abspath(__file__))
 if D not in sys.path: sys.path.append(D)
 import an_toan
 
-MA_CAN_NGUOI, MA_MAT_PHONG, MA_DON_HONG, MA_BAN = 7, 8, 9, 10      # mã thoát riêng (README cham)
+MA_CAN_NGUOI, MA_MAT_PHONG, MA_DON_HONG, MA_BAN, MA_PHONG_MO = 7, 8, 9, 10, 11
 
 
 class CanNguoi(BaseException):
@@ -31,14 +31,17 @@ class Cong:
         self.pid = int(pid); self.hs = an_toan.HO_SO[ho_so]; self.log = log; self.dung = False; self.don = False; self.hong = None; self.ghi = None
         self.so_may = so_may; self.level = level; self.so_lan = 0; self.phong_lo = None      # phong_lo: mã phòng do CHÍNH lô này tạo (phong_khoa ghi)
 
+        self.phong_mo = None  # mã cảnh báo, không cấp quyền rời
         self.bang_tao = self.cho_tao = self.cho_xn = False
-        self.bang_map = False
+        self.bang_map = self.cho_dong_map = False
         self.hop_map = None
         self.tab = self.ph = None
         self.dang_choi = False
+        self.v_mo = False
         self.canh = None
         self.dau_ban = None
         self.dau_nao = None
+        self.may_tran = (frozenset(), frozenset())
 
     def _khoa(self, ly):
         if not self.hong: self.hong = ly; self.log(f"CỔNG KHOÁ: {ly} -> không gửi gì nữa, CẦN NGƯỜI CAN THIỆP")
@@ -110,17 +113,25 @@ class Cong:
             self._khoa("không thấy đúng bảng tạo của lô")
         self.kiem("thao tác bảng tạo", (2,), 7, gui=True)
 
+    def bao_phong_mo(self):
+        self.log(f"PHÒNG CÓ THỂ ĐANG MỞ KHÔNG KHOÁ, mã {self.phong_mo}, cần người xử lý")
+
     def nhan_phong(self, x):
         if not self.cho_xn or self.phong_lo: self._khoa("không chờ tạo phòng")
         p = x.get("phong")
+        r = p.get("room") if isinstance(p, dict) else None
+        if isinstance(r, dict) and r.get("locked") is False:
+            self.phong_mo = r.get("code") or "chưa rõ"
         ly, ma, _ = kiem_phong(p, self, None, False, True)
-        if ly: self._khoa(ly)
+        if ly or x.get("hop") != 0:
+            if self.phong_mo: self.bao_phong_mo()
+            self._khoa(ly or "hộp lạ khi nhận phòng")
         self.phong_lo = ma
         self.bang_tao = self.cho_xn = False
         self.log(f"nhận phòng vừa tạo {ma}")
 
     def _nhan_tao(self, x):
-        if x["man"] == 3 and x["hop"] == 0 and self.cho_xn:
+        if x["man"] == 3 and self.cho_xn:
             self.nhan_phong(x)
         elif x["man"] != 2 or x["hop"] not in (0, 7):
             self._khoa("màn lạ khi chờ tạo phòng")
@@ -137,9 +148,78 @@ class Cong:
             time.sleep(.1)
         self._khoa("chưa xác nhận được kết quả tạo phòng")
 
+    def theo_may(self, ds):
+        """Chỉ ghi nhận máy bị loại khi đã thấy đúng ID và cả hai cờ gục, hết sống."""
+        if not ds: return
+        tat_ca, da_loai = self.may_tran
+        if not tat_ca:
+            if len(ds) != self.so_may + 1: return
+            tat_ca = frozenset(n.get("id") for n in ds if not n.get("minh")
+                               and (n.get("ma") or "").startswith("N") and n.get("id"))
+            if len(tat_ca) != self.so_may: return
+        loai = set(da_loai)
+        for n in ds:
+            i = n.get("id")
+            if i not in tat_ca: continue
+            if n.get("guc") == 1 and n.get("song") == 0: loai.add(i)
+            else: loai.discard(i)
+        self.may_tran = tat_ca, frozenset(loai)
+
+    def kiem_space(self, ds):
+        tat_ca, da_loai = self.may_tran
+        co = {n.get("id") for n in ds if not n["minh"]}
+        if not tat_ca and len(ds) == self.so_may + 1 and len(co) == self.so_may and None not in co:
+            return
+        if (not tat_ca or len(co) != len(ds)-1 or not co <= tat_ca
+                or not tat_ca - co <= da_loai):
+            self._khoa("mẫu thiếu máy chưa xác nhận bị loại trước Space")
+
+    def con_bang(self):
+        self._khoa(f"còn ở trong phòng {self.phong_lo}, bảng đang mở")
+
+    def anh_map(self):
+        import phong
+        a = self.tab.chup()
+        if a is None: self._khoa(f"không kiểm được ảnh bảng trong phòng {self.phong_lo}")
+        return phong.co_ban_do(a)
+
+    def doi_dong_map(self):
+        """Sau một lệnh đóng, chỉ quan sát cho đến khi cả ảnh và hộp đều sạch."""
+        for _ in range(26):
+            thay = self.anh_map()
+            x = self.kiem("chờ đóng bản đồ", (3,), None)
+            self.phong(x)
+            if not thay and x["hop"] == 0:
+                self.bang_map = self.cho_dong_map = False
+                self.hop_map = None
+                return
+            time.sleep(.1)
+        self.con_bang()
+
+    def don_map(self, x):
+        import phong
+        if self.bang_map and self.cho_dong_map:
+            self.doi_dong_map()
+            return
+        if not self.bang_map:
+            if x["hop"] != 0: self.con_bang()
+            return
+        # Lệnh mở có thể vừa gửi khi TERM tới. Không đoán mã hộp khác 0.
+        for _ in range(26):
+            if x["hop"] != (self.hop_map if self.hop_map is not None else 0):
+                self.con_bang()
+            if self.anh_map():
+                self.tab.bam(*phong.HUY_BAN_DO)
+                return
+            time.sleep(.1)
+            x = self.kiem("chờ bảng bản đồ", (3,), None)
+            self.phong(x)
+        self.con_bang()
+
     def chuot(self, xy):
         import phong
         if xy in ((764, 615), (717, 609)): self._khoa("nút cấm")
+        if xy == phong.VE and not self.phong_lo: self._khoa("chưa nhận phòng để rời")
         if xy == phong.TAO_PHONG:
             if self.phong_lo or self.bang_tao or self.cho_tao or self.cho_xn: self._khoa("mở bảng sai lúc")
             self.sanh_sach()
@@ -153,18 +233,24 @@ class Cong:
                 return
         else:
             roi = xy == phong.VE
-            if roi and not self.don: self._khoa("rời ngoài bước dọn")
-            if self.bang_map and not roi and xy != phong.CHON_BAN_DO:
-                a = self.tab.chup()
-                if a is None or not phong.co_ban_do(a): self._khoa("sai bảng bản đồ")
-                x = self.kiem("chọn bản đồ", (3,), self.hop_map, gui=True)
+            if roi:
+                if not self.don: self._khoa("rời ngoài bước dọn")
+                if self.bang_map or self.cho_dong_map or self.anh_map(): self.con_bang()
+                x = self.kiem("rời phòng", (3,), None, gui=True)
+                if x["hop"] != 0 or self.anh_map(): self.con_bang()
+            elif self.bang_map and xy != phong.CHON_BAN_DO:
+                if not self.anh_map(): self.con_bang()
+                x = self.kiem("chọn bản đồ", (3,), None, gui=True)
+                if self.hop_map is not None and x["hop"] != self.hop_map: self.con_bang()
+                if self.don and (xy != phong.HUY_BAN_DO or self.cho_dong_map
+                                 or x["hop"] != (self.hop_map or 0)): self.con_bang()
                 if x["hop"] in an_toan.TEN_HOP and x["hop"] != 0: self._khoa("hộp lạ trên bản đồ")
                 self.hop_map = x["hop"]
             else:
                 if xy in (phong.HUY_BAN_DO, phong.XN_BAN_DO): self._khoa("bảng bản đồ lạ")
+                if xy == phong.CHON_BAN_DO and self.anh_map(): self.con_bang()
                 x = self.kiem("thao tác phòng", (3,), gui=True)
             self.phong(x, du=self.dang_choi and not roi, roi=roi)
-            if xy == phong.CHON_BAN_DO: self.bang_map, self.hop_map = True, None
         self.co()
 
 
@@ -186,7 +272,9 @@ def kiem_phong(p, cong, ma_phong, du=True, roi=False):
         return "người lạ hoặc thiếu mình", ma, may
     minh = nguoi[0]
     chu = [r[k] for k in ("host","owner","master","leader","hostId") if r.get(k) not in (None, "")]
-    if not chu or any(c not in (minh["name"], minh.get("pid"), minh.get("id")) for c in chu):
+    dinh_danh = tuple(v for v in (minh["name"], minh.get("pid"), minh.get("id"))
+                      if type(v) in (str, int))
+    if not chu or any(type(c) not in (str, int) or c not in dinh_danh for c in chu):
         return "không đúng chủ phòng", ma, may
     if len(may) > cong.so_may or (du and len(may) != cong.so_may):
         return f"{len(may)} máy, cần {cong.so_may}", ma, may
@@ -209,6 +297,8 @@ def gac_phim(p, cong):
                     if x["man"] == 4: return None
                     if not ok: cong._khoa(ly)
                     cong.phong(x, du=True)
+                    if len(x["phong"]["players"]) != cong.so_may + 1:
+                        cong._khoa("không đủ người trước F5")
                 elif not cong.dang_choi:
                     cong.bang()
                 else:
@@ -217,11 +307,17 @@ def gac_phim(p, cong):
                     if s and s["man"] == 4 and s["xong"]: return None
                     if not s or s["man"] != 4 or time.perf_counter()-s["t"] > 1:
                         cong._khoa("mất mẫu trong trận lúc gửi phím")
-                    if (sum(n["minh"] and n["ten"] == cong.hs["ten"] for n in s["nguoi"]) != 1
+                    if (not s.get("nguoi")
+                            or sum(n["minh"] and n["ten"] == cong.hs["ten"] for n in s["nguoi"]) != 1
                             or any(not n["minh"] and not (n.get("ma") or "").startswith("N") for n in s["nguoi"])):
                         cong._khoa("mất nick hoặc có người lạ trong trận")
+                    if ma == 49: cong.kiem_space(s["nguoi"])
                 cong.co()
-            return gui(ma, xuong)
+            t = gui(ma, xuong)
+            # Chỉ theo dõi lệnh đã gửi. V bật/tắt, Ctrl chọn món và đóng.
+            if xuong and ma == 9: cong.v_mo = not cong.v_mo
+            if xuong and ma == 59: cong.v_mo = False
+            return t
     def nha():
         with p.khoa:
             for ma in tuple(p.giu): gui_gac(ma, False)
@@ -248,8 +344,12 @@ def gan(ph, cong):
             goc(x, y, dep=False)
         except Exception as e:
             cong._khoa(f"không xác nhận được lệnh chuột: {e}")
-        if xy == phong.HUY_BAN_DO:
-            cong.bang_map = False
+        if xy == phong.CHON_BAN_DO:
+            # Chỉ có quyền sau khi lệnh mở thực sự đã qua Tab.bam.
+            cong.bang_map, cong.cho_dong_map, cong.hop_map = True, False, None
+        if xy in (phong.HUY_BAN_DO, phong.XN_BAN_DO):
+            cong.cho_dong_map = True
+            if xy == phong.HUY_BAN_DO: cong.doi_dong_map()
         if t.lon and t.co_di and t.dep and dep and xy not in (
                 phong.TAO_PHONG, phong.XN_TAO, phong.HUY_TAO, phong.VE,
                 phong.CHON_BAN_DO, phong.XN_BAN_DO, phong.HUY_BAN_DO):
@@ -267,7 +367,7 @@ def gan(ph, cong):
         def thu_lai(xy, *args, **kw):
             a = bam_den(xy, *args, **kw)
             if xy == phong.XN_BAN_DO and a is not None:
-                cong.bang_map = False
+                cong.doi_dong_map()
             return a
         t.bam_den = thu_lai
     t.bam = bam
@@ -284,20 +384,27 @@ def gan(ph, cong):
             _gac = True; CONG = None
             def __init__(s, pid, file=None, nghi=0.0015, moi=None):
                 s.trang = None; s._t = 0.0; s._moi0 = moi
+                if BoGhiGac.CONG is not None:
+                    BoGhiGac.CONG.may_tran = (frozenset(), frozenset())
                 super().__init__(pid, file, nghi, moi=s._kiem)
                 if BoGhiGac.CONG is not None: BoGhiGac.CONG.ghi = s
 
             def _kiem(s, st):
                 if s._moi0: s._moi0(st)
                 now = time.perf_counter()
-                if st["man"] == 4: s.trang = {**(s.trang or {"ten": None, "kenh": None, "ten_kenh": None, "hop": 0}), "man": 4, "t": now}; return      # trong trận: không đọc thêm (giữ nhịp bộ ghi)
                 c = BoGhiGac.CONG
+                if st["man"] == 4:
+                    if c: c.theo_may(st.get("nguoi"))
+                    s.trang = {**(s.trang or {"ten": None, "kenh": None, "ten_kenh": None, "hop": 0}), "man": 4, "t": now}
+                    return
                 if st["man"] in (0, 1) and c:
                     c.hong = c.hong or "mất phiên trong lúc ghi"
                 if now - s._t > .1:
                     s._t = now
                     x = an_toan.doc_sanh_g(s.doc, phong=True)
-                    s.trang = x or {"t": now}  # báo lỗi ngay cho cổng, không đợi mẫu sau che lỗi
+                    if x is None and c:
+                        c.hong = c.hong or "lỗi hoặc quá hạn đọc phòng qua bộ ghi"
+                    s.trang = x or {"t": now}
 
             def su_kien(s, ten, **kw):
                 c = BoGhiGac.CONG
@@ -407,6 +514,7 @@ def don(ph, cong, log, ma_phong=None, mo_bang=False):
             cong.doi_tao()
         ma_phong = ma_phong or cong.phong_lo
         if ma_phong != cong.phong_lo: cong._khoa("mã phòng dọn không khớp")
+        da_roi = False
         for lan in range(7):
             x = cong.kiem("dọn", (2, 3, 4), None)
             if x["man"] == 4:
@@ -416,6 +524,7 @@ def don(ph, cong, log, ma_phong=None, mo_bang=False):
             if x["man"] == 2 and x["hop"] == 0:
                 cong.anh_sanh()
                 cong.kiem("xác nhận sảnh sạch", (2,))
+                cong.phong_mo = None
                 log("ĐÃ VỀ SẢNH (bộ nhớ: sảnh, không hộp thoại)")
                 return True
             if lan == 6: return False
@@ -423,9 +532,14 @@ def don(ph, cong, log, ma_phong=None, mo_bang=False):
                 ph.t.bam(*cp.HUY_TAO)
                 cong.bang_tao = False
                 time.sleep(.8)
-            elif x["man"] == 3 and x["hop"] == 0:
+            elif x["man"] == 3:
                 cong.phong(x, roi=True)
-                ph.t.bam(*cp.VE)
+                cong.don_map(x)
+                if not da_roi:
+                    ph.t.bam(*cp.VE)
+                    da_roi = True
+                elif cong.anh_map():
+                    cong.con_bang()
                 time.sleep(1.5)
             else:
                 cong._khoa("bảng lạ lúc dọn")

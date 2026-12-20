@@ -13,7 +13,7 @@ Các bước (cha = tiến trình này):
     Nhốt ≥2, có người lạ, thiếu bản ghi hoặc sai dấu -> dừng. Trận đầu lô KHÔNG SẠCH -> dừng lô (cả hai bản); trận sau không sạch -> bù đúng bản đó, tối đa danh_bu_toi_da cả lô; gục 2 trận liền -> dừng; con mã khác 0 -> dừng.
  6. Dọn (mọi đường thoát, kể cả SIGTERM ở bất kỳ bước nào): dừng con và CHỜ con, rồi rời ĐÚNG phòng của lô (đang trận thì chờ hết trận), XÁC NHẬN bằng bộ nhớ
     là ở sảnh + không hộp thoại. Không xác nhận được -> mã 9. Cổng khoá (đổi nick / kênh / người cầm game) -> không bấm gì, mã 7.
-Mã thoát: 0 đủ trận sạch · 1 máy chưa sạch · 2 lỗi chuẩn bị · 3 dừng giữa lô · 7 cần người · 8 mất phòng · 9 dọn không xác nhận · 10 bận · 143 SIGTERM.
+Mã thoát: 0 đủ trận sạch · 1 máy chưa sạch · 2 lỗi chuẩn bị · 3 dừng giữa lô · 7 cần người · 8 mất phòng · 9 dọn không xác nhận · 10 bận · 11 phòng có thể đang mở không khoá · 143 SIGTERM.
 """
 import argparse, json, os, signal, subprocess, sys, threading, time
 D = os.path.dirname(os.path.abspath(__file__)); BA = os.path.abspath(os.path.join(D, "..")); KHO = os.path.abspath(os.path.join(BA, "..")); BG = os.path.join(BA, "do_dac", "ban_ghi")
@@ -191,6 +191,10 @@ class Lo:
         if don not in ("ok", "chua_dung"):
             ma = dieu_phong.MA_CAN_NGUOI if don == "can_nguoi" else dieu_phong.MA_DON_HONG
         elif self.dung: ma = 143
+        if cong.phong_mo:
+            cong.bao_phong_mo()
+            lo["phong_co_the_mo"] = cong.phong_mo
+            ma = dieu_phong.MA_PHONG_MO
         lo.update(xong=time.strftime("%Y-%m-%d %H:%M:%S"), don=don, ma_ra=ma, ma_phong=cong.phong_lo)
         self.luu(lo)
         s = [t for t in lo["tran"] if t["sach"]]
