@@ -1,0 +1,20 @@
+Bạn vẫn là PHIÊN CODEX SỬA hạ tầng / công cụ đo. Bản vòng 2 của bạn đã commit 6fb7c61 (bộ thử giả đạt). Người điều phối đã CHẠY THẬT chế độ lấy mẫu 1 lần lúc 05:17 và có số thật. Việc lần này: SỬA VÒNG 2b, nhỏ, ~15 phút. Viết tiếng Việt có dấu, câu ngắn. Đường dẫn tính từ ~/BomberTool/Bot_auto.
+
+KẾT QUẢ CHẠY THẬT (log do_dac/ban_ghi/lay_mau_cap_1.log; ảnh ở do_dac/ban_ghi/mau_cap/20261221_051716/, bạn được ĐỌC các PNG này)
+- Dựng phòng khoá R371 xong, ô 75: thêm máy, hạ 2 lần, rồi tool dừng: "PHÒNG HỎNG: ô 75: chưa xác minh được lần hạ cấp thứ 2", dọn về sảnh đúng, mã 1. Ô 181 chưa kịp làm.
+- Ảnh toàn cửa sổ chụp sau 0,1 s CÓ chữ vàng rõ: sau lần hạ 1 hiện "Dễ", sau lần hạ 2 hiện "Rất dễ" (người điều phối đã tự xem). Lúc vừa thêm máy không có chữ (đúng: máy mới là Thường).
+- Ba biểu tượng 20×20 của ô 75 (đúng thứ tự Thường, Dễ, Rất dễ). Điểm giống nhau (TM_CCOEFF_NORMED): Thường–Dễ 0,7699; Thường–Rất dễ 0,8099; **Dễ–Rất dễ 0,9150**. Tức ngưỡng "khác cấp < 0,90" của chuỗi bằng chứng chặn OAN đúng ca hạ thật.
+- Nhìn bằng mắt: Thường = nắp XANH DƯƠNG + hình sao; Dễ = nắp CAM / VÀNG + bình tròn hồng nhạt; Rất dễ = nắp XÁM / TRẮNG + cùng bình tròn hồng nhạt. Dễ và Rất dễ chỉ khác MÀU NẮP (dải ngang phía trên biểu tượng).
+
+VIỆC PHẢI SỬA
+1. Chuỗi bằng chứng (`dieu_phong._theo_cap_may`): ngưỡng "khác cấp" lấy từ nao_pro/nguong_cap_may.json, đặt theo số thật để lần hạ Dễ → Rất dễ (0,9150) qua được nhưng ảnh lặp lại cùng cấp (≥ 0,97) vẫn bị coi là "chưa đổi". Vì khoảng hở hẹp, chuỗi này KHÔNG còn là bằng chứng chính.
+2. Bằng chứng chính khi xác minh Rất dễ (`kiem_anh`, lúc dựng và trước mỗi F5): thêm phép kiểm MÀU NẮP bền với lệch ±1 px, thiết kế từ 3 ảnh thật ở trên: Rất dễ = nắp xám / trắng (không màu), Dễ = cam, Thường = xanh dương. Một ô chỉ được coi là Rất dễ khi CẢ HAI đạt: (a) khớp mẫu `level_rat_de` như bản 6fb7c61 (chỉnh ngưỡng / biên theo số thật: mẫu Rất dễ so với ảnh Dễ là 0,9150), (b) màu nắp thuộc nhóm xám. Ngưỡng màu để trong JSON. Thiếu mẫu vẫn chặn + dọn như cũ.
+3. Chế độ lấy mẫu phải chạy TRỌN cả hai ô với số thật trên (không còn dừng ở lần hạ 2), in thêm cho từng ô × mốc: số đo màu nắp, và nhóm màu suy ra; cuối cùng in bảng 6×6 như cũ.
+4. Thử giả (thêm vào kiem_ha_tang.py), DÙNG 3 ẢNH THẬT ở thư mục trên làm dữ liệu (đọc PNG; nếu thư mục không có thì ca đó báo BỎ QUA chứ không sai): ảnh Rất dễ thật → qua; ảnh Dễ thật → CHẶN; ảnh Thường thật → CHẶN; ảnh Dễ thật lệch ±1 px theo x và theo y → CHẶN; ảnh Rất dễ thật lệch ±1 px → nêu rõ qua hay chặn (chặn oan chấp nhận được, ghi vào báo cáo); ca "nuốt lần hạ thứ hai" của phiên soi → CHẶN.
+
+LUẬT (như vòng 2)
+- Được sửa ĐÚNG: nao_pro/dieu_phong.py, nao_pro/nguong_cap_may.json, nao_pro/kiem_ha_tang.py, do_dac/do_dinh_luot.py (chỉ nếu cần cho việc 3), tai_lieu/ban_giao/hlm36.md (chỉ mục 14). KHÔNG sửa file não, cham/, san_boss/, do_dac/ghi.py, doc_game.py, phim.py, thư viện dựng phòng dùng chung, CLAUDE.md, CHOT.md. Không commit. Không tạo .bak. KHÔNG tự chép file vào nao_pro/mau/ (người điều phối chép sau khi chạy lấy mẫu trọn hai ô).
+- KHÔNG chạy gì đụng game, không gửi phím / chuột, không mở socket /tmp/sacnuoc_*.
+- Lệnh nặng qua do_dac/nang.sh, từng cái một. Script tạm ở thư mục con mới dưới /private/tmp, chạy python -I. Sửa bằng apply_patch.
+- Xong chạy và ghi số: `do_dac/nang.sh PY do_dac/do_dinh_luot.py --tu-thu`, `PY -I -B nao_pro/kiem_ha_tang.py`, `do_dac/nang.sh PY nao_pro/kiem_pro.py --ban-tay` (91/91). PY = ~/SacNuocAutoClick/.venv/bin/python.
+- BÁO CÁO: GHI NỐI vào cuối tai_lieu/phan_tich/20261221_sua_cong_cu_do_2.md một mục "Vòng 2b" (tối đa ~15 dòng, đặt TRƯỚC dòng <!-- DU -->): phép kiểm màu đo gì, số của 3 ảnh thật, ngưỡng chọn, kết quả các ca lệch ±1 px.

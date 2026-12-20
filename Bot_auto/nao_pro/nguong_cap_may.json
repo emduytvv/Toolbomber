@@ -1,4 +1,8 @@
 {
-  "nguong_rat_de": 0.93,
-  "bien": 0.05
+  "khac_cap": 0.95,
+  "nguong_rat_de": 0.96,
+  "bien": 0.04,
+  "chenh_xam_toi_da": 25,
+  "sang_toi_thieu": 90,
+  "chenh_do_lam_toi_thieu": 50
 }

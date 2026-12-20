@@ -25,4 +25,16 @@ Chỉ thử giả. Chưa chạy game, chưa tạo hoặc duyệt mẫu thật. K
 ## Kiểm ngoại tuyến
 - `--tu-thu` đạt 3.824/3.824. `--kho` đủ 41 + 19 + 44 lượt. `nao_pro/kiem_ha_tang.py` đạt 79/79, gồm ca lệch 1 px, đủ và thiếu mẫu, lấy mẫu, thứ tự nhả khoá, R344 và R156.
 - `nao_pro/kiem_pro.py --ban-tay` đạt 91/91. Thử thêm 240 ca chặn lối giả ở hai hướng và hai tốc độ. 132 ca thoát, 108 ca trả quyền, không kẹt phím.
+
+## Vòng 2b
+- `nao_pro/dieu_phong.py` đọc ngưỡng từ `nao_pro/nguong_cap_may.json`. `_theo_cap_may` yêu cầu điểm với từng mốc trước < 0,95. Dễ → Rất dễ ở R371 đạt 0,9150. Ảnh lặp ≥ 0,97 vẫn bị chặn.
+- `_mau_nap` lấy 33 điểm ở x=4–14, y=5–7, tính từ 0. Ba số dưới là trung bình của max(RGB)−min(RGB), đỏ−lam và max(RGB).
+- Ô 75 Thường có nắp xanh dương, đo được 101,00 / −100,85 / 231,03.
+- Dễ có nắp cam, đo được 105,55 / 103,82 / 228,82.
+- Rất dễ có nắp xám, đo được 4,64 / −4,48 / 161,67.
+- Độ sáng phải ≥ 90. Xám cần chênh ≤ 25. Cam cần đỏ−lam ≥ 50, xanh dương ≤ −50.
+- Khi dựng để đánh và trước mỗi F5, `kiem_anh` đòi nắp xám và điểm Rất dễ ≥ 0,96, hơn cả hai mẫu kia ≥ 0,04. `_khop_cap` so phần trùng khi dịch tối đa 1 px mỗi trục. Thiếu mẫu vẫn chặn và dọn.
+- `nao_pro/kiem_ha_tang.py` thử ảnh gốc và 8 hướng lệch 1 px. Rất dễ qua 9/9, Dễ và Thường mỗi cấp bị chặn 9/9. Nuốt lần hạ thứ hai cũng bị chặn.
+- Lấy mẫu giả đủ 2 ô, in 6 dòng màu và bảng 6×6, không F5, có dọn. Ô 181 dùng lại ảnh ô 75. Chưa kiểm ô 181 thật, chưa chép mẫu duyệt.
+- Thử ngoại tuyến đạt 3.824/3.824 với `--tu-thu`, 83/83 với `kiem_ha_tang.py` và 91/91 với `--ban-tay`.
 <!-- DU -->

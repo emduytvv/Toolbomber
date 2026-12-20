@@ -467,16 +467,45 @@ def _giong(m, n):
     return float(cv2.matchTemplate(m, n, cv2.TM_CCOEFF_NORMED)[0, 0])
 
 
+def _khop_cap(m, n):
+    """So phần ảnh trùng nhau ở độ lệch tối đa 1 px. Giữ nguyên 20×20 khi không lệch."""
+    def cat(a, x, y):
+        return a[max(0, y):min(20, 20+y), max(0, x):min(20, 20+x)]
+    return max(_giong(cat(m, x, y), cat(n, -x, -y))
+               for y in (-1, 0, 1) for x in (-1, 0, 1))
+
+
+def _nguong_cap():
+    try:
+        ts = json.loads(NGUONG_CAP.read_text(encoding="utf-8"))
+        for k in ("nguong_rat_de", "bien", "khac_cap", "chenh_xam_toi_da", "sang_toi_thieu", "chenh_do_lam_toi_thieu"):
+            gioi_han = 1 if k in ("nguong_rat_de", "bien", "khac_cap") else 255
+            if type(ts[k]) not in (float, int) or not 0 < ts[k] <= gioi_han:
+                raise ValueError(f"{k} phải thuộc (0, {gioi_han}]")
+        if ts["khac_cap"] > .97 or ts["chenh_xam_toi_da"] >= ts["chenh_do_lam_toi_thieu"]:
+            raise ValueError("ngưỡng khác cấp hoặc nhóm màu chồng nhau")
+        return ts
+    except (OSError, ValueError, KeyError, TypeError) as e:
+        raise Hong(f"không đọc được {NGUONG_CAP}: {e}") from e
+
+
+def _mau_nap(m, ts):
+    """BGR 20×20. Hàng 5–7 vẫn trong nắp khi ảnh xê dịch một pixel."""
+    nap = m[5:8, 4:15].astype(float)
+    sang = nap.max(axis=2)
+    chenh = (sang - nap.min(axis=2)).mean()
+    do_lam = (nap[:, :, 2] - nap[:, :, 0]).mean()
+    nhom = "không rõ"
+    if sang.mean() >= ts["sang_toi_thieu"]:
+        if chenh <= ts["chenh_xam_toi_da"]: nhom = "xám"
+        elif do_lam >= ts["chenh_do_lam_toi_thieu"]: nhom = "cam"
+        elif do_lam <= -ts["chenh_do_lam_toi_thieu"]: nhom = "xanh dương"
+    return nhom, f"nắp {nhom}, chênh {chenh:.2f}, đỏ−lam {do_lam:.2f}, sáng {sang.mean():.2f}"
+
+
 def _doc_mau_cap():
     """Đọc lại cả ba mẫu đã duyệt kể cả khi thử lại F5. Hong vẫn cho dọn có kiểm."""
     import cv2
-    try:
-        ts = json.loads(NGUONG_CAP.read_text(encoding="utf-8"))
-        nguong, bien = ts["nguong_rat_de"], ts["bien"]
-        if not all(type(v) in (float, int) and 0 < v <= 1 for v in (nguong, bien)):
-            raise ValueError("ngưỡng và biên phải thuộc (0, 1]")
-    except (OSError, ValueError, KeyError, TypeError) as e:
-        raise Hong(f"không đọc được {NGUONG_CAP}: {e}") from e
     mau = []
     for cap in CAC_CAP:
         f = MAU_DUYET / f"level_{cap}.png"
@@ -484,7 +513,7 @@ def _doc_mau_cap():
         if m is None or m.shape != (20, 20, 3) or m.std(axis=(0, 1)).max() <= 10:
             raise Hong(f"thiếu hoặc sai mẫu {f}. Chạy do_dac/do_dinh_luot.py <PID> --lay-mau-cap rồi duyệt và chép đủ 3 mẫu")
         mau.append(m)
-    return mau, nguong, bien
+    return mau
 
 
 def _luu_cap(thu_muc, x, moc, loai, a):
@@ -513,6 +542,7 @@ def _theo_cap_may(ph, cong):
     bam_den, bam = t.bam_den, t.bam
     cap = cong.cap_may = {}
     xs = dp.SLOT_X[:cong.so_may]
+    ts = _nguong_cap()
     if cong.lay_mau_cap:
         thu_muc = MAU_CHUP / time.strftime("%Y%m%d_%H%M%S")
         try: thu_muc.mkdir(parents=True, exist_ok=False)
@@ -540,7 +570,10 @@ def _theo_cap_may(ph, cong):
                 or not _giong(m, n) >= .97):
             raise Hong(f"ô {x}: không đọc được biểu tượng cấp máy ổn định")
         cong.co()
-        if cong.lay_mau_cap: _luu_cap(thu_muc, x, len(cap[x][1]) if x in cap else 0, "bieu_tuong", n)
+        if cong.lay_mau_cap:
+            moc = len(cap[x][1]) if x in cap else 0
+            _luu_cap(thu_muc, x, moc, "bieu_tuong", n)
+            cong.log(f"ô {x} mốc {moc} ({CAC_CAP[moc]} dự kiến): {_mau_nap(n, ts)[1]}")
         return n
 
     def them(xy, *args, **kw):
@@ -568,7 +601,7 @@ def _theo_cap_may(ph, cong):
         if cong.lay_mau_cap: chup_sau_bam(x, y, o, len(anh))
         else: bam(x, y, *args, **kw)
         moi = doc(o)
-        if not all(_giong(cu, moi) < .90 for cu in anh):
+        if not all(_giong(cu, moi) < ts["khac_cap"] for cu in anh):
             raise Hong(f"ô {o}: chưa xác minh được lần hạ cấp thứ {len(anh)}")
         anh.append(moi)
 
@@ -613,21 +646,24 @@ def kiem_anh(ph, cong):
             return False, "thiếu phòng hoặc ô máy để xác minh Rất dễ"
         cap_may = getattr(cong, "cap_may", {})
         if not cap_may: return False, "thiếu bằng chứng hạ cấp máy"
-        if not cong.lay_mau_cap: mau, nguong, bien = _doc_mau_cap()
+        if not cong.lay_mau_cap:
+            ts, mau = _nguong_cap(), _doc_mau_cap()
+            nguong, bien = ts["nguong_rat_de"], ts["bien"]
         for x in xs:
             ma, anh = cap_may.get(x, (None, []))
             if ma != cong.phong_lo or len(anh) != 3:
                 return False, f"ô {x}: thiếu bằng chứng hạ từ Thường xuống Rất dễ"
             m = _bieu_tuong(a, x)
-            if (m is None or not _giong(anh[-1], m) >= .97
+            if (m is None or not _khop_cap(anh[-1], m) >= .97
                     or not dp.diem_ck(a, x) < (dp.NGUONG_CK if t.lon else ph.d.CK)
                     or not dp.diem_level(a, x) < dp.NGUONG_SK):
                 return False, f"ô {x}: ảnh không xác minh được cấp Rất dễ"
             if not cong.lay_mau_cap:
-                thuong, de, rat_de = (_giong(m, n) for n in mau)
-                if not (rat_de >= nguong and rat_de - max(thuong, de) >= bien):
+                thuong, de, rat_de = (_khop_cap(m, n) for n in mau)
+                nhom, so = _mau_nap(m, ts)
+                if not (nhom == "xám" and rat_de >= nguong and rat_de - max(thuong, de) >= bien):
                     return False, (f"ô {x}: Thường {thuong:.4f}, Dễ {de:.4f}, Rất dễ {rat_de:.4f}, "
-                                   f"cần Rất dễ ≥ {nguong} và hơn cả hai cấp ≥ {bien}")
+                                   f"{so}. Cần nắp xám, Rất dễ ≥ {nguong} và hơn cả hai cấp ≥ {bien}")
     dung_map = ph.d.trong_phong_map if t.lon else ph.d.phong_dung
     if not dung_map(a):
         anh = t.luu("xac_minh_map")

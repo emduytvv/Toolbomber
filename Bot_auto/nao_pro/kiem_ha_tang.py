@@ -27,6 +27,7 @@ import phong_khoa as h
 from ghi import TRUONG
 
 PID = -123456
+ANH_R371 = D.parent / "do_dac" / "ban_ghi" / "mau_cap" / "20261221_051716"
 DOC_GOC = a.doc_sanh
 CP = NS(TAO_PHONG=(285,113), XN_TAO=(340,510), HUY_TAO=(457,510), VE=(116,615),
         CHON_BAN_DO=(706,484), XN_BAN_DO=(340,548), HUY_BAN_DO=(457,547),
@@ -241,8 +242,10 @@ class Thu(unittest.TestCase):
         dp.NGUONG_SK = .93
         cap = {}
         dp.co_may = lambda a,x: x in cap
-        # Ba hoa văn độc lập, chỉ để kiểm bằng chứng chuyển cấp trong RAM.
-        mau = np.random.default_rng(61).integers(0, 256, (3,20,20,3), dtype=np.uint8)
+        mau = getattr(self, "anh_cap", None)
+        if mau is None:
+            mau = np.random.default_rng(61).integers(0, 256, (3,20,20,3), dtype=np.uint8)
+            mau[:,5:8,4:15] = np.array([(220,120,50), (50,150,220), (160,160,160)])[:,None,None,:]
         thu_muc = tempfile.TemporaryDirectory(dir="/private/tmp")
         self.addCleanup(thu_muc.cleanup)
         self.mau_gia = Path(thu_muc.name)
@@ -294,6 +297,83 @@ class Thu(unittest.TestCase):
             cong.phong_lo = None
         else: dung()
         return cap
+
+    def doc_cap_r371(self):
+        if not ANH_R371.is_dir(): self.skipTest("không có bộ ảnh R371")
+        self.anh_cap = []
+        for i, ten in enumerate(p.CAC_CAP):
+            f = ANH_R371 / f"o_075_{i}_level_{ten}_bieu_tuong.png"
+            m = cv2.imread(str(f))
+            self.assertIsNotNone(m, str(f))
+            self.assertEqual(m.shape, (20,20,3))
+            self.anh_cap.append(m)
+
+    def test_cap_r371_lay(self):
+        """R371, giả hai ô bằng ảnh ô 75, lưu đủ sáu cặp và in màu trước bảng 6×6"""
+        self.doc_cap_r371()
+        self.assertEqual(self.do_gia("lấy mẫu"), (0, ["canh","dựng","dọn","tắt"]))
+        self.assertEqual(len(list((self.mau_gia / "chup").glob("*/*.png"))), 12)
+        ds = [c.args[0] for c in self.cong.log.call_args_list]
+        i = next(i for i, s in enumerate(ds) if s.startswith("Điểm giống nhau"))
+        for x in (75,181):
+            for j, nhom in enumerate(("xanh dương", "cam", "xám")):
+                self.assertTrue(any(s.startswith(f"ô {x} mốc {j} ") and f"nắp {nhom}," in s for s in ds[:i]))
+        self.assertEqual([len(s.split()) for s in ds[i+1:i+8]], [6]+[7]*6)
+        self.assertEqual((self.gui,self.phim), ([CP.VE],[]))
+
+    def test_cap_r371_dich(self):
+        """R371, đúng tâm và lệch một pixel theo tám hướng chỉ Rất dễ được qua"""
+        self.doc_cap_r371()
+        self.do_cap()
+        ts = p._nguong_cap()
+        a = self.ph.t.chup()
+        self.ph.t.chup = lambda: a
+        for i, nhom in enumerate(("xanh dương", "cam", "xám")):
+            # Khi thử cấp sai, cho ảnh mốc cuối cùng sai theo để kiểm riêng lớp mẫu + màu.
+            self.cong.cap_may[181][1][-1] = self.anh_cap[i]
+            for dy in (-1,0,1):
+                for dx in (-1,0,1):
+                    m = cv2.copyMakeBorder(self.anh_cap[i],1,1,1,1,cv2.BORDER_REPLICATE)
+                    m = m[1-dy:21-dy, 1-dx:21-dx]
+                    a[328:348,199:219] = m
+                    self.assertEqual(p._mau_nap(m, ts)[0], nhom, (i,dx,dy))
+                    ok, ly, _ = p.xac_minh(self.ph, self.cong, "R123")
+                    self.assertEqual(ok, i == 2, (i,dx,dy,ly))
+                    if not ok: self.assertIn(f"nắp {nhom}", ly)
+        phim = p.gac_phim(PhimGia(self.phim), self.cong)
+        phim.bam(96)
+        a[328:348,199:219] = self.anh_cap[1]
+        self.cong.cap_may[181][1][-1] = self.anh_cap[1]
+        with self.assertRaisesRegex(p.CanNguoi, "nắp cam"): phim.bam(96)
+        self.assertEqual(self.phim, [(96,True),(96,False)])
+
+    def test_cap_r371_nuot(self):
+        """R371, nuốt lần hạ hai, ảnh giữa lệch 1 px vẫn chặn trước F5"""
+        self.doc_cap_r371()
+        self.do_cap(lech=True)
+        ok, ly = p.kiem_anh(self.ph, self.cong)
+        self.assertFalse(ok)
+        self.assertIn("nắp cam", ly)
+        with self.assertRaises(p.CanNguoi): p.gac_phim(PhimGia(self.phim), self.cong).bam(96)
+        self.assertEqual(self.phim, [])
+
+    def test_cap_cam_khop_mau(self):
+        """Ảnh trùng mẫu Rất dễ nhưng nắp cam thì riêng kiểm màu phải chặn"""
+        self.do_cap()
+        m = self.cong.cap_may[181][1][-1].copy()
+        m[5:8,4:15] = (50,150,220)
+        self.cong.cap_may[181][1][-1] = m
+        a = self.ph.t.chup()
+        a[328:348,199:219] = m
+        self.ph.t.chup = lambda: a
+        f = self.mau_gia / "level_rat_de.png"
+        self.assertTrue(cv2.imwrite(str(f), m))
+        self.cong.cap_may[75][1][-1] = m
+        a[328:348,93:113] = m
+        ok, ly = p.kiem_anh(self.ph, self.cong)
+        self.assertFalse(ok)
+        self.assertIn("Rất dễ 1.0000", ly)
+        self.assertIn("nắp cam", ly)
 
     def test_do_lech_mot_px(self):
         """Ô 181 nuốt lần hạ hai, ảnh Dễ mốc giữa lệch 1 px vẫn phải chặn"""
@@ -1050,7 +1130,8 @@ class Thu(unittest.TestCase):
 class KetQua(unittest.TestResult):
     def stopTest(self,test):
         loi = any(t is test for t,_ in self.errors+self.failures)
-        print("KHÔNG" if loi else "ĐẠT",test.shortDescription(),flush=True)
+        bo = next((ly for t,ly in self.skipped if t is test), None)
+        print(f"BỎ QUA ({bo})" if bo else "KHÔNG" if loi else "ĐẠT",test.shortDescription(),flush=True)
         super().stopTest(test)
 
 
@@ -1058,5 +1139,6 @@ if __name__=="__main__":
     kq = KetQua()
     unittest.defaultTestLoader.loadTestsFromTestCase(Thu).run(kq)
     for _,ly in kq.errors+kq.failures: print(ly)
-    print(f"{kq.testsRun-len(kq.errors)-len(kq.failures)}/{kq.testsRun} ĐẠT")
+    da_thu = kq.testsRun - len(kq.skipped)
+    print(f"{da_thu-len(kq.errors)-len(kq.failures)}/{da_thu} ĐẠT" + (f", {len(kq.skipped)} BỎ QUA" if kq.skipped else ""))
     sys.exit(not kq.wasSuccessful())
