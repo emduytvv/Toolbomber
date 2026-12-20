@@ -247,3 +247,25 @@ Mã và lệnh thử từng chốt: [../../cham/README.md](../../cham/README.md)
 An toàn mới trong `vong_pro.py` (cũng dùng khi gọi thẳng): đọc bộ nhớ đúng nick + đúng kênh (`free6`, json 0x7bca38) TRƯỚC cú bấm đầu, sai thì mã 5 không bấm gì; `phong_khoa`
 kiểm lại trước nút TẠO PHÒNG; dựng / khoá hỏng thì rời phòng về sảnh; `finally` rời phòng / đóng bảng (trừ khi đang trong trận hoặc người dùng cầm game; `--o-lai` để ở lại phòng);
 trận đầu mạng không sạch (`cham/sach_mang.py`) thì dừng (mã 6, `--ke-ban` để bỏ qua); khoá `/tmp/sacnuoc_dang_danh`. Thêm file vào `nao_pro/` làm dấu bản `BAN` của cây làm việc đổi.
+
+## 14. Đo nửa ô gói A (21/12/2026; công cụ ĐO, não không đổi; CHƯA chạy thật lần nào)
+Đề bài: [../thiet_ke/de_bai_buoc2_goi_a.md](../thiet_ke/de_bai_buoc2_goi_a.md). Code: `do_dac/do_dinh_luot.py` (kiểu mới `hang cot nemn nemd dk dkl datl noi`, nghĩa từng kiểu ở đầu file), kế hoạch 3 đợt
+`do_dac/ke_hoach_do_nua_o.json` (sửa được, không cần sửa code), đọc kết quả `do_dac/doc_do_luot.py`. Từ `Bot_auto/`, `PY` = `~/SacNuocAutoClick/.venv/bin/python`:
+- Thử không bấm: `PY do_dac/do_dinh_luot.py --kho [--dot N]` (in kế hoạch, điều kiện, phím + giờ; không nối game, không nạp não). Tự thử: `PY do_dac/do_dinh_luot.py --tu-thu` (game giả + 3 bản ghi `_luot` 19/12; phải ra `SAI 0`).
+- Chạy thật (HLM36 ở sảnh Tự do – Kênh 6, đi qua `vong_pro.choi_that` → cổng an toàn như đánh lô; phòng khoá, 2 máy Rất dễ; trước đó `PY nao_pro/truoc_tran.py`):
+  - Đợt 1 (N1, N2, N3, bom thường): `python3 do_dac/chay_roi.py do_dac/ban_ghi/do_nua_o_1.log PY -u do_dac/do_dinh_luot.py <PID> 2 2 --dot 1`
+  - Đợt 2 (N6 Phi tiêu): `... do_nua_o_2.log PY -u do_dac/do_dinh_luot.py <PID> 5 2 --dot 2` · Đợt 3 (N7 + N8): `... do_nua_o_3.log PY -u do_dac/do_dinh_luot.py <PID> 4 2 --dot 3`
+  - Chạy tiếp phần dở: thêm `--da "do_dac/ban_ghi/20261221_*_luot.jsonl.gz"` (bỏ các lượt đã xong trong những bản ghi đó; hết món thì thứ tự làm khác thứ tự kế hoạch nên đừng dùng `--tu K`); lặp cả đợt: `--lap L`.
+    Dừng êm: SIGTERM. Kế hoạch tay như cũ: `<PID> 1 2 "nemn:12,hang:8"`.
+- Đọc: `PY do_dac/doc_do_luot.py do_dac/ban_ghi/<giờ>_luot.jsonl.gz ... [--chi-tiet]` → mỗi phép 1 bảng theo mức + 1 dòng KẾT LUẬN.
+- **Mỗi trận chỉ mang 3 Phi tiêu, 3 Bóng điều khiển, 3 Đinh, 2 Khiên tự động**, và 2 món đầu phải nằm ở ô 1–8 (công cụ bấm phím số, không mở bảng V). Nên: N6 = 3 cú ném / trận (14 mức = 5 trận; mỗi mức 3 lượt = 14 trận);
+  N7 = 3 quả / trận (30 lần `dk` = 10 trận); `hang cot noi dat datl` không tốn món (ước 8–15 lượt / trận loại chờ bom 3 s, ~20 lượt / trận loại `dat`: trận 155115 làm 22). Hết món thì lượt cần món tự lùi, lượt khác làm trước.
+- Lượt ĐỐI CHỨNG (đứng trong tia, công thức báo chắc dính: `hang:0`, `cot:10`, `nemn:0`, `nemd:0`, `nemd:10`, và kiểu cũ `bang:D`, `dai:D`) tốn 1 Khiên tự động mỗi lượt; hết 2 khiên là công cụ nghỉ tới hết trận. Đã để cuối mỗi đợt.
+- **Chỗ kiểu cũ không đúng tên phép đo:** `bang` (bom dưới chân) và `dai` đều có tia ở CẢ HAI ô mình vắt nên chắc dính; "tia ngang chỉ ở hàng mình" (N2) và "tia dọc chỉ ở một cột" (N1) đo bằng `hang` / `cot` (bom cách 3 ô, tự nổ).
+- Chốt chặn: chỉ mở lượt khi còn Khiên tự động, đủ ô trống, không bom / tia / máy trong vùng, não không gấp; giữa lượt có gì lạ thì bỏ, nhả phím, trả quyền (`do_luot_bo`); lượt kiểu mới quá 9 s thì bỏ; ném 1 s chưa nổ = ghi hụt rồi trả quyền;
+  Bóng điều khiển còn nằm lại (bỏ dở / rơi sai ô) thì công cụ tự Space cho nổ khi mình đã cách hàng và cột của nó ≥ 60 px (`do_luot_don_dk`). Không bao giờ bấm khiên tay, Kim, Lò xo.
+  Một lượt hỏng 2 lần SAU khi đã bấm món, hoặc 4 lần vì chính cách làm (không quay được mặt, không tới được chỗ…), thì bị bỏ qua trong trận đó (`do_luot_bo_qua`); quả đích bị đá lăn đi thì bỏ lượt (`bom_bi_day`).
+- **Công cụ KHÔNG đo được:** N1 phần "hai cột kề CÙNG nổ bằng 2 tia dọc" (chỉ có đối chứng `dai:20`); N4 (chạy trên ranh), N5 (giữ chỗ lệch); Phi tiêu ném vào bom MÁY, bom đang lăn, cự ly khác 3 ô (có tham số thứ ba `nemn:D:GIU:K`, chưa đưa vào kế hoạch);
+  phản ứng của địch; mọi mốc giờ chỉ chính xác tới 1 nhịp mẫu (8–17 ms): xem số THẬT trong kết quả (`giu_that`, `hien_truoc`, `lech`), đừng xem số nhắm. Đường bay Phi tiêu (0x7bd448) có thể không bắt được → "trúng" tính theo tuổi quả đích lúc nổ < 2,85 s.
+  Quay mặt trước khi ném dựa vào trường `huong`: nếu thấy nhiều `khong_quay_mat` trong log thì trường đó không đổi khi nhích 1 khung, phải sửa cách quay. Game giả của `--tu-thu` chỉ lọc lỗi phím / chọn ô, KHÔNG phải số đo.
+- So kiểu cũ với bản trước (`git show HEAD:Bot_auto/do_dac/do_dinh_luot.py`): chạy cả hai lớp `DoLuot` trong cùng game giả (`chay_gia(ke, lop=...)`), 3 kế hoạch kiểu cũ × 7 tình huống: 21 / 21 cặp chuỗi phím + sự kiện giống hệt.

@@ -1,0 +1,47 @@
+{
+  "ghi_chu": "KẾ HOẠCH ĐO NỬA Ô (gói A bước 2, 21/12/2026) cho do_dac/do_dinh_luot.py --dot N. Mỗi lượt = [tên phép đo, 'kiểu:số[:số]'] (nghĩa từng kiểu: đầu do_dinh_luot.py). Thứ tự = thứ tự làm; lượt cần món đã hết trong trận thì tự lùi sau. Mỗi trận chỉ mang 3 Phi tiêu, 3 Bóng điều khiển, 3 Đinh, 2 Khiên tự động: lượt ĐỐI CHỨNG (chắc dính, tốn 1 Khiên tự động) để CUỐI đợt. Sửa file này được, không cần sửa code.",
+  "dot": {
+    "1": {
+      "ten": "N1 + N2 + N3 bằng bom thường (không tốn món)",
+      "tran": 2, "may": 2,
+      "ghi_chu": "hang / cot = tia chỉ ở hàng / cột mình (N2, N1 'một cột' đúng nghĩa). dat = bom rơi ô nào lúc ĐỨNG YÊN, datl = lúc ĐANG ĐI. Cuối đợt: đối chứng bằng kiểu cũ (bang, dai: công thức báo chắc dính).",
+      "luot": [
+        ["N2", "hang:8"], ["N2", "hang:10"], ["N2", "hang:13"], ["N2", "hang:7"],
+        ["N1", "cot:20"], ["N1", "cot:17"], ["N1", "cot:15"], ["N1", "cot:24"],
+        ["N3", "dat:13:12"], ["N3", "dat:13:14"], ["N3", "dat:13:15"], ["N3", "dat:13:16"], ["N3", "dat:13:17"], ["N3", "dat:13:19"],
+        ["N3", "dat:16:12"], ["N3", "dat:16:14"], ["N3", "dat:16:15"], ["N3", "dat:16:16"], ["N3", "dat:16:17"], ["N3", "dat:16:19"],
+        ["N3", "dat:19:12"], ["N3", "dat:19:14"], ["N3", "dat:19:15"], ["N3", "dat:19:16"], ["N3", "dat:19:17"], ["N3", "dat:19:19"],
+        ["N3", "datl:13.5:8"], ["N3", "datl:13.5:11"], ["N3", "datl:13.5:14"], ["N3", "datl:15:8"], ["N3", "datl:15:11"], ["N3", "datl:15:14"], ["N3", "datl:12:11"],
+        ["N2", "hang:8"], ["N2", "hang:10"], ["N2", "hang:13"], ["N2", "hang:7"],
+        ["N1", "cot:20"], ["N1", "cot:17"], ["N1", "cot:15"], ["N1", "cot:24"],
+        ["N2", "hang:0"], ["N1", "cot:10"], ["N2", "bang:8"], ["N1", "dai:20"]
+      ]
+    },
+    "2": {
+      "ten": "N6 Phi tiêu từ tư thế lệch, không rẽ (3 Phi tiêu mỗi trận)",
+      "tran": 5, "may": 2,
+      "ghi_chu": "14 cú ném = 5 trận nếu trận nào cũng ném đủ 3. Hết Phi tiêu thì làm tiếp hang / cot (cùng tư thế, bom tự nổ) để lấy thêm mẫu dính / không dính. 3 lượt cuối là ĐỐI CHỨNG (đứng trong tia: chắc dính).",
+      "luot": [
+        ["N6", "nemn:12"], ["N6", "nemd:17"], ["N6", "nemn:8"], ["N6", "nemd:19"], ["N6", "nemn:15"], ["N6", "nemd:15"], ["N6", "nemn:17"], ["N6", "nemn:19"],
+        ["N6", "nemn:12:0.05"], ["N6", "nemn:12:0.10"], ["N6", "nemn:12:0.15"],
+        ["N2", "hang:12"], ["N1", "cot:17"], ["N2", "hang:15"], ["N1", "cot:19"], ["N2", "hang:17"], ["N2", "hang:19"], ["N2", "hang:8"], ["N1", "cot:15"],
+        ["N6", "nemn:0"], ["N6", "nemd:10"], ["N6", "nemd:0"]
+      ]
+    },
+    "3": {
+      "ten": "N7 Bóng điều khiển (3 quả mỗi trận) + N8 quả nối trễ (bom thường)",
+      "tran": 4, "may": 2,
+      "ghi_chu": "Mỗi trận: 3 lượt Bóng điều khiển rồi các lượt noi. N7 cần 30 lần dk để có phân bố = 10 trận; N8 cần ~10 lượt mỗi mốc. Chạy thêm thì dùng --lap.",
+      "luot": [
+        ["N7", "dk"], ["N7", "dkl:13.5:8"], ["N7", "dk"],
+        ["N8", "noi:0.30"], ["N8", "noi:0.25"], ["N8", "noi:0.20"], ["N8", "noi:0.15"], ["N8", "noi:0.30"], ["N8", "noi:0.25"], ["N8", "noi:0.20"], ["N8", "noi:0.15"],
+        ["N7", "dk"], ["N7", "dk"], ["N7", "dkl:13.5:11"],
+        ["N8", "noi:0.30"], ["N8", "noi:0.25"], ["N8", "noi:0.20"], ["N8", "noi:0.15"], ["N8", "noi:0.30"], ["N8", "noi:0.25"], ["N8", "noi:0.20"], ["N8", "noi:0.15"],
+        ["N7", "dk"], ["N7", "dkl:13.5:5"], ["N7", "dk"],
+        ["N8", "noi:0.30"], ["N8", "noi:0.25"], ["N8", "noi:0.20"], ["N8", "noi:0.15"], ["N8", "noi:0.30"], ["N8", "noi:0.25"], ["N8", "noi:0.20"], ["N8", "noi:0.15"],
+        ["N7", "dk"], ["N7", "dk"], ["N7", "dkl:15:8"],
+        ["N8", "noi:0.30"], ["N8", "noi:0.25"], ["N8", "noi:0.20"], ["N8", "noi:0.15"], ["N8", "noi:0.30"], ["N8", "noi:0.25"], ["N8", "noi:0.20"], ["N8", "noi:0.15"]
+      ]
+    }
+  }
+}
