@@ -1,0 +1,8 @@
+Phiên trước của bạn dừng giữa chừng vì hết usage (16:28), CHƯA viết báo cáo; các file đang sửa dở còn nguyên trong cây làm việc. Nối tiếp đúng đề bài (Bot_auto/tai_lieu/de_bai/codex_sua_buoc1.txt): trước hết xem `git diff -- Bot_auto/mon Bot_auto/nao_pro/vong_pro.py Bot_auto/nao_pro/thong_so_pro.json` để biết mình đã làm tới đâu, rồi làm tiếp theo thứ tự ưu tiên A1 → A4 → B → A5 → A6 → A7. Đừng làm lại từ đầu.
+
+THÊM MỚI
+- Công tắc phần B trong nao_pro/thong_so_pro.json (`o_them.bat`) để MẶC ĐỊNH `false`: phần ghi thêm chưa được soi và chưa thử trận thật; người điều phối sẽ bật khi đánh trận thử. Khi tắt thì vong_pro.py phải chạy y như trước (không đọc thêm ô nào).
+- Bot_auto/nao_pro/danh_lo.py vừa được người điều phối sửa 4 dòng (cờ --dao, khoá dau_ban): không phải việc của bạn, đừng đụng.
+- Đang có LÔ 9 đánh thật tới khoảng 16:52: lệnh qua do_dac/nang.sh sẽ đứng chờ, đúng thiết kế; trong lúc đó làm phần sửa code không cần chạy, lô xong thì chạy bộ kiểm. Không tự bỏ qua nang.sh.
+- Bản ghi mới để thử thêm: các trận trong Bot_auto/do_dac/ban_ghi/lo_lo8.json và lo_lo9.json (HLM36, mạng sạch).
+Báo cáo vẫn ghi vào Bot_auto/tai_lieu/phan_tich/20261220_buoc1_sua1.md, dòng cuối <!-- DU -->

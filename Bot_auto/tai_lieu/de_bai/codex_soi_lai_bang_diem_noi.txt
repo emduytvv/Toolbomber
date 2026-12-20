@@ -1,0 +1,8 @@
+Phiên trước của bạn dừng giữa chừng vì hết usage (16:28), CHƯA viết báo cáo. Nối tiếp đúng đề bài kiểm lại (Bot_auto/tai_lieu/de_bai/codex_soi_lai_bang_diem.txt): giữ nguyên câu A–D, luật CHỈ ĐỌC và file báo cáo Bot_auto/tai_lieu/phan_tich/20261220_soi_lai_ha_tang.md. Dùng lại những gì đã đọc, đừng làm lại từ đầu.
+
+THÊM MỚI
+- Người điều phối vừa sửa 4 dòng trong Bot_auto/nao_pro/danh_lo.py (xem `git diff -- Bot_auto/nao_pro/danh_lo.py`): cờ `--dao` (bản mới đánh trước) và khoá `dau_ban` (dấu bản thật của tiến trình con) trong từng trận của file lô. Soi 4 dòng này: có phá chốt an toàn nào không, bang_diem.py có đọc đúng `dau_ban` không.
+- LÔ 9 (đảo thứ tự, cũ d6f8b83, mới COMMIT 074e5fa) đánh 16:31 → khoảng 16:52: Bot_auto/do_dac/ban_ghi/lo_lo9.json, log lo9.log. Khi xong: chạy bang_diem.py --lo cho lô 9 và nói phần KẾT LUẬN có in ra không, áp quy tắc có đúng không; có cách nào chấm GỘP lô 8 + lô 9 (6 cặp) đúng quy tắc không, nếu chưa có thì ghi là việc cần thêm.
+- Trong lúc lô 9 còn đánh, lệnh qua do_dac/nang.sh đứng chờ: đúng thiết kế, cứ đợi hoặc đọc code trước.
+- Cây làm việc có phần sửa DỞ của phiên khác ở mon/so_dich*.py, nao_pro/vong_pro.py (khoá "o_them"), nao_pro/thong_so_pro.json: không thuộc phạm vi của bạn.
+Dòng cuối file báo cáo: <!-- DU -->

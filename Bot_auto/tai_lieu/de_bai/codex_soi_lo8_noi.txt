@@ -1,0 +1,8 @@
+Phiên trước của bạn dừng giữa chừng vì hết usage (16:28), CHƯA viết báo cáo. Nối tiếp đúng đề bài soi LÔ 8 (Bot_auto/tai_lieu/de_bai/codex_soi_lo8.txt): giữ nguyên 6 câu hỏi, luật CHỈ ĐỌC và file báo cáo Bot_auto/tai_lieu/phan_tich/20261220_pro_lo8.md. Dùng lại những gì bạn đã lần được, đừng làm lại từ đầu.
+
+THÊM MỚI
+- LÔ 9 (lô bổ sung ĐẢO THỨ TỰ, bản mới đánh trước) bắt đầu 16:31, khoảng 16:52 xong. Danh sách: Bot_auto/do_dac/ban_ghi/lo_lo9.json (xong thì có khoá "xong"); log Bot_auto/do_dac/ban_ghi/lo9.log. Bản cũ vẫn commit d6f8b83; bản mới lấy từ COMMIT 074e5fa (dấu bản c93cf7ee, xuất ở Bot_auto/do_dac/ban_ghi/ban_lo/074e5fa600/): não GIỐNG HỆT bản mới của lô 8, chỉ khác là dùng nao_pro/vong_pro.py trước khi thêm hạ tầng an toàn (lô 8 bản mới chạy từ cây làm việc, dấu bee6fff4).
+- Khi lô 9 xong: gộp vào câu 1, 2 và 6 (tổng 6 trận mỗi bản). Nói rõ bản mới của lô 9 có khác bản mới của lô 8 không (số máy chết, số lần nhắm chạm, "rút huỷ vòng vì máy khoá", nhịp mẫu → phím p99): nếu khác rõ thì phần hạ tầng trong vong_pro.py là nghi phạm, chỉ tới dòng.
+- Trong lúc lô 9 còn đánh, lệnh qua do_dac/nang.sh sẽ đứng chờ: đúng thiết kế, cứ đợi hoặc làm phần đọc code trước. Không tự bỏ qua nang.sh.
+- Cây làm việc đang có phần sửa DỞ của phiên khác (mon/so_dich*.py, nao_pro/vong_pro.py phần ghi thêm khoá "o_them", nao_pro/thong_so_pro.json): KHÔNG thuộc lô 8 / lô 9, đừng lấy làm "bản mới". Bản mới để đọc code = `git show 074e5fa:Bot_auto/nao_pro/<file>` hoặc thư mục xuất ở trên.
+Viết báo cáo ngắn gọn, ưu tiên câu 1 và câu 6. Dòng cuối file: <!-- DU -->
