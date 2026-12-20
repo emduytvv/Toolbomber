@@ -33,7 +33,7 @@ class Phim(DieuKhien):
 
 
 class Kq:
-    def __init__(self): self.dinh = None; self.het_duong = []; self.noi = 0; self.su = []; self.bong = []; self.vet = []; self.don = []; self.no = []; self.trung = 0; self.phu_moi = [0, 0]; self.goc = [0, 0]      # trung = lượt máy (không khiên / nhốt) đứng trong tia bom MÌNH lúc nổ; phu_moi = [quả nối phủ ô mới có máy, quả nối]; goc = [gốc múa được nối, gốc múa đã nổ]
+    def __init__(self): self.dinh = None; self.het_duong = []; self.noi = 0; self.su = []; self.bong = []; self.vet = []; self.don = []; self.no = []; self.trung = 0; self.phu_moi = [0, 0]; self.goc = [0, 0]; self.sat = []; self.phu_t = []; self.goc_som = [0, 0]; self.goc_cum = [0, 0]      # trung = lượt máy (không khiên / nhốt) đứng trong tia bom MÌNH lúc nổ; phu_moi = [quả nối phủ ô mới có máy, quả nối]; goc = [gốc múa được nối, gốc múa đã nổ]
 
 
 class Canh:
@@ -115,8 +115,13 @@ class Canh:
                 cua_minh = [z for z in cum if z[0] in self.minh or z[0] >= 10 ** 6]
                 if cua_minh:
                     V_ = set().union(*(o_phu(luoi, z[1], min(z[3], 14))[0] for z in cua_minh)); r5 = self.S[min(k + 7, len(self.S) - 1)]; kq.trung += sum(o_cua(n["x2"], n["y2"]) in V_ for n in r5["nguoi"] if not (n["minh"] or n["nhot"] or n["khien"] or n["bat_tu"] or n["guc"]))      # ~0,06 s sau
-                    for z in cua_minh:
-                        if loai.get(z[0]) == "mua": kq.goc[1] += 1; kq.goc[0] += any(w is not z and 0.03 < t - w[2] < 0.9 and w[0] >= 10 ** 6 for w in cua_minh)
+                    vg = [z for z in cua_minh if str(loai.get(z[0], "")).startswith("vong")]
+                    if vg: kq.sat.append(round(t - max(z[2] for z in vg), 3))      # quả nối CUỐI thật của cụm hiện lúc gốc còn bao nhiêu giây (thước dem_sat)
+                    mua = [z for z in cua_minh if loai.get(z[0]) == "mua"]
+                    for z in mua:
+                        n_ = any(w is not z and 0.03 < t - w[2] < 0.9 and w[0] >= 10 ** 6 for w in cua_minh); kq.goc[1] += 1; kq.goc[0] += n_
+                        if t - z[2] < 2.7: kq.goc_som[1] += 1; kq.goc_som[0] += n_      # gốc bị kéo nổ sớm (tuổi < 2,7 s)
+                    if mua: kq.goc_cum[1] += 1; kq.goc_cum[0] += any(0.03 < t - w[2] < 0.9 and w[0] >= 10 ** 6 and w not in mua for w in cua_minh)      # mỗi CỤM có gốc múa tính 1 lần (một quả nối không tính cho 3 gốc)
             chay = chay_cu = {j: max(b - t for a, b in ks if a <= t < b) for j, ks in tia.items() if any(a <= t < b for a, b in ks)}
             rt = {cs((z[0], z[1])): max(z[2], 0) + 0.12 for z in r["tia"]}; tia0 &= set(rt)      # tia có từ trước cảnh: theo đúng bản ghi
             for j in tia0: chay[j] = max(chay.get(j, 0), rt[j])
@@ -140,21 +145,23 @@ class Canh:
         if not kieu.startswith("vong"): return
         cu = set(chay)
         for z in bong.values(): cu |= set(o_phu(luoi, z[1], min(z[3], 14))[0])
-        moi = set(o_phu(luoi, i, min(suc, 14))[0]) - cu; kq.phu_moi[1] += 1; kq.phu_moi[0] += any(o_cua(n["x2"], n["y2"]) in moi for n in r["nguoi"] if not (n["minh"] or n["nhot"] or n["khien"] or n["bat_tu"] or n["guc"]))
+        moi = set(o_phu(luoi, i, min(suc, 14))[0]) - cu; kq.phu_moi[1] += 1; tr = any(o_cua(n["x2"], n["y2"]) in moi for n in r["nguoi"] if not (n["minh"] or n["nhot"] or n["khien"] or n["bat_tu"] or n["guc"])); kq.phu_moi[0] += tr
+        if tr: kq.phu_t.append(round(r["gio"], 2))
 
     def _tho(self, z, r, bst):
         e = bytearray(0x90); b = (r.get("bong_them") or {}).get(z[0]) or next((s["bong_them"].get(z[0]) for s in self.S[self.k:self.k + 400:40] if z[0] in (s.get("bong_them") or {})), None); struct.pack_into("<i", e, 0x88, b["bst"] if b else 0); return bytes(e)
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("tran", nargs="+"); ap.add_argument("--buoc", type=float, default=2.0); ap.add_argument("--dai", type=float, default=2.5); ap.add_argument("--in", dest="ke", action="store_true"); a = ap.parse_args(); T = Counter()
+    ap = argparse.ArgumentParser(); ap.add_argument("tran", nargs="+"); ap.add_argument("--buoc", type=float, default=2.0); ap.add_argument("--dai", type=float, default=2.5); ap.add_argument("--in", dest="ke", action="store_true"); a = ap.parse_args(); T = Counter(); LY = Counter()
     for f in a.tran:
-        c = Canh(os.path.join(GOC, "do_dac", "ban_ghi", f"20261219_{f}_pro.jsonl.gz")); g = 20.0
+        import glob; c = Canh(sorted(glob.glob(os.path.join(GOC, "do_dac", "ban_ghi", f"2026*_{f}_pro.jsonl.gz")))[0]); g = 20.0
         while g < 176:
             r = c.chay(g, a.dai)
             if r:
-                T["canh"] += 1; T["dinh"] += r.dinh is not None; T["het_duong"] += bool(r.het_duong); T["qua"] += len(r.bong); T["noi"] += r.phu_moi[1]; T["noi_phu_moi"] += r.phu_moi[0]; T["trung"] += r.trung; T["goc_mua"] += r.goc[1]; T["goc_noi"] += r.goc[0]; T["mon_rut"] += sum(b == "pro_rut_chac" for _, b, _ in r.sk)
+                T["canh"] += 1; T["dinh"] += r.dinh is not None; T["het_duong"] += bool(r.het_duong); T["qua"] += len(r.bong); T["noi"] += r.phu_moi[1]; T["noi_phu_moi"] += r.phu_moi[0]; T["trung"] += r.trung; T["goc_mua"] += r.goc[1]; T["goc_noi"] += r.goc[0]; T["mon_rut"] += sum(b == "pro_rut_chac" for _, b, _ in r.sk); T["goc_som"] += r.goc_som[1]; T["goc_som_noi"] += r.goc_som[0]; T["cum"] += r.goc_cum[1]; T["cum_noi"] += r.goc_cum[0]; T["sat_n"] += len(r.sat); T["sat_ok"] += sum(q <= 0.35 for q in r.sat); T["vong_bo"] += sum(b == "pro_vong" and k.get("tha", 0) == 0 for _, b, k in r.sk); T["het_dong_qua"] += sum(b == "pro_vong" and k.get("bac") == "cua_khong_cho_qua_ke" for _, b, k in r.sk); LY.update(f'{k["vi"]}:{k.get("bac", "")}:{k.get("tha", 0)}' for _, b, k in r.sk if b == "pro_vong")
                 if r.dinh: print(f, "cảnh từ giây", g, "DÍNH", r.dinh, "| su", [(round(z[0], 2), *z[1:3]) for z in r.su][-8:], flush=True)
                 elif r.het_duong and a.ke: print(f, "cảnh từ giây", g, "hết đường", r.het_duong, flush=True)
             g += a.buoc
         print(f, dict(T), flush=True)
+    print("LY_DO_VONG", dict(LY.most_common(14)), flush=True)

@@ -216,10 +216,10 @@ class MonDanh:
         if b[3] - now < ts["nem_som"] or d < 2: return None      # cách 1 ô: ném mà bom không nổ (1 lần)
                                     # sắp tự nổ rồi: ném phí
         t1, t2 = self.gio_nem(d); dg = td.danh_gia([b[1]], now + (t1 + t2) / 2, (t1 + t2) / 2)
-        tt = n._tt_chung(1); D_ = n._doan_dich(1); p = vong.p_kip_ra(tt, [z for z in D_.cho(0.0) if z[0].mien <= now + t1], sum(1 << i for i in dg[4]), b[1], (t1 + t2) / 2); dg = (sum(q * n._gia_dich(k) for k, q in p.items()), *dg[1:])      # trước đây dự đoán lùi về đúng lúc bấm (t - w = bây giờ): nhắm ô cũ
+        tt = n._tt_chung(1); D_ = n._doan_dich(1); p = vong.p_kip_ra_than(tt, [z for z in D_.cho(0.0) if z[0].mien <= now + t1], sum(1 << i for i in dg[4]), b[1], (t1 + t2) / 2); dg = (min(sum(q * n._gia_dich(k) for k, q in p.items()), 1.0), *dg[1:])      # lô 5: nhánh rẽ + thân đúng giờ tia tới từng ô; tổng nhiều máy kẹp <= 1      # trước đây dự đoán lùi về đúng lúc bấm (t - w = bây giờ): nhắm ô cũ
         if not b[4]: dg = (dg[0] * 0.8, dg[1] * 0.6, *dg[2:])                      # ưu tiên bom của mình (người dùng 19/12)
         if not self.khi.nem(dg) or not n.cua.duyet_no(x, y, h, {b[0]: (now + t1, now + t2)}) or not self._bam("dart", now): return None
-        n.cua.dang_no[b[0]] = (now + t1, now + t2); n.giu_mat = (now + ts["giu_mat"], h); self.cho_nem = {"id": b[0], "t": now, "d": d, "tn": b[3]}; self.ghi(now, "nem", dg, b[1], now + (t1 + t2) / 2, d=d, minh=b[4]); return False, "nem"
+        n.cua.dang_no[b[0]] = (now + t1, now + t2); n.giu_mat = (now + ts["giu_mat"], h); self.cho_nem = {"id": b[0], "t": now, "d": d, "tn": b[3]}; self.ghi(now, "nem", dg, b[1], now + (t1 + t2) / 2, d=d, minh=b[4], muc="nhot", may_vung=sum(o_cua(e["x"], e["y"]) in dg[4] for e in td.dich), p_may={k: round(q, 2) for k, q in p.items()}); return False, "nem"
 
     def gio_nem(self, d):
         """(sớm, muộn) từ lúc bấm tới lúc quả cách d ô nổ"""

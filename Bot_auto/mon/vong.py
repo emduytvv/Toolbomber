@@ -333,3 +333,35 @@ class Doan:
                 if p <= 0.06 or not U >> o & 1: continue
                 x, y = (d.x, d.y) if o == o0 else tam_px(o); r += g * p * (p_dinh(giay_du(tt.luoi, b, o, x, y, max(d.v, 1.0), U, xau, con)) - (p_dinh(giay_du(tt.luoi, b0, o, x, y, max(d.v, 1.0), G, xau, con)) if G >> o & 1 else DINH_NGOAI))
         return r
+
+
+# ---------------------------------------------------------------- PHI TIÊU theo THÂN (review HLM36 lô 5: 0 / 6 cú nhốt; máy rẽ thoát mà điểm vẫn cao). Chỉ não chuyên nghiệp dùng, thêm ở cuối, không đổi hàm cũ
+THAN = (15, 15, 6, 29)      # px từ tâm ô theo hướng đi (phải, trái, xuống, lên) để thân 32 x 15 (y+4..y+19) chồng 1 ô tia < 316 px² (hình học hộp thân SO_DO)
+
+
+def giay_du_than(luoi, bong, o, x, y, v, vung, xau, con, bom, lan=None):
+    """như giay_du nhưng (1) tia tới TỪNG ô theo khoảng cách tới quả `bom` (lan s / ô), (2) thân ra khỏi một ô khi đã đi THAN[hướng] px qua tâm ô đó,
+    (3) xét mọi nhánh rẽ trong vùng, mỗi ô trên đường đều phải rời trước khi tia tới ô đó -> dư lớn nhất (âm = không kịp); None = đang ở ngoài"""
+    if not vung >> o & 1: return None
+    lan = TS["lan_tia"] if lan is None else lan; cx, cy = tam_px(o); tot = None; thay = 1 << o; hang = [(o, 0, None, 9.0)]
+    for i, b, h0, sl in hang:
+        if b > 6: break
+        han = con + lan * max(0, abs(i % 15 - bom % 15) + abs(i // 15 - bom // 15) - 1)
+        for h, j in BEN[i]:
+            if luoi[j] != "0" or bong >> j & 1 or vung >> j & 1 and thay >> j & 1: continue
+            g = h if h0 is None else h0; s = min(sl, han - max(b * 40 + THAN[h] - (x - cx) * VEC[g][0] - (y - cy) * VEC[g][1], 0.0) / v)
+            if vung >> j & 1: thay |= 1 << j; hang.append((j, b + 1, g, s))
+            elif not xau >> j & 1: tot = s if tot is None else max(tot, s)
+    return con - 9.0 if tot is None else tot
+
+
+def p_kip_ra_than(tt, ds, vung, bom, con):
+    """như p_kip_ra, dùng giay_du_than"""
+    bong = sum(1 << i for i in tt.bong); xau = sum(1 << i for i, het in tt.tia.items() if het > tt.now + 0.1); p = {}
+    for d, pb in ds:
+        q = 0.0; o0 = d.o
+        for o, w in pb.items():
+            if w <= 0.06 or not vung >> o & 1: continue
+            x, y = (d.x, d.y) if o == o0 else tam_px(o); q += w * p_dinh(giay_du_than(tt.luoi, bong & ~(1 << o), o, x, y, max(d.v, 1.0), vung, xau, con, bom))
+        if q > 0.01: p[d.id] = round(min(q, 0.97), 3)
+    return p

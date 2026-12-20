@@ -164,10 +164,10 @@ class CuaPro(Cua):
         if not ok: return False, vi, 0.0
         return True, "", min(9.0, max(kq.du(j) for j in kq.sach))
 
-    def duyet_tai(self, o, t, huong_ra=None, may=()):
+    def duyet_tai(self, o, t, huong_ra=None, may=(), truoc=()):
         """hỏi TRƯỚC: lúc t (tương lai) đứng ở ô o (lệch sẵn 9 px về phía ô `huong_ra`) mà thả thì cửa có cho không -> dư giây lớn nhất (< 0: không có chỗ trú). Cùng lịch, cùng biên với duyet_don.
         Lô 4b: 11 / 86 vòng nối đi tới nơi mới biết cửa không bao giờ cho thả dù gốc còn 0,5 s"""
-        bt, l = self._lich([(o, t, self.tt.minh["suc"])]); san = self._san(bt, l); cu = san.now; san.now = t; x, y = tam_px(o)
+        bt, l = self._lich([(i, g, self.tt.minh["suc"]) for i, g in truoc] + [(o, t, self.tt.minh["suc"])]); san = self._san(bt, l); cu = san.now; san.now = t; x, y = tam_px(o)      # truoc = [(ô, giờ)] quả của vòng sẽ bấm trước quả này (lô 5: hỏi quả hai TRƯỚC khi bấm quả đầu)
         if huong_ra is not None: x += 9 * (huong_ra % COT - o % COT); y += 9 * (huong_ra // COT - o // COT)
         try: kq = san.tim(x, y)                                              # đang đứng trong vùng sắp nổ thì lượt tìm "băng qua" của tim2 không thêm gì, chỉ tốn gấp đôi
         finally: san.now = cu
