@@ -2,6 +2,13 @@
 
 Người dùng dặn: "làm xong các task sửa này thì tạm dừng, note lại công việc hiện tại vào file để tôi compact, rồi tiếp tục bước lại về task train". File này là bản ghi đó. Chi tiết từng việc: bảng "Tiến độ" cuối [tai_lieu/thiet_ke/ke_hoach_pro_v2.md](tai_lieu/thiet_ke/ke_hoach_pro_v2.md).
 
+## 0. MÁY KHỞI ĐỘNG LẠI lúc ~15:48 ngày 20/12 (người dùng báo "máy mới bị reset") · trạng thái lúc 15:55
+- **Mọi tiến trình đã chết:** game HLM36 (PID 68199 không còn), lô 8 (đứt ở trận 1 của bản cũ, bản ghi `20261220_154443` cụt, KHÔNG có `lo_lo8.json`), các game cày vàng, mọi lệnh chờ nền.
+- **Thư mục tạm `scratchpad` bị xoá sạch:** mất log Codex, bộ thử giả `ha_tang/thu_2a.py`, `thu_2b.py`, `thu_2c.py` của agent Opus, ảnh cắt video. Còn: mọi thứ trong `Bot_auto/` (báo cáo, đề bài, nguồn slide đã chép về trước đó).
+- **Đã commit mốc `0d9540a`** (tài liệu + hạ tầng + bước 1 chưa đạt; không gồm `san_boss/`).
+- Đang có 1 game Sặc Nước PID 693 mở KHÔNG có dylib (không phải tool mở; tool không dùng được nó, phiên này không đóng nó).
+- **Việc phải làm lại trước khi đánh:** (1) chờ máy hết tải sau khởi động; (2) mở lại game HLM36: `cd san_boss && PY mo_nick.py 3 HLM36` (in PID mới; bản `command3.txt`); (3) `PY nao_pro/truoc_tran.py`; (4) chạy lại lô 8 từ đầu (lệnh ở mục 4). Cày vàng do phiên "Tool treo cày vàng 3 nick" tự lo.
+
 ## 1. Đang ở đâu (một đoạn)
 Sáng nay bàn xong slide 38 trận pro → 7 bước "não pro v2" (kế hoạch ở `ke_hoach_pro_v2.md`). Mới làm bước 0 (sửa lỗi nền) và bước 1 (tool phân tích địch). Chiều nay dừng để SỬA QUY TRÌNH vì người dùng phát hiện agent chạy 160 lượt phòng giả hơn 1 tiếng rưỡi: đã soát, đã viết lại tool dựng phòng an toàn + kiểm máy + lô 6 trận xen kẽ + bảng điểm. Tool mới đã thử thật qua hết các nấc; 1 trận thử THẮNG, dính 0, mạng sạch. Lô 8 (6 trận xen kẽ bản cũ / bản mới) đang đánh lúc viết file này.
 
@@ -36,8 +43,8 @@ Sáng nay bàn xong slide 38 trận pro → 7 bước "não pro v2" (kế hoạc
 - Lỗi của Claude chính: lần chạy trận thử này kiểm máy báo KHÔNG (ping p95 61 / 60) mà vẫn cho đánh; trận đo ra sạch. Từ giờ chạy qua `danh_lo` (tự chặn).
 
 ## 6. VIỆC TIẾP, theo thứ tự
-1. **Lô 8** (đang đánh từ ~15:42): xong thì chấm bằng `bang_diem.py` + `dat_lo.py`, ghi số vào bảng tiến độ. Nếu trận đầu không sạch tool tự dừng: báo người dùng.
-2. **Commit mốc** hạ tầng + tài liệu (không add `san_boss/`).
+1. **Lô 8** (ĐỨT vì máy khởi động lại, đánh lại từ đầu sau khi mở lại game HLM36): xong thì chấm bằng `bang_diem.py` + `dat_lo.py`, ghi số vào bảng tiến độ. Nếu trận đầu không sạch tool tự dừng: báo người dùng.
+2. ~~Commit mốc~~ ĐÃ commit `0d9540a` lúc 15:55; sau lô 8 commit thêm kết quả.
 3. **Hạ tầng vòng 2b → phiên Codex SỬA** (chưa giao): sửa bảng điểm + quy tắc kết luận + ghim thước theo mục 3–5 của `tai_lieu/phan_tich/20261220_soi_ha_tang.md` (nhốt máy chỉ tính bom mình; mỗi lần dính gán 1 đòn; hình học tia; tách số tự khai; quy tắc: 1 chỉ tiêu tấn công chính chốt trước, thắng ≥ 2/3 cặp, dính + hết đường không tăng). Rồi phiên Codex soi (`01a29274-d1e5-7750-8041-c88192c33f8b`) kiểm lại, kể cả vòng 2a.
 4. **Bước 0 (bản sửa lô 6):** Codex soi pha xấu của lô 8 → quyết giữ `074e5fa` hay không. Biết trước: gốc được nối ~32 % (không đạt ngưỡng cũ 41,5 %, là giới hạn của cách chọn chỗ nối, sửa tận gốc ở bước 4).
 5. **Bước 1 (tool phân tích địch) vòng sửa 1 → phiên Codex sửa** theo `tai_lieu/phan_tich/20261220_buoc1_so_dich.md` (báo hết Kim sai khi pet cứu trễ, món Kim biến mất gần 2 người, chết rồi sống lại, chế độ rank; kiểm vòng tròn; thêm khoá `pet`, `thoat`, `phi_tieu`, `khien_doi` vào bản ghi từ phía `nao_pro`, KHÔNG sửa `do_dac/ghi.py` vì cày vàng dùng chung).
