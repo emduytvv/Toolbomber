@@ -1,0 +1,20 @@
+Bạn vẫn là PHIÊN CODEX SỬA hạ tầng / công cụ đo. Bản 2b của bạn đã commit 69f287f; mẫu cấp máy thật đã duyệt và commit c2cf160 (lấy mẫu thật lần 2 chạy trọn hai ô, mã 0). Phiên soi kiểm vòng cuối: cấp máy ĐẠT, còn đúng 2 việc. Đọc tai_lieu/phan_tich/20261221_soi_cong_cu_do_3.md mục 2, 3, 5. Việc lần này: SỬA VÒNG 3, nhỏ, ~15 phút. Viết tiếng Việt có dấu, câu ngắn. Đường dẫn tính từ ~/BomberTool/Bot_auto.
+
+VIỆC 1 · Đọc tham số dòng lệnh của do_dac/do_dinh_luot.py phải ĐÓNG KHI LẠ (quanh dòng 1280–1315)
+- `--kho` và `--tu-thu` có ở BẤT KỲ đâu trong dòng lệnh thì thắng: không bao giờ nối game, kể cả khi cờ khác gõ sai.
+- Cờ cần giá trị (`--da`, `--dot`, `--lap`, `--tu` và mọi cờ tương tự): thiếu giá trị, hoặc giá trị bắt đầu bằng `--`, thì báo lỗi và thoát mã khác 0, không chạy gì.
+- Cờ lạ, tham số thừa, PID không phải số: báo lỗi và thoát.
+- Cấp máy: cắt khoảng trắng, chỉ nhận đúng `rat_de`, `thuong`, `cuc_kho`; cấp lạ thì báo lỗi và thoát. Có `--dot` thì BUỘC `rat_de` (gõ cấp khác kèm `--dot` là lỗi).
+- nao_pro/dieu_phong.py: cấp không thuộc tập đã biết thì xác minh trả SAI (đóng), không còn lời "chưa kiểm cấp" cho cấp lạ. Nhánh `cuc_kho` của đánh lô và nhánh `rat_de` không đổi hành vi.
+- Thử giả: ca phiên soi nêu (PID + `--dot 1` + `--da` thiếu giá trị ngay trước `--kho` → phải là chạy khô, không nối game); cấp `rat_de ` dư dấu cách; cấp lạ; cờ lạ.
+
+VIỆC 2 · Kiểu `noi`: canh lối rút tới khi TRẢ QUYỀN (quanh dòng 523, 663–724, 742–759, 785–787)
+- Sau khi đã đặt `thoat_tia`, và cả ở nhánh `khong_tha` (bỏ quả hai, rút ngang), vẫn kiểm lại nguy cơ MỖI NHỊP tới lúc trả quyền cho não: bom mới / tia mới chạm chỗ đang đứng hoặc lối đang đi thì đổi lối còn kịp, không còn lối đã kiểm thì nhả hết phím và trả quyền cho não NGAY trong nhịp đó.
+- Thử giả hai ca phiên soi nêu: noi:0.30 gốc (7,6), quả hai (8,6), bom (9,6) hiện ở +250 ms sau Space hai (hiện giữ quyền tới +1,35 s, mất khiên ở +383 ms); noi:0.25 với bom (8,7) lúc +2,675 s rồi bom (9,6) sau 8,3 ms (hiện giữ phím phải tới +3,242 s). Sau sửa: trả quyền ngay trong nhịp phát hiện, không kẹt phím.
+
+LUẬT (như các vòng trước)
+- Được sửa ĐÚNG: do_dac/do_dinh_luot.py, nao_pro/dieu_phong.py (chỉ chỗ cấp lạ), nao_pro/kiem_ha_tang.py, tai_lieu/ban_giao/hlm36.md (chỉ mục 14 nếu lệnh đổi). KHÔNG sửa file não, cham/, san_boss/, do_dac/ghi.py, doc_game.py, phim.py, nao_pro/mau/, nguong_cap_may.json, thư viện dựng phòng dùng chung, CLAUDE.md, CHOT.md. Không commit. Không tạo .bak.
+- KHÔNG chạy gì đụng game, không gửi phím / chuột, không mở socket /tmp/sacnuoc_*.
+- Lệnh nặng qua do_dac/nang.sh, từng cái một. Script tạm ở thư mục con mới dưới /private/tmp, chạy python -I. Sửa bằng apply_patch. Đừng in nguyên văn các file log khác ra màn hình.
+- Xong chạy và ghi số: `do_dac/nang.sh PY do_dac/do_dinh_luot.py --tu-thu`, `PY do_dac/do_dinh_luot.py --kho`, `PY -I -B nao_pro/kiem_ha_tang.py`, `do_dac/nang.sh PY nao_pro/kiem_pro.py --ban-tay` (91/91). PY = ~/SacNuocAutoClick/.venv/bin/python.
+- BÁO CÁO: GHI NỐI vào cuối tai_lieu/phan_tich/20261221_sua_cong_cu_do_2.md một mục "Vòng 3" (tối đa ~12 dòng, đặt TRƯỚC dòng <!-- DU -->).
