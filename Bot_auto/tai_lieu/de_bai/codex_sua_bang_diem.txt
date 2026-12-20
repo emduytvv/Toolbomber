@@ -1,0 +1,34 @@
+Bạn là PHIÊN CODEX SỬA (khác phiên Codex soi) cho dự án bot game "Sặc Nước Online". Việc: sửa BẢNG ĐIỂM chấm bot và QUY TẮC KẾT LUẬN theo báo cáo của phiên soi. Đây là "hạ tầng vòng 2b". Trả lời tiếng Việt có dấu, câu ngắn.
+
+ĐỌC TRƯỚC
+- Báo cáo soi (danh sách việc của bạn): ~/BomberTool/Bot_auto/tai_lieu/phan_tich/20261220_soi_ha_tang.md, mục 4 (đối chiếu bảng điểm, có từng ca dương / âm kèm trận + giây + id bóng) và mục 5 (quy tắc kết luận, khoá thước). Mục 1–2 (an toàn dựng phòng) ĐÃ có người khác sửa, KHÔNG phải việc của bạn.
+- File phải sửa: ~/BomberTool/Bot_auto/cham/bang_diem.py, cham/quy_tac.json, cham/README.md. Đọc thêm (chỉ đọc): cham/sach_mang.py, nao_pro/mo_tran.py, dem_sat.py, dem_phu.py, dat_lo.py, do/loai_goc.py, do_dac/ghi.py (định dạng bản ghi), bo_nho/TOAN_BO.md.
+- Điều người dùng chốt về thước chấm: ~/BomberTool/Bot_auto/tai_lieu/thiet_ke/ke_hoach_pro_v2.md mục "Quy trình" (bảng điểm NHIỀU thông số, có hiệu quả TỪNG món: dùng / có ích / phí; 1 lô = 6 trận xen kẽ bản cũ / bản mới; bản mới được giữ khi nhóm giữ mạng không xấu đi và có số tấn công tốt lên).
+- Bản ghi để thử (chỉ đọc), trong ~/BomberTool/Bot_auto/do_dac/ban_ghi/: 20261219_232433_pro.jsonl.gz, 20261219_232748, 20261220_060434, 20261220_060749, 20261220_091251 (lag), 20261220_153556 (trận thử mới, thắng, sạch). Python: ~/SacNuocAutoClick/.venv/bin/python. Lệnh thử: cd ~/BomberTool/Bot_auto && python cham/bang_diem.py --cu 060434 060749 --moi 232433 232748 091251 --tung-tran
+
+VIỆC, theo thứ tự ưu tiên
+1. ĐẾM ĐÚNG các số chính (báo cáo mục 4):
+   a. "Máy bị bom MÌNH nhốt mỗi phút": chỉ tính lần nhốt do bom của mình (ví dụ 060749 phải ra 10 lần = 3,81 / phút, không phải 11); in riêng số "chung / mồi / không rõ".
+   b. Mỗi lần máy dính chỉ gán cho MỘT đòn; ca tranh chấp để cột riêng. Hiệu quả món (Đinh, Phi tiêu, Bóng điều khiển) chỉ ghi "chắc" khi khớp chuỗi túi trừ → kích → tia → máy; không được ra trên 100 %.
+   c. Hình học tia: gộp ô trùng, lọc đúng giây còn hiệu lực, không cộng đôi (ca 060749 giây 20,177 và 28,018).
+   d. Mình dính: giữ cách đếm đúng hiện tại (bị nhốt + mất khiên tự động), sửa phần phân nguồn (bom mình / bom máy / chưa rõ) để in cả "chưa rõ"; xử lý ca mình gục trước khi trận xong; Kim: "chết trước khi kịp Kim" phải đếm được (091251 giây 51,95).
+   e. Nối bom: không sót vòng (232748 lệnh 52,53); in thêm "mọi quả nối" cạnh "quả cuối"; kiểm chủ bóng khi ghép.
+   f. Kết quả: ai hạ máy (mình chạm hay máy khác); nhốt → chết ghép 1–1.
+   g. Mọi số ghi rõ nguồn: BN (đọc từ bộ nhớ trong bản ghi), GH (ghép lệnh của bot với bóng thật), TK (bot tự khai). Số nào gắn nhãn BN mà thật ra dựa vào lời bot tự khai thì đổi nhãn.
+2. QUY TẮC KẾT LUẬN (cham/quy_tac.json + phần kết luận trong bang_diem.py), theo đề nghị ở mục 5 của báo cáo:
+   - Một chỉ tiêu tấn công CHÍNH chốt trước: số lần máy bị bom mình nhốt mỗi phút.
+   - Sau ≥ 3 cặp trận sạch: GIỮ bản mới chỉ khi (a) số lần mình dính không tăng, (b) "hết đường" nếu đếm được từ bộ nhớ thì không tăng (số tự khai KHÔNG dùng để quyết), (c) chỉ tiêu chính tăng ≥ 15 % và bản mới hơn ở ≥ 2 trong 3 cặp. BỎ khi dính tăng rõ ở ≥ 2 cặp. Còn lại: CHƯA KẾT LUẬN, đề nghị đánh thêm 1 lô đảo thứ tự.
+   - Không kết luận khi: thiếu cặp, trùng tệp, trận lỗi / lô dở, hai bên cùng một bản, có người lạ, dùng cờ chẩn đoán.
+   - GIỮ NGUYÊN các ngưỡng của khối "truoc_tran" trong quy_tac.json (người điều phối giữ), chỉ sửa phần quy tắc kết luận.
+3. Món mang theo: liệt kê đủ mọi món của trận (không chỉ 8 ô), món không dùng chỉ tính ở trận sạch; số nào chưa đo được hiệu quả (Keo, Bẫy chuột, Vỏ chuối, Bóng tàng hình) để trống + ghi "chưa đo", không bịa.
+4. Chặn đầu vào xấu: tệp lặp, tìm bản ghi theo 6 số giờ bị nhầm ngày (dùng đường dẫn đầy đủ khi có), tiến trình con lỗi không được thành 0/0.
+5. Thêm bộ thử hồi quy `cham/kiem_bang_diem.py` (không cần game): dùng đúng các ca dương / âm phiên soi đã lần tay ở mục 4 (trận, giây, id bóng) làm đáp án; chạy ra ĐẠT / KHÔNG từng ca; mã thoát khác 0 nếu có ca sai.
+6. Cập nhật cham/README.md: từng số nghĩa là gì, nguồn nào, quy tắc kết luận mới bằng lời thường.
+
+RÀNG BUỘC
+- CHỈ sửa / thêm file trong ~/BomberTool/Bot_auto/cham/. Không sửa nao_pro/, mon/, nao/, do_dac/, san_boss/ hay file nào khác; cần dữ liệu mà bản ghi chưa có thì ghi "cần khoá …" vào README, không tự thêm vào bộ ghi. Không commit, không tạo .bak.
+- KHÔNG chạy vào game: không chạy vong_pro.py, danh_lo.py, phong_lo.py, truoc_tran.py; không gửi phím / chuột; không đọc bộ nhớ game. Không đụng các nick cày vàng.
+- Lệnh nặng chạy từng cái một qua Bot_auto/do_dac/nang.sh.
+- Máy vừa khởi động lại, thư mục tạm cũ đã mất: script tạm của bạn để trong một thư mục con mới dưới /private/tmp, chạy bằng python -I nếu nạp code dự án từ đó.
+
+BÁO LẠI (ghi vào file ~/BomberTool/Bot_auto/tai_lieu/phan_tich/20261220_sua_bang_diem.md, tối đa ~60 dòng, và in tóm tắt cuối): từng việc 1–6 xong / dở; bảng "trước sửa → sau sửa" cho các số ở 6 bản ghi (ít nhất: nhốt máy bởi bom mình / phút, mình dính, hiệu quả Đinh / Phi tiêu / Bóng điều khiển); kết quả bộ thử hồi quy; ca nào trong báo cáo soi bạn KHÔNG sửa được và vì sao; điều chưa chắc. Dòng cuối file: <!-- DU -->

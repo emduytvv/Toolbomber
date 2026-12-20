@@ -9,6 +9,12 @@ Người dùng dặn: "làm xong các task sửa này thì tạm dừng, note l�
 - Đang có 1 game Sặc Nước PID 693 mở KHÔNG có dylib (không phải tool mở; tool không dùng được nó, phiên này không đóng nó).
 - **Việc phải làm lại trước khi đánh:** (1) chờ máy hết tải sau khởi động; (2) mở lại game HLM36: `cd san_boss && PY mo_nick.py 3 HLM36` (in PID mới; bản `command3.txt`); (3) `PY nao_pro/truoc_tran.py`; (4) chạy lại lô 8 từ đầu (lệnh ở mục 4). Cày vàng do phiên "Tool treo cày vàng 3 nick" tự lo.
 
+## 0b. TASK SỬA còn đúng 1 việc, ĐANG CHẠY (giao 15:58)
+- **Hạ tầng vòng 2b: phiên Codex SỬA bảng điểm + quy tắc kết luận.** Phiên `01a292a9-3002-7fe3-8728-bb739dadab39`, chạy rời (PID 2463 lúc giao), đề bài `tai_lieu/de_bai/codex_sua_bang_diem.txt`, log `do_dac/ban_ghi/codex_log/sua_bang_diem.log` (xong có dòng `HET ma`), báo cáo `tai_lieu/phan_tich/20261220_sua_bang_diem.md`, chỉ được sửa trong `Bot_auto/cham/`. Đứt thì `codex exec resume … 01a292a9-… -`.
+- Xong thì: đọc báo cáo, chạy `PY cham/kiem_bang_diem.py`, cho phiên Codex SOI (`01a29274-d1e5-7750-8041-c88192c33f8b`, resume) kiểm lại bảng điểm + vòng 2a, rồi commit.
+- **Người dùng hỏi và đã rõ: LÔ 8 thuộc TASK TRAIN (bước 0), không thuộc task sửa.** Sau khi người dùng compact, task train bắt đầu lại bằng: mở game HLM36 → kiểm máy → đánh lại lô 8 → chấm bằng bảng điểm đã sửa.
+- Log Codex từ giờ để ở `do_dac/ban_ghi/codex_log/` (không để ở thư mục tạm: khởi động lại máy là mất).
+
 ## 1. Đang ở đâu (một đoạn)
 Sáng nay bàn xong slide 38 trận pro → 7 bước "não pro v2" (kế hoạch ở `ke_hoach_pro_v2.md`). Mới làm bước 0 (sửa lỗi nền) và bước 1 (tool phân tích địch). Chiều nay dừng để SỬA QUY TRÌNH vì người dùng phát hiện agent chạy 160 lượt phòng giả hơn 1 tiếng rưỡi: đã soát, đã viết lại tool dựng phòng an toàn + kiểm máy + lô 6 trận xen kẽ + bảng điểm. Tool mới đã thử thật qua hết các nấc; 1 trận thử THẮNG, dính 0, mạng sạch. Lô 8 (6 trận xen kẽ bản cũ / bản mới) đang đánh lúc viết file này.
 
