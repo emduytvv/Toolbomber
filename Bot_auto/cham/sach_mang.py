@@ -43,8 +43,9 @@ def mot(f, qt=None):
     dau = xong = False
     vao = het = 0
     # Cửa sổ theo đồng hồ trận. Trận kết thúc sớm không cần đủ 179 giây.
-    moc = .5
-    trong = 0.
+    # Ghi.py lưu giờ đến mili giây. Đổi từng mốc sang số nguyên trước khi trừ.
+    moc_ms = 500
+    trong_ms = 0
     try:
         for s, ev in doc(f):
             if ev is not None:
@@ -54,13 +55,14 @@ def mot(f, qt=None):
             if s.get("man") != 4 or xong: continue
             if not dau and s.get("nguoi") and s["gio"] <= .5: dau = True
             if not math.isfinite(s["gio"]): raise ValueError("thiếu giờ trận")
+            gio_ms = round(s["gio"] * 1000)
             if s["xong"]:
                 xong = True
-                trong = max(trong, min(s["gio"], 179.) - moc)
+                trong_ms = max(trong_ms, min(gio_ms, 179000) - moc_ms)
                 continue
-            if not 0.5 < s["gio"] < 179: continue
-            trong = max(trong, s["gio"] - moc)
-            moc = max(moc, s["gio"])
+            if not 500 < gio_ms < 179000: continue
+            trong_ms = max(trong_ms, gio_ms - moc_ms)
+            moc_ms = max(moc_ms, gio_ms)
             t = s["t"]; me = next((n for n in s["nguoi"] if n["minh"]), None)
             if (not me or not all(math.isfinite(v) for v in
                     (t, s["gio"], s["goi"], s["tre_mang"], me["x"], me["x2"], me["y"], me["y2"]))):
@@ -77,11 +79,11 @@ def mot(f, qt=None):
         ly.append(f"bản ghi lỗi hoặc cụt ({e})")
     if not dau or not xong or vao != 1 or het != 1: ly.append("thiếu đầu/cuối hoặc sai số trận")
     if not tre or not lech or so_goi < 3: ly.append("thiếu mẫu mạng, vị trí hoặc gói")
-    if trong >= c["im_goi_max_s"]:
-        ly.append(f"THIẾU DỮ LIỆU · khoảng trống {trong:.3f} s trong cửa sổ đo")
+    if trong_ms >= round(c["im_goi_max_s"] * 1000):
+        ly.append(f"THIẾU DỮ LIỆU · khoảng trống {trong_ms / 1000:.3f} s trong cửa sổ đo")
     if t_goi is not None: im = max(im, t_cu - t_goi)
     r = {"tre_p50": pt(tre, .5), "tre_p95": pt(tre, .95), "lech_p95": pt(lech, .95), "im_goi": im, "sua_vt": (sua1 or 0) - (sua0 or 0), "dut_60": len(dut), "dut_max": max(dut, default=0.0), "n": len(tre)}
-    r["trong_max"] = trong
+    r["trong_max"] = trong_ms / 1000
     r["du"] = not ly
     if r["tre_p95"] >= c["tre_p95_s"]: ly.append(f"trễ p95 {r['tre_p95'] * 1e3:.0f} ms >= {c['tre_p95_s'] * 1e3:.0f}")
     if r["lech_p95"] >= c["lech_p95_px"]: ly.append(f"lệch vị trí p95 {r['lech_p95']:.0f} px >= {c['lech_p95_px']}")

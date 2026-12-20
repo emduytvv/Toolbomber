@@ -221,6 +221,37 @@ class Thu(unittest.TestCase):
         self.assertFalse(self.don())
         self.assertNotIn(CP.VE,self.gui)
 
+    def doi_luc_chup_cuoi(self, **doi):
+        self.dung()
+        chup = self.ph.t.chup
+        def anh():
+            a = chup()
+            if self.ph.t.chup.call_count == 2:
+                self.x.update(doi)
+                self.pid.reset_mock()
+            return a
+        self.ph.t.chup = Mock(side_effect=anh)
+        ok = self.don()
+        self.assertNotIn(CP.VE, self.gui)
+        self.assertGreaterEqual(self.ph.t.chup.call_count, 2)
+        self.pid.assert_called()
+        return ok
+
+    def test_ve_sanh_muon(self):
+        """Ảnh cuối chuyển sang sảnh, chỉ xác nhận sảnh sạch"""
+        self.assertTrue(self.doi_luc_chup_cuoi(man=2, phong=None))
+        self.assertIn("ĐÃ VỀ SẢNH", str(l.log.call_args_list))
+
+    def test_ve_hop_muon(self):
+        """Ảnh cuối chuyển sang hộp 11, không gửi VỀ"""
+        self.assertFalse(self.doi_luc_chup_cuoi(hop=11))
+        self.assertTrue(self.cong.hong)
+
+    def test_ve_phong_muon(self):
+        """Ảnh cuối chuyển sang R123, không gửi VỀ"""
+        self.assertFalse(self.doi_luc_chup_cuoi(phong=phong("R123")))
+        self.assertIn("R123", self.cong.hong)
+
     def mo_map(self, hop):
         self.dung()
         self.anh_map = False

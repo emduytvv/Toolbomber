@@ -217,6 +217,7 @@ class Cong:
         self.con_bang()
 
     def chuot(self, xy):
+        """Trả False nếu đã về sảnh, để bước dọn chỉ xác nhận và bỏ lệnh VỀ."""
         import phong
         if xy in ((764, 615), (717, 609)): self._khoa("nút cấm")
         if xy == phong.VE and not self.phong_lo: self._khoa("chưa nhận phòng để rời")
@@ -224,20 +225,25 @@ class Cong:
             if self.phong_lo or self.bang_tao or self.cho_tao or self.cho_xn: self._khoa("mở bảng sai lúc")
             self.sanh_sach()
             self.cho_tao = True
-            return
+            return True
         elif not self.phong_lo:
             self.bang()
             if self.cho_xn: self._khoa("đã gửi xác nhận, phải chờ phòng")
             if xy == phong.XN_TAO:
                 self.cho_xn = True
-                return
+                return True
         else:
-            roi = xy == phong.VE
-            if roi:
+            if xy == phong.VE:
                 if not self.don: self._khoa("rời ngoài bước dọn")
-                if self.bang_map or self.cho_dong_map or self.anh_map(): self.con_bang()
-                x = self.kiem("rời phòng", (3,), None, gui=True)
-                if x["hop"] != 0 or self.anh_map(): self.con_bang()
+                if self.bang_map or self.cho_dong_map: self.con_bang()
+                for cuoi in (False, True):
+                    if self.anh_map(): self.con_bang()
+                    # Đọc lại sau từng ảnh. Lần cuối kiểm cả PID và quyền gửi.
+                    x = self.kiem("rời phòng", (2, 3), None, gui=cuoi)
+                    if x["hop"] != 0: self.con_bang()
+                    if x["man"] == 2: return False
+                    self.phong(x, roi=True)
+                return True
             elif self.bang_map and xy != phong.CHON_BAN_DO:
                 if not self.anh_map(): self.con_bang()
                 x = self.kiem("chọn bản đồ", (3,), None, gui=True)
@@ -250,8 +256,9 @@ class Cong:
                 if xy in (phong.HUY_BAN_DO, phong.XN_BAN_DO): self._khoa("bảng bản đồ lạ")
                 if xy == phong.CHON_BAN_DO and self.anh_map(): self.con_bang()
                 x = self.kiem("thao tác phòng", (3,), gui=True)
-            self.phong(x, du=self.dang_choi and not roi, roi=roi)
+            self.phong(x, du=self.dang_choi)
         self.co()
+        return True
 
 
 def kiem_phong(p, cong, ma_phong, du=True, roi=False):
@@ -338,7 +345,7 @@ def gan(ph, cong):
 
     def bam(x, y, dep=True):
         xy = (x, y)
-        cong.chuot(xy)
+        if not cong.chuot(xy): return
         # Không để Tab gửi thêm lệnh di sau khi đổi màn.
         try:
             goc(x, y, dep=False)

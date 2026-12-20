@@ -294,6 +294,23 @@ def gia():
 
 
 def bien():
+    def trong_mau(ms):
+        me = dict(minh=True, nhot=0, guc=0, x=0, y=0, x2=0, y2=0)
+        gio = [0, .501, (501 + ms)/1000] + [i/2 for i in range(4, 361)]
+        def doc_gia(f):
+            yield {}, {"sk":"vao_tran"}
+            for i, g in enumerate(gio):
+                yield dict(man=4, nguoi=[me], gio=g, t=g, xong=g==180,
+                           goi=i, tre_mang=.04), None
+            yield {}, {"sk":"het_tran"}
+        with patch.object(b.sach_mang, "doc", doc_gia):
+            r = b.sach_mang.mot(None, QT)
+        if ms < 1000:
+            return r["du"] and r["sach"]
+        return not r["du"] and not r["sach"] and "THIẾU DỮ LIỆU" in b.sach_mang.chu(r)
+    for ms in (999, 1000, 1001):
+        thu(f"giả · khoảng trống từ 0,501 s dài {ms} ms", lambda: trong_mau(ms))
+
     def mat_doan():
         with patch.object(b.sach_mang,"mot",return_value={"du":False,"ly_do":["mất đoạn"]}), \
                 patch.object(b,"doc_tho",side_effect=AssertionError("đã chấm tệp thiếu")) as doc_tho:
