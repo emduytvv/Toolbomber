@@ -1,0 +1,16 @@
+Bạn là PHIÊN CODEX SOI bước 1 (sổ địch; báo cáo cũ của bạn: Bot_auto/tai_lieu/phan_tich/20261220_buoc1_so_dich.md, kết luận KHÔNG ĐẠT). Việc lần này: KIỂM LẠI bản sửa vòng 1 do một phiên Codex KHÁC làm. Viết tiếng Việt có dấu, câu ngắn. Soi công tâm, tìm lỗi để sửa, không đánh giá cho xong. Đường dẫn tính từ ~/BomberTool/Bot_auto.
+
+ĐÃ SỬA (commit fbbc6f8; xem `git diff 2762bc7 fbbc6f8 -- mon nao_pro/vong_pro.py nao_pro/thong_so_pro.json tai_lieu/ban_giao/so_dich.md`)
+- Báo cáo của người sửa: tai_lieu/phan_tich/20261220_buoc1_sua1.md (họ tự nhận KHÔNG ĐẠT toàn bộ). Đề bài họ nhận: tai_lieu/de_bai/codex_sua_buoc1.txt (+ codex_sua_buoc1_noi.txt).
+- Phần A: mon/so_dich.py, mon/kiem_so_dich.py, mon/thong_so_so_dich.json. Phần B: nao_pro/vong_pro.py lớp GhiOThem (ghi thêm khoá pet / thoat / khien_doi / phi_tieu bằng dòng sự kiện "o_them"), công tắc nao_pro/thong_so_pro.json "o_them" đang `bat: false`.
+- Bản ghi mới để thử (HLM36, mạng sạch): 12 trận trong do_dac/ban_ghi/lo_lo8.json và lo_lo9.json, thêm 20261220_153556.
+
+CÂU HỎI, theo thứ tự
+1. Bốn lỗi P0 của bạn (pet cứu trễ; món 41 mất gần người; vào giữa lúc nhốt + chết rồi sống lại; chế độ rank): cái nào hết THẬT (tự dựng ca thử của bạn, không chỉ chạy bàn giả 57/57 của người sửa), cái nào còn, có lỗi MỚI không. Chỉ tới dòng code.
+2. Các số TỤT sau sửa trên 14 trận bổ sung (xếp loại thoát 226 → 215; so với da_cuu của não 88 → 74; bốn món HLM36 56 → 55) và "cờ Kim đúng mọi nhịp" chỉ 13/16 và 36/56: do sổ thận trọng hơn một cách ĐÚNG (giữ Kim khi thiếu dấu) hay là hồi quy. Trả lời từng số, kèm trận + giây.
+3. An toàn của cờ: có ca nào sổ báo "hết Kim" / "hết hẳn đồ cứu" SỚM (máy vẫn thoát được sau đó) trong 18 trận không. Đây là điều kiện để sau này dùng cờ cho việc lao vào chạm.
+4. Phần B (đụng vòng chơi thật): khi `bat: false` có đúng là KHÔNG đọc thêm ô nào và vòng chơi y như trước không; khi bật: số lần đọc mỗi giây, chỗ có thể chặn vòng chơi (socket đồng bộ), try / except có nuốt đúng không, giải map / vector có đúng với bo_nho/TOAN_BO.md không, có chỗ nào GHI bộ nhớ không (phải là không). Nêu điều kiện để người điều phối bật thử 1 trận an toàn, và phải đo gì trong trận đó.
+5. Kết luận: bước 1 sau vòng sửa 1 ĐẠT / ĐẠT CÓ ĐIỀU KIỆN (dùng được để GHI và phân tích, chưa dùng để quyết định đánh) / KHÔNG ĐẠT. Danh sách việc cho vòng sửa 2 xếp P0 / P1 (ngắn).
+
+LUẬT: CHỈ ĐỌC. Không sửa .py / .json, không commit. Không chạy tool đụng game (vong_pro.py --choi, danh_lo.py, phong_lo.py, truoc_tran.py, choi_lo.py), không gửi phím / chuột, không mở socket /tmp/sacnuoc_*, không đọc ../treo/tai_khoan.json, không đụng san_boss/ và bản ghi các nick cày vàng. Lệnh nặng chạy từng cái một qua do_dac/nang.sh (đứng chờ quá 2 phút = đang có trận thật: đợi). Script tạm để thư mục con mới dưới /private/tmp, chạy python -I, không đặt tên trùng module dự án.
+CHỈ GHI ĐÚNG 1 FILE: tai_lieu/phan_tich/20261220_buoc1_soi2.md (tối đa ~70 dòng). Dòng cuối file: <!-- DU -->

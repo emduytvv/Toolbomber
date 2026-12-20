@@ -1,0 +1,15 @@
+Bạn là PHIÊN CODEX SOI hạ tầng (báo cáo gần nhất của bạn: Bot_auto/tai_lieu/phan_tich/20261220_soi_lai_ha_tang.md). Việc lần này: KIỂM LẦN CUỐI bản sửa "hạ tầng vòng 3" do một phiên Codex KHÁC làm theo đúng danh sách của bạn. Viết tiếng Việt có dấu, câu ngắn. Soi công tâm. Đường dẫn tính từ ~/BomberTool/Bot_auto.
+
+ĐÃ SỬA (commit fbbc6f8; xem `git diff 2762bc7 fbbc6f8 -- nao_pro/an_toan.py nao_pro/dieu_phong.py nao_pro/choi_lo.py nao_pro/danh_lo.py nao_pro/phong_lo.py nao_pro/phong_khoa.py nao_pro/truoc_tran.py nao_pro/kiem_ha_tang.py cham`)
+- Báo cáo của người sửa: tai_lieu/phan_tich/20261220_sua_ha_tang_3.md. Đề bài họ nhận: tai_lieu/de_bai/codex_sua_ha_tang_3.txt. Bộ thử giả mới: nao_pro/kiem_ha_tang.py (39/39), cham/kiem_bang_diem.py (140/140).
+- Lưu ý: cùng commit còn có phần sửa sổ địch (mon/, nao_pro/vong_pro.py lớp GhiOThem, đang tắt): KHÔNG thuộc phạm vi của bạn, phiên khác soi.
+
+CÂU HỎI, theo thứ tự
+1. Từng dòng CHƯA ở bảng C và từng mục P0 / P1 ở "Việc còn phải sửa" của báo cáo trước: giờ ĐẠT hay CHƯA, chỉ tới dòng code. Tự dựng ít nhất 4 ca giả của riêng bạn (không dùng lại bộ thử của người sửa): mất phiên giữa lúc dựng; tiến trình con trả 7 rồi cha có bấm gì không; đọc phòng ra None lúc rời; cờ nhường bật giữa trận.
+2. ĐƯỜNG CHẠY BÌNH THƯỜNG có bị đổi không: so với lo8.log / lo9.log (hai lô thật chạy đúng bằng bản trước). Chỗ nào bản mới có thể DỪNG OAN một lô đang tốt (ảnh chưa ổn định, chuyển màn quá hạn 8 s, "game ở trước", thiếu trường chủ phòng…): liệt kê, kèm ngưỡng, và đánh giá khả năng xảy ra trên máy đang tải 5–15.
+3. Có lỗ MỚI nào khiến tool bấm sai chỗ, để lại phòng mở, hoặc đứng im không báo không. Có chỗ nào gọi đường tự đăng nhập, bấm nút tắt game (764, 615) hay nút (717, 609) ở phòng chờ không (phải là không).
+4. Bảng điểm: công thức "mình dính" đã về đúng dat_lo.py chưa; hình học tia sửa ở San.doc có làm đổi số nào khác ngoài 2 món của trận 161802 không (chạy lại lô 8 + lô 9, so với số trong báo cáo trước của bạn); chấm gộp "có điều kiện" có in rõ hai dấu và KHÔNG tự kết luận GIỮ / BỎ không.
+5. Kết luận một dòng cho từng phần: (a) tool đánh lô: ĐƯỢC DÙNG để đánh lô kế / CHƯA (nêu đúng việc phải sửa trước); (b) bảng điểm: DÙNG ĐƯỢC để chốt giữ / bỏ hay vẫn chỉ đối chiếu. Thêm: thứ tự thử thật an toàn mà người điều phối nên chạy trước lô kế (thử khô → dựng rồi rời → 1 trận).
+
+LUẬT: CHỈ ĐỌC. Không sửa .py / .json / .sh, không commit. Không chạy tool đụng game (vong_pro.py --choi, danh_lo.py kể cả --thu-kho, phong_lo.py, truoc_tran.py, choi_lo.py), không gửi phím / chuột, không mở socket /tmp/sacnuoc_*, không đọc ../treo/tai_khoan.json, không đụng san_boss/ và các nick cày vàng. Lệnh nặng chạy từng cái một qua do_dac/nang.sh (đứng chờ quá 2 phút = đang có trận thật: đợi). Script tạm để thư mục con mới dưới /private/tmp, chạy python -I.
+CHỈ GHI ĐÚNG 1 FILE: tai_lieu/phan_tich/20261220_soi_ha_tang_3.md (tối đa ~70 dòng). Dòng cuối file: <!-- DU -->
