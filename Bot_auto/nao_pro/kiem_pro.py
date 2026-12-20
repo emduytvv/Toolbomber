@@ -212,6 +212,155 @@ def kiem_v2():
     return ok
 
 
+def kiem_v3():
+    """Bước 0 vòng 3. Cố định ngân sách khi vào _dat, không phụ thuộc tải máy."""
+    from types import SimpleNamespace
+    from unittest.mock import patch
+    import nao_pro, vong_noi
+    ok = True
+    def xem(ten, dung, *ct):
+        nonlocal ok
+        ok &= bool(dung)
+        print("ĐẠT " if dung else "SAI ", ten, *(() if dung else ct))
+
+    trong = ["." * 15] * 6 + [".......M......."] + ["." * 15] * 6
+    def ban_moi(bong, may, toc=10):
+        return ban_tay(trong, bong=bong, may=may, suc=7, so_bong=9, toc=toc)
+
+    def buoc(n, s, dt, tre):
+        s = {**s, "t": s["t"] + dt, "gio": s["gio"] + dt, "tre_mang": tre}
+        sks = n.ban.cap_nhat(n.ban.mau._replace(t=s["t"], gio=s["gio"]))
+        n.tam.cap_nhat(n.ban, sks)
+        return n.quyet(n.ban, n.tam, s, sks, None), s
+
+    dat = NaoPro._dat
+    def dat_sau(n, *a):
+        n.t_dau_nhip = dong_ho.perf_counter() - da_tinh
+        return dat(n, *a)
+
+    dong_ho = SimpleNamespace(perf_counter=lambda: 100.0)
+    with patch.object(nao_pro, "time", dong_ho), patch.object(vong_noi, "time", dong_ho), patch.object(NaoPro, "_dat", dat_sau):
+        for da_tinh in (0.0, 0.005):
+            n, _, _, q, s, sk = ban_moi([(7, 3, 1.0, 5)], [(12, 10)])
+            hoan = bool(n.hoan and n.cho_tha)
+            sk.clear()
+            q, s = buoc(n, s, 0.01, 0.5)
+            doi = [z["gio"] for k, z in sk if k == "pro_mang" and z["cu"]]
+            xem(f"trễ 500 ms sau {da_tinh * 1000:g} ms tính: pro_mang đúng một lần ngay nhịp chuyển", hoan == bool(da_tinh) and doi == [round(s["gio"], 2)] and not n.nhe, hoan, doi, n.nhe)
+
+        da_tinh = 0.0
+        n, ban, _, q, s, sk = ban_moi([(7, 3, 2.425, 5)], [(c, 6) for c in range(10, 14)])
+        n.t_space = -9.0      # bàn dựng không thực hiện lệnh thả ở nhịp khởi tạo
+        v = next(v for v in vong_noi.vong.tim(n._tt_chung(9)) if v.day == (97,))
+        n._nhan_vong((1.0, v, 0.5))
+        da_tinh = 0.003
+        q, s = buoc(n, s, 0.047, 0.0)
+        hoan = q.bac == "hoan_nhip_sau" and n.hoan and bool(n.cho_tha)
+        sk.clear()
+        q, s = buoc(n, s, 0.011, 0.160)
+        tha = [k for k, _ in sk if k == "pro_vong_tha"]
+        doi = [z["gio"] for k, z in sk if k == "pro_mang" and z["cu"]]
+        xem("trễ 160 ms sau hoãn 3 ms: bỏ nối 97, tính đủ, chạy ra", hoan and doi == [13.26] and n.tt.ngung_noi and not n.nhe and not q.space and not tha and n.kh is None and q.dich != 97, hoan, q, tha, doi)
+        n.t_space = -9.0
+        with patch.object(n, "_dat_vong", return_value=(0, True, "")) as dat_vong:
+            r = n._dat(300, 260, 1, 97, "cho", 96, None, 9, 0)
+        xem("ngừng nối: chặn riêng ngay trước _dat_vong", not dat_vong.called and not r[1], r)
+        n._nhan_vong((1.0, v, 0.5))
+        xem("ngừng nối: không nhận vòng mới", n.kh is None)
+
+        da_tinh = 0.0
+        n, ban, _, _, _, sk = ban_moi([(7, 3, 1.7, 5), (4, 8, 1.62, 2)], [(9, 6)], toc=8)
+        no = n.td.bong[0][3]
+        v = vong_noi.vong.Vong(52, no, (98,), (no - 0.4,), -1, (99,), 0, 0, 0.3, 0.4)
+        n._nhan_vong((1.0, v, 0.5))
+        cam = n.cam_goc = (no + 0.08, n.now + 0.5)
+        sk.clear()
+        n._rut_chac((1.0, "cho", 100, "", None), n.kq)
+        huy = [z["huy"] for k, z in sk if k == "pro_rut_chac"]
+        xem("khoá thật gốc 52 không dời tâm hay hạn cam_goc T + 80 ms", huy == ["may0"] and n.cam_goc == cam, huy, cam, n.cam_goc)
+        v_cam = v._replace(goc=124, no=no + 0.16, day=(96,))
+        n.luot, n.t_ke, n._cho_cham, n._cho_duyet = 1, -9.0, None, None
+        with patch.object(vong_noi.vong, "tim", return_value=[v_cam]):
+            n._ke_hoach(n.kq, 9)
+        xem("cam_goc T + 80 ms vẫn chặn ứng viên T + 160 ms", n._cho_cham is None and n.cam_goc == cam)
+        n.cam_goc = (-9.0, -9.0)
+        ds = [(0, w) for w in vong_noi.vong.tim(n._tt_chung(9), toi_da=2) if w.goc == 124]
+        n._cho_cham = (n.now, [(1, v)] + ds)
+        n._loc_khoa()
+        con = n._cho_cham[1] if n._cho_cham else []
+        xem("khoá 52, giữ 15 vòng 124 lệch 80 ms", len(ds) == 15 and con == ds, len(ds), len(con))
+
+        n.luot, n.t_ke, n._cho_cham, n._cho_duyet = 1, -9.0, None, None
+        v4 = v._replace(goc=124, no=no + 0.08, day=(96,))
+        with patch.object(vong_noi.vong, "tim", return_value=[v] * 3 + [v4]), patch.object(n, "_doan_dich", return_value=SimpleNamespace(so_bo=lambda w: int(w.goc == 52))):
+            n._ke_hoach(n.kq, 9)
+        xem("ba vòng 52 bị khoá: đôn vòng 124 hạng tư", n._cho_cham and [w for _, w in n._cho_cham[1]] == [v4], n._cho_cham)
+
+        luu = list(n._khoa_nho)
+        ds_bong = n.td.bong
+        n.td.bong = ds_bong[:1]
+        n._giu_khoa()
+        xem("chỉ còn gốc 52: nhớ riêng, không tạo lệnh cam_goc", bool(n._khoa_nho) and n.cam_goc == (-9.0, -9.0))
+        n.td.bong = ds_bong
+        ban.luoi = "1" + ban.luoi[1:]
+        n._giu_khoa()
+        xem("đổi riêng ô 0 ở xa: vẫn nhớ 52", bool(n._khoa_nho))
+        ban.luoi = "0" * 98 + "2" + ban.luoi[99:]
+        n._giu_khoa()
+        xem("đổi ô 98 trên đường cũ: xét lại khoá", not n._khoa_nho and any(k == "pro_khoa_het" and z["vi"] == "ban_doi" for k, z in sk))
+        ban.luoi = "0" * 195
+        n._khoa_nho = luu
+        sk.clear()
+        n.td.bong = [[9, 151, (), no + 0.08, False, 5]]
+        n._giu_khoa()
+        xem("52 mất, 151 nổ muộn 80 ms: quên 52 vì gốc mất", not n._khoa_nho and [z["vi"] for k, z in sk if k == "pro_khoa_het"] == ["goc_no"])
+        n._khoa_nho = luu
+        n.td.bong[0][1] = 52
+        n._giu_khoa()
+        xem("quả khác cùng ô 52: không cấm nhầm ID mới", bool(luu) and not n._khoa_nho)
+
+        n, ban, _, _, s, sk = ban_moi([(14, 6, 0.05, 9)], [(11, 9)])
+        n.mon.cho_nem = {"id": 1, "t": n.now, "d": 7, "tn": n.now + 2.9, "vung": frozenset(range(90, 105)), "muon": n.now + 0.55, "ra": 112}
+        n.cua.dang_no[1] = tuple(n.now + t for t in n.mon.gio_nem(7))
+        sai = (1.0, "cho", 97, "đổi vào vùng", None)
+        with patch.object(n, "_thu_loi", return_value=sai), patch.object(n, "_rut_chac", return_value=sai) as rut:
+            q, s = buoc(n, s, 0.01, 0)
+        vung = n.mon.cho_nem["vung"]
+        xem("Phi tiêu: kiểm lại lối ra sau cả thử lối và rút chắc", rut.call_args.args[0][2] not in vung and q.viec == "cho" and q.dich in n.kq.sach and q.dich not in vung and not q.space, q)
+        n.mon.cho_nem["vung"] = frozenset(range(195))
+        n.o_do, n.tui = ["shield"], {"shield": 1}
+        q, s = buoc(n, s, 0.01, 0)
+        xem("Phi tiêu: hết chỗ trú ngoài vùng thì cứu nguy, bật khiên khi tia sắp tới", q.viec == "cuu_nguy" and not q.space and "shield" in n.bam, q, n.bam)
+        n.mon.cho_nem["vung"] = {112}
+        with patch.object(n.mon, "nhip", return_value=(True, "thả")):
+            r = n._dat(300, 276, 2, 97, "cho", 82, None, 5, 0)
+        xem("Phi tiêu: tâm ở 97, thân còn chạm 112 thì không thả", n.san.o_trung(300, 276) == 112 and not r[1], r)
+        n.cua.het_khien = n.now + 3.0
+        with patch.object(n, "_dat_vong", return_value=(0, True, "")):
+            r = n._dat(300, 276, 2, 97, "cho", 82, None, 5, 0)
+        xem("Phi tiêu: có khiên vẫn không thả khi thân còn trong vùng", r[1:] == (False, "cho_nem_no"), r)
+
+        n, ban, _, _, _, sk = ban_moi([(9, 6, 0.05, 9), (7, 3, 0.05, 9)], [(10, 6)])
+        n.o_do, n.tui = ["dart"], {"dart": 3}
+        n.mon.khi.nem = lambda dg: True
+        for b in n.td.bong: b[4] = True
+        n._tt = None
+        n.luot = 2
+        with patch.object(n.cua, "duyet_no", return_value=False):
+            n.mon._nem(300, 260, 0, 97)
+        a, b = [SimpleNamespace(dung=97, bom=i, h=h, toi=n.now, bay=0.1, som=2.0) for i, h in ((99, 0), (52, 3))]
+        ds = []
+        with patch.object(vong_noi.vong, "tim_nem", return_value=[a, b]), patch.object(vong_noi.vong, "cham_nem_du", side_effect=lambda tt, v: {"may0": 1.0 if v is a else 0.9}):
+            n.mon._cho_nem(n.kq, {}, ds)
+        xem("Phi tiêu: vừa bác 99 từ 97 vẫn rủ ném 52 từ 97", ds and n.mon.huong_nem(97) == 3, ds)
+        n.now += 0.601
+        n.luot = 3
+        ds = []
+        n.mon._cho_nem(n.kq, {}, ds)
+        xem("Phi tiêu: hết nghỉ 0,6 s lại được rủ đúng quả 99", ds and n.mon.huong_nem(97) == 0, ds)
+    return ok
+
+
 def kiem_tay():
     loi = []; ô = lambda c, r: (4 + r) * COT + 3 + c
     def xem(ten, dung, *ct): print("ĐẠT " if dung else "SAI ", ten, *ct); loi.append(ten) if not dung else None
@@ -331,6 +480,7 @@ if __name__ == "__main__":
     if a.cu or a.ban_tay: ok &= kiem_cu()
     if a.ban_tay:
         ok &= kiem_v2()
+        ok &= kiem_v3()
         ok &= kiem_kip()
         ok &= kiem_o_cu()
         ok &= kiem_goc()

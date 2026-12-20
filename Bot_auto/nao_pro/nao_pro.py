@@ -122,6 +122,10 @@ def huong_dung(ts, san, v, x, y, giu=None, da=False):
     return h
 
 
+class HetLoiNem(Exception):
+    """BoNao đòi _chon trả một đích. Ngắt trước khi đi và đặt nếu hết lối sau ném."""
+
+
 class NaoPro(VongNoi, BoNao):
     def __init__(self, so, ts, tsp, su_kien=None, xem=False):
         self.tsp, self.sk = tsp, su_kien or (lambda *a, **k: None); self.danh = tsp["danh"]; self.bam = []; super().__init__(so, ts, xem)
@@ -172,7 +176,10 @@ class NaoPro(VongNoi, BoNao):
         q = self._nhip_tha(ban, tam, s, sks, giu) if self.nhe and (self.cho_tha or self.can_thu) else None
         self.cho_tha = self.can_thu = None                                             # _dat của nhịp đủ bên dưới có thể đặt lại cho nhịp sau
         if q is None:
-            self.nhe = False; self.doi_ben = False; q = super().quyet(ban, tam, s, sks, giu)
+            self.nhe = False; self.doi_ben = False
+            try: q = super().quyet(ban, tam, s, sks, giu)
+            except HetLoiNem as e:
+                q = self._cuu_nguy(ban.minh.x, ban.minh.y, giu, e.args[0], self.san.v, "het_loi_nem")
             q = self._khong_di_bua(ban, q)
             if self.doi_ben and not q.space and not self.bam and q.viec not in ("cuu_nguy", "nhot", "ngoai"):      # đang bị ép mà bên kia quả bóng thoáng hơn hẳn: nhảy đổi bên
                 z = self._nhay_thoat(ban.minh.x, ban.minh.y, giu, False)
@@ -238,7 +245,10 @@ class NaoPro(VongNoi, BoNao):
         if any(n.nhot and not n.guc and (self.dich_tt.get(n.id) or {}).get("nhot") is None for n in ban.may): return None      # địch vừa bị nhốt: cơ hội lao tới chạm, phải tính đủ lại ngay
         if tha and i0 != tha[0] or any(k.loai in ("bong_moi", "thung_vo", "thung_day", "khoang_mat") for k in sks): return None      # thế trận vừa đổi: quyết định cũ không còn đáng tin
         if self.mon.cho_nem and self.mon.cho_nem.get("vung"): return None      # vừa ném Phi tiêu, quả chưa nổ: nhịp nào cũng tính đủ để đi theo lối thoát (không giữ hướng cũ)
-        self.ban, self.tam, self.now = ban, tam, s["t"]; tt = self.tt; tt.cap_nhat(s, ban, sks, tam); self.suc = max(m.suc, 1); san = self.san = self.cua.moi_nhip(ban, tam, self.now); h = q.huong
+        self.ban, self.tam, self.now = ban, tam, s["t"]; tt = self.tt; tt.cap_nhat(s, ban, sks, tam)
+        self._ghi_mang()
+        if tt.ngung_noi: return None      # Bỏ hướng và lệnh hoãn, tính đủ để chạy ra khỏi tia.
+        self.suc = max(m.suc, 1); san = self.san = self.cua.moi_nhip(ban, tam, self.now); h = q.huong
         if not self.cua.duyet_di(x, y, h, san, len(q.duong) > 1 or q.dich != i0)[0] or q.viec == "cho" and san.khoang[q.dich]: return None
         self.can = tt.mon_can(); self.do_can = {cs((d.c, d.r)) for d in ban.mau.do if d.ma in self.can}; self.da_pha = self._da_pha(); self._thung = {}; self.muc_nho = {}
         suat = m.bong - sum(not b.mat and b.id in tt.bong_minh for b in ban.bong.values()) - len(self.cua.cho); self._nhin_dich(); self.giu_h = giu
@@ -303,6 +313,7 @@ class NaoPro(VongNoi, BoNao):
 
     def _lay_mon(self, now):
         """cua_pro gọi đầu mỗi nhịp, sau khi có trạng thái mình"""
+        if self.tt.mang_doi is not None: self._ghi_mang()      # nhịp đủ có thể vào cứu nguy trước _chon
         self._doc_da(); dinh, xa, ke = self.mon.doc(self.s_tho, now); self.cua.dat_mon(now, dinh, xa, ke)
 
     t_da = -9.0; t_minh_nhot = None
@@ -691,13 +702,22 @@ class NaoPro(VongNoi, BoNao):
     def _chon(self, kq, suat, giu, sach):
         if not self.danh: return super()._chon(kq, suat, giu, sach)
         self.so_bit = 0; cho_hien = {c[0] for c in self.cua.cho}; self._bit_nho = {}; nut = None; self.giu_h = giu; self._it = {}; self._pha(); self._nhin_dich(); self._giu_khoa(); self._ghi_mang(); cu_qua = self.tsp["cu"]["qua"] if self.tt.cu else 0.0
-        self._khoan(kq, sach); ds = self._ung_vien(kq, suat, giu, sach)
+        vn, ra_n = self.mon.vung_nem()
+        thoat_nem = vn and self.mon.trong_vung(self.ban.minh.x, self.ban.minh.y, vn)
+        if thoat_nem:
+            # Không mở việc đánh hay gọi lay_dich (có thể ghi ô chưa sạch vào kq.sach).
+            if self.tt.ngung_noi: self._ke_hoach(kq, suat)
+            ds = super()._ung_vien(kq, suat, giu, sach)
+        else:
+            self._khoan(kq, sach); ds = self._ung_vien(kq, suat, giu, sach)
         if self.tt.cu and not sach:                                          # DỮ LIỆU CŨ mà đang đứng trong vùng sẽ nổ: việc duy nhất là RA KHỎI TIA, ô sạch tới sớm nhất trước (review lô 6)
             ra = self.tsp["cu"]["ra_giay"]; ds = [(z[0] - ra * (kq.sach[z[2]] - self.now), *z[1:]) for z in ds if z[1] == "cho" and z[2] in kq.sach] or ds
-        vn, ra_n = self.mon.vung_nem()
         if vn:                                                               # VỪA NÉM PHI TIÊU, quả bị ném chưa nổ (soi lô 8, 161448 giây 77,53: ném xong còn chọn NỐI ngay ô 71 trong vùng quả đó, đứng lắc tại chỗ tới lúc bí): ĐI THEO lối đã duyệt
-            m = self.ban.minh; g, th = self.tsp["mon"]["nem_ra"]; ngoai = [z for z in ds if z[2] not in vn]      # không nhận việc nào (nối, chờ, múa, farm...) có đích nằm trong vùng quả đó
-            if kq.i0 in vn or self.san.o_trung(m.x, m.y) in vn: ds = [(z[0] + (th if z[2] == ra_n else 0.0) - g * (kq.sach[z[2]] - self.now), *z[1:]) for z in ngoai if z[1] == "cho" and z[2] in kq.sach] or ngoai or ds      # còn đứng trong vùng: việc duy nhất là RA, ô trú đã duyệt lúc ném trước, rồi tới ô sạch tới sớm nhất
+            g, th = self.tsp["mon"]["nem_ra"]; ngoai = [z for z in ds if z[2] not in vn]
+            if thoat_nem:
+                ds = [(z[0] + (th if z[2] == ra_n else 0.0) - g * (kq.sach[z[2]] - self.now), *z[1:])
+                      for z in ngoai if z[1] == "cho" and z[2] in kq.sach and kq.du(z[2]) >= self.tsp["mon"]["du_nem"]]
+                if not ds: raise HetLoiNem(suat)
             else: ds = ngoai or ds
         ds.sort(key=lambda z: -z[0]); tot = None; d = self.d; phat = d["nhot"]; co_farm = False; self.ung = ds[:6]; han_chon = self.t_dau_nhip + self.tsp["tran_chon"]; gan = [o_(o_cua(e["x"], e["y"])) for e in self.td.dich]
         for n, (x, viec, i, chu, dl) in enumerate(ds):
@@ -740,10 +760,22 @@ class NaoPro(VongNoi, BoNao):
             if z: tot = (0.0, "day", z[0], f"đẩy thùng {o_(z[2])} mở lối", z)
         if tot and (tot[2] not in kq.sach or tot[1] == "nhat" and isinstance(tot[4], tuple) or tot[1] in ("don", "noi", "nem") and kq.sach[tot[2]] > tot[4][1] + 0.01):
             kq.lay_dich(tot[2])                                              # tới TRƯỚC khi nổ; kq.sach của ô này có thể là đường "trú chỗ khác, nổ xong mới quay lại" (lô 10:49: nối chỉ 5 và 1 quả vì lỗi này)
-        tot = self._thu_loi(tot, kq, sach); tot = self._rut_chac(tot, kq)
+        tot = self._thu_loi(tot, kq, sach)
+        if thoat_nem: tot = self._xac_nhan_ra(tot, kq, vn, suat)
+        tot = self._rut_chac(tot, kq)
+        if thoat_nem:
+            tot = self._xac_nhan_ra(tot, kq, vn, suat)      # _rut_chac có thể thay cả cây đường
+            self.dang = (tot[1], tot[2])
+            return tot      # không nhảy đổi bên sau khi chốt lối ra
         if tot and tot[1] == "cho" and tot[3] == "rình gốc sắp nổ": self.t_dung_san = self.now
         self.dang = (tot[1], tot[2]) if tot else (None, -1)
         self.doi_ben = bool(tot and tot[1] in ("cho", "mua") and self.san.bong and self._o_thoat(kq.i0) <= self.tsp["lo_xo"]["ep"] and any(abs(e["x"] - self.ban.minh.x) + abs(e["y"] - self.ban.minh.y) < 200 for e in self.td.dich)); return tot
+
+    def _xac_nhan_ra(self, tot, kq, vung, suat):
+        if tot and tot[1] == "cho" and tot[2] not in vung and tot[2] in kq.sach and kq.du(tot[2]) >= self.tsp["mon"]["du_nem"]: return tot
+        j = self.mon.loi_nem(kq, vung)
+        if j is None: raise HetLoiNem(suat)
+        return (0.0, "cho", j, "ra khỏi vùng Phi tiêu", None)
 
     doi_ben = False; _rut = (-9.0, None); _chac = (None, -9.0); _rut_buoc = None
     def _rui(self, duong, i0):
@@ -789,46 +821,92 @@ class NaoPro(VongNoi, BoNao):
         self._rut = (self.now, j)
         if huy:                                                              # chỉ HUỶ vòng khi máy thật sự khoá được; còn lại chỉ ĐỔI ĐƯỜNG nhịp này, giữ kế hoạch (lô 5: 93 lần rút, 87 lần không thấy khoá)
             self.t_vi = self.now; self.vi_don = "may_khoa_lung"; self._bo_vong("rut")
-            z = {"no": kh["no"], "duong": set(cu) | set(kh["day"]) | set(kh["ra"]), "tru": {kh["ra"][-1], cu[-1]}, "t": self.now, "thay": self.now, "huy": huy, "goc": kh["goc"]}; z["dau"] = self._dau_khoa(z)      # NHỚ gốc vừa bị khoá tới khi nguy cơ đổi (soi lô 8: 160507 gốc 164 dựng lại rồi huỷ lại 3 lần trong 0,3 s)
-            self._khoa_nho = [q for q in self._khoa_nho if abs(q["no"] - z["no"]) >= 0.1] + [z]; self._giu_khoa(); self._loc_khoa()
+            o, ma = kh["goc"], kh.get("id_goc")
+            dung_id = kh.get("v") is None and ma is None and not any(b[1] == o for b in self.td.bong)
+            if dung_id:
+                # Kế hoạch cũ dựng bằng ID, không có Vong. Quy về ô và ID trước khi nhớ.
+                o, ma = next(((b[1], b[0]) for b in self.td.bong if b[0] == o), (o, None))
+            z = {"no": kh["no"], "duong": set(cu) | set(kh["day"]) | set(kh["ra"]), "tru": {kh["ra"][-1], cu[-1]},
+                 "t": self.now, "thay": self.now, "huy": huy, "goc": o, "id": ma, "dung_id": dung_id}
+            z["dau"] = self._dau_khoa(z)
+            self._khoa_nho = [q for q in self._khoa_nho if q["goc"] != z["goc"]] + [z]
+            self._giu_khoa(); self._loc_khoa()
         return (tot[0], "cho", j, "rút đường chắc", None)
 
     _khoa_nho = ()
+    _cam_theo_gio = VongNoi.cam_goc
+    _dang_tim_vong = False
+
+    @property
+    def cam_goc(self):
+        """Chỉ kế hoạch cũ truyền ID thay ô mới đọc khoá qua thuộc tính này.
+        Vòng thật và bộ tìm luôn dùng nguyên lệnh cấm theo giờ của VongNoi."""
+        cam = self._cam_theo_gio
+        if self._dang_tim_vong or not self._khoa_nho or cam[1] > self.now: return cam
+        z = self._khoa_nho[-1]
+        if not z["dung_id"]: return cam
+        c = self.tsp["rut"]
+        return z["no"], min(z["thay"] + c["nho_s"], z["no"] - c["goc_con"])
+
+    @cam_goc.setter
+    def cam_goc(self, cam):
+        self._cam_theo_gio = cam
+
     def _giu_khoa(self):
         """GỐC VỪA BỊ HUỶ VÒNG VÌ MÁY KHOÁ: không dựng lại vòng cho chính gốc đó chừng nào NGUY CƠ CHƯA ĐỔI = phép thử khoá (_khoa_o, đúng đường cũ + ô vòng + lối ra lúc huỷ) còn báo có máy khoá,
         hoặc mới thôi báo chưa đủ rut.nho_s giây (máy đi qua lại sát mép ô thì phép thử bật tắt từng nhịp: 160507 thôi báo 0,06-0,1 s rồi báo lại).
         Hết nhớ khi: gốc đã nổ (goc_no); gốc còn < goc_con giây (goc_gan: từ đó _khoa_that không huỷ nữa, y như cũ); bàn đổi trên chính các ô đã nhớ (ban_doi, _dau_khoa); phép thử im đủ nho_s giây (het_khoa = máy đó đi khỏi / bị nhốt).
-        Cách chặn: cam_goc của vong_noi cho 1 gốc (bộ tìm vòng bỏ mọi vòng của gốc đó) + _ke_hoach bên dưới lọc ứng viên cho các gốc còn lại (2 gốc cùng bị 1 máy khoá: 160507 gốc 143 và 164 huỷ xen kẽ).
+        Lọc theo ô gốc và ID. Không ghi vào cam_goc của các lệnh cấm theo giờ nổ.
         Cửa an toàn giữ nguyên: lần huỷ ĐẦU của mỗi ca vẫn do _khoa_that quyết y như cũ; đây chỉ thôi dựng lại rồi huỷ lại cùng một vòng (160507 giây 145,87-146,16: 3 lần; 163130 giây 67,78-67,89: 2 lần)"""
         if not self._khoa_nho: return
         now = self.now; c = self.tsp["rut"]; con = []
         for z in self._khoa_nho:
             vi = None
-            if not any(abs(b[3] - z["no"]) < 0.09 for b in self.td.bong): vi = "goc_no"
+            b = next((b for b in self.td.bong if b[1] == z["goc"] and (z["id"] is None or b[0] == z["id"])), None)
+            if b is not None: z["id"], z["no"] = b[0], b[3]
+            if b is None: vi = "goc_no"
             elif z["no"] - now < c["goc_con"]: vi = "goc_gan"
             elif z["dau"] != self._dau_khoa(z): vi = "ban_doi"
             elif self._khoa_o(z["no"], z["duong"], z["tru"]): z["thay"] = now
             elif now - z["thay"] >= c["nho_s"]: vi = "het_khoa"
             if vi is None: con.append(z)
             else: self.sk("pro_khoa_het", gio=round(self.ban.mau.gio, 2), goc=z["goc"], huy=z["huy"], giu=round(now - z["t"], 3), vi=vi)
-        self._khoa_nho = con; cam = self.cam_goc; z = next((z for z in con if abs(cam[0] - z["no"]) < 0.1), None)
-        if z is None and con and cam[1] <= now: z = con[-1]                    # không đè lệnh cấm đang chạy của gốc KHÁC (rút sau khi đã thả, máy canh cửa, cửa đóng)
-        if z is not None: self.cam_goc = (z["no"], max(cam[1] if abs(cam[0] - z["no"]) < 0.1 else 0.0, now + 0.1))
+        self._khoa_nho = con
 
-    def _goc_khoa(self, no): return any(abs(z["no"] - no) < 0.1 for z in self._khoa_nho)
+    def _nhan_vong(self, tot, lich=None):
+        if tot and self.tt.ngung_noi: return
+        super()._nhan_vong(tot, lich)
+        if self.kh:
+            self.kh["id_goc"] = next((b[0] for b in self.td.bong if b[1] == self.kh["goc"]), None)
 
     def _ke_hoach(self, kq, suat):
-        """+ gốc đang bị nhớ là "máy khoá" thì bỏ khỏi danh sách vòng chờ chấm (vong_noi._ke_hoach chỉ cấm được 1 gốc qua cam_goc)"""
-        super()._ke_hoach(kq, suat); self._loc_khoa()
+        """VongNoi cắt [:xet] ngay khi xếp hạng. Xin đủ danh sách rồi lọc trước khi cắt."""
+        if not self._khoa_nho: return super()._ke_hoach(kq, suat)
+        self._loc_khoa()
+        tsp = self.tsp
+        self._dang_tim_vong = True
+        self.tsp = {**tsp, "vong": {**tsp["vong"], "xet": None}}
+        try: super()._ke_hoach(kq, suat)
+        finally: self.tsp = tsp; self._dang_tim_vong = False
+        self._loc_khoa()
+        if self._cho_cham:
+            t0, ds = self._cho_cham
+            self._cho_cham = (t0, ds[:tsp["vong"]["xet"]])
 
     def _loc_khoa(self):
-        if not self._khoa_nho: return
-        if self._cho_cham: t0, ds = self._cho_cham; ds = [z for z in ds if not self._goc_khoa(z[1].no)]; self._cho_cham = (t0, ds) if ds else None
-        if self._cho_duyet and self._goc_khoa(self._cho_duyet[1][1].no): self._cho_duyet = None
+        if not self._khoa_nho or not (self._cho_cham or self._cho_duyet): return
+        # _giu_khoa đã đối chiếu ID với dự báo nhịp này. Vong chỉ mang ô gốc.
+        cam = {z["goc"] for z in self._khoa_nho}
+        if self._cho_cham:
+            t0, ds = self._cho_cham
+            ds = [z for z in ds if z[1].goc not in cam]
+            self._cho_cham = (t0, ds) if ds else None
+        if self._cho_duyet and self._cho_duyet[1][1].goc in cam: self._cho_duyet = None
 
     def _dau_khoa(self, z):
         """dấu của bàn trên các ô đã nhớ lúc huỷ vòng: lưới + bóng đang nằm / lệnh chờ hiện trên đường cũ, ô vòng, lối ra, chỗ trú. Khác đi = đường cũ hết đúng, phải xét lại từ đầu"""
-        o = z["duong"] | z["tru"]; return (self.ban.luoi, frozenset(i for i in self.san.bong if i in o), frozenset(c[0] for c in self.cua.cho if c[0] in o))
+        o = z["duong"] | z["tru"] | {z["goc"]}
+        return (tuple(self.ban.luoi[i] for i in sorted(o)), self.san.bong.intersection(o), frozenset(c[0] for c in self.cua.cho if c[0] in o))
 
     def _khoa_that(self, cu):
         """máy gần (<= gan_px) tới kịp (<= toi_s) ô nằm trên đường cũ / ô vòng / lối ra của vòng, hoặc tới ô trong vùng sắp nổ mà bom nó nổ lây quét chỗ trú; chỉ khi gốc còn >= goc_con giây.
@@ -868,6 +946,7 @@ class NaoPro(VongNoi, BoNao):
     def _cuu_nguy(self, *a):
         if self.danh: self.sk("pro_het_duong", gio=round(self.ban.mau.gio, 2)) if self.now - getattr(self, "_t_hd", -9) > 0.5 else None; self._t_hd = self.now
         if self.danh:
+            if self.mon.cho_nem: self.giu_mat = (-9.0, None)      # cả đá mở lối / nhảy cứu nguy cũng phải được đổi hướng
             z = self._da_mo_loi(a[0], a[1])
             if z is not None:
                 if self.now - self.t_da > 0.5: self.t_da = self.now; self.sk("pro_da", gio=round(self.ban.mau.gio, 2), bong=z[1], toi=z[2])
@@ -977,13 +1056,15 @@ class NaoPro(VongNoi, BoNao):
     def _dat(self, x, y, h, i0, viec, dich, dl, suat, muc):
         if not self.danh: return super()._dat(x, y, h, i0, viec, dich, dl, suat, muc)
         now = self.now; ts = self.ts; tsp = self.tsp; n = self.so_thung(i0)[0]
+        if self.mon.cho_nem and self.mon.trong_vung(x, y, self.mon.cho_nem.get("vung")): return n, False, "cho_nem_no"
         if viec != "khoan":
             r = self.mon.nhip(x, y, h, i0, suat, muc)
             if r is not None: return n, r[0], r[1]
-            if i0 in (self.mon.vung_nem()[0] or ()): return n, False, "cho_nem_no"      # vừa ném Phi tiêu, còn đứng trong vùng quả sắp bị kích nổ: không thả gì ở đây (quả nối / farm / múa thả vào là nổ lây ngay, bó thêm đường mình), ra trước đã
+        if self.tt.ngung_noi and viec == "noi": return n, False, "du_lieu_cu"
         if viec == "khoan" or muc or suat <= 0 or now - self.t_space < ts["nghi_space"] or i0 in self.san.bong: return super()._dat(x, y, h, i0, viec, dich, dl, suat, muc) if viec != "khoan" else (n, False, "dang_khoan")
-        z = self._dat_vong(x, y, h, i0, suat, n)
-        if z is not None: return z
+        if not self.tt.ngung_noi:
+            z = self._dat_vong(x, y, h, i0, suat, n)
+            if z is not None: return z
         tre = (time.perf_counter() - self.t_dau_nhip) > tsp["tran_dat"] and not self.nhe      # nhịp này đã dài: hoãn việc duyệt sang nhịp sau (nhịp đó không quét đòn)
         d = self.td.don(i0, now, self.suc) if self.td.dich and not self.tt.ngung_noi else None      # dữ liệu cũ: không ra đòn nối / kẹp (review lô 6); farm và gốc múa vẫn qua cửa, cửa đã dời giờ nổ sớm lên
         p = d.p if d is not None else 0.0; c = tsp["ke"]; v = 0.0      # p = bảng đo thật: địch cần bao lâu để ra so với giờ còn lại

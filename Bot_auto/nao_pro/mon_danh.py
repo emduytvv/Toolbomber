@@ -9,6 +9,7 @@ import struct
 from dataclasses import replace as _dn_thay
 from duong import BEN, VEC, buoc_tu, cs, o_, o_cua, tam_px
 from kieu import COT, HANG, O_PX
+from nguy import dien_tich_chong
 from nap_mon import nap_mon
 vong, _dn = nap_mon("vong", "don_no")
 
@@ -66,7 +67,8 @@ class MonDanh:
     def __init__(self, nao): self.nao = nao; self.ts = nao.tsp["mon"]; self.sk = nao.sk; self.khi = KhiNao(self); self.toc_pt = None; self.tre_pt = None; self.xoa()
 
     def xoa(self):
-        self.dl = _dn.Dinh(); self.t_thu_luot = -9.0; self.vi_luot = ""; self.t_mon = {}; self.hut = {}; self.so = {"remote": 3, "dart": 3, "pin": 3, "khien": 3}; self.kip = None; self.t_kich = -9.0; self.buoc = None; self.t = 0.0; self.o = None; self.t_danh = -9.0; self.cho_nem = None; self.dinh_cu = set(); self.khien_tay = -9.0; self.luot = 0; self.kieu_cu = ""; self.da_dung = {}; self.t_bay = -9.0; self.cho_bay = None; self.o_bay = {}; self.het_tang = -9.0; self.hb = 0; self.dinh_bay = {}; self.t_mo_xong = -9.0; self.n_o_bay = True; self.nem_bo = None; self.t_nem_bo = (None, -9.0)
+        self.dl = _dn.Dinh(); self.t_thu_luot = -9.0; self.vi_luot = ""; self.t_mon = {}; self.hut = {}; self.so = {"remote": 3, "dart": 3, "pin": 3, "khien": 3}; self.kip = None; self.t_kich = -9.0; self.buoc = None; self.t = 0.0; self.o = None; self.t_danh = -9.0; self.cho_nem = None; self.dinh_cu = set(); self.khien_tay = -9.0; self.luot = 0; self.kieu_cu = ""; self.da_dung = {}; self.t_bay = -9.0; self.cho_bay = None; self.o_bay = {}; self.het_tang = -9.0; self.hb = 0; self.dinh_bay = {}; self.t_mo_xong = -9.0; self.n_o_bay = True; self.nem_bo = None
+        self.t_nem_bo = {}; self.nho_nem = {}; self._nem_uv = {}; self.t_tim_nem = -9.0
 
     # ---- đồ ----
     def con(self, mon):
@@ -221,15 +223,27 @@ class MonDanh:
         if not b[4]: dg = (dg[0] * 0.8, dg[1] * 0.6, *dg[2:])                      # ưu tiên bom của mình (người dùng 19/12)
         if not self.khi.nem(dg): return None
         cua = n.cua; cua.kq_thu = None                                        # CỬA NÉM (soi lô 8, 161448 giây 77,45: tự ném kích bom máy cách 2 ô rồi bí): duyệt theo giờ nổ SỚM nhất t1, tính cả giu_mat giây còn giữ mặt (chưa chạy được), dư >= du_nem; thiếu thì KHÔNG ném
-        if not cua.duyet_no(x, y, h, {b[0]: (now + t1, now + t2)}, ts["du_nem"], ts["giu_mat"]):
-            self.t_nem_bo = (i0, now)                                         # chỗ đứng này vừa bị cửa bác: _cho_nem thôi rủ tới đây một lúc (không đứng im quay mặt vào bom chờ)
+        ok = cua.duyet_no(x, y, h, {b[0]: (now + t1, now + t2)}, ts["du_nem"], ts["giu_mat"])
+        ra = self.loi_nem(cua.kq_thu, dg[4]) if ok else None
+        if not ok or (ra is None and cua.khien_con() < t2 + 0.9 and self.trong_vung(x, y, dg[4])):
+            self.t_nem_bo[(i0, b[0])] = now + ts["nghi_ru_nem"]
             if self.nem_bo != b[0]: self.nem_bo = b[0]; kq = cua.kq_thu; self.sk("pro_nem_khong", gio=round(n.ban.mau.gio, 2), o=b[1], d=d, minh=i0, trong=i0 in dg[4], p=round(dg[0], 2), du=round(max((min(kq.du(j), 9.0) for j in kq.sach), default=-1.0), 3) if kq else None, som=round(t1, 3))
             return None
-        kq = cua.kq_thu; ra = max((j for j in kq.sach if j not in dg[4] and kq.du(j) >= ts["du_nem"]), key=lambda j: (min(kq.du(j), 9.0), -kq.sach[j]), default=None)      # lối ĐÃ DUYỆT: ô trú ngoài vùng quả bị ném, dư nhiều nhất
         if not self._bam("dart", now): return None
         cua.dang_no[b[0]] = (now + t1, now + t2); n.giu_mat = (now + ts["giu_mat"], h); self.cho_nem = {"id": b[0], "t": now, "d": d, "tn": b[3], "vung": frozenset(dg[4]), "muon": now + t2, "ra": ra}; self.ghi(now, "nem", dg, b[1], now + (t1 + t2) / 2, d=d, minh=b[4], muc="nhot", may_vung=sum(o_cua(e["x"], e["y"]) in dg[4] for e in td.dich), p_may={k: round(q, 2) for k, q in p.items()}); return False, "nem"
 
-    nem_bo = None; t_nem_bo = (None, -9.0)
+    def trong_vung(self, x, y, vung):
+        """Tâm hoặc thân còn trong vùng, kể cả khi thân vắt qua nhiều ô tia."""
+        if not vung: return False
+        san = self.nao.san
+        return (o_cua(x, y) in vung or san.o_trung(x, y) in vung or
+                sum(dien_tich_chong(x, y, o_(j)) for j in vung) >= san.dien_tich)
+
+    def loi_nem(self, kq, vung):
+        """Trong các đường đã duyệt ở nhịp này, lấy ô trú ngoài vùng dư nhiều nhất."""
+        return max((j for j in kq.sach if j not in vung and kq.du(j) >= self.ts["du_nem"]),
+                   key=lambda j: (min(kq.du(j), 9.0), -kq.sach[j]), default=None)
+
     def vung_nem(self):
         """vừa ném Phi tiêu, quả bị ném CHƯA nổ: vùng nổ của nó (frozenset ô) + ô trú đã duyệt lúc ném; không thì (None, None). Có khiên che hết vụ nổ thì thôi.
         NaoPro dùng để ĐI THEO lối đã duyệt: không nhận việc nằm trong vùng này, không thả bom trong vùng này cho tới khi quả nổ (soi lô 8: 161448 giây 77,53 ném xong còn chọn NỐI ngay ô 71 trong vùng)"""
@@ -324,20 +338,26 @@ class MonDanh:
 
     def _cho_nem(self, kq, nen, ds):
         """chỗ đứng ném Phi tiêu cho cụm của MÌNH nổ sớm: tìm bằng ../mon/vong.tim_nem (thẳng hàng, đường trống, ném xong bước ngang khỏi tia kịp); chỉ đi khi có địch không kịp ra"""
-        n = self.nao; now = n.now; ts = self.ts; nho = self.nho_nem
+        n = self.nao; now = n.now; ts = self.ts
         if n.luot % 3 == 2 and not n.nhe and now - self.t_tim_nem > 0.12 and not n._sat_noi():
-            self.t_tim_nem = now; self.nho_nem = nho = {}; tt = n._tt_chung(1)
+            self.t_tim_nem = now; self._nem_uv = {}; tt = n._tt_chung(1)
+            self.t_nem_bo = {k: t for k, t in self.t_nem_bo.items() if t > now}
+            ids = {b[1]: b[0] for b in n.td.bong}
             for v in vong.tim_nem(tt):
                 if tt.bong[v.bom][2] is not True: continue
                 p = sum(q * n._gia_dich(k) for k, q in vong.cham_nem_du(tt, v).items())
-                if p >= ts["p_nem"] and p >= self.khi.nguong("dart") and (v.dung not in nho or p > nho[v.dung][0]): nho[v.dung] = (p, v.h, v.toi + v.bay + v.som)
+                if p >= ts["p_nem"] and p >= self.khi.nguong("dart"):
+                    self._nem_uv[v.dung, ids[v.bom]] = (p, v.h, v.toi + v.bay + v.som)
+        if not self._nem_uv: self.nho_nem = {}; return
+        # Một chỗ có thể ném nhiều quả. Lọc theo đúng ID trước khi chọn hướng tốt nhất.
+        self.nho_nem = nho = {}
+        for (i, ma), z in self._nem_uv.items():
+            if now < self.t_nem_bo.get((i, ma), -9.0): continue
+            if i not in nho or z[0] > nho[i][0]: nho[i] = z
         for i, (x, h, no) in nho.items():
-            if i == self.t_nem_bo[0] and now - self.t_nem_bo[1] < 0.6: continue      # cửa ném vừa bác đúng chỗ đứng này
             t = kq.sach.get(i); t = t if t is not None and t < no - 0.8 else min((v[0] for k, v in kq.moi_nut() if k >> 4 == i and v[0] < no - 0.8), default=None)
             if t is not None and t - now < 0.9: ds.append((nen.get(i, 0.0) + n.d["co_viec"] + n.d["don"] * min(x, 1.5) / (t - now + n.d["goc"]), "nem", i, "chỗ ném phi tiêu", (0, t, no, t)))
-    t_tim_nem = -9.0
 
-    nho_nem = {}
     def huong_nem(self, i0):
         """đang ở ô ném: quay mặt về phía bom"""
         z = self.nho_nem.get(i0); return z[1] if z else None
