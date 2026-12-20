@@ -1,0 +1,27 @@
+Bạn là PHIÊN CODEX SOI não chuyên nghiệp HLM36 (phiên đã soi lô 6, báo cáo tai_lieu/phan_tich/20261220_pro_lo6.md). Việc lần này: soi LÔ 8 để quyết "bước 0" của kế hoạch não pro v2: GIỮ bản sửa `074e5fa` hay KHÔNG. Viết tiếng Việt có dấu, câu ngắn. Người dùng yêu cầu soi công tâm, tìm lỗi liên tục để sửa, soi cả trận không thua. Mọi đường dẫn tính từ ~/BomberTool/Bot_auto.
+
+DỮ LIỆU
+- Lô 8 = 6 trận xen kẽ, cùng buổi, cùng phòng khoá (mình + 4 máy Cực khó, Thuyền Chiến 15), cả 6 trận mạng SẠCH (trễ p95 41–50 ms). Danh sách: do_dac/ban_ghi/lo_lo8.json; log: do_dac/ban_ghi/lo8.log (từ dòng "16:01:26").
+  · BẢN CŨ commit d6f8b83 (dấu bản be1344bc): 20261220_160154, 160821, 161448.
+  · BẢN MỚI commit 074e5fa (dấu bản bee6fff4, cây làm việc): 20261220_160507, 161135, 161802. Thêm 1 trận thử cùng bản mới trước lô: 20261220_153556 (thắng giây 176, hạ 4/4).
+  · Bản ghi: do_dac/ban_ghi/<tên>_pro.jsonl.gz. Code bản cũ đã xuất ra do_dac/ban_ghi/ban_lo/d6f8b83a57/Bot_auto/; bản mới = nao_pro/, nao/, mon/ hiện tại. Khác nhau: `git diff d6f8b83 074e5fa -- nao_pro nao mon` (gồm 2 lượt sửa: 89570e1 theo soi lô 5, 074e5fa theo soi lô 6 của bạn).
+- Số đã chấm (người điều phối chạy; bảng điểm cham/bang_diem.py đang được phiên khác sửa nên coi là SƠ BỘ, bạn tự kiểm lại số nào dùng để kết luận):
+  · Máy chết: cũ 3 / 3 / 3, mới 1 / 1 / 1. Không trận nào hạ đủ 4 máy trong 180 s. Giây hạ máy đầu: cũ 85 / 64 / 131, mới 158 / 176 / 83.
+  · Mình dính: cũ 1 (mất khiên tự động giây 77,72 trận 161448, bom máy), mới 0. Hết đường tự khai 2 / 2.
+  · Máy bị bom mình nhốt mỗi phút: cũ 2,11, mới 2,00. Mọi lần máy bị nhốt: cũ 60, mới 45. Nhốt → gục: cũ 9/60, mới 3/45. Số lần nhắm chạm (bot tự khai): cũ 24 chết 9, mới 12 chết 3.
+  · Rút (bỏ vòng): cũ 29 / 54 / 43; mới 36 / 43 / 24, trong đó "rút huỷ vòng vì máy khoá" 36 / 43 / 23 (gần hết).
+  · Nối: gốc được nối cũ 22,5 %, mới 20,4 %; quả cuối hiện lúc gốc còn ≤ 0,35 s cũ 32,7 % (trung vị 0,40 s), mới 58,3 % (0,34 s); vòng 2 quả cũ 10, mới 22.
+  · Món (dùng → có ích): Đinh cũ 9 → 8, mới 9 → 4; Bóng điều khiển cũ 9 → 6, mới 9 → 3; Phi tiêu cũ 8 → 5, mới 5 → 4.
+- Công cụ chỉ đọc: `~/SacNuocAutoClick/.venv/bin/python nao_pro/mo_tran.py FILE`, nao_pro/dat_lo.py GIỜ…, nao_pro/dem_sat.py, dem_phu.py, cham/bang_diem.py --lo do_dac/ban_ghi/lo_lo8.json --tung-tran, `nao_pro/vong_pro.py --xem FILE` (phát lại, không gửi phím).
+
+CÂU HỎI, trả lời theo thứ tự
+1. VÌ SAO BẢN MỚI HẠ MÁY ÍT HƠN 3 LẦN dù số lần nhốt máy bằng bom mình ngang nhau. Lần từng lần máy bị nhốt ở 3 trận bản mới mà KHÔNG chết (trận + giây + máy nào): lúc đó bot ở đâu, cách bao xa, đang làm gì (rút vì "máy khoá"? bị bom / tia chặn? không nhắm chạm?), máy thoát bằng gì (Kim, đồng đội chạm cứu, tự hết giờ) sau bao lâu. So với các lần bản cũ chạm chết được. Chỉ tới dòng code của 89570e1 / 074e5fa gây ra khác biệt. Nói rõ phần nào ĐO ĐƯỢC, phần nào SUY ĐOÁN.
+2. Vì sao Đinh và Bóng điều khiển của bản mới kém hẳn (Đinh 8/9 → 4/9, Bóng điều khiển 6/9 → 3/9): do bản sửa, do may rủi 9 mẫu, hay do bảng điểm đếm sai. Từng phát hụt: trận + giây + vì sao.
+3. Giữ mạng: lần bản cũ mất khiên tự động (161448 giây 77,72) bản mới có tránh được không (phát lại nếu được). Bản mới có pha "suýt dính" nào không (thoát nhờ may, khiên tay, đứng trong tia còn < 0,1 s).
+4. Các lỗi bạn nêu ở soi lô 6 (hồi quy nới lối, trừ lịch hai lần, tin giờ nổ cũ khi bom hiện trễ, dat_lo đếm thiếu): cái nào hết THẬT trong trận sạch, cái nào chưa có dịp thử vì lô này không lag.
+5. Lỗi MỚI của bản mới, xếp theo số máy mất hạ / số giây mất: trận + giây, dòng code, cách sửa, cách kiểm.
+6. KẾT LUẬN BƯỚC 0, chọn một: (A) GIỮ 074e5fa nguyên; (B) GIỮ phần giữ mạng của 074e5fa nhưng phải sửa phần làm mất hạ máy (ghi đúng những chỗ cần trả / sửa, tối đa 5 mục, mục nào sửa bằng thông số thì ghi tên khoá); (C) BỎ, về d6f8b83. Với cỡ mẫu 3 + 3 trận thì kết luận này chắc tới đâu, cần đánh thêm gì để chắc (ví dụ 1 lô đảo thứ tự).
+Ghi nhớ khi kết luận: gốc được nối thấp (~20 %) là giới hạn đã biết của cách chọn chỗ nối, sẽ viết lại ở bước 4 (dồn địch hết đường + nối tự do), KHÔNG tính là lỗi của bản này. Phòng tập hết giờ ở 180 s.
+
+LUẬT: CHỈ ĐỌC. Không sửa .py / .json, không commit. Không chạy tool đụng game (vong_pro.py --choi, danh_lo.py, phong_lo.py, truoc_tran.py, choi_lo.py), không gửi phím / chuột, không mở socket /tmp/sacnuoc_*, không đọc treo/tai_khoan.json, không đụng san_boss/ và bản ghi các nick cày vàng. Lệnh nặng chạy từng cái một qua do_dac/nang.sh (đứng chờ quá 2 phút = đang có trận thật: đợi). Script tạm để thư mục con mới dưới /private/tmp, chạy python -I, không đặt tên trùng module dự án.
+CHỈ GHI ĐÚNG 1 FILE: tai_lieu/phan_tich/20261220_pro_lo8.md (gọn, tối đa ~90 dòng): trả lời 1–6, bảng lỗi (trận + giây + dòng code + cách sửa + cách kiểm), tách ĐO ĐƯỢC và SUY ĐOÁN. Dòng cuối file: <!-- DU -->

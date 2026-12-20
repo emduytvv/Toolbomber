@@ -1,0 +1,46 @@
+Bạn là PHIÊN CODEX SỬA (khác phiên Codex soi) cho dự án bot game "Sặc Nước Online". Việc: sửa TOOL PHÂN TÍCH ĐỊCH ("sổ địch", bước 1 của kế hoạch não pro v2) theo báo cáo của phiên soi. Đây là "bước 1, vòng sửa 1 / tối đa 3". Trả lời tiếng Việt có dấu, câu ngắn.
+
+ĐỌC TRƯỚC
+- Báo cáo soi (danh sách việc của bạn): ~/BomberTool/Bot_auto/tai_lieu/phan_tich/20261220_buoc1_so_dich.md (kết luận KHÔNG ĐẠT; mục "Việc phải sửa theo mức nặng" và "Năm khoá đề nghị ghi").
+- Đề bài gốc của bước 1 + số phải đạt: tai_lieu/thiet_ke/de_bai_buoc1.md. Bản giao của người viết: tai_lieu/ban_giao/so_dich.md.
+- Điều người dùng chốt: tai_lieu/thiet_ke/thao_luan_slide_20261220.md mục 5; tai_lieu/thiet_ke/ke_hoach_pro_v2.md (bước 1). Định nghĩa "hết hẳn đồ cứu": tai_lieu/thiet_ke/pro_nen_tang.md mục C1.
+- Ô nhớ: bo_nho/TOAN_BO.md (dòng có 0x7bd040, 0x7bd1f0, 0x7bd208, 0x7bd220, 0x7bd448), do_dac/SO_DO.md, đầu file do_dac/ghi.py và do_dac/doc_game.py (CHỈ ĐỌC hai file này).
+- Python: ~/SacNuocAutoClick/.venv/bin/python. Mọi đường dẫn dưới đây tính từ ~/BomberTool/Bot_auto.
+
+PHẦN A · SỬA SỔ (chỉ file trong mon/, không cần game). Làm theo thứ tự, xong mục nào kiểm mục đó.
+A1 (P0-1) Pet cứu tới trễ: không trừ Kim khi chưa chắc. Tách theo SỐ LƯỢT nhốt (mỗi lượt một bản ghi chờ, không ghi đè); nhãn "Kim" sửa được muộn khi hiệu ứng pet tới sau; thiếu hiệu ứng hoặc đứt mẫu thì GIỮ Kim tối đa. Thử: pet trễ 0 / 0,12 / 0,18 s; mất khoá; hai lượt nhốt sát nhau.
+A2 (P0-2) Món Kim (mã 41) biến mất gần người: dự phòng NGAY cho mọi ứng viên (cờ hết Kim tắt ngay, không chờ 0,15 s), phân xử sau bằng tia và quỹ đạo; hai người cùng sát thì cả hai nghi; Nước / Ultra không cộng đôi; không có `pw` thì không quét giả 10 ô. Thử: đồng ô; người thứ hai cách 27 px; nổ lệch một gói.
+A3 (P0-3) Vào giữa lúc nhốt và chết rồi sống lại: bỏ hai mốc −10⁹, dùng trạng thái "chưa biết" khởi tạo từ mẫu đầu; sống lại thì đặt lại cờ + hẹn giờ; không tự gán pet. Thử: mất mẫu 0,645 s như trận 060749 giây 157,312.
+A4 (P0-4) Chế độ rank: khoá luật SAU mọi ghi đè (rank = không ai có khiên tự động, kể cả tên mã N); hết giờ = hoà (sổ có trường kết quả hoặc ghi rõ "sổ không xử kết quả"). Cờ "hết hẳn đồ cứu" đúng công thức C1 và chỉ bật khi: đang sống, đủ mẫu, Kim tối đa = 0 VÀ (pet hết lượt HOẶC đang nhốt quá 0,3 s không có hiệu ứng pet). Giẫm Bẫy chuột không phải ngoại lệ (còn Kim vẫn Kim được).
+A5 (P1 đếm) (a) hai người cùng ô, cùng bst: chỉ ghi nghi, giữ các chủ khả dĩ, đảo thứ tự người phải ra cùng kết quả; (b) Phi tiêu: tách cụm theo đường lây chứ không gom 60 ms bất kể khoảng cách, chấm từng phát kể cả hụt, dùng khoá `phi_tieu` mới (phần B) khi bản ghi có; (c) tầm bom: tích luỹ theo thời gian, bỏ cánh mâu thuẫn, giữ cận dưới (thử quả #35 của 232748 nổ 19,133 và 060434 giây 26,34); (d) Khiên Plus tính vào trần khi được mang; chỉ đánh dấu "biết tồn" cho món có khai báo; (e) thiếu `tho` / byte cụt: không văng lỗi, hạ độ chắc, báo file cụt; (f) độ chắc: thêm cho đồng hồ; số suy ra (Lò xo từ giây bay, chủ Bóng điều khiển đoán) không được gắn `doc_thang`; `con` phải đúng nghĩa "còn ÍT NHẤT".
+A6 (P1 chấm, file mon/kiem_so_dich.py) `--chi` giữ đúng danh sách yêu cầu; thiếu trận / thiếu mẫu phải báo rõ và trả mã thoát khác 0 khi bộ kiểm thất bại; tách điểm "theo đề" khỏi "giả thuyết mới"; ghép 1–1 theo người + giờ + lần nhốt; kiểm cờ hết Kim TỪNG NHỊP (bắt được cờ bật sớm rồi tắt); phép nào là vòng tròn (tốc chép lại chính nó, hết Kim lấy trần từ sổ) thì ghi rõ "vòng tròn, không tính điểm" hoặc thay bằng phép kiểm ngoài (tốc đo bằng dịch chuyển).
+A7 (P1 phản xạ, làm SAU CÙNG, hết giờ thì ghi dở) ghép "lần đầu đường đang an toàn thành nguy hiểm" với "lần đổi hướng CÓ ÍCH đầu tiên"; một lần rẽ chỉ gán cho MỘT kích thích; ra khỏi vùng tính theo thân thật và trước giờ nổ; tách thời gian quan sát (gói 33–42 ms) khỏi phản xạ, giữ khoảng sai số; tách người rank / bot tập / máy theo id + chế độ (không gộp theo tên); Bóng điều khiển lấy mốc lúc HỘP HIỆN.
+Mọi thông số mới để ở mon/thong_so_so_dich.json (không gán cứng trong code), kèm nhãn [ĐO] / [LUẬT] / [ĐOÁN].
+
+PHẦN B · THÊM KHOÁ VÀO BẢN GHI của não pro (đụng vòng chơi thật: làm tối thiểu, an toàn trước).
+- Hiện trạng: nao_pro/vong_pro.py lớp NguonMauPro đã đọc `phi_tieu` (0x7bd448) và `ctrl` mỗi mẫu cho não dùng, nhưng do_dac/ghi.py chỉ viết các khoá trong KHOA + KHOA_MOI nên bản ghi KHÔNG có `phi_tieu`. KHÔNG được sửa do_dac/ghi.py, do_dac/doc_game.py, nao/choi.py (bên cày vàng dùng chung).
+- Cách làm: thêm vào nao_pro/vong_pro.py (và CHỈ file đó + 1 khoá bật / tắt trong nao_pro/thong_so_pro.json) phần đọc thêm rồi viết ra bản ghi bằng dòng sự kiện sẵn có (`self.sk("o_them", ...)` → dòng {"t", "sk": "o_them", ...}), chỉ viết khi giá trị ĐỔI:
+  · `pet`: map<id, string> ở gốc + 0x7bd040, đọc lúc vào trận, rỗng thì thử lại tối đa 5 s.
+  · `thoat`: map<id, giờ> ở 0x7bd220 và vector 0x7bd208 (x, y, giờ, 1 = chết).
+  · `khien_doi`: map<id, giờ> ở 0x7bd1f0.
+  · `phi_tieu`: giá trị NguonMauPro._phi_tieu đang đọc sẵn (không đọc thêm lần nữa).
+- Ràng buộc của phần B: CHỈ ĐỌC bộ nhớ, dùng đúng kết nối `doc.doc_nhieu` đang có; `thoat` + `khien_doi` đọc thưa (mặc định mỗi 0,1 s, số này để JSON) vì giá trị tự mang giờ; bọc try / except để lỗi đọc KHÔNG BAO GIỜ làm văng hay làm chậm vòng chơi (lỗi thì tắt phần đọc thêm tới hết trận và ghi 1 dòng sự kiện); có công tắc tắt hẳn trong thong_so_pro.json; không đổi bất cứ quyết định nào của não (không sửa nao_pro/nao_pro.py, tin_pro.py, cua_pro.py…).
+- mon/so_dich.py: `phat_lai` nạp các dòng `o_them` khi có; bản ghi cũ không có thì chạy như trước. Loại pet nhận từ khoá `pet` (Thủy Long = Pet051) chứ không cần truyền tay.
+- Bạn KHÔNG chạy game để thử phần B. Kiểm được gì không cần game thì kiểm (cú pháp, `vong_pro.py --xem` trên một bản ghi không văng, hàm giải map chạy đúng trên byte giả). Trận thử thật do người điều phối đánh sau, rồi gửi bản ghi cho phiên soi.
+
+RÀNG BUỘC
+- ĐƯỢC sửa: mon/so_dich.py, mon/kiem_so_dich.py, mon/thong_so_so_dich.json, tai_lieu/ban_giao/so_dich.md, nao_pro/vong_pro.py (chỉ phần B), nao_pro/thong_so_pro.json (chỉ THÊM khoá của phần B). Ngoài danh sách = KHÔNG đụng; buộc phải đụng thì dừng và báo.
+- CẤM: Bot_auto/cham/, nao_pro/dat_lo.py, dem_*.py, mo_tran.py, an_toan.py, truoc_tran.py, danh_lo.py, phong_lo.py, phong_khoa.py, dieu_phong.py, choi_lo.py, do_dac/, nao/, san_boss/, CLAUDE.md, CHOT.md, TIEN_DO.md. Không commit, không tạo .bak.
+- KHÔNG chạy vào game: không chạy vong_pro.py --choi, danh_lo.py, phong_lo.py, truoc_tran.py; không gửi phím / chuột; không đọc bộ nhớ game đang mở. Không đụng các nick cày vàng, không đọc san_boss/ban_ghi/.
+- Bản ghi để thử (chỉ đọc), trong do_dac/ban_ghi/: 20261219_232433_pro.jsonl.gz, 20261219_232748, 20261220_060434, 20261220_060749, 20261220_091251 (lag), 20261220_153556, và các trận của lô 8 liệt kê trong do_dac/ban_ghi/lo_lo8.json (nếu file đã có). Chỉ dùng bản ghi của HLM36.
+- Lệnh nặng chạy từng cái một qua do_dac/nang.sh. Nếu nang.sh đứng chờ quá 2 phút nghĩa là đang có trận thật: DỪNG việc chạy thử, ghi lại rồi làm tiếp phần không cần chạy; không tự bỏ qua nang.sh.
+- Script tạm để trong một thư mục con mới dưới /private/tmp, chạy bằng python -I, không đặt tên trùng module dự án (phong.py, ghi.py, phim.py, choi.py…).
+- Ngân sách ~90 phút. Hết giờ: dừng, bàn giao chỗ dở theo thứ tự ưu tiên A1 → A4 → B → A5 → A6 → A7.
+
+SỐ PHẢI ĐẠT (so với chính bộ kiểm trước khi sửa; không có ngưỡng tuyệt đối mới)
+- Các ca bàn giả của phiên soi ở A1–A4 chuyển từ SAI sang ĐÚNG (viết thành phép thử trong kiem_so_dich.py, mỗi ca in ĐẠT / KHÔNG).
+- Các số đã đạt trước khi sửa KHÔNG được tụt: khiên máy 32/32, xếp loại thoát nhốt 65/65, đồ của mình 16/16 ô. Số nào tụt thì báo rõ vì sao.
+- Thời gian mỗi nhịp của sổ: trung bình ≤ 0,2 ms, p99 ≤ 1 ms (như đề gốc).
+- Phép kiểm mới tự viết: ghi "chưa thẩm định".
+
+BÁO LẠI (ghi vào file tai_lieu/phan_tich/20261220_buoc1_sua1.md, tối đa ~70 dòng, và in tóm tắt cuối): từng mục A1–A7, B xong / dở / không làm được và vì sao; diff theo file : hàm; mọi thay đổi NGOÀI đề; bảng số "trước sửa → sau sửa" của bộ kiểm; với phần B: đọc thêm những ô nào, mấy lần đọc mỗi giây, chỗ nào có thể làm chậm vòng chơi; điều chưa chắc; việc để vòng sửa 2. Dòng cuối file: <!-- DU -->

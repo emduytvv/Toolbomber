@@ -9,6 +9,17 @@ Người dùng dặn: "làm xong các task sửa này thì tạm dừng, note l�
 - Đang có 1 game Sặc Nước PID 693 mở KHÔNG có dylib (không phải tool mở; tool không dùng được nó, phiên này không đóng nó).
 - **Việc phải làm lại trước khi đánh:** (1) chờ máy hết tải sau khởi động; (2) mở lại game HLM36: `cd san_boss && PY mo_nick.py 3 HLM36` (in PID mới; bản `command3.txt`); (3) `PY nao_pro/truoc_tran.py`; (4) chạy lại lô 8 từ đầu (lệnh ở mục 4). Cày vàng do phiên "Tool treo cày vàng 3 nick" tự lo.
 
+## 0a. SAU COMPACT (16:00): đã quay lại TASK TRAIN
+- 16:00 mở lại game HLM36 bằng `mo_nick.py 3 HLM36`: **PID 4339** (bản `command3.txt`, nick `xHyo`, Tự do · Kênh 6). `truoc_tran.py`: NÊN ĐÁNH (tải 9, ping p95 28–42 ms).
+- **16:01 chạy lại LÔ 8** (`danh_lo.py --cu d6f8b83 --moi cay --ten lo8`, PID 4660, log `do_dac/ban_ghi/lo8.log`, phòng R344). Trận 1 = bản cũ, bản ghi `20261220_160154`. Xong có dòng `HẾT LÔ` + file `do_dac/ban_ghi/lo_lo8.json`.
+- **Trong lúc lô chạy KHÔNG cho ai sửa `nao_pro/`, `nao/`, `mon/`** (đổi dấu bản mới giữa lô). Lô đang chạy thì mọi lệnh qua `nang.sh` (kể cả của Codex, của tool cày vàng) tự đứng chờ tới hết lô.
+- **16:21 LÔ 8 XONG, 6/6 trận sạch.** Số: bảng "Tiến độ" cuối `tai_lieu/thiet_ke/ke_hoach_pro_v2.md`. Tóm: bản mới `074e5fa` dính 0 (cũ 1), nối sát hơn (58 % so với 33 %), nhưng máy chết 3 so với 9. Chưa quyết giữ hay bỏ: chờ Codex soi.
+- **ĐANG CHẠY (16:25), 3 phiên Codex, đều có lệnh chờ nền, log ở `do_dac/ban_ghi/codex_log/`, xong có dòng `HET ma`:**
+  1. Soi lô 8 (bước 0): phiên `01a2913b-6e8d-72e0-869d-0ef6acf7de26` (resume), `soi_lo8.log` → `tai_lieu/phan_tich/20261220_pro_lo8.md`.
+  2. Kiểm lại bảng điểm + hạ tầng 2a: phiên `01a29274-d1e5-7750-8041-c88192c33f8b` (resume), `soi_lai_bang_diem.log` → `tai_lieu/phan_tich/20261220_soi_lai_ha_tang.md`.
+  3. Sửa bước 1 (sổ địch) vòng 1: phiên MỚI `01a292c4-08b4-7aa1-97ec-b51b47306c56`, `sua_buoc1.log` → `tai_lieu/phan_tich/20261220_buoc1_sua1.md`. Nó sửa `mon/so_dich*`, và `nao_pro/vong_pro.py` (ghi thêm khoá, có công tắc) → **từ giờ đánh lô phải dùng `--moi <commit>` chứ không dùng `cay`** cho tới khi phần này được soi + commit.
+- Việc kế: đọc 3 báo cáo → báo người dùng kết luận bước 0 (giữ / sửa / bỏ `074e5fa`) → nếu cần sửa não thì agent Fable 5.2 high (1 agent) → lô 9. Bước 1: phiên soi `01a29165-…` kiểm lại bản sửa + 1 trận thử phần ghi thêm.
+
 ## 0b. TASK SỬA còn đúng 1 việc, ĐANG CHẠY (giao 15:58)
 - **Hạ tầng vòng 2b: phiên Codex SỬA bảng điểm + quy tắc kết luận.** Phiên `01a292a9-3002-7fe3-8728-bb739dadab39`, chạy rời (PID 2463 lúc giao), đề bài `tai_lieu/de_bai/codex_sua_bang_diem.txt`, log `do_dac/ban_ghi/codex_log/sua_bang_diem.log` (xong có dòng `HET ma`), báo cáo `tai_lieu/phan_tich/20261220_sua_bang_diem.md`, chỉ được sửa trong `Bot_auto/cham/`. Đứt thì `codex exec resume … 01a292a9-… -`.
 - Xong thì: đọc báo cáo, chạy `PY cham/kiem_bang_diem.py`, cho phiên Codex SOI (`01a29274-d1e5-7750-8041-c88192c33f8b`, resume) kiểm lại bảng điểm + vòng 2a, rồi commit.
