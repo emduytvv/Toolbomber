@@ -1,0 +1,29 @@
+Bạn là PHIÊN CODEX SỬA của bước 1 (sổ địch); bạn đã làm vòng sửa 1 (báo cáo Bot_auto/tai_lieu/phan_tich/20261220_buoc1_sua1.md). Phiên soi đã kiểm lại: Bot_auto/tai_lieu/phan_tich/20261220_buoc1_soi2.md, kết luận ĐẠT CÓ ĐIỀU KIỆN (dùng để ghi và phân tích ngoại tuyến; chưa dùng cờ để lao chạm; phần B giữ tắt). Việc lần này: VÒNG SỬA 2 / tối đa 3, làm đúng mục "5. Vòng sửa 2" và các lỗi còn lại ở mục 1, 2, 4 của báo cáo soi đó. Trả lời tiếng Việt có dấu, câu ngắn. Đường dẫn tính từ ~/BomberTool/Bot_auto.
+
+VIỆC, theo thứ tự ưu tiên
+1. P0 · Sổ không được báo hết Kim / hết hẳn đồ cứu từ dữ liệu thiếu (mon/so_dich.py):
+   a. Tách "dấu tự thoát" khỏi kết luận "đã tiêu Kim". Hiệu ứng pet MẤT ID (ID `?`) hoặc mất tên hình: GIỮ Kim tối đa, không đổi pet thành Kim (ca bàn giả của phiên soi: Pet_EffectSave sau 0,18 s, ID `?`; ca thật 121015 giây 27,993 khi che ID).
+   b. Pet trễ 0,40 s: `het_kim` không được bật ở 0,32 s rồi mới sửa nhãn. Bộ kiểm K:414–423 không được bỏ kiểm sớm khi trễ > 0,3 s.
+   c. Món 41: `do = None` một nhịp rồi món hiện lại thì KHÔNG cộng nhặt; thiếu hẳn nguồn đồ thì không được báo "đủ mẫu"; hẹn nhặt trước lúc chết phải HUỶ khi hồi sinh.
+   d. Cờ `het_han` / `het_sach` thêm điều kiện ngoài C1 để dùng được cho việc lao chạm sau này: xuất thêm trường "đồng đội kịp cứu" (đồng đội còn sống, không bị nhốt, trong tầm tới trước mình: 18 lượt thật phiên soi liệt kê đều thoát kiểu này) thành trường RIÊNG, không trộn vào `het_kim`. Kiểm cả hai cờ tới lúc nhả.
+   e. Hồi quy phân loại do lọc quá rộng (8 lượt nêu ở mục 2 của báo cáo soi, ví dụ 160154 Kong 32,098 và Zom 32,173): dòng hiệu ứng trống trùng giờ với ShieldFlash không được làm mọi người đang nhốt chuyển sang "nghi Kim". Sửa sao cho 8 lượt này về đúng, 3 lượt thận trọng hợp lý (khe mẫu 0,116–0,621 s) vẫn giữ "nghi".
+   f. Chế độ rank, mã N: không đếm khiên tay vượt trần 0 thành số âm / sai.
+2. P0 · Phần B (nao_pro/vong_pro.py lớp GhiOThem; công tắc `o_them.bat` vẫn để `false`): phần đọc thêm KHÔNG ĐƯỢC chặn luồng đọc mẫu. Đặt hạn thời gian cho từng đợt (hạn để JSON, gợi ý ≤ 3 ms cho cả đợt; quá hạn thì bỏ đợt đó), không dùng tiếp kết nối đã mất đồng bộ sau lỗi giữa phản hồi (lỗi là tắt hẳn tới hết trận, KHÔNG tự mở lại khi thấy mẫu ngoài trận rồi vào lại), ghi kèm giờ của mẫu nguồn vào dòng `o_them` để sổ ghép đúng nhịp, đọc pet tiếp cho tới khi đủ số người trong trận (không dừng khi mới có 1 phần tử). Nếu kết nối `doc.doc_nhieu` hiện có không cho đặt hạn mà không sửa do_dac/doc_game.py (file CẤM): KHÔNG sửa file đó; ghi rõ cần gì, và làm phương án an toàn nhất trong phạm vi (ví dụ chỉ đọc thêm ở mẫu mà não rảnh / ngoài lúc đang có bom sắp nổ gần mình) hoặc để nguyên tắt.
+3. P1 · mon/kiem_so_dich.py: tách điểm chắc / nghi / nhặt thêm; phép "so với da_cuu của não" cộng cả nghi thành dòng riêng; kiểm `het_han` và lần cứu sau cờ; hai lượt Kong Kong thiếu sườn nhốt (091251 giây 43,142; 161802 giây 115,300–115,316) xử lý được sự kiện lọt giữa mẫu.
+Mọi thông số mới để ở mon/thong_so_so_dich.json hoặc khối `o_them` của nao_pro/thong_so_pro.json, kèm nhãn [ĐO] / [LUẬT] / [ĐOÁN].
+
+RÀNG BUỘC
+- ĐƯỢC sửa: mon/so_dich.py, mon/kiem_so_dich.py, mon/thong_so_so_dich.json, tai_lieu/ban_giao/so_dich.md; nao_pro/vong_pro.py CHỈ lớp GhiOThem và chỗ gọi nó; nao_pro/thong_so_pro.json CHỈ khối `o_them` (không đụng khoá khác: file này vừa được người khác sửa phần não, giữ nguyên). Ngoài danh sách = KHÔNG đụng.
+- CẤM: nao_pro/nao_pro.py, mon_danh.py, cua_pro.py, kiem_pro.py, vong_noi.py, tin_pro.py, hạ tầng đánh lô (an_toan, dieu_phong, choi_lo, danh_lo, phong_lo, phong_khoa, truoc_tran, kiem_ha_tang), cham/, do_dac/, nao/, san_boss/, CLAUDE.md, CHOT.md, TIEN_DO.md, NOI_TIEP.md. Không commit, không tạo .bak.
+- KHÔNG chạy vào game: không chạy vong_pro.py --choi, danh_lo.py, phong_lo.py, truoc_tran.py, choi_lo.py; không gửi phím / chuột; không mở socket /tmp/sacnuoc_*; không đụng các nick cày vàng, không đọc san_boss/ban_ghi/.
+- Bản ghi để thử (chỉ đọc, HLM36): 4 mốc cũ + 091251 + 153556 + 12 trận lô 8, lô 9 (do_dac/ban_ghi/lo_lo8.json, lo_lo9.json). Có thể có thêm lô 10 (lo_lo10.json) nếu đã đánh.
+- Lệnh nặng chạy từng cái một qua do_dac/nang.sh (đứng chờ quá 2 phút = đang có trận thật: làm phần sửa code trước, không tự bỏ qua). Script tạm để thư mục con mới dưới /private/tmp, chạy python -I, không đặt tên trùng module dự án.
+- Ngân sách ~75 phút. Hết giờ: dừng ở trạng thái CHẠY ĐƯỢC, bàn giao chỗ dở theo thứ tự 1a → 1f → 2 → 3.
+
+SỐ PHẢI ĐẠT (so với chính bộ kiểm trước khi sửa)
+- Mỗi ca thử của phiên soi ở mục 1 (pet mất ID, pet trễ 0,40 s, món hiện lại, hẹn nhặt qua hồi sinh, rank mã N) thành một ca trong bàn giả: SAI trước sửa → ĐÚNG sau sửa.
+- Xếp loại thoát trên 14 trận bổ sung: 215/226 → ít nhất 223/226 (8 lượt hồi quy về đúng, 3 lượt thận trọng giữ nguyên). Bốn mốc không tụt: khiên 32/32, phân loại 65/65, ô đồ 16/16.
+- Không có lượt nào trong 18 trận mà `het_kim` bật rồi máy vẫn tự thoát CÓ bất tử (hiện đang là 0: giữ 0).
+- Thời gian S.nhip: trung bình ≤ 0,2 ms, p99 ≤ 1 ms. Khi `o_them.bat = false`: số lần đọc bộ nhớ mỗi mẫu y như trước (phiên soi đo 201 lần / 100 mẫu).
+
+BÁO LẠI (ghi vào file tai_lieu/phan_tich/20261220_buoc1_sua2.md, tối đa ~60 dòng, và in tóm tắt cuối): từng việc xong / dở / không làm được vì sao; diff theo file : hàm; bảng số trước → sau; với phần B: hạn thời gian đặt ở đâu, cái gì vẫn có thể chặn, cần sửa gì ở file cấm (nếu có); điều chưa chắc. Dòng cuối file: <!-- DU -->
