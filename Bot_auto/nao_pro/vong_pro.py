@@ -289,21 +289,33 @@ class VongPro(VongChoi):
 
     t_bam_lai = -9.0; t_mat = None; t_thu = None
     def _phim_la(self, s, now):
-        """Người dùng BẤM CHUỘT vào cửa sổ để xem thì chơi tiếp (main 19/12 11:40); chỉ dừng khi họ GIỮ PHÍM HƯỚNG > 1 s (cách của san_boss/nick.py CanhPhim).
+        """CanhNguoi lo cửa sổ ở trước. Thử riêng khi game liên tục nhận hướng lạ.
         Game nhận (0, 0) trong khi bot giữ phím = cửa sổ vừa đổi tiêu điểm, game xoá phím: nhấn lại ngay. Hướng KHÁC quá 1 s: nhả hết 0,4 s, game vẫn nhận hướng = người dùng bấm -> dừng; hết = phím kẹt -> chơi tiếp"""
         hn = s.get("huong_nhan"); ph = self.dk.phim; m = self.ban.minh; dk = self.dk
+        do_luot = getattr(dk, "do_luot", False)
+        if do_luot:
+            ma = self.do.giu
+            ph = MA_PHIM.index(ma) if ma in MA_PHIM else None
         if self.t_thu is not None:
             if now - self.t_thu < 0.4: return
-            dk.thu = False; self.t_thu = self.t_lech = None
+            dk.thu_nguoi = False; dk.thu = do_luot; self.t_thu = self.t_lech = None
             if hn is not None and tuple(hn) != (0, 0): raise DungLai("người dùng đang giữ phím hướng")
             self.sk("pro_phim_ket"); return
-        if hn is None or ph is None or dk.p is None or s["gio"] < 0.5 or m is None or m.nhot or tuple(hn) == VEC[ph]: self.t_lech = self.t_mat = None; return
+        dung = VEC[ph] if ph is not None else (0, 0)
+        if hn is None or (ph is None and not do_luot) or dk.p is None or s["gio"] < .5 or m is None or m.nhot or tuple(hn) == dung:
+            self.t_lech = self.t_mat = None
+            return
         if tuple(hn) == (0, 0):
             self.t_lech = None; self.t_mat = self.t_mat or now
+            if do_luot: return  # chỉ công cụ đo được gửi lại phím của lượt
             if now - self.t_mat > 0.06 and now - self.t_bam_lai > 0.12: self.t_bam_lai = now; dk.p.len(MA_PHIM[ph]); dk.p.xuong(MA_PHIM[ph]); self.sk("pro_phim_lai", huong=ph)
             return
         self.t_mat = None; self.t_lech = self.t_lech or now
-        if now - self.t_lech > 1.0: self.t_thu = now; dk.nha_het(); dk.thu = True; self.sk("pro_phim_thu", nhan=list(hn), giu=ph)
+        if now - self.t_lech > 1.0:
+            self.t_thu = now
+            dk.thu_nguoi = dk.thu = True
+            dk.nha_het()  # VongDo trả phím đo, vẫn giữ chặn não của phép thử người
+            self.sk("pro_phim_thu", nhan=list(hn), giu=ph)
 
     def bo_tran(self):
         """trận đứt giữa chừng khi mình còn sống và còn địch: người dùng tự thoát (hoặc mất mạng)"""
@@ -363,34 +375,66 @@ def choi_that(a, lop=None, so_may=4, level="cuc_kho", duoi="_pro", mo_xe=True):
     fd = an_toan.giu_khoa_lo()
     if fd is None: in_log("BẬN: lô khác / việc nặng đang giữ khoá 'đang đánh': không đánh"); return dieu_phong.MA_BAN
     cong = dieu_phong.Cong(pid, "hlm36", in_log, so_may, level); canh = None; ph = None; ma_phong = None; ma = 3; guc = 0; mo = []
-    signal.signal(signal.SIGTERM, lambda *_: (setattr(cong, "dung", True), sys.exit(143)))
+    def dung(*_):
+        cong.dung = True  # không cắt ngang gui() giữa ghi lệnh và cập nhật p.giu
+    cu = signal.signal(signal.SIGTERM, dung)
+
+    class VongDung(lop or VongPro):
+        def xu_ly(self, *args, **kw):
+            if cong.dung or cong.hong: cong.co()
+            return super().xu_ly(*args, **kw)
+
     try:
         if lop is None: cat_ban()
         import choi as _c
-        ph, lop_gac = choi_lo.chuan_bi(sys.modules[__name__], _c, pid, cong, lop); phong_khoa.khoa(ph, in_log, cong)
-        canh = dieu_phong.CanhNguoi(pid); ma_phong = dieu_phong.dung_phong(ph, cong, in_log, so_may, level); canh.dung(); canh = None
+        canh = dieu_phong.CanhNguoi(pid, cong)
+        cong.co()
+        ph, lop_gac = choi_lo.chuan_bi(sys.modules[__name__], _c, pid, cong, VongDung)
+        phong_khoa.khoa(ph, in_log, cong)
+        ma_phong = dieu_phong.dung_phong(ph, cong, in_log, so_may, level)
         for i in range(a.so):
             m, kq = choi_lo.mot(sys.modules[__name__], _c, ph, cong, lop_gac, ma_phong, in_log, duoi)
             if kq.get("file"): mo.append(os.path.join(D, "..", "do_dac", "ban_ghi", kq["file"]))
-            if m: ma = m; return m
+            cong.co()
+            if m: ma = m; break
             kq.get("nguoi_that") and in_log(f"CÓ NGƯỜI THẬT trong trận: {kq['nguoi_that']} -> KHÔNG TÍNH trận này")
             in_log(f"Khiên tự động mất {kq.get('mat_auto')} (= dính thật), bị nhốt {kq.get('so_nhot')}")
             guc = guc + 1 if kq.get("guc") else 0
             if lop is None:
                 sm = sach_mang.mot(mo[-1]); in_log(f"MẠNG (cham/sach_mang.py): {sach_mang.chu(sm)}")
-                if i == 0 and not sm["sach"]: in_log("TRẬN ĐẦU MẠNG KHÔNG SẠCH: dừng (trận này không tính)"); ma = 6; return 6
-            if (kq.get("so_nhot") or 0) >= 2: in_log(f"DỪNG CẢ ĐỢT: mình bị nhốt {kq['so_nhot']} lần trong 1 trận"); ma = 3; return 3
-            if guc >= 2: in_log("DỪNG CẢ ĐỢT: gục 2 trận liền"); ma = 3; return 3
-        ma = 0; return 0
-    except dieu_phong.CanNguoi as e: in_log(f"CẦN NGƯỜI CAN THIỆP: {e}"); ma = dieu_phong.MA_CAN_NGUOI; return ma
-    except dieu_phong.Hong as e: in_log(f"PHÒNG HỎNG: {e}"); ma = 1; return 1
+                if i == 0 and not sm["sach"]: in_log("TRẬN ĐẦU MẠNG KHÔNG SẠCH: dừng (trận này không tính)"); ma = 6; break
+            if (kq.get("so_nhot") or 0) >= 2: in_log(f"DỪNG CẢ ĐỢT: mình bị nhốt {kq['so_nhot']} lần trong 1 trận"); ma = 3; break
+            if guc >= 2: in_log("DỪNG CẢ ĐỢT: gục 2 trận liền"); ma = 3; break
+        else: ma = 0
+    except SystemExit as e:
+        if not cong.dung or e.code != 143: raise
+        ma = 143
+        in_log("Đã nhận TERM, dừng chơi và kiểm tra phòng")
+    except dieu_phong.CanNguoi as e:
+        in_log(f"CẦN NGƯỜI CAN THIỆP: {e}")
+        ma = dieu_phong.MA_CAN_NGUOI
+    except dieu_phong.Hong as e:
+        in_log(f"PHÒNG HỎNG: {e}")
+        ma = 1
     finally:
-        if canh: canh.dung()
-        if ph is not None and not cong.hong:
-            if not dieu_phong.don(ph, cong, in_log, ma_phong, mo_bang=True): in_log("DỌN KHÔNG XÁC NHẬN ĐƯỢC: cần người xem game (mã 9)"); ma = dieu_phong.MA_DON_HONG
+        try:
+            if ph is not None and not cong.hong and ma != dieu_phong.MA_CAN_NGUOI:
+                if not dieu_phong.don(ph, cong, in_log, ma_phong, mo_bang=True):
+                    in_log("DỌN KHÔNG XÁC NHẬN ĐƯỢC: cần người xem game")
+                    ma = dieu_phong.MA_DON_HONG
+        finally:
+            if canh: canh.dung()
+            os.close(fd)
+            signal.signal(signal.SIGTERM, cu)
+        if cong.hong:
+            in_log(f"CẦN NGƯỜI CAN THIỆP: {cong.hong}")
+            ma = dieu_phong.MA_CAN_NGUOI
+        elif cong.dung and ma != dieu_phong.MA_DON_HONG: ma = 143
+        if cong.phong_mo:
+            cong.bao_phong_mo()
+            ma = dieu_phong.MA_PHONG_MO
         for f in mo if mo_xe and not getattr(a, "khong_mo", False) else (): [subprocess.call(["nice", "-n", "10", sys.executable, x, f]) for x in (os.path.join(D, "mo_tran.py"), os.path.join(NAO, "mo_xe.py"))]      # mổ SAU cả lô: không tranh CPU lúc đang đánh
-        os.close(fd)
-        if ma == dieu_phong.MA_DON_HONG: sys.exit(ma)
+    return ma
 
 
 def xem(f, tsp=None, im=False):

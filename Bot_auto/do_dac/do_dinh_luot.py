@@ -1,5 +1,5 @@
 """ĐO "ĐINH LƯỚT" trong trận thật (19/12/2026): đứng ở DẢI GIỮA 2 CỘT / 2 HÀNG lúc cả 2 ô có tia thì có dính không; Đinh + bom lúc đứng ở dải đó có nổ đúng ô, có dính không.
-CHỈ ĐỌC bộ nhớ; phím gửi thẳng vào PID. Phòng KHOÁ của HLM36, máy Rất dễ. Não né + farm (nao_pro, danh = false) tự mở chỗ; lúc yên thì công cụ GIỮ PHÍM của não lại (dk.thu), tự làm 1 lượt thử rồi trả.
+CHỈ ĐỌC bộ nhớ; phím gửi thẳng vào PID. Phòng KHOÁ của HLM36, máy Rất dễ. Não né + farm (nao_pro, danh = false) tự mở chỗ; lúc yên thì công cụ GIỮ PHÍM của não lại (dk.do_luot), tự làm 1 lượt thử rồi trả.
 
     python do_dac/do_dinh_luot.py PID [số trận = 1] [số máy = 2] [kế hoạch | -] [level = rat_de | thuong | cuc_kho]
 kế hoạch = "kiểu:số[:số],..." (mặc định KE). P = ô đang đứng, N = ô kề cùng hàng. Kiểu:
@@ -66,7 +66,7 @@ def chu_thap(o):
 
 
 def bong_dk(s):
-    """ô của các Bóng điều khiển đang nằm (byte 0x5c của bóng, như nao_pro/mon_danh.py doc). Phòng khoá chỉ có máy nên quả nào cũng là của mình"""
+    """ô của các Bóng điều khiển đang nằm (byte 0x5c của bóng, như nao_pro/mon_danh.py doc). Cờ này chưa chứng minh chủ bóng"""
     tho = (s.get("tho") or {}).get("bong") or ()
     return {(b[1], b[2]) for b, e in zip(s.get("bong") or (), tho) if len(e) > 0x5c and e[0x5c]}
 
@@ -85,7 +85,19 @@ def kiem_ke(ke):
     return ""
 
 
-def da_xong(mau):
+def dieu_kien_dot(dot):
+    return {doc_ke(k)[0]: {doc_ke(v)[0] for v in can} for k, can in dot.get("can_dat", {}).items()}
+
+
+def dat_bac(e):
+    """Bằng chứng mở bậc kế tiếp, chặt hơn tiêu chí đếm lượt đã làm."""
+    if e.get("den_noi") is not True or e.get("dinh", True) is not None or e.get("khong_tha"): return False
+    if e["kieu"] == "noi": return e.get("cung") is True
+    return (e["kieu"] in ("dk", "dkl") and e.get("co_dk") is True and e.get("lan_space")
+            and e.get("no_sau_cuoi") is not None and e.get("P") == e.get("o_bom") and bool(e.get("P")))
+
+
+def da_xong(mau, dat=None):
     """đếm lượt ĐÃ XONG (sự kiện "do_luot" hợp lệ) trong các bản ghi _luot khớp mẫu tên `mau` (glob, CHỈ ĐỌC) -> {(kieu, số...): số lượt}"""
     import glob, gzip
     ra = {}
@@ -98,7 +110,10 @@ def da_xong(mau):
                 if '"do_luot"' not in d: continue
                 try: e = json.loads(d)
                 except ValueError: continue
-                if e.get("sk") == "do_luot" and e.get("den_noi") is not False and not e.get("khong_tha"): k = (e["kieu"], *map(float, e.get("so") or ())); ra[k] = ra.get(k, 0) + 1
+                if e.get("sk") == "do_luot" and e.get("den_noi") is not False and not e.get("khong_tha"):
+                    k = (e["kieu"], *map(float, e.get("so") or ()))
+                    ra[k] = ra.get(k, 0) + 1
+                    if dat is not None and dat_bac(e): dat.add(k)
     return ra
 
 
@@ -174,31 +189,59 @@ def cac_buoc(kieu, so, sgn):
 
 
 class DoLuot:
+    can_dat = {}; dat = set()
     ke = list(KE); vt = 0; kq = []                                      # dùng chung cho cả đợt (nhiều trận)
     ten = [""] * len(KE)                                                # tên phép đo (N1, N6...) của từng lượt trong `ke`, "" = không ghi (kế hoạch cũ)
 
-    def __init__(self, v): self.v = v; self.tt = None; self.t_xong = -9.0; self.nha = []; self.giu = None; self.ly_do = ""; self.t_ly_do = 0.0; self.so_dinh = 0; self.che_cu = False; self.auto0 = 0; self.theo = []; self.t_don = -9.0; self.hong = {}; self.sot = {}
+    def __init__(self, v): self.v = v; self.tt = None; self.t_xong = -9.0; self.nha = []; self.giu = None; self.ly_do = ""; self.t_ly_do = 0.0; self.so_dinh = 0; self.che_cu = False; self.auto0 = self.tui_cu = None; self.theo = []; self.t_don = -9.0; self.hong = {}; self.sot = {}; self.phim_do = set(); v.dk.do_luot = False
 
     # ---- phím (đi thẳng qua Phim, não đang bị giữ lại) ----
-    def _bam(self, ma, giu=0.05): p = self.v.dk.p; p.xuong(ma); self.nha.append((time.perf_counter() + giu, ma))
+    def _nhan(self):
+        # thu là đầu vào chặn não của DieuKhienV. Hai chủ có cờ riêng.
+        dk = self.v.dk
+        dk.do_luot = dk.thu = True
+        dk.phim = dk.giu = None
+        dk.p.huong(None)
+
+    def _thu_nguoi(self):
+        dk = self.v.dk
+        return (getattr(self.v, "t_thu", None) is not None or getattr(dk, "thu_nguoi", False)
+                or (dk.thu and not dk.do_luot))
 
     def _huong(self, ma):
-        if ma != self.giu: self.v.dk.p.huong(ma); self.giu = ma
+        if ma == self.giu: return
+        if ma is not None: self.phim_do.add(ma)
+        self.v.dk.p.huong(ma)
+        if self.giu is not None: self.phim_do.discard(self.giu)
+        self.giu = ma
 
     def _nhip_phim(self):
         now = time.perf_counter(); con = []
         for t, ma in self.nha:
-            if now >= t: self.v.dk.p.len(ma)
+            if now >= t: self.v.dk.p.len(ma); self.phim_do.discard(ma)
             else: con.append((t, ma))
         self.nha = con
 
     def _tra(self, now):
-        """trả phím cho não"""
-        self._huong(None); self.tt = None; self.t_xong = now; self.v.dk.thu = False
+        """Nhả cả phím vừa gửi xuống nhưng lỗi ghi trước khi hẹn nhả."""
+        dk = self.v.dk
+        if not dk.do_luot and not self.phim_do and self.tt is None: return
+        loi = None
+        for ma in self.phim_do & dk.p.giu:
+            try: dk.p.len(ma)
+            except Exception as e: loi = loi or e  # vẫn nhả tiếp các phím khác
+        self.phim_do.intersection_update(dk.p.giu)
+        self.nha.clear()
+        self.giu = self.tt = None
+        self.t_xong = now
+        if self.phim_do: raise RuntimeError(f"chưa nhả được phím đo {self.phim_do}") from loi
+        dk.do_luot = False
+        dk.thu = bool(getattr(dk, "thu_nguoi", False) or getattr(self.v, "t_thu", None) is not None)
+        if loi: raise loi
 
     def bo(self, now, vi, **kw):
         tt = self.tt; in_log(f"  [đo] bỏ lượt {tt['kieu']}:{tt['so']} ở bước {tt['i']} {tt['ds'][tt['i']][0]}: {vi} {kw or ''}"); self.v.sk("do_luot_bo", kieu=tt["kieu"], so=tt["so"], buoc=tt["ds"][tt["i"]][0], vi=vi, **kw); self._tra(now)
-        if tt["kieu"] in MOI and "t_dk" in tt and not tt.get("t_no"): self.sot[tt.get("o_bom") or tt["P"]] = now      # Bóng điều khiển đã bấm mà chưa nổ: nhớ để _viec_sau kích bỏ
+
         if tt["kieu"] in MOI and tt.get("chot"):                             # kiểu mới, đã bấm món / Space quyết định rồi mới hỏng: lượt này hỏng 2 lần thì bỏ qua, khỏi đốt hết món của các lượt sau
             n = self.hong[DoLuot.vt] = self.hong.get(DoLuot.vt, 0) + 1
             if n >= 2: self.v.sk("do_luot_bo_qua", kieu=tt["kieu"], so=tt["so"], vi=vi); DoLuot.vt += 1
@@ -211,17 +254,34 @@ class DoLuot:
 
     # ---- 1 nhịp, gọi sau khi não đã tính xong ----
     def nhip(self, s, q, o_do):
+        try:
+            self._nhip(s, q, o_do)
+        except BaseException:
+            self._tra(time.perf_counter())
+            raise
+
+    def _nhip(self, s, q, o_do):
         self._nhip_phim()
-        if s.get("man") != 4 or not s.get("nguoi") or not s.get("luoi"): return
-        m = next((n for n in s["nguoi"] if n["minh"]), None)
-        if m is None: return
+        now = time.perf_counter()
+        if self.tt is None and self.v.dk.do_luot and not self.nha: self._tra(now)
+        # BoGhi giữ nguyên đối tượng túi giữa hai lần đọc và khi đọc lỗi.
+        # DocGame.tui() trả dict mới mỗi lần thành công (kể cả số món y hệt).
+        tui = (s or {}).get("tui")
+        tui_moi = tui is not None and tui is not self.tui_cu
+        if tui is not None: self.tui_cu = tui
+        if self._thu_nguoi() or not s or s.get("man") != 4 or s.get("xong") or not s.get("luoi"):
+            return self._tra(now)
+        m = next((n for n in s.get("nguoi") or () if n["minh"]), None)
+        if m is None or s.get("t") is None or s.get("bong") is None or s.get("tia") is None:
+            return self._tra(now)
+        if self.tt and max(now, s["t"]) >= self.tt["han"]: return self.bo(now, "qua_han")
         now = s["t"]; x, y = m["x"], m["y"]; B = {(b[1], b[2]) for b in s["bong"]}; T = {(z[0], z[1]) for z in s["tia"]}; tui = s.get("tui") or {}
         che = bool(m["nhot"] or m["khien"])
         if che and not self.che_cu: self.so_dinh += 1                        # túi chỉ trừ Khiên tự động sau 5-20 s (đo 7 / 7 lần) nên tự đếm số lần dính; công cụ này không bao giờ bấm khiên tay
         self.che_cu = che
         con_dk = self._viec_sau(s, m, now, x, y, B, tui, che)                 # kế hoạch cũ: không có gì để theo, luôn False
         if self.tt is None:
-            if self.vt < len(self.ke) and not con_dk: self._mo(s, m, q, o_do, now, x, y, B, T, tui)
+            if tui_moi and self.vt < len(self.ke) and not con_dk: self._mo(s, m, q, o_do, now, x, y, B, T, tui)
             return
         if self.tt["kieu"] in MOI: return self._nhip_moi(s, m, o_do, now, x, y, B, T, tui, che)
         tt = self.tt; P, N = tt["P"], tt["N"]; cx, cy = P[0] * 40 + 20, P[1] * 40 + 20; v = m["toc"] * 33.3; buoc = tt["ds"][tt["i"]]; ten = buoc[0]; moi = tt["moi"]; tt["moi"] = False
@@ -303,9 +363,22 @@ class DoLuot:
         elif now - tt.get("t_tha", -9.0) >= 0.05: self._huong(ph); tt["t_bam"] = now; tt["p_bam"] = pos; tt["nhich"] = abs(e) <= v / 50
         return False
 
+    def _du_bac(self, k):
+        return self.can_dat.get(k, self.can_dat.get(k[:1], set())) <= self.dat
+
     def _mo(self, s, m, q, o_do, now, x, y, B, T, tui):
+        if self.can_dat and not self._du_bac(self.ke[self.vt]):
+            k = next((i for i in range(self.vt+1, len(self.ke)) if self._du_bac(self.ke[i])
+                      and self._co_mon(self.ke[i][0], tui, o_do)), None)
+            if k is None:
+                if self.ly_do != "thieu_bac":
+                    self.ly_do = "thieu_bac"
+                    in_log(f"  [đo] chưa đủ kết quả đạt để mở {self.ke[self.vt]}")
+                return
+            self.ke.insert(self.vt, self.ke.pop(k))
+            self.ten.insert(self.vt, self.ten.pop(k))
         if not self._co_mon(self.ke[self.vt][0], tui, o_do):                  # hết Đinh / Phi tiêu / Bóng điều khiển (hoặc món không ở ô 1-8): đẩy lượt làm được lên trước
-            k = next((k for k in range(self.vt, len(self.ke)) if self._co_mon(self.ke[k][0], tui, o_do)), None); mon = MON_CAN[self.ke[self.vt][0]]
+            k = next((k for k in range(self.vt, len(self.ke)) if self._du_bac(self.ke[k]) and self._co_mon(self.ke[k][0], tui, o_do)), None); mon = MON_CAN[self.ke[self.vt][0]]
             if mon != "pin" and ("mon", mon) not in self.hong:                  # ghi rõ 1 lần mỗi trận (Đinh: giữ im như bản cũ)
                 self.hong["mon", mon] = 1; self.v.sk("do_luot_het_mon", mon=mon, kieu=self.ke[self.vt][0], con=tui.get(mon, 0), o_1_8=mon in list(o_do)[:8], gio=round(s["gio"], 1)); in_log(f"  [đo] hết {mon} (còn {tui.get(mon, 0)}, ở ô 1-8: {mon in list(o_do)[:8]}): bỏ các lượt {self.ke[self.vt][0]} trong trận này")
             if k is None: return
@@ -316,8 +389,12 @@ class DoLuot:
             if k != self.ly_do or now - self.t_ly_do > 5: self.ly_do = k; self.t_ly_do = now; v.sk("do_luot_cho", kieu=kieu, vi=k, gio=round(gio, 1))
         def trong(a, b): return 0 <= a < 15 and 0 <= b < 13 and L[b * 15 + a] == "0" and (a, b) not in B and (a, b) not in bay
         if not 14 < gio < 166 or now - self.t_xong < 2.0: return
-        self.auto0 = max(self.auto0, tui.get("autoshield", 0))                 # số đầu trận (túi trừ trễ)
+        con = tui.get("autoshield")
+        if type(con) is not int or con < 1: return vi("het_khien_tu_dong")
+        if self.auto0 is None: self.auto0 = con  # vẫn chặn khi túi trừ trễ
         if self.so_dinh >= self.auto0: return vi("het_khien_tu_dong")
+        if self._thu_nguoi() or v.dk.do_luot or getattr(v.dk, "t_len", ()) or v.dk.p.giu - MAT.keys():
+            return vi("ban_phim")
         if m["nhot"] or m["khien"] or m["bat_tu"] or m["guc"] or m["thu"]: return vi("dang_che")
         if q is None or q.muc or q.viec in ("nhot", "ngoai", "cuu_nguy"): return vi("nao_dang_gap")
         if q.suat <= 0: return vi("het_suat")                                  # 221612 giây 28,3: 3 bóng đang nằm / chỉ số 3 -> Space không ra gì, phí 1 Đinh
@@ -338,15 +415,16 @@ class DoLuot:
         if kieu in ("dinh", "gocdinh", "luot") and (tui.get("pin", 0) < 1 or "pin" not in list(o_do)[:8]): return vi("khong_co_dinh")
         if kieu == "luot" and len(so) > 1 and m["toc"] < so[1]: return vi("toc_con_thap")
         sgn = 1 if N[0] > c or doc else -1
-        self.tt = dict(kieu=kieu, so=so, P=(c, r), N=N, ds=cac_buoc(kieu, so, sgn), i=0, t=now, t0=now, moi=True, yen=None, B0=set(B))
-        v.dk.thu = True; self.giu = "?"; self._huong(None); v.sk("do_luot_mo", kieu=kieu, so=so, P=(c, r), N=N, gio=round(gio, 2), toc=m["toc"], **self._ten())
+        self.tt = dict(kieu=kieu, so=so, P=(c, r), N=N, ds=cac_buoc(kieu, so, sgn), han=now + 9., i=0, t=now, t0=now, moi=True, yen=None, B0=set(B))
+        self._nhan(); v.sk("do_luot_mo", kieu=kieu, so=so, P=(c, r), N=N, gio=round(gio, 2), toc=m["toc"], **self._ten())
 
     # ================= KIỂU MỚI: gói A bước 2 "nửa ô" (hang / cot bom thường, N6 Phi tiêu, N7 Bóng điều khiển, N8 quả nối trễ) =================
     def _ten(self):
         t = DoLuot.ten[DoLuot.vt] if DoLuot.vt < len(DoLuot.ten) else ""; return {"phep": t} if t else {}
 
-    def _bam_t(self, ma, giu=0.05):
-        """như _bam nhưng trả GIỜ GỬI (perf_counter, cùng đồng hồ với giờ mẫu) để tính khoảng bấm -> hiện / nổ"""
+    def _bam(self, ma, giu=0.05):
+        """Trả giờ gửi (perf_counter, cùng đồng hồ với mẫu)."""
+        self.phim_do.add(ma)  # đăng ký trước khi ghi có thể lỗi
         t = self.v.dk.p.xuong(ma); self.nha.append((time.perf_counter() + giu, ma)); return t or time.perf_counter()
 
     def _co_mon(self, kieu, tui, o_do):
@@ -362,13 +440,58 @@ class DoLuot:
                 con = tui.get(k["mon"]) if tui else None
                 if (con is not None and con < k["truoc"]) or now > k["het"]: self.theo.remove(k); self.v.sk("do_luot_sau", viec="tui", mon=k["mon"], truoc=k["truoc"], con=con, sau=round(now - k["t"], 2), **k["ai"])
             elif k["o"] not in B or now > k["het"]: self.theo.remove(k); self.v.sk("do_luot_sau", viec="qua_noi", o=k["o"], con=k["o"] in B, no_rieng_sau=round(now - k["t_no"], 3), **k["ai"])
-        for o in [o for o, t in self.sot.items() if o not in B and now - t > 1.0]: del self.sot[o]
-        R = bong_dk(s) | (set(self.sot) & B)                                   # theo cờ 0x5c, cộng quả công cụ tự nhớ là mình bấm mà chưa nổ (phòng khi cờ không lên)
+        R = bong_dk(s)
+        self.sot = {o: i for o, i in self.sot.items() if o in R and any(tuple(b[:3]) == (i, *o) for b in s["bong"])}
         if not R: return False
-        if self.tt is None and not che and not self.v.bm.ban and not self.v.dk.khoa and now - self.t_don > 0.35:
-            xa = lambda a, b: all(abs(a / 40 - 0.5 - o[0]) >= 1.5 and abs(b / 40 - 0.5 - o[1]) >= 1.5 for o in R)      # cách cả hàng lẫn cột của nó >= 60 px: 0,15 s tới lúc nổ não không kịp bước vào tia
-            if xa(x, y) and xa(m["x2"], m["y2"]): self.t_don = now; self._bam(SPACE); self.v.sk("do_luot_don_dk", o=sorted(R), gio=round(s["gio"], 2))
+        if (self.tt is None and not self.v.dk.do_luot and not che and not m["guc"]
+                and now - self.t_don > .35 and len(R) == 1):
+            o = next(iter(R))
+            xa = all(abs(a - o[0]*40 - 20) >= 60 and abs(b - o[1]*40 - 20) >= 60
+                     for a, b in ((x, y), (m["x2"], m["y2"])))
+            if xa and self._chong_kich(s, m, o) < BIEN:
+                self._nhan()
+                self.t_don = now
+                self._bam(SPACE)
+                self.v.sk("do_luot_don_dk", o=sorted(R), gio=round(s["gio"], 2))
         return True
+
+    def _bong_cua_minh(self, s, o):
+        """Một bóng đứng yên, có cờ điều khiển, đúng kiểu đã nhận của mình."""
+        bs = s["bong"]
+        if len(bs) != len((s.get("tho") or {}).get("bong") or ()) or bong_dk(s) != {o}: return None
+        tai_o = [b for b in bs if tuple(b[1:3]) == o]
+        if len(tai_o) != 1: return None
+        b = tai_o[0]
+        if b[4] or not b[6] or b[6] not in self.v.kieu_minh: return None
+        chu = self.v.tam.tam_cua(b[0])
+        if chu is None or not chu.minh: return None
+        return b[0]
+
+    def _chong_kich(self, s, m, o):
+        """Không đủ bằng chứng hoặc não đang bận thì cấm Space như khi đứng trong tia."""
+        dk = self.v.dk
+        if (time.perf_counter() - s["t"] > .05 or o not in self.sot or self._bong_cua_minh(s, o) != self.sot[o] or self._thu_nguoi()
+                or self.v.bm.ban or dk.khoa or getattr(dk, "t_len", ())
+                or getattr(dk, "phim", None) is not None or getattr(dk, "giu", None) is not None
+                or dk.p.giu - {self.giu} or time.perf_counter() - dk.t_space < .15):
+            return 480
+        # Xét cả hướng đang nhận lẫn lệnh mới đổi, suốt 150 ms tới lúc nổ.
+        vec = {"Right": (1, 0), "Left": (-1, 0), "Up": (0, -1), "Down": (0, 1)}
+        huong = {tuple(s.get("huong_nhan") or (0, 0))}
+        if self.giu in MAT: huong.add(vec[MAT[self.giu]])
+        if m.get("di", True):
+            if m.get("huong") not in vec: return 480
+            huong.add(vec[m["huong"]])
+        tia = chu_thap(o)
+        xa = m["toc"] * 33.3 * .15
+        lon = 0
+        for x, y in ((m["x"], m["y"]), (m["x2"], m["y2"])):
+            for dx, dy in huong:
+                if abs(dx) + abs(dy) > 1: return 480
+                # Trên một trục, chồng lớn nhất khi tâm thân gần trục tia nhất.
+                di = min(xa, max(0, (o[0]*40 + 20 - x)*dx + (o[1]*40 + 20 - y - 11.5)*dy))
+                lon = max(lon, chong(x + dx*di, y + dy*di, tia))
+        return lon
 
     def _mo_moi(self, s, m, q, o_do, now, x, y, B, tui, kieu, so, c, r, trong, vi):
         v = self.v; cx, cy = c * 40 + 20, r * 40 + 20; san = v.nao.san; mon = MON_CAN.get(kieu)
@@ -381,15 +504,22 @@ class DoLuot:
         if san is None or any(san.khoang[b * 15 + a] for a, b in kh["vung"]): return vi("o_sap_no")
         if any(not n["minh"] and not n["guc"] and (int(n["x2"] // 40), int(n["y2"] // 40)) in kh["vung"] for n in s["nguoi"]): return vi("may_trong_vung")
         self.tt = dict(kieu=kieu, so=so, P=(c, r), N=kh["N"], ds=kh["ds"], i=0, t=now, t0=now, moi=True, yen=None, B0=set(B), R0=bong_dk(s), cua=set(), cho=set(), no_o=(c, r), han=now + 9.0, vung=kh["vung"], hang=kh["hang"], cot=kh["cot"], moc=kh["moc"], truc=kh.get("truc"), dau=kh.get("dau", 1), **self._ten())
-        v.dk.thu = True; self.giu = "?"; self._huong(None); v.sk("do_luot_mo", kieu=kieu, so=so, P=(c, r), N=kh["N"], gio=round(s["gio"], 2), toc=m["toc"], **self._ten())
+        self._nhan(); v.sk("do_luot_mo", kieu=kieu, so=so, P=(c, r), N=kh["N"], gio=round(s["gio"], 2), toc=m["toc"], **self._ten())
 
     def _nhip_moi(self, s, m, o_do, now, x, y, B, T, tui, che):
         tt = self.tt; kieu = tt["kieu"]; P, N = tt["P"], tt["N"]; px, py = P[0] * 40 + 20, P[1] * 40 + 20; mx, my = tt["moc"]; v = m["toc"] * 33.3; buoc = tt["ds"][tt["i"]]; ten = buoc[0]; moi = tt["moi"]; tt["moi"] = False
         vt = (round(x - mx, 1), round(y - my, 1)); pc = time.perf_counter()
         if m["guc"] or s["gio"] > 176: return self.bo(now, "het_tran")
-        if kieu == "noi" and tt.get("ra2") and "t_q" not in tt and N in B: tt["t_q"] = now; tt["cua"].add(N); tt["q_hien"] = round(now - tt["t_mon"], 3)      # quả hai vừa hiện
+        if kieu == "noi" and tt.get("ra2") and not tt.get("khong_tha") and "t_q" not in tt and N in B: tt["t_q"] = now; tt["cua"].add(N); tt["q_hien"] = round(now - tt["t_mon"], 3)      # quả hai vừa hiện
         if not tt.get("t_no"):
-            if now > tt["han"]: return self.bo(now, "qua_han", vt=vt)
+            if kieu == "noi" and "t_hien" in tt and not tt.get("ra2"):
+                # Từ lúc chốt vẫn phải kiểm đường rút. Gốc mất / nổ sớm cũng rút ngay.
+                if P in T or P not in B or (ten == "cho_gio" and self._con_noi(s) <= .6 + buoc[1] + TRE_HIEN):
+                    tt["chot"] = True
+                    loi, trong = self._duong_noi(s, m, B, T)
+                    if loi:
+                        self._rut_noi(now, x, loi, trong)
+                        if self.tt is None or P not in T: return
             if tt["no_o"] in tt["cua"] and tt["no_o"] not in B and tt["no_o"] not in T:      # quả đích rời ô mà ô đó không có tia: mẫu tia tới trễ 1 nhịp, hoặc bom bị ĐÁ lăn đi (Quỷ đỏ, SO_DO mục K) -> quá 0,1 s thì bỏ lượt
                 tt.setdefault("t_mat", now)
                 if now - tt["t_mat"] > 0.1: return self.bo(now, "bom_bi_day", o=tt["no_o"])
@@ -420,8 +550,11 @@ class DoLuot:
             if self._toi(pos, v, now): self._sang(now)
             return
         if ten == "bom":                                                     # Space ở ô đang đứng, chờ bom hiện
-            if moi: self._bam(SPACE); tt["o_tha"] = (int(x // 40), int(y // 40)); tt["cho"].add(tt["o_tha"])
-            if tt["o_tha"] in B: tt["cua"].add(tt["o_tha"]); tt["t_hien"] = now; tt["bom_len"] = round(now - tt["t"], 3); self._sang(now)
+            if moi: tt["bam_goc"] = self._bam(SPACE); tt["o_tha"] = (int(x // 40), int(y // 40)); tt["cho"].add(tt["o_tha"])
+            if tt["o_tha"] in B:
+                tt["gio_hien"] = s["gio"]
+                tt["id_goc"] = next(b[0] for b in s["bong"] if tuple(b[1:3]) == tt["o_tha"])
+                tt["cua"].add(tt["o_tha"]); tt["t_hien"] = now; tt["bom_len"] = round(now - tt["t"], 3); self._sang(now)
             elif now - tt["t"] > 0.4: self.bo(now, "bom_khong_len")
             return
         if ten == "mat":                                                     # quay mặt về quả đích: nhấn phím hướng 1 khung rồi nhả, tới khi game báo đúng hướng mặt (tối đa 3 lần)
@@ -435,7 +568,7 @@ class DoLuot:
             if tt["go"] >= 3: return self.bo(now, "khong_quay_mat", mat=m["huong"], can=MAT[buoc[1]])
             tt["go"] += 1; tt["p_go"] = (x, y); tt["t_go"] = now; self._huong(buoc[1]); return
         if ten == "nem":                                                     # ném Phi tiêu: không giữ phím hướng nào, đứng yên (có GIU thì _di_ra rẽ sau GIU giây)
-            tt["tui_truoc"] = tui.get("dart"); tt["t_mon"] = self._bam_t(PHIM_O[list(o_do).index("dart") + 1], 0.06); tt["bam"] = vt; tt["mat_truoc"] = m["huong"]; tt["tuoi_bam"] = round(now - tt["t_hien"], 3)
+            tt["tui_truoc"] = tui.get("dart"); tt["t_mon"] = self._bam(PHIM_O[list(o_do).index("dart") + 1], 0.06); tt["bam"] = vt; tt["mat_truoc"] = m["huong"]; tt["tuoi_bam"] = round(now - tt["t_hien"], 3)
             tt["o_dung"] = (int(x // 40), int(y // 40)); tt["o_dung_sv"] = (int(m["x2"] // 40), int(m["y2"] // 40)); tt["chot"] = True
             if buoc[1] is not None: tt["re"] = buoc[1:]; tt["re_tt"] = "cho"
             self.theo.append(dict(viec="tui", mon="dart", truoc=tt["tui_truoc"] or 0, t=now, het=now + 25, ai=dict(kieu=kieu, so=tt["so"], gio=round(s["gio"], 2))))
@@ -447,15 +580,15 @@ class DoLuot:
         if ten == "kich":                                                    # dk: đang đứng yên ở ô chéo (ngoài chữ thập của bóng): chờ CHO giây rồi Space
             if moi: tt["t_toi"] = now
             if now - tt["t_toi"] < buoc[1]: return
-            if chong(x, y, chu_thap(tt["no_o"])) >= BIEN: return self.bo(now, "chua_an_toan", vt=vt)
-            tt["t_space"] = [self._bam_t(SPACE)]; tt["t_mon"] = tt["t_space"][0]; tt["tuoi_kich"] = round(now - tt["t_hien"], 3); tt["bam_kich"] = vt; tt["chot"] = True; return self._sang(now)
+            if self._chong_kich(s, m, tt["no_o"]) >= BIEN: return self.bo(now, "chua_an_toan", vt=vt)
+            tt["t_space"] = [self._bam(SPACE)]; tt["t_mon"] = tt["t_space"][0]; tt["tuoi_kich"] = round(now - tt["t_hien"], 3); tt["bam_kich"] = vt; tt["chot"] = True; return self._sang(now)
         if ten == "chay":                                                    # dkl / datl: chạy NGANG qua góc dưới ô P (đang lệch xuống), tới lệch ngang DX thì bấm Bóng điều khiển / Space, chạy tiếp ra ô chéo (_ra)
             if moi: tt["y_chay"] = y; self._huong(PHAI if N[0] > P[0] else TRAI)
             if abs(y - tt["y_chay"]) > 3.5: return self.bo(now, "lech_truc", lech=round(y - tt["y_chay"], 1), vt=vt)
             if abs(x - px) >= buoc[1]:
                 if abs(x - px) > 15.5: return self.bo(now, "qua_nguong", vt=vt)      # sát ranh ô: bom dễ rơi sang ô bên (SO_DO: cách ranh >= 5 px mới chắc ô)
                 if kieu == "dkl": self._bam_dk(s, now, o_do, tui, vt)
-                else: tt["t_mon"] = self._bam_t(SPACE); tt["bam"] = vt
+                else: tt["t_mon"] = self._bam(SPACE); tt["bam"] = vt
                 tt["chot"] = tt["chay_ra"] = True; self._sang(now)
             elif now - tt["t"] > 0.4: self.bo(now, "khong_chay_duoc", vt=vt)
             return
@@ -464,8 +597,8 @@ class DoLuot:
             if "o_bom" not in tt:
                 if not self._cho_dk(s, now, vt): return
                 if tt["o_bom"] != P: return self._ket(s, m, now, B, tui, sai_o=True)      # rơi sai ô: KHÔNG kích (đường rút tính cho ô P), trả phím; _viec_sau kích bỏ sau khi não đã ra khỏi chữ thập
-            c1 = chong(x, y, chu_thap(P))
-            if c1 < BIEN: tt["t_space"] = [self._bam_t(SPACE)]; tt["t_mon"] = tt["t_space"][0]; tt["cho_kich"] = round(tt["t_mon"] - tt["t_hien"], 3); tt["bam_kich"] = vt; tt["chong_kich"] = round(c1); self._sang(now)
+            c1 = self._chong_kich(s, m, P)
+            if c1 < BIEN: tt["t_space"] = [self._bam(SPACE)]; tt["t_mon"] = tt["t_space"][0]; tt["cho_kich"] = round(tt["t_mon"] - tt["t_hien"], 3); tt["bam_kich"] = vt; tt["chong_kich"] = round(c1); self._sang(now)
             elif now - tt["t_hien"] > 0.6: self.bo(now, "chua_an_toan", vt=vt)
             return
         if ten == "cho_dat2":                                                # datl: chỉ xem bom rơi vào ô nào rồi trả phím cho não chạy
@@ -474,32 +607,95 @@ class DoLuot:
             elif now - tt["t"] > 0.4: self.bo(now, "bom_khong_len")
             return
         if ten == "cho_gio":                                                 # noi: đứng giữa ô N chờ tới giờ bấm để quả hai HIỆN lúc gốc còn T giây
-            t_bam = tt["t_hien"] + NO - buoc[1] - TRE_HIEN; cham = du_noi(buoc[1], v)
-            if moi and now > t_bam - 0.25: return self.bo(now, "toi_muon", con=round(t_bam - now, 2))
-            if t_bam - now > 0.6 and cham < 0.04: return self.bo(now, "toc_thap", toc=m["toc"])
-            if t_bam - now <= 0.6: tt["chot"] = True                            # sát giờ rồi: không bỏ giữa chừng nữa (bỏ lúc này não không kịp ra khỏi hàng sắp nổ), có gì thì vẫn tự chạy đường rút
-            if now >= t_bam - 0.004:
-                if cham >= 0.02: tt["t_mon"] = self._bam_t(SPACE)
-                else: tt["t_mon"] = pc; tt["khong_tha"] = "toc_thap_sat_gio"     # tốc vừa tụt: không thả quả hai, chỉ rút
-                tt["bam"] = vt; tt["con_tinh"] = round(tt["t_hien"] + NO - tt["t_mon"], 3); tt["ra2"] = "ngang"; self._huong(PHAI if N[0] > P[0] else TRAI); self._sang(now)
+            t_bam = tt["t_hien"] + NO - buoc[1] - TRE_HIEN
+            if moi and now > t_bam - 0.25 and not tt.get("chot"): return self.bo(now, "toi_muon")
+            if du_noi(buoc[1], v) < .04:
+                if not tt.get("chot"): return self.bo(now, "toc_thap", toc=m["toc"])
+                return self._rut_noi(now, x, "toc_thap_sat_gio", trong)
+            if tt.get("chot"):
+                # Ngay cả khi giờ mẫu chưa tới mốc bấm, lúc xử lý có thể đã quá muộn.
+                tre = max(.03, (s.get("tre_mang") or 0) / 2)
+                if self._con_noi(s) < tre + 42. / max(v, 1.) + .04:
+                    return self._rut_noi(now, x, "khong_kip_rut", trong)
+                if now < t_bam - .004: return
+                if time.perf_counter() - now > .05:
+                    return self._rut_noi(now, x, "mau_tre", trong)
+                tt["t_mon"] = self._bam(SPACE)
+                tt["bam"] = vt; tt["con_tinh"] = round(self._con_noi(s, tt["t_mon"]), 3)
+                tt["ra2"] = "ngang"
+                self._huong(PHAI if N[0] > P[0] else TRAI)
+                self._sang(now)
             return
         if ten == "cho_no":
             if kieu in ("nemn", "nemd") and "tieu" not in tt and s.get("phi_tieu"): tt["tieu"] = [round(z, 2) for z in s["phi_tieu"][0]]; tt["tieu_sau"] = round(now - tt["t_mon"], 3)      # Phi tiêu đang bay (0x7bd448)
             if kieu in ("dk", "dkl"):
                 if pc - tt["t_space"][0] > 1.2: return self.bo(now, "khong_no", lan_space=len(tt["t_space"]), hien=tt.get("hien"))
-                if len(tt["t_space"]) < 3 and pc - tt["t_space"][-1] > 0.30 and chong(x, y, chu_thap(tt["no_o"])) < BIEN: tt["t_space"].append(self._bam_t(SPACE))      # Space trước không kích: bấm lại
+                if len(tt["t_space"]) < 3 and pc - tt["t_space"][-1] > 0.30 and self._chong_kich(s, m, tt["no_o"]) < BIEN: tt["t_space"].append(self._bam(SPACE))      # Space trước không kích: bấm lại
             elif kieu in ("nemn", "nemd") and pc - tt["t_mon"] > 1.0: return self._ket(s, m, now, B, tui, hut=True)      # ném 1 s rồi đích chưa nổ = tiêu HỤT: ghi kết quả, trả phím cho não rút trước khi bom tự nổ
             elif now - tt["t_hien"] > buoc[1]: return self.bo(now, "khong_no", bom=sorted(B & tt["cua"]))
             return
 
+    def _con_noi(self, s, luc=None):
+        """Lấy hạn sớm nhất theo giờ gửi gốc, giờ thấy gốc và tuổi trong game."""
+        tt = self.tt
+        luc = time.perf_counter() if luc is None else luc
+        hien = min(tt["t_hien"], tt["bam_goc"] + TRE_HIEN)
+        tuoi = max(s["t"] - hien, s["gio"] - tt["gio_hien"])
+        return NO - tuoi - max(0., luc - s["t"])
+
+    def _duong_noi(self, s, m, B, T):
+        tt = self.tt
+        P = tt["P"]
+        may = {(int(n[a] // 40), int(n[b] // 40)) for n in s["nguoi"] if not n["minh"] and not n["guc"]
+               for a, b in (("x", "y"), ("x2", "y2"))}
+        chan = B | T | may | set(bay_cua(s))
+        trong = {(a, b) for a, b in tt["vung"] if (a, b) not in chan and s["luoi"][b*15+a] == "0"}
+        if P in T or not any(b[0] == tt["id_goc"] and tuple(b[1:3]) == P and not b[4] for b in s["bong"]):
+            return "goc_mat_hoac_no", trong
+        if P in may or tt["vung"] - {P} - trong: return "duong_rut_bi_chan", trong
+        if any(b in tt["hang"] or a in tt["cot"] for a, b in B - {P}): return "co_bom_la", trong
+        if any(not n["minh"] and not n["guc"] and abs(n[a]-m[a]) + abs(n[b]-m[b]) < 70
+               for n in s["nguoi"] for a, b in (("x","y"), ("x2","y2"))): return "may_toi_gan", trong
+        if any(abs(m[a] - tam) > 4 for a, tam in zip(("x","y","x2","y2"), tt["moc"] * 2)):
+            return "lech_o_noi", trong
+        return None, trong
+
+    def _rut_noi(self, now, x, ly, trong):
+        """Chưa thả quả hai nên có thể đi thẳng xuống dưới N, tránh E bị chặn."""
+        tt = self.tt
+        a, b = tt["N"]
+        huong = 1 if a > tt["P"][0] else -1
+        tt["khong_tha"] = ly
+        if abs(x - tt["moc"][0]) <= 12 and (a, b+1) in trong:
+            tt["ra2"] = "xuong"
+            self._huong(XUONG)
+        elif (a+huong, b) in trong and (a+huong, b+1) in trong:
+            tt["ra2"] = "ngang"
+            self._huong(PHAI if huong > 0 else TRAI)
+        else:
+            return self.bo(now, "het_duong_rut", ly=ly)
+        tt["i"] = len(tt["ds"]) - 1
+        tt["t"] = now
+        tt["moi"] = True
+        self.v.sk("do_luot_rut", vi=ly, huong=tt["ra2"])
+
     def _bam_dk(self, s, now, o_do, tui, vt):
-        tt = self.tt; tt["tui_truoc"] = tui.get("remote"); tt["t_mon"] = tt["t_dk"] = self._bam_t(PHIM_O[list(o_do).index("remote") + 1], 0.06); tt["bam"] = vt
+        tt = self.tt; tt["tui_truoc"] = tui.get("remote"); tt["t_mon"] = tt["t_dk"] = self._bam(PHIM_O[list(o_do).index("remote") + 1], 0.06); tt["bam"] = vt
         self.theo.append(dict(viec="tui", mon="remote", truoc=tt["tui_truoc"] or 0, t=now, het=now + 25, ai=dict(kieu=tt["kieu"], so=tt["so"], gio=round(s["gio"], 2))))
 
     def _cho_dk(self, s, now, vt):
         """chờ Bóng điều khiển vừa bấm hiện ra: True khi đã hiện (ô nó nằm = tt["o_bom"]); quá 0,5 s thì bỏ lượt"""
-        tt = self.tt; co = sorted(bong_dk(s) - tt["R0"]); R = co or sorted(({(b[1], b[2]) for b in s["bong"]} - tt["B0"]) & tt["vung"])      # không thấy cờ 0x5c thì nhận quả MỚI trong khối 2 x 2 (lượt này chưa bấm Space lần nào)
-        if R: tt["no_o"] = tt["o_bom"] = R[0]; tt["cua"].add(R[0]); tt["t_hien"] = now; tt["hien"] = round(now - tt["t_dk"], 3); tt["vt_hien"] = vt; tt["co_dk"] = bool(co); return True
+        tt = self.tt
+        moi = (bong_dk(s) - tt["R0"] - tt["B0"]) & tt["vung"]
+        if len(moi) == 1:
+            o = next(iter(moi))
+            i = self._bong_cua_minh(s, o)
+            if i is not None:
+                self.sot[o] = i
+                tt["no_o"] = tt["o_bom"] = o
+                tt["cua"].add(o)
+                tt.update(t_hien=now, hien=round(now - tt["t_dk"], 3), vt_hien=vt, co_dk=True)
+                return True
         if now - tt["t_dk"] > 0.5: self.bo(now, "mon_khong_len", vt=vt)
         return False
 
@@ -521,13 +717,13 @@ class DoLuot:
         e = dict(kieu=kieu, so=tt["so"], P=P, N=N, toc=m["toc"], gio=round(s["gio"], 2), bam=tt.get("bam"), luc_no=ln, no_sau=tt.get("no_sau"), tuoi_no=tt.get("tuoi_no"), den_noi=tt.get("den_noi"), tia=tt.get("tia"), dinh=tt.get("dinh"), vet=tt.get("vet"),
                  chong=round(tt.get("chong", 0)), chong_sv=round(tt.get("chong_sv", 0)), mat=round((tt.get("t_no") or now) - tt["t0"], 3), **({"phep": tt["phep"]} if tt.get("phep") else {}), **them)
         if kieu in ("hang", "cot", "nemn", "nemd") and ln: e["lech"] = round(ln[tt["truc"]] * tt["dau"], 1); e["lech_sv"] = round(ln[2 + tt["truc"]] * tt["dau"], 1)      # độ lệch THẬT lúc nổ trên trục đang đo (hình / vị trí báo về)
-        if "t_dk" in tt and not tt.get("t_no"): self.sot[tt.get("o_bom") or P] = now      # Bóng điều khiển rơi sai ô, chưa kích: nhớ để _viec_sau kích bỏ
+
         if kieu in ("nemn", "nemd"):
             e.update(lech_bam=round(tt["bam"][tt["truc"]] * tt["dau"], 1), mat_truoc=tt["mat_truoc"], tuoi_bam=tt["tuoi_bam"], o_dung=tt["o_dung"], o_dung_sv=tt["o_dung_sv"], tieu=tt.get("tieu"), tieu_sau=tt.get("tieu_sau"), trung=bool(tt.get("tuoi_no") and tt["tuoi_no"] < 2.85),
                      giu=tt["re"][0] if tt.get("re") else None, giu_that=tt.get("giu_that"), tui_truoc=tt["tui_truoc"], tui_sau=tui.get("dart"))      # trung: đích nổ SỚM hơn tuổi tự nổ (2,975 s) = nổ vì tiêu
         if kieu in ("dk", "dkl"):
             ts = tt.get("t_space") or []
-            e.update(hien=tt.get("hien"), o_bom=tt.get("o_bom"), lech_o=(tt["o_bom"][0] - P[0], tt["o_bom"][1] - P[1]) if tt.get("o_bom") else None, vt_hien=tt.get("vt_hien"), lan_space=len(ts), space=[round(t - ts[0], 3) for t in ts],
+            e.update(co_dk=tt.get("co_dk"), hien=tt.get("hien"), o_bom=tt.get("o_bom"), lech_o=(tt["o_bom"][0] - P[0], tt["o_bom"][1] - P[1]) if tt.get("o_bom") else None, vt_hien=tt.get("vt_hien"), lan_space=len(ts), space=[round(t - ts[0], 3) for t in ts],
                      no_sau_cuoi=round(tt["t_no"] - ts[-1], 3) if ts and tt.get("t_no") else None, hien_no=round(tt["t_no"] - tt["t_hien"], 3) if tt.get("t_no") else None, tuoi_kich=tt.get("tuoi_kich"), cho_kich=tt.get("cho_kich"),
                      bam_kich=tt.get("bam_kich"), chong_kich=tt.get("chong_kich"), tui_truoc=tt.get("tui_truoc"), tui_sau=tui.get("remote"))
         if kieu == "noi":
@@ -535,6 +731,7 @@ class DoLuot:
             e.update(tia_q=bool(tt.get("tia_q")), moc=tt["so"][0], con_tinh=tt.get("con_tinh"), q_hien=tt.get("q_hien"), hien_truoc=round(tt["t_no"] - tt["t_q"], 3) if "t_q" in tt else None, cung=cung, q_con=N in B, khong_tha=tt.get("khong_tha"))
             if "t_q" in tt and not cung and N in B: self.theo.append(dict(viec="qua_noi", o=N, t_no=tt["t_no"], het=now + 4.0, ai=dict(kieu=kieu, so=tt["so"], gio=e["gio"])))
         DoLuot.kq.append(e); self.v.sk("do_luot", **e); DoLuot.vt += 1
+        if self.can_dat and dat_bac(e): self.dat.add((kieu, *tt["so"]))
         in_log(f"  [đo] {kieu}:{tt['so']} {e.get('phep', '')} giây {s['gio']:.1f} P{P} N{N} tốc {m['toc']}: " + ", ".join(f"{k} {e[k]}" for k in ("bam", "lech", "luc_no", "no_sau", "tuoi_no", "chong", "trung", "tieu", "giu_that", "hien", "o_bom", "lech_o", "lan_space", "space", "cho_kich", "hien_no", "hien_truoc", "cung", "sai_o") if e.get(k) is not None)
                + (" -> " + ("DÍNH " + str(e["dinh"]) if e["dinh"] else "KHÔNG dính") if ln else ""))
         self._tra(now)
@@ -549,15 +746,27 @@ def lop_vong_do():
         def __init__(self, dk, cs=None, ten_nguon="", su_kien=None, xem=False, tsp=None):
             tsp = tsp or vong_pro.doc_tsp(); tsp["danh"] = False; super().__init__(dk, cs, ten_nguon, su_kien, xem, tsp); self.do = DoLuot(self)
 
+            # Vòng ngoài gọi nha_het cả khi mất mẫu và khi kết thúc trước xu_ly.
+            nha = dk.nha_het
+            def nha_het():
+                try: self.do._tra(time.perf_counter())
+                finally: nha()
+            dk.nha_het = nha_het
+
         def xu_ly(self, s, kieu_bong=None, o_do=(), mau=None):
-            tiep = super().xu_ly(s, kieu_bong, o_do, mau)
-            try: self.do.nhip(s, self.q, o_do)
-            except Exception as e:
-                in_log(f"  [đo] LỖI {e!r}: trả phím cho não"); self.sk("do_luot_loi", loi=repr(e))
-                try: self.do._tra(s["t"])
-                except Exception: self.dk.thu = False
-            if not tiep and self.dk.p: self.do._huong(None)
-            return tiep
+            try:
+                tiep = super().xu_ly(s, kieu_bong, o_do, mau)
+                if not tiep:
+                    self.do._tra(time.perf_counter())
+                    return False
+                try: self.do.nhip(s, self.q, o_do)
+                except Exception as e:
+                    if self.do.phim_do: raise
+                    in_log(f"  [đo] LỖI {e!r}: trả phím cho não"); self.sk("do_luot_loi", loi=repr(e))
+                return True
+            except BaseException:
+                self.do._tra(time.perf_counter())
+                raise
     return vong_pro, VongDo
 
 
@@ -640,10 +849,10 @@ class GiaGame:
         if self.t > self.khien and chong(self.x, self.y, self.tia) >= NGUONG: self.khien = self.t + 3.0; self.so_dinh += 1; self.tui["autoshield"] = max(self.tui["autoshield"] - 1, 0)
 
     def mau(self):
-        nguoi = [dict(minh=True, ten="xHyo", x=self.x, y=self.y, x2=self.cu[0][0], y2=self.cu[0][1], toc=self.toc, suc=8, nhot=0, khien=int(self.t < self.khien), bat_tu=0, guc=0, thu=None, huong=self.mat)]
+        nguoi = [dict(minh=True, ten="xHyo", x=self.x, y=self.y, x2=self.cu[0][0], y2=self.cu[0][1], toc=self.toc, suc=8, nhot=0, khien=int(self.t < self.khien), bat_tu=0, guc=0, thu=None, huong=self.mat, di=bool(self.giu))]
         nguoi += [dict(minh=False, ten=q["ten"], x=q["x"], y=q["y"], x2=q["x"], y2=q["y"], toc=5, suc=1, nhot=0, khien=0, bat_tu=0, guc=0, thu=None, huong="Down") for q in self.may]
         bay = [struct.pack("<2i", *o) + b"pin" + bytes(20) + bytes([3]) for o in sorted(self.dinh)]
-        return {"t": self.t, "gio": self.gio, "man": 4, "luoi": "".join(self.luoi), "nguoi": nguoi, "bong": [(i, b["o"][0], b["o"][1], 1, 0, 2, "") for i, b in self.bom.items()], "tia": [(o[0], o[1], t - self.t, 1, 0) for o, t in self.tia.items()],
+        return {"t": self.t, "gio": self.gio, "man": 4, "luoi": "".join(self.luoi), "nguoi": nguoi, "bong": [(i, b["o"][0], b["o"][1], 1, 0, 2, "BombGia") for i, b in self.bom.items()], "tia": [(o[0], o[1], t - self.t, 1, 0) for o, t in self.tia.items()],
                 "tui": dict(self.tui), "tho": {"bay": bay, "bong": [bytes(0x5c) + bytes([int(b["dk"]), 0, 0, 0]) for b in self.bom.values()]}, "phi_tieu": self.tieu if self.t < self.t_tieu else ()}
 
 
@@ -665,7 +874,7 @@ def chay_gia(ke, giay=8.0, moi_nhip=None, suat=3, lop=None, **kw):
     """chạy kế hoạch `ke` trong game giả `giay` giây -> (game, DoLuot, [sự kiện]). moi_nhip(g, d): chọc vào giữa chừng (thả máy, chặn người...). lop: lớp DoLuot khác (so bản cũ)"""
     import types
     L = lop or DoLuot; g = GiaGame(**kw); sk = []; p = PhimGia(g)
-    v = types.SimpleNamespace(dk=types.SimpleNamespace(p=p, thu=False, khoa=False, t_space=-9.0), sk=lambda ten, **k: sk.append((round(g.t - 100, 3), ten, k)), bm=types.SimpleNamespace(ban=False), nao=types.SimpleNamespace(san=types.SimpleNamespace(khoang=[()] * 195)))
+    v = types.SimpleNamespace(kieu_minh={"BombGia"}, tam=types.SimpleNamespace(tam_cua=lambda i: types.SimpleNamespace(minh=True)), dk=types.SimpleNamespace(p=p, thu=False, khoa=False, t_space=-9.0), sk=lambda ten, **k: sk.append((round(g.t - 100, 3), ten, k)), bm=types.SimpleNamespace(ban=False), nao=types.SimpleNamespace(san=types.SimpleNamespace(khoang=[()] * 195)))
     L.ke = list(ke); L.vt = 0; L.kq = []
     if L is DoLuot: DoLuot.ten = [""] * len(ke)
     d = L(v); q = types.SimpleNamespace(muc=0, viec="farm", suat=suat); that = time.perf_counter; time.perf_counter = lambda: g.t      # đồng hồ giả: công cụ đo dùng perf_counter cho giờ nhả phím
@@ -685,12 +894,12 @@ def chuoi_phim(g, tu=0.0):
 
 def tu_thu():
     """PHÉP TỰ THỬ (không nối game): hình học, chọn ô trên bản ghi cũ, từng kiểu mới đi hết 1 lượt trong game giả, thứ tự phím, nhả hết phím ở mọi nhánh (xong / bỏ lượt / quá hạn / hết món)"""
-    import glob, io, contextlib
+    import glob, io, contextlib, unittest.mock
     loi = []; n = [0]
     def kt(dk, ten):
         n[0] += 1
         if not dk: loi.append(ten); print("   SAI:", ten, flush=True)
-    def sach(g, d, ten): kt(not g.giu and not d.v.dk.p.giu and d.v.dk.thu is False and d.tt is None, f"{ten}: còn phím giữ {sorted(d.v.dk.p.giu)} / chưa trả quyền")
+    def sach(g, d, ten): kt(not g.giu and not d.v.dk.p.giu and d.v.dk.thu is False and not d.v.dk.do_luot and not d.nha and d.tt is None, f"{ten}: còn phím giữ {sorted(d.v.dk.p.giu)} / chưa trả quyền")
     def chay(ke, **kw):
         with contextlib.redirect_stdout(io.StringIO()): return chay_gia(ke, **kw)
     def kq_(sk, ten="do_luot"): return [k for _, t, k in sk if t == ten]
@@ -755,6 +964,127 @@ def tu_thu():
     def nao_gia(g, d):                                                       # thay não: lúc không trong lượt thì về giữa ô (lượt mới chỉ mở khi đứng ngay làn)
         if d.tt is None: g.x, g.y = g.o()[0] * 40 + 20.0, g.o()[1] * 40 + 20.0
     g, d, sk = chay([("hang", 12.0), ("cot", 17.0), ("dkl",), ("noi", 0.25)], giay=30.0, moi_nhip=nao_gia); e = kq_(sk); kt([z["kieu"] for z in e] == ["hang", "cot", "dkl", "noi"] and g.so_dinh == 0, f"4 lượt liền: {[z['kieu'] for z in e]}, dính {g.so_dinh}"); sach(g, d, "4 lượt liền")
+    # An toàn: nhìn ngay sau nhịp trả quyền, không cho nhịp sau chữa kẹt phím.
+    def sat_phim(g, d):
+        if d.v.dk.p.giu and not g.may: g.may.append(dict(ten="may", x=g.x, y=g.y))
+    g, d, sk = chay([("hang", 8)], giay=.18, moi_nhip=sat_phim)
+    kt(SPACE in nhan(g) and kq_(sk, "do_luot_bo") and not d.nha, "bỏ ngay sau Space")
+    sach(g, d, "nhả Space trước khi trả quyền")
+    g, d, sk = chay([("dk",)], giay=.18, moi_nhip=sat_phim)
+    kt(PHIM_O[5] in nhan(g) and not d.nha, "bỏ ngay sau phím món")
+    sach(g, d, "nhả món trước khi trả quyền")
+    g, d, _ = chay([("hang", 8)], giay=.1)
+    def loi_ghi(ma):
+        PhimGia.xuong(d.v.dk.p, ma)
+        raise OSError("ghi sau lệnh xuống")
+    d.v.dk.p.xuong = loi_ghi
+    with unittest.mock.patch.object(time, "perf_counter", lambda: g.t):
+        try:
+            for _ in range(20): g.buoc(); d.nhip(g.mau(), None, g.o_do)
+        except OSError: pass
+    kt(SPACE in nhan(g) and not d.nha, "tái hiện lỗi ghi")
+    sach(g, d, "lỗi ghi sau Space xuống")
+    for mat in ("nguoi", "xong", "luoi"):
+        g, d, _ = chay([("hang", 8)], giay=.35)
+        kt(PHAI in g.giu, "đang giữ phải trước khi mất mẫu")
+        g.buoc(9.5)
+        d.nhip({**g.mau(), mat: True if mat == "xong" else None}, None, g.o_do)
+        sach(g, d, "mất mẫu hoặc hết trận " + mat)
+    def thu_nguoi(g, d):
+        d.v.t_thu = 100.; d.v.dk.thu = True
+    g, d, sk = chay([("hang", 8)], giay=.39, moi_nhip=thu_nguoi)
+    kt(not nhan(g) and not kq_(sk, "do_luot_mo"), "không đo trong lúc thử phím người")
+    def mat_khien(g, d):
+        if g.t < 100.1: g.may = [dict(ten="may", x=g.x, y=g.y)]
+        else:
+            g.may = []
+            if con is None: g.tui.pop("autoshield", None)
+            else: g.tui["autoshield"] = con
+    for con in (0, None):
+        g, d, sk = chay([("hang", 8)], giay=.4, moi_nhip=mat_khien)
+        kt(not kq_(sk, "do_luot_mo"), f"khiên từ 2 về {con}")
+    # BoGhi có thể vẫn trả đúng dict cũ sau lần đọc lỗi.
+    g, d, _ = chay([("hang", 8)], giay=0)
+    from types import SimpleNamespace
+    q = SimpleNamespace(muc=0, viec="farm", suat=3)
+    with contextlib.redirect_stdout(io.StringIO()), unittest.mock.patch.object(time, "perf_counter", lambda: g.t):
+        s = g.mau()
+        d.nhip(s, None, g.o_do)
+        d.nhip(s, q, g.o_do)
+        kt(d.tt is None, "không dùng lại túi cũ còn khiên")
+        d.nhip(g.mau(), q, g.o_do)
+        kt(d.tt is not None, "túi mới vẫn đủ khiên")
+        d._tra(g.t)
+    # Thử người chen vào và cổng dừng ngay khi phím đang giữ.
+    for ly in ("thử người", "TERM"):
+        g, d, _ = chay([("hang", 8)], giay=.35)
+        if ly == "thử người":
+            d.v.dk.thu_nguoi = True
+            d.nhip(g.mau(), q, g.o_do)
+            kt(d.v.dk.thu and d.v.dk.thu_nguoi, "trả quyền đo không xoá phép thử người")
+        else:
+            def dung_gia():
+                raise SystemExit(143)
+            with unittest.mock.patch.object(d, "_nhip_phim", dung_gia):
+                try: d.nhip(g.mau(), q, g.o_do)
+                except SystemExit as e: kt(e.code == 143, "truyền mã TERM")
+                else: kt(False, "không nuốt TERM")
+        kt(not d.v.dk.do_luot and not d.v.dk.p.giu and not g.giu and d.tt is None, ly + " giữa lượt")
+    def doi_bom(g, d):
+        if not g.bom: g.dat((3, 2), False); d.sot[3, 2] = g.t
+    g, d, _ = chay([], giay=.3, moi_nhip=doi_bom)
+    kt(not nhan(g) and len(g.bom) == 1, "ô nhớ đã thành bom thường")
+    for ly in ("não giữ", "vừa Space", "lao vào tia", "đổi ID", "mất cờ"):
+        def don_gia(g, d):
+            if d.tt or not d.sot: return
+            dk = d.v.dk
+            g.x, g.y = 360., 320.
+            if ly == "não giữ": dk.p.giu.add(TRAI)
+            if ly == "vừa Space": dk.t_space = g.t - 1/120
+            if ly == "lao vào tia": g.mat = "Left"; g.giu = [TRAI]; g.cu = [(360., 320.)] * 6
+            if ly == "đổi ID" and 1 in g.bom: g.bom[2] = g.bom.pop(1)
+            if ly == "mất cờ" and g.bom: next(iter(g.bom.values()))["dk"] = False
+        g, d, sk = chay([("dk",)], giay=2.6, space_xit=3, moi_nhip=don_gia)
+        kt(d.t_xong > 100 and nhan(g).count(SPACE) == 3 and not kq_(sk, "do_luot_don_dk"), "dọn khi " + ly)
+    def khong_ro_chu(g, d):
+        d.v.tam.tam_cua = lambda i: None
+    g, d, _ = chay([("dk",)], giay=1., moi_nhip=khong_ro_chu)
+    kt(SPACE not in nhan(g), "đúng cờ nhưng chưa rõ chủ bóng")
+    def mat_co(g, d):
+        if g.bom: next(iter(g.bom.values()))["dk"] = False
+    g, d, _ = chay([("dk",)], giay=1., moi_nhip=mat_co)
+    kt(SPACE not in nhan(g), "không lấy bom mới thiếu cờ làm Bóng điều khiển")
+    g, d, sk = chay([("dkl", 13.5, 5)])
+    e = kq_(sk)[0]
+    kt(e["chong_kich"] < BIEN and e["cho_kich"] > 0, "dkl 13,5:5 chờ cả vị trí báo về")
+    for ly in ("bom", "trễ", "nổ sớm", "máy", "tia", "bẫy"):
+        def sat_gio(g, d):
+            tt = d.tt
+            if not tt or not tt.get("chot") or tt.get("ra2") or getattr(g, "da_thu", False): return
+            con = tt["t_hien"] + NO - g.t
+            if con > .24: return
+            g.da_thu = True
+            if ly == "bom": g.dat((9, 6), False)
+            if ly == "trễ": g.buoc(con - .08)
+            if ly == "nổ sớm": g.no(1)
+            if ly == "máy": g.may = [dict(ten="may", x=380., y=260.)]
+            if ly == "tia": g.tia[9, 6] = g.t + .4
+            if ly == "bẫy": g.dinh.add((9, 6))
+            g.rut = len(g.phim)
+        g, d, sk = chay([("noi", .15)], giay=4.8, moi_nhip=sat_gio)
+        kt(getattr(g, "da_thu", False) and nhan(g).count(SPACE) == 1 and
+           any(x and ma == XUONG for _, ma, x in g.phim[g.rut:]), "noi bỏ thả và rút khi " + ly)
+    # Đồng hồ lấy mẫu còn 250 ms, nhịp xử lý đã trễ thêm 170 ms.
+    g, d, _ = chay([("noi", .15)], giay=2.93)
+    with unittest.mock.patch.object(time, "perf_counter", lambda: g.t):
+        han = d.tt["t_hien"] + NO
+        g.buoc(han - g.t - .25)
+        s = g.mau()
+        g.buoc(.17)
+        d.nhip(s, q, g.o_do)
+        kt(nhan(g).count(SPACE) == 1 and g.giu == [XUONG], "noi còn 80 ms khi xử lý mẫu cũ phải rút ngay")
+        d._tra(g.t)
+        sach(g, d, "rút khi xử lý muộn")
     # 5. kiểu CŨ vẫn chạy trong game giả (so từng phím với bản cũ: xem tai_lieu/ban_giao/hlm36.md mục "Đo nửa ô gói A")
     for ke in ([("luot", 13.5)], [("goc", 18.6, 14.6)], [("dat", 13.0, 14.0)], [("gocdinh", 18.6, 14.6)]):
         g, d, sk = chay(ke, giay=5.0); e = kq_(sk); kt(len(e) >= 1 and e[0]["kieu"] == ke[0][0] and "phep" not in e[0], f"kiểu cũ {ke}: {len(e)} kết quả"); kt(not d.v.dk.p.giu - {SPACE} and d.v.dk.thu is False, f"kiểu cũ {ke} còn phím giữ")
@@ -762,6 +1092,18 @@ def tu_thu():
         g, d, sk = chay(ke, giay=3.6); b = kq_(sk, "do_luot_bo"); kt(kq_(sk, "do_luot_mo") and g.so_dinh >= 1 and b and b[0]["vi"] == "dinh_truoc_khi_no", f"kiểu cũ {ke} (đối chứng): {b}"); kt(not d.v.dk.p.giu - {SPACE} and d.v.dk.thu is False, f"kiểu cũ {ke} còn phím giữ")
     # 6. kế hoạch json: mọi lượt đọc được, lập được trên bàn trống
     kh = json.load(open(F_KE, encoding="utf-8"))
+    dot1 = [k for _, k in kh["dot"]["1"]["luot"]]
+    kt(dot1[-2:] == ["cot:15"]*2 and not set(dot1) & {"hang:0","cot:10","bang:8","dai:20"}, "đợt 1 bỏ đối chứng")
+    with unittest.mock.patch.object(DoLuot, "can_dat", dieu_kien_dot(kh["dot"]["3"])), unittest.mock.patch.object(DoLuot, "dat", set()):
+        for k in ("dkl:13.5:8", "noi:0.15"):
+            g, d, sk = chay(doc_ke(k), giay=.5)
+            kt(not kq_(sk, "do_luot_mo"), f"{k}: thiếu bậc trước")
+        g, d, sk = chay(doc_ke("dk,dkl:13.5:8"), giay=6, moi_nhip=nao_gia)
+        kt([e["kieu"] for e in kq_(sk)] == ["dk", "dkl"], "dk đạt mở dkl")
+        kt(not d._du_bac(("dkl", 13.5, 5)), "chưa đủ mức để mở dkl 5")
+        g, d, sk = chay(doc_ke("noi:0.30,noi:0.25,noi:0.20,noi:0.15"), giay=26, moi_nhip=nao_gia)
+        kt(len(kq_(sk)) == 4 and all(dat_bac(e) for e in kq_(sk)), "noi đạt đủ ba mức mới mở 0,15")
+        kt(not dat_bac(dict(kq_(sk)[0], dinh={"nhot": 1})), "dính không tính đạt")
     for ten, dot in kh["dot"].items(): kt(len(dot["luot"]) > 0 and all(len(z) == 2 for z in dot["luot"]) and not kiem_ke([doc_ke(a)[0] for _, a in dot["luot"]]), f"kế hoạch đợt {ten}: {kiem_ke([doc_ke(a)[0] for _, a in dot['luot']])}")
     kt(kiem_ke(doc_ke("goc:18")) and kiem_ke(doc_ke("nemn:25")) and kiem_ke(doc_ke("abc:1")) and not kiem_ke(KE), "kiem_ke phải bắt kế hoạch sai (thiếu số, số ngoài khoảng, kiểu lạ) và cho qua kế hoạch mặc định cũ")
     for toc in (6, 8, 10):                                                   # mọi kiểu mới ở 3 tốc, đứng lệch tâm lúc mở: phải xong, KHÔNG dính, nhả hết phím
@@ -815,6 +1157,7 @@ def kho(dot=None, tu=0):
     for ten, d in kh["dot"].items():
         if dot and str(dot) != ten: continue
         print(f"\nĐỢT {ten}: {d['ten']}\n  nên chạy {d['tran']} trận, {d['may']} máy Rất dễ; mỗi trận mang 3 Phi tiêu, 3 Bóng điều khiển, 3 Đinh, 2 Khiên tự động. {d.get('ghi_chu', '')}")
+        for k, can in d.get("can_dat", {}).items(): print(f"  {k} chỉ sau khi đạt {', '.join(can)}")
         for i, (phep, a) in enumerate(d["luot"]):
             (kieu, *so), = doc_ke(a); print(f"  [{i:2d}] {phep:4s} {a:16s}" + ("  (bỏ qua vì --tu)" if i < tu else ""))
             if kieu in da: continue
@@ -837,8 +1180,9 @@ if __name__ == "__main__":
     level = av[4] if len(av) > 4 else "rat_de"
     if dot:                                                                  # kế hoạch đo nửa ô: 1 đợt của ke_hoach_do_nua_o.json
         d_ = json.load(open(F_KE, encoding="utf-8"))["dot"][dot]; luot = (d_["luot"] * lap)[tu:]
+        DoLuot.can_dat = dieu_kien_dot(d_)
         if da:                                                               # nối tiếp: bỏ những lượt ĐÃ XONG trong các bản ghi trước (hết món thì thứ tự làm khác thứ tự kế hoạch nên --tu không đủ)
-            xong = da_xong(da); con = []
+            xong = da_xong(da, DoLuot.dat); con = []
             for p, a in luot:
                 k = doc_ke(a)[0]
                 if xong.get(k, 0) > 0: xong[k] -= 1

@@ -10,6 +10,8 @@ import tempfile
 import threading
 import time
 import unittest
+import numpy as np
+import cv2  # nạp trước khi các ca giả thay sys.modules
 from contextlib import ExitStack
 from pathlib import Path
 from types import SimpleNamespace as NS
@@ -121,6 +123,141 @@ class Thu(unittest.TestCase):
 
     def don(self):
         return p.don(self.ph,self.cong,l.log,mo_bang=True)
+
+    def do_gia(self, tinh_huong):
+        import vong_pro as v
+        thu = []
+        def canh(pid, cong):
+            self.assertEqual(pid, PID)
+            self.assertIs(cong, self.cong)
+            thu.append("canh")
+            return NS(dung=lambda: thu.append("tắt"))
+        def dung(ph, cong, *args):
+            thu.append("dựng")
+            if tinh_huong == "mở":
+                cong.phong_mo = "R123"
+                cong._khoa("không chắc chủ")
+            cong.phong_lo = "R123"
+            return "R123"
+        def tran(vp, choi, ph, cong, lop, *args):
+            thu.append("đánh")
+            if tinh_huong == "nhường":
+                self.nhuong = "game ở trước"
+                cong.co()
+            if tinh_huong == "TERM":
+                thu.append("Space xuống")
+                term[0]()  # sau ghi lệnh, trước lúc cập nhật giu
+                giu = {49}
+                try: lop().xu_ly()
+                finally:
+                    if 49 in giu: thu.append("Space lên")
+            return 0, {}
+        def don(*args, **kw):
+            thu.append("dọn")
+            if tinh_huong == "TERM": term[0]()
+            thu.append("xong")
+            return True
+        term = []
+        self.cong.level, self.cong.so_may = "rat_de", 2
+        with ExitStack() as st:
+            for obj, ten, gia in (
+                    (a,"kiem_nick_kenh",Mock(return_value=(True,""))), (a,"giu_khoa_lo",lambda: -3),
+                    (v,"os",NS(close=Mock())), (v,"in_log",self.cong.log),
+                    (v,"signal",NS(SIGTERM=15,signal=lambda sig, ham: term.append(ham))),
+                    (p,"Cong",Mock(return_value=self.cong)), (p,"CanhNguoi",canh),
+                    (p,"dung_phong",dung), (p,"don",don), (h,"khoa",Mock()),
+                    (c,"chuan_bi",lambda vp,choi,pid,cong,lop:(self.ph,lop)), (c,"mot",tran)):
+                st.enter_context(patch.object(obj, ten, gia))
+            ma = v.choi_that(NS(choi=PID,so=1), lop=object, so_may=2, level="rat_de", mo_xe=False)
+        return ma, thu
+
+    def test_do_term(self):
+        """Đo, TERM khi vừa gửi xuống phải nhả trước dọn, TERM lần hai không cắt dọn"""
+        self.assertEqual(self.do_gia("TERM"), (143, ["canh","dựng","đánh","Space xuống","Space lên","dọn","xong","tắt"]))
+
+    def test_do_nhuong(self):
+        """Đo, người dùng cầm game giữa trận thì dừng, không dọn"""
+        self.assertEqual(self.do_gia("nhường"), (7, ["canh","dựng","đánh","tắt"]))
+
+    def test_do_mo(self):
+        """Đo, phòng có thể mở thì mã 11, báo to, không dọn mù"""
+        self.assertEqual(self.do_gia("mở"), (11, ["canh","dựng","tắt"]))
+        self.assertIn("PHÒNG CÓ THỂ ĐANG MỞ KHÔNG KHOÁ, mã R123", str(self.cong.log.call_args_list))
+
+    def test_do_binh_thuong(self):
+        """Đo, canh trước dựng tới hết dọn"""
+        self.assertEqual(self.do_gia("ổn"), (0, ["canh","dựng","đánh","dọn","xong","tắt"]))
+
+    def test_do_huong_la(self):
+        """Đo khi dk.phim trống vẫn nhận ra người giữ hướng lạ"""
+        import vong_pro as v
+        dk = NS(thu=True, do_luot=True, phim=None, p=object(), nha_het=Mock())
+        vg = NS(dk=dk, ban=NS(minh=NS(nhot=False)), do=NS(giu=124), sk=Mock(), t_thu=None, t_lech=None)
+        for now in (1., 2.1): v.VongPro._phim_la(vg, dict(gio=20,huong_nhan=(-1,0)), now)
+        dk.nha_het.assert_called_once()
+        self.assertTrue(dk.thu_nguoi)
+        with self.assertRaisesRegex(v.DungLai, "người dùng"):
+            v.VongPro._phim_la(vg, dict(gio=20,huong_nhan=(-1,0)), 2.6)
+        self.assertTrue(dk.thu and dk.do_luot)
+
+    def phong_do_gia(self):
+        self.cong.level, self.cong.so_may, self.cong.phong_lo = "rat_de", 2, "R123"
+        self.x.update(man=3, phong=phong("R123"))
+        self.x["phong"]["players"] = self.x["phong"]["players"][:3]
+
+    def test_do_thieu_cap(self):
+        """Đo, đủ hai máy mà không có bằng chứng Rất dễ phải chặn"""
+        self.phong_do_gia()
+        self.assertFalse(p.xac_minh(self.ph, self.cong, "R123")[0])
+
+    def do_cap(self, nuot=False):
+        self.phong_do_gia()
+        t, cong = self.ph.t, self.cong
+        dp = sys.modules["dieu_khien"].dung_phong
+        dp.SLOT_X, dp.LV_XUONG_Y = (75,181), 349
+        dp.diem_ck = dp.diem_level = lambda *args: .5
+        dp.NGUONG_SK = .93
+        cap = {}
+        dp.co_may = lambda a,x: x in cap
+        # Ba hoa văn độc lập, chỉ để kiểm bằng chứng chuyển cấp trong RAM.
+        mau = np.random.default_rng(61).integers(0, 256, (3,20,20,3), dtype=np.uint8)
+        def chup():
+            a = np.zeros((632,800,3), dtype=np.uint8)
+            for x,i in cap.items(): a[328:348,x+18:x+38] = mau[i]
+            return a
+        def bam(x,y,dep):
+            if y == 318: cap[x] = 0
+            if y == 349 and not nuot: cap[x-32] += 1
+        def bam_den(xy, dk):
+            t.bam(*xy)
+            return chup() if dk(chup()) else None
+        t.chup, t.bam, t.bam_den, t.co_di = chup, bam, bam_den, True
+        sys.modules["dieu_khien"].nhan_vat.CHO_800 = (790,40)
+        with patch.object(CP, "chuot", NS(di=Mock()), create=True):
+            p.gan(self.ph, cong)
+            for x in dp.SLOT_X:
+                t.bam_den((x,318), lambda a: dp.co_may(a,x))
+                for _ in range(2): t.bam(x+32,349)
+        return cap
+
+    def test_do_cap(self):
+        """Đo, đủ hai lần hạ mỗi máy, ghi đúng Rất dễ, đổi cấp trước F5 phải chặn"""
+        cap = self.do_cap()
+        ok, ly, _ = p.xac_minh(self.ph, self.cong, "R123")
+        self.assertTrue(ok, ly)
+        self.assertIn("Rất dễ", ly)
+        self.assertNotIn("Cực khó", ly)
+        phim = p.gac_phim(PhimGia(self.phim), self.cong)
+        phim.bam(96)
+        cap[181] = 1
+        with self.assertRaises(p.CanNguoi): phim.bam(96)
+        self.assertEqual(self.phim, [(96,True),(96,False)])
+
+    def test_do_nuot(self):
+        """Đo, đã gửi đủ nhưng ảnh không đổi thì không được nhận Rất dễ"""
+        try: self.do_cap(nuot=True)
+        except (p.CanNguoi, p.Hong): return
+        self.assertFalse(p.xac_minh(self.ph, self.cong, "R123")[0])
 
     def test_chua_gan(self):
         """Chưa gắn cổng, không gọi đường dựng mặc định"""

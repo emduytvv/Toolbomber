@@ -4,17 +4,17 @@
     "1": {
       "ten": "N1 + N2 + N3 bằng bom thường (không tốn món)",
       "tran": 2, "may": 2,
-      "ghi_chu": "hang / cot = tia chỉ ở hàng / cột mình (N2, N1 'một cột' đúng nghĩa). dat = bom rơi ô nào lúc ĐỨNG YÊN, datl = lúc ĐANG ĐI. Cuối đợt: đối chứng bằng kiểu cũ (bang, dai: công thức báo chắc dính).",
+      "ghi_chu": "hang / cot = tia chỉ ở hàng / cột mình (N2, N1 'một cột' đúng nghĩa). dat = bom rơi ô nào lúc ĐỨNG YÊN, datl = lúc ĐANG ĐI. Bỏ đối chứng chắc dính. Hai lượt cot:15 ở sát ngưỡng, để cuối.",
       "luot": [
         ["N2", "hang:8"], ["N2", "hang:10"], ["N2", "hang:13"], ["N2", "hang:7"],
-        ["N1", "cot:20"], ["N1", "cot:17"], ["N1", "cot:15"], ["N1", "cot:24"],
+        ["N1", "cot:20"], ["N1", "cot:17"], ["N1", "cot:24"],
         ["N3", "dat:13:12"], ["N3", "dat:13:14"], ["N3", "dat:13:15"], ["N3", "dat:13:16"], ["N3", "dat:13:17"], ["N3", "dat:13:19"],
         ["N3", "dat:16:12"], ["N3", "dat:16:14"], ["N3", "dat:16:15"], ["N3", "dat:16:16"], ["N3", "dat:16:17"], ["N3", "dat:16:19"],
         ["N3", "dat:19:12"], ["N3", "dat:19:14"], ["N3", "dat:19:15"], ["N3", "dat:19:16"], ["N3", "dat:19:17"], ["N3", "dat:19:19"],
         ["N3", "datl:13.5:8"], ["N3", "datl:13.5:11"], ["N3", "datl:13.5:14"], ["N3", "datl:15:8"], ["N3", "datl:15:11"], ["N3", "datl:15:14"], ["N3", "datl:12:11"],
         ["N2", "hang:8"], ["N2", "hang:10"], ["N2", "hang:13"], ["N2", "hang:7"],
-        ["N1", "cot:20"], ["N1", "cot:17"], ["N1", "cot:15"], ["N1", "cot:24"],
-        ["N2", "hang:0"], ["N1", "cot:10"], ["N2", "bang:8"], ["N1", "dai:20"]
+        ["N1", "cot:20"], ["N1", "cot:17"], ["N1", "cot:24"],
+        ["N1", "cot:15"], ["N1", "cot:15"]
       ]
     },
     "2": {
@@ -31,16 +31,24 @@
     "3": {
       "ten": "N7 Bóng điều khiển (3 quả mỗi trận) + N8 quả nối trễ (bom thường)",
       "tran": 4, "may": 2,
-      "ghi_chu": "Mỗi trận: 3 lượt Bóng điều khiển rồi các lượt noi. N7 cần 30 lần dk để có phân bố = 10 trận; N8 cần ~10 lượt mỗi mốc. Chạy thêm thì dùng --lap.",
+      "ghi_chu": "Đo dk đứng yên và noi từ 0,30 xuống 0,20 trước. Chỉ mở bậc sau khi đủ kết quả đạt của bậc trước trong đợt hoặc bản ghi --da. N7 cần 30 lần dk, N8 cần khoảng 10 lượt mỗi mốc.",
+      "can_dat": {
+        "noi:0.15": ["noi:0.30", "noi:0.25", "noi:0.20"],
+        "dkl": ["dk"],
+        "dkl:13.5:5": ["dk", "dkl:13.5:11", "dkl:13.5:8", "dkl:15:8"]
+      },
       "luot": [
-        ["N7", "dk"], ["N7", "dkl:13.5:8"], ["N7", "dk"],
-        ["N8", "noi:0.30"], ["N8", "noi:0.25"], ["N8", "noi:0.20"], ["N8", "noi:0.15"], ["N8", "noi:0.30"], ["N8", "noi:0.25"], ["N8", "noi:0.20"], ["N8", "noi:0.15"],
-        ["N7", "dk"], ["N7", "dk"], ["N7", "dkl:13.5:11"],
-        ["N8", "noi:0.30"], ["N8", "noi:0.25"], ["N8", "noi:0.20"], ["N8", "noi:0.15"], ["N8", "noi:0.30"], ["N8", "noi:0.25"], ["N8", "noi:0.20"], ["N8", "noi:0.15"],
-        ["N7", "dk"], ["N7", "dkl:13.5:5"], ["N7", "dk"],
-        ["N8", "noi:0.30"], ["N8", "noi:0.25"], ["N8", "noi:0.20"], ["N8", "noi:0.15"], ["N8", "noi:0.30"], ["N8", "noi:0.25"], ["N8", "noi:0.20"], ["N8", "noi:0.15"],
-        ["N7", "dk"], ["N7", "dk"], ["N7", "dkl:15:8"],
-        ["N8", "noi:0.30"], ["N8", "noi:0.25"], ["N8", "noi:0.20"], ["N8", "noi:0.15"], ["N8", "noi:0.30"], ["N8", "noi:0.25"], ["N8", "noi:0.20"], ["N8", "noi:0.15"]
+        ["N7", "dk"], ["N7", "dk"],
+        ["N8", "noi:0.30"], ["N8", "noi:0.25"], ["N8", "noi:0.20"], ["N8", "noi:0.30"], ["N8", "noi:0.25"], ["N8", "noi:0.20"],
+        ["N7", "dk"], ["N7", "dk"],
+        ["N8", "noi:0.30"], ["N8", "noi:0.25"], ["N8", "noi:0.20"], ["N8", "noi:0.30"], ["N8", "noi:0.25"], ["N8", "noi:0.20"],
+        ["N7", "dk"], ["N7", "dk"],
+        ["N8", "noi:0.30"], ["N8", "noi:0.25"], ["N8", "noi:0.20"], ["N8", "noi:0.30"], ["N8", "noi:0.25"], ["N8", "noi:0.20"],
+        ["N7", "dk"], ["N7", "dk"],
+        ["N8", "noi:0.30"], ["N8", "noi:0.25"], ["N8", "noi:0.20"], ["N8", "noi:0.30"], ["N8", "noi:0.25"], ["N8", "noi:0.20"],
+        ["N7", "dkl:15:8"], ["N7", "dkl:13.5:11"], ["N7", "dkl:13.5:8"], ["N7", "dkl:13.5:5"],
+        ["N8", "noi:0.15"], ["N8", "noi:0.15"], ["N8", "noi:0.15"], ["N8", "noi:0.15"],
+        ["N8", "noi:0.15"], ["N8", "noi:0.15"], ["N8", "noi:0.15"], ["N8", "noi:0.15"]
       ]
     }
   }

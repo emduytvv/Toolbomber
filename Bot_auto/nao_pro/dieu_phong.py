@@ -426,6 +426,7 @@ def gan(ph, cong):
         ghi.BoGhi = BoGhiGac
     ghi.BoGhi.CONG = cong
     cong.ph = ph
+    if cong.level == "rat_de": _theo_cap_may(ph, cong)
     return ph
 
 
@@ -446,9 +447,73 @@ def doc_phong(cong):
     return (x or {}).get("phong"), x
 
 
+def _bieu_tuong(a, x):
+    """Vùng 20×20 của LEVEL như SANH.md, ảnh Tab đã quy về 800."""
+    if getattr(a, "shape", ()) != (632, 800, 3): return None
+    m = a[328:348, x+18:x+38]
+    return m.copy() if m.std(axis=(0, 1)).max() > 10 else None
+
+
+def _giong(m, n):
+    import cv2
+    return float(cv2.matchTemplate(m, n, cv2.TM_CCOEFF_NORMED)[0, 0])
+
+
+def _theo_cap_may(ph, cong):
+    """BOTS.md: máy mới ở Thường, mỗi lần hạ một cấp. Chỉ theo hai lệnh có sẵn
+    của PhongDo, lưu ba biểu tượng trong RAM của chính phòng này."""
+    from dieu_khien import dung_phong as dp, nhan_vat
+    t = ph.t
+    if not hasattr(t, "bam_den"): return
+    bam_den, bam = t.bam_den, t.bam
+    cap = cong.cap_may = {}
+    xs = dp.SLOT_X[:cong.so_may]
+
+    def doc(x):
+        if not t.co_di: raise Hong("không thể dời con trỏ game khỏi biểu tượng cấp máy")
+        nhan_vat._doi_ra(t)  # qua cổng di của gan, kể cả cửa sổ 800
+        time.sleep(.35)
+        a = t.chup()
+        time.sleep(.12)
+        b = t.chup()
+        m, n = _bieu_tuong(a, x), _bieu_tuong(b, x)
+        if (m is None or n is None or not dp.co_may(a, x) or not dp.co_may(b, x)
+                or not _giong(m, n) >= .97):
+            raise Hong(f"ô {x}: không đọc được biểu tượng cấp máy ổn định")
+        cong.co()
+        return n
+
+    def them(xy, *args, **kw):
+        x, y = xy
+        if y != 318 or x not in xs or not cong.phong_lo or cong.bang_map or cong.dang_choi:
+            return bam_den(xy, *args, **kw)
+        truoc = t.chup()
+        if truoc is None or dp.co_may(truoc, x) or x in cap:
+            raise Hong(f"ô {x}: không chứng minh được là máy mới")
+        a = bam_den(xy, *args, **kw)
+        if a is not None:
+            cap[x] = (cong.phong_lo, [doc(x)])
+        return a
+
+    def ha(x, y, *args, **kw):
+        o = x - 32
+        if (y != dp.LV_XUONG_Y or o not in xs or not cong.phong_lo or cong.bang_map
+                or cong.dang_choi or cong.don):
+            return bam(x, y, *args, **kw)
+        ma, anh = cap.get(o, (None, []))
+        if ma != cong.phong_lo or len(anh) not in (1, 2): raise Hong(f"ô {o}: thiếu mốc cấp máy")
+        bam(x, y, *args, **kw)
+        moi = doc(o)
+        if not all(_giong(cu, moi) < .90 for cu in anh):
+            raise Hong(f"ô {o}: chưa xác minh được lần hạ cấp thứ {len(anh)}")
+        anh.append(moi)
+
+    t.bam_den, t.bam = them, ha
+
+
 def xac_minh(ph, cong, ma_phong=None):
     """(đúng?, lời, mã phòng). Chỉ ĐỌC: bộ nhớ (khoá, người, chủ) + ảnh (máy, level, map). Phòng phải: khoá, có mình, đúng so_may máy, không người lạ,
-    mình là chủ (cần trường chủ trong bộ nhớ), Cực khó, Thuyền Chiến 15; ma_phong (nếu có) phải trùng."""
+    mình là chủ (cần trường chủ trong bộ nhớ), đúng cấp máy, Thuyền Chiến 15; ma_phong (nếu có) phải trùng."""
     p, x = doc_phong(cong)
     if x is None: return False, "không đọc được bộ nhớ", None
     if x["ten"] != cong.hs["ten"] or x["kenh"] != cong.hs["kenh"]: return False, f"sai nick / kênh ({x['ten']}, {x['kenh']})", None
@@ -458,7 +523,8 @@ def xac_minh(ph, cong, ma_phong=None):
     if ly: return False, ly, ma
     ok, ly = kiem_anh(ph, cong)
     if not ok: return False, ly, ma
-    return True, f"phòng {ma} khoá, mình + {len(may)} máy, Cực khó, {ph.d.ten_map}", ma
+    cap = {"rat_de": "Rất dễ", "cuc_kho": "Cực khó"}.get(cong.level, "chưa kiểm cấp")
+    return True, f"phòng {ma} khoá, mình + {len(may)} máy, {cap}, {ph.d.ten_map}", ma
 
 
 def kiem_anh(ph, cong):
@@ -477,6 +543,18 @@ def kiem_anh(ph, cong):
         else:
             dat, can = all(v > ph.d.CK for v in d), f"> {ph.d.CK}"
         if not dat: return False, f"ảnh: level Cực khó chưa chắc (điểm {d}, cần {can})"
+    elif cong.level == "rat_de":
+        if not cong.phong_lo or len(xs) != cong.so_may or not xs:
+            return False, "thiếu phòng hoặc ô máy để xác minh Rất dễ"
+        for x in xs:
+            ma, anh = getattr(cong, "cap_may", {}).get(x, (None, []))
+            if ma != cong.phong_lo or len(anh) != 3:
+                return False, f"ô {x}: thiếu bằng chứng hạ từ Thường xuống Rất dễ"
+            m = _bieu_tuong(a, x)
+            if (m is None or not _giong(anh[-1], m) >= .97
+                    or not dp.diem_ck(a, x) < (dp.NGUONG_CK if t.lon else ph.d.CK)
+                    or not dp.diem_level(a, x) < dp.NGUONG_SK):
+                return False, f"ô {x}: ảnh không xác minh được cấp Rất dễ"
     dung_map = ph.d.trong_phong_map if t.lon else ph.d.phong_dung
     if not dung_map(a):
         anh = t.luu("xac_minh_map")
