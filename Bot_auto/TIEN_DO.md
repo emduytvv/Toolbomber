@@ -1,6 +1,6 @@
 # Bot_auto · Đang ở đâu (đọc file này TRƯỚC khi làm tiếp)
 
-Cập nhật: **19/12/2026 22:05**, viết để AGENT KHÁC / phiên khác làm tiếp được mà không cần trí nhớ cũ. File này chỉ giữ TRẠNG THÁI HIỆN TẠI; xong việc thì sửa lại, chuyện cũ chuyển sang [NHAT_KY.md](NHAT_KY.md).
+Cập nhật: **20/12/2026 15:00** (phần NÃO PRO: trạng thái mới nhất ở mục "Tiến độ" cuối [ke_hoach_pro_v2.md](tai_lieu/thiet_ke/ke_hoach_pro_v2.md); các mục dưới còn nhiều dòng của 19/12), viết để AGENT KHÁC / phiên khác làm tiếp được mà không cần trí nhớ cũ. File này chỉ giữ TRẠNG THÁI HIỆN TẠI; xong việc thì sửa lại, chuyện cũ chuyển sang [NHAT_KY.md](NHAT_KY.md).
 Luật người dùng chốt: [CHOT.md](CHOT.md) (mục 2 cách làm + review; mục 8 món, ô đồ; mục 11 hai não, nối sát). `scratchpad` = `/private/tmp/claude-501/s/756992140192/scratchpad`.
 
 ## BÀN GIAO · đọc mục này là làm tiếp được
@@ -26,7 +26,7 @@ Cày vàng BLUEE + xyztt: `san_boss/cay_vang.sh` (não `1ceffab7`, chạy rời;
 
 **NGƯỜI DÙNG 23:30: não boss làm nốt việc đang dở (lượt Codex review lô 10) rồi TẠM DỪNG; dồn sức vào não chuyên nghiệp HLM36.** Cày vàng vẫn chạy.
 
-**CÀY VÀNG 3 NICK, ĐANG CHẠY từ 02:46 20/12:** MxD (26282) đánh, HLM39 = `.xHL` (43297) + MaiNgx = `.Marcelina` (43484) phụ: né, boss gục thì bấm Sâm, lấy rương, nhặt hết túi đỏ rồi vàng lẻ. Người dùng chốt: đứng ngẫu nhiên 5–10 s ở trận thường, 3 màu đội khác nhau, ở phòng chờ quá 3 s thì khoá ô trống, KHÔNG mua đồ cho 2 nick phụ. Đích: hết trận không còn túi đỏ (8/8 trận đạt). Lệnh, thay nick: [THEM_NICK.md](san_boss/THEM_NICK.md); log `san_boss/ban_ghi/cay_vang.log`. xyztt, HLM36 đã tắt game.
+**CÀY VÀNG 3 NICK, ĐANG CHẠY từ 02:46 20/12:** MxD (26282) đánh, HLM39 = `.xHL` (43297) + MaiNgx = `.Marcelina` (43484) phụ: né, boss gục thì bấm Sâm, lấy rương, nhặt hết túi đỏ rồi vàng lẻ. **Từ 20/12 11:43: nick đánh chính là `MT` (tài khoản hgxhq, bản 6) thay BLUEE.** Mở lại 4 game 14:25 để nạp dylib mới (hết nhảy cửa sổ), PID mới: MT 51984, HLM39 52196, MaiNgx 52374, xEmma 52557. Bật: `CHU=51984 KHACH="52196 52374 52557"`, canh `CHU=51984 PHU=...`. **Từ 20/12 09:47: 4 nick**, thêm `xEmma` (95596, bản 5) né + nhặt như MaiNgx; MxD + HLM39 đánh chính (HLM39 Sâm giây 15); canh: `PHU="43297 43484 95596"`. **Đổi 20/12 06:56:** cả 3 nick đánh từ đầu trận; trận thường thoát ngay; tạm bỏ Dark Hero (công tắc `san_boss/BO_DARK_HERO`, xoá file là đánh lại). Người dùng chốt: 3 màu đội khác nhau, ở phòng chờ quá 3 s thì khoá ô trống, KHÔNG mua đồ cho 2 nick phụ. Đích: hết trận không còn túi đỏ (8/8 trận đạt). Lệnh, thay nick: [THEM_NICK.md](san_boss/THEM_NICK.md); log `san_boss/ban_ghi/cay_vang.log`. xyztt, HLM36 đã tắt game.
 
 ### 1. Não boss · mã agent `ae52e09bfea5379ac` (đã báo xong 23:15, gọi lại bằng SendMessage)
 - `48d21383` đánh thật 10 trận (224304 → 225304): Dark Hero 6/6, trung bình 47 s (bản cũ 93/115, 73 s); Super Fighter 4/4. Mình dính 2, không gục. Mẫu ít.
@@ -35,10 +35,16 @@ Cày vàng BLUEE + xyztt: `san_boss/cay_vang.sh` (não `1ceffab7`, chạy rời;
 - **TẠM DỪNG theo người dùng 23:30**, cày vàng vẫn dùng `1ceffab7`.
 - `bang_ab.py`, `bang_lo.py` chỉ nhận bom `Bomb271`, MxD giờ là `Bomb648`: cột phủ / hở sai, cần sửa.
 
+**KẾ HOẠCH PRO v2 ĐÃ DUYỆT (20/12 ~08:25): 7 bước + quy trình + BẢNG TIẾN ĐỘ MỚI NHẤT ở [ke_hoach_pro_v2.md](tai_lieu/thiet_ke/ke_hoach_pro_v2.md) (đọc mục "Tiến độ" cuối file trước).** Quy trình: agent **Fable 5.2 high** làm cả tư duy + code → **Codex review** (hết usage thì báo người dùng, đợi) → lặp tối đa 3 vòng; **mỗi lúc 1 agent**; chỉ tập trên HLM36 và xyztt. **~10:50: người dùng bảo cho agent đang chạy (`a624f4a5a6c5dc20c`, sửa theo review lô 6) làm nốt rồi DỪNG, chiều usage hồi làm tiếp.**
+
+**TƯ DUY PRO SAU SLIDE (20/12 ~07:15):** người dùng trả lời đủ 14 câu + 4 câu thêm → [thao_luan_slide_20261220.md](tai_lieu/thiet_ke/thao_luan_slide_20261220.md) (7 nguyên tắc, mọi map). 2 agent Fable high ĐÃ VIẾT XONG (~07:50), CHỈ viết tài liệu: tấn công `ae2c19e1b0124d32b` → `tai_lieu/thiet_ke/pro_tan_cong.md`; nền tảng `a0295016e52629a43` → `tai_lieu/thiet_ke/pro_nen_tang.md`. Người dùng ĐÃ TRẢ LỜI 11 câu (08:10, mục 5 file thảo luận): nick thứ hai = xyztt, 2 bot đấu bình thường, làm tool phân tích địch; **NGƯỜI DÙNG 08:15: thảo luận xong, HỌ CHO PHÉP thì mới được làm → CHƯA code, CHƯA dựng xyztt, CHƯA mở agent nào cho phần này;** duyệt rồi mới code từng điều một (thứ tự + phép đo cần làm trước ở cuối mỗi file). Còn nợ: chọn nick thứ hai để 2 bot đấu 1 đấu 1 phòng khoá.
+
 ### 2. HLM36 · ƯU TIÊN SỐ 1 · mã agent `a46e822ba82aa9654` (gọi lại bằng SendMessage)
-- Đánh thật gần nhất: `9bab793c` (f6d4e46), 232433 + 232748: thắng 1/2, dính 0, quả cuối trung vị 0,32 s. Đinh lướt XONG (phòng tập 10/10, trận 6/7 rồi 4/4).
-- Bản trên đĩa `89d8ada2`, CHƯA đánh, chỉ đo offline: quả cuối chấm theo giây dư để địch ra khỏi cụm (phủ thật 41 → 59 %), chỗ thả gốc chấm theo lợi ích cả vòng (giá trị gốc +40 %, gốc được nối ở diễn tập 29 → 35 %), sửa đứng im + lỗi văng, hệ số chốt mạng. Cần để ý: 1 lần dính + 1 lần hết đường trong ~165 lượt diễn tập, chưa rõ gốc; p99 tới 6,7 ms.
-- **Codex soi lô 4 XONG** (03:15, [20261219_pro_lo4.md](tai_lieu/phan_tich/20261219_pro_lo4.md)): chưa đánh 89d8ada2; agent đang sửa 5 mục (khoá lối sau lưng, hao Đinh, quả trung gian, Phi tiêu nhắm ô cũ, chốt mạng) rồi mới đánh 2 trận. HLM36 đang tắt game, mở lại bằng `mo_nick.py 1 HLM36`.
+- **20/12 09:10: bản `96fdad45` ĐẠT OFFLINE, CHƯA ĐÁNH THẬT** (log trận in dấu `a54fd192` vì có thêm `dat_lo.py`) (sửa 5 lỗi review lô 5; lỗi 3 thử rồi gỡ; thêm `vong.loi_min` 0,08 → 0 và `du_day` 0,5 → 1,0, nguyên nhân chính nối lùi). Bàn lô 4+5 (187 cảnh): gốc nối 56 % (lô 4 52 %, lô 5 31 %), quả cuối ≤ 0,35 s 73 % (66 / 32 %), phủ mới 82 (79 / 57), dính 1 (do bàn không mô phỏng trượt); diễn tập 160 lượt dính 0, hết đường 2; kiem_pro SAI_THAT 0.
+  **Đánh lô 6 (3 trận) + chấm:** lệnh chính xác và điều kiện đạt ở [hlm36.md mục 11](tai_lieu/ban_giao/hlm36.md): `nao_pro/vong_pro.py --choi PID --so 3` qua `chay_roi.py`, rồi `python nao_pro/dat_lo.py GIO1 GIO2 GIO3`.
+- Đánh thật gần nhất: `be1344bc` (d6f8b83), 060434 + 060749: thắng 1/2, máy chết 7/8, dính 0, hết đường 0, Đinh lướt 3/3. LÙI: gốc được nối 42 → 25 %, quả cuối ≤ 0,35 s 36/58 → 10/41, Phi tiêu 0/6. Lô trước `9bab793c` (f6d4e46): thắng 1/2, dính 0, quả cuối trung vị 0,32 s.
+- **Codex soi lô 5 XONG** (06:24 20/12, [20261220_pro_lo5.md](tai_lieu/phan_tich/20261220_pro_lo5.md), phiên `01a29094-1c04-7202-9437-0073062e494b`): KHÔNG lùi về 9bab793c. 5 lỗi theo mức nặng: (1) lịch quả hai không khớp cửa (23/27 dãy đứt do `cua_khong_cho_qua_ke`, 15 ca chỉ thiếu 3–21 ms), (2) `_rut_chac` xoá cả vòng dù chỉ đổi đường (87/93 lần rút không thấy máy khoá thật), (3) `_diem_goc` loại cả ô nổ lây có lợi, (4) cuối trận còn nhặt xa + thả gốc không kịp nổ, (5) Phi tiêu chấm cao dù máy rẽ thoát. Người dùng duyệt giao agent `a46e822ba82aa9654` sửa cả 5 rồi đánh 2 trận phòng khoá.
+- CHƯA chiêu nào từ video được đưa vào não (người dùng chưa duyệt, mục 4): chỉ sửa lỗi theo luật đã chốt.
 - Sau đó mới tới các chiêu video người dùng duyệt (mục 4), từng chiêu một.
 - Chi tiết: [ban_giao/hlm36.md](tai_lieu/ban_giao/hlm36.md) mục 6–8.
 

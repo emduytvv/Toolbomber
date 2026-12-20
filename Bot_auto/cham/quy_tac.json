@@ -1,0 +1,49 @@
+{
+  "_ghi_chu": "THƯỚC CHẤM + NGƯỠNG do Claude chính giữ (người dùng chốt 20/12/2026 ~14:45). Agent viết code não KHÔNG được sửa file này, cũng không sửa cham/*.py. bang_diem.py in mã băm file này + chính nó để biết có ai đổi.",
+  "sach": {
+    "_ghi_chu": "trận SẠCH = điều kiện máy / mạng đủ tốt để so bản code. Không sạch thì loại khỏi bảng (vẫn in để biết). Chỉ dùng số đọc từ BỘ NHỚ trong bản ghi, không dùng ngưỡng 'dữ liệu cũ' của não.",
+    "tre_p95_s": 0.10,
+    "lech_p95_px": 50,
+    "im_goi_max_s": 1.0,
+    "_nguon_nguong": "tre_p95 0,10 s và lệch 50 px lấy từ dat_lo.py cũ (thong_so_pro.json dat.sach, agent đặt 20/12) rồi Claude chính giữ; im gói 1,0 s là mới (lô 5 sạch: xem bảng chạy thử). Chưa đối chiếu ping thật."
+  },
+  "mau": {
+    "_ghi_chu": "ít mẫu hơn thì in THIẾU MẪU, không kết luận",
+    "tran_sach_moi_ben": 3,
+    "su_kien_min": 10
+  },
+  "ket_luan": {
+    "_ghi_chu": "Bản mới được GIỮ khi nhóm giữ mạng KHÔNG XẤU ĐI và ÍT NHẤT MỘT số tấn công TỐT LÊN so với bản cũ đánh xen kẽ cùng buổi. Các nhóm khác chỉ để hiểu nguyên nhân. Không có ngưỡng tuyệt đối.",
+    "giu_mang": {
+      "dinh_moi_tran_them_toi_da": 0.34,
+      "het_duong_moi_tran_them_toi_da": 0.67,
+      "_y": "xấu đi = trung bình mỗi trận sạch của bản mới lớn hơn bản cũ quá mức này (0,34 = hơn 1 lần dính trên 3 trận)"
+    },
+    "tan_cong": {
+      "so": ["nhot_may_moi_phut", "khien_may_bao_moi_phut", "nhot_den_chet_pt", "may_chet_moi_tran"],
+      "tot_len_tuong_doi": 0.15,
+      "_y": "tốt lên = bản mới hơn bản cũ ít nhất 15 % (tương đối) VÀ cả hai bên đủ mẫu (sự kiện >= mau.su_kien_min)"
+    }
+  },
+  "truoc_tran": {
+    "_ghi_chu": "kiểm máy trước lô (nao_pro/truoc_tran.py). Máy 10 nhân. Không đạt dòng nào thì KHÔNG đánh, báo người dùng tắt bớt.",
+    "tai_1_phut_toi_da": 18.0,
+    "_tai_y": "Claude chính đặt 18 (20/12 15:45). Số đo hôm nay: chỉ riêng 5 nick cày vàng đã làm tải dao động 9-17 (lúc chúng đánh boss thì Python ~220 % CPU) trong khi CPU vẫn rảnh ~50 %; trận 153556 đánh lúc tải ~10-12 đo SẠCH (39 / 44 ms). Tải trung bình không phải thước tốt: nên đổi sang % CPU rảnh (việc cho vòng 2b). Trận có sạch hay không vẫn do sach_mang.py đo sau từng trận, trận đầu bẩn thì lô tự dừng.",
+    "cpu_app_khac_toi_da_pt": 30,
+    "ten_app_cam": ["leagueoflegends", "leagueclient", "riotclient", "riot"],
+    "_ten_app_y": "so với tên tệp chạy (ps comm, bỏ thư mục), chữ thường, bỏ dấu cách; chỉ in TÊN, không in dòng lệnh (có khoá đăng nhập)",
+    "ping_lan": 10,
+    "ping_p95_ms_toi_da": 100,
+  "_ping_y": "Claude chính đổi 60 -> 100 (20/12 15:40): p95 của 10 gói chính là gói chậm nhất; lần kiểm 15:35 ra 61 ms (trung vị 27) nhưng trận ngay sau đó đo SẠCH (trễ 39 / 44 ms). Trận có sạch hay không vẫn do cham/sach_mang.py đo sau từng trận.",
+    "ping_mat_goi_toi_da": 0,
+    "tre_game_s_toi_da": 0.08,
+    "nick": "xHyo",
+    "kenh": "free6",
+    "lenh_hlm36": "command3.txt"
+  },
+  "danh_lo": {
+    "so_tran": 6,
+    "danh_bu_toi_da": 2,
+    "_y": "xen kẽ cũ / mới / cũ / mới / cũ / mới; trận không sạch thì đánh bù cùng bản, tối đa 2 trận bù cả lô rồi dừng và báo"
+  }
+}

@@ -1,0 +1,34 @@
+:root{--nen:#0F1C2E;--the:#1A2C45;--chu:#F4EFE3;--mo:#B9C6D6;--vang:#FFC247;--nuoc:#6AD7F5;--xanh:#6EE65A;--do:#FF6A5E}
+section{background:#0F1C2E;color:#F4EFE3;font-family:'Be Vietnam Pro',Arial,sans-serif;padding:64px 96px;display:flex;flex-direction:column;box-sizing:border-box}
+h1,h2,h3,p,ol,ul{margin:0}
+.nhan{font-size:26px;font-weight:600;color:#FFC247;line-height:1.3}
+.ten{font-size:52px;font-weight:800;line-height:1.2;margin-top:4px;letter-spacing:-0.5px}
+.mot{font-size:30px;line-height:1.35;color:#B9C6D6;margin-top:6px}
+.dai{width:1728px;height:359px;margin-top:22px;object-fit:contain}
+.chuthich{display:grid;grid-template-columns:repeat(4,414px);column-gap:24px;margin-top:12px}
+.chuthich p{font-size:25px;line-height:1.32;color:#F4EFE3}
+.giay{color:#6AD7F5;font-weight:600}
+.ba{display:grid;grid-template-columns:500px 540px 640px;column-gap:24px;margin-top:22px;flex:1}
+.the{background:#1A2C45;border-radius:14px;padding:20px 24px;box-sizing:border-box}
+.the h3{font-size:28px;font-weight:700;color:#6AD7F5;line-height:1.3;margin-bottom:8px}
+.the p{font-size:26px;line-height:1.36}
+.hai .the p{font-size:30px}
+.hai .the h3{font-size:30px}
+.the p+p{margin-top:8px}
+.hoi{background:#FFF3D6;color:#1B2433}
+.hoi h3{color:#8A4B00}
+.hai{display:grid;grid-template-columns:852px 852px;column-gap:24px;margin-top:22px;flex:1}
+.bia{justify-content:center}
+.bia .dai{margin-top:64px}
+.to{font-size:104px;font-weight:800;line-height:1.12;letter-spacing:-2px;width:1500px}
+.phu{font-size:38px;line-height:1.45;color:#B9C6D6;width:1400px;margin-top:36px}
+.hang{display:grid;grid-template-columns:430px 1fr;column-gap:24px;align-items:center;margin-top:20px}
+.hang p{font-size:28px;line-height:1.3}
+.cot{display:flex;align-items:center;column-gap:18px}
+.cot p{font-weight:700}
+.thanh{height:44px;border-radius:6px;background:#6AD7F5}
+.thanhmo{background:#4A6078}
+.thanhdo{background:#FF6A5E}
+table{border-collapse:collapse;width:1728px;margin-top:24px}
+th{font-size:26px;font-weight:600;color:#FFC247;text-align:left;padding:8px 16px;border-bottom:2px solid #4A6078}
+td{font-size:27px;color:#F4EFE3;line-height:1.3;padding:11px 16px;border-bottom:1px solid #2C415D;vertical-align:top}

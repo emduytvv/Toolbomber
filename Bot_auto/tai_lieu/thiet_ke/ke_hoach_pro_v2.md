@@ -1,0 +1,108 @@
+# Kế hoạch não chuyên nghiệp v2 · 7 bước · người dùng duyệt 20/12/2026 ~08:25
+
+Nguồn: [thao_luan_slide_20261220.md](thao_luan_slide_20261220.md) (mục 5 là bản chốt), đề xuất kỹ thuật của 2 agent: [pro_tan_cong.md](pro_tan_cong.md), [pro_nen_tang.md](pro_nen_tang.md) (chỗ nào khác bản chốt thì theo bản chốt).
+
+## Quy trình (người dùng chốt 20/12/2026 ~08:25, bổ sung ~08:45; "mọi thứ chủ động, cần gì cứ hỏi")
+- **Làm TỪNG BƯỚC, không code thẳng cả 7 bước.** Bước nhiều điều (3, 4) chia thành 2–3 gói nhỏ, mỗi gói chạy đủ vòng dưới.
+- **Agent Claude Fable 5.2, effort high làm CẢ tư duy lẫn code** (thay luật "luôn opus high"). **Codex review.**
+- **CHIA VIỆC (người dùng chốt 20/12 ~15:25, sau 2 lần đổi ý):** agent Claude **Fable 5.2 high** = tư duy + code nhiệm vụ chính; **Codex phiên A = soi**; **Codex phiên B (phiên khác) = sửa những gì phiên A tìm ra**, rồi phiên A kiểm lại. Áp dụng sau khi agent Opus vòng 2a xong: vòng 2b (bảng điểm, quy tắc kết luận), vòng sửa bước 1 (sổ địch), sửa sau các lô. Codex hết usage thì báo người dùng và đợi.
+- **Mỗi lúc chỉ 1 việc, KHÔNG chạy nhiều agent song song** (tốn token, usage không hồi kịp).
+- **Codex hết usage thì BÁO người dùng rồi ĐỢI, không dùng Claude review thay** (người dùng nhắc lại 20/12 ~09:20).
+- **Chỉ tập và test trên HLM36 và xyztt**; 3 nick cày vàng không liên quan.
+- Vòng của mỗi bước / gói:
+  1. Claude chính viết đề bài: làm điều nào, không đụng gì, và **"SỐ PHẢI ĐẠT" ghi TRƯỚC khi code** (dính không tăng, nối sát không giảm, món trúng tăng bao nhiêu…) để agent không tự chấm điểm cho mình.
+  2. Agent Fable high code, kiểm trước bằng trận đã ghi (không bấm phím).
+  3. Đánh **3 trận** với 4 máy Cực khó, phòng KHOÁ.
+  4. **Script đếm số ra bảng** (dính, gốc được nối, quả cuối sát, món trúng / hụt, hết đường): script làm, KHÔNG để Codex tự đếm.
+  5. **Codex soi 3 thứ:** (a) phần code vừa sửa so với đề bài và điều đã chốt (làm đúng không, có tự thêm gì không, lỗi tính toán); (b) bảng số so với lần trước; (c) các PHA XẤU trong 3 trận (từng lần dính, món hụt, hết đường; ~5–15 pha), không đọc cả trận.
+  6. Sửa lỗi Codex tìm ra rồi lặp 3–5, **TỐI ĐA 3 VÒNG**. Quá 3 vòng chưa ổn: gỡ gói đó, báo người dùng quyết.
+  7. Báo người dùng bảng số trước / sau. Tốt hơn thì giữ + commit, xấu hơn thì gỡ. **Người dùng cho phép mới sang bước kế.**
+- **Không kết luận bằng thắng / thua của 3 trận** (mẫu quá ít): so bằng những thứ xảy ra hàng chục lần mỗi trận. Số lưng chừng thì đánh thêm 3 trận, script đếm thêm, Codex chỉ soi pha xấu mới.
+- **Kiểm trong máy (phòng giả) chỉ để lọc lỗi, không đúng 100 %** (người dùng 20/12 ~14:20): mỗi vòng sửa 40 lượt diễn tập chạy 4 luồng song song (2 luồng khi người dùng đang trong trận game khác), cộng bàn cảnh 187 cảnh + bàn có lag; 160 lượt chỉ 1 lần trước khi chốt bước; không chạy cùng lúc trận thật. **Agent không ngồi chờ phép kiểm dài**: cho chạy rời, báo lại, nghỉ; Claude chính đặt lệnh chờ nền rồi gọi lại. Luật này cũng ghi ở CLAUDE.md.
+- **Sau khi agent Opus soát quy trình (20/12 ~14:35, [20261220_soat_quy_trinh.md](../phan_tich/20261220_soat_quy_trinh.md)), người dùng chốt ~14:45:**
+  - **Mỗi lô thử = 6 trận, XEN KẼ bản cũ và bản mới** (3 + 3, cùng buổi, cùng điều kiện máy), thay cho 3 trận bản mới.
+  - **Trước mỗi lô tool tự kiểm máy** (tải, game khác đang mở, mạng, đúng nick, đúng kênh). **Máy bận thì BÁO người dùng để họ tắt bớt**, không lặng lẽ chờ, không đánh bừa.
+  - **Thước chấm phải NHIỀU thông số** (người dùng: "phải nhiều thông số hơn chứ"), không chỉ 1–2 ngưỡng. BẢNG ĐIỂM bản làm việc (in cho bản cũ và bản mới cạnh nhau):
+    - Kết quả: thắng / thua, hạ mấy máy, hạ máy đầu ở giây nào, thắng ở giây nào.
+    - Tấn công: số lần nhốt được máy mỗi phút bằng bom mình; số lần bào khiên máy; số lần chạm kết liễu / số cơ hội chạm; từ nhốt tới chạm mất bao lâu.
+    - Nối bom: % gốc được nối; quả cuối sát (trung vị, % ≤ 0,35 s); % quả nối trúng chỗ có máy; mỗi lần kéo 1 / 2 / 3 quả.
+    - **Hiệu quả TỪNG món (người dùng ~15:05: "thêm cả độ hiệu quả của các item")**: mọi món mang theo, mỗi món: dùng mấy lần, có hiệu quả mấy lần, tỉ lệ, phí mấy lần. Đinh / Phi tiêu / Bóng điều khiển: bấm → nổ → nhốt / bào khiên / hụt. Lò xo: thoát / đổi bên có nối tiếp / hụt. Khiên, Khiên đội: đỡ được tia / bật phí / hết khi còn trong tia. Kim, pet. Keo, Bẫy chuột, Vỏ chuối, Bóng tàng hình: đặt → máy dính / mình tự dính. Sâm, Khoan, Radar, Kính soi: dùng lúc nào. Món mang mà không dùng.
+    - Giữ mạng: số lần dính (bị nhốt + mất khiên tự động), vì bom mình hay bom máy; hết đường; Kim dùng, pet cứu.
+    - Nhịp chơi: % thời gian có bom mình đang đếm; đứng yên bao lâu; bao lâu thì chuyển từ farm sang đánh.
+    - Điều kiện trận: trễ mạng, tải máy, sạch hay không (không sạch thì không tính).
+    - Kết luận: không ngưỡng cứng mâu thuẫn; bản mới được giữ khi nhóm giữ mạng không xấu đi và ít nhất một số tấn công tốt lên so với bản cũ đánh cùng buổi.
+  - **Ngưỡng và script chấm do Claude chính giữ, agent code KHÔNG được sửa** (tách file riêng). Phòng giả gom thành 1 script cố định ~15 phút, bỏ "160 lượt" khỏi số phải đạt. Agent giới hạn ~90 phút, không ngồi chờ.
+- Bước 1 chỉ đọc và ghi nên kiểm bằng trận đã ghi là đủ, không cần đánh trận mới.
+- **Dựng xyztt cho 2 bot đấu nhau NGAY SAU BƯỚC 4** (não đã giống tư duy mới), vì bước 5–6 đánh với máy chỉ kiểm được "không tự hại mình".
+
+## Bước 1. Tool phân tích địch (chỉ đọc và ghi, chưa đổi cách đánh)
+- Địch mang pet gì, còn mấy lượt pet cứu (hầu hết là Thủy Long).
+- Địch còn Kim không, còn mấy khiên, mấy Lò xo, mấy món dame.
+- Tốc của địch, tầm bom của địch.
+- Giờ khiên của địch và của mình còn bao nhiêu giây.
+- Ghi phản xạ thật và thói quen rẽ của từng đối thủ, để sau chỉnh số 0,15 s theo các trận rank.
+- Luật rank: không có khiên tự động, hết giờ là hoà.
+
+## Bước 2. Nửa ô (train kỹ, là nền của mọi thứ)
+- Đứng lệch nửa ô sẵn làm tư thế thường xuyên.
+- Giẫm Đinh kiểu nửa ô, 100 % không dính (Đinh lướt đã có, giữ).
+- Đứng nửa ô rồi bắn Phi tiêu / kích Bóng điều khiển: không dính, không phải rẽ.
+- Dùng nửa ô để nối bom nhanh và sát hơn (thả bom kiểu lướt).
+- Đo nhanh trong phòng tập phần còn thiếu số; thiếu nữa thì đo thêm khi đánh rank.
+
+## Bước 3. Ba món kích nổ (Đinh, Phi tiêu, Bóng điều khiển là MỘT loại)
+- Chỉ bấm khi tính bằng số ra là trúng, không dùng bừa rồi hụt.
+- Coi địch chạy tiếp hướng cũ 0,15 s rồi mới né (số tạm, thông số chỉnh được).
+- Dự đoán hướng địch sẽ chạy.
+- Bắn xa hay gần không quan trọng.
+- Địch đứng yên núp thì chủ động kích.
+- Kéo 2–3 quả rồi mới Đinh / tiêu / kích.
+- Kích hụt thì bồi ngay món khác. Không kích chỉ để lùa.
+- Bóng điều khiển đặt là nổ nhanh (người giỏi thấy hộp là chạy ngay → tính địch biết từ lúc hộp hiện). Không để dành.
+- Đan xen bom với món để địch không đoán được. Bào đồ cứu bằng cả bom lẫn 3 món.
+- Bom của địch cũng bắn Phi tiêu vào được.
+
+## Bước 4. Dồn địch hết đường + nối tự do (code lại nhiều nhất)
+- Một thuật toán chung cho mọi map, không gắn với trụ hay cột.
+- Nối tiếp vào quả vừa nối, nối giãn sang hướng khác, nối liên tục.
+- Đặt 2, 3, 4 gốc rồi kéo sát 2–3 quả cùng lúc.
+- Nối vào bom của địch.
+- Nối cực sát vẫn là số 1 (quả cuối hiện lúc gốc còn 0,28–0,35 s).
+- Quả cuối đón chỗ địch sắp rẽ, không kéo thẳng.
+- Mất lối thì bỏ quả cuối, không tự nhốt mình.
+- Không tự thả bom chắn đường mình tới bọc.
+
+## Bước 5. Khiên, Lò xo, chọn thời điểm
+- Lò xo dùng tự do cả 3: hết đường thì nhảy qua, tiện nối dame luôn.
+- Còn Khiên đội thì nhốt xong cắt tiếp hướng khác, nếu chặn được hướng mới và khiên còn đủ tới lúc RA KHỎI tia.
+- Địch bật khiên thì giãn ra, canh cho nổ đúng lúc khiên họ hết.
+- Địch rơi thú thì đứng yên và DÍNH NGAY: cho nổ tiếp liền.
+- Mình vừa thoát mà địch áp sát: mặc định giãn, chỉ phản công khi địch đang lao tới và khoá được lối.
+- Địch vừa thoát thì giãn, không dí ngay.
+- Kết liễu: đi tới chạm bình thường, chỉ khi địch hết hẳn đồ cứu. Địch giẫm bẫy cũng tính như vậy (còn Kim vẫn Kim được).
+
+## Bước 6. Món phụ và thói quen
+- Bẫy chuột: rải trước khi phá hết thùng (ô có 2 thùng đối diện), nhớ chỗ bẫy của cả hai bên. Địch thấy rõ bẫy.
+- Bóng tàng hình: cứ dùng.
+- Mở bảng đồ lúc bom đang đếm hoặc đã tách xa. Đầu trận vẫn Sâm + 3 Khoan.
+- Mặc định không nhặt thú.
+
+## Bước 7. Cho 2 bot đấu nhau, rồi đi rank
+- HLM36 đấu xyztt trong phòng khoá, hai con đánh BÌNH THƯỜNG, không làm chậm. (xyztt chưa có đồ: mua bằng vàng, xếp ô giống HLM36.)
+- Sau đó đánh rank với người thật: đo thêm, cập nhật số 0,15 s.
+
+## Để sau / không lấy
+- Để sau: map có Đinh nằm sẵn (gặp thì làm kỹ). Bụi: bỏ qua.
+- Không lấy: nhảy tới bọc, chờ địch tự vào tia, kích để lùa, để dành Bóng điều khiển, dí ngay khi địch vừa thoát.
+
+## Tiến độ
+**NGƯỜI DÙNG ~10:50 20/12: cho agent 0b làm NỐT rồi DỪNG HẾT, chiều usage hồi mới làm tiếp.** Khi agent 0b báo xong: chỉ ghi lại kết quả, KHÔNG mở agent mới, KHÔNG đánh trận, KHÔNG gọi Codex. Chiều làm tiếp theo thứ tự: (1) kiểm mạng sạch, đánh 3 trận bản sửa 0b, chấm, Codex soi; (2) vòng sửa 1 của bước 1 (gọi lại agent `a801be109784be959` kèm báo cáo Codex); (3) người dùng duyệt rồi mới sang bước 2.
+
+| Bước | Trạng thái |
+|---|---|
+| 0. Sửa 5 lỗi lô 5 | Commit `89570e1` (não `96fdad45`) đạt offline, **đánh thật HỎNG** (09:12, `20261220_091251`: thua giây 54,1, 5 lần dính, 3 hết đường). **Codex soi lô 6 XONG 09:26** ([20261220_pro_lo6.md](../phan_tich/20261220_pro_lo6.md), phiên `01a2913b-6e8d-72e0-869d-0ef6acf7de26`): (1) trận này MẠNG TRỄ p50 488 ms (lô 5: ~40 ms), có lúc 1,67 s không có gói, lệch vị trí p95 153 px; nghi do Riot Client tải ~550 MB đúng lúc đó (09:30 ping lại 31 ms, bình thường) → trận không công bằng, chưa xếp hạng được 2 bản; (2) vẫn có hồi quy thật ở 21,83 s do `loi_min` 0,08 → 0 (nối tự khoá đường), và `vong_noi.py` trừ lịch quả hai 2 lần; (3) lỗi CŨ: bom hiện trễ thì bot vẫn tin giờ nổ cũ (cả bản cũ cũng dính 4/4 khi dựng lại) → cần bảo vệ khi mạng trễ; (4) `dat_lo.py` không đếm mất khiên tự động là dính. **Kết luận: giữ MỘT PHẦN, không dùng nguyên bản.** Việc sửa (vòng 1/3): trả `loi_min` 0,08 + `du_day` 0,5; bỏ phép trừ lần hai; sửa `dat_lo.py`; thêm chế độ "gói cũ / lệch vị trí lớn thì dừng nối sát + Đinh lướt, ưu tiên ra khỏi tia"; rồi đánh lại 3 trận KHI MẠNG SẠCH (kiểm ping + không có gì đang tải trước khi đánh). Giao agent Fable SAU khi bước 1 xong. |
+| 1. Tool phân tích địch | agent Fable `a801be109784be959` viết xong ~10:15 (chưa commit): `mon/so_dich.py`, `mon/kiem_so_dich.py`, `mon/thong_so_so_dich.json`, `tai_lieu/ban_giao/so_dich.md`, `nao_pro/ho_so/`. **Codex soi XONG ~10:45: KHÔNG ĐẠT** ([20261220_buoc1_so_dich.md](../phan_tich/20261220_buoc1_so_dich.md), phiên `01a29165-676f-7f60-9c72-51e9c7160ad7`): bắt cờ khiên / nhốt đúng, nhưng (P0) có thể báo HẾT KIM SAI khi pet cứu tới trễ 0,18 s, khi món Kim biến mất gần 2 người, khi vào giữa lúc nhốt / chết rồi sống lại; chế độ rank còn cho khiên tự động; (P1) đếm chủ bom / Phi tiêu / tầm còn yếu, script kiểm có dòng "tự so với chính nó" (tốc, hết Kim) và `--chi` bỏ sót trận; đo phản xạ đang gán một lần rẽ cho nhiều bom. Trần Kim máy "3 + nhặt" hợp làm trần tạm. Khoá nên ghi thêm: `pet` (cần ngay), `thoat`, `phi_tieu` (cao), `khien_doi` (nên), `ma_nv` (hoãn). **Vòng sửa 1/3: giao lại chính agent `a801be109784be959` (SendMessage) SAU khi agent 0b xong.** Tới khi đạt: chỉ dùng làm công cụ phân tích, CHƯA dùng cờ hết đồ để lao chạm, CHƯA thay 0,15 s. Còn nợ: hỏi người dùng món mã 42 là gì. |
+| 0b. Sửa theo review lô 6 (vòng 1/3) | agent Fable `a624f4a5a6c5dc20c` XONG 13:58, đã commit `074e5fa` (dấu bản `f7212b51`), CHƯA đánh thật. Offline 8/10 dòng đạt; KHÔNG đạt: gốc nối 32,4 % trên 187 cảnh (cần 41,5 %; không tổ hợp thông số nào đạt cả nối lẫn phủ), ca 51,95 s còn dính 5/7 trong mô hình trễ. Chi tiết + lệnh đánh / chấm: `tai_lieu/ban_giao/hlm36.md` mục 12. **Lô 7 (3 trận) CHƯA đánh được:** 14:16 và 14:17 dựng phòng hỏng 2 lần vì giao diện game phản ứng chậm (máy tải 10–15, cửa sổ chờ League of Legends của người dùng ăn ~2 nhân); lần 2 tool tạo phòng KHÔNG KHOÁ rồi bỏ nhưng vẫn để nhân vật trong phòng mở (lỗi tool, cần sửa `phong_khoa.py`: khoá hỏng thì phải rời phòng); Claude chính đã bấm rời phòng, HLM36 đang ở sảnh Tự do · Kênh 6. Chờ máy rảnh rồi đánh lại (kiểm ping + tải trước). |
+| Soát quy trình | Opus `a22934a4517aed65f` soát XONG 14:35 ([20261220_soat_quy_trinh.md](../phan_tich/20261220_soat_quy_trinh.md)). Opus `a94992157d363b776` viết hạ tầng vòng 1 xong 14:56 (chưa commit): `nao_pro/an_toan.py`, `truoc_tran.py`, `danh_lo.py`, `phong_lo.py`, sửa `vong_pro.py` + `phong_khoa.py`, `Bot_auto/cham/`, `mau_de_bai.md`, lệnh ở `ban_giao/hlm36.md` mục 13. **Codex soi XONG 15:08: CHƯA dùng để bấm game hoặc chốt giữ bản** ([20261220_soi_ha_tang.md](../phan_tich/20261220_soi_ha_tang.md), phiên `01a29274-d1e5-7750-8041-c88192c33f8b`): ~11 lỗ an toàn P0 (bản cũ trong lô xen kẽ dùng vong_pro cũ không có chốt, kiểm nick / kênh chỉ 1 lần, có khoảng phòng mở, SIGTERM / dọn chưa chắc, khoá tệp có kẽ hở, người cầm game), bảng điểm đếm sai vài số (nhốt máy tính cả bom không phải của mình, ghép đòn món trùng, hình học tia), quy tắc kết luận giữ nhầm ~1/3 số lần trên mẫu thử, kiem_nhanh có thể báo đạt sai. **Vòng 2a (chỉ phần chặn bấm game, 9 điểm) giao lại `a94992157d363b776` lúc 15:12.** Vòng 2b sau: bảng điểm + quy tắc kết luận (một chỉ tiêu tấn công chính chốt trước, thắng ≥ 2/3 cặp, không dùng số tự khai) + ghim bản chấm chỉ đọc. Đã thử thật 15:00: game HLM36 mở lại bằng dylib mới (PID 68199); sai tên thì tool dừng không bấm. Máy: LoL đã tắt, tải ~20 do 5 nick cày vàng (CPU rảnh 45 %), ngưỡng tải đang 12. **Chưa đánh lô nào cho tới khi 2a xong + thử thật từng chốt.** |
+| Sắp xếp thư mục | Agent Fable `a51eeb92f035ee991` viết XONG kế hoạch 15:25: [ke_hoach_sap_xep.md](ke_hoach_sap_xep.md) (chưa di chuyển gì). **Người dùng chốt ~15:35:** (1) TẮT HẲN chụp ảnh khi cày vàng + xoá ảnh cũ; (2) thư mục tạm: chép thứ còn cần về kho, xoá thứ cũ hơn 2 ngày; (3) `nao_boss/` cũ chuyển vào kho lưu, không xoá; (4) dừng cày vàng ~10 phút HÔM NAY để dời bộ não đóng băng. **Đã làm 15:40:** xoá 918 thư mục `san_boss/ban_ghi/*_anh` cũ hơn 30 phút (ổ đĩa trống 29 → 62 GB; số liệu trận + não đóng băng còn nguyên, cày vàng vẫn chạy); chép nguồn slide về `tai_lieu/slide_nguon/` (68 MB, ảnh nằm ngoài git) và 3 đề bài về `tai_lieu/de_bai/`; thư mục tạm chưa có gì cũ hơn 2 ngày nên chưa xoá (lớn nhất: `pro5` 4,4 GB + `pro` 1,7 GB ảnh cắt từ video, tới tối 21/12 mới quá 2 ngày). **Đã nhắn phiên cày vàng (`Tool treo cày vàng 3 nick`)** làm phần của nó: thêm công tắc tắt chụp ảnh, hẹn giờ dừng 10 phút để làm đợt C1b + C2. Chưa làm: đợt A (tài liệu, chờ agent `a94992157d363b776` xong), B1, B2, C1a. |
+| 2–7 | chưa |

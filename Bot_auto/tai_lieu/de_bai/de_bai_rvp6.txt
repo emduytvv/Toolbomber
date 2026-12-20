@@ -1,0 +1,21 @@
+Bạn là người SOI ĐỘC LẬP (khác người viết code) cho bot game "Sặc Nước Online", não chuyên nghiệp của nick HLM36. Việc: soi LÔ 6 gồm (a) phần CODE vừa sửa, (b) bảng số, (c) các PHA XẤU. Trả lời bằng tiếng Việt có dấu, câu ngắn, công tâm, không nể.
+
+BỐI CẢNH
+- Thư mục: ~/BomberTool/Bot_auto. Luật người dùng đã chốt: Bot_auto/CHOT.md mục 4, 8, 11. Bàn giao của agent viết code: Bot_auto/tai_lieu/ban_giao/hlm36.md mục 10 và 11 (nó tự kể đã sửa gì, số offline, điều nó còn lo).
+- Lô 5 (bản be1344bc, commit d6f8b83) bạn đã soi: Bot_auto/tai_lieu/phan_tich/20261220_pro_lo5.md, nêu 5 lỗi. Agent sửa 5 lỗi đó thành commit 89570e1 (não 96fdad45, log in dấu bản a54fd192). Xem phần sửa: git -C ~/BomberTool diff d6f8b83 89570e1 -- Bot_auto/nao_pro Bot_auto/mon/vong.py
+- Agent báo ĐẠT OFFLINE: 187 cảnh lô 4+5 gốc nối 56 %, quả cuối <= 0,35 s 73 %; diễn tập 160 lượt dính 0. Nó tự nhận: nối tăng lại chủ yếu nhờ đổi 2 thông số NGOÀI 5 lỗi (vong.loi_min 0,08 -> 0 và vong.du_day 0,5 -> 1,0), phủ mới chỉ 26 % số quả nối; lỗi 3 thử rồi gỡ; lỗi 5 (Phi tiêu) chưa có trận chứng minh.
+- ĐÁNH THẬT 09:12 ngày 20/12/2026, phòng khoá, 4 máy Cực khó: bản ghi Bot_auto/do_dac/ban_ghi/20261220_091251_pro.jsonl.gz, log Bot_auto/do_dac/ban_ghi/lo6_pro.log. KẾT QUẢ RẤT XẤU, chỉ đánh được 1 trận (script tự dừng cả đợt vì bị nhốt 3 lần trong 1 trận): THUA ở giây 54,1; máy chết 0; mất 2 khiên tự động lúc giây 6,1 và 11,9; bị nhốt 3 lần lúc 44,38 (nguồn: bom mình, báo trước 1,06 s, ô (0,4)), 49,31 (không rõ nguồn, ô (5,7)), 51,95 (bom máy, báo trước 2,97 s, ô (4,6)); báo hết đường 3 lần (5,96 / 21,83 / 33,65), 252 nhịp hết đường; 50 quả farm, chỉ 4 quả múa, 3 vòng nối; Kim bấm 8 lần. Lô 4 và lô 5 (4 trận: 20261219_232433, 232748, 20261220_060434, 060749) dính 0.
+- Công cụ đọc bản ghi (chỉ đọc): python = ~/SacNuocAutoClick/.venv/bin/python; Bot_auto/nao_pro/mo_tran.py FILE --chi-tiet ; nao_pro/dat_lo.py GIO... ; nao_pro/dem_sat.py ; nao_pro/dem_phu.py ; định dạng bản ghi ở đầu Bot_auto/do_dac/ghi.py.
+
+CÂU HỎI PHẢI TRẢ LỜI
+1. TỪNG PHA XẤU (5 lần dính / mất khiên: 6,1 · 11,9 · 44,38 · 49,31 · 51,95; 3 lần hết đường: 5,96 · 21,83 · 33,65): chuyện gì xảy ra (ô, bom nào, của ai, mình đang làm gì), quyết định nào của code dẫn tới đó (file:dòng), và pha đó DO PHẦN SỬA trong 89570e1 gây ra (chỉ rõ đoạn nào), hay lỗi có từ trước, hay do máy ép / xui. Nếu chạy lại đúng tình huống bằng bản cũ d6f8b83 được (công cụ diễn tập sẵn có trong nao_pro/do/, hoặc git worktree ở thư mục tạm, KHÔNG sửa cây làm việc) thì chạy và nói bản cũ có dính không.
+2. So 54 giây đầu của trận này với 54 giây đầu của 2 trận lô 5: số quả farm, số lần hết đường, áp lực của máy (máy trong 4 ô, bom máy phủ mình), map / chỗ đứng đầu trận có khác không. Mục đích: tách "bản mới tệ hơn" khỏi "trận này khó hơn".
+3. SOI CODE phần sửa: với từng lỗi trong 5 lỗi của lô 5, phần sửa có đúng ý không, có lỗi tính toán / lỗi logic không. Có gì thêm NGOÀI đề bài không (đặc biệt loi_min 0,08 -> 0 và du_day 0,5 -> 1,0: tác dụng thật là gì, có làm bot nối khi không có mục tiêu, hoặc ở lại gần bom lâu hơn không).
+4. Vì sao kiểm offline ĐẠT mà đánh thật HỎNG: bộ kiểm offline thiếu gì (ví dụ: không có pha farm đầu trận, máy không phản ứng, không mô phỏng trượt làn…). Cần thêm phép kiểm nào để lần sau bắt được trước khi đánh.
+5. KẾT LUẬN: (a) gỡ hẳn 89570e1 về d6f8b83, (b) giữ một phần (đoạn nào giữ, đoạn nào gỡ), hay (c) giữ và sửa tiếp. Liệt kê việc sửa theo mức nặng, mỗi việc: bằng chứng (giây, ô, file:dòng), sửa gợi ý, cách kiểm. Nói rõ điều nào bạn chưa chắc vì chỉ có 1 trận.
+
+RÀNG BUỘC
+- CHỈ ĐỌC. Không sửa file .py / .json nào, không commit, không tạo .bak. Chỉ GHI đúng một file: Bot_auto/tai_lieu/phan_tich/20261220_pro_lo6.md (tối đa ~90 dòng, có bảng, dẫn giây + ô + file:dòng).
+- Không chạy game, không gửi phím / chuột, không đọc bộ nhớ game đang chạy. Không đụng Bot_auto/san_boss/ và 3 nick đang cày vàng (không đọc bản ghi của chúng, không dừng tiến trình nào không do bạn mở).
+- Lệnh nặng chạy qua Bot_auto/do_dac/nang.sh, TỪNG CÁI MỘT, không chạy song song nhiều luồng (máy đang mở 4 game và có việc khác đang chạy).
+- Dòng cuối file báo cáo ghi: <!-- DU -->

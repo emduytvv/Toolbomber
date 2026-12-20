@@ -1,6 +1,6 @@
 """VÒNG CHƠI + ĐIỂM VÀO của não chuyên nghiệp (HLM36, tên trong trận xHyo).
 
-    python nao_pro/vong_pro.py --choi PID --so N [--giu-phong] [--cua-so] [--cho-xem]   chơi thật N trận: Thuyền Chiến 15, 4 máy Cực khó
+    python nao_pro/vong_pro.py --choi PID --so N        chơi thật N trận: Thuyền Chiến 15, 4 máy Cực khó, qua dieu_phong (cổng an toàn, mã thoát như danh_lo; cham/README.md)
     python nao_pro/vong_pro.py --xem FILE                                                tính lại trên bản ghi, không gửi phím
 Bản ghi: do_dac/ban_ghi/<giờ>_pro.jsonl.gz. Hết trận tự chạy mo_tran.py (đòn, nguồn dính) + nao/mo_xe.py (mình dính vì sao).
 """
@@ -13,7 +13,8 @@ from choi import VongChoi, DungLai, in_log
 from duong import VEC, o_cua
 from giu_phim import MA_PHIM
 from nao_pro import NaoPro
-import phong_khoa
+import phong_khoa, an_toan
+sys.path.append(os.path.join(D, "..", "cham")); import sach_mang      # thước "mạng sạch" do Claude chính giữ (cham/quy_tac.json), không phải thông số não
 from nap_mon import nap_mon
 _bv = nap_mon("bang_v")[0]; BamMon, DieuKhienV, CanhBang = _bv.BamMon, _bv.DieuKhienV, _bv.CanhBang      # bấm món + bảng V: 1 bản chung ../mon/bang_v.py
 from vat_pham import VatPham
@@ -199,31 +200,46 @@ def cat_ban():
 
 def choi_that(a, lop=None, so_may=4, level="cuc_kho", duoi="_pro", mo_xe=True):
     """lop / so_may / level / duoi: công cụ đo (do_dac/do_dinh_luot.py) mượn đường dựng phòng KHOÁ + vòng trận này với lớp vòng chơi riêng, máy Rất dễ, bản ghi tên khác"""
-    if lop is None: cat_ban()
-    choi.TEN_NHAN_VAT = TEN; choi.VongChoi = lop or VongPro; choi.NguonMau = NguonMauPro; choi.DieuKhien = DieuKhienV; PhongDo = choi.nap_phong(); os.environ["NHAN_VAT"] = a.nhan_vat
-    sys.setswitchinterval(0.0005); choi.uu_tien(); ph = phong_khoa.khoa(PhongDo(a.choi, "hlm36"), in_log); VongPro.chup = staticmethod(ph.t.chup); cs = choi.CuaSoNhanh() if a.cua_so else None; nd = choi.NguoiDung(a.choi) if a.dung_khi_bam else None; guc = 0; mo = []
+    # ---- AN TOÀN (vòng 2a sau soi Codex 20/12): dùng CHUNG trình điều khiển phòng nao_pro/dieu_phong.py + nao_pro/choi_lo.mot với danh_lo:
+    # hồ sơ cố định (xHyo, command3.txt, free6), đúng 1 PID cho tệp lệnh, khoá flock, cổng kiểm nick / kênh / màn / cờ nhường NGAY TRƯỚC mỗi lần gửi,
+    # dựng phòng 1 lần rồi chỉ chơi trong ĐÚNG phòng đó (xác minh trước mỗi trận), dọn có xác nhận bằng bộ nhớ.
+    import dieu_phong, choi_lo
+    hs = an_toan.HO_SO["hlm36"]; pid, ly = an_toan.tim_pid(hs["lenh"], a.choi)
+    if pid is None: in_log(f"KHÔNG ĐÁNH (chưa bấm gì): {ly}"); return dieu_phong.MA_CAN_NGUOI
+    ok, ly = an_toan.kiem_nick_kenh(pid, hs["ten"], hs["kenh"], (2,))
+    if not ok: in_log(f"KHÔNG ĐÁNH (chưa bấm gì): {ly}"); return 5
+    if an_toan.co_nhuong(pid): in_log(f"KHÔNG ĐÁNH: cờ nhường quyền còn ({an_toan.co_nhuong(pid)}); người dùng trả quyền: python nao_pro/an_toan.py --tra-quyen {pid}"); return dieu_phong.MA_CAN_NGUOI
+    fd = an_toan.giu_khoa_lo()
+    if fd is None: in_log("BẬN: lô khác / việc nặng đang giữ khoá 'đang đánh': không đánh"); return dieu_phong.MA_BAN
+    cong = dieu_phong.Cong(pid, "hlm36", in_log, so_may, level); canh = None; ph = None; ma_phong = None; ma = 3; guc = 0; mo = []
+    signal.signal(signal.SIGTERM, lambda *_: (setattr(cong, "dung", True), sys.exit(143)))
     try:
+        if lop is None: cat_ban()
+        import choi as _c
+        ph, lop_gac = choi_lo.chuan_bi(sys.modules[__name__], _c, pid, cong, lop); phong_khoa.khoa(ph, in_log, cong)
+        canh = dieu_phong.CanhNguoi(pid); ma_phong = dieu_phong.dung_phong(ph, cong, in_log, so_may, level); canh.dung(); canh = None
         for i in range(a.so):
-            if not ph.dung(so_may, level, moi=i == 0 and ph.trong_phong() and not a.giu_phong): in_log("dựng phòng hỏng, dừng"); return 1
-            x = phong_khoa.doc_phong(a.choi); la = [n for n, may in x["nguoi"] if not may and n != TEN] if x else None
-            if not x or not x["khoa"] or la: in_log(f"KHÔNG vào trận: phòng khoá {x and x['khoa']}, người lạ {la}"); return 4
-            in_log(f"phòng khoá, {sum(m for _, m in x['nguoi'])} máy, không có người lạ")
-            f = os.path.join(D, "..", "do_dac", "ban_ghi", time.strftime("%Y%m%d_%H%M%S") + duoi + ".jsonl.gz"); in_log(f"trận {i + 1}/{a.so}, bản code {BAN}")
-            v = choi.mot_tran(a.choi, ph, cs, f, nd)
-            if v is None: return 1
-            la = [n.ten for n in v.ban.may if not v.nao.la_may(n)]; la and in_log(f"CÓ NGƯỜI THẬT trong trận: {la} -> KHÔNG TÍNH trận này")
-            in_log(f"tải máy đầu {v.tai:.0f} cuối {os.getloadavg()[0]:.0f}; đứt mẫu > 60 ms: {len(v.dut)} lần, lâu nhất {max(v.dut, default=0)} ms"); rt = sorted(getattr(v, "rtt", ())) or [0.0]; pc = 100.0 * getattr(v, "n_cu", 0) / max(len(rt), 1); c_ = v.tsp["dat"]["sach"]
-            in_log(f"MẠNG {'SẠCH' if rt[int(len(rt) * .95)] < c_['tre_p95'] and pc < c_['cu_pt'] else 'KHÔNG SẠCH (đừng lấy trận này xếp hạng bản code)'}: trễ khứ hồi p50 / p95 {rt[len(rt) // 2] * 1e3:.0f} / {rt[int(len(rt) * .95)] * 1e3:.0f} ms, não coi là dữ liệu cũ {pc:.1f} % số nhịp (chi tiết + lệch vị trí: nao_pro/dat_lo.py)"); in_log(f"Khiên tự động mất {v.mat_auto} (= dính thật), bị nhốt {v.so_nhot}"); mo.append(f); sys.stdout.flush()
-            if v.bo_tran(): raise DungLai("trận đứt giữa chừng lúc còn đang đánh: người dùng tự rời trận?")
-            if v.so_nhot >= 2: raise DungLai(f"mình bị nhốt {v.so_nhot} lần trong 1 trận")
-            in_log(f"về phòng: {ph.cho_phong(30)}"); guc = guc + 1 if v.guc else 0
-            if guc >= 2: raise DungLai("gục 2 trận liền")
-        return 0
-    except DungLai as e: in_log(f"DỪNG CẢ ĐỢT: {e}"); return 3
+            m, kq = choi_lo.mot(sys.modules[__name__], _c, ph, cong, lop_gac, ma_phong, in_log, duoi)
+            if kq.get("file"): mo.append(os.path.join(D, "..", "do_dac", "ban_ghi", kq["file"]))
+            if m: ma = m; return m
+            kq.get("nguoi_that") and in_log(f"CÓ NGƯỜI THẬT trong trận: {kq['nguoi_that']} -> KHÔNG TÍNH trận này")
+            in_log(f"Khiên tự động mất {kq.get('mat_auto')} (= dính thật), bị nhốt {kq.get('so_nhot')}")
+            guc = guc + 1 if kq.get("guc") else 0
+            if lop is None:
+                sm = sach_mang.mot(mo[-1]); in_log(f"MẠNG (cham/sach_mang.py): {sach_mang.chu(sm)}")
+                if i == 0 and not sm["sach"]: in_log("TRẬN ĐẦU MẠNG KHÔNG SẠCH: dừng (trận này không tính)"); ma = 6; return 6
+            if (kq.get("so_nhot") or 0) >= 2: in_log(f"DỪNG CẢ ĐỢT: mình bị nhốt {kq['so_nhot']} lần trong 1 trận"); ma = 3; return 3
+            if guc >= 2: in_log("DỪNG CẢ ĐỢT: gục 2 trận liền"); ma = 3; return 3
+        ma = 0; return 0
+    except dieu_phong.CanNguoi as e: in_log(f"CẦN NGƯỜI CAN THIỆP: {e}"); ma = dieu_phong.MA_CAN_NGUOI; return ma
+    except dieu_phong.Hong as e: in_log(f"PHÒNG HỎNG: {e}"); ma = 1; return 1
     finally:
-        for f in mo if mo_xe else (): [subprocess.call(["nice", "-n", "10", sys.executable, x, f]) for x in (os.path.join(D, "mo_tran.py"), os.path.join(NAO, "mo_xe.py"))]      # mổ SAU cả lô: không tranh CPU lúc đang đánh
-        if nd: nd.song = False
-        if cs: cs.dong()
+        if canh: canh.dung()
+        if ph is not None and not cong.hong:
+            if not dieu_phong.don(ph, cong, in_log, ma_phong, mo_bang=True): in_log("DỌN KHÔNG XÁC NHẬN ĐƯỢC: cần người xem game (mã 9)"); ma = dieu_phong.MA_DON_HONG
+        for f in mo if mo_xe and not getattr(a, "khong_mo", False) else (): [subprocess.call(["nice", "-n", "10", sys.executable, x, f]) for x in (os.path.join(D, "mo_tran.py"), os.path.join(NAO, "mo_xe.py"))]      # mổ SAU cả lô: không tranh CPU lúc đang đánh
+        os.close(fd)
+        if ma == dieu_phong.MA_DON_HONG: sys.exit(ma)
 
 
 def xem(f, tsp=None, im=False):
@@ -240,7 +256,8 @@ def xem(f, tsp=None, im=False):
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); ap.add_argument("--choi", type=int); ap.add_argument("--xem"); ap.add_argument("--so", type=int, default=2); ap.add_argument("--giu-phong", action="store_true"); ap.add_argument("--cua-so", action="store_true"); ap.add_argument("--cho-xem", action="store_true", help="(cũ, giờ là mặc định)"); ap.add_argument("--dung-khi-bam", action="store_true", help="bấm chuột vào cửa sổ game là dừng (luật cũ)"); ap.add_argument("--nhan-vat", default="sieu_lucy,sieu_thien_su"); a = ap.parse_args()
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); ap.add_argument("--choi", type=int); ap.add_argument("--xem"); ap.add_argument("--so", type=int, default=2); ap.add_argument("--giu-phong", action="store_true"); ap.add_argument("--cua-so", action="store_true"); ap.add_argument("--cho-xem", action="store_true", help="(cũ, giờ là mặc định)"); ap.add_argument("--dung-khi-bam", action="store_true", help="bấm chuột vào cửa sổ game là dừng (luật cũ)"); ap.add_argument("--nhan-vat", default="sieu_lucy,sieu_thien_su")
+    ap.add_argument("--khong-mo", action="store_true", help="không chạy mo_tran / mo_xe sau trận"); a = ap.parse_args()      # nick / kênh / tệp lệnh: hồ sơ cố định an_toan.HO_SO, không có tham số đổi
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
     try: sys.exit(choi_that(a) if a.choi else xem(a.xem) and 0)
     except KeyboardInterrupt: sys.exit(130)

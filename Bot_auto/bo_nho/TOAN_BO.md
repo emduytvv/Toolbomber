@@ -93,6 +93,9 @@ Vector tính 2–3 địa chỉ. Cách đếm "ô nhớ" là tự động theo l
 | 0x7bc604 | f32 ×2 | x, y của người đang xem (mình) |
 | 0x7bc740 | f64 | độ lệch nhỏ nhất giờ server → giờ máy trong 4 s |
 | 0x7bc9e8 | json | số món lúc đầu trận |
+| 0x7bca28 | json | danh sách kênh của thẻ đang xem (`name`, `tab`, `id`, `count`, `cap`) (ĐO 20/12/2026 14:40, 1 lần, HLM36 ở sảnh) |
+| 0x7bca38 | json | **KÊNH ĐANG VÀO** `{"name": "Kênh 6", "tab": "free", "id": "free6"}` (ĐO 20/12/2026 14:40 lúc ở Tự do · Kênh 6; chưa đo lúc ở Siêu cấp; `nao_pro/an_toan.py` dùng để chặn bấm khi sai kênh) |
+| 0x7bca48 | json | danh sách phòng ở sảnh (`code`, `mode`, `state`, `locked`, `count`/`cap`) (ĐO 20/12/2026, 1 lần) |
 | 0x7bca58 | json | phòng đang ở (người, map, trạng thái) |
 | 0x7bcb30 | json | số món còn lại |
 | 0x7bce30 | string | tên mình |

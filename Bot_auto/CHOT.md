@@ -27,7 +27,7 @@ ngoặc), chỉ giữ TƯ DUY + LUẬT GAME, bỏ phần riêng của bot nhìn 
   tầm từng máy…), cập nhật liên tục; kèm log ngắn mỗi quyết định (người dùng 18/12/2026).
 - **Phân tích bằng SCRIPT tự động**: bot ghi toàn bộ trạng thái bộ nhớ mỗi nhịp; mỗi lần dính dame script tự chỉ ra bóng
   nào, bot đã biết chưa, lẽ ra đi ô nào; Codex chỉ đọc tóm tắt khi cần (người dùng 18/12/2026).
-- **KHÔNG làm sân giả lập**: thử thẳng trên game thật và theo dõi trực tiếp (người dùng 18/12/2026, bỏ hẳn ý giả lập cũ).
+- **GIỮ phòng giả (giả lập trong máy) làm BỘ LỌC LỖI NHANH** (người dùng 20/12/2026, bỏ dòng "không làm sân giả lập" của 18/12): bàn diễn tập, bàn cảnh, bàn có lag trong `nao_pro/`; một script cố định ~15 phút, 40 lượt diễn tập chia luồng; KHÔNG đúng 100 % nên không dùng để kết luận bot tốt hơn; chấm điểm bằng trận thật (6 trận xen kẽ bản cũ / bản mới).
 - Không dùng AI (Claude / ChatGPT) chơi trực tiếp: quá chậm; AI để viết thuật toán (19).
 - **CỨ CHỦ ĐỘNG LÀM TIẾP, KHÔNG CẦN XIN PHÉP** (người dùng 19/12/2026): viết code, đánh trận tập / săn boss, xếp ô đồ, mua món đang dùng bằng vàng
   thì làm luôn rồi báo. Vẫn giữ: bộ nhớ chỉ đọc, không Xu, không XÓA đồ, không tự commit git, không chiếm máy của người dùng. Chỉ hỏi khi cần
@@ -54,13 +54,13 @@ ngoặc), chỉ giữ TƯ DUY + LUẬT GAME, bỏ phần riêng của bot nhìn 
   (người dùng 18/12/2026: "có dữ liệu thì 1 map đủ rồi, cần gì 2 map"). Sau này nhiều nick: não mỗi nick chỉ dùng dữ liệu
   của chính nó (34).
 - Ở sân test **chưa đánh máy**: chỉ né + di chuyển + farm + nhặt đồ (người dùng 18/12/2026).
-- **1 lô = 2 trận mỗi nick**, rồi phân tích + sửa, không chạy lặp nhiều lô khi chưa sửa gì (37).
+- **1 lô = 2 trận mỗi nick**, rồi phân tích + sửa, không chạy lặp nhiều lô khi chưa sửa gì (37). **Não pro từ 20/12/2026: 1 lô = 6 trận XEN KẼ bản cũ / bản mới** (người dùng chốt sau báo cáo soát quy trình; `tai_lieu/thiet_ke/ke_hoach_pro_v2.md`).
 - Săn boss: 2 nick BLUEE + xyztt (19/12/2026, mục 11; thay ý 1 nick cũ (52)). Map nào tỉ lệ cũng như nhau, cứ tạo phòng lại
   liên tục (53).
 
 ## 4. Luật game người dùng xác nhận
 - Tia còn trên ô sau khi nổ VẪN gây dame (~0,5 s): cấm bước vào ô có tia tới khi tan hẳn (10).
-- Đứng nửa ô (thân vắt 2 ô): tia ở 1 trong 2 ô có thể không trúng; chỉ dùng làm chỗ trú CUỐI CÙNG (9).
+- Đứng nửa ô (thân vắt 2 ô): tia ở 1 trong 2 ô có thể không trúng; chỉ dùng làm chỗ trú CUỐI CÙNG (9). **ĐỔI 20/12/2026: người dùng coi nửa ô là NỀN của mọi thứ, phải train kỹ (mục 11, thảo luận slide); vế "chỉ làm chỗ trú cuối cùng" không còn đúng.**
 - Bóng của nick bạn cũng gây trúng (5).
 - **Máy Cực khó: tầm nổ TĂNG KHI NHẶT NƯỚC** như người (người dùng 18/12/2026). Bộ nhớ không lưu tầm máy → bot tự tính:
   đếm Nước / Ultra từng máy nhặt (đồ biến mất ở ô máy đứng) + học từ tia thật mỗi lần bóng máy nổ; chưa biết thì giả
@@ -175,6 +175,8 @@ Khác nhau ở cách gây dame:
   **Học từ 8 video người pro (người dùng 19/12/2026 ~12:50):** họ KHÔNG đúng 100 %, chỉ tham khảo và học điều mình chưa biết: tư duy, cách dùng item, di chuyển. Phong cách giữ của mình:
   **di chuyển chủ động, tự do hơn họ; timing bom phải hơn họ** vì mình có thông số. Chủ yếu cho não chuyên nghiệp, phần di chuyển + item dùng chung với boss. Phần nào đưa sang boss thì Claude tự quyết (~13:10).
   Cách làm: cắt từng trận → **Codex phân tích 3 trận một lượt, 1 luồng** (người dùng ~17:05, thay 5 trận vì nhanh hết usage) → tổng hợp.
+  **Thảo luận slide 38 trận (người dùng 20/12/2026 ~07:00):** KHÔNG học chiêu gắn với một map, rút tư duy chung cho MỌI map. 7 nguyên tắc: nửa ô là nền (train kỹ); Đinh / Phi tiêu / Bóng điều khiển là một loại, chỉ bấm khi TÍNH RA trúng (coi địch chạy tiếp hướng cũ ~0,15 s rồi mới né); nối tự do nhiều tầng, kéo 2–3 quả, nối cả bom địch; dồn địch hết đường là thuật toán chung; đếm giờ khiên 2 bên (địch bật khiên thì giãn, canh nổ lúc khiên hết); địch rơi thú đứng yên và DÍNH NGAY → dame tiếp; Lò xo dùng tự do cả 3, Bẫy chuột rải trước khi hết thùng. Bỏ: nhảy tới bọc, chờ địch tự vào tia, kích chỉ để lùa, ĐK để dành, dí ngay khi địch vừa thoát. Tập: HLM36 đấu **xyztt** 1 đấu 1 phòng khoá, 2 con đấu BÌNH THƯỜNG (không làm chậm bên nào). Thêm ~08:10: bào đồ cứu bằng CẢ bom lẫn 3 món dame, đan xen cho địch không đoán được; giẫm Bẫy chuột như bị dame thường (còn Kim vẫn Kim được); thấy hộp Bóng điều khiển là người giỏi chạy ngay; rank không có khiên tự động, hết giờ là hoà; mặc định không nhặt thú; cứ dùng Bóng tàng hình; map rank có bụi / Đinh vĩnh viễn / tường khác; **làm TOOL phân tích địch** (pet gì, còn gì, bao nhiêu item, tốc); phép đo thiếu thì đo thêm khi đánh rank. Chi tiết: [thao_luan_slide_20261220.md](tai_lieu/thiet_ke/thao_luan_slide_20261220.md). **Chưa đưa vào code, chờ duyệt bản tư duy.**
+  **QUY TRÌNH LÀM NÃO PRO v2 (người dùng 20/12/2026 ~08:25):** 7 bước ở [ke_hoach_pro_v2.md](tai_lieu/thiet_ke/ke_hoach_pro_v2.md), làm TỪNG BƯỚC: đề bài → **agent Fable 5.2 high làm cả tư duy lẫn code** (thay "luôn opus high") → kiểm bằng trận ghi → 3 trận phòng khoá → **Codex review** → sửa, lặp tới khi ổn → báo số trước / sau → người dùng cho phép mới sang bước kế. **Mỗi lúc 1 việc, không chạy nhiều agent song song** (tốn token, usage không hồi kịp). **Tập và test não pro CHỈ trên 2 nick HLM36 và xyztt; 3 nick cày vàng không liên quan, không dùng bản ghi của chúng để kiểm** (người dùng ~09:10).
 - **"2 tab" = 2 agent, mỗi agent lo 1 não, làm song song; nhưng BÀN NÃO SĂN BOSS TRƯỚC** (người dùng 19/12/2026).
 - **Nick:** não săn boss = **BLUEE + xyztt** (phòng boss phải có 2 nick); não chuyên nghiệp = **HLM36**. Mật khẩu để ở
   `treo/tai_khoan.json`, không ghi vào .md.
@@ -190,7 +192,14 @@ Khác nhau ở cách gây dame:
   → **xyztt chỉ đứng cho đủ người, không quan trọng** (người dùng ~12:40): không mua đồ, không thêm kỹ năng cho nó; dồn công vào BLUEE.
   → Khiên Plus, Khiên tự động KHÔNG dùng được khi đánh boss (phòng Đại chiến cho 0 cái, kiểm 104 trận): BLUEE chỉ có 2 Khiên + 1 Khiên đội.
 - **20/12/2026, cày vàng 3 nick (MxD đánh, 2 nick phụ):** nick phụ bình thường chỉ né; **boss chưa chết thì nick phụ vào đánh chung: CÒN 1:00 HLM39 vào, CÒN 0:30 MaiNgx vào (chốt 03:24), không để thua hoặc hoà**, vào là bật Sâm + xả item (thay ý "chỉ 1 nick dame" cho đoạn cuối trận).
-  Boss gục: nick phụ bấm Sâm, hết trận không còn túi đỏ nào trên sân (có 1 túi đỏ giả cho thêm vàng), rồi nhặt vàng lẻ. Trận thường đứng ~5 giây mới thoát; 3 nick 3 màu đội KHÁC nhau ở phòng chờ (gặp boss thì game tự gộp chung đội, không phải làm gì); phòng chờ quá 3 giây thì khoá ô trống; không mua đồ cho 2 nick phụ.
+  → **ĐỔI 20/12 ~06:50: cày vàng thì CẢ 3 NICK ĐÁNH LUÔN TỪ ĐẦU TRẬN cho nhanh, không chỉ BLUEE** (thay mốc 1:00 / 0:30 và "chỉ 1 nick dame" khi cày 3 nick).
+  Boss gục: nick phụ bấm Sâm, hết trận không còn túi đỏ nào trên sân (có 1 túi đỏ giả cho thêm vàng), rồi nhặt vàng lẻ. ~~Trận thường đứng ~5 giây mới thoát~~ (**BỎ 20/12 ~06:55: không phải boss thì thoát ngay, tạo phòng mới liền, không chờ gì**); 3 nick 3 màu đội KHÁC nhau ở phòng chờ (gặp boss thì game tự gộp chung đội, không phải làm gì); phòng chờ quá 3 giây thì khoá ô trống; không mua đồ cho 2 nick phụ.
+- **20/12 ~09:40 (thay ý "cả 3 nick đánh"): MxD và HLM39 đánh chính song song, full item, dồn dame; MaiNgx chỉ né và nhặt.**
+- **20/12 ~09:45: HLM39 bật Sâm ở giây 15, nối tiếp Sâm của MxD** (2 nick cùng Sâm rồi cùng hết thì dame yếu).
+- **20/12 ~11:40: `hgxhq` (trong trận: MT) thay BLUEE đánh chính cùng HLM39; BLUEE nghỉ, để game mở, không tắt.**
+- **20/12 ~09:45: thêm nick xEmma đi chung, nhiệm vụ như MaiNgx: né, boss gục mới bấm Sâm rồi nhặt.**
+- **20/12 ~09:20: MaiNgx giữ Sâm lại, boss gục bắt đầu nhặt vàng mới bấm Sâm** (vẫn đánh từ đầu trận). MxD và HLM39 vẫn Sâm ngay đầu trận.
+- **20/12 ~06:57, TẠM THỜI: cày vàng gặp Dark Hero thì bỏ qua (thoát ngay), chỉ đánh Super Fighter.** Không bỏ hẳn: công tắc `san_boss/BO_DARK_HERO` (xoá file là đánh lại).
 - **VÀNG CÓ LÀ NHẶT HẾT** (người dùng 19/12/2026): Super Fighter đánh xong là hết trận; **Dark Hero xong còn vào map vàng, phải nhặt sạch cả map**.
   (Đo: mỗi ngày 5 lượt có thưởng; hết lượt thì game báo không nhận thưởng, 0 vàng → đang cho thoát ngay.)
 - **Tìm trận phải THẬT NHANH, KHÔNG DELAY; sửa xong phần này rồi mới train** (người dùng 19/12/2026).

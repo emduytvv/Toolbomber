@@ -1,0 +1,19 @@
+Bạn là PHIÊN CODEX SỬA (khác phiên Codex soi) cho dự án bot game "Sặc Nước Online". Việc NHỎ, làm nhanh: sửa phép đo "ô nhập mật khẩu đã có chữ" trong tool dựng phòng khoá. Trả lời tiếng Việt có dấu, ngắn.
+
+BỐI CẢNH
+- File: ~/BomberTool/Bot_auto/nao_pro/phong_khoa.py. Hàm `khoa()` tạo phòng Đấu trường có mật khẩu: tích ô "Đặt mật khẩu" (O_TICH), bấm ô nhập (O_NHAP = (615, 456)), gõ 4 số, rồi đo `khac(b0, b1, O_NHAP)`; nhỏ hơn NGUONG_SO = 3,0 thì HUỶ bảng (an toàn).
+- Thử thật lúc 15:29 ngày 20/12/2026: dấu tích đo đúng (mực 0,077 → 0,306). 4 số ĐÃ gõ được (ô hiện "****"), nhưng log ghi "ô nhập mật khẩu đổi 0.1 (cần >= 3.0)" nên tool huỷ oan.
+- Nguyên nhân thấy trên ảnh: hàm `khac` so vùng x 555–675 quanh (615, 456), còn dấu * hiện ở MÉP TRÁI của ô nhập (ô nhập trải khoảng x 497–735, y 445–467; 4 dấu * nằm khoảng x 503–527; sau đó có con trỏ nháy "|").
+- Ảnh lúc huỷ (đã gõ 4 số, cỡ 800×632): /tmp/sacnuoc_cap_tao_phong_huy_68199_152916.png. Không có ảnh "trước khi gõ"; phần bên phải của chính ô nhập trong ảnh này là nền ô trống, dùng làm mốc.
+
+VIỆC
+1. Sửa phép đo để nhận đúng "ô nhập đã có ký tự": đo ở vùng mép trái của ô nhập (nơi dấu * hiện), không bị con trỏ nháy làm báo sai (con trỏ nháy 1 mình KHÔNG được tính là có chữ), và phân biệt được 0 ký tự với ≥ 4 ký tự. Gợi ý: đếm điểm tối / khác nền trong vùng x ~499–560, y ~447–466, so với đúng vùng đó ở ảnh trước khi gõ; yêu cầu số điểm tăng tương ứng ít nhất ~3 dấu *. Chọn ngưỡng từ ảnh thật ở trên, ghi rõ số đo vào chú thích + in ra log như đang làm.
+2. Giữ nguyên tính an toàn: không chắc thì vẫn HUỶ; không nới các kiểm khác (dấu tích, kiểm lại dấu tích trước XÁC NHẬN, tạo xong không khoá thì rời).
+3. Thêm một phép thử không cần game (file mới trong ~/BomberTool/Bot_auto/nao_pro/, ví dụ kiem_o_mat_khau.py): dùng ảnh thật ở trên làm "sau khi gõ", tự dựng ảnh "trước khi gõ" bằng cách tô vùng dấu * bằng màu nền của ô, thêm các ca: ô trống + chỉ có con trỏ nháy (phải ra CHƯA có chữ), 1 dấu *, 4 dấu *. Chép ảnh thật vào ~/BomberTool/Bot_auto/nao_pro/mau/ (tạo nếu chưa có) để phép thử không phụ thuộc /tmp.
+
+RÀNG BUỘC
+- CHỈ sửa ~/BomberTool/Bot_auto/nao_pro/phong_khoa.py (đúng phần đo ô nhập: hằng số, hàm đo, 2–3 dòng gọi) và thêm file thử + ảnh mẫu. Không sửa file nào khác, không commit, không tạo .bak.
+- KHÔNG chạy vào game: không chạy vong_pro.py, danh_lo.py, phong_lo.py, không gửi phím / chuột, không đọc bộ nhớ game. Python: ~/SacNuocAutoClick/.venv/bin/python (có opencv, numpy).
+- Không đụng ~/BomberTool/Bot_auto/san_boss/ và các nick đang cày vàng.
+
+BÁO LẠI (in ra cuối, ngắn): đã đổi gì (dòng nào), số đo trên ảnh thật (trước / sau / ngưỡng), kết quả các ca thử, điều chưa chắc.

@@ -131,3 +131,119 @@ Chỉ trận thật mới trả lời được: hiệu quả Phi tiêu kiểu m�
 - **2 trận thật (06:04 và 06:07, phòng khoá, 4 máy Cực khó, bản ghi `20261220_060434`, `20261220_060749`):** dính 0, hết đường 0. Trận 1 HẾT 180 s, chết 3 / 4 máy (Ghost còn): không thắng. Trận 2 thắng giây 157,3, chết 4 / 4. Đinh lướt 3 / 3 nổ đúng, hao 0. Phi tiêu 6 cú, 0 máy dính trong 1,2 s.
 - **LÙI so với lô 4 (2 trận `232433`, `232748`, cùng thước đo):** gốc múa được nối 36 / 145 (25 %) so với 54 / 129 (42 %); quả cuối hiện lúc gốc còn ≤ 0,35 s: 24 % so với 62 %, trung vị 0,40–0,42 s so với 0,32 s; quả nối 48 so với 72 (quả phủ máy mới 22 so với 20).
   Nghi nhiều nhất (CHƯA chứng minh): phép thử "máy thả bom khoá lưng" quá tay: 93 / 233 vòng bị bỏ vì `rut` / `may_khoa_lung`, thêm 23 vòng dừng vì `cua_khong_cho_qua_ke`. Bàn cảnh KHÔNG báo trước mức lùi này (36 % → 34 %), nên đừng lấy riêng nó làm bằng chứng gốc vẫn được nối.
+
+## 10. Sửa theo review Codex lô 5 (20/12/2026 06:40–; người dùng duyệt ~06:40; KHÔNG chiêu video nào)
+Thước offline: **bàn cảnh lô 4 + lô 5** (`nao_pro/do/canh.py 232433 060434` + `232748 060749`, bước 3 s, cảnh 5 s, tắt đồ cứu, máy theo bản ghi) = 187 cảnh. Mới thêm số: `sat` (quả nối cuối thật của cụm hiện lúc gốc còn ≤ 0,35 s), `goc_som` (gốc múa tuổi < 2,7 s), `cum` (mỗi cụm có gốc múa tính 1 lần), lý do bỏ vòng. Bàn cao hơn trận thật ~10 điểm gốc nối (bản lô 4 `9bab793c`: bàn 52 %, thật 42 %; `be1344bc`: bàn 31 %, thật 25 %).
+- **1. Lịch quả hai (`vong_noi._lich_hai`, `cua_pro.duyet_tai(truoc=...)`):** hỏi cửa cả 2 giờ TRƯỚC khi bấm quả đầu; không qua thì dời sớm 10 / 20 / 30 ms (cách 2 lệnh ≥ 0,12 s, quả đầu vẫn tới kịp); vẫn không qua thì bỏ dãy (vòng 1 quả khác được chọn). Biên 0,04 s giữ nguyên. Mỗi nhịp chỉ hỏi cửa 1 lần (làm 1 lượt cả 8 lần thì p99 nhịp 18–21 ms). 23 ca `cua_khong_cho_qua_ke` lô 5 trên bàn: đủ dãy 2 → 9, dãy đứt 14 → 4, quả cuối ≤ 0,35 s 3/17 → 8/13, phủ mới 7 → 13, dính 0. Ngưỡng chờ 75 ms (`du_sat`) KHÔNG đổi: 5 cú dư 62–70 ms là tới ô đã muộn, không phải chờ thiếu.
+- **2. Rút (`nao_pro._rut_chac`, `_khoa_that`):** đổi đường mà KHÔNG huỷ vòng, chỉ huỷ khi máy ≤ 150 px, gốc còn ≥ 0,75 s và máy tới trong 0,2 s ô trên đường cũ / ô vòng / lối ra, hoặc ô trong vùng sắp nổ mà tia quét chỗ trú (`thong_so_pro.json["rut"]`). Log `pro_rut_chac` thêm đường cũ, `huy` (mã máy), gốc, máy gần. Vòng chưa thả quả nào mà quá giờ bấm thì bỏ (`lo_gio`, trước chỉ bỏ khi đã thả quả 1). Giữ hướng rút nhịp trước nếu không kém hơn (kiem_pro thấy rút đổi trái / phải liên tục). 93 lượt rút lô 5 trên bàn (cộng lỗi 1): rút 104 → 44, đủ dãy 18 → 19, hết đường 1 → 0. Ca A / B kiem_canh: dính 0 / 0 (B hết đường 10 / 25 lượt, bản cũ 5: báo động 1 nhịp lúc #216 hiện, không dính).
+- **3. Gốc bị kéo nổ sớm (`_diem_goc`):** thử chấm cả gốc nổ cùng cụm có sẵn (đủ ≥ 1 s, máy xa ≥ 240 px). Bàn lô 4+5: gốc nối 57 % có so với 58 % không, phủ mới 88 / 89, và bản đầu (máy ≥ 160 px) gây 1 cảnh dính mới (130312 giây 122,26: thả vào cụm sắp nổ, máy thả ngay sau). **ĐÃ GỠ**, giữ như cũ.
+- **4. Cuối trận:** gốc không kịp nổ trước giây 180 chấm 0 (cả vòng nối của gốc đó); còn 1 máy và < 30 s thì điểm nhặt × 0,4 và trừ 3 / giây đi (`ep_cuoi`). Bàn 060434 từ 162,69: thả sau giây 177: 2 → 0, cú phủ mới đầu tiên 176,45 → 171,69.
+- **5. Phi tiêu (`mon/vong.giay_du_than`, `p_kip_ra_than`, thêm ở cuối file):** tia tới TỪNG ô theo khoảng cách tới quả bị ném, thân ra khỏi ô khi đi qua tâm 15 px (ngang), 6 px (xuống), 29 px (lên), xét mọi nhánh rẽ, tổng nhiều máy kẹp ≤ 1. 8 cú lô 5 + lô 4 giờ đều 0,20–0,48 (< 0,6 = không ném); cả 65 cú cũ: ≥ 0,6 còn 19 cú (37 % có máy nhốt) so với 46 cú (28 %). Log `pro_mon` nem thêm `muc` (`nhot`), `may_vung`, `p_may`. Không tắt Phi tiêu.
+- **Nguyên nhân CHÍNH nối lùi không nằm trong 5 lỗi:** ngưỡng `vong.loi_min` 0,08 (vòng phải có "lợi ích" mới làm, từ bản 71ec01ad) bỏ 130 vòng / 187 cảnh vì `khong_muc_tieu` (bản lô 4: 44 / 187), cộng giá dãy 2 quả nhân 0,5. Đặt `loi_min` 0 (vòng vẫn xếp theo lợi ích, chỉ bỏ khi lợi ích âm) và `du_day` 1,0 (lỗi 1 đã làm dãy 2 không đứt nửa chừng).
+- **Điều kiện đạt cố định cho lô trận thật:** `nao_pro/dat_lo.py TRAN ...` (ngưỡng `thong_so_pro.json["dat"]`: gốc nối ≥ 41,5 %, quả cuối ≤ 0,35 s ≥ 60 %, dính 0). Lô 4 đạt 54/129 + 62 %; lô 5 SAI 36/145 + 24 %.
+- **Sau khi gộp đủ, kiem_pro thấy 2 lỗi mới, đã sửa:** vòng chưa thả quả nào được giữ quá giờ bấm (chặn múa); rút đổi hướng trái / phải liên tục. Rồi đo lại toàn bộ.
+- **Bản `96fdad45` (chưa commit, chưa đánh thật), bàn lô 4+5, 187 cảnh:**
+
+  | | `9bab793c` (lô 4) | `be1344bc` (lô 5) | `96fdad45` |
+  |---|---|---|---|
+  | dính / hết đường | 3 / 10 | 1 / 2 | 1 / 1 |
+  | gốc múa được nối | 122/233 = 52 % | 71/226 = 31 % | 115/206 = 56 % |
+  | quả cuối ≤ 0,35 s | 118/178 = 66 % | 36/111 = 32 % | 141/193 = 73 % |
+  | quả nối / phủ máy mới | 270 / 79 | 140 / 57 | 318 / 82 |
+
+  Cảnh dính của `96fdad45` (060749 giây 156,3, đang lao tới chạm Ghost) là do bàn: thân lệch 11 px, ấn xuống vào ô có bom thì game TRƯỢT sang làn bên, bàn không mô phỏng trượt nên đứng kẹt tới lúc bom nổ.
+  Diễn tập tất định hạt 1000–1159: 160 lượt, dính 0, hết đường 2 (1063, 1091: mỗi lần 1 nhịp, không dính). kiem_canh A / B dính 0 / 0. kiem_pro: tay 44 đạt; 4 bản ghi SAI_THAT 0; não né y hệt (12.000 nhịp, khác 0). Bộ kiểm `mon/`: 8 / 8 đúng. Nhịp p99 8,45 ms, `be1344bc` đo cùng lúc 8,05 ms.
+
+## 11. Bản `96fdad45`: đạt offline, CHƯA đánh thật. Lệnh để đánh lô 6 (3 trận) và chấm
+Đã sửa (chi tiết số ở mục 10):
+1. Lịch quả hai: `vong_noi._lich_hai` + `cua_pro.duyet_tai(truoc=...)`: hỏi cửa cả 2 giờ trước quả đầu, dời sớm 10–30 ms, mỗi nhịp 1 lần hỏi.
+2. Rút: `nao_pro._rut_chac` / `_khoa_that`: đổi đường không huỷ vòng trừ khi máy khoá thật (`thong_so_pro.json["rut"]`); giữ hướng rút; vòng quá giờ bấm thì bỏ (`vong_noi._ke_hoach`, `lo_gio`).
+3. Gốc nổ cùng cụm có sẵn (`_diem_goc`): thử rồi GỠ (không ăn thêm, 1 cảnh dính mới).
+4. Cuối trận: `_diem_goc` + `_ke_hoach` bỏ gốc / vòng không kịp nổ trước giây 180; `_ep_cuoi` hạ điểm nhặt khi còn 1 máy và < 30 s.
+5. Phi tiêu: `mon/vong.giay_du_than`, `p_kip_ra_than` (cuối file); `mon_danh._nem` dùng nó, kẹp ≤ 1, log `muc`, `may_vung`, `p_may`.
+Thêm: `vong.loi_min` 0,08 → 0, `vong.du_day` 0,5 → 1,0 (nguyên nhân chính nối lùi). Offline: bàn lô 4+5 187 cảnh, diễn tập 160 lượt (mục 10).
+
+**(a) Kiểm game HLM36** (chạy từ `Bot_auto/`, python = `~/SacNuocAutoClick/.venv/bin/python`):
+- `for p in $(pgrep -f SacNuocOnline.app/Contents/MacOS); do ps eww -o command= -p $p | tr ' ' '\n' | grep AUTOCLICK_FILE | sed "s/^/$p /"; done`: HLM36 là bản có `command3.txt` (20/12 là PID 59892). 3 bản `command.txt`, `command2.txt`, `command4.txt` là 3 nick cày vàng: KHÔNG đụng.
+- Không còn thì mở lại bằng bản đang trống, vd: `cd san_boss && python mo_nick.py 3 HLM36` (in PID cuối; mã 0 = đã vào sảnh).
+- Nhân vật Siêu Thiên Sứ, 8 ô: 1 Lò xo, 2 Khiên đội, 3 Khiên, 4 Keo, 5 Bóng điều khiển, 6 Đinh, 7 Phi tiêu, 8 Sâm. Xem không kéo: `cd san_boss && ANH_BOSS=/tmp/anh36 python xep_boss.py PID doi 1 2 thu` rồi mở ảnh `/tmp/anh36/doi_truoc.png`. Log trận đầu in `ô đồ 1-8 [...]` để đối chiếu.
+- Phòng KHOÁ: `vong_pro.py` tự tạo phòng Đấu trường có mật khẩu, kiểm `locked = true` trong bộ nhớ, không khoá được thì không đánh; log có dòng `phòng khoá, 4 máy, không có người lạ`.
+
+**(b) Đánh 3 trận** (đừng chạy việc nặng nào lúc đang đánh; game để mở sau khi xong):
+`python3 do_dac/chay_roi.py do_dac/ban_ghi/lo6_pro.log ~/SacNuocAutoClick/.venv/bin/python -u nao_pro/vong_pro.py --choi PID --so 3`
+Bản ghi: `do_dac/ban_ghi/<ngày>_<giờ>_pro.jsonl.gz`, tên trận = `<giờ>` (6 số); log in `bản code a54fd192` (= não `96fdad45`; dấu bản tính cả `nao_pro/dat_lo.py` mới thêm).
+
+**(c) Chấm lô** (chỉ đọc bản ghi): `python nao_pro/dat_lo.py GIO1 GIO2 GIO3`. In từng trận: thắng (giây), máy chết, dính, hết đường, Phi tiêu ăn / ném, số lần rút (bỏ vòng) + số rút huỷ vòng vì máy khoá; rồi cả lô: quả cuối phủ máy mới, gốc múa được nối, quả cuối ≤ 0,35 s + trung vị, dính. Mã thoát 1 nếu không đạt. Chi tiết thêm: `python nao_pro/mo_tran.py FILE` (đòn, nguồn dính), `python nao_pro/dem_sat.py FILE...`, `python nao_pro/dem_phu.py FILE...`, `cd nao_pro/do && python loai_goc.py GIO...` (gốc bỏ trống vì sao; cần `gon.py` trước, `dat_lo.py` tự chạy).
+Lô 5 cho ra đúng số đã báo: 060434 không thắng, 3 máy chết; 060749 thắng giây 157,3; dính 0, hết đường 0, Phi tiêu 0/6, rút 94, phủ mới 22/41, gốc nối 36/145, quả cuối ≤ 0,35 s 24 % (trung vị 0,40 s).
+
+**Điều kiện đạt lô 6:**
+- dính 0;
+- gốc múa được nối ≥ 41,5 % (lô 4 54/129);
+- quả cuối ≤ 0,35 s ≥ 60 % (lô 4 62 %);
+- quả cuối phủ máy mới không dưới 22/41 về tỉ lệ (54 %; lô 4 19/58);
+- hết đường ≤ 2 cả lô;
+- Phi tiêu: ném ít hơn lô 5 hoặc có ăn.
+
+Không đạt thì đừng đánh tiếp, gửi Codex soi.
+
+## 12. Sửa theo review Codex lô 6 = bước 0, vòng sửa 1/3 (20/12/2026 ~10:00–14:00; CHƯA đánh thật; chỉ sửa lỗi, không chiêu / tư duy mới)
+Đề bài + bảng "số phải đạt": [../thiet_ke/de_bai_buoc0_vong1.md](../thiet_ke/de_bai_buoc0_vong1.md). Review: [../phan_tich/20261220_pro_lo6.md](../phan_tich/20261220_pro_lo6.md). Không sửa `nao/`, `mon/` (mọi thứ nằm ở `nao_pro/`). Dấu bản code lúc bàn giao: `f7212b51` (dấu tính cả `mon/so_dich*` đang được soi ở việc khác: các file đó đổi thì dấu đổi theo).
+
+**Đã sửa (file : hàm)**
+1. **Thông số về mốc cũ** `thong_so_pro.json`: `vong.loi_min` 0,08, `vong.du_day` 0,5. **Thiếu suất cho dãy 2 quả** (`vong_noi._ke_hoach`, `_dat_vong`: lý do `thieu_suat`): vòng là dãy 2 mà suất còn ít hơn số quả thì BỎ dãy ngay (không bấm quả đầu bằng điểm cả dãy), lượt sau bộ tìm vòng (đã biết suất) chấm lại vòng 1 quả.
+2. **Lịch dãy 2 quả: đã duyệt = được dùng** (`vong_noi._lich_hai`, `_nhan_vong`, `_lich_da_duyet`, `_dau_ban`): bỏ phép trừ lần hai; dời sớm thì dời CẢ dãy (giữ khoảng cách 2 lệnh); lịch đã duyệt nhớ kèm "dấu bàn" (bóng đang nằm + lệnh chờ hiện + lưới), bàn đổi thì duyệt lại cả hai giờ.
+3. **Bảo vệ khi dữ liệu cũ / mạng trễ** (ngưỡng `thong_so_pro.json["cu"]`; mạng sạch thì không đổi gì):
+   - `nao_pro.TinPro._mang`: 3 dấu hiệu = trễ khứ hồi game tự đo (`s["tre_mang"]` ≥ 0,15 s), gói server cuối cũ ≥ 0,25 s, hình và vị trí báo về lệch ≥ 80 px → `cu` (giữ 0,8 s), `tre_cu` (giây phải ra khỏi tia sớm hơn), `ngung_noi` (cu, hoặc dấu hiệu nhẹ 0,1 s / 0,1 s / 50 px trong 0,5 s). Sự kiện mới trong bản ghi: `pro_mang`, `pro_bong_tre`; `pro_don` có thêm `cu` lúc mạng trễ.
+   - `cua_pro._doi_chieu` + `BanPro.du_bao_goc`: lệnh Space chưa hiện bóng được GIỮ (tối đa 4 s) khi từ lúc bấm có dấu hiệu trễ, hoặc ô còn Đinh; bóng hiện đúng ô sau lệnh mà trễ > 0,15 s thì lịch nổ tính theo GIỜ BẤM (`gio_bam`), không theo lúc thấy. Mạng sạch: vẫn quên sau 0,25 s như cũ.
+   - `cua_pro._san` (+ `moi_nhip`): lúc cũ, đầu mọi đợt nguy dời sớm `tre_cu` giây (máy chủ chấm ở chỗ nó còn thấy mình), khiên cũng coi hết sớm chừng ấy. Dời vậy mà hết sạch đường thì nhịp đó tính theo giờ thấy được để chạy ra (`tre_bo`), không thả gì.
+   - Lúc `ngung_noi`: không nối theo vòng (bỏ vòng đang dở, lý do `du_lieu_cu`), không đòn lẻ, không mở món (Bóng điều khiển, Phi tiêu, Đinh khiên, Đinh lướt; Đinh lướt chưa đặt Đinh thì bỏ). Lúc `cu`: thêm không thả gốc múa (farm vẫn làm), không băng qua vùng sắp nổ, không nhặt món trong vùng sắp nổ, đang đứng trong vùng sẽ nổ thì chỉ chọn ô sạch tới sớm nhất (`_chon`).
+4. **`nao_pro/dat_lo.py` viết lại:** dính = bị nhốt + mất khiên tự động, đếm từ bộ nhớ trong bản ghi (khiên lên mà không khiên tay nào trong túi bị trừ = tự động; đối chiếu số Khiên tự động bị trừ; khiên bật rồi 0,5 s sau vẫn nhốt = một vụ); đủ 6 điều kiện mục 11 (thêm hết đường ≤ 2, quả cuối phủ máy mới ≥ 54 %, Phi tiêu); ít hơn 10 mẫu ghép được thì in THIẾU MẪU (mã thoát 2); in MẠNG của từng trận (trễ khứ hồi p50 / p95, lệch vị trí p95, im gói dài nhất, số lần máy chủ sửa vị trí, % giờ bị coi là dữ liệu cũ → SẠCH / KHÔNG SẠCH); trận trễ thì cửa ghép lệnh với bóng nới thành trễ p95 + 0,35 s. `dem_sat.py`, `dem_phu.py`, `do/loai_goc.py` nhận cửa ghép (`CUA_GHEP`).
+5. **Xác nhận món riêng** (`nao_pro.quyet`, `_xn_thoat`, `_xn_nhay`, `_xong_nhay`): hiệu ứng Pet lấy từ `s["hieu_ung"]` (trước truyền nhầm "bảng V đang mở"); Kim = túi Kim thật sự bị trừ (đợi tới 0,6 s), lớp chung đoán "pet" mà túi bị trừ thì sửa thành kim, trả lượt pet; Lò xo = túi Lò xo bị trừ (lúc mạng trễ giữ hướng chờ thêm `tre_cu`, túi trừ thì không tính hụt); Đinh = Space trên Đinh được giữ tới khi Đinh mất khỏi bộ nhớ. **Huỷ vòng khi máy khoá** (`_khoa_that`): giữ log; thêm nhánh rẽ / ô giữa (máy tới được ô trên đường hay ô quét chỗ trú trong 0,2 s qua đường bất kỳ) thì huỷ như cách cũ, log `huy = re:<mã máy>` (công tắc `rut.re`). Farm: cửa gốc cho mà cửa bổ sung từ chối thì ghi `pro_cua_trai_y` và không thả.
+6. **Phép kiểm offline mới** `nao_pro/do/tre.py` (+ tham số mới của `do/canh.py`, mặc định tắt nên bàn 187 cảnh chạy như trước): `ca` (các ca dính của 091251, bóng nổ đúng lúc bản ghi mất ID, lệnh Space thật nạp vào cửa, có mô hình trễ), `tran` (CẢ TRẬN từ giây 0 có pha farm, máy thả bom theo bản ghi, chèn hồ sơ trễ + bật vị trí của 091251 lặp lại), `mo` (phát lại mở: đúng mẫu + hướng game nhận + lệnh thật), `khoa` (6 ca khoá thật của lô 5). `kiem_pro.py --cu`: 19 ca dựng tay cho mọi điểm trên (đã gộp vào `--ban-tay`).
+   Mô hình trễ = mô hình XẤU NHẤT: máy chủ chấm trúng ở chỗ nó còn thấy mình (hình của `rtt` giây trước), bóng mình hiện muộn `rtt`, thế giới chỉ mới lại khi có gói. Với bản cũ nó dựng lại đúng chỗ + đúng giây 2 lần dính thật (5,96 ở (2,6); 44,38 ở (0,4)). Chưa giải thích được: giây 51,6 vị trí báo về đứng trong tia 0,1 s mà không dính; 3 lần nhốt thật đều là hình "bật về" chỗ máy chủ thấy rồi mới nhốt.
+
+**Số (bảng "số phải đạt"; bàn chạy với `PYTHONHASHSEED=0`)**
+| Việc | Số thật | |
+|---|---|---|
+| `dat_lo.py 091251` | dính 5 (nhốt 44,38 / 49,31 / 51,95 + khiên tự động 6,05 / 9,27), hết đường 3, THIẾU MẪU cả nối (1/3) / sát (0/1) / phủ (0/1), trễ 488 / 761 ms, lệch p95 153 px | đạt |
+| `dat_lo.py 060434 060749` | dính 0, hết đường 0, 36/145, 10/41 = 24 %, 22/41 | đạt |
+| Ca 21,33 (#40), phát lại mở | bản 89570e1 bấm đúng giây 21,33 (K 2, lợi 0,08); bản mới bỏ vòng `thieu_suat` lúc 21,28, không bấm (kể cả khi để lại 0 / 1,0 và tắt phần dữ liệu cũ) | đạt |
+| Ca 5,96 (#4) | bản 89570e1 dính 4/4 đúng (2,6) giây 5,95–5,96 (có mô hình trễ 3/4); bản mới 0/4 và 0/4 | đạt |
+| Ca 44,38 | bản 89570e1 và be1344bc dính 4/4 đúng (0,4) giây 44,36–44,41; bản mới 0/4 | đạt |
+| Ca 51,95 | bản cũ dính 7/7; bản mới 5/7: thoát khi bắt đầu từ 50,3 và 50,6; từ 50,75 trở đi KHÔNG tránh được trong mô hình (lúc đó đang đứng trong cột nổ của #113 / #114, theo đồng hồ đã dời chỉ còn ~0,13 s, lối ra gần nhất mất 0,16–0,47 s; bản ghi thật lúc ấy còn đang bất tử) | không đạt trọn |
+| 187 cảnh lô 4 + 5 (0,08 / 0,5) | dính 0, hết đường 0 (be1344bc 1 / 2); gốc múa nối 73/225 = **32,4 %** (cần ≥ 41,5); quả cuối ≤ 0,35 s 60/97 = 61,9 %; quả cuối phủ máy mới 62/105 = 59,0 % | gốc nối KHÔNG đạt, còn lại đạt |
+| Diễn tập 160 lượt (hạt 1000–1159) | dính 0, hết đường 0, văng 0 (bản 96fdad45 cùng hạt: hết đường 2) | đạt |
+| 2 trận lô 5 từ giây 0, chèn trễ | 060434: dính 0 (không trễ 0), 060749: 0 (0); nối / đòn lúc dữ liệu cũ 0 / 0. Cùng bàn, bản 89570e1 có trễ: dính 38 và 38 | đạt |
+| Thời gian tính p99 | 060434: mới 8,91 / 9,27 / 10,19 / 9,33 ms, cũ 9,21 / 9,22; 060749: mới 7,94 / 7,81 / 7,74 / 7,91, cũ 7,69 / 7,67 → trung vị +1 % và +2 % (1 lần đo +10,6 % lúc tải máy 13) | đạt |
+
+2 × 2 thông số trên cùng 187 cảnh (đều dính 0): 0,08 / 0,5 → nối 32,4 %, sát 61,9 %, phủ cuối 59,0 %, 147 quả nối · 0,08 / 1,0 → 35,0 / 54,4 / 47,4 %, 161 quả · 0 / 0,5 → 51,5 / 73,9 / 27,8 %, 276 quả, hết đường 1 · 0 / 1,0 → 55,9 / 77,0 / 27,7 %, 310 quả. **Không tổ hợp nào đạt cùng lúc gốc nối ≥ 41,5 % và phủ cuối ≥ 54 %**: ngưỡng lợi ích đổi số lượng nối lấy chất lượng. Tắt nhánh rẽ (`rut.re` false): nối 34,1 %, vòng huỷ vì máy khoá 92 thay vì 127, dính 0.
+Khác: `kiem_pro --ban-tay` đạt hết (63 dòng, kiem_canh A / B dính 0 / 0, Đinh lướt 1.080 ca hao 0); `--giong` 232748 khác 0; `--ban-ghi` SAI_THAT 0 / 0 / 1 / 0 (ca 060434 giây 45,73 là bom Đinh lướt của trận ghi, bản 89570e1 cũng báo đúng ca đó); 6 ca khoá lô 5 × 10 lượt: dính 0, hết đường 0; `dat_lo` đếm dính khớp 9 trận cũ (4 trận chỉ mất 1 khiên tự động: 132145, 132359, 144738, 150751 → 1 = cờ khiên = túi trừ = bot khai; 5 trận 0), lô 4 ra đúng ca "đủ nối, trượt phủ" (54/129, 37/59, phủ 19/59 SAI); phát lại mở 091251: 2 lần thoát giờ ghi `kim` (`kim_tru` 1), giây 30–54 không mở Đinh lướt, không nối.
+
+Kết quả thô của mọi lần chạy: `do_dac/ban_ghi/kq_buoc0_vong1/` (`tong.py F0 L8D1 L0D5 L0D1 RE0` cộng lại bàn 187 cảnh). Chạy lại (từ `nao_pro/do/`, từng cái một qua `do_dac/nang.sh`, `PYTHONHASHSEED=0`): `canh.py 232433 060434 --buoc 3 --dai 5` + `canh.py 232748 060749 --buoc 3 --dai 5` (thêm `DOI='{"vong.loi_min": 0.0, "vong.du_day": 1.0}'` để đổi thông số, `NAO_CU=<bản đóng băng>` để chạy bản cũ); `tre.py ca`; `tre.py tran 060434` / `--khong-tre`; `tre.py mo 091251 --tu 20 --den 22.5`; `tre.py khoa`; `dien_tap_dinh.py 1000 1160` (~100 phút); `../kiem_pro.py --ban-tay`.
+
+**Biết trước khi đánh**
+- Mạng sạch thì bản này = bản 89570e1 + (1) (2) + huỷ vòng rộng hơn: nối sẽ ÍT như lô 5 (bàn 32 %), dễ trượt điều kiện gốc nối ≥ 41,5 %. Đó là hệ quả của mốc 0,08 / 0,5 được giao, không phải lỗi mới.
+- Mạng hơi giật (dấu hiệu nhẹ) là ngừng nối 0,5 s: trận kiểu 232433 (12 % giờ bị coi là cũ) sẽ nối ít hơn nữa.
+- Chưa làm (P2 của review): Phi tiêu chọn chỗ và bấm dùng chung một phép tính; ép cuối trận tính riêng phần đi vòng; gốc nổ lây. Chưa làm "bật khiên trước khi máy chủ kéo mình vào tia".
+- Bàn `tre.py tran`: thùng / món / chỉ số của mình theo bản ghi (bom mình không phá thùng), máy không phản ứng, tắt đồ nên không thử được Đinh lướt (ca đó kiểm ở `kiem_pro --cu`).
+- Thư mục scratch chung có file trùng tên module (`ghi.py` cũ): chạy script từ đó với bản đóng băng thì nó bị nạp nhầm. Script đo để thư mục riêng, chạy `python -I`.
+
+**Lệnh đánh lô 7 (3 trận) và chấm** (từ `Bot_auto/`; kiểm game + ô đồ như mục 11 a)
+- Đánh: `python3 do_dac/chay_roi.py do_dac/ban_ghi/lo7_pro.log ~/SacNuocAutoClick/.venv/bin/python -u nao_pro/vong_pro.py --choi PID --so 3`. Log in `bản code <dấu>` và sau MỖI trận một dòng `MẠNG SẠCH / KHÔNG SẠCH: trễ khứ hồi p50 / p95 ..., não coi là dữ liệu cũ x %`. Trận đầu KHÔNG SẠCH thì dừng (SIGTERM), đợi mạng ổn rồi đánh lại.
+- Chấm: `~/SacNuocAutoClick/.venv/bin/python nao_pro/dat_lo.py GIO1 GIO2 GIO3` (mã thoát 0 đạt, 1 có số sai, 2 thiếu mẫu). Trận nào in `MẠNG KHÔNG SẠCH` (trễ p95 ≥ 100 ms, hoặc lệch p95 ≥ 50 px, hoặc ≥ 5 % giờ bị coi là cũ) thì không tính để xếp hạng bản code. Soi thêm: `grep -c '"sk":"pro_mang"' FILE`, `python nao_pro/mo_tran.py FILE`.
+
+## 13. Lệnh đánh lô + chấm MỚI (20/12/2026 ~15:00; THAY lệnh đánh / chấm ở mục 11 b–c và cuối mục 12)
+Hạ tầng làm theo báo cáo soát quy trình (không đổi não). Chi tiết 1 trang: [../../cham/README.md](../../cham/README.md). Mẫu đề bài agent: [../thiet_ke/mau_de_bai.md](../thiet_ke/mau_de_bai.md).
+Từ `Bot_auto/`, `PY` = `~/SacNuocAutoClick/.venv/bin/python`:
+1. Kiểm máy: `PY nao_pro/truoc_tran.py` (chỉ đọc; tự tìm PID HLM36 qua `command3.txt`; mã 1 = báo người dùng tắt bớt).
+2. Đánh 6 trận xen kẽ: `python3 do_dac/chay_roi.py do_dac/ban_ghi/lo8.log PY -u nao_pro/danh_lo.py --cu <commit cũ> --moi cay --ten lo8` (tự kiểm máy, khoá "đang đánh",
+   dựng phòng khoá an toàn, cũ / mới xen kẽ, dừng khi trận đầu không sạch, bù tối đa 2; dừng êm bằng SIGTERM).
+3. Chấm: `PY cham/bang_diem.py --lo do_dac/ban_ghi/lo_lo8.json` (nhiều thông số + món, cũ / mới cạnh nhau, kết luận theo `cham/quy_tac.json`). `dat_lo.py` giữ để so.
+4. Lọc offline (~15 phút, không phải số phải đạt): `python3 do_dac/chay_roi.py do_dac/ban_ghi/kiem_nhanh_<giờ>.log bash cham/kiem_nhanh.sh do_dac/ban_ghi/kiem_nhanh/<giờ> 4`.
+**Vòng 2a (20/12 ~15:30, sau soi Codex [../phan_tich/20261220_soi_ha_tang.md](../phan_tich/20261220_soi_ha_tang.md)):** mọi đường đánh (`danh_lo`, `vong_pro --choi`, `phong_lo`) dùng CHUNG
+`nao_pro/dieu_phong.py` (cổng kiểm nick / kênh / màn / cờ nhường ngay trước từng cú bấm / phím; dựng 1 lần, chỉ chơi trong đúng phòng đã xác minh; dọn có xác nhận) + `nao_pro/choi_lo.py`
+(con chơi bản não bất kỳ, không bao giờ dựng phòng) + khoá flock. `vong_pro.py` bỏ `--ten / --kenh / --o-lai / --ke-ban`; `--giu-phong / --cua-so / --dung-khi-bam` không còn tác dụng.
+Mã và lệnh thử từng chốt: [../../cham/README.md](../../cham/README.md) mục 2. Đoạn dưới là bản trước vòng 2a.
+An toàn mới trong `vong_pro.py` (cũng dùng khi gọi thẳng): đọc bộ nhớ đúng nick + đúng kênh (`free6`, json 0x7bca38) TRƯỚC cú bấm đầu, sai thì mã 5 không bấm gì; `phong_khoa`
+kiểm lại trước nút TẠO PHÒNG; dựng / khoá hỏng thì rời phòng về sảnh; `finally` rời phòng / đóng bảng (trừ khi đang trong trận hoặc người dùng cầm game; `--o-lai` để ở lại phòng);
+trận đầu mạng không sạch (`cham/sach_mang.py`) thì dừng (mã 6, `--ke-ban` để bỏ qua); khoá `/tmp/sacnuoc_dang_danh`. Thêm file vào `nao_pro/` làm dấu bản `BAN` của cây làm việc đổi.

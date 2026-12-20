@@ -1,0 +1,70 @@
+{
+ "v": 5,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-19T16:33:34Z"
+ },
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "Chiêu học từ 38 trận pro",
+ "order": [
+  "bia",
+  "cach-xem",
+  "nhot",
+  "tu-dinh",
+  "bo-qua-cuoi",
+  "khien-het",
+  "dung-chan-duong",
+  "don-cho-re",
+  "ban-xa",
+  "vuot-tru",
+  "dinh-ngoai-tru",
+  "doi-huong",
+  "roi-thu",
+  "nhay-toi-boc",
+  "phan-cong",
+  "hai-thoi-quen",
+  "hang-ke",
+  "xuyen-ban",
+  "danh-day",
+  "mat-trong",
+  "meo-gio",
+  "nguoc-luat",
+  "phieu"
+ ],
+ "cover": "bia",
+ "sections": {
+  "s1": {
+   "description": "Toàn cảnh 38 trận và cách xem",
+   "start": "bia"
+  },
+  "s2": {
+   "description": "Bốn lỗi của pro mà HLM36 phải tránh",
+   "start": "bo-qua-cuoi"
+  },
+  "s3": {
+   "description": "Nhóm A: 8 câu nên làm trước",
+   "start": "ban-xa"
+  },
+  "s4": {
+   "description": "Nhóm B: 5 câu thử sau",
+   "start": "hang-ke"
+  },
+  "s5": {
+   "description": "Nhóm C ngược luật và phiếu chọn",
+   "start": "nguoc-luat"
+  }
+ },
+ "faces": {
+  "be-vietnam-pro": {
+   "family": "Be Vietnam Pro",
+   "href": "https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap"
+  }
+ },
+ "designSystems": []
+}

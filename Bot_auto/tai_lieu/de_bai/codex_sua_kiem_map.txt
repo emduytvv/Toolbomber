@@ -1,0 +1,18 @@
+Bạn là PHIÊN CODEX SỬA (khác phiên Codex soi) cho dự án bot game "Sặc Nước Online". Việc NHỎ, làm nhanh: sửa bước "kiểm bản đồ của phòng" trong phần xác minh phòng. Trả lời tiếng Việt có dấu, ngắn.
+
+BỐI CẢNH
+- File: ~/BomberTool/Bot_auto/nao_pro/dieu_phong.py, hàm `xac_minh(ph, cong, ma_phong=None)`, dòng ~157: `if not dp.map_phong_tc15(a): return False, "ảnh: khung BẢN ĐỒ không phải Thuyền Chiến 15", ma`.
+- Thử thật 15:32 ngày 20/12/2026: phòng tạo được, khoá đúng (locked = true), đủ 4 máy Cực khó, nhưng xác minh trượt đúng dòng trên rồi tool rời phòng (an toàn nhưng oan).
+- Nguyên nhân: cửa sổ game HLM36 hiện cỡ GỐC 800×632 (`ph.t.lon` = False, `ph.d` là lớp `Dung800` trong ~/BomberTool/Bot_auto/do_dac/phong_do.py, map "tc15"). Hàm dựng phòng `PhongDo.dung` (phong_do.py dòng ~70–77) chọn bộ kiểm theo cỡ cửa sổ: `dung, chon = (self.d.trong_phong_map, self.d.chon_map) if t.lon else (self.d.phong_dung, self.d.chon)`. Còn `xac_minh` gọi thẳng `dp.map_phong_tc15(a)` (mẫu ảnh của cửa sổ lớn, trong ~/BomberTool/train/dieu_khien/dung_phong.py dòng 68) nên với cửa sổ 800 luôn ra False.
+
+VIỆC
+1. Trong `xac_minh`, kiểm bản đồ bằng ĐÚNG bộ kiểm mà `PhongDo.dung` dùng cho cửa sổ đó: `ph.d.trong_phong_map(a)` khi `ph.t.lon`, ngược lại `ph.d.phong_dung(a)`. Lời báo lỗi ghi tên map theo `ph.d` (đừng viết cứng "Thuyền Chiến 15" nếu lớp có tên map). Trượt thì lưu ảnh (như các chỗ khác dùng `t.luu(...)`) và ghi đường dẫn vào lời báo để lần sau soi được.
+2. Xem luôn 2 phép đọc ảnh còn lại trong `xac_minh` (`dp.co_may`, `dp.diem_ck` + `dp.NGUONG_CK`, `dp.SLOT_X`) có cùng vấn đề "mẫu của cửa sổ lớn dùng cho cửa sổ 800" không: so với cách `PhongDo.dung` / `Dung800` kiểm máy và level ở phong_do.py. Lần thử thật hai phép này đã qua; nếu `PhongDo` có bộ kiểm riêng cho cửa sổ 800 thì dùng cho nhất quán, nếu dùng chung thì để nguyên và nói rõ.
+3. Thêm 1 phép thử không cần game (file mới trong ~/BomberTool/Bot_auto/nao_pro/, ví dụ kiem_xac_minh_map.py) với đối tượng giả: `ph.t.lon` False thì phải gọi `ph.d.phong_dung`, True thì gọi `ph.d.trong_phong_map`; kết quả False thì `xac_minh` trả False kèm lời có đường dẫn ảnh. Phần bộ nhớ của `xac_minh` giả bằng hàm giả như bộ thử sẵn có ở /private/tmp/claude-501/s/756992140192/scratchpad/ha_tang/thu_2a.py (đọc để dùng lại cách giả, đừng sửa file đó).
+
+RÀNG BUỘC
+- CHỈ sửa ~/BomberTool/Bot_auto/nao_pro/dieu_phong.py (đúng phần đọc ảnh trong `xac_minh`) và thêm file thử. Không sửa do_dac/phong_do.py, train/, cap/, file nào khác; không commit; không tạo .bak.
+- KHÔNG chạy vào game: không chạy vong_pro.py, danh_lo.py, phong_lo.py, không gửi phím / chuột, không đọc bộ nhớ game. Python: ~/SacNuocAutoClick/.venv/bin/python.
+- Không đụng ~/BomberTool/Bot_auto/san_boss/ và các nick đang cày vàng.
+
+BÁO LẠI (in ra cuối, ngắn): đổi dòng nào; điểm 2 kết luận gì; kết quả phép thử; điều chưa chắc.

@@ -1,0 +1,32 @@
+Bạn là người SOI ĐỘC LẬP (khác người viết code) cho bot game "Sặc Nước Online". Việc: soi BƯỚC 1 của kế hoạch não chuyên nghiệp v2: TOOL PHÂN TÍCH ĐỊCH ("sổ địch"). Soi cả CODE lẫn SỐ. Trả lời tiếng Việt có dấu, câu ngắn, công tâm, không nể.
+
+BỐI CẢNH
+- Thư mục: ~/BomberTool/Bot_auto. Đề bài của bước này (có bảng "SỐ PHẢI ĐẠT" ghi TRƯỚC khi code): Bot_auto/tai_lieu/thiet_ke/de_bai_buoc1.md. Kế hoạch chung: Bot_auto/tai_lieu/thiet_ke/ke_hoach_pro_v2.md. Bản chốt của người dùng: Bot_auto/tai_lieu/thiet_ke/thao_luan_slide_20261220.md mục 5.
+- Agent viết code đã THÊM (chưa commit): Bot_auto/mon/so_dich.py (900 dòng), Bot_auto/mon/kiem_so_dich.py (407 dòng), Bot_auto/mon/thong_so_so_dich.json, Bot_auto/tai_lieu/ban_giao/so_dich.md, Bot_auto/nao_pro/ho_so/*.json. Nó nói không sửa file có sẵn nào và chưa gắn vào vòng chơi.
+- Chạy lại phép kiểm của nó: cd ~/BomberTool/Bot_auto && do_dac/nang.sh ~/SacNuocAutoClick/.venv/bin/python mon/kiem_so_dich.py [--bang] [--su-kien] [tên bản ghi…]. Bản ghi: Bot_auto/do_dac/ban_ghi/<ngày>_<giờ>_pro.jsonl.gz; 4 trận chính: 20261219_232433, 20261219_232748, 20261220_060434, 20261220_060749; thêm 20261220_091251 (trận lag nặng). Định dạng bản ghi: đầu Bot_auto/do_dac/ghi.py. Ghi chú bộ nhớ: Bot_auto/bo_nho/TOAN_BO.md, NHAN_VAT.md; số đo: Bot_auto/do_dac/SO_DO.md.
+
+AGENT TỰ BÁO (bạn phải kiểm lại, đừng tin sẵn)
+- Khiên của máy: bắt 32/32, lệch giờ lớn nhất 0,012 s, báo nhầm 0.
+- Thoát nhốt của máy: xếp loại 65/65 (48 Kim, 4 bạn chạm cứu, 13 chết); cờ hết Kim đúng 16/16. Có 2 lượt đếm 4 Kim (Zom Kang ở 232433 và 232748); nó giải thích là máy NHẶT thêm 1 Kim trên sàn (cách tâm ô 18 và 21 px) nên đặt trần = 3 + số Kim nhặt.
+- Sổ của chính HLM36 (so với túi thật): Kim, Khiên, Khiên đội, Lò xo đúng 16/16 ô; nhưng Kim chỉ là "0 = 0".
+- Tốc: sổ = ô nhớ 278.140/278.140 mẫu; tầm bom sai <= 1 ô: 564/564 khi có Radar. Nó nói ô nhớ tốc của MÁY lệch 1 nấc khi máy nhặt 1 Giày (chạy 230 px/s mà ô nhớ vẫn 6).
+- Pet: KHÔNG ĐẠT vì bản ghi không có mã pet. Đề nghị ghi thêm khoá pet (map 0x7bd040), phi_tieu (vector 0x7bd448), khien_doi (0x7bd1f0), thoat (0x7bd220 + 0x7bd208), ma_nv (0x7bb480).
+- Hồ sơ phản xạ của 4 máy: đổi hướng có ích trung vị 0,13–0,15 s; rời vùng nổ của bom mình 0,19–0,23 s.
+- Thời gian: trung bình 12–13 µs / nhịp, p99 60–70 µs.
+- Nó tự nêu chỗ yếu: _bom_moi (nhận chủ bom bằng trọng số tự đặt), _no_som + _phi_tieu (đoán Phi tiêu, khớp chỉ 25/42 trận cũ), _do_tia (tầm từ cánh tia), ngưỡng khiên tự động của người (mẫu chỉ từ mình), xếp loại thoát nhốt dựa cờ bất tử + chờ 0,12 s cho hiệu ứng pet, trần "người cầm tối đa 2 Kim", món lạ mã 42, hồ sơ phản xạ tính xấp xỉ theo ô và chưa trừ trễ mạng. Nó nói tìm ra nghĩa mới của 2 ô nhớ: bẫy +0x20 = id người đặt; bóng +0x60 = id chủ của Bóng tàng hình (TOAN_BO.md đang ghi nghĩa khác).
+
+CÂU HỎI PHẢI TRẢ LỜI
+1. ĐÚNG ĐỀ BÀI CHƯA: 8 thứ sổ phải có ở mục "Làm gì" của đề bài: cái nào có, thiếu, làm khác. Có gì làm NGOÀI đề bài không. Có đúng là chỉ thêm file mới, không sửa file có sẵn (git status / git diff) và không gắn vào vòng chơi.
+2. SỐ CÓ THẬT KHÔNG: chạy lại kiem_so_dich.py trên 4 trận chính, đối chiếu từng dòng bảng trên. Quan trọng nhất: "sự thật" dùng để chấm có ĐỘC LẬP với sổ không, hay sổ tự so với chính nó (kiểm vòng tròn)? Dòng nào chấm vòng tròn thì nêu rõ và đề nghị nguồn sự thật khác.
+3. SOI CODE so_dich.py: lỗi logic, lỗi tính toán, trường hợp biên (đứt mẫu, người chết rồi sống lại, 2 người cùng ô, món biến mất do nổ, bản ghi thiếu khoá), chỗ có thể đếm trùng hoặc đếm sót. Soi kỹ các hàm nó tự nêu là yếu. Dẫn file:dòng.
+4. Hai lượt "4 Kim" của Zom Kang: mở bản ghi kiểm xem có đúng là nhặt Kim trước đó không. Trần "3 + Kim nhặt" có đứng được không.
+5. Hai nghĩa ô nhớ mới (bẫy +0x20, bóng +0x60) và "ô nhớ tốc của máy lệch 1 nấc": bằng chứng trong bản ghi có đủ không.
+6. Hồ sơ phản xạ: cách đo có đo đúng "phản xạ" không (hay đang đo việc khác), có bị trễ mạng / nhịp ghi làm lệch không, sau này dùng cho NGƯỜI thật thì cần sửa gì. (Người dùng muốn con số 0,15 s được cập nhật theo các trận rank.)
+7. Chế độ "rank" (không có khiên tự động, hết giờ là hoà) và cờ "hết hẳn đồ cứu": định nghĩa trong code có đúng bản chốt không; chưa chắc thì có giả định là địch CÒN ĐỦ không.
+8. KẾT LUẬN: bước 1 ĐẠT / ĐẠT sau khi sửa nhỏ / KHÔNG ĐẠT. Liệt kê việc phải sửa theo mức nặng (bằng chứng, sửa gợi ý, cách kiểm). Nói rõ 5 khoá đề nghị ghi thêm vào bản ghi: cái nào đáng thêm.
+
+RÀNG BUỘC
+- CHỈ ĐỌC. Không sửa file .py / .json nào, không commit, không tạo .bak. Chỉ GHI đúng một file: Bot_auto/tai_lieu/phan_tich/20261220_buoc1_so_dich.md (tối đa ~80 dòng, có bảng, dẫn file:dòng và tên trận + giây).
+- Không chạy game, không gửi phím / chuột, không đọc bộ nhớ game đang chạy. Không đụng Bot_auto/san_boss/ và 3 nick đang cày vàng (không đọc bản ghi của chúng).
+- Lệnh nặng chạy qua Bot_auto/do_dac/nang.sh, TỪNG CÁI MỘT, không chạy song song (máy đang mở 4 game và có việc khác đang chạy).
+- Dòng cuối file báo cáo ghi: <!-- DU -->

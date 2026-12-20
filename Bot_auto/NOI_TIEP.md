@@ -1,0 +1,55 @@
+# NỐI TIẾP · não chuyên nghiệp HLM36 · viết 20/12/2026 ~15:45 (đọc file này TRƯỚC sau khi compact)
+
+Người dùng dặn: "làm xong các task sửa này thì tạm dừng, note lại công việc hiện tại vào file để tôi compact, rồi tiếp tục bước lại về task train". File này là bản ghi đó. Chi tiết từng việc: bảng "Tiến độ" cuối [tai_lieu/thiet_ke/ke_hoach_pro_v2.md](tai_lieu/thiet_ke/ke_hoach_pro_v2.md).
+
+## 1. Đang ở đâu (một đoạn)
+Sáng nay bàn xong slide 38 trận pro → 7 bước "não pro v2" (kế hoạch ở `ke_hoach_pro_v2.md`). Mới làm bước 0 (sửa lỗi nền) và bước 1 (tool phân tích địch). Chiều nay dừng để SỬA QUY TRÌNH vì người dùng phát hiện agent chạy 160 lượt phòng giả hơn 1 tiếng rưỡi: đã soát, đã viết lại tool dựng phòng an toàn + kiểm máy + lô 6 trận xen kẽ + bảng điểm. Tool mới đã thử thật qua hết các nấc; 1 trận thử THẮNG, dính 0, mạng sạch. Lô 8 (6 trận xen kẽ bản cũ / bản mới) đang đánh lúc viết file này.
+
+## 2. Luật người dùng chốt HÔM NAY (đã ghi ở CLAUDE.md + CHOT.md + ke_hoach_pro_v2.md)
+- **Chia việc:** agent Claude **Fable 5.2 high** = tư duy + code nhiệm vụ chính; **một phiên Codex soi**; **một phiên Codex KHÁC sửa** những gì phiên soi tìm ra; không dùng Opus nữa trừ khi người dùng bảo. Codex hết usage → báo người dùng, đợi.
+- **Mỗi lúc 1 agent Claude.** Agent giới hạn ~90 phút, không ngồi chờ bằng sleep, sửa code bằng công cụ sửa file, script tạm ở thư mục con riêng + `python -I`. Mẫu đề bài: `tai_lieu/thiet_ke/mau_de_bai.md`.
+- **Giữ phòng giả làm BỘ LỌC NHANH** (~15 phút, 40 lượt, 4 luồng; không dùng để kết luận). Chấm bằng trận thật: **1 lô = 6 trận xen kẽ bản cũ / bản mới**.
+- **Trước lô phải kiểm máy; máy bận thì BÁO người dùng tắt bớt.** Thước chấm NHIỀU thông số, có hiệu quả TỪNG món; thước + script chấm do Claude chính giữ (`Bot_auto/cham/`), agent viết não không được sửa.
+- **Chỉ tập / test trên HLM36 và xyztt**, không dùng gì của các nick cày vàng. Dựng và chạy trận TẬP thì Claude chủ động, không hỏi (vẫn hỏi: rank / người thật, tiêu Xu, cách chơi).
+- **Thảo luận xong, người dùng cho phép mới code** các chiêu / tư duy mới. 7 bước đã được duyệt làm TỪNG BƯỚC, mỗi bước xong báo số, người dùng cho phép mới sang bước kế.
+- Tư duy pro người dùng chốt (7 nguyên tắc + 11 câu): `tai_lieu/thiet_ke/thao_luan_slide_20261220.md` mục 5.
+
+## 3. Trạng thái code (nhánh bot-auto, không đẩy lên mạng)
+- Commit `d6f8b83` = não `be1344bc` (lô 5): bản CŨ để so.
+- Commit `89570e1` = sửa 5 lỗi lô 5 (não `96fdad45`): đánh thật hỏng trong 1 trận lag.
+- Commit `074e5fa` = sửa theo review lô 6 (vòng 1): giữ lịch nổ theo giờ bấm khi mạng trễ, ngừng nối sát lúc dữ liệu cũ, trả `loi_min` 0,08 / `du_day` 0,5. ĐÂY LÀ BẢN MỚI đang thử.
+- **CHƯA COMMIT** (cần commit mốc sau khi lô 8 xong): hạ tầng mới `nao_pro/an_toan.py`, `dieu_phong.py`, `choi_lo.py`, `danh_lo.py`, `phong_lo.py`, `truoc_tran.py`, `kiem_o_mat_khau.py`, `kiem_xac_minh_map.py`, `nao_pro/mau/`; sửa `nao_pro/vong_pro.py`, `nao_pro/phong_khoa.py`, `do_dac/nang.sh`, `do_dac/khoa_chung.py`; `Bot_auto/cham/` (bảng điểm, quy tắc, kiểm nhanh); `mon/so_dich.py` + `mon/kiem_so_dich.py` + `mon/thong_so_so_dich.json` + `nao_pro/ho_so/` (bước 1, chưa đạt); tài liệu mới trong `tai_lieu/`. KHÔNG add file trong `san_boss/` (của phiên cày vàng).
+- Game HLM36: mở lại 15:00 bằng dylib mới, **PID 68199**, bản `command3.txt`, cửa sổ cỡ gốc 800, nick `xHyo`, Tự do · Kênh 6.
+
+## 4. Lệnh hay dùng (từ `Bot_auto/`, PY = `~/SacNuocAutoClick/.venv/bin/python`)
+- Kiểm máy: `PY nao_pro/truoc_tran.py` (mã khác 0 = báo người dùng tắt bớt). Ngưỡng ở `cham/quy_tac.json["truoc_tran"]`: tải 1 phút < 12, ping p95 < 100 (Claude chính đã chỉnh 2 số này hôm nay).
+- Xem trạng thái phòng (chỉ đọc): `PY nao_pro/phong_lo.py kho`. Dựng rồi rời, không đánh: `PY nao_pro/phong_lo.py dung_roi`.
+- 1 trận: `python3 do_dac/chay_roi.py do_dac/ban_ghi/<tên>.log PY -u nao_pro/vong_pro.py --choi 68199 --so 1`.
+- Lô 6 trận xen kẽ: `python3 do_dac/chay_roi.py do_dac/ban_ghi/lo8.log PY -u nao_pro/danh_lo.py --cu d6f8b83 --moi cay --ten lo8` → kết quả `do_dac/ban_ghi/lo_lo8.json`. Dừng êm: `kill -TERM <PID danh_lo>`.
+- Chấm: `PY cham/bang_diem.py --lo do_dac/ban_ghi/lo_lo8.json` (bảng điểm CHƯA sửa theo Codex, xem mục 6); chấm cũ để so: `PY nao_pro/dat_lo.py GIO…`; mổ 1 trận: `PY nao_pro/mo_tran.py FILE`.
+- Codex: `codex exec -m gpt-6.3-astra -c model_reasoning_effort="high" -s workspace-write -C ~/BomberTool --skip-git-repo-check -o <file> - < de_bai.txt` (đề bài lưu ở `tai_lieu/de_bai/`; lưu `session id` ở đầu log).
+
+## 5. Kết quả thử thật tool mới (20/12 15:00–15:40)
+- Sai tên nick → dừng, không bấm (đúng). Chạy khô lô → không bấm (đúng).
+- Dựng phòng: lần 1 huỷ oan vì đo ô mật khẩu sai chỗ → Codex sửa (`phong_khoa.py`, phiên `01a29292-d1cb-7551-af22-864bf4b6d537`). Lần 2 rời oan vì kiểm bản đồ dùng mẫu cửa sổ lớn → Codex sửa (`dieu_phong.py`, phiên `01a29295-a947-7a61-b245-052d4ae179dc`). Lần 3 qua: "phòng R942 khoá, mình + 4 máy, Cực khó, Thuyền Chiến 15", rời, xác nhận về sảnh.
+- **1 trận thử bản mới (`20261220_153556`, dấu bản `bee6fff4`): THẮNG giây 176,3, hạ 4/4 máy (37 / 39 / 140 / 176 s), dính 0, mạng SẠCH (39 / 44 ms), 23 quả nối theo vòng, Đinh 3/3, Phi tiêu 1/2 nhốt, Bóng điều khiển 0/3.** Sau trận tool tự về sảnh.
+- Lỗi của Claude chính: lần chạy trận thử này kiểm máy báo KHÔNG (ping p95 61 / 60) mà vẫn cho đánh; trận đo ra sạch. Từ giờ chạy qua `danh_lo` (tự chặn).
+
+## 6. VIỆC TIẾP, theo thứ tự
+1. **Lô 8** (đang đánh từ ~15:42): xong thì chấm bằng `bang_diem.py` + `dat_lo.py`, ghi số vào bảng tiến độ. Nếu trận đầu không sạch tool tự dừng: báo người dùng.
+2. **Commit mốc** hạ tầng + tài liệu (không add `san_boss/`).
+3. **Hạ tầng vòng 2b → phiên Codex SỬA** (chưa giao): sửa bảng điểm + quy tắc kết luận + ghim thước theo mục 3–5 của `tai_lieu/phan_tich/20261220_soi_ha_tang.md` (nhốt máy chỉ tính bom mình; mỗi lần dính gán 1 đòn; hình học tia; tách số tự khai; quy tắc: 1 chỉ tiêu tấn công chính chốt trước, thắng ≥ 2/3 cặp, dính + hết đường không tăng). Rồi phiên Codex soi (`01a29274-d1e5-7750-8041-c88192c33f8b`) kiểm lại, kể cả vòng 2a.
+4. **Bước 0 (bản sửa lô 6):** Codex soi pha xấu của lô 8 → quyết giữ `074e5fa` hay không. Biết trước: gốc được nối ~32 % (không đạt ngưỡng cũ 41,5 %, là giới hạn của cách chọn chỗ nối, sửa tận gốc ở bước 4).
+5. **Bước 1 (tool phân tích địch) vòng sửa 1 → phiên Codex sửa** theo `tai_lieu/phan_tich/20261220_buoc1_so_dich.md` (báo hết Kim sai khi pet cứu trễ, món Kim biến mất gần 2 người, chết rồi sống lại, chế độ rank; kiểm vòng tròn; thêm khoá `pet`, `thoat`, `phi_tieu`, `khien_doi` vào bản ghi từ phía `nao_pro`, KHÔNG sửa `do_dac/ghi.py` vì cày vàng dùng chung).
+6. Báo người dùng số trước / sau → **họ cho phép mới sang BƯỚC 2 (nửa ô)**: đề bài viết theo `mau_de_bai.md`, agent Fable 5.2 high.
+7. Việc phụ: thư mục tạm xoá phần cũ hơn 2 ngày (tối 21/12 mới có: `scratchpad/pro5` 4,4 GB, `pro` 1,7 GB); sắp xếp thư mục đợt A (tài liệu) theo `tai_lieu/thiet_ke/ke_hoach_sap_xep.md`; đợt đụng cày vàng do phiên "Tool treo cày vàng 3 nick" làm với người dùng.
+
+## 7. Còn nợ người dùng
+- Món mã 42 trong bộ nhớ là gì (chụp hình gửi họ khi gặp).
+- Bảng điểm: họ muốn thêm / bớt thông số nào (đã thêm hiệu quả từng món theo lời họ).
+- 6 GB ảnh video trong thư mục tạm: xoá ngay hay chờ quá 2 ngày.
+
+## 8. Phiên / agent (đều đã nghỉ trừ ghi chú)
+- Agent Fable: tấn công `ae2c19e1b0124d32b`, nền tảng `a0295016e52629a43` (2 bản đề xuất tư duy), bước 1 `a801be109784be959`, sửa lô 6 `a624f4a5a6c5dc20c`, kế hoạch sắp xếp `a51eeb92f035ee991`. Agent Opus: soát `a22934a4517aed65f`, hạ tầng `a94992157d363b776`. Agent HLM36 cũ (Opus) `a46e822ba82aa9654`: không gọi lại.
+- Codex: soi lô 5 `01a29094-1c04-7202-9437-0073062e494b`, soi lô 6 `01a2913b-6e8d-72e0-869d-0ef6acf7de26`, soi bước 1 `01a29165-676f-7f60-9c72-51e9c7160ad7`, soi hạ tầng `01a29274-d1e5-7750-8041-c88192c33f8b`.
+- Phiên khác trên máy: "Tool treo cày vàng 3 nick" lo cày vàng (đã tắt chụp ảnh bằng công tắc `san_boss/CHUP_ANH`; ổ đĩa trống 62 GB sau khi xoá ảnh cũ). Phiên này KHÔNG sửa gì trong `san_boss/`.

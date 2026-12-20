@@ -1,0 +1,13 @@
+Trả lời bằng tiếng Việt. Bạn là người PHÂN TÍCH (không sửa code). Phân tích 8 trận đầu của NÃO CHUYÊN NGHIỆP (nick HLM36) trong game Sặc Nước Online, 1 đấu 4 máy Cực khó, mục tiêu bước 1: múa bom + nối bom sát nút.
+Đọc trước: Bot_auto/TIEN_DO.md, Bot_auto/tai_lieu/thiet_ke/nao_chuyen_nghiep.md (ý người dùng + tư duy v1 + mục cuối SỬA TRƯỚC LÔ KẾ), Bot_auto/tai_lieu/VIDEO_PRO.md, Bot_auto/do_dac/SO_DO.md, Bot_auto/NHAT_KY.md phần đầu.
+Dữ liệu: Bot_auto/do_dac/ban_ghi/20261219_{070251,070605,072606,072921,073510,073827,074635,074949}_pro.jsonl.gz. Code được sửa giữa các lô 2 trận. Công cụ có sẵn: cd Bot_auto && ~/SacNuocAutoClick/.venv/bin/python nao_pro/mo_tran.py FILE --chi-tiet. Cách đọc bản ghi: do_dac/doc_game.py, do_dac/ghi.py, nao/doc.py. Mốc so: 10 trận não né 20261219_00*_choi.jsonl.gz. Script tạm để trong /private/tmp/claude-501/s/756992140192/scratchpad/codex_pro/. Đọc số bằng script; mỗi script cố gắng chạy trong khoảng 1 phút, không chạy quá 3 tiến trình cùng lúc vì game đang chạy.
+Trả lời có số, có giây, có tên trận:
+1. 4 lần mình dính: 3 giây trước đó, bot biết gì, lẽ ra làm gì, nguyên nhân gốc. Cả những lần suýt dính và lúc số ô thoát xuống thấp.
+2. Máy dính do bom mình: loại đòn nào thật sự gây ra (múa, nối, bịt lối, kích bom địch), báo trước bao lâu, khoảng cách. Tính lợi trên mỗi quả, tách trận.
+3. Cơ hội nối bị bỏ: có gốc sắp nổ + địch trong vùng + còn suất mà không nối: bao nhiêu lần, vì sao.
+4. Chất lượng múa: bao nhiêu thời gian có 2-3 gốc lệch giờ, khoảng trống không có bom, có lặp kiểu dễ đọc không, có tự xây tường nhốt mình không.
+5. Sau khi nhốt máy: máy thoát sau bao lâu; bao nhiêu lần mình đủ gần để chạm mà không chạm; chạm có chết không.
+6. Vì sao trận 7-8 máy dính do bom mình tụt còn 5 (nghi: luật chống ép góc phải còn 8 ô thoát làm bot thả ít đi). Kiểm bằng số.
+7. Mở trận: Sâm + 3 Khoan, farm tới đủ mức lúc nào, món bỏ lỡ.
+8. Năm đề xuất sửa xếp theo lợi ích, có bằng chứng (số lần / số trận), rủi ro. Nói rõ chỗ chưa đủ mẫu.
+LUẬT: chỉ đọc; không sửa .py / .json; không chạm game, không gửi phím / chuột, không mở socket; không in mật khẩu; không commit. Chỉ ghi đúng 1 file Bot_auto/tai_lieu/phan_tich/20261219_pro_lo1.md (gọn, tối đa khoảng 200 dòng). Câu trả lời cuối: tóm tắt tối đa 40 dòng.

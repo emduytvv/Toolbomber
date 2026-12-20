@@ -9,3 +9,9 @@ bo_nho/do/*.npz
 tai_lieu/video_pro2/tran_*/anh/
 tai_lieu/video_pro2/**/*.mp4
 tai_lieu/video_pro2/**/*.npz
+# nguon lam slide 38 tran (anh nang, 20/12/2026): giu script, bo anh khoi git
+tai_lieu/slide_nguon/g/
+tai_lieu/slide_nguon/f/
+tai_lieu/slide_nguon/strip/
+tai_lieu/slide_nguon/*.png
+tai_lieu/slide_nguon/*.jpg
