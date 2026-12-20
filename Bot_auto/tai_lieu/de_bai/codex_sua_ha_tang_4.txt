@@ -1,0 +1,20 @@
+Bạn là PHIÊN CODEX SỬA hạ tầng đánh lô (bạn đã làm "hạ tầng vòng 3", báo cáo Bot_auto/tai_lieu/phan_tich/20261220_sua_ha_tang_3.md). Phiên soi đã kiểm lần cuối: Bot_auto/tai_lieu/phan_tich/20261220_soi_ha_tang_3.md, kết luận tool đánh lô CHƯA, còn các lỗ ở mục 3 và 1 mục P1 ở mục 4. Việc lần này: "hạ tầng vòng 4": sửa ĐÚNG các lỗ đó, không làm gì khác. Trả lời tiếng Việt có dấu, câu ngắn. Đường dẫn tính từ ~/BomberTool/Bot_auto.
+
+VIỆC (theo mục 3 của báo cáo soi, đọc hết mục đó trước)
+1. P0 · Lệnh rời khi bảng bản đồ còn mở: don() đang gửi 6 lần (116, 615) rồi trả False. Chặn lệnh VỀ khi còn cờ / ảnh bảng; chỉ huỷ bảng khi chắc lô đã mở bảng đó; đợi cả ảnh lẫn bộ nhớ hết bảng rồi mới rời; không rời được thì DỪNG và báo rõ "còn ở trong phòng <mã>, bảng đang mở", không bấm lặp. Thêm hai ca hộp phiên soi nêu.
+2. P0 · Nhánh nhận phòng mới có thể để sót phòng MỞ (xác nhận xong, locked = false, người lạ vừa vào): vẫn ngừng gửi như hiện tại, nhưng phải báo to trong log + mã thoát riêng: "PHÒNG CÓ THỂ ĐANG MỞ KHÔNG KHOÁ, mã <mã vừa đọc>, cần người xử lý". Không tự rời khi chưa chắc chủ.
+3. P0 · Nhận sai chủ: host = False, id = 0 đang lọt vì False == 0. Loại kiểu bool khi so ID; kiểm đủ 5 người trước F5; trong trận phân biệt "mẫu thiếu" với "máy đã bị loại" trước khi gửi Space.
+4. P0 · Nguy cơ treo khi duyệt cây bộ nhớ (an_toan.py:54–58): chặn địa chỉ lặp, giới hạn số lần đọc và tổng thời gian cho một lần đọc phòng; quá hạn = coi như đọc lỗi (khoá cổng), không treo tiến trình cha.
+5. P0 · Bản ghi mất đoạn vẫn được coi là sạch (cham/sach_mang.py:51–73; ca giả: chỉ ba mẫu mạng 0,6 / 0,7 / 0,8 s rồi xong ở 180 s): đo khoảng trống tới biên cửa sổ thật của trận; thiếu thì báo THIẾU DỮ LIỆU, không mở lượt kế, không chấm.
+6. Ngắt đúng lúc bảng V mở: đã chặn gửi; thêm cảnh báo rõ "bảng V có thể còn mở" trong log và trong kết quả trận.
+7. P1 · Bảng điểm (mục 4 báo cáo soi): thiếu dấu nhúng trong bản ghi và dấu não mà vẫn có thể ra GIỮ (cham/bang_diem.py:900–903, 956–962 nhận hai giá trị trống khớp nhau): muốn kết luận GIỮ / BỎ phải đủ hai dấu ở cả bản ghi lẫn JSON lô; thiếu thì chỉ in bảng + "CHƯA KẾT LUẬN (thiếu dấu)".
+Mỗi mục thêm ca thử giả vào nao_pro/kiem_ha_tang.py hoặc cham/kiem_bang_diem.py (SAI trước sửa → ĐẠT sau sửa). ĐƯỜNG CHẠY BÌNH THƯỜNG không được đổi và không được thêm điểm dừng oan mới: lịch giả 6 lượt của lô 8 (R344) và lô 9 (R156) vẫn phải đi hết.
+
+RÀNG BUỘC
+- ĐƯỢC sửa: nao_pro/an_toan.py, dieu_phong.py, choi_lo.py, danh_lo.py, phong_lo.py, phong_khoa.py, truoc_tran.py, kiem_ha_tang.py; cham/sach_mang.py, cham/bang_diem.py, cham/kiem_bang_diem.py, cham/README.md, cham/quy_tac.json (KHÔNG đổi khối "truoc_tran"). Ngoài danh sách = KHÔNG đụng.
+- CẤM: mọi file não (nao_pro/nao_pro.py, mon_danh.py, cua_pro.py, kiem_pro.py, vong_noi.py, tin_pro.py, dich_pro.py, thong_so_pro.json: một phiên khác đang sửa), nao_pro/vong_pro.py, mon/, nao/, do_dac/, san_boss/, ../cap/, ../treo/, CLAUDE.md, CHOT.md, TIEN_DO.md, NOI_TIEP.md. Không commit, không tạo .bak.
+- KHÔNG chạy vào game: không chạy danh_lo.py (kể cả --thu-kho), phong_lo.py, truoc_tran.py, vong_pro.py --choi, choi_lo.py; không gửi phím / chuột; không mở socket /tmp/sacnuoc_*; không đọc ../treo/tai_khoan.json; không đụng các nick cày vàng. Mọi phép thử là thử GIẢ.
+- Lệnh nặng chạy từng cái một qua do_dac/nang.sh (đứng chờ quá 2 phút = đang có trận thật: đợi hoặc làm phần sửa code). Script tạm để thư mục con mới dưới /private/tmp, chạy python -I.
+- Ngân sách ~45 phút. Hết giờ: dừng ở trạng thái CHẠY ĐƯỢC (cú pháp đúng, hai bộ thử chạy), bàn giao chỗ dở theo thứ tự 1 → 3 → 2 → 4 → 5 → 7 → 6.
+
+BÁO LẠI (ghi vào file tai_lieu/phan_tich/20261221_sua_ha_tang_4.md, tối đa ~45 dòng, và in tóm tắt cuối): từng mục xong / dở; diff theo file : hàm; kết quả hai bộ thử; chỗ có thể ảnh hưởng đường chạy bình thường; điều chưa chắc. Dòng cuối file: <!-- DU -->

@@ -19,6 +19,8 @@ ngoặc), chỉ giữ TƯ DUY + LUẬT GAME, bỏ phần riêng của bot nhìn 
   chỗ vắng, giữ phím…) là SỞ THÍCH để chấm điểm chọn nước đi, không phải lệnh cấm; nước nào an toàn + có lợi hơn thì làm.
   Không thêm luật vá lẻ từng ca. Hai giới hạn của người dùng vẫn giữ: bộ nhớ chỉ đọc, không khiên tay ở sân test.
 - Làm trước: NÉ, dame để sau (18/12/2026): **đã xong phần né**, giờ làm dame (mục 11).
+- **Sửa lỗi thì Claude CHỦ ĐỘNG làm, không dừng lại hỏi mấy câu nhỏ** (người dùng 21/12/2026 ~01:25: "cứ chủ động fix thôi không cần dừng lại hỏi mấy câu nhỏ"). Chọn ngưỡng, sửa thêm vòng hay đánh luôn, thứ tự giao việc: tự quyết theo hướng an toàn rồi báo. Vẫn hỏi: rank / người thật, tiêu Xu, đổi cách chơi lớn, sang bước mới.
+- **Người dùng quyết trong đêm 20/12 (hộp chọn):** bước 0 = GIỮ bản `074e5fa`, chỉ sửa 2 lỗi nhỏ (huỷ vòng lặp vì máy khoá; tự ném Phi tiêu rồi bí), ba mục cách đánh dời sang bước 3–5; ngưỡng ném Phi tiêu mức VỪA (`mon.du_nem` = 0,0: chỉ chặn cú không còn đường sống); tool đánh lô còn 5 lỗ đường hiếm thì vẫn ĐÁNH LÔ CÓ CANH (thử khô → dựng rồi rời → lô), sửa song song.
 - **Chỉ dùng DỮ LIỆU BỘ NHỚ game trong trận, không nhìn ảnh** (53). Đọc bộ nhớ: **CHỈ ĐỌC, KHÔNG GHI / sửa giá trị** (51).
 - **Viết lại thuật toán từ đầu**, không dùng lại code não / nhận diện của `train/`; chỉ giữ tư duy (file này) (53).
 - Ngoài trận (đăng nhập, dựng phòng): tạm dùng công cụ sẵn có (`treo/dang_nhap.py`, `train/dieu_khien/dung_phong.py`) tới
