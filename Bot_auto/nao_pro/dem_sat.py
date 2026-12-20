@@ -1,5 +1,5 @@
 """Đo CỰC SÁT: quả nối theo vòng HIỆN ra lúc gốc còn bao nhiêu giây (thật, theo lúc cụm nổ).   python dem_sat.py FILE.jsonl.gz ...   (chỉ đọc)
-Ghép lệnh pro_vong_tha (k / K) với quả bóng hiện đúng ô trong 0,25 s sau đó. Quả CUỐI = quả cuối cùng thật sự thả của mỗi vòng."""
+Ghép lệnh pro_vong_tha (k / K) với quả bóng hiện đúng ô trong 0,25 s sau đó (mạng trễ: nao_pro/dat_lo.py nới theo độ trễ của trận, hoặc đặt CUA_GHEP=giây). Quả CUỐI = quả cuối cùng thật sự thả của mỗi vòng."""
 import gzip, json, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "nao"))
 from doc import NguonPhatLai
@@ -7,7 +7,7 @@ from ban import Ban
 from kieu import SoDo
 
 
-def mot(f):
+def mot(f, cua=0.25):
     L = []; o = None
     for l in gzip.open(f, "rt"):
         if '"sk":"pro_vong_tha"' in l: L.append(json.loads(l))
@@ -24,7 +24,7 @@ def mot(f):
             if b.mat and B[b.id][2] is None: B[b.id][2] = b.t_mat
     ra = []
     for d in L:
-        z = min((b for b in B.values() if b[1] == d.get("o") and b[2] and -0.02 <= b[0] - d["t"] <= 0.25), key=lambda b: b[0], default=None)
+        z = min((b for b in B.values() if b[1] == d.get("o") and b[2] and -0.02 <= b[0] - d["t"] <= cua), key=lambda b: b[0], default=None)
         ra.append((d["k"], z[2] - z[0] if z else None))
     cuoi = [w for n, (k, w) in enumerate(ra) if w is not None and (n + 1 == len(ra) or ra[n + 1][0] <= k)]; return [w for _, w in ra if w is not None], cuoi
 
@@ -36,5 +36,5 @@ def in_(ten, a, c):
 
 if __name__ == "__main__":
     A, C = [], []
-    for f in sys.argv[1:]: a, c = mot(f); in_(os.path.basename(f)[9:15], a, c); A += a; C += c
+    for f in sys.argv[1:]: a, c = mot(f, float(os.environ.get("CUA_GHEP", 0.25))); in_(os.path.basename(f)[9:15], a, c); A += a; C += c
     if len(sys.argv) > 2: in_("GỘP", A, C)

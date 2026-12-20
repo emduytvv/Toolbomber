@@ -14,15 +14,21 @@ from tam import TamBong
 
 di_dung, _dn = nap_mon("di_dung", "don_no")
 NGAY = 2.99                                                 # bóng giả định "đặt từ ngần này giây trước" = sắp nổ ngay
+TRE_HIEN = 0.09                                             # bấm Space -> bóng hiện, mạng bình thường (SO_DO.md: 83-90 ms)
 
 
 class BanPro(BanThem):
-    def __init__(self, ban, them, now, xa, no_som): super().__init__(ban, them, now); self.xa, self.no_som = xa, no_som
+    def __init__(self, ban, them, now, xa, no_som, gio_bam=None): super().__init__(ban, them, now); self.xa, self.no_som, self.gio_bam = xa, no_som, gio_bam or {}
     def du_bao_goc(self, b, now):
         if not b.mat:
             e = self.no_som.get(b.id)
             if e: return max(e[0], now), max(e[1], now + 0.02)
             if b.id in self.xa: return now + 60.0, now + 60.0
+            t = self.gio_bam.get(b.id)
+            if t is not None:                                               # bóng của lệnh MÌNH hiện trễ bất thường (mạng): lịch nổ theo GIỜ BẤM như lúc còn chờ hiện, không theo lúc mới thấy (091251: #4 hiện trễ 349 ms, #92 trễ 2,8 s)
+                so = self.g.so; som = max(now, t + so.no_sau_min - so.bien_no); muon = t + TRE_HIEN + so.no_sau_max + so.bien_no
+                if now > muon: muon = now + so.qua_gio_gia_han
+                return min(som, muon), muon
         return self.g.du_bao_goc(b, now)
 
 
@@ -31,7 +37,7 @@ class CuaPro(Cua):
 
     san_thu = None; kq_thu = None
     def xoa(self): super().xoa(); self.xoa_mon()
-    def xoa_mon(self): self.dinh = set(); self.xa = frozenset(); self.het_khien = 0.0; self.dang_no = {}; self.kich_space = False; self.dinh_ke = (); self.lan = {}; self.vet_bong = {}
+    def xoa_mon(self): self.dinh = set(); self.xa = frozenset(); self.het_khien = 0.0; self.dang_no = {}; self.kich_space = False; self.dinh_ke = (); self.lan = {}; self.vet_bong = {}; self.gio_bam = {}; self.ghi_tre = []
 
     def dat_mon(self, now, dinh, xa, dinh_ke=()):
         """gọi TRƯỚC moi_nhip: trạng thái món đọc từ bộ nhớ"""
@@ -45,7 +51,35 @@ class CuaPro(Cua):
         self.ban, self.tam, self.now = ban, tam, now
         if self.lay_mon: self.lay_mon(now)
         self.lan = self._lan_bong() if ban.luoi else {}
-        return super().moi_nhip(ban, tam, now)
+        self._doi_chieu(ban, now); cu = self.ts["cho_hien_bong"]; self.ts["cho_hien_bong"] = 1e9      # lệnh chờ đã lọc ở _doi_chieu; nao/cua.py (bản chung 2 não, KHÔNG sửa) chỉ còn bỏ lệnh ở ô đã có bóng
+        self.tre_dung = getattr(self.tt, "tre_cu", 0.0); self.tre_bo = False
+        try:
+            san = super().moi_nhip(ban, tam, now); m = ban.minh
+            if self.tre_dung > 0 and m is not None and not m.nhot and not san.tim2(m.x, m.y, cho=9.0).sach:      # dời sớm cả `tre` giây thì KHÔNG còn đường nào (theo lịch đó mình "đã dính"): đứng im chịu trận là tệ nhất (bàn trễ 091251 giây 51: kẹt cứu nguy 1,3 s ngay trong vùng sắp nổ)
+                self.tre_dung = 0.0; self.tre_bo = True; self.san = san = self._san(self.bt, self.lich); self._gap = None      # -> nhịp này tính theo giờ thấy được để CHẠY RA; não không thả gì lúc này (duyet_dat bác)
+            return san
+        finally: self.ts["cho_hien_bong"] = cu
+
+    tre_dung = 0.0; tre_bo = False
+    def duyet_dat(self, x, y, h, suat):
+        if self.tre_bo: return False, "mang_tre_het_duong", None
+        return super().duyet_dat(x, y, h, suat)
+
+    def _doi_chieu(self, ban, now):
+        """LỆNH BOM CHƯA HIỆN (review lô 6, P0; bản chung quên sau cho_hien_bong = 0,25 s dù mạng đang trễ):
+          - bóng hiện ĐÚNG Ô sau lúc bấm = của lệnh đó; hiện trễ hơn tre_hien_la thì nhớ {id: giờ bấm} để lịch nổ tính theo giờ bấm (BanPro.du_bao_goc);
+          - chưa hiện: giữ tiếp tới cho_toi_da giây khi từ lúc bấm mạng có dấu hiệu trễ (TinPro.t_nhay) hoặc ô còn Đinh (Space trên Đinh: Đinh mất mới là đã nổ; 091251 giây 47,81: quên sau 0,25 s, 0,68 s sau nó mới nổ);
+          - mạng sạch thì y như cũ: quá cho_hien_bong mà không thấy = lệnh bị nuốt, bỏ."""
+        c = self.tsp["cu"]; han = self.ts["cho_hien_bong"]; o_b = {b.r * COT + b.c: b for b in ban.bong.values() if not b.mat}; giu = []; nhay = getattr(self.tt, "t_nhay", -9.0)
+        for z in self.cho:
+            b = o_b.get(z[0])
+            if b is not None:
+                if b.t_dau >= z[1] - 0.02 and b.t_dau - z[1] > c["tre_hien_la"] and b.id not in self.gio_bam: self.gio_bam[b.id] = z[1]; self.ghi_tre.append((b.id, z[0], round(b.t_dau - z[1], 3)))
+                continue
+            tuoi = now - z[1]
+            if tuoi < han or tuoi < c["cho_toi_da"] and (z[0] in self.dinh or nhay >= z[1]): giu.append(z)
+        self.cho = giu
+        if self.gio_bam: self.gio_bam = {i: t for i, t in self.gio_bam.items() if i in ban.bong and not ban.bong[i].mat}
 
     def _lan_bong(self):
         """bóng đang LĂN (bị đá: 0,055 s / ô, lăn thẳng tới vật cản; SO_DO.md K): {id: ô sẽ dừng}"""
@@ -101,7 +135,7 @@ class CuaPro(Cua):
         ban, tam, now = self.ban, self.tam, self.now
         gia = {}; tb = {}; ns = {**self.dang_no, **(no_som or {})}
         for n, (i, t, s) in enumerate(self.cho + list(them)): gia[-10 - n] = bong_gia(-10 - n, i, now - NGAY if i in self.dinh else t); tb[-10 - n] = TamBong(-10 - n, (), s, "minh", True, s, None, True)
-        bt = BanPro(ban, gia, now, self.xa, ns); lich = self._tinh(bt, TamThem(tam, tb), now)
+        bt = BanPro(ban, gia, now, self.xa, ns, self.gio_bam); lich = self._tinh(bt, TamThem(tam, tb), now)
         yen = {i for i in self.xa if i not in ns and i in lich.du_bao and not lich.du_bao[i][2]}
         if yen:
             for o in list(lich.o): lich.o[o] = [k for k in lich.o[o] if k.nguon not in yen]
@@ -121,7 +155,11 @@ class CuaPro(Cua):
         self.tt.duoc_giam = gap
         try: san = self.san_thu = super()._san(bt, lich, gap)
         finally: self.tt.duoc_giam = False
-        e = self.het_khien
+        tre = self.tre_dung
+        if tre > 0:                                                          # MẠNG TRỄ: máy chủ chấm trúng ở chỗ nó còn thấy mình (chỗ mình đứng `tre` giây trước) -> phải ra khỏi tia sớm hơn chừng ấy: mọi đợt nguy bắt đầu sớm lên (đầu kết thúc giữ nguyên = phía an toàn)
+            for i, ks in enumerate(san.khoang):
+                if ks: san.khoang[i] = gop([[a - tre, b] for a, b in ks])
+        e = self.het_khien - tre                                             # khiên cũng hết "sớm" chừng ấy với chỗ máy chủ còn thấy mình
         if e > self.now:
             for i, ks in enumerate(san.khoang):
                 if ks:

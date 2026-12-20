@@ -102,7 +102,7 @@ class VatPhamPro(VatPham):
 class VongPro(VongChoi):
     def __init__(self, dk, cs=None, ten_nguon="", su_kien=None, xem=False, tsp=None):
         super().__init__(dk, cs, ten_nguon, su_kien, xem); self.bm = BamMon(dk, self._sk); self.cb = CanhBang(dk, self.chup, self._sk, self.bm) if self.chup else None; self.o_do = (); self.tsp = tsp or doc_tsp(); self.nao = NaoPro(self.so, self.ts, self.tsp, self._sk, xem)
-        self.so_nhot = 0; self.nhot_cu = False; self.t_mau = 0.0; self.dut = []; self.tai = os.getloadavg()[0]
+        self.so_nhot = 0; self.nhot_cu = False; self.t_mau = 0.0; self.dut = []; self.tai = os.getloadavg()[0]; self.rtt = []; self.n_cu = 0
         if self.tsp["danh"]: self.vp = VatPhamPro(self.ts); self.vp.nao = self.nao; self.vp.bam_ten = lambda mon: self._bam(mon, self.o_do)
         _bv.noi_vong(self, lambda: bool(self.nao.mon.buoc or self.nao.mon.dl.dang or self.nao.mon.kip or self.nao.cua.xa))      # bảng V mở thì hoãn Space, không nuốt (4 trận cuối mất 6 / 723 lệnh đặt); đang dở đòn thì khoan mở bảng
 
@@ -179,6 +179,7 @@ class VongPro(VongChoi):
     def xu_ly(self, s, kieu_bong=None, o_do=(), mau=None):
         s, mau = self._mot_kieu(s, kieu_bong, mau); self.nao.dat_do(o_do, s.get("tui") or {}); self.nao.ctrl = s.get("ctrl"); self.nao.mo_bang = self.bm.ban; self.o_do = list(o_do); tiep = super().xu_ly(s, kieu_bong, o_do, mau); n = bool(self.ban.minh and self.ban.minh.nhot); self.so_nhot += n and not self.nhot_cu; self.nhot_cu = n
         self._nhot(s, s["t"]); m = self.ban.minh
+        if 0.5 < s["gio"] < 179 and s.get("tre_mang") is not None: self.rtt.append(s["tre_mang"]); self.n_cu += bool(self.tsp["danh"] and self.nao.tt.cu)      # mạng của trận: để biết trận có "sạch" không (review lô 6)
         if 0.5 < s["gio"] < 179 and s["t"] - self.t_mau > 0.06 and self.t_mau > 0: self.dut.append(round((s["t"] - self.t_mau) * 1e3))      # đứt mẫu: game hoặc máy nghẽn
         self.t_mau = s["t"]
         if self.cb and not self.xem and self.cb.nhip(s["t"], s.get("huong_nhan"), bool(m and not m.nhot and not m.guc and s["gio"] > 0.5)):
@@ -211,7 +212,8 @@ def choi_that(a, lop=None, so_may=4, level="cuc_kho", duoi="_pro", mo_xe=True):
             v = choi.mot_tran(a.choi, ph, cs, f, nd)
             if v is None: return 1
             la = [n.ten for n in v.ban.may if not v.nao.la_may(n)]; la and in_log(f"CÓ NGƯỜI THẬT trong trận: {la} -> KHÔNG TÍNH trận này")
-            in_log(f"tải máy đầu {v.tai:.0f} cuối {os.getloadavg()[0]:.0f}; đứt mẫu > 60 ms: {len(v.dut)} lần, lâu nhất {max(v.dut, default=0)} ms"); in_log(f"Khiên tự động mất {v.mat_auto} (= dính thật), bị nhốt {v.so_nhot}"); mo.append(f); sys.stdout.flush()
+            in_log(f"tải máy đầu {v.tai:.0f} cuối {os.getloadavg()[0]:.0f}; đứt mẫu > 60 ms: {len(v.dut)} lần, lâu nhất {max(v.dut, default=0)} ms"); rt = sorted(getattr(v, "rtt", ())) or [0.0]; pc = 100.0 * getattr(v, "n_cu", 0) / max(len(rt), 1); c_ = v.tsp["dat"]["sach"]
+            in_log(f"MẠNG {'SẠCH' if rt[int(len(rt) * .95)] < c_['tre_p95'] and pc < c_['cu_pt'] else 'KHÔNG SẠCH (đừng lấy trận này xếp hạng bản code)'}: trễ khứ hồi p50 / p95 {rt[len(rt) // 2] * 1e3:.0f} / {rt[int(len(rt) * .95)] * 1e3:.0f} ms, não coi là dữ liệu cũ {pc:.1f} % số nhịp (chi tiết + lệch vị trí: nao_pro/dat_lo.py)"); in_log(f"Khiên tự động mất {v.mat_auto} (= dính thật), bị nhốt {v.so_nhot}"); mo.append(f); sys.stdout.flush()
             if v.bo_tran(): raise DungLai("trận đứt giữa chừng lúc còn đang đánh: người dùng tự rời trận?")
             if v.so_nhot >= 2: raise DungLai(f"mình bị nhốt {v.so_nhot} lần trong 1 trận")
             in_log(f"về phòng: {ph.cho_phong(30)}"); guc = guc + 1 if v.guc else 0

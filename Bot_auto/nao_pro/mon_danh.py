@@ -185,6 +185,7 @@ class MonDanh:
         if self.buoc: return self._dinh(x, y, i0, suat, k, giua)
         if now - self.t_mon.get("remote", -9) < 0.25: return False, "vua_bam_kip"
         if not self.khi.ranh(now) or self.cho_nem: return None
+        if n.tt.ngung_noi: return None                                       # DỮ LIỆU CŨ / mạng trễ (review lô 6): không MỞ đòn món mới (Bóng điều khiển, Phi tiêu, Đinh lướt, Đinh khiên); đòn đang dở vẫn làm nốt
         # -- mở đòn: mỗi nhịp xét 1 loại cho nhẹ
         loai = self.luot % 3
         if loai == 0 and self.con("remote") > 0 and suat > 0 and giua and i0 not in n.san.bong and i0 not in cua.dinh and not any(a < now + 1.0 for a, _ in n.san.khoang[i0]):
@@ -303,7 +304,7 @@ class MonDanh:
             vung, _ = n.td.vung_no(o, now + 0.2, n.suc); lau = max(now - self.kip["hien"] - 0.6, 0.0)
             for i, t in kq.sach.items():
                 if i not in vung and not n.san.khoang[i] and t - now < 1.2 + lau: ds.append((nen.get(i, 0.0) + 24.0 + 20.0 * min(lau, 2.0) - 22.0 * min(t - now, 1.2 + lau), "ra_kip", i, "ra khỏi tia rồi kích", None))
-        elif not self.buoc and self.con("dart") > 0 and self.khi.ranh(now) and not self.cho_nem : self._cho_nem(kq, nen, ds)
+        elif not self.buoc and self.con("dart") > 0 and self.khi.ranh(now) and not self.cho_nem and not n.tt.ngung_noi: self._cho_nem(kq, nen, ds)
         elif self.buoc and self.o is not None and self.o in kq.sach: ds.append((40.0, "dinh", self.o, f"đòn Đinh: {self.buoc}", None))
 
     def _cho_nem(self, kq, nen, ds):

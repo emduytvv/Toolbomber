@@ -79,6 +79,84 @@ def kiem_kip():
     dung = not truoc and k <= 10; print("ĐẠT " if dung else "SAI ", "Bóng điều khiển ở hàng dưới, thân còn lệch xuống 10 px: phải tự kéo thân lên rồi kích được ngay", *(() if dung else (truoc, k, round(x), round(y)))); return dung
 
 
+def kiem_cu():
+    """BẢO VỆ KHI DỮ LIỆU CŨ / MẠNG TRỄ + các sửa theo review lô 6 (lịch dãy 2 quả, thiếu suất, Kim / pet). Bàn dựng tay, không đụng game"""
+    import contextlib, io, vong_noi
+    from kieu import Mau, Nguoi, Bong
+    ok = True; im = lambda: contextlib.redirect_stdout(io.StringIO())
+    def xem(ten, dung, *ct): nonlocal ok; ok &= bool(dung); print("ĐẠT " if dung else "SAI ", ten, *(() if dung else ct))
+    def buoc(n, ban, tam, s, dt, minh=None, them=None, bong=None, giu=None, **truong):
+        """thêm 1 nhịp: đổi trường của mình (minh), thêm trường thô (truong: tre_mang, goi...), bong = [(id, c, r, tầm)] thay danh sách bóng"""
+        t = s["t"] + dt; ng = [dict(x) for x in s["nguoi"]]; ng[0].update(minh or {}); s = {**s, "t": t, "gio": s["gio"] + dt, "nguoi": ng, **truong}; cu = ban.mau
+        m = cu._replace(t=t, gio=s["gio"], nguoi=tuple(x._replace(**{k: v for k, v in (minh or {}).items() if k in x._fields}) if x.minh else x for x in cu.nguoi), bong=cu.bong if bong is None else tuple(Bong(i, c, r, 0, 0, tm, "B") for i, c, r, tm in bong))
+        sks = ban.cap_nhat(m); tam.cap_nhat(ban, sks); q = n.quyet(ban, tam, s, sks, giu); return q, s
+    TRONG = ["..............."] * 6 + [".......M......."] + ["..............."] * 6; i0 = 6 * COT + 7
+    # ---- 1. nhận ra dữ liệu cũ + cửa dời giờ nổ sớm lên
+    with im(): n, ban, tam, q, s, sk = ban_tay(TRONG, bong=[(7, 3, 1.0, 5)], suc=7, so_bong=9, toc=10, may=[(12, 10)])
+    a0 = n.san.khoang[i0][0][0] - s["t"]; xem("mạng sạch: không coi là dữ liệu cũ, cửa không dời gì", not n.tt.cu and n.tt.tre_cu == 0 and n.cua.tre_dung == 0, n.tt.cu, n.tt.tre_cu)
+    with im(): q, s = buoc(n, ban, tam, s, 0.01, tre_mang=0.5)
+    a1 = n.san.khoang[i0][0][0] - s["t"]; xem("trễ khứ hồi 500 ms: coi là dữ liệu cũ, đợt nguy ở ô mình bắt đầu sớm lên ~0,45 s", n.tt.cu and 0.44 < n.tt.tre_cu < 0.47 and 0.42 < (a0 - 0.01) - a1 < 0.48, n.tt.cu, round(n.tt.tre_cu, 3), round(a0, 3), round(a1, 3))
+    xem("có ghi sự kiện pro_mang lúc chuyển sang dữ liệu cũ", any(k == "pro_mang" and v["cu"] for k, v in sk), [k for k, _ in sk][-5:])
+    with im(): n, ban, tam, q, s, sk = ban_tay(TRONG, suc=7, so_bong=9, toc=10, may=[(12, 10)]); q, s = buoc(n, ban, tam, s, 0.01, minh={"x2": s["nguoi"][0]["x"] - 120.0})
+    xem("hình và vị trí máy chủ báo về lệch 120 px: coi là dữ liệu cũ", n.tt.cu and n.tt.tre_cu > 0.2, n.tt.cu, round(n.tt.tre_cu, 3))
+    with im():
+        n, ban, tam, q, s, sk = ban_tay(TRONG, suc=7, so_bong=9, toc=10, may=[(12, 10)])
+        for k in range(5): q, s = buoc(n, ban, tam, s, 0.03, goi=1000 + k)
+        truoc = n.tt.cu
+        for k in range(12): q, s = buoc(n, ban, tam, s, 0.03, goi=1004)
+    xem("gói server đứng im 0,36 s: coi là dữ liệu cũ (gói đều 30 ms thì không)", n.tt.cu and not truoc, truoc, n.tt.cu, [round(z, 3) for z in n.tt.mang])
+    # ---- 2. lệnh bom chưa hiện: giữ theo giờ bấm
+    with im(): n, ban, tam, q, s, sk = ban_tay(TRONG, suc=7, so_bong=9, toc=10, may=[(12, 10)]); o = 6 * COT + 9; t_bam = s["t"]; n.cua.da_bam_space(o, t_bam, 7); q, s = buoc(n, ban, tam, s, 0.1); co = bool(n.cua.cho); q, s = buoc(n, ban, tam, s, 0.2)
+    xem("mạng sạch: lệnh bom 0,3 s chưa hiện thì quên (như cũ)", co and not n.cua.cho, co, n.cua.cho)
+    with im():
+        n, ban, tam, q, s, sk = ban_tay(TRONG, suc=7, so_bong=9, toc=10, may=[(12, 10)]); t_bam = s["t"]; n.cua.da_bam_space(o, t_bam, 7); q, s = buoc(n, ban, tam, s, 0.1, tre_mang=0.11)
+        for k in range(6): q, s = buoc(n, ban, tam, s, 0.05, tre_mang=0.04)
+    giu = bool(n.cua.cho); nguy = bool(n.san.khoang[6 * COT + 11]); xem("mạng có dấu hiệu trễ sau lúc bấm: 0,4 s chưa hiện vẫn giữ lệnh, vùng nổ của nó vẫn tính", giu and nguy, n.cua.cho, nguy)
+    with im(): q, s = buoc(n, ban, tam, s, 0.01, bong=[(77, 9, 6, 7)], tre_mang=0.04); q, s = buoc(n, ban, tam, s, 0.01, tre_mang=0.04)
+    db = n.cua.lich.du_bao.get(77); xem("bóng hiện trễ 0,41 s: đối chiếu đúng ô, lịch nổ tính theo GIỜ BẤM (sớm nhất = bấm + 2,87 s)", 77 in n.cua.gio_bam and not n.cua.cho and db and abs(db[0] - (t_bam + n.so.no_sau_min - n.so.bien_no)) < 0.02, n.cua.gio_bam, n.cua.cho, db and round(db[0] - t_bam, 3))
+    xem("có ghi pro_bong_tre", any(k == "pro_bong_tre" for k, _ in sk))
+    with im():
+        n, ban, tam, q, s, sk = ban_tay(TRONG, suc=7, so_bong=9, toc=10, may=[(12, 10)]); n.cua.da_bam_space(o, s["t"], 7); q, s = buoc(n, ban, tam, s, 0.1, tre_mang=0.11)
+        for k in range(42): q, s = buoc(n, ban, tam, s, 0.1, tre_mang=0.04)
+    xem("lệnh không bao giờ hiện: quá cho_toi_da (4 s) thì bỏ", not n.cua.cho, n.cua.cho)
+    # ---- 3. dữ liệu cũ: dừng nối, bỏ vòng đang dở; thiếu suất thì bỏ dãy 2 quả
+    H = kc.ve("#.#######", "M........", "#.#######", "#.#######"); ô = lambda c, r: (4 + r) * COT + 3 + c
+    def co_vong(cu, suat):
+        with im(): n, ban, tam, q, s, sk = ban_tay(H, bong=[(4, 4, 1.9, 3)], suc=7, so_bong=9, toc=10, may=[(9, 5)])
+        no = n.td.bong[0][3]; n.kh = {"no": no, "day": (ô(1, 1), ô(2, 1)), "gio": (no - 0.6, no - 0.45), "k": 0, "ra": (ô(3, 1),), "o": ô(1, 1), "tha": no - 0.6, "cho": -1, "moi": 0, "cuoi": 0, "v": None, "buoc": {}, "p": 0.2, "x": 1.0, "goc": 1, "tao": n.now}
+        n.tt.cu = n.tt.ngung_noi = cu; del sk[:]
+        with im(): n._ke_hoach(n.kq, suat)
+        return n.kh, [v["vi"] for k, v in sk if k == "pro_vong"]
+    kh, vi = co_vong(True, 5); xem("dữ liệu cũ: vòng nối đang dở bị bỏ (du_lieu_cu)", kh is None and vi == ["du_lieu_cu"], kh, vi)
+    kh, vi = co_vong(False, 1); xem("còn 1 suất mà vòng là dãy 2 quả: bỏ dãy (thieu_suat), không bấm quả đầu bằng điểm cả dãy", kh is None and vi == ["thieu_suat"], kh, vi)
+    with im(): n, ban, tam, q, s, sk = ban_tay(TRONG, suc=7, so_bong=9, toc=10, may=[(9, 6)]); n.tt.cu = n.tt.ngung_noi = True; r = n.mon.nhip(ban.minh.x, ban.minh.y, None, i0, 5, 0)
+    xem("dữ liệu cũ: không MỞ đòn món nào (Bóng điều khiển, Phi tiêu, Đinh lướt, Đinh khiên)", r is None and not n.bam and not n.mon.dl.dang and not n.mon.buoc, r, n.bam)
+    # ---- 4. lịch dãy 2 quả: đã duyệt = được dùng
+    with im(): n, ban, tam, q, s, sk = ban_tay(H, bong=[(4, 4, 1.9, 3)], suc=7, so_bong=9, toc=10, may=[(9, 5)])
+    no = n.td.bong[0][3]; V = vong_noi.vong.Vong; v = V(1, no, (ô(1, 1), ô(2, 1)), (no - 0.6, no - 0.45), -1, (ô(3, 1),), 0, 0, 0.3, 0.4); g = (no - 0.62, no - 0.47)
+    n.kh = None; n._nhan_vong((1.0, v._replace(gio=g), 0.2), g); a = n.kh["gio"][:2]; n._nhan_vong((1.0, v, 0.2)); b = n.kh["gio"][:2]
+    xem("dãy 2 quả: lịch vừa duyệt (dời sớm 20 ms) được dùng nguyên, chọn lại vòng cũ vẫn đúng lịch đó (không trừ lần hai)", a == g and b == g, [round(z - no, 3) for z in a], [round(z - no, 3) for z in b])
+    n.cua.cho.append((ô(5, 1), n.now, 7)); xem("bàn đổi (có lệnh bom mới): lịch cũ hết hiệu lực, phải duyệt lại", n._lich_da_duyet(v) is None)
+    # ---- 5. Kim / pet: xác nhận riêng
+    def thoat(bam_kim, tru, bang, hu=()):
+        with im():
+            n, ban, tam, q, s, sk = ban_tay(TRONG, suc=7, so_bong=9, toc=10, may=[(2, 2)]); n.tsp["pet"]["ma"] = "Pet051"; n.kim.ma = "Pet051"; n.tui = {"needle": 2}; n.mo_bang = bang
+            q, s = buoc(n, ban, tam, s, 0.01, minh={"nhot": 1}); q, s = buoc(n, ban, tam, s, 0.05, minh={"nhot": 1})
+            if bam_kim: n.kim.da_bam(s["t"])
+            q, s = buoc(n, ban, tam, s, 0.1, minh={"nhot": 1}); n.tui = {"needle": 2 - tru}; q, s = buoc(n, ban, tam, s, 0.05, minh={"nhot": 0}, hieu_ung=list(hu))
+            for k in range(8): q, s = buoc(n, ban, tam, s, 0.1, minh={"nhot": 0})
+        return next((v for k, v in sk if k == "pro_thoat"), None), n.kim.pet
+    e, pet = thoat(True, 1, True); xem("thoát nhờ Kim (túi trừ 1) dù bảng V đang mở: ghi là kim, không mất lượt pet (091251: 2 lần bị ghi nhầm là pet)", e and e["nho"] == "kim" and e["kim_tru"] == 1 and pet == 0, e, pet)
+    e, pet = thoat(False, 0, False, [("toi", "V/Pet/Pet051_Skill", 1, 1)]); xem("thoát có hiệu ứng Pet trong bộ nhớ, Kim không bị trừ: ghi là pet", e and e["nho"] == "pet" and e["kim_tru"] == 0 and pet == 1, e, pet)
+    e, pet = thoat(False, 1, False); xem("lớp chung đoán pet (chưa bấm Kim) nhưng túi Kim bị trừ, không có hiệu ứng Pet: sửa thành kim", e and e["nho"] == "kim" and pet == 0, e, pet)
+    # ---- 6. Space trên Đinh: giữ tới khi Đinh mất
+    with im():
+        n, ban, tam, q, s, sk = ban_tay(TRONG, suc=7, so_bong=9, toc=10, may=[(12, 10)]); n.cua.dinh = {o}; n.cua.da_bam_space(o, s["t"], 7); goc_lay = n.cua.lay_mon; n.cua.lay_mon = None
+        for k in range(6): q, s = buoc(n, ban, tam, s, 0.1)
+    xem("Space trên Đinh mà 0,6 s sau Đinh còn đó (mạng trễ): lệnh vẫn được giữ, hàng / cột Đinh vẫn là vùng sắp nổ (091251 giây 47,81)", bool(n.cua.cho) and bool(n.san.khoang[6 * COT + 11]), n.cua.cho)
+    return ok
+
+
 def kiem_tay():
     loi = []; ô = lambda c, r: (4 + r) * COT + 3 + c
     def xem(ten, dung, *ct): print("ĐẠT " if dung else "SAI ", ten, *ct); loi.append(ten) if not dung else None
@@ -192,9 +270,10 @@ def cham(files):
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("--ban-tay", action="store_true"); ap.add_argument("--giong", nargs="*"); ap.add_argument("--ban-ghi", nargs="*"); a = ap.parse_args(); ok = True
-    if not a.ban_tay and not a.giong and not a.ban_ghi: ap.error("cần --ban-tay, --giong FILE hoặc --ban-ghi FILE (không có gì để kiểm)")
+    ap = argparse.ArgumentParser(); ap.add_argument("--ban-tay", action="store_true"); ap.add_argument("--giong", nargs="*"); ap.add_argument("--ban-ghi", nargs="*"); ap.add_argument("--cu", action="store_true", help="chỉ các ca dữ liệu cũ / review lô 6"); a = ap.parse_args(); ok = True
+    if not a.ban_tay and not a.giong and not a.ban_ghi and not a.cu: ap.error("cần --ban-tay, --giong FILE hoặc --ban-ghi FILE (không có gì để kiểm)")
     if a.ban_tay: ok &= kiem_tay()
+    if a.cu or a.ban_tay: ok &= kiem_cu()
     if a.ban_tay:
         ok &= kiem_kip()
         ok &= kiem_o_cu()

@@ -1,5 +1,6 @@
 """PHÂN LOẠI GỐC MÚA bị bỏ trống (gốc đặt để farm tách riêng).   python loai_goc.py TRAN ...    cần bản ghi gọn (README)"""
-import sys; from ban_cham import *; from khop import SX; from collections import Counter, defaultdict
+import sys, os; from ban_cham import *; from khop import SX; from collections import Counter, defaultdict
+CUA = float(os.environ.get("CUA_GHEP", .25))          # ghép lệnh pro_don với bóng hiện đúng ô trong ngần này giây (mạng trễ: dat_lo.py nới theo trận)
 TEN = {"noi": "ĐƯỢC NỐI (có quả của mình hiện trong 0,9 s cuối)", "lay": "nổ SỚM vì lây cụm khác (không tới lượt nối)", "chet": "mình bị nhốt / gục / trận xong", "suat": "hết suất bóng", "ban": "bận: đang nối gốc khác / ra đòn món / chạm",
        "khong_duong": "không vòng nào tới kịp từ chỗ mình đứng", "khong_muc_tieu": "tới được nhưng không vòng nào có lợi ích (địch đã đi)", "cua": "có vòng có lợi ích mà cửa an toàn chặn", "khac": "có vòng có lợi ích mà không làm (chọn việc khác)"}
 def goc_mua(tr):
@@ -7,7 +8,7 @@ def goc_mua(tr):
     dung = set(); ra = []
     for e in tr.ev:
         if e["sk"] != "pro_don": continue
-        i = min((i for i, b in tr.B.items() if i not in dung and b[1] == e["o"] and -.02 <= b[0] - e["t"] <= .25), key=lambda i: tr.B[i][0], default=None)
+        i = min((i for i, b in tr.B.items() if i not in dung and b[1] == e["o"] and -.02 <= b[0] - e["t"] <= CUA), key=lambda i: tr.B[i][0], default=None)
         if i is not None: dung.add(i); ra.append((e, i))
     return ra
 def mot(tr, id_, don_id):
