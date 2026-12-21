@@ -113,4 +113,4 @@ Xong: `<thư mục>/tom_tat.txt`, dòng cuối `XONG ma N` (0 không thấy lỗ
 `do_dac/nang.sh` (thêm 20/12, mặc định như cũ): `NANG_SO=4` cho tối đa 4 chỗ; đợi khi có khoá "đang đánh".
 
 ## do_buoc3.py (21/12/2026)
-Đo từng dòng của bước 3 (ba món kích nổ) từ bản ghi: `PY cham/do_buoc3.py --cu <trận> --moi <trận> [--tung-cu]`. Kết quả từng cú lấy của `bang_diem.kich`; các phép đo thêm (dòng 2–10) chưa thẩm định, chỉ để so hai bản.
+Đo từng dòng của bước 3 (ba món kích nổ) từ bản ghi: `PY cham/do_buoc3.py --cu <trận> --moi <trận> [--tung-cu]`. Kết quả từng cú lấy của `bang_diem.kich`; các phép đo thêm (dòng 2–8) chưa thẩm định, chỉ để so hai bản.

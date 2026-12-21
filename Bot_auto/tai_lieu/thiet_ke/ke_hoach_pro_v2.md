@@ -58,10 +58,9 @@ Nguồn: [thao_luan_slide_20261220.md](thao_luan_slide_20261220.md) (mục 5 là
 - Bắn xa hay gần không quan trọng.
 - Địch đứng yên núp thì chủ động kích.
 - Kéo 2–3 quả rồi mới Đinh / tiêu / kích.
-- Kích hụt thì bồi ngay món khác. Không kích chỉ để lùa.
 - Bóng điều khiển đặt là nổ nhanh (người giỏi thấy hộp là chạy ngay → tính địch biết từ lúc hộp hiện). Không để dành.
 - Đan xen bom với món để địch không đoán được. Bào đồ cứu bằng cả bom lẫn 3 món.
-- Bom của địch cũng bắn Phi tiêu vào được.
+- *(Người dùng BỎ 2 dòng ngày 21/12 ~18:10: "Kích hụt thì bồi ngay món khác. Không kích chỉ để lùa." và "Bom của địch cũng bắn Phi tiêu vào được." Không làm, không đo, không đề xuất lại. Bước 3 còn 8 dòng.)*
 
 ## Bước 4. Dồn địch hết đường + nối tự do (code lại nhiều nhất)
 - Một thuật toán chung cho mọi map, không gắn với trụ hay cột.

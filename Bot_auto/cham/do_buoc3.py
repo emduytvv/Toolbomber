@@ -2,7 +2,7 @@
 
     PY cham/do_buoc3.py --cu 134115 134737 135408 --moi 170501 170815 171132
 
-Kết quả từng cú món (ích / gặp khiên / phí) lấy đúng của bang_diem.kich. Phần đo thêm ở đây (phản xạ, hướng, đứng yên, kéo, bồi, đan xen) là phép MỚI, viết 21/12/2026,
+Kết quả từng cú món (ích / gặp khiên / phí) lấy đúng của bang_diem.kich. Phần đo thêm ở đây (phản xạ, hướng, đứng yên, kéo, đan xen) là phép MỚI, viết 21/12/2026,
 CHƯA THẨM ĐỊNH: chỉ để so hai bản trên cùng thước, không làm ngưỡng tự động.
 """
 import argparse, hashlib, statistics as tk, sys
@@ -13,7 +13,7 @@ import bang_diem as bd
 
 TEN = {"pin": "Đinh", "dart": "Phi tiêu", "remote": "Bóng điều khiển"}
 KIEU = {v: k for k, v in bd.MON_DANH.items()}
-YEN, BOI, XA = .25, .76, 160      # s đứng yên coi là núp; s bồi sau lúc nổ; px (cộng hai trục) coi là xa = 4 ô
+YEN, XA = .25, 160      # s đứng yên coi là núp; px (cộng hai trục) coi là xa = 4 ô
 
 
 def vet(f):
@@ -91,9 +91,8 @@ def mot(ten):
                 m = tai(minh, q[0]); tinh = True; dip += bool(m) and abs(m[1] - q[1]) + abs(m[2] - q[2]) <= 320
     bom = sorted(b["t"] for b in san.bong.values() if b["minh"] and b["id"] not in san.kip)
     xen = [any(a["t"] < b < c["t"] for b in bom) for a, c in zip(ra, ra[1:])]
-    boi = [any(0 <= c["t"] - a["t"] <= BOI + .3 for c in ra[i + 1:]) for i, a in enumerate(ra) if a["kq"] == "hut"]
     dinh = [z for z in r["ds"] if not z["minh"] and not z.get("gia_han") and z.get("nguon") == "minh"]
-    return dict(phut=r["gio"] / 60, cu=ra, dip=dip, xen=xen, boi=boi, cach=[c["t"] - a["t"] for a, c in zip(ra, ra[1:])], do_mon=sum("don" in z for z in dinh), do_bom=sum("don" not in z for z in dinh))
+    return dict(phut=r["gio"] / 60, cu=ra, dip=dip, xen=xen, cach=[c["t"] - a["t"] for a, c in zip(ra, ra[1:])], do_mon=sum("don" in z for z in dinh), do_bom=sum("don" not in z for z in dinh))
 
 
 def ti(a, b): return f"{a}/{b}" + (f" ({100 * a / b:.0f} %)" if b else "")
@@ -102,8 +101,8 @@ def tv(ds, d=2): return f"{tk.median(ds):.{d}f} s (n={len(ds)})" if ds else "kh�
 
 def bang(ds):
     c = [z for d in ds for z in d["cu"]]; g = lambda f: [z for z in c if f(z)]; tr = lambda q: ti(sum(z["kq"] == "trung" for z in q), len(q)); ph = sum(d["phut"] for d in ds)
-    n_boi = [x for d in ds for x in d["boi"]]; xen = [x for d in ds for x in d["xen"]]; h = [z["dung_huong"] for z in c if "dung_huong" in z]; doi = [z["doi"] for z in c if z.get("doi") is not None]
-    P = [(z["P"], z["kq"] == "trung") for z in c if z["P"] is not None and z["kq"] in ("trung", "hut")]; kip = [z["dat_no"] for z in c if z.get("dat_no") is not None]; tieu = g(lambda z: z["mon"] == "dart")
+    xen = [x for d in ds for x in d["xen"]]; h = [z["dung_huong"] for z in c if "dung_huong" in z]; doi = [z["doi"] for z in c if z.get("doi") is not None]
+    P = [(z["P"], z["kq"] == "trung") for z in c if z["P"] is not None and z["kq"] in ("trung", "hut")]; kip = [z["dat_no"] for z in c if z.get("dat_no") is not None]
     ra = [("1. Chỉ bấm khi tính ra trúng", "")]
     for m, t in TEN.items():
         q = g(lambda z: z["mon"] == m); ra.append((f"   {t}: P đạt ngưỡng lúc bấm", ti(sum(bool(z["dat"]) for z in q), len(q))))
@@ -114,11 +113,9 @@ def bang(ds):
            ("4. Bắn gần (<= 4 ô): trúng", tr(g(lambda z: "xa" in z and z["xa"] <= XA))), ("   Bắn xa (> 4 ô): trúng", tr(g(lambda z: "xa" in z and z["xa"] > XA))),
            ("5. Cú vào máy đang đứng yên >= 0,25 s: trúng", tr(g(lambda z: z.get("yen", 0) >= YEN))), ("   Dịp máy đứng yên trong 8 ô, mỗi phút", f"{sum(d['dip'] for d in ds) / ph:.1f}"),
            ("6. Món nổ cả cụm từ 2 quả trở lên", ti(sum(z["n_no"] >= 2 for z in c), len(c))), ("   từ 3 quả trở lên", ti(sum(z["n_no"] >= 3 for z in c), len(c))), ("   trúng khi nổ >= 2 quả", tr(g(lambda z: z["n_no"] >= 2))),
-           ("7. Hụt rồi bồi món khác ngay", ti(sum(n_boi), len(n_boi))),
-           ("8. Bóng điều khiển: đặt tới kích, giữa", tv(kip)), ("   lâu nhất", f"{max(kip):.2f} s" if kip else "không có mẫu"),
-           ("9. Giữa hai món có thả bom thường", ti(sum(xen), len(xen))), ("   Cách nhau giữa hai món, giữa", tv([x for d in ds for x in d["cach"]], 1)),
-           ("   Máy dính do bom thường / do món, mỗi trận", f"{sum(d['do_bom'] for d in ds) / len(ds):.1f} / {sum(d['do_mon'] for d in ds) / len(ds):.1f}"),
-           ("10. Phi tiêu ném vào bom địch", ti(sum(bool(z.get("dich")) for z in tieu), len(tieu)))]
+           ("7. Bóng điều khiển: đặt tới kích, giữa", tv(kip)), ("   lâu nhất", f"{max(kip):.2f} s" if kip else "không có mẫu"),
+           ("8. Giữa hai món có thả bom thường", ti(sum(xen), len(xen))), ("   Cách nhau giữa hai món, giữa", tv([x for d in ds for x in d["cach"]], 1)),
+           ("   Máy dính do bom thường / do món, mỗi trận", f"{sum(d['do_bom'] for d in ds) / len(ds):.1f} / {sum(d['do_mon'] for d in ds) / len(ds):.1f}")]
     return ra
 
 
@@ -132,7 +129,7 @@ def main():
     cot = [bang(ds) for ds in nhom]
     print(f"{'':56}" + "".join(f"{t + f' ({len(ds)} trận)':>26}" for t, ds in zip(("CŨ", "MỚI"), nhom)))
     for i, (ten, _) in enumerate(cot[0]): print(f"{ten:56}" + "".join(f"{c[i][1]:>26}" for c in cot))
-    print("Dòng 2–10 là phép đo mới, CHƯA THẨM ĐỊNH.")
+    print("Dòng 2–8 là phép đo mới, CHƯA THẨM ĐỊNH.")
 
 
 if __name__ == "__main__":

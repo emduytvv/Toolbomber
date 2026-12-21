@@ -156,6 +156,7 @@ Phần THI HÀNH (đứng chờ ô sạch, bấm quả cuối đúng 0,28–0,35
 - **Rủi ro.** Lịch sử dính của HLM36 nằm ở quả thứ 2–3 (lô 3: 3 / 4 lần mất khiên). Giữ luật "xác nhận từng quả rồi mới kéo tiếp" và "được bỏ quả chót".
 
 ### B4. Bom của địch cũng là gốc
+> **Người dùng BỎ phần Phi tiêu vào bom địch khỏi luật bước 3 (21/12/2026 ~18:10).** Không làm thêm theo mục này.
 - **Nói gì.** Lịch nổ không phân biệt chủ. Ba cách dùng: (1) nối quả mình vào cụm của địch (quả mình nổ theo giờ bom họ); (2) cầu từ cụm già của mình sang bom NON của địch: bom họ nổ sớm trong khi họ còn đứng gần nó; (3) dùng dãy bom của họ làm tường.
 - **Vì sao.** Người dùng: "có thể nối chính bom của địch luôn". [BẰNG CHỨNG] 23@35,5: địch đang kéo 4 quả, Bóng điều khiển của pro quét cả 4, bọc cuối; 02@58,5; trong 73 lần pro bị dính, 18 lần là đang tự kéo / kích mà thân còn trên tia (nhóm lớn thứ hai): người chơi yếu nhất là LÚC ĐANG ĐẶT BOM. Người vừa thả bom luôn còn đứng trong chữ thập của nó thêm ~0,2–0,5 s.
 - **Tính.** Bom địch vào `vong.cum` như bom mình (đã vậy). Tầm: dùng `pw` khi Radar bật; không có thì luật hai biên (tính trúng: tầm ngắn nhất từng thấy của họ; tính an toàn của mình: dài nhất). Cửa sổ "địch đang kéo": địch có ≥ 2 quả hiện trong 0,5 s gần nhất và thân còn trong vùng các quả đó → xét ngay cầu / món kích vào bất kỳ quả nào trong đó (mục D5).
@@ -255,6 +256,7 @@ Giờ địch cần để né (tốc 10, phản xạ 0,15 s): tia ngang có lố
 - **Rủi ro.** Mình tự xây tường sau lưng (lỗi cũ "rải 3 quả sau lưng"): lối ra phải ở PHÍA TRƯỚC dãy. Không làm khi địch còn khiên.
 
 ### C6. Kích hụt thì bồi món khác trong 0,76 giây
+> **Người dùng BỎ luật này (21/12/2026 ~18:10).** Không làm; công tắc `cum.boi` để tắt.
 - **Nói gì.** Đòn kích hụt vẫn để lại tia cháy 0,76 s: tia là tường. Địch vừa né xong đang ở một **túi** nhỏ cạnh tia, chỗ đứng gần như biết chắc. Nếu có món thứ hai đưa được tia vào túi đó trước khi tường tan và phép tính ra trúng: bấm ngay. Không có thì thôi, không bấm cho có.
 - **Vì sao.** Người dùng (câu 9): "kích nổ xịt rồi tiêu tiếp". [BẰNG CHỨNG] 18@64–65: Bóng điều khiển ép xuống h9, tiêu bắn h10, bọc cuối; 34@24,9: Đinh ép lên rồi tiêu đánh đôi dưới. Phản ví dụ: xả 6 món khi đã bọc (19), 3 Bóng điều khiển chạy sau người (09).
 - **Tính.** Ngay khi đòn 1 nổ: chạy A1 với tia mới làm ô chặn tới t_nổ + 0,76; túi = tập ô địch còn tới được. Túi ≤ 4 ô và có món đưa tia phủ cả túi với P ≥ ngưỡng → bấm. Lúc LẬP đòn 1 đã chấm luôn "nếu hụt thì có bồi không": phương án có sẵn quả thứ hai cạnh túi dự kiến được cộng điểm (đòn hai lớp, E3). Cặp đòn tính là MỘT đòn: bỏ khoảng nghỉ 3 s giữa hai đòn món (`mon.cach_don`) cho riêng cú bồi.

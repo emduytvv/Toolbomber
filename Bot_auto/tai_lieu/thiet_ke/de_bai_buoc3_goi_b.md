@@ -1,5 +1,7 @@
 # Đề bài bước 3, gói B · Ba món kích nổ: DỰNG CỤM RỒI KÍCH · viết 21/12/2026 ~14:15
 
+> **ĐỔI 21/12 ~18:10 (người dùng): BỎ "hụt thì bồi" (việc 3, `boi`) và "bom địch cũng bắn Phi tiêu" (việc 1b, `tieu_cum`).** Hai công tắc để TẮT.
+
 Thuộc [ke_hoach_pro_v2.md](ke_hoach_pro_v2.md) bước 3. Gói A (`0abbb53`) đã có phép tính trúng P dùng chung ([de_bai_buoc3_goi_a.md](de_bai_buoc3_goi_a.md)). Người làm: 1 agent Fable 5.2 high. Người soi: Codex. Thiết kế đã có: [pro_tan_cong.md](pro_tan_cong.md) mục C4, C5, C6, B3, B4.
 
 ```
