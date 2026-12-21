@@ -4,7 +4,7 @@
 
 ## 1. Đang ở đâu
 - **Mục tiêu:** bot HLM36 tự chơi bằng dữ liệu bộ nhớ game (chỉ đọc), đích là đánh như pro. Kế hoạch 7 bước: [ke_hoach_pro_v2.md](tai_lieu/thiet_ke/ke_hoach_pro_v2.md).
-- **Bản não đang dùng: `e6ca429`** (nhánh `bot-auto`, chưa đẩy lên mạng). Gồm bước 3 gói A (phép tính trúng P) + gói B sửa 2 (Bóng điều khiển).
+- **Bản não đang dùng: `e6ca429`** (nhánh `bot-auto`, chưa đẩy lên mạng). Gồm bước 3 gói A (phép tính trúng P) + gói B sửa 2 (Bóng điều khiển). Đánh lô thì dùng commit MỚI NHẤT của nhánh (não y hệt `e6ca429`, thêm phần chép số cho bảng theo dõi; dùng commit cũ thì bảng có thể trống).
 - **Máy (20:05):** game HLM36 PID 4339 (bản 3.0.1) ở SẢNH, không phòng mở. Không lô, không Codex, không agent nào đang chạy. Có thêm một game khác bản 3.0.2 đang mở, không phải phiên này mở: game vừa có bản mới, HLM36 cập nhật thì phải mở bằng `dylib/mo_game.sh 1` và kiểm lại ô nhớ.
 - **Người dùng dặn: tổng kết rồi chuyển agent.** Phiên cũ đã dừng, không làm tiếp bước 2.
 
