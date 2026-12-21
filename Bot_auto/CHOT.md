@@ -62,6 +62,13 @@ ngoặc), chỉ giữ TƯ DUY + LUẬT GAME, bỏ phần riêng của bot nhìn 
 
 ## 4. Luật game người dùng xác nhận
 - Tia còn trên ô sau khi nổ VẪN gây dame (~0,5 s): cấm bước vào ô có tia tới khi tan hẳn (10).
+- **NỬA Ô LÀ GÌ, lời người dùng 21/12/2026 ~06:45 (nguyên văn): "đứng 1 phần ở hàng, cột đó, vẫn đặt bom được ở hàng, cột đó, nhưng không dính dame".** Tức: đứng LỆCH sao cho
+  bom mình bấm vẫn rơi vào hàng / cột đó, còn tia chạy dọc hàng / cột đó thì không trúng mình. Đây là đích của bước 2 (dạy não làm việc này thường xuyên: nối bom, kích nổ từ tư thế lệch).
+  Số đo thật 21/12 (mới ít mẫu): tia ngang ở hàng mình, đứng lệch xuống ≥ 6,8 px: 0/4 dính; đứng lệch xuống tới 15,8 px bom vẫn rơi vào hàng đó (3/3), lệch 19,8 px thì rơi xuống hàng dưới
+  → cửa sổ "đặt được mà không dính" của HÀNG khoảng 7–16 px. Tia dọc ở cột mình, lệch ngang ≥ 16,5 px: 0/2 dính. Bom của chính mình còn nhánh vuông góc: muốn nổ ngay mà không dính thì
+  đứng ở GÓC ô (lệch cả hai chiều), khớp lời cũ "đi 1/2 rồi giẫm ở góc" (dòng Đinh bên dưới).
+- **Phép đo không được cản việc làm** (người dùng 20/12, bảng chốt thảo luận slide: "không chờ đo hết mới làm, cái gì thiếu thì sau này đi đánh rank đo thêm"). 21/12 Claude chính đã sa vào đo trực tiếp
+  gần 4 tiếng (13 trận, 11 lượt): sai với lời này. Từ 06:45: dừng đo trực tiếp, rút số từ bản ghi các lô đã có, làm gói code ngay.
 - Đứng nửa ô (thân vắt 2 ô): tia ở 1 trong 2 ô có thể không trúng; chỉ dùng làm chỗ trú CUỐI CÙNG (9). **ĐỔI 20/12/2026: người dùng coi nửa ô là NỀN của mọi thứ, phải train kỹ (mục 11, thảo luận slide); vế "chỉ làm chỗ trú cuối cùng" không còn đúng.**
 - Bóng của nick bạn cũng gây trúng (5).
 - **Máy Cực khó: tầm nổ TĂNG KHI NHẶT NƯỚC** như người (người dùng 18/12/2026). Bộ nhớ không lưu tầm máy → bot tự tính:
