@@ -1,6 +1,6 @@
-# Đề bài bước 2 (mở lại) · ĐƯỜNG MOVE NÂNG CAO làm đường đi mặc định · viết 21/12/2026 ~22:20
+# Đề bài bước 2 (mở lại) · ĐƯỜNG MOVE NÂNG CAO làm đường đi mặc định · viết 21/12/2026 ~21:58
 
-Thuộc [ke_hoach_pro_v2.md](ke_hoach_pro_v2.md) bước 2. Người làm: 1 agent Claude Opus, effort high (tư duy + code). Người soi: Codex. Người dùng đã bàn và duyệt tư duy ngày 21/12 ~21:30–22:10 ([CHOT.md](../../CHOT.md) mục 4, khối "BÀN LẠI BƯỚC 2").
+Thuộc [ke_hoach_pro_v2.md](ke_hoach_pro_v2.md) bước 2. Người làm: 1 agent Claude Opus, effort high (tư duy + code). Người soi: Codex. Người dùng đã bàn và duyệt tư duy ngày 21/12 ~21:30–21:57 ([CHOT.md](../../CHOT.md) mục 4, khối "BÀN LẠI BƯỚC 2").
 Ảnh minh hoạ: [duong_move_nang_cao.png](../duong_move_nang_cao.png), [nua_o_cot_c2.png](../nua_o_cot_c2.png), [nua_o_hang_h5.png](../nua_o_hang_h5.png).
 
 ```
@@ -29,7 +29,7 @@ có tia >= 316 px² trong 480)
   tai_lieu/thiet_ke/pro_nen_tang.md mục A1–A3, A6 (rủi ro trượt làn, bị kéo về tâm làn); mon/di_dung.py (đoán trượt); nao_pro/nua_o.py; tai_lieu/phan_tich/20261221_buoc2_goi_b_soi.md,
   20261221_buoc2_goi_b_sua1.md, 20261221_buoc2_goi_c_sua1.md, 20261221_pro_lo12_13.md (nửa ô đã làm tới đâu, chỗ nào từng gây lo); 20261221_buoc3_goi_b_soi3.md mục 4 (lỗi của VIỆC 0).
 
-SỐ NỀN (đo 21/12 ~22:15 bằng cham/do_buoc2.py; "bản trước" = lô 17d + 18, 6 trận; "bản gốc" = lô 19, 3 trận 191851 192205 192520, não e6ca429; 4 máy Cực khó, Thuyền Chiến 15, mạng sạch)
+SỐ NỀN (đo 21/12 ~21:55 bằng cham/do_buoc2.py; "bản trước" = lô 17d + 18, 6 trận; "bản gốc" = lô 19, 3 trận 191851 192205 192520, não e6ca429; 4 máy Cực khó, Thuyền Chiến 15, mạng sạch)
   | Dòng                                                         | Lô 17d + 18 (6 trận)        | Lô 19 = BẢN GỐC (3 trận)   |
   | 1. Thời gian ĐI THEO đường / thời gian có đường              | 67,4 / 980,9 s = 6,9 %      | 28,6 / 483,6 s = 5,9 %     |
   |    lúc đang đi DỌC (đường cột)                               | 2,8 / 412,5 s = 0,7 %       | 1,4 / 218,6 s = 0,6 %      |
