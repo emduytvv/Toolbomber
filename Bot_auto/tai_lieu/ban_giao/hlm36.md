@@ -243,6 +243,8 @@ Từ `Bot_auto/`, `PY` = `~/SacNuocAutoClick/.venv/bin/python`:
 **Vòng 2a (20/12 ~15:30, sau soi Codex [../phan_tich/20261220_soi_ha_tang.md](../phan_tich/20261220_soi_ha_tang.md)):** mọi đường đánh (`danh_lo`, `vong_pro --choi`, `phong_lo`) dùng CHUNG
 `nao_pro/dieu_phong.py` (cổng kiểm nick / kênh / màn / cờ nhường ngay trước từng cú bấm / phím; dựng 1 lần, chỉ chơi trong đúng phòng đã xác minh; dọn có xác nhận) + `nao_pro/choi_lo.py`
 (con chơi bản não bất kỳ, không bao giờ dựng phòng) + khoá flock. `vong_pro.py` bỏ `--ten / --kenh / --o-lai / --ke-ban`; `--giu-phong / --cua-so / --dung-khi-bam` không còn tác dụng.
+Từ 21/12/2026, có thể đưa game lên trước để xem. Tool chỉ ghi khi game lên trước hoặc hết ở trước. Không đọc được tiêu điểm thì vẫn chạy.
+Tránh gõ phím khi xem. Nếu game nhận hướng lạ quá 1 giây, bot nhả phím và chờ 0,4 giây. Nếu vẫn có hướng thì nhường quyền. Để khôi phục cách khoá cũ, đặt `KHOA_KHI_GAME_TRUOC = True` trong `nao_pro/dieu_phong.py`.
 Mã và lệnh thử từng chốt: [../../cham/README.md](../../cham/README.md) mục 2. Đoạn dưới là bản trước vòng 2a.
 An toàn mới trong `vong_pro.py` (cũng dùng khi gọi thẳng): đọc bộ nhớ đúng nick + đúng kênh (`free6`, json 0x7bca38) TRƯỚC cú bấm đầu, sai thì mã 5 không bấm gì; `phong_khoa`
 kiểm lại trước nút TẠO PHÒNG; dựng / khoá hỏng thì rời phòng về sảnh; `finally` rời phòng / đóng bảng (trừ khi đang trong trận hoặc người dùng cầm game; `--o-lai` để ở lại phòng);

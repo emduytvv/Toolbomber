@@ -748,11 +748,18 @@ def don(ph, cong, log, ma_phong=None, mo_bang=False):
     except Exception as e: log(f"dọn lỗi {e!r}"); return False
 
 
+# 21/12/2026, người dùng báo “cứ mỗi lần tôi click vào game bom là nó tự dừng lại”.
+# Mặc định cho phép đưa game lên xem. Bật True để khoá cả khi không đọc được tiêu điểm.
+KHOA_KHI_GAME_TRUOC = False
+
+
 class CanhNguoi:
-    """Suốt lô, kể cả khi game đã ở trước ngay từ đầu."""
+    """Theo dõi tiêu điểm suốt lô. VongPro._phim_la kiểm hướng người chơi riêng."""
     def __init__(self, pid, cong=None):
         self.pid, self.cong = pid, cong
         self.nghi = threading.Event()
+        self._khoa_doc = threading.Lock()
+        self._dang_truoc = False
         if cong: cong.canh = self
         self.kiem()
         self.luong = threading.Thread(target=self._vong, daemon=True)
@@ -766,12 +773,24 @@ class CanhNguoi:
         except Exception: return None
 
     def kiem(self):
-        x = self._truoc()
-        if x == self.pid or x is None:
-            ly = "game ở trước" if x else "không xác định được cửa sổ ở trước"
-            if self.cong: self.cong.hong = self.cong.hong or ly
-            an_toan.nhuong(self.pid, ly)
-            self.nghi.set()
+        # Cong.kiem và luồng canh có thể cùng đọc ngay trước một lệnh.
+        with self._khoa_doc:
+            if self.nghi.is_set(): return
+            x = self._truoc()
+            if KHOA_KHI_GAME_TRUOC and (x == self.pid or x is None):
+                ly = "game ở trước" if x == self.pid else "không xác định được cửa sổ ở trước"
+                if self.cong: self.cong.hong = self.cong.hong or ly
+                an_toan.nhuong(self.pid, ly)
+                self.nghi.set()
+                return
+            if x is None: return  # giữ trạng thái đã biết, không suy ra game vừa lùi
+            truoc = x == self.pid
+            if truoc == self._dang_truoc: return
+            self._dang_truoc = truoc
+            # Con thừa kế khoá. Chỉ cha ghi để không lặp cùng một lần đổi.
+            if not os.environ.get("SACNUOC_KHOA_FD"):
+                log = self.cong.log if self.cong else print
+                log("game lên trước" if truoc else "game hết ở trước")
 
     def _vong(self):
         while not self.nghi.wait(.2):

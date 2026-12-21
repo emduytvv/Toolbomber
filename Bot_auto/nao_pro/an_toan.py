@@ -11,7 +11,8 @@
     KHOÁ "ĐANG ĐÁNH" = khoá hệ điều hành (flock) trên tệp KHOA, tự nhả khi tiến trình giữ nó chết:
         lô / trận thật giữ khoá ĐỘC QUYỀN (giu_khoa_lo); việc nặng (do_dac/nang.sh qua do_dac/khoa_chung.py) giữ khoá CHIA SẺ -> hai bên không chạy chồng nhau.
         Cha truyền fd khoá cho con (biến SACNUOC_KHOA_FD + pass_fds): khoá còn tới khi cả cha lẫn con đều dừng.
-    CỜ NHƯỜNG QUYỀN: tệp /tmp/sacnuoc_nhuong_<pid>: người dùng đã cầm game -> mọi tool lô KHÔNG gửi gì nữa. Gỡ khi người dùng trả quyền: python nao_pro/an_toan.py --tra-quyen PID
+    CỜ NHƯỜNG QUYỀN: tệp /tmp/sacnuoc_nhuong_<pid> chặn mọi tool lô gửi tiếp. Mặc định đưa game lên xem không đặt cờ.
+        Hướng lạ vẫn còn sau khi bot nhả phím thì nhường. Gỡ khi người dùng trả quyền bằng python nao_pro/an_toan.py --tra-quyen PID
 """
 import fcntl, json, os, struct, subprocess, sys, threading, time
 

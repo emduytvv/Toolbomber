@@ -154,7 +154,7 @@ class Thu(unittest.TestCase):
         def tran(vp, choi, ph, cong, lop, *args):
             thu.append("đánh")
             if tinh_huong == "nhường":
-                self.nhuong = "game ở trước"
+                self.nhuong = "người dùng đang giữ phím hướng"
                 cong.co()
             if tinh_huong == "TERM":
                 thu.append("Space xuống")
@@ -199,7 +199,7 @@ class Thu(unittest.TestCase):
         self.assertEqual(self.do_gia("TERM"), (143, ["canh","dựng","đánh","Space xuống","Space lên","dọn","xong","tắt"]))
 
     def test_do_nhuong(self):
-        """Đo, người dùng cầm game giữa trận thì dừng, không dọn"""
+        """Đo, cờ nhường do giữ hướng giữa trận vẫn dừng, không dọn"""
         self.assertEqual(self.do_gia("nhường"), (7, ["canh","dựng","đánh","tắt"]))
 
     def test_do_mo(self):
@@ -742,13 +742,101 @@ class Thu(unittest.TestCase):
         self.assertFalse(self.don())
         self.assertNotIn(CP.VE,self.gui)
 
+    def canh_gia(self, truoc):
+        st = ExitStack()
+        self.addCleanup(st.close)
+        st.enter_context(patch.dict(os.environ, SACNUOC_KHOA_FD=""))
+        self.cua_so = st.enter_context(patch.object(p.CanhNguoi, "_truoc", return_value=truoc))
+        canh = p.CanhNguoi(PID, self.cong)
+        st.callback(canh.dung)
+        return canh
+
     def test_game_truoc(self):
-        """Game đã ở trước lúc bắt đầu"""
-        with patch.object(p.CanhNguoi,"_truoc",return_value=PID):
-            canh = p.CanhNguoi(PID,self.cong)
-            canh.dung()
+        """Game ở trước ngay từ đầu vẫn dựng và dọn được"""
+        canh = self.canh_gia(PID)
+        self.assertFalse(canh.nghi.is_set())
+        self.assertEqual(self.dung(), "R344")
+        self.assertTrue(self.don())
+        a.nhuong.assert_not_called()
+
+    def test_game_xem_giua_lo(self):
+        """Đưa game lên xem giữa lô vẫn đi hết 6 trận và về sảnh"""
+        truoc = Mock(return_value=PID-1)
+        self.assertEqual(self.danh(truoc=truoc), (0,6))
+        a.nhuong.assert_not_called()
+
+    def test_game_doi(self):
+        """Chỉ ghi một dòng mỗi lần đổi, mất dấu cửa sổ không tính là đổi"""
+        canh = self.canh_gia(None)
+        for pid in (PID-1, PID, PID, None, PID, PID-1, PID-2, None):
+            self.cua_so.return_value = pid
+            canh.kiem()
+        self.assertFalse(canh.nghi.is_set())
+        self.cong.co()
+        a.nhuong.assert_not_called()
+        self.assertEqual([c.args[0] for c in self.cong.log.call_args_list],
+                         ["game lên trước", "game hết ở trước"])
+
+    def test_game_con(self):
+        """Con thừa kế khoá để cha ghi dòng đổi tiêu điểm duy nhất"""
+        canh = self.canh_gia(PID-1)
+        with patch.dict(os.environ, SACNUOC_KHOA_FD="9"):
+            self.cua_so.return_value = PID
+            canh.kiem()
+            self.cua_so.return_value = PID-1
+            canh.kiem()
+        self.cong.log.assert_not_called()
+        a.nhuong.assert_not_called()
+
+    def test_game_khoa_cu(self):
+        """Bật lại chốt cũ thì game ở trước vẫn khoá và nhường"""
+        with patch.object(p, "KHOA_KHI_GAME_TRUOC", True):
+            canh = self.canh_gia(PID)
+        self.assertTrue(canh.nghi.is_set())
+        a.nhuong.assert_called_once_with(PID, "game ở trước")
         with self.assertRaises(p.CanNguoi): self.dung()
         self.assertFalse(self.gui)
+
+    def test_game_khoa_cu_khong_ro(self):
+        """Bật chốt cũ thì không đọc được cửa sổ vẫn khoá"""
+        with patch.object(p, "KHOA_KHI_GAME_TRUOC", True):
+            canh = self.canh_gia(None)
+        self.assertTrue(canh.nghi.is_set())
+        a.nhuong.assert_called_once_with(PID, "không xác định được cửa sổ ở trước")
+        with self.assertRaises(p.CanNguoi): self.cong.co()
+
+    def vong_xem(self):
+        self.canh_gia(PID)
+        self.cong.co()
+        dk = NS(thu=False, phim=0, p=Mock(), nha_het=Mock())
+        return NS(dk=dk, ban=NS(minh=NS(nhot=False)), sk=Mock(),
+                  t_thu=None, t_lech=None, t_mat=None, t_bam_lai=-9.)
+
+    def test_xem_mat_huong(self):
+        """Đổi tiêu điểm mất hướng thì nhấn lại, không thử người"""
+        import vong_pro as v
+        vg = self.vong_xem()
+        for t in (1., 1.05):
+            v.VongPro._phim_la(vg, dict(gio=20,huong_nhan=(0,0)), t)
+        vg.dk.p.xuong.assert_not_called()
+        v.VongPro._phim_la(vg, dict(gio=20,huong_nhan=(0,0)), 1.07)
+        v.VongPro._phim_la(vg, dict(gio=20,huong_nhan=(1,0)), 1.09)
+        vg.dk.p.len.assert_called_once_with(124)
+        vg.dk.p.xuong.assert_called_once_with(124)
+        vg.sk.assert_called_once_with("pro_phim_lai", huong=0)
+        vg.dk.nha_het.assert_not_called()
+        self.assertIsNone(vg.t_thu)
+        a.nhuong.assert_not_called()
+
+    def test_xem_huong_la(self):
+        """Game ở trước, hướng lạ còn sau khi nhả 0,4 s vẫn dừng"""
+        import vong_pro as v
+        vg = self.vong_xem()
+        s = dict(gio=20,huong_nhan=(-1,0))
+        for t in (1., 2.01, 2.39): v.VongPro._phim_la(vg, s, t)
+        vg.dk.nha_het.assert_called_once()
+        with self.assertRaisesRegex(v.DungLai, "người dùng đang giữ phím hướng"):
+            v.VongPro._phim_la(vg, s, 2.42)
 
     def bo_doc(self, lap=True):
         def doc(ds):
@@ -990,7 +1078,7 @@ class Thu(unittest.TestCase):
         self.assertEqual(self.lo.don(self.ph,self.cong),"can_nguoi")
         self.assertFalse(self.gui)
 
-    def danh(self, loi="", dao=False):
+    def danh(self, loi="", dao=False, truoc=None):
         """Giữ lịch và tên trận thật, thay toàn bộ trò chơi bằng đối tượng giả."""
         lich = json.loads((Path(l.BG)/("lo_lo9.json" if dao else "lo_lo8.json")).read_text())
         self.lo.a.dao = dao
@@ -1003,6 +1091,10 @@ class Thu(unittest.TestCase):
         def tran(goc,ben,ma):
             i = len(thu)
             thu.append(ben)
+            if truoc is not None and i == 1:
+                truoc.return_value = PID
+                self.lo.cong.canh.kiem()
+                self.lo.cong.co()
             kq = dict(file=lich["tran"][i]["file"],ma=0,ban=ben,dau_nao=ben,guc=False,so_nhot=0,nguoi_that=[])
             if loi=="7": return 7,None
             if loi=="v": return 7,dict(kq,ma=7,canh_bao="bảng V có thể còn mở")
@@ -1017,7 +1109,8 @@ class Thu(unittest.TestCase):
             return 0,kq
         self.lo.mot_tran = tran
         goc_bg = l.BG
-        with patch.object(p,"CanhNguoi"),patch.object(p,"tao_ph",self.gan),patch.object(l,"BG",str(bg)):
+        canh = patch.object(p.CanhNguoi,"_truoc",truoc) if truoc is not None else patch.object(p,"CanhNguoi")
+        with canh,patch.object(p,"tao_ph",self.gan),patch.object(l,"BG",str(bg)):
             if loi=="don": self.apres = lambda xy: self.x.update(man=3,hop=0,phong=phong()) if xy==CP.VE else None
             ma = self.lo.danh(lo,{"cu":"cu","moi":"moi"},2)
             luu = json.loads(Path(self.lo.file_lo()).read_text())
