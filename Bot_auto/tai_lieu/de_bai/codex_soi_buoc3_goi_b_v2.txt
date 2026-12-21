@@ -1,0 +1,34 @@
+Bạn là PHIÊN CODEX SOI não HLM36. Việc: soi VÒNG 2 gói 3B (diff sau sửa) + soi lô 18 + soi script đo từng dòng. CHỈ ĐỌC. ~30 phút. Viết tiếng Việt có dấu, câu ngắn. Đường dẫn tính từ ~/BomberTool/Bot_auto.
+
+ĐỌC TRƯỚC: tai_lieu/de_bai/codex_sua_buoc3_goi_b.txt, codex_sua_buoc3_goi_b_noi.txt, codex_cam_tieu_bom_dich.txt (đề bài sửa); tai_lieu/phan_tich/20261221_buoc3_goi_b_sua1.md (báo cáo người sửa); CHOT.md mục 3 (luật báo cáo, LUẬT ĐO TỪNG BƯỚC), mục 8 và dòng "BỎ 2 LUẬT CỦA BƯỚC 3"; tai_lieu/thiet_ke/ke_hoach_pro_v2.md mục Bước 3 (còn 8 dòng); do_dac/SO_DO.md mục I, L.
+PHẠM VI: edcf153 → ec89586 (`git diff edcf153 ec89586 -- nao_pro/lap_don.py nao_pro/mon_danh.py nao_pro/tinh_trung.py nao_pro/cua_pro.py nao_pro/nao_pro.py nao_pro/kiem_pro.py nao_pro/thong_so_pro.json nao_pro/dieu_phong.py`) | lô 18 = 3 trận CHỈ bản mới 182502 182816 183131 (do_dac/ban_ghi/lo_lo18b.json), so 3 trận bản trước 170501 170815 171132: `PY cham/bang_diem.py --cu 170501 170815 171132 --moi 182502 182816 183131` | cham/do_buoc3.py (commit c31c151).
+Đọc thêm tai_lieu/phan_tich/20261221_buoc3_goi_b_soi1.md và mục "Phán quyết Claude chính" ở cuối nó. KHÔNG báo lại phát hiện đã bị bác (SAI), trừ khi có số mới; nói rõ phát hiện ĐÚNG nào đã hết THẬT (bằng số).
+
+CÂU HỎI (trả lời theo thứ tự, mỗi câu có số thật + file:dòng)
+1. BẢN SỬA: phát hiện 1, 3, 4, 5 của vòng 1 + hai việc nợ gói 3A (`_du`, nhãn `pro_mon_kq`) đã hết THẬT chưa. Việc nào đổi quyết định ngoài ý đề bài. Khoá `mon.nem_bom_dich=false` có đường nào lọt không (kể cả bom chưa rõ chủ).
+2. ĐINH TỤT 8/9 → 3/9 trúng (P đạt 8/9 cú, P trung bình ~0,82 nhưng thật 0,33). Từng cú Đinh của lô 18 (trận, giây, máy, P, máy đi đâu, thân chồng bao nhiêu px² lúc nổ) và 9 cú của lô 17d: do `_du` / `_du_doan` mới làm P lạc quan hơn, do giữ lối rút làm đổi chỗ đứng / giờ bấm, do mạng (p95 trễ 40–42 → 63–67 ms), hay ngẫu nhiên?
+   Tính lại P của CẢ 18 cú bằng `tinh_trung` cũ (edcf153) và mới (ec89586) trên cùng mẫu: Brier hai bên, cú nào đổi đạt / không đạt.
+3. BÓNG ĐIỀU KHIỂN 9 cú: trúng 2, hụt 7, gặp khiên 0 (trước 2 / 2 / 5). `kip_cum` đặt 6 cú có cụm: từng cú P lúc đặt → P lúc kích → kết quả. Đa số "cụm" chỉ có 1 quả bom địch cách 3–6 ô (ví dụ 183131 ô 72 với quả ô 162): có đúng là "cụm" theo ý "kéo 2–3 quả rồi kích" không. Hai cú giữ hết 0,45 s rồi kích với P = 0 (13,72 và 44,60 của 182502; đặt tới kích 0,68 / 0,64 s):
+   trái luật "Bóng điều khiển đặt là nổ nhanh" và "chỉ bấm khi tính ra trúng". Nên bỏ giữ, đổi điều kiện đặt, hay tắt `kip_cum`? Dựa số nào.
+4. NỐI SÁT TỤT: quả cuối ≤ 0,35 s 30/56 → 16/47, mọi quả nối ≤ 0,35 s 40 % → 28 %, nhốt do bom mình 22 → 15, vòng 2 quả 19 → 11. Tách phần do cửa `duyet hai ô` (`thu_ke`, lý do o_ke_*), phần do giữ lối rút, phần do trễ mạng (cửa cộng trễ): phát lại 3 trận lô 18 với từng việc tắt trong bộ nhớ, đếm số quả nối sát bị bác thêm. Có việc nào an toàn mua bằng giá quá đắt không.
+5. TRẬN: các pha xấu và phí của 3 trận (đứng yên lâu, nhốt mà không chạm, món gần như chỉ dùng trước giây 70: sau đó còn món không, vì sao không dùng).
+6. SCRIPT ĐO `cham/do_buoc3.py`: từng phép đo dòng 1–8 có đo đúng điều dòng đó nói không, sai ở đâu (file:dòng), mẫu nào bị bỏ sót. Kiểm tay ít nhất 1 trận cho dòng 2, 3, 5, 6. Dòng 6 chưa tách "bot cố ý kéo" với "bom nằm sẵn": đề xuất cách đo.
+7. Từng dòng trong 8 dòng của bước 3: XONG / MỘT PHẦN / CHƯA, kèm số. Việc nào làm trước để tăng số cú trúng nhiều nhất.
+
+LUẬT SOI
+- Đề bài / thiết kế im lặng KHÔNG có nghĩa là được phép: chỗ không nói thì xét theo điều người chơi pro kỳ vọng. Xếp mức nặng theo tác động trong trận, không theo việc đề có nhắc hay không.
+- Soi cả cái "đạt" và trận THẮNG: thắng chậm, món xịt, bom phí, nước đi thừa đều là lỗi. Kiểm lỗi lô trước đã hết THẬT chưa bằng số.
+- Mỗi phát hiện đánh số, ghi: file:dòng | mức NẶNG (sai cách chơi, chết, sai số đo, sai thước) / VỪA (chạy đúng nhưng phí, chậm, khó sửa) / GỢI Ý | lý do + số thật (trận, giây) | cách sửa đề xuất. KHÔNG tự sửa.
+- Không có lỗi mới thì phải nói đã soi những gì.
+- Trước KẾT LUẬN, mục "GẠT RA NGOÀI": mọi thứ bạn không soi hoặc không kiểm được, mỗi thứ một dòng kèm lý do. Rỗng nghĩa là không gạt gì.
+
+LUẬT AN TOÀN
+- CHỈ ĐỌC code và bản ghi. Không sửa file nào ngoài báo cáo. Không commit git.
+- KHÔNG chạy gì đụng game, không gửi phím / chuột, không mở socket /tmp/sacnuoc_*, không chạy danh_lo.py / phong_lo.py / truoc_tran.py / vong_pro.py --choi.
+- Lệnh nặng (phát lại, bàn tay) qua do_dac/nang.sh, MỖI LỆNH CHẠY XONG LÀ THOÁT: không giữ phiên python -i trong nang.sh (giữ khoá chung, tool không đánh được lô).
+  nang.sh đứng chờ quá 2 phút thì làm phần đọc code trước rồi quay lại; không chạy lệnh nặng ngoài nang.sh.
+- Script tạm ở thư mục con mới dưới /private/tmp, chạy python -I, không đặt tên trùng module dự án. Đừng in nguyên văn log / bản ghi.
+- PY = ~/SacNuocAutoClick/.venv/bin/python.
+
+BÁO CÁO: tai_lieu/phan_tich/20261221_buoc3_goi_b_soi2.md (tối đa ~40 dòng). VIẾT FILE SỚM (sau 1–2 câu đầu) rồi bổ sung từng câu (tài khoản có thể hết lượt giữa chừng).
+Cuối báo cáo: mục GẠT RA NGOÀI, rồi KẾT LUẬN: (A) giữ / (B) giữ nhưng phải sửa thêm (liệt kê theo mức nặng) / (C) lùi về edcf153 (nêu rõ phần nào). Dòng cuối cùng: <!-- DU -->
