@@ -15,7 +15,7 @@
 - **ĐÁNH GIÁ:** an toàn thì ổn, giữ bản này; CHƯA đạt ý "gần như cả trận". Lý do không đi: `lich_no` 490, `het_lan` 487, `di_vong` 423, `co_vong` 305, `lay_mon` 111, `hai_tia` 101.
 - **Codex soi lô 20 XONG 01:49 (B, giữ)**, có phán quyết: `tai_lieu/phan_tich/20261222_pro_lo20.md`. Hết đường 013149 do Space kích lại ra bom thường tự chặn lối, không do đường nâng cao. **Nhích 20 px và cho đi vòng thêm chỉ +0,01 điểm %**: hai đề xuất đó của Claude chính (01:45) đã rút lại. Lớn nhất là lúc có vòng nối (103 s) + tới ô nối (26 s) trên 356 s không đi đường.
 - **Người dùng chọn 02:00: LÀM LẠI CÁCH TÌM ĐƯỜNG, CHỈ PHẦN DI CHUYỂN** (chưa gộp nối bom / món; CHOT mục 4). Đang làm song song (02:0x):
-  - Agent Opus high `a4a961b74efaf0846`: viết bản TƯ DUY `tai_lieu/thiet_ke/tim_duong_nang_cao.md` (chỉ tài liệu, chưa code). Xong → đưa người dùng duyệt → mới code.
+  - Agent Opus high `a4a961b74efaf0846`: bản TƯ DUY XONG 02:15 `tai_lieu/thiet_ke/tim_duong_nang_cao.md` (commit). **CHỜ NGƯỜI DÙNG DUYỆT + trả lời 4 câu mục 8.** Duyệt xong: gói 0 (Claude chính đo) → gói 1 → 2 → 3, mỗi gói một lô.
   - Codex SỬA lỗi Space kích ra bom thường (nối `01a294ae-…`, đề bài `codex_sua_kich_ra_bom.txt`, log `do_dac/ban_ghi/codex_log/sua_kich_ra_bom.log`, báo cáo `tai_lieu/phan_tich/20261222_kich_ra_bom_sua1.md`). Xong → bàn tay + lọc → Codex soi lại.
 - **Nợ cho vòng kế:** Space kích ra bom thường; #4 soi vòng 2 (trượt phím cũ, PHẢI sửa trước rank); đường hàng bỏ cả quãng vì hàng dưới còn lịch xa; Đinh (<= 12 px) và kíp (<= 15 px) không bấm được ở lệch 17 px; `bang_diem.py` ghép kíp quá 900 ms.
 - **Máy (22:00):** game HLM36 PID 4339 (3.0.1) còn mở. Không lô, không Codex đang chạy. Game đã có bản 3.0.2: HLM36 cập nhật thì mở bằng `dylib/mo_game.sh 1` và kiểm lại ô nhớ.
