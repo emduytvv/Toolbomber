@@ -239,3 +239,9 @@ Thêm 9 ô nhớ mới 22:2x (`KHOA_MOI` trong `ghi.py`): nhịp đọc 4.295 �
 - Cửa sổ 800: mẫu ảnh `train/` (cắt ở 1200) khớp thấp và con trỏ game che biểu tượng LEVEL. `phong_do.py` có ngưỡng riêng + dời con trỏ.
 - Game để sẵn nhân vật Thiên Sứ ở cả 2 nick; HLM36 không còn Siêu Thiên Sứ trong lưới. Kiểm nhân vật trước mỗi trận.
 - Để yên ở phòng chờ khoảng 1 phút là bị đưa về sảnh (thấy 2 lần).
+
+## M · Nhặt món khi thân đứng lệch (22/12/2026, bản 3.0.1, 45 bản ghi HLM36 ngày 20–21/12, chỉ đọc)
+Lấy chỗ thân gần tâm ô có món nhất trước khi món mất (nhặt) hoặc trước khi đi khỏi (không nhặt).
+- Lệch NGANG (lệch dọc < 10 px): dưới 12 px nhặt 757 / 773; 12–15 px 12 / 13; **15–21 px 2 / 2 (ít mẫu)**; từ 21 px 3 / 87.
+- Lệch DỌC (lệch ngang < 10 px): từ 24 px trên tâm tới 15 px dưới tâm nhặt 800 / 817; từ 24 px trên trở lên và từ 18 px dưới trở xuống gần như không nhặt.
+- Đọc số: khớp luật "món thuộc ô chứa (x, y + 4)", giống ô bom rơi. Đi trên đường nâng cao (lệch ngang 17, lệch xuống 8,5–11,5) nhiều khả năng VẪN nhặt được món ở ô mình và KHÔNG chạm món ở ô bên. Khoảng 15–20 px mới 2 mẫu: xem lại ở lô 20.
