@@ -11,7 +11,7 @@
 
 ## 2. VIỆC KẾ TIẾP (người dùng chốt 21/12 ~21:57)
 1. Việc 0 xong → `git diff --stat` kiểm file cấm → commit → giao việc 1.
-2. Việc 1 xong → `cham/kiem_nhanh.sh` → Codex soi diff (gọi skill `codex-soi` trước) → `truoc_tran.py` → lô 20 (3 trận, chỉ bản mới) → `bang_diem.py` + `do_buoc2.py --cu 191851 192205 192520 --moi …` → báo người dùng 2 bảng (chung + từng món; từng dòng).
+2. Việc 1 xong → `cham/kiem_nhanh.sh` → Codex soi diff (gọi skill `codex-soi` trước) → `truoc_tran.py` → lô 20 (3 trận, chỉ bản mới) → `bang_diem.py` + `do_buoc2.py --cu 191851 192205 192520 --moi …` → báo người dùng 2 bảng (chung + từng món; từng dòng). **Rồi THẢO LUẬN với người dùng về hiệu quả (ổn / không ổn, vì sao) trước khi mở vòng kế** (luật mới 21/12 ~22:05, CLAUDE.md + CHOT.md mục 3).
 3. **Sau đường nâng cao: GỘP bước 2 + bước 3 làm chung** (người dùng): Bóng điều khiển "đặt → sang ô kề → nổ", nối sát từ đường, Phi tiêu (kiểm phòng giả, trận thật ghi "chưa đủ mẫu"), rồi "kéo 2–3 quả rồi mới Đinh / tiêu / kích" (`cum.keo_kich`). Trước đó sửa `cham/do_buoc3.py` (mục 5).
 4. Đủ các dòng của bước 2 + 3 mới xin người dùng sang bước 4.
 - Người dùng đã trả lời: đi nửa ô GẦN NHƯ CẢ TRẬN; chỗ hẹp đứng giữa bình thường; đầu trận farm là chính; dải hẹp của đường hàng Claude tự tìm cách. Nói chuyện ô với người dùng bằng H1–H13 / C1–C15.
