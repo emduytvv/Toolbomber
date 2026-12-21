@@ -12,13 +12,16 @@ Thiết kế: tai_lieu/thiet_ke/pro_tan_cong.md mục C1 (phép tính), C2 (dự
     kq.P = {id: xác suất trúng}, kq.tong = xác suất trúng ít nhất 1 địch, kq.dat = đạt ngưỡng bấm, kq.ly_do = "" | p_thap | dich_khien | khong_dich, kq.nhanh = nhánh lớn nhất
 
 MÔ HÌNH (C1): từ bây giờ tới t_thay + phản xạ, địch đi theo các NHÁNH dự đoán (ở mỗi tâm ô: thẳng / rẽ / quay / đứng, nhân hình bàn và bom ép theo mắt họ); sau đó né theo đường tốt nhất tính bằng px THÂN
-(luật một phần ba: hộp thân 32 x 15 px, dính khi >= 316 px² trên ô có tia <=> so với tâm ô tia: |dx| < 15 và -29 < dy < +6; ra khỏi ô tia: ngang 15 px, xuống 6 px, lên 29 px). Tia tới sớm hơn mốc phản xạ thì địch
+(luật một phần ba: hộp thân 32 x 15 px, dính khi tổng chồng trên các ô đang có tia >= 316 px²). Tia tới sớm hơn mốc phản xạ thì địch
 không kịp né: dính hay không là do quán tính. Dư của nhánh = lớn nhất trên các đường né của (giờ tia tới ô - giờ thân rời ô), lấy chỗ hẹp nhất; P = tổng xác suất nhánh x bảng (dư -> dính).
 Vị trí địch = x2 / y2 (máy chủ). CHƯA làm (để gói sau): ý định + thói quen từng người (C2.4-5), tự học phản xạ trong trận, đồ tay của địch (Lò xo / Khiên bấm tay sau t_thay).
 """
 from typing import NamedTuple
 from duong import BEN, VEC, o_cua, phu_nho, tam_px
-from kieu import COT
+from kieu import COT, SoDo
+import nua_o
+
+TIA_SONG = SoDo().tia_song
 
 MAC_DINH = {
     "bat": True,                                                  # CÔNG TẮC: true = quyết định bấm 3 món theo P của phép tính này; false = quyết định như bản trước (vẫn tính + ghi P)
@@ -96,9 +99,12 @@ class TinhTrung:
     def tinh(self, td, mon, cac_o, t_no, t_som, t_thay, suc=2, mien=None, chan=(), bo=(), giet=(), px=None, nhot=()):
         if not td.dich and not nhot: return RONG
         c = self.c; now = td.now; tia, theo = self.gio_tia(td, cac_o, t_no, suc); t_dau = min(tia.values()); luoi = td.luoi; o_bong = td.o_bong; chay = td.chay
-        mien = mien or {}; px = px or {}; cam = set(); nguy = None; P = {}; vi = {}; nh = {}; khien = 0
+        mien = mien or {}; px = px or {}; cam = {}; nguy = None; P = {}; vi = {}; nh = {}; khien = 0
         for b in td.bong:
-            if b[0] not in theo and b[3] < t_no + 0.4: cam |= b[2]
+            if b[0] in theo or b[3] >= t_no + 0.4: continue
+            for j in b[2]:
+                d = abs(j % COT - b[1] % COT) + abs(j // COT - b[1] // COT)
+                cam.setdefault(j, []).append(b[3] + c["lan_tia"] * max(d - 1, 0))
         nen = lambda j: luoi[j] == "0" and j not in o_bong and j not in chan      # địa hình đi được (đường né: ô đang cháy xét riêng theo giờ tắt)
         tu_do = lambda j: luoi[j] == "0" and j not in o_bong and j not in chan and chay.get(j, 0.0) <= now      # đi được + không đang cháy (nhánh quán tính: không ai chạy vào tia)
         for d in td.dich:
@@ -194,7 +200,36 @@ class TinhTrung:
         if q <= 0.5: return [(1.0, x0, y0, h0)]
         if h0 is None: tam(x0, y0, None, q, 1.0, 0)
         else: di(x0, y0, h0, q, 1.0, 0)
-        return ra
+        # Giữ đúng tỉ lệ giữa các nhánh còn lại, không dồn vào một hướng.
+        tong = sum(z[0] for z in ra)
+        if not tong: return [(1.0, x0, y0, h0)]
+        return [(p / tong, x, y, h) for p, x, y, h in ra] if tong != 1.0 else ra
+
+    @staticmethod
+    def _cham(x, y, tia, chay, cam):
+        """Mốc đầu thân chồng đủ 316 px² trong lúc đòn nổ. Mỗi ô chỉ cộng một lần."""
+        if not tia: return None
+        quanh = nua_o.o_than(x, y)
+        don = [j for j in quanh if j in tia]
+        if len(quanh) == 1 and don:
+            return tia[don[0]] if nua_o.chong(x, y, don) >= nua_o.MAC_DINH["dt_dinh"] else None
+        if not don and not any(j in chay or j in cam for j in quanh): return None
+        moc = {tia[j] for j in don}
+        # Ngay khi tâm nổ có thể đã đủ diện tích trên các ô đang cháy,
+        # rồi một ô tắt trước khi nhánh xa của chính đòn lan tới thân.
+        if chay or cam: moc.add(min(tia.values()))
+        # chay của TinhDon đã cộng 120 ms dự phòng. cam dạng tập dùng
+        # cho bàn dựng không có giờ, coi như các tia đến cùng đợt.
+        khac = {j: cam[j] for j in quanh if j in cam} if isinstance(cam, dict) else {}
+        for ds in khac.values(): moc.update(ds)
+        for t in sorted(moc):
+            co = {j for j in don if tia[j] <= t < tia[j] + TIA_SONG}
+            if not co and not any(a <= t < a + TIA_SONG for a in tia.values()): continue
+            for j in quanh:
+                if (chay.get(j, -9.0) - 0.12 > t or j in cam and
+                        (j not in khac or any(a <= t < a + TIA_SONG for a in khac[j]))): co.add(j)
+            if nua_o.chong(x, y, co) >= nua_o.MAC_DINH["dt_dinh"]: return t
+        return None
 
     # ---- C1.5: dư của đường né tốt nhất theo px thân
     def _du(self, x, y, v, t0, tia, nen, chay, cam):
@@ -203,28 +238,38 @@ class TinhTrung:
         và nếu đang cháy thì phải tắt trước lúc tia của đòn tới (hai ô cùng có tia thì đứng ở khe giữa vẫn dính: diện tích cộng lại). Mẫu 104651 giây 32,9: 2 máy né Bóng điều khiển bằng cách nhích xuống 6-13 px.
         Đi XUYÊN qua ô sẽ có tia thì ô đó không được đang cháy"""
         T = self.c["than"]; o = o_cua(x, y); cx, cy = tam_px(o); dx, dy = x - cx, y - cy
-        if o not in tia:
-            duoi = o + COT; t = tia.get(duoi)
-            if t is not None and dy > 40.0 - T[3]: return t - t0 - (dy - 40.0 + T[3]) / v      # thân còn chồng ô tia ở hàng DƯỚI: lùi lên là ra
-            return None
-        for j in (o + (1 if dx > 0 else -1) if abs(dx) >= T[0] else None, o + COT if dy >= T[2] else None):      # đã lệch hẳn ra mép về phía ô không có tia (và ô đó không cháy cùng lúc)
-            if j is not None and j not in tia and j not in cam and chay.get(j, 0.0) - 0.12 <= tia[o]: return None
+        cham = self._cham(x, y, tia, chay, cam)
+        if cham is None: return None
+        if o not in tia and o not in cam and chay.get(o, 0.0) - 0.12 <= cham and dy > 0:
+            # Tâm đã sang ô sạch, thân còn vắt trên hàng dưới. Kiểm cả góc khi lùi.
+            for q in range(1, int(dy) + 2):
+                if self._cham(x, y - q, tia, chay, cam) is None: return cham - t0 - q / v
         tot = None; thay = {o}; hang = [(o, 0, None, 9.0)]; k = 0
         while k < len(hang):
             i, b, h0, sl = hang[k]; k += 1
             if b > 6: break
-            han = tia[i] - t0
+            den = tia[i] if b else cham
+            han = den - t0
             for h, j in BEN[i]:
                 if not nen(j): continue
                 trong = j in tia
-                if trong and (j in thay or chay.get(j, 0.0) > t0) or not trong and chay.get(j, 0.0) - 0.12 > tia[i]: continue
+                if trong and (j in thay or chay.get(j, 0.0) > t0) or not trong and (j in cam or chay.get(j, 0.0) - 0.12 > den): continue
                 g = h if h0 is None else h0; di = b * 40.0 + T[h] - dx * VEC[g][0] - dy * VEC[g][1]
                 if b == 0:                                                   # rẽ ngay từ chỗ lệch làn: ô chéo phía lệch bị chặn thì phải về làn trước
                     le = dy if h < 2 else dx
                     if abs(le) > 6.0:
                         z = next((z for a, z in BEN[j] if a == ((2 if le > 0 else 3) if h < 2 else (0 if le > 0 else 1))), None)
                         if z is None or not nen(z): di += abs(le) - 6.0
+                    if not trong and abs(le) > (1.0 if h < 2 else 4.0):
+                        # Mép tia đơn chỉ là điểm thử. Khi còn chồng ô chéo,
+                        # đi tiếp tới khi cả thân sạch hoặc hết đoạn đến tâm j.
+                        dc, dr = VEC[h]; q = max(0.0, T[h] - dx * dc - dy * dr)
+                        while self._cham(x + q * dc, y + q * dr, tia, chay, cam) is not None:
+                            q += 1.0
+                            if q > 40 - dx * dc - dy * dr: break
+                        if q > 40 - dx * dc - dy * dr: continue
+                        di += q - (T[h] - dx * dc - dy * dr)
                 s = min(sl, han - max(di, 0.0) / v)
                 if trong: thay.add(j); hang.append((j, b + 1, g, s))
-                elif j not in cam and (tot is None or s > tot): tot = s
+                elif tot is None or s > tot: tot = s
         return -9.0 if tot is None else tot

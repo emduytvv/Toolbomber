@@ -1018,11 +1018,121 @@ def kiem_trung():
     xem("trúng: mọi sự kiện pro_* của phần xét món: khoá \"vi\" (nếu có) là CHUỖI, lý do từng địch nằm ở P_vi (dict); biểu thức đếm của dien_tap.py không văng", khoa_vi)
 
     def ghi_lai():
+        from kieu import Tia
         n, b, tam, q, s, sk = ban([(9, 6)]); id_ = s["nguoi"][1]["id"]; kq = ttm.KQ("remote", {id_: 0.4}, 0.4, False, "p_thap", {}, (id_, 0.7, 99, None, 0.03)); n.mon.tr.tinh = lambda *a, **k: kq      # chỉ thử phần GHI: P cố định 0,4 (dưới ngưỡng)
         for _ in range(3): bam = thu_kip(n, b, i0); n.now += 0.025
-        n.mon._xa_xet(None, n.now + 1.0); x = ten(sk, "pro_xet_mon"); n.mon._kq_mo("dinh", s["t"], i0, (), kq); q, s = tiep(n, b, tam, s, [0.05, 0.1, 0.2, 0.2, 0.1], {"nhot": 1}); r = ten(sk, "pro_mon_kq")
+        n.mon._xa_xet(None, n.now + 1.0); x = ten(sk, "pro_xet_mon"); n.mon._kq_mo("dinh", s["t"], i0, (), kq)
+        # Tâm Đinh 97 nổ trước. Tia sang phải tới 99 sau 33 ms, chồng thân máy 480 px².
+        b.mau = b.mau._replace(tia=(Tia(7, 6, 0.48, 0, 0), Tia(8, 6, 0.64, 1, 2)))
+        q, s = tiep(n, b, tam, s, [0.08], {"nhot": 0})
+        b.mau = b.mau._replace(tia=b.mau.tia + (Tia(9, 6, 0.64, 1, 2),))
+        q, s = tiep(n, b, tam, s, [0.033, 0.1, 0.2, 0.2], {"nhot": 1}); r = ten(sk, "pro_mon_kq")
         return (not bam and len(x) == 1 and x[0]["n"] == 3 and x[0]["mon"] == "remote" and not x[0]["bam"] and x[0]["ly_do"] == "p_thap" and id_ in x[0]["P"] and x[0]["nhanh"] and len(r) == 1 and r[0]["kq"].get(id_) == "nhot" and r[0]["trung"] == 1 and id_ in r[0]["P"]), bam, x, r
     xem("trúng: 3 nhịp xét liên tiếp cùng đòn (không bấm vì P thấp) gộp MỘT dòng pro_xet_mon có P + nhánh lớn nhất + lý do; cú đã bấm thì sau lúc nổ ghi pro_mon_kq kết quả thật từng địch", ghi_lai)
+
+    # Sau lô 15–16. Dùng tâm và thân tia thật trong mẫu, độc lập với P dự báo.
+    import nua_o
+    from kieu import Tia
+    def cong_tia():
+        tr = ttm.TinhTrung(doc_tsp()); tia = {97: 1.0, 112: 1.0, 113: 1.0}
+        def thu(lich, chay=None, cam=None):
+            return tr._du(315, 270, 333, 0.9, lich, lambda j: True, chay or {}, cam or set())
+        dt = nua_o.chong(315, 270, tia); d = thu(tia); a = {97: 1.0, 113: 1.0}
+        return (dt == 414 and d is not None and d < 0.1 and thu(a) is None
+                and thu(a, {112: 1.2}) is not None and thu(a, {112: 1.1}) is None
+                and thu(a, cam={112: [1.03]}) is not None and thu(a, cam={112: [2.0]}) is None
+                and thu({96: 1.0, 98: 1.066}, {97: 1.15, 112: 1.15, 113: 1.15}) is not None), dt, d
+    xem("3A sửa · Thân (315,270) trên 97/112/113 chồng 414 px², xét cả giờ cháy và giờ tắt", cong_tia)
+
+    def tong_nhanh():
+        tr = ttm.TinhTrung(doc_tsp())
+        ds = tr._nhanh(dict(x=300, y=260, h=0), 88, set(), lambda j: True)
+        p = sum(z[0] for z in ds)
+        return abs(p - 1.0) < 1e-12 and len(ds) > 1 and all(z[0] > 0 for z in ds), p
+    xem("3A sửa · Tâm 97 chạy phải 88 px, tổng nhánh bằng một", tong_nhanh)
+
+    def nhan_dinh(x2, y2, bien_co, som=False, lay=False):
+        n, b, tam, q, s, sk = ban([(8, 6)])
+        i = b.may[0].id; t = n.now
+        n.mon._kq_mo("dinh", t, i0, (), ttm.KQ("pin", {i: 0.8}, 0.8, True, "", {}, None))
+        for dt in (0.04, 0.08, 0.13, 0.55):
+            # Hình vẫn ở 98. Máy chủ có thể ở chỗ khác.
+            b.may = (b.may[0]._replace(x2=x2, y2=y2, **{bien_co: int(som or dt >= 0.13)}),)
+            if dt >= 0.08:
+                b.tia = (Tia(7, 6, 0.48, 0, 0), Tia(8, 6, 0.64, 1, 2), Tia(4, 1, 0.48, 0, 0))
+                if lay: b.tia += (Tia(8, 6, 0.48, 0, 0), Tia(8, 7, 0.64, 1, 3))
+            n.mon._kq_nhip(t + dt)
+        z = ten(sk, "pro_mon_kq")[0]
+        return z["kq"].get(i), z["trung"], z["no_sau"], z.get("nguon"), i in z.get("trong_vung", ())
+
+    def khien_som():
+        a = nhan_dinh(340, 260, "khien", True); b = nhan_dinh(340, 260, "khien")
+        return a[:3] == ("gap_khien", 0, 0.08) and b[:3] == ("mat_khien", 1, 0.08), a, b
+    xem("3A sửa · Khiên bật trước nổ là gap_khien, sau nổ trên tia mới là mat_khien", khien_som)
+
+    def nhot_khac():
+        a = nhan_dinh(180, 60, "nhot"); b = nhan_dinh(340, 260, "nhot", True)
+        return a[1] == b[1] == 0 and not a[4] and a[3] == [97], a, b
+    xem("3A sửa · Không nhận nhốt do bom ô 19 hay nhốt trước lúc nổ dù hình máy nằm ở 98", nhot_khac)
+
+    def nhot_lay():
+        a = nhan_dinh(340, 300, "nhot", lay=True)
+        return a == ("nhot", 1, 0.08, [97, 98], True), a
+    xem("3A sửa · Nhận nhốt ở ô 113 do đúng tâm 98 nổ lây, bỏ tâm 19", nhot_lay)
+
+    def khong_tam():
+        n, b, tam, q, s, sk = ban([(9, 6)])
+        i = b.may[0].id
+        n.mon._kq_mo("dinh", n.now, i0, (), ttm.KQ("pin", {i: 0.4}, 0.4, False, "p_thap", {}, None))
+        tiep(n, b, tam, s, [0.05, 0.1, 0.2, 0.2, 0.1], {"nhot": 1})
+        z = ten(sk, "pro_mon_kq")
+        return len(z) == 1 and not z[0]["no"] and not z[0]["trung"] and i in z[0]["P"], z
+    xem("3A sửa · Không thấy tâm Đinh thì không lấy nhốt sau 50 ms làm nhãn trúng", khong_tam)
+
+    def moc_nhot():
+        def thu(san):
+            n, b, tam, q, s, sk = ban([(8, 6)])
+            i = b.may[0].id
+            if san: q, s = tiep(n, b, tam, s, [0.01], {"nhot": 1})
+            n.mon._kq_mo("dinh", n.now, i0, (), ttm.KQ("pin", {i: 0.8}, 0.8, True, "", {}, None))
+            tiep(n, b, tam, s, [0.05, 0.2, 0.2], {"nhot": 1})
+            z = ten(sk, "pro_mon_kq")[0]
+            return z["kq"][i], z["trung"]
+        a, b, c = thu(True), thu(False), nhan_dinh(340, 260, "nhot", True)[:2]
+        return (a, b, c) == (("dang_nhot", 0), ("nhot_khong_ro", 0), ("nhot_truoc_no", 0)), a, b, c
+    xem("3A sửa · Tách nhốt sẵn, nhốt sau bấm thiếu tâm và nhốt trước nổ", moc_nhot)
+
+    def ghi_cao():
+        n, b, tam, q, s, sk = ban([(8, 6)])
+        for p, ly_do in ((0.91, "cua_bac"), (0.2, "p_thap")):
+            n.mon._ghi_xet("dart", 97, ttm.KQ("dart", {}, p, p >= 0.7, "", {}, None), ly_do)
+            n.now += 0.02
+        n.mon._xa_xet("dart"); z = ten(sk, "pro_xet_mon")
+        return len(z) == 1 and z[0]["ly_do"] == "p_thap" and z[0].get("ly_do_cao") == "cua_bac", z
+    xem("3A sửa · Giữ lý do cuối và lý do tại đỉnh P của nhóm", ghi_cao)
+
+    def dat_pin():
+        n, b, tam, q, s, sk = ban([(8, 6)])
+        n.mon.buoc = "dinh"; n.mon.t = n.now; n.mon.o = i0
+        n.mon.khi.dat_dinh = lambda dg: True; n.cua.duyet_dinh = lambda *a: True
+        n.mon._dinh(300, 260, i0, 3, 3.0, True)
+        z = ten(sk, "pro_dinh_dat")
+        return n.bam == ["pin"] and len(z) == 1 and "tong" in z[0] and not ten(sk, "pro_mon"), n.bam, z
+    xem("3A sửa · Đặt Đinh đã ghi P dù chưa Space", dat_pin)
+
+    def cho_ra():
+        n, b, tam, q, s, sk = ban([(8, 6)])
+        vung = n.td.vung_no([i0], n.now + 0.3, n.suc)[0]
+        ra = n.mon._ra(i0, vung, 300, 260)
+        n.mon.khi.duoc = lambda *a: True
+        xet = n.mon._xet; moc = []
+        def do(mon, o, t_no, *a):
+            moc.append(t_no - n.now - n.mon.tr.c["tre"]["kich_muon"])
+            return xet(mon, o, t_no, *a)
+        n.mon._xet = do
+        bam = thu_kip(n, b, i0)
+        return bam and moc and n.mon.ts["kich_sau_dat"] <= moc[0] < ra and abs(moc[0] * n.san.v - 46.2) < 0.01, ra, moc
+    xem("3A sửa · Giờ kích dùng cho P tính tới mép thân và tôn trọng mốc 120 ms", cho_ra)
     return ok
 
 
