@@ -107,6 +107,7 @@ def bang(ds):
     for m, t in TEN.items():
         q = g(lambda z: z["mon"] == m); ra.append((f"   {t}: P đạt ngưỡng lúc bấm", ti(sum(bool(z["dat"]) for z in q), len(q))))
         ra.append((f"   {t}: trúng / gặp khiên / hụt / chưa rõ", " / ".join(str(sum(z["kq"] == k for z in q)) for k in ("trung", "khien", "hut", "chua_ro"))))
+    tieu = g(lambda z: z["mon"] == "dart"); ra.append(("   Phi tiêu ném vào bom địch (CẤM từ 21/12, phải 0)", ti(sum(bool(z.get("dich")) for z in tieu), len(tieu))))
     ra += [("   P trung bình so với trúng thật (bỏ cú gặp khiên)", f"{sum(p for p, _ in P) / len(P):.2f} so với {sum(k for _, k in P) / len(P):.2f} (n={len(P)})" if P else "không có mẫu"),
            ("2. Máy chạy tiếp hướng cũ bao lâu sau lúc bấm", tv(doi)),
            ("3. Đoán đúng ô máy sẽ tới", ti(sum(h), len(h))),

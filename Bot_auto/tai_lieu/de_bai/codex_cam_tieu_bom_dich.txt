@@ -1,0 +1,16 @@
+Việc NGẮN cho phiên SỬA não HLM36, nối tiếp gói 3B. ~15 phút. Luật an toàn, danh sách file được sửa, CẤM sửa: y như tai_lieu/de_bai/codex_sua_buoc3_goi_b.txt. Đường dẫn tính từ ~/BomberTool/Bot_auto.
+
+NGƯỜI DÙNG ĐỔI LUẬT (21/12 ~18:12, CHOT.md dòng "BỎ 2 LUẬT CỦA BƯỚC 3"): bỏ "kích hụt thì bồi"; **CẤM HẲN Phi tiêu ném vào bom địch**, chỉ ném vào bom CỦA MÌNH.
+
+LÀM:
+1. nao_pro/thong_so_pro.json: thêm khoá `mon.nem_bom_dich` = false (kèm giải thích ngắn trong khối "_" của mon); đặt `cum.tieu_cum` = false; `cum.boi` giữ false. Được đổi đúng ba khoá này.
+2. Mọi đường chọn quả để ném phải chặn khi khoá false: `MonDanh._nem_xet` / `_nem` (đứng ném), nhánh ném lệch (`_nl_*`, quanh dòng 640–730), `_cho_nem` (đi tới chỗ ném; xem `mon/vong.py:tim_nem` tham số cua_minh, KHÔNG sửa mon/), `LapDon.nem_dich`, và nhánh nào khác bạn tìm thấy.
+   Chủ quả bom: cờ `b[4]` của td.bong. Không rõ chủ = coi như bom địch, không ném. Kiểm lại lần cuối NGAY trước lúc gửi phím ném, vì quả đầu tiên trên đường bay có thể đổi (địch vừa thả chen vào giữa thì tiêu trúng quả của địch): quả gặp đầu tiên không phải của mình thì huỷ, không tiêu món.
+   Quả của mình nổ kéo theo bom địch trong cụm: ĐƯỢC. Đinh và Bóng điều khiển: không đổi.
+3. Khoá true thì phải y hệt trước khi thêm (chứng minh bằng phát lại 1 trận).
+4. Không để Phi tiêu bị cấm làm kẹt lượt xoay ba món: tới lượt Phi tiêu mà không có bom mình đạt P thì sang món kế như khi P thấp hiện nay.
+
+TỰ KIỂM: bàn tay đạt hết, thêm ca: bom địch P cao → không ném; bom mình P đạt → ném; địch chen quả vào giữa đường bay → huỷ; không rõ chủ → không ném. Ca cũ nào giả định ném vào bom địch: KHÔNG sửa / xoá, đặt khoá true cho đúng ca đó bằng cách thêm dòng ở hàm dựng bàn và ghi rõ trong báo cáo.
+  Phát lại 6 trận 132426 133057 134115 134737 170501 171132: đếm số lần não định ném trước / sau, tách bom mình / bom địch (sau phải 0 bom địch). Nêu số dịp ném vào bom MÌNH đạt P.
+KHÔNG tự chạy kiem_nhanh. Không commit git.
+BÁO CÁO: ghi nối vào tai_lieu/phan_tich/20261221_buoc3_goi_b_sua1.md mục "## Cấm Phi tiêu vào bom địch". Dòng cuối: <!-- DU -->
