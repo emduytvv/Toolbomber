@@ -1162,7 +1162,7 @@ def kiem_cum():
         return q, s
     def ban(may, hang, bong=(), may0=None, **cum):
         with im(): n, b, tam, q, s, sk = ban_tay(hang, bong=bong, suc=5, so_bong=9, toc=10, may=may)
-        n.o_do, n.tui = ["dart", "remote", "pin"], {"dart": 3, "remote": 3, "pin": 3}; ld = n.mon.ld; ld.c.update({k: False for k in CT}); ld.c.update(cum); ld.bat = any(ld.c[k] for k in CT)
+        n.o_do, n.tui = ["dart", "remote", "pin"], {"dart": 3, "remote": 3, "pin": 3}; ld = n.mon.ld; ld.c.update({k: False for k in CT}); ld.c.update(cum_bom_dich=True, giu_kich=0.45); ld.c.update(cum); ld.bat = any(ld.c[k] for k in CT)      # ca viết trước 21/12 19:00 kiểm luật cũ (tính bom địch, có giữ); ca của luật mới tự truyền False / 0
         if cum.get("tieu_cum"): n.mon.ts["nem_bom_dich"] = True  # riêng ca nem_dich cũ
         q, s = tiep(n, b, tam, s, [0.01], {"ma": "N01", "toc": 10, **(may0 or {})}); n.mon._dd = None; del sk[:]; n.bam = []; return n, b, tam, q, s, sk
     def thu(n, b, i, luot=2):
@@ -1548,6 +1548,45 @@ def kiem_cum():
         a, b = thu(False), thu(True)
         return a == (False, "khong_ro", None) and b == (True, "thoat", 0.09), a, b
     xem("3B sửa · Mất ID chưa đủ, có tâm sau 10 ms thì ghi theo giờ thấy tâm", mat_id)
+
+    def kip_ngay():
+        n, b, _, _, _, sk = ban([(3, 4)], NGO2, CUM + [(6, 5, 0.1, 5)], kip_cum=True, giu_kich=0, cum_bom_dich=False)
+        for qua in n.td.bong: qua[4] = True
+        ib = next(i for i, z in b.bong.items() if z.o == (6, 5))
+        n.cua.xa = frozenset([ib])
+        n.mon.kip = dict(o=ig, t=n.now, id=ib, hien=n.now, bam=n.now, dg=None, lap="cum", cum=2)
+        n.mon._xet_kich = lambda ids: ttm.KQ("remote", {}, 0.0, False, "p_thap", {}, None)
+        ra = []
+        for dt, duyet in ((0.119, True), (0.125, False), (0.14, True)):
+            n.now = n.td.now = n.mon.kip["bam"] + dt
+            n.cua.duyet_no = lambda *a, **k: duyet
+            with im(): ra.append(n.mon.nhip(b.minh.x, b.minh.y, None, i2, 5, 0))
+        mo = ten(sk, "pro_mon")
+        return (ra == [(False, "con_bong_dieu_khien")] * 2 + [K] and len(mo) == 1 and mo[0]["P_tong"] == 0
+                and mo[0]["giu"] == 0 and mo[0]["dat_kich"] == 0.14 and not ten(sk, "pro_cum_giu")), ra, mo
+    xem("Kíp · 119 ms chưa đủ, 125 ms cửa bác, 140 ms cửa cho thì kích ngay dù P = 0 và vẫn ghi P", kip_ngay)
+
+    def kip_chu(chu, cu=False):
+        n, b, _, _, _, sk = ban([(9, 5)], NGO, CUM, kip_cum=True, cum_bom_dich=False, giu_kich=0)
+        for qua, minh in zip(n.td.bong, chu): qua[4] = minh
+        n.mon.khi.duoc = lambda *a, **k: cu
+        r = thu(n, b, ig)
+        z = ten(sk, "pro_cum_kip")
+        dem = sum(x is True for x in chu)
+        if dem:
+            dung = (r == (False, "bam_kip") and len(z) == 1 and z[0]["n_cum"] == dem and z[0]["cum_dich"] == 0
+                    and ten(sk, "pro_kip_bam")[0]["cum"] == dem and n.mon.kip["cum"] == dem
+                    and set(n.mon.kip["dg"][3]) == {qua[0] for qua in n.td.bong})
+        elif cu:
+            dung = r == (False, "bam_kip") and not z and n.mon.kip["lap"] == "le" and not n.mon.kip.get("cum")
+        else:
+            dung = r is None and not n.bam and not z
+        return dung, r, z
+    xem("Kíp · Chỉ có bom địch, cửa đặt lẻ bác thì không mở cụm", lambda: kip_chu((False, False)))
+    xem("Kíp · Một bom mình và một bom địch chỉ đếm một, vẫn tính cả hai khi nổ lây", lambda: kip_chu((True, False)))
+    xem("Kíp · Chưa rõ chủ không tính vào cụm", lambda: kip_chu((None, None)))
+    xem("Kíp · Chỉ có bom địch, cửa đặt lẻ cho thì đặt lẻ", lambda: kip_chu((False, False), True))
+
     xem("gói B: sự kiện mới không dùng khoá \"vi\" / \"P\" / \"P_dat\" / \"cum\" / \"toi\" / \"dung\" khác kiểu với sự kiện cũ (P từng máy ở P_may, P lúc đặt ở P_luc_dat)", khoa_kieu)
     return ok
 

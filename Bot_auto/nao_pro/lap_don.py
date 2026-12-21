@@ -1,12 +1,10 @@
 """BỘ LẬP ĐÒN "CỤM + KÍP" (bước 3 gói B, 21/12/2026). Không đọc game, không bấm: MonDanh gọi, phím vẫn đi qua MonDanh._bam và các cửa an toàn sẵn có.
 Thiết kế: tai_lieu/thiet_ke/pro_tan_cong.md mục C4 (chọn món), C5 (kéo 2-3 quả rồi kích), C6 (hụt thì bồi), B3, B4; đề bài: tai_lieu/thiet_ke/de_bai_buoc3_goi_b.md.
 
-Ý chung: CỤM = các quả bom THƯỜNG đang nằm (của mình hay của địch) sẽ nổ theo khi một món làm KÍP nổ ở ô đang xét. P trúng tính bằng tinh_trung.TinhTrung cho đúng lúc nổ dự kiến của cả cụm.
+Kíp Bóng điều khiển chỉ đếm bom thường của mình khi cum_bom_dich tắt. P và cửa an toàn vẫn xét toàn bộ vùng nổ lây.
 MỖI MỨC MỘT CÔNG TẮC trong thong_so_pro.json khối "cum" (mặc định ở MAC_DINH đều TẮT; tắt hết = quyết định y như bản trước gói B):
   kip_cum   1a  Bóng điều khiển làm kíp cho cụm đang nằm. ĐẶT khi: cụm + kíp phủ ô một địch đang đứng VÀ địch đó cần >= ra_min ô mới ra khỏi vùng (hốc / ngõ / cụm dày) VÀ P đặt của nó >= p_dat (ngưỡng thận trọng:
-                P lúc đặt chấm kém trên 75 cú thật lô 14-16, không để nó một mình quyết định). Tới lúc KÍCH (mọi quả đặt ở ô có cụm, kể cả đặt theo cách cũ): P kích đạt ngưỡng chung
-                (trung.nguong) thì kích ngay; GIỮ quả tối đa giu_kich giây (chờ địch vào vùng / hết khiên) chỉ khi P kích < giu_duoi và không có máy không khiên nào đang đứng trên vùng (giu_trong);
-                hết quãng giữ, hoặc cụm sắp tự nổ, thì kích như cũ. Bộ mẫu: giữ MỌI cú chưa đạt là mất phần lớn cú nhốt (nhóm P kích 0,3-0,7 vẫn trúng ~90 %). Quả lẻ không có cụm: y như cũ (trung.chi_ghi).
+                P lúc đặt chấm kém trên 75 cú thật lô 14-16, không để nó một mình quyết định). Khi giu_kich = 0, kích ngay khi đủ giờ và an toàn, vẫn ghi P.
   chon_p    1c  CHỌN MÓN THEO P: món tới lượt xoay đã đạt P, trước khi bấm thì tính P các món khả thi khác; món khác hơn >= lech_p (hoặc ngang nhau mà được ưu tiên: đòn GIẾT lấy Đinh, đòn bào lấy món còn nhiều)
                 thì thử món đó trước, nó không bấm được (cửa bác) mới tới món đang tới lượt.
   tieu_cum  1b  Chỉ tìm chỗ ném bom địch khi mon.nem_bom_dich cũng bật. Khi tắt quyền này, chỉ ném bom mình và vẫn tính cả chuỗi nổ lây.
@@ -26,7 +24,8 @@ MAC_DINH = {
     "ra_min": 2,                                                    # số ô địch phải đi mới ra khỏi vùng nổ của cụm + kíp ("cần hơn 1 ô": hốc / ngõ / cụm dày)
     "p_dat": 0.3,                                                   # P đặt tối thiểu của địch đó (thận trọng: chỉ lọc khiên / bất tử / P gần 0; phần ăn điểm là lúc kích)
     "cum_thay": False,                                              # true: ô có cụm mà điều kiện đòn cụm không đạt thì cách cũ cũng KHÔNG đặt ở nhịp đó; false: cách cũ vẫn xét như trước (đòn cụm chỉ THÊM)
-    "giu_kich": 0.45,                                               # s tối đa giữ quả kíp khi P lúc kích chưa đạt ngưỡng
+    "cum_bom_dich": False,                                          # bật để tính cả bom địch và bom chưa rõ chủ như trước
+    "giu_kich": 0,                                                  # 0 kích ngay, số dương là số giây tối đa giữ theo P
     "giu_duoi": None,                                               # None: giữ khi P kích chưa đạt trung.nguong; số: chỉ giữ khi P kích (tổng) DƯỚI mức này, từ mức này trở lên thì kích ngay như cũ
     "giu_trong": True,                                              # true: có máy không khiên đang đứng trên vùng nổ thì KHÔNG giữ (kích ngay như cũ); chỉ giữ khi chưa ai trên vùng / máy trên vùng còn khiên
     "giu_du": 0.45,                                                 # s: quả thường sớm nhất của cụm còn ít hơn ngần này giây thì thôi giữ, kích như cũ
@@ -60,7 +59,8 @@ class LapDon:
     def cum_tai(self, i0):
         """các quả THƯỜNG đang nằm nổ theo ngay nếu một quả tầm của mình nổ ở ô i0 (không tính Bóng điều khiển của mình, không tính quả sắp tự nổ)"""
         n = self.m.nao; td = n.td; now = n.now; tia = phu_nho(td.luoi, i0, n.suc)[0]; xa = n.cua.xa; con = self.c["cum_con"]
-        return [b for b in td.bong if b[1] in tia and b[0] not in xa and b[3] > now + con]
+        return [b for b in td.bong if b[1] in tia and b[0] not in xa and b[3] > now + con
+                and (self.c["cum_bom_dich"] or b[4] is True)]
 
     def buoc_ra(self, o, vung, chan=()):
         """số ô một địch đứng ở ô o phải đi mới ra khỏi `vung` (không qua tường / thùng / bóng / ô chan / ô đang cháy); 0 = đang ở ngoài, 9 = không lối ra"""
@@ -125,11 +125,14 @@ class LapDon:
         if vi:
             if c["cum_thay"] or vi == "cua_bac": self.cum_bac = now      # cửa an toàn đã bác: cách cũ hỏi đúng các cửa đó ở cùng ô, khỏi tính lại trong nhịp này
             m._ghi_xet("remote", i0, kq, vi, False, None); return None
-        w = max(ra + 0.05, 0.1) + ts["kich_tb"]; dg = n.td.danh_gia([i0], now + ts["tre_mon"] + w, w, n.suc); dg = (dg[0], dg[1] + 0.1 * min(len(dg[3]), 3), *dg[2:])
+        w = max(ra + 0.05, 0.1) + ts["kich_tb"]; dg = n.td.danh_gia([i0], now + ts["tre_mon"] + w, w, n.suc)
+        # Giữ nguyên ID và vùng nổ lây trong dg. Chỉ đếm quả của cụm khi ghi điểm.
+        so = len(dg[3]) if c["cum_bom_dich"] else len(cum)
+        dg = (dg[0], dg[1] + 0.1 * min(so, 3), *dg[2:])
         bam = m._bam("remote", now); m._ghi_xet("remote", i0, kq, "" if bam else "phim", bam, dg[0])
         if not bam: return None
         tre = m.tr.c["tre"]; m.kip = {"o": i0, "t": now, "id": None, "hien": now, "dg": dg, "bam": now, "cum": len(cum), "P_luc_dat": round(kq.tong, 2), "lap": "cum"}
-        m.sk("pro_kip_bam", o=i0, p=round(dg[0], 2), v=round(dg[1], 2), cum=len(dg[3]), ra=round(ra, 2), P=round(kq.tong, 2), P_no_sau=round(cho + tre["kich_muon"], 3))
+        m.sk("pro_kip_bam", o=i0, p=round(dg[0], 2), v=round(dg[1], 2), cum=so, ra=round(ra, 2), P=round(kq.tong, 2), P_no_sau=round(cho + tre["kich_muon"], 3))
         m.sk("pro_cum_kip", gio=round(n.ban.mau.gio, 2), o=i0, n_cum=len(cum), cum_o=sorted(b[1] for b in cum), cum_dich=sum(not b[4] for b in cum), kho_ra=kho, P_luc_dat=round(kq.tong, 2), P_may={i: round(q, 2) for i, q in kq.P.items()},
              cho=round(cho, 3), cum_con=round(min(b[3] for b in cum) - now, 2), keo_dich=self.keo_dich(theo), cu_dat=bool(m.khi.duoc("remote", dg)), keo=keo is not None)      # cu_dat: công thức cũ có chịu đặt ở nhịp này không (để so với bản trước); keo: quả chót của một dãy mo_keo
         if keo: self.keo = None
@@ -191,7 +194,7 @@ class LapDon:
     def giu(self, ids):
         """đã tới lúc KÍCH được. True = GIỮ quả thêm nhịp này (P lúc kích chưa đạt, còn trong quãng giữ). Chỉ cho quả kíp của một cụm; quả lẻ kích như cũ"""
         c = self.c; m = self.m; kip = m.kip; self.kq_kich = None
-        if not c["kip_cum"] or not kip or not kip.get("cum") or kip.get("giu_xong"): return False
+        if c["giu_kich"] <= 0 or not c["kip_cum"] or not kip or not kip.get("cum") or kip.get("giu_xong"): return False
         n = m.nao; now = n.now; kq = m._xet_kich(ids); self.kq_kich = (now, kq)
         if kq is None: kip["giu_xong"] = "loi"; return False
         g0 = kip.get("giu0"); vi = ""
@@ -200,7 +203,8 @@ class LapDon:
         else:
             # Lấy cụm đang nằm. Lọc tại giờ kích sẽ bỏ mất quả sắp nổ trước kíp.
             vung, theo = n.td.vung_no([cs(n.ban.bong[i].o) for i in ids if i in n.ban.bong], now, n.suc)
-            som = min((b[3] for b in n.td.bong if b[0] in theo and b[0] not in ids), default=None)
+            som = min((b[3] for b in n.td.bong if b[0] in theo and b[0] not in ids
+                       and (c["cum_bom_dich"] or b[4] is True)), default=None)
             if som is None: vi = "cum_mat"                                    # cụm đã nổ / không còn nối: không còn gì để chờ
             elif som - now < c["giu_du"]: vi = "cum_sap_no"
             elif c["giu_trong"] and self.tren_vung(vung, kq): vi = "dich_tren_vung"      # có máy không khiên đang đứng trên vùng: giữ thêm chỉ làm nó chắc chắn thoát -> kích ngay như cũ
