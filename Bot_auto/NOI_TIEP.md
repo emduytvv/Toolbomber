@@ -6,7 +6,8 @@
 - **Mục tiêu:** bot HLM36 tự chơi bằng dữ liệu bộ nhớ game (chỉ đọc), đích là đánh như pro. Kế hoạch 7 bước: [ke_hoach_pro_v2.md](tai_lieu/thiet_ke/ke_hoach_pro_v2.md).
 - **Bản não đang dùng: `e6ca429`** (nhánh `bot-auto`, chưa đẩy lên mạng). Đầu nhánh `c09abc6` (não y hệt, thêm thước `cham/do_buoc2.py` + đề bài).
 - **ĐANG LÀM: bước 2 mở lại = ĐƯỜNG MOVE NÂNG CAO** (người dùng bàn + duyệt 21/12 ~21:30–21:57, CHOT.md mục 4 khối "BÀN LẠI BƯỚC 2"). Đề bài + SỐ NỀN: [de_bai_buoc2_duong_nang_cao.md](tai_lieu/thiet_ke/de_bai_buoc2_duong_nang_cao.md).
-- **Người dùng ~22:10: agent từ nay là FABLE 5.2 high.** Agent Opus `a902e2002d1bbdf79` (mở 22:00, đang làm VIỆC 0) đã được bảo DỪNG và viết bàn giao `tai_lieu/ban_giao/buoc2_viec0_ban_giao.md`. Nhận bàn giao xong thì mở agent Fable mới (`model: "fable"`, `effort: "high"`) làm nốt việc 0 rồi việc 1; mã agent mới ghi ở dòng dưới.
+- **Người dùng ~22:10: agent từ nay là FABLE 5.2 high.** Agent Opus `a902e2002d1bbdf79` đã dừng, bàn giao ở `tai_lieu/ban_giao/buoc2_viec0_ban_giao.md` (bản sửa việc 0 nằm trong cây làm việc, CHƯA commit: `nao_pro/nao_pro.py` + `nao_pro/kiem_pro.py`, +103 / −5; ca riêng 3/3, chưa chạy bàn tay đầy đủ).
+- **Agent Fable 5.2 high `a303b4da56e3d3233`** (mở ~22:20): soát bản sửa + làm nốt việc 0. Xong thì Claude chính kiểm file cấm, commit, rồi **SendMessage cho chính agent này** làm VIỆC 1 (đường nâng cao).
 - **Máy (22:00):** game HLM36 PID 4339 (3.0.1) còn mở. Không lô, không Codex đang chạy. Game đã có bản 3.0.2: HLM36 cập nhật thì mở bằng `dylib/mo_game.sh 1` và kiểm lại ô nhớ.
 
 ## 2. VIỆC KẾ TIẾP (người dùng chốt 21/12 ~21:57)
