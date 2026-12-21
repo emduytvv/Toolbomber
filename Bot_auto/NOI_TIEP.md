@@ -1,11 +1,11 @@
-# NỐI TIẾP · não chuyên nghiệp HLM36 · viết lại 21/12/2026 ~19:35 để chuyển agent
+# NỐI TIẾP · não chuyên nghiệp HLM36 · viết lại 21/12/2026 ~20:05 để chuyển agent
 
 Đọc file này trước, rồi [CLAUDE.md](../CLAUDE.md) và [CHOT.md](CHOT.md) (mục 3, mục 8 và các dòng ghi ngày 21/12). Bản dài trước đó (từng mốc giờ trong ngày): `git show 6813401:Bot_auto/NOI_TIEP.md`.
 
 ## 1. Đang ở đâu
 - **Mục tiêu:** bot HLM36 tự chơi bằng dữ liệu bộ nhớ game (chỉ đọc), đích là đánh như pro. Kế hoạch 7 bước: [ke_hoach_pro_v2.md](tai_lieu/thiet_ke/ke_hoach_pro_v2.md).
 - **Bản não đang dùng: `e6ca429`** (nhánh `bot-auto`, chưa đẩy lên mạng). Gồm bước 3 gói A (phép tính trúng P) + gói B sửa 2 (Bóng điều khiển).
-- **Máy:** game HLM36 PID 4339 ở SẢNH, không phòng mở. Không lô, không Codex, không agent nào đang chạy.
+- **Máy (20:05):** game HLM36 PID 4339 (bản 3.0.1) ở SẢNH, không phòng mở. Không lô, không Codex, không agent nào đang chạy. Có thêm một game khác bản 3.0.2 đang mở, không phải phiên này mở: game vừa có bản mới, HLM36 cập nhật thì phải mở bằng `dylib/mo_game.sh 1` và kiểm lại ô nhớ.
 - **Người dùng dặn: tổng kết rồi chuyển agent.** Phiên cũ đã dừng, không làm tiếp bước 2.
 
 ## 2. VIỆC KẾ TIẾP, theo thứ tự người dùng chọn (~19:10)
@@ -15,6 +15,14 @@
    - Số nền thô đã có (mục 4).
 3. **Làm tiếp bước 3**, bắt đầu từ "kéo 2–3 quả rồi mới Đinh / tiêu / kích" (`cum.keo_kich`, mới là bản nháp, đang tắt). Đây cũng là đường duy nhất để Phi tiêu dùng đều lại. Trước đó sửa `cham/do_buoc3.py` (mục 5).
 4. Đủ cả 8 dòng của bước 3 mới xin người dùng sang bước 4.
+
+## 2b. BẢNG THEO DÕI cạnh game (bước 1 hiện ra cho người dùng xem, xong 21/12 ~20:05)
+- `nao_pro/bang_theo_doi.py`: **hai cửa sổ** "Theo dõi ĐỊCH" và "Theo dõi MÌNH" (bảng di chuyển), icon cắt từ game ở `nao_pro/mau/icon/`. Ảnh: [đánh máy](tai_lieu/bang_theo_doi_danh_may.jpg), [rank 1 đấu 1](tai_lieu/bang_theo_doi_rank.jpg) (rank là giả lập, chưa có trận thật).
+- `danh_lo.py` **tự mở** khi vào lô; tắt bằng `BANG_THEO_DOI=0`. Mở tay: `PY nao_pro/bang_theo_doi.py`. Xem lại trận cũ: thêm `--xem FILE [--tu GIAY] [--png RA.png]`.
+- Chỉ đọc `/private/tmp/hlm36_truc_tiep.jsonl` do `dieu_phong.BoGhiGac` chép ra, không nối game. Nhớ chỗ người dùng kéo cửa sổ; về mặc định: `defaults delete bombertool.bang_theo_doi`.
+- Dấu ≤ = còn nhiều nhất, ≥ = ít nhất (game không cho thấy túi địch). Mã pet của địch chưa đọc được: hiện "Pet chưa rõ", coi như Thủy Long 2 lượt.
+- CPU ~9 % một nhân. mẫu→phím hai trận thử 3,9 / 8,7 và 4,1 / 10,2 ms (lô 19 không bảng 3,6–3,8 / 7,9–8,4; lô 17d không bảng 4,1–4,2 / 9,9–10,9): chưa thấy bot chậm đi rõ, lô tới nhìn lại số này.
+- Còn thiếu: icon Bóng tàng hình; Bẫy chuột + Vỏ chuối khuyết một góc; ảnh mặt đối thủ người.
 
 ## 3. Số ba lô gần nhất (mỗi lô 3 trận sạch, 4 máy Cực khó, Thuyền Chiến 15)
 | | Lô 17d (chưa có gói B) | Lô 18 (gói B, có giữ quả) | **Lô 19 (`e6ca429`)** |
