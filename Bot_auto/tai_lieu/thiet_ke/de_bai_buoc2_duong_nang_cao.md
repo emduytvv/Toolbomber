@@ -60,6 +60,8 @@ SỐ NỀN (đo 21/12 ~21:55 bằng cham/do_buoc2.py; "bản trước" = lô 17d
   | Chỗ hẹp đứng giữa bình thường                     | sự kiện não ghi lý do không đi đường (xem việc 1g)       | chưa có          |
 Số phải đạt: KHÔNG có ngưỡng tuyệt đối. Hướng: dòng 1 và 2 tăng RÕ (người dùng muốn "gần như cả trận"); dính không tăng (0); hết đường không tăng; dòng 5 và 8 không xấu đi;
   nhịp tính của não (mẫu → phím, hiện ~4 / 8–10 ms) không tăng rõ. Claude chính chấm bằng lô 3 trận bản mới so với số nền trên.
+  Người dùng 21/12 ~22:50: đánh máy có thể không thấy lợi nhiều (máy nối kém), đánh người mới khác; pro đều đi kiểu này. → Gói được GIỮ khi bot đi trên đường nhiều lên rõ và KHÔNG hại
+  (dính, hết đường, farm, nối sát); không đòi né / tấn công tốt lên rõ với 4 máy.
 
 VIỆC 0 (làm TRƯỚC, nhỏ; xong thì DỪNG và báo riêng để Claude chính commit, rồi mới được giao việc 1)
   Sửa lỗi "bot tự thả chen làm mất lối của mình": trận 192205 giây 153,16–153,41 (Codex soi vòng 3 mục 4; nao_pro.py quanh dòng 789, 819–823, 869–880, 1185–1198).
