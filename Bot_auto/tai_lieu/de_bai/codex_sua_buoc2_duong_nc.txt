@@ -1,0 +1,43 @@
+Bạn là PHIÊN CODEX SỬA não HLM36 (KHÁC phiên đã soi). Việc: sửa lớp chọn làn "đường move nâng cao" theo báo cáo soi vòng 1 + 2 cảnh dính ở bàn cảnh. ~35 phút. Viết tiếng Việt có dấu, câu ngắn. Đường dẫn tính từ ~/BomberTool/Bot_auto.
+
+ĐỌC TRƯỚC: tai_lieu/phan_tich/20261221_buoc2_duong_nc_soi1.md (đọc hết, nhất là mục "Phán quyết Claude chính" ở cuối); tai_lieu/thiet_ke/de_bai_buoc2_duong_nang_cao.md (đề bài gốc, định nghĩa, 1a–1g); tai_lieu/ban_giao/buoc2_viec1_ban_giao.md; CHOT.md mục 4 khối "BÀN LẠI BƯỚC 2".
+BẢN ĐANG CÓ: commit 4f72369 (phần não; HEAD chỉ thêm tài liệu). Bản để so: 7525d45 (= tắt nua_o.duong_nang_cao).
+
+SỐ ĐÃ ĐO (Claude chính, 22/12 ~00:50, bàn cảnh tất định, trận 060749, 42 cảnh, `cd nao_pro/do && PY canh.py 060749 --buoc 3 --dai 5`, đổi công tắc bằng biến DOI):
+  gốc c09abc6: dính 0, hết đường 0 | tắt duong_nang_cao: 0, 0 | BẬT: dính 2, hết đường 1 | bật + sat_tia=false: 0, 0 | bật + dung=false: dính 1 | bật + dung=false + ngang=false: dính 1.
+  Cảnh từ giây 62,0: hết đường 66,39 rồi dính 66,668 ở ô (11, 9), px (460, 379): mất khi dung=false. Cảnh từ giây 152,0: dính 156,288 ở ô (12, 4), px (503, 181), việc "cham": vẫn còn khi chỉ bật doc.
+  → Lỗi nằm ở nhánh sat_tia = true của lớp chọn làn, khớp phát hiện 5 / 16. Ba ca bàn tay ném lệch SAI trong bộ lọc là do máy bận (máy rảnh 0 sai ở 9 lượt cả bật lẫn tắt; máy bận thì bật và tắt sai như nhau): KHÔNG phải việc của bạn.
+
+VIỆC PHẢI SỬA: CHỈ các phát hiện Claude chính đánh ĐÚNG và giao dưới đây.
+1. (#5, #16) `duong_nc.lan_doc`, `lan_ngang`, `diem_dung` và nhánh giữ làn / nhánh "thoat" trong `_huong_nc`: khi có đợt tia sắp tới, thước nua_o phải thử từ CHỖ THÂN ĐANG Ở (px thật), qua quãng thân còn trôi theo phím cũ và quãng vào làn, tới điểm đích; không chỉ thử điểm đích.
+   Số trôi thật: 942 lần ngang → dọc ở tốc 10, sau 70 ms trôi p50 / p95 = 2,7 / 9,1 px (hiện code dùng `tre` 0,0085 s = trung vị). Đang chạy ngang RA phía cột sắp nổ thì phải tính p95, không tính trung vị. Đã đi thẳng ổn định trên làn (không còn vận tốc vuông góc) thì không cộng quãng trôi đó.
+   Giữ ý người dùng: "bom C1 nổ hay bom C2 nổ cũng không ăn dame khi đứng ở đường giữa". Nên KHÔNG sửa bằng cách tắt hẳn `sat_tia`. Chỉ khi chứng minh được bằng số là không thể làm an toàn thì dừng và báo.
+   TRƯỚC khi sửa: dựng lại 2 cảnh trên (do/canh.py: Canh(FILE).chay(giay, dai=5, vet=True), chỉ 2 cảnh), nói từng cảnh dính vì sao bằng px và px² từng nhịp. Nguyên nhân khác #5 thì sửa theo nguyên nhân thật, không vá theo cảnh.
+2. (#6) `diem_dung` + nhánh lắc dọc: dải lắc ở nửa trên của ô mà không hỏi ô TRÊN (và ô chéo trên phía lệch). Ô trên bị chặn thì ép lên lúc lệch 17 px là game trượt sang cột bên. Không được bấm phím ép vào vật cản ở tư thế trượt: dùng mon/di_dung.truot có sẵn, không viết bộ đoán thứ hai. Xét cả khi đang đi mà ô phía trước vừa bị bịt (bom mới hiện) và nhánh "thoat" (hiện chỉ đòi 2 ô bên mở).
+3. (#2) `_rut_chac` nao_pro.py ~861–864: nhánh dư thấp trả về trước phần thử "máy gần thả bom ngay". Cho đi tiếp xuống phần thử như nhánh ngay dưới nó.
+4. (#7) chốt "tốc vừa đổi" (toc_on) và "mẫu dài" (nhip_dai) mới có ở nhánh ngang: áp cho cả VÀO đường cột. Đang ổn định trên làn thì không cần rời.
+5. (#9) `cua.tren_duong` có thể còn cờ cũ ở nhịp nhẹ: xoá cờ đầu mỗi nhịp, chỉ bật khi nhịp đó thật sự tính thân đang ở trên đường. Không đổi gì khác của duyet_dat.
+6. (#4, #14) Ca bàn tay MỚI, mỗi ca phải SAI trên 4f72369 và ĐẠT trên bản sửa: (a) đang chạy ngang ra phía cột sắp nổ; (b) ô trên bị chặn lúc đứng chờ; (c) bom vừa hiện ở ô phía trước giữa bước; (d) tốc vừa đổi rồi vào đường cột; (e) `_rut_chac` nhánh dư thấp có máy chặn lối; (f) hai hàng kề nổ lệch giờ.
+Phát hiện 3, 8, 10, 12, 13, 15, 17, 18 và mọi GỢI Ý: KHÔNG làm. Thấy lỗi mới ngoài danh sách: ghi vào báo cáo, không tự sửa.
+KHÔNG làm: bật co_vong; đổi dx sang 20; đổi logic nối bom / thả lệch / kíp / ném / Đinh; nới bất kỳ cửa an toàn nào; thêm luật cấm lẻ theo trận.
+
+Được sửa: nao_pro/duong_nc.py, nao_pro/nao_pro.py (chỉ _huong_nc, _dnc_can, _rut_chac, chỗ xoá cờ), nao_pro/cua_pro.py (chỉ cờ tren_duong), nao_pro/kiem_pro.py (chỉ THÊM ca).   Được đổi thông số: thong_so_pro.json khối nua_o.dnc (THÊM khoá; đổi khoá cũ thì nêu rõ vì sao). Ngoài danh sách = KHÔNG đụng; buộc phải đụng thì dừng và báo.
+CẤM sửa (thước chấm, Claude chính giữ): Bot_auto/cham/ (cả quy_tac.json, kiem_nhanh.sh, do_buoc2.py), nao_pro/dat_lo.py, nao_pro/dem_*.py, nao_pro/mo_tran.py,
+  nao_pro/do/ (được CHẠY canh.py, không sửa), nao_pro/an_toan.py, truoc_tran.py, danh_lo.py, phong_lo.py, phong_khoa.py, vong_pro.py, vong_noi.py, mon_danh.py, nua_o.py, bộ kiểm có sẵn (kiem_canh,
+  dien_tap*), san_boss/, nao_boss_moi/, nao/, mon/, CLAUDE.md, CHOT.md, TIEN_DO.md, NOI_TIEP.md.
+  Ca bàn tay cũ: không sửa, không xoá.
+
+SỐ PHẢI ĐẠT: KHÔNG có ngưỡng tuyệt đối; so với 7525d45 trên cùng thước.
+  Tự kiểm được: bàn tay `do_dac/nang.sh PY nao_pro/kiem_pro.py --ban-tay` đạt hết (đang 201 / 0, chạy lúc máy rảnh) + ca mới; 2 cảnh 060749 giây 62,0 và 152,0 không dính, không hết đường; `nao_pro/vong_pro.py --xem` 192205 không văng;
+  tắt duong_nang_cao thì quyết định khi phát lại 192205 (gieo hạt, đồng hồ cố định) trùng bản đang có khi tắt, trừ nhịp do việc 3 và 5 đổi (nêu số nhịp).
+  Đo thêm và báo: thời gian trên đường trong trận giả (scratchpad của người làm trước: /private/tmp/claude-501/s/457364351353/scratchpad/agent_buoc2/thu_tran.py) trước / sau sửa, để biết sửa có làm bot gần như thôi đi đường không.
+  Không tự chấm: bàn cảnh đủ 187 / diễn tập / trễ (Claude chính chạy), trận thật, Codex soi lại.
+  Không đạt thì KHÔNG tự chỉnh thông số cho đẹp: báo số thật.
+
+Kiểm dài: KHÔNG tự chạy kiem_nhanh / 160 lượt. Không ngồi chờ bằng sleep / vòng lặp.
+Lệnh nặng qua do_dac/nang.sh, mỗi lệnh chạy xong là thoát. Script tạm ở thư mục con mới dưới /private/tmp, chạy python -I, có `if __name__ == "__main__":`, không trùng tên module dự án.
+Không chạy / mở game, không gửi phím / chuột, không commit git, không tạo .bak, không in mật khẩu.
+PY = ~/SacNuocAutoClick/.venv/bin/python.
+
+BÁO CÁO: tai_lieu/phan_tich/20261222_buoc2_duong_nc_sua1.md. VIẾT SỚM rồi bổ sung. Gồm: diff theo file : hàm; từng việc làm thế nào; mọi thay đổi NGOÀI đề (kể cả thông số);
+  số tự kiểm (số thật + lệnh); điều còn lo; việc còn dở. Dòng cuối cùng: <!-- DU -->
