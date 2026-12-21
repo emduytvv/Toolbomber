@@ -26,6 +26,7 @@ Người dùng dặn 13:59: "tóm tắt vào folder để tôi compact". File n�
   Số nền bước 2 (6 trận lô 17d + 18): nối 137 lần, thả lệch nửa ô 2 lần (lý do không: `chua_toi_qua_cuoi` 634, `hai_tha_mot` 57, `khong_kip_toi_goc` 19, `thieu_khoi` 17, `tia_cheo` 14); Phi tiêu đứng lệch ném 0; `kip_lech` + `dung_lech_san` đang tắt. Trước khi code: viết `cham/do_buoc2.py` đo đủ 5 dòng (luật đo từng bước).
 - **19:1x Codex soi vòng 2 XONG: B, giữ `ec89586`, sửa thêm** ([20261221_buoc3_goi_b_soi2.md](tai_lieu/phan_tich/20261221_buoc3_goi_b_soi2.md), có phán quyết). Đinh 8/9 → 3/9 KHÔNG do công thức (Brier cùng 18 cú y nhau; máy bật bất tử sát lúc nổ). **ĐANG CHẠY (`scratchpad/sua2.sh`): phiên sửa `01a294ae-…`** đề bài `tai_lieu/de_bai/codex_sua_buoc3_goi_b_2.txt` (bỏ giữ kíp, cụm chỉ tính bom mình), log `codex_log/sua_buoc3_goi_b_2.log` → phòng giả `kiem_nhanh/sua2_3b`. Rồi commit → lô 19 (3 trận) → QUAY LẠI BƯỚC 2.
 - Nợ để sau: sửa `cham/do_buoc3.py` theo #11–18 (lúc quay lại bước 3); giữ đích chạm; P Đinh quá cao; `du_lieu_cu` huỷ 30 vòng nối khi mạng trễ (xem ở bước 2).
+- **NGƯỜI DÙNG DẶN (~19:20): đánh xong 3 trận lô 19 thì TỔNG KẾT vào file để chuyển agent khác.** → viết lại NOI_TIEP.md cho gọn (bản dài xem git), KHÔNG tự bắt đầu bước 2 trước khi người dùng nói ai làm tiếp.
 
 ## 0e. CẬP NHẬT (cũ) 16:55 ngày 21/12 (MỚI NHẤT) · NGƯỜI DÙNG BẢO TẠM DỪNG ("sửa xong tạm dừng xíu để lát làm tiếp vì hết usage")
 **17:00 NGƯỜI DÙNG GỌI LÀM TIẾP, và đổi: mọi agent Claude từ giờ là OPUS effort high (thay Fable). Codex giữ nguyên vai soi / sửa.**
