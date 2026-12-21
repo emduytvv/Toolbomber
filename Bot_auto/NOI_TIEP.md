@@ -11,6 +11,7 @@ Người dùng dặn 13:59: "tóm tắt vào folder để tôi compact". File n�
    Việc cần người dùng quyết ở gói 3B (hỏi khi báo số): bật 1c không (phải cho phép đổi 2 ca bàn tay cũ); định nghĩa "hụt chắc" cho bồi (bản chặt ra 0 cơ hội / 17 trận, bản lỏng 4); mức 2 "kéo quả rồi kích" còn dở (cần sửa `nao_pro.py` để lái đường) → giao tiếp agent hay để gói sau.
 4. **Vòng hạ tầng kế** (phán quyết ở `20261221_canh_nguoi_soi.md`): người dùng thật sự thao tác cùng lúc với tool (giữ hướng lúc bot đứng yên, mở bảng lạ, tự bấm bắt đầu) + thêm chế độ lô "chỉ bản mới" cho `danh_lo.py` / `bang_diem.py`.
 5. Codex còn nợ: bộ mẫu đòn món việc B + D.
+**KẾT QUẢ LỌC GÓI 3B (`kiem_nhanh/1645`, xong 16:49): mã 1, CHƯA SẠCH.** Bàn tay 155 đạt, 2 SAI (lúc đó Codex đang chạy cùng: phải chạy lại RIÊNG `do_dac/nang.sh PY nao_pro/kiem_pro.py --ban-tay`, agent báo chạy riêng 157/157); **diễn tập 40/40: dính 0, HẾT ĐƯỜNG 1** (bản gốc `cf33657` là 0 → phải xem lượt nào, do `kip_cum` / `tieu_cum` hay ngẫu nhiên: xem `do_dac/ban_ghi/kiem_nhanh/1645/`), văng 0; bàn cảnh 187/187 dính 0, hết đường 0. → CHƯA commit gói 3B, CHƯA đánh lô 3B; theo skill thì giao phiên Codex soi não xem ca hết đường rồi phiên Codex sửa.
 **Trạng thái máy lúc dừng:** game HLM36 PID 4339 ở SẢNH, không phòng mở, không cờ nhường. Không lô nào chạy. Không agent Claude nào chạy.
 
 ## 0d. (cũ) CẬP NHẬT 16:27 ngày 21/12
