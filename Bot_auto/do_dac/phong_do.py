@@ -47,6 +47,13 @@ class Dung800(dung_phong.Dung):
         self.ly_cap = f"điểm {s:.4f}, cần > {self.CK}"
         hs.log(f"ô máy {x}: level chưa lên Cực khó ({s:.2f}), ảnh {self.t.luu('level')}"); return False
 
+    def ck_nhanh(self, x):
+        """Máy VỪA thêm đang ở Thường: 3 lần lên là Cực khó (mức cao nhất, dư không quay vòng). Thấy biểu tượng là xong; cú bấm bị nuốt thì về ck() chậm mà chắc."""
+        for _ in range(3): self.t.bam(x + 32, dung_phong.LV_LEN_Y); time.sleep(0.1)
+        nhan_vat._doi_ra(self.t); d = x - 75
+        if self.t.cho(lambda a: _khop(a[322:354, 88 + d:118 + d], dung_phong.LV_CK)[0] > self.CK, 0.7) is not None: return True
+        return self.ck(x)
+
     def phong_dung(self, a): return self.ten_dung(a, (372, 402, 640, 780))
 
     def chon(self):
@@ -55,7 +62,7 @@ class Dung800(dung_phong.Dung):
         if not t.trong_phong(): return False
         self.ly_map = "không mở được bảng chọn"
         if t.bam_den(phong.CHON_BAN_DO, phong.co_ban_do, ten="CHỌN BẢN ĐỒ") is None: return False
-        t.bam(*dung_phong.XEM_TOAN_BO); time.sleep(0.8)
+        t.bam(*dung_phong.XEM_TOAN_BO); time.sleep(0.35)
         for i in range(8):
             a = t.chup()
             if a is None or not phong.co_ban_do(a):
@@ -64,17 +71,16 @@ class Dung800(dung_phong.Dung):
             # Đang chọn sẵn thì dòng tô sáng không khớp mẫu 5 sao: xác nhận luôn, không đi tìm dòng khác.
             dung = self.xem_dung(a); s, p = _khop(a[205:510, 500:560], dung_phong.SAO5)
             if not dung and s > self.SAO:
-                t.bam(415, 205 + p[1] + 8); time.sleep(0.7); b = t.chup()
-                dung = b is not None and self.xem_dung(b)
+                t.bam(415, 205 + p[1] + 8); dung = t.cho(self.xem_dung, 1.0) is not None
             if dung:
-                t.bam_den(phong.XN_BAN_DO, lambda x: not phong.co_ban_do(x), ten="XÁC NHẬN map"); time.sleep(0.5)
-                return self.phong_dung(t.chup())
+                t.bam_den(phong.XN_BAN_DO, lambda x: not phong.co_ban_do(x), ten="XÁC NHẬN map")
+                return t.cho(self.phong_dung, 1.5) is not None
             sao = s
             s, p = _khop(dung_phong.mask(a[205:510, 325:630]), dung_phong.NHOM_TC)
             self.ly_map = f"tìm dòng 5 sao {sao:.4f}, cần > {self.SAO}, nhóm {s:.4f}, cần > {self.NHOM}"
             y = 205 + p[1]; ic = a[max(205, y - 3):y + 16, 325:345]
             if s > self.NHOM and _khop(ic, dung_phong.CONG)[0] > _khop(ic, dung_phong.TRU)[0]: t.bam(333, y + 8); time.sleep(0.8); continue
-            t.bam(*(dung_phong.CUON_XUONG if i < 5 else dung_phong.CUON_LEN)); time.sleep(0.6)
+            t.bam(*(dung_phong.CUON_XUONG if i < 5 else dung_phong.CUON_LEN)); time.sleep(0.35)
         return self.huy_bang()
 
 
@@ -99,13 +105,14 @@ class PhongDo:
             if not any(chon() for _ in range(2)):
                 return hong("chọn bản đồ sau 2 lần, " + getattr(self.d, "ly_map", "không có điểm"))
         for x in dung_phong.SLOT_X[:so_may]:
-            a = t.chup()
+            a = t.chup(); them = False
             if not dung_phong.co_may(a, x):
+                them = True
                 if t.bam_den((x, 318), lambda a: dung_phong.co_may(a, x), ten=f"ô máy {x}") is None: return hong(f"thêm máy ô {x}")
-                time.sleep(0.5)
+                time.sleep(0.15 if level == "cuc_kho" else 0.5)
                 if level == "rat_de":
                     for _ in range(2): t.bam(x + 32, dung_phong.LV_XUONG_Y); time.sleep(0.45)
-            if level == "cuc_kho" and not self.d.ck(x):
+            if level == "cuc_kho" and not (self.d.ck_nhanh if them and hasattr(self.d, "ck_nhanh") else self.d.ck)(x):
                 return hong(f"Cực khó ô {x}, " + getattr(self.d, "ly_cap", "không có điểm"))
         hs.log(f"phòng đo: {so_may} máy {level}"); return True
 

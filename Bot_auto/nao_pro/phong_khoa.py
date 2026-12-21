@@ -73,15 +73,15 @@ def khoa(ph, log, cong):
         for _ in range(4):
             a = t.chup()
             if a is not None and dung_phong.the_dau_truong(a): break
-            t.bam(*dung_phong.DAU_TRUONG); time.sleep(0.5)
+            t.bam(*dung_phong.DAU_TRUONG); time.sleep(0.3)
         else: return huy("bảng tạo phòng không có thẻ ĐẤU TRƯỜNG (sai kênh?)")
-        a0 = t.chup(); t.bam(*O_TICH); time.sleep(0.35); a1 = t.chup()
+        a0 = t.chup(); t.bam(*O_TICH); time.sleep(0.2); a1 = t.chup()
         if a0 is None or a1 is None: return huy("không chụp được ô mật khẩu")
         m0, m1 = muc(a0, O_TICH), muc(a1, O_TICH); log(f"ô mật khẩu: mực trước {m0:.3f} sau {m1:.3f} (cần tăng >= {NGUONG_TICH})")
         if m1 - m0 < NGUONG_TICH: return huy("ô mật khẩu KHÔNG thấy được tích")
-        t.bam(*O_NHAP); time.sleep(0.35); b0 = t.chup(); p = dieu_phong.gac_phim(Phim(t.pid), cong)
+        t.bam(*O_NHAP); time.sleep(0.25); b0 = t.chup(); p = dieu_phong.gac_phim(Phim(t.pid), cong)
         try:
-            for c in "".join(random.choice("123456789") for _ in range(4)): p.bam(SO[c], 0.1); time.sleep(0.14)
+            for c in "".join(random.choice("123456789") for _ in range(4)): p.bam(SO[c], 0.06); time.sleep(0.08)
         finally: p.dong()
         time.sleep(0.2); b1 = t.chup()
         if b0 is None or b1 is None: return huy("không chụp được ô nhập mật khẩu")
@@ -95,7 +95,7 @@ def khoa(ph, log, cong):
             log("phòng mở, dừng dựng và dọn theo mã vừa nhận")
             return False
         if t.cho(lambda a: t.trong_phong(), 6) is None: return False
-        time.sleep(.6)
+        time.sleep(.2)
         cong.phong(cong.kiem("sau khi tạo", (3,)))
         log("đã tạo phòng Đấu trường CÓ KHOÁ (bộ nhớ: locked = true)"); return True
     d.tao_dau_truong = tao; return ph

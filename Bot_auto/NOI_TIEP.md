@@ -5,7 +5,7 @@ Người dùng dặn 13:59: "tóm tắt vào folder để tôi compact". File n�
 ## 0f. CẬP NHẬT 17:05 ngày 21/12 (MỚI NHẤT)
 - **DỰNG PHÒNG ĐÃ SỬA XONG, thử thật mã 0** (R394, 17:03). Nguyên nhân thật (xem bằng ảnh + in bộ nhớ): lần chọn ĐẦU đã đúng bàn thuyền, nhưng bước soát từ chối nhầm (bộ nhớ phòng đúng: `olabel='Leo hạng 9'`, `omap='Patrit14'`, `map='army'`; code đòi "Thuyền Chiến 15" + `warship`) → chọn lại lần 2, dòng đang tô sáng không khớp mẫu 5 sao → cuộn tiếp, bấm "Leo hạng 1" (Camp08; nhóm Leo hạng có nhiều dòng 5 sao). Sửa: soát theo MÃ `omap`; `Dung800.chon` so HÌNH ô xem trước (`nao_pro/mau/xem_tc15_800.png`: đúng 1,00, sai ≤ 0,14), đang chọn sẵn thì xác nhận luôn. Bài học: chỉnh ngưỡng tên 3 vòng không ra vì chưa ai xem ảnh TỪNG bước + in giá trị thật của phòng đúng.
 - 17:01 một lần cú XÁC NHẬN tạo phòng bị nuốt đúng lúc cửa sổ game được đưa lên trước rồi ra sau → mã 7, hộp TẠO PHÒNG còn mở (đã bấm HỦY). Chưa sửa: gộp vào việc 4 (vòng hạ tầng kế).
-- Lô đang chạy: **lo17d** (3 trận chỉ bản mới, não = `cf33657`), log `do_dac/ban_ghi/lo17d.log`. Xong → chấm; rồi gói 3B theo mục 0e việc 3 (bàn tay chạy riêng + xem ca hết đường hạt 1002).
+- **Lô lo17d XONG 17:14: 3 trận sạch, dính 0** (170501, 170815, 171132; `lo_lo17d_170500.json`). **Dựng phòng nhanh 27 s → 11 s** (người dùng 17:05 "thao tác tạo chậm quá"): `Dung800.ck_nhanh` 3 bấm + chờ theo ảnh thay chờ cứng, hụt thì về `ck` cũ; thử thật 2 lần mã 0.
 
 ## 0e. CẬP NHẬT (cũ) 16:55 ngày 21/12 (MỚI NHẤT) · NGƯỜI DÙNG BẢO TẠM DỪNG ("sửa xong tạm dừng xíu để lát làm tiếp vì hết usage")
 **17:00 NGƯỜI DÙNG GỌI LÀM TIẾP, và đổi: mọi agent Claude từ giờ là OPUS effort high (thay Fable). Codex giữ nguyên vai soi / sửa.**
