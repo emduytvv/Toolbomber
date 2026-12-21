@@ -873,7 +873,7 @@ class Thu(unittest.TestCase):
         g=self.bo_doc()
         self.doc.side_effect=lambda *args,**kw:a.doc_sanh_g(g,phong=True)
         with self.assertRaises(p.CanNguoi): self.dung()
-        self.assertLess(g.doc_nhieu.dem,10)
+        self.assertLess(g.doc_nhieu.dem,10*5)  # Cong.kiem đọc tối đa 5 lượt, mỗi lượt vẫn dừng dưới 10
         self.assertFalse(self.gui)
 
     def test_cay_dai(self):
@@ -1015,6 +1015,30 @@ class Thu(unittest.TestCase):
         t.bam_den = bam_den
         self.gan(self.cong)
         return self.x["phong"]["room"]
+
+    def test_doc_hut_mot_lan(self):
+        """Đọc bộ nhớ hụt hai lần rồi được thì đi tiếp, hụt mãi hoặc sai nick thì vẫn khoá"""
+        self.map_gia()
+        goc = self.doc.side_effect
+        lan = []
+        def hut(so):
+            lan.clear()
+            def doc(*a, **k):
+                lan.append(1)
+                return None if len(lan) <= so else self.x
+            self.doc.side_effect = doc
+        try:
+            hut(2)
+            self.assertIs(self.cong.kiem("thử", (3,)), self.x)
+            self.assertEqual(len(lan), 3)
+            hut(99)
+            with self.assertRaises(p.CanNguoi): self.cong.kiem("thử", (3,))
+            self.assertEqual(len(lan), 5)
+            self.cong.hong = None
+            hut(0); self.x["ten"] = "nick khác"
+            with self.assertRaises(p.CanNguoi): self.cong.kiem("thử", (3,))
+            self.assertEqual(len(lan), 1)
+        finally: self.doc.side_effect = goc
 
     def test_map_chon_mot_lan(self):
         """Làng → bảng chọn → Leo hạng 9 chỉ xác nhận một lần, không có mã map"""

@@ -85,6 +85,13 @@ class Cong:
             pid, ly = an_toan.tim_pid(self.hs["lenh"], self.pid, self.tab.cmd)
             if pid != self.pid or self.tab.pid != self.pid: self._khoa(ly)
         x = self.doc()
+        # Game đang ghi lại danh sách máy thì một lần đọc có thể ra None (21/12 18:23, lô 18). Chỉ đọc lại khi KHÔNG đọc được;
+        # đọc ra sai nick / kênh / màn thì vẫn khoá ngay bên dưới.
+        for _ in range(4):
+            if x is not None: break
+            time.sleep(.06)
+            self.co()
+            x = self.doc()
         self.so_lan += 1
         if not x or x.get("ten") != self.hs["ten"] or x.get("kenh") != self.hs["kenh"]:
             self._khoa(f"mất phiên, sai nick/kênh hoặc không đọc được lúc {viec}")
