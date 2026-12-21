@@ -46,6 +46,6 @@ Cả ba lô có P đặt trung bình 0,921, trúng 18/27, Brier 0,277. Theo P đ
 4. ĐÚNG, ưu tiên khi quay lại bước 2: 192205 giây 153, đang nối 104 lại thả chen ở 102, mất lối của chính mình, phải bật khiên cứu. Bước 2 đụng đúng chỗ này (thả lệch, nối sát) nên phải sửa trước khi nới cửa nối.
 5. GỢI Ý: máy bật khiên lúc hộp hiện hoặc sau 31–198 ms, lúc đặt chưa có dấu báo trước. Không giao.
 6. ĐÚNG, để sau: P Đinh nhóm 0,90–0,95 chỉ trúng 2/6. Cần thêm mẫu.
-7. ĐÚNG, để bước 4: 0/19 lần nhốt do bom mình thành gục, 16/19 xa hơn 100 px. Đề xuất: máy đã tự thoát 3 lần thì chọn chỗ rút trước nổ theo thời gian tới điểm chạm. Đụng cách đánh nên hỏi người dùng trước khi làm.
+7. ĐÚNG, để bước 4: 0/19 lần nhốt do bom mình thành gục, 16/19 xa hơn 100 px. Đề xuất: máy đã tự thoát 3 lần thì chọn chỗ rút trước nổ theo thời gian tới điểm chạm. Đã hỏi, người dùng ~20:05: KHÔNG làm, máy chỉ để train.
 Gạt ra ngoài: giữ ngoài cả 3 dòng.
 

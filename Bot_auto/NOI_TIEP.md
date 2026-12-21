@@ -36,7 +36,7 @@
 | Phi tiêu ném vào bom địch (cấm) | 4 | 0 | 0 |
 
 - **Đọc số:** bỏ giữ quả + chỉ tính bom mình cho kết quả tốt hơn lô 18 ở nối bom và cả ba món. Nhưng mạng lô 18 trễ hơn, và mỗi lô chỉ 9 cú mỗi món, nên CHƯA chứng minh được phần nào do code.
-- **Chưa giải được:** cả 9 trận hết 180 s không thắng. Nhốt nhiều nhưng ít giết: lô 17d có 19 lần nhốt không thành gục, 15 lần do bom nổ lúc mình ở xa, máy tự thoát trước khi mình tới.
+- **Không coi là lỗi (người dùng ~20:05: máy chỉ để train):** cả 9 trận hết 180 s không thắng. Nhốt nhiều nhưng ít giết: lô 17d có 19 lần nhốt không thành gục, 15 lần do bom nổ lúc mình ở xa, máy tự thoát trước khi mình tới.
 - 3 lần hết đường lô 19 (đã soi, mục 2 việc 1):  191851 giây 124,88; 192205 giây 153,37 (bật khiên cứu); 192520 giây 49,15. Không lần nào dính.
 - Bóng điều khiển còn 6/9 cú nổ đúng chỗ nhưng máy đang có khiên; 7/9 cú lúc kích P chưa đạt ngưỡng.
 
@@ -95,7 +95,7 @@
 
 ## 9. Còn nợ
 - Hạ tầng: cú XÁC NHẬN tạo phòng bị nuốt khi cửa sổ game được đưa lên trước rồi ra sau (17:01) → lô dừng mã 7, hộp TẠO PHÒNG còn mở (bấm HỦY rồi chạy lại). Người dùng thao tác cùng lúc với tool ([20261221_canh_nguoi_soi.md](tai_lieu/phan_tich/20261221_canh_nguoi_soi.md)). Chế độ lô "chỉ bản mới" cho `danh_lo.py`.
-- **Hỏi người dùng (đụng cách đánh):** lô 19 có 19 lần nhốt do bom mình mà 0 lần thành gục, 16/19 lần mình xa hơn 100 px. Đề xuất của Codex: máy đã tự thoát 3 lần (hết Kim) thì chọn chỗ rút trước lúc nổ sao cho gần chỗ nó để chạm kịp (`nao_pro.py:409–422`).
+- KHÔNG làm: đổi chỗ rút để giết máy đã hết Kim. Người dùng ~20:05: máy chỉ để train, không cần giết; sau này đánh người 1 đấu 1 (CHOT.md mục 3). Số máy chết / thắng chỉ để xem, không dùng để chê bản mới.
 - Não: giữ đích CHẠM khi đường còn an toàn (soi vòng 1 #6); máy chặn dọc lối tới ô trú (#2); P của Đinh quá cao khi máy bật bất tử sát lúc nổ; mạng trễ làm huỷ 30 vòng nối (`du_lieu_cu`, soi vòng 2 #8).
 - Ý đã nói với người dùng, chưa làm: chấm công thức tính trúng trên 289 cú món thật (`do_dac/ban_ghi/bo_mau_don_mon.json`) trước mỗi lô, thành bước cố định cạnh phòng giả.
 - Codex còn nợ bộ mẫu đòn món việc B + D (`tai_lieu/de_bai/codex_bo_mau_don_mon.txt`).
