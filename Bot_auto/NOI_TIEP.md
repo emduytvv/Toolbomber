@@ -2,7 +2,14 @@
 
 Người dùng dặn 13:59: "tóm tắt vào folder để tôi compact". File này là bản ghi đó. Số liệu từng lô + từng vòng: bảng "Tiến độ" cuối [tai_lieu/thiet_ke/ke_hoach_pro_v2.md](tai_lieu/thiet_ke/ke_hoach_pro_v2.md). Bản NOI_TIEP dài của sáng 21/12 (từng mốc 04:50 → 13:22): `git show 4d38cbe:Bot_auto/NOI_TIEP.md`.
 
-## 0b. CẬP NHẬT 15:15 ngày 21/12 (MỚI NHẤT; đọc mục này trước)
+## 0c. CẬP NHẬT 16:12 ngày 21/12 (MỚI NHẤT; đọc mục này trước, rồi 0b)
+- **Người dùng ~15:50: "cứ làm đi, không tắt League được"** → (a) bảng điểm MỚI đã commit `0ab84b5` (từ nay chấm bằng nó); (b) lô 17 được đánh dù League of Legends đang mở: `danh_lo.py … --bo-kiem-may` (script `scratchpad/lo17/lo17.sh`).
+- **LÔ 17 DỪNG MÃ 7 lúc 16:10:17** (phòng R707): đánh được 3 trận sạch (cũ, mới, cũ; mạng sạch, trễ p95 40–43 ms dù League mở), trận 4 (bản mới) đứt giữa chừng vì **cửa sổ game HLM36 lại nhảy lên trước → tool TỰ KHOÁ** (lần 2 trong ngày; lần 1 lúc 13:58). Nghi do League chuyển cửa sổ làm macOS đưa game lên trước, không phải người dùng cầm game; nhưng luật vẫn là KHÔNG đụng game tới khi người dùng nói trả quyền. **ĐÃ HỎI người dùng 16:12.** Game HLM36 đang ở trận / phòng chờ R707, cờ nhường CÒN.
+  Khi được trả quyền: `PY nao_pro/an_toan.py --tra-quyen 4339` → `PY nao_pro/phong_lo.py roi --ma-phong R707 --pid 4339` → đánh bù lô 17b (`--cu ee8f5d7 --moi cf33657 --ten lo17b --dao --bo-kiem-may` nếu League còn mở) → chấm 2 lô gộp. Bảng điểm từ chối `lo_lo17.json` (mã 7): chấm tay bằng `--cu <2 trận cũ> --moi <1 trận mới>`.
+- Lô chỉ vào được sau khi nhắn agent 3B ngưng mở lệnh `nang.sh` mới (các lệnh nặng của agent chạy nối nhau giữ khoá chia sẻ liên tục): lần sau, TRƯỚC khi đánh lô phải nhắn agent nhường khoá.
+- Agent gói 3B `a1537ee689314babe` vẫn đang làm (từ 15:13).
+
+## 0b. (cũ) CẬP NHẬT 15:15 ngày 21/12
 - **Nền đang dùng: `cf33657` = bước 3 gói A đã qua Codex sửa 1** (báo cáo [20261221_buoc3_goi_a_sua1.md](tai_lieu/phan_tich/20261221_buoc3_goi_a_sua1.md); Codex hết lượt lần 8 lúc 14:45 giữa chừng, người dùng báo có lại ~14:51, đã làm nốt). Bàn tay chạy RIÊNG 144/144; lọc `1504`: diễn tập 40/40 + bàn cảnh 187/187 dính 0, hết đường 0, văng 0. Lượt lọc đó bàn tay báo 7 SAI giả vì máy quá tải (người dùng mở League of Legends + Codex + 8 luồng, tải 25): **bàn tay có ca nhạy giờ thật, máy nặng thì chạy lại riêng**.
 - **ĐANG CHẠY 3 thứ:**
   1. **Agent Fable gói 3B** `a1537ee689314babe` (từ 15:13; đề bài [de_bai_buoc3_goi_b.md](tai_lieu/thiet_ke/de_bai_buoc3_goi_b.md), gốc `cf33657`, thư mục tạm `scratchpad/buoc3_goi_b/`). Xong → kiểm diff ngoài danh sách → lọc → commit → lô → Codex soi → Codex khác sửa → báo người dùng số bước 3 → HỎI sang bước 4.
