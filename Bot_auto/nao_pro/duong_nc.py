@@ -193,6 +193,77 @@ def lan_ngang(san, c, nl, x, y, v, o, sau, now, cho=(), tra=None, dy_cu=None, le
     return None, 0, ly
 
 
+# ---------------------------------------------------------------- ĐIỂM NỬA Ô (người dùng 22/12/2026 ~06:10, CHOT mục 4 "CÁCH ĐI NỬA Ô ĐƠN GIẢN")
+# "đi nửa ô chỉ khác điểm đứng của ô thôi mà vẫn ở ô đó, vẫn move kiểu bình thường". Đường theo ô (San.tim2), việc, đích giữ nguyên; chỉ đổi ĐIỂM NHẮM trong ô.
+# Não: NaoPro._huong_diem (thay _huong_nc khi bật). Công tắc: thong_so_pro.json nua_o.diem_nua_o (cần duong_nang_cao bật: dùng chung số dnc); số riêng: nua_o.dno đè DNO.
+DNO = {
+    "co_vong": False,                 # true: đi TỚI ô nối (vòng nối đang chạy) cũng nhắm điểm nửa ô; canh bấm trong ô nối, thả lệch thì vẫn như cũ. False = có vòng là đi như cũ.
+                                      # Để false 22/12: trận giả 4 lượt bật thì trên đường 35-39 % (tắt 24-29 %) nhưng vòng xong 7 (tắt 16), bom 116 (tắt 133); Claude chính quyết bằng lô thật
+    "thong_tha": ["cho"],             # việc được tốn tới dnc.tra_thong_tha px (kể cả bấm căn giữa quãng) để vào điểm nửa ô, khi đứng chỗ sạch, ngoài pha farm. Việc khác: dnc.tra = 2 px,
+                                      # tức chỉ chọn phía / điểm KHÔNG làm đường dài thêm ("vẫn move kiểu bình thường"; bàn tay 1a: tốn 18 px cho việc múa thì chậm 6 nhịp)
+    "nhin": 3,                        # số ô nhìn trước dọc quãng (kể cả ô đang đứng) phải có làn bên / làn dưới trống; xa hơn thì tới gần mới xét (cũ: cả quãng, thiếu 1 ô là bỏ)
+    "dung_viec": ["cho", "nhat", "farm"],      # việc mà lúc ĐỨNG CHỜ trong ô thì đứng ở điểm nửa ô (đường cột, lắc dọc); việc khác đứng như cũ
+    "dy_san": 8.0,                    # px lệch xuống khi hàng dưới còn đợt tia ở XA (ngoài cửa sổ giờ): San.o_trung vẫn coi thân ở ô mình / kẽ (< 9), cửa duyet_di không coi là bước vào hàng dưới
+    "dy_san_giu": [6.6, 8.9],         # px: lệch xuống trong khoảng này coi như đã trên đường (trường hợp dy_san)
+    "tru": False,                     # CHỖ TRÚ nửa ô khi né (NaoPro / SanDiem): ô có tia mà điểm lệch xuống / lệch ngang qua thước thì coi là chỗ trú
+    "tru_dy": 12.0, "tru_dx": 17.0,   # px: điểm trú lệch xuống (tia ngang chỉ hàng mình) / lệch ngang (tia dọc chỉ cột mình: thước 256 thường bác)
+}
+
+
+def thong_so_diem(nl):
+    """khối nua_o đã gộp -> dict số điểm nửa ô | None (tắt). Cần cả duong_nang_cao (số dnc dùng chung)"""
+    if not nl.get("diem_nua_o") or not nl.get("duong_nang_cao"): return None
+    return {**DNO, **{k: v for k, v in (nl.get("dno") or {}).items() if not k.startswith("_")}}
+
+
+def lan_doc_diem(san, c, nl, x, y, v, o, sau, now, cho=(), tra=None, s_cu=None, lech=6.0, giu=None, nhin=3):
+    """như lan_doc, KHÁC một điểm: làn bên chỉ phải trống ở `nhin` ô đầu của quãng (kể cả ô đang đứng), không đòi cả quãng (lô 20: het_lan 30 s); lịch nổ + thước vẫn quét CẢ quãng
+    như cũ (cửa sổ giờ tới hết quãng + xa). Tới gần ô bị chặn thì nhịp đó trả về giữa làn (game kéo về tâm làn còn trống: phải về trước)."""
+    i0 = o[0]; cx, cy = tam_px(i0); ex, ey = x - cx, y - cy; cot = i0 % COT; D = c["dx"]; tra = c["tra"] if tra is None else tra
+    gan = o[:max(2, nhin)]
+    if len(gan) < len(o) and not all(mo(san, cho, q + s) for q in o for s in (-1, 1) if 0 <= q % COT + s < COT): sau = None      # quãng còn ô bị chặn phía xa: tới đó phải về giữa, không tính rẽ
+    re = 0 if sau is None else max(-1, min(1, sau % COT - o[-1] % COT)); ly = "cho_hep"; ung = []
+    y1 = tam_px(o[-1])[1]
+    if not all(mo(san, cho, q) for q in o[1:]): return None, 0, "het_lan"
+    for s in (-1, 1):
+        if not 0 <= cot + s < COT: continue
+        ben = [q + s for q in gan] + ([i0 + COT + s] if ey > 1.0 and i0 + COT < N else [])
+        if not all(mo(san, cho, q) for q in ben): ly = "het_lan" if ly == "cho_hep" else ly; continue
+        if them_px(ex, s * D, re, lech) > tra + 1e-6 and not (s == s_cu and c["dx_giu"][0] <= ex * s <= c["dx_giu"][1]): ly = "di_vong"; continue
+        tren = c["dx_giu"][0] <= ex * s <= c["dx_giu"][1]
+        den = now + (abs(y1 - y) + abs(ex - s * D)) / max(v, 60.0) + c["xa"]
+        tia, bac = _vet_lan(san, c, nl, x, y, v, giu, True, cx + s * D, y, y1, tren, now, den)
+        if bac:
+            ly = "hai_tia" if any(q % COT == cot for q in tia) and any(q % COT != cot for q in tia) else "lich_no"; continue
+        ung.append((s != s_cu, any(q % COT == cot + s for q in tia), abs(ex - s * D), s))
+    if not ung: return None, 0, ly
+    s = min(ung)[3]; return cx + s * D, s, ""
+
+
+def lan_ngang_diem(san, c, dm, nl, x, y, v, o, sau, now, cho=(), tra=None, dy_cu=None, lech=6.0, giu=None):
+    """như lan_ngang, KHÁC hai điểm: (1) hàng dưới còn đợt tia ở xa (ngoài cửa sổ giờ thân chạy) thì KHÔNG bỏ cả quãng (lô 20: 251 / 285 lần bỏ vì vậy) mà chỉ cho lệch tới dy_san
+    (San.o_trung còn coi thân ở ô mình, cửa không bác); đợt tia trong cửa sổ thì thước _vet_lan quyết như cũ; (2) làn dưới chỉ phải trống ở dno.nhin ô đầu (như lan_doc_diem).
+    -> (y mục tiêu, dy, lý do, xa: hàng dưới còn lịch)"""
+    i0 = o[0]; cx, cy = tam_px(i0); ex, ey = x - cx, y - cy; hang = i0 // COT; tra = c["tra"] if tra is None else tra
+    gan = o[:max(2, int(dm["nhin"]))]
+    if hang + 1 >= HANG: return None, 0, "cho_hep", False
+    if not all(mo(san, cho, q) for q in o[1:]): return None, 0, "het_lan", False
+    if not all(mo(san, cho, q + COT) for q in gan): return None, 0, "het_lan", False
+    if len(gan) < len(o) and not all(mo(san, cho, q + COT) for q in o): sau = None
+    xa = any(san.sach_tu[q + COT] >= now for q in o)
+    ds = [dm["dy_san"]] if xa else c["dy"]
+    re = 0 if sau is None else max(-1, min(1, sau // COT - o[-1] // COT)); ly = "di_vong"
+    x1 = tam_px(o[-1])[0]
+    for d in sorted(ds, key=lambda d: d != dy_cu):
+        if them_px(ey, d, re, lech) > tra + 1e-6 and not (d == dy_cu and abs(ey - d) <= c["dy_giu"]): continue
+        den = now + (abs(x1 - x) + abs(ey - d)) / max(v, 60.0) + c["xa"]
+        tia, bac = _vet_lan(san, c, nl, x, y, v, giu, False, cy + d, x, x1, abs(ey - d) <= c["dy_giu"], now, den)
+        if bac:
+            ly = "hai_tia" if any(q // COT == hang for q in tia) and any(q // COT != hang for q in tia) else "lich_no"; continue
+        return cy + d, d, "", xa
+    return None, 0, ly, xa
+
+
 def diem_dung(san, c, nl, x, y, i0, now, cho=(), tra=None, s_cu=None, giu=None):
     """ĐỨNG chờ ở ô i0 trên đường CỘT -> (x mục tiêu, phía s, "") | (None, 0, lý do). Thử cả dải lắc và quãng phanh trong dung_xa giây.
     Thứ tự chọn phía như lan_doc"""

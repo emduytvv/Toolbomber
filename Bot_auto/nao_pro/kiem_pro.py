@@ -1063,6 +1063,103 @@ def kiem_duong_nc():
     return ok
 
 
+def kiem_diem_nua_o():
+    """ĐIỂM NỬA Ô (người dùng 22/12/2026 ~06:10: "đi nửa ô chỉ khác điểm đứng của ô thôi"; não: NaoPro._huong_diem; số: duong_nc.DNO). Phép kiểm tự viết, CHƯA THẨM ĐỊNH.
+    Cùng cách chạy với kiem_duong_nc: bàn trống, đường theo ô cho sẵn, thân đi theo hướng não trả 8,3 ms mỗi nhịp, tốc 10, không va chạm. 'cu' = nua_o.diem_nua_o false (= lớp _huong_nc của bản trước)."""
+    import contextlib, io
+    from unittest.mock import patch
+    from duong import tam_px
+    ok = True; im = lambda: contextlib.redirect_stdout(io.StringIO()); ô = lambda c, r: r * COT + c
+    def xem(ten, dung, *ct): nonlocal ok; ok &= bool(dung); print("ĐẠT " if dung else "SAI ", "điểm nửa ô ·", ten, *(() if dung else ct))
+    def ban(mx, my, them=()):
+        H = [["."] * COT for _ in range(13)]; H[my][mx] = "M"
+        for c, r, k in them: H[r][c] = k
+        return ["".join(r) for r in H]
+    def nao(H, bong=(), lech=(0, 0), cu=False, dno=None):
+        tsp = doc_tsp()
+        if cu: tsp["nua_o"]["diem_nua_o"] = False
+        for k, v in (dno or {}).items(): tsp["nua_o"].setdefault("dno", {})[k] = v
+        with im(), patch.object(NaoPro, "_dat", lambda self, *a: (0, False, "dung")), patch(__name__ + ".doc_tsp", lambda: tsp):
+            n, ban_, tam, q, s, sk = ban_tay(H, bong=bong, suc=8, so_bong=9, toc=10, may=[(14, 12)], lech=lech, xem=False)
+        sk.clear(); return n, sk
+    def chay(n, o, viec="mua", giu=None, them=0, toi_da=400, kh=None):
+        m = n.ban.minh; x, y = m.x, m.y; v = n.san.v; vet = []; xong = 0
+        for _ in range(toi_da):
+            n.dang = (viec, o[-1]); n.kh = kh
+            if giu is not None: x += VEC[giu][0] * v * 0.0083; y += VEC[giu][1] * v * 0.0083
+            i0 = o_cua(x, y); cx, cy = tam_px(i0)
+            if i0 not in o: vet.append((i0, x - cx, y - cy, giu, "LAC", False)); break
+            con = o[o.index(i0) + 1:]; h = n._huong([(j, 0.0, 0.0) for j in con] if con else [(i0, 0.0, 9.0)], i0, x, y, v, giu)
+            vet.append((i0, x - cx, y - cy, giu, h, not con)); giu = h; xong += not con
+            if xong > them: break
+        return vet
+    def so(vet):
+        di = [z for z in vet if not z[5]]; doc = [z for z in di if z[3] in (2, 3)]; ngang = [z for z in di if z[3] in (0, 1)]; dy = lambda z: z[2] if z[2] < 16 else z[2] - 40
+        return sum(abs(z[1]) >= 15 for z in doc), len(doc), sum(6.2 <= dy(z) < 16 for z in ngang), len(ngang), len(di)
+    Z = [ô(3, 2), ô(4, 2), ô(5, 2), ô(5, 3), ô(5, 4), ô(5, 5), ô(5, 6), ô(6, 6), ô(7, 6)]
+    # 1. đi dọc nhắm 17 px: rẽ ở toạ độ lệch, không chậm hơn
+    n, sk = nao(ban(3, 2)); a = so(chay(n, Z, giu=0)); n, _ = nao(ban(3, 2), cu=True); b = so(chay(n, Z, giu=0))
+    xem("đi ngang 2 ô rồi DỌC 4 ô (việc múa): >= 85 % nhịp chạy dọc ở lệch ngang >= 15 px, không chậm hơn cách giữa ô quá 1 nhịp", a[1] and a[0] >= 0.85 * a[1] and a[4] <= b[4] + 1, "mới", a, "cũ", b)
+    # 2. đi ngang nhắm 8,5 px; hàng dưới có lịch tia ở XA (2,5 s) thì vẫn đi đường hàng ở dy_san (cũ: bỏ cả quãng)
+    N5 = [ô(3, 8), ô(3, 7), ô(3, 6), ô(4, 6), ô(5, 6), ô(6, 6), ô(7, 6), ô(8, 6), ô(8, 7)]
+    def ngang6(vet): return [z[2] for z in vet if z[3] in (0, 1) and z[0] in (ô(5, 6), ô(6, 6), ô(7, 6))]
+    n, _ = nao(ban(3, 8)); g = ngang6(chay(n, N5, giu=3))
+    xem("đi lên rồi NGANG ở hàng 6, hai hàng sạch: lệch xuống giữ trong 6,2-10,8 px từ ô thứ ba", g and 6.2 <= min(g) and max(g) <= 10.8, g and (round(min(g), 1), round(max(g), 1)))
+    B = [(10, 7, 0.4, 3)]                                                    # bom ở (10,7) tuổi 0,4 s (nổ sau ~2,6 s): tia ngang hàng 7 (hàng DƯỚI hàng 6) tới cột 7; thân qua hàng 6 trước đó nhiều
+    n, sk = nao(ban(3, 8), bong=B); g = ngang6(chay(n, N5, giu=3)); n, sk2 = nao(ban(3, 8), bong=B, cu=True); g2 = ngang6(chay(n, N5, giu=3))
+    ln = lambda sk: sum(k == "pro_duong_khong" and z["vi"] == "lich_no" for k, z in sk); vao = [z["phia"] for k, z in sk if k == "pro_duong_vao" and z["loai"] == "hang"]
+    xem("hàng dưới có đợt tia ở xa (~2,6 s): mới vẫn vào đường hàng ở lệch 6,2-9 px (dy_san, San còn coi thân ở ô mình), không báo lich_no; cũ bác cả quãng (lich_no; lệch 8,4 chỉ là tình cờ lúc rẽ)",
+        g and min(g) >= 6.2 and max(g) <= 9.0 and ln(sk) == 0 and ln(sk2) > 0 and vao, g and (round(min(g), 1), round(max(g), 1)), ln(sk), ln(sk2), vao)
+    # 3. ô bên bị chặn xa phía trước: còn đi đường ở đoạn đầu, tới gần thì trục ngang về tâm, không bao giờ ép vào chỗ game kéo / trượt
+    D7 = [ô(5, 1), ô(5, 2), ô(5, 3), ô(5, 4), ô(5, 5), ô(5, 6), ô(5, 7), ô(5, 8)]
+    n, sk = nao(ban(5, 1, [(4, 7, "x"), (6, 7, "x")]), lech=(17, 0)); vet = chay(n, D7, viec="cho", giu=2)
+    dau = [abs(z[1]) for z in vet if z[0] in (ô(5, 2), ô(5, 3))]; gan = [abs(z[1]) for z in vet if z[0] in (ô(5, 6), ô(5, 7))]
+    xem("thùng chặn hai làn bên ở hàng 7, chạy dọc cột 5 từ hàng 1: hàng 2-3 vẫn trên đường (cũ: cả quãng giữa làn), hàng 6-7 trục ngang về giữa làn như cũ (<= 11 px, như ca 1c)",
+        dau and min(dau) >= 15 and gan and max(gan) <= 11, dau and round(min(dau), 1), gan and round(max(gan), 1))
+    # 4. cột bên sắp nổ: chọn phía kia (hoặc tâm), thước nua_o không báo dính ở mọi nhịp trên đường
+    n, sk = nao(ban(3, 2), bong=[(4, 9, 2.0, 8)]); vet = chay(n, Z[:-1], giu=0); ph = [z[1] for z in vet if z[3] in (2, 3) and abs(z[1]) >= 15]
+    xem("cột 4 sắp nổ, chạy dọc cột 5: chỉ lệch về phía cột 6", ph and min(ph) > 0, ph[:3])
+    # 5. farm (còn > 14 thùng ở hàng 12): không chậm hơn cách cũ quá 1 nhịp
+    F = ban(3, 2, [(c, 12, "x") for c in range(15)])
+    n, _ = nao(F); a = so(chay(n, Z, viec="farm", giu=0)); n, _ = nao(F, cu=True); b = so(chay(n, Z, viec="farm", giu=0))
+    xem("pha farm (15 thùng): cùng đường theo ô, số nhịp tới đích không hơn cách cũ quá 1", a[4] <= b[4] + 1 and a[1], "mới", a, "cũ", b)
+    # 6. vòng nối đang chạy, đi TỚI ô nối (kh.o khác ô đang đứng): co_vong bật thì nhắm điểm nửa ô; tắt thì như cũ; đang ở chính ô nối thì như cũ
+    kh = {"tao": 1.0, "o": Z[-1]}
+    n, _ = nao(ban(3, 2), dno={"co_vong": True}); a = so(chay(n, Z, giu=0, kh=kh)); n, _ = nao(ban(3, 2), dno={"co_vong": False}); b = so(chay(n, Z, giu=0, kh=kh)); n, _ = nao(ban(3, 2), cu=True); c = so(chay(n, Z, giu=0, kh=kh))
+    xem("đi tới ô nối: dno.co_vong bật thì >= 85 % nhịp dọc trên đường; tắt thì vết y hệt cách cũ (không đổi làn)", a[1] and a[0] >= 0.85 * a[1] and b == c and c[0] == 0, a, b, c)
+    n, _ = nao(ban(5, 2))
+    n.dang = ("noi", ô(5, 2)); n.kh = {"tao": 1.0, "o": ô(5, 2)}; m = n.ban.minh; r = n._huong_diem([(ô(5, 3), 0.0, 0.0), (ô(5, 4), 0.0, 0.0)], ô(5, 2), m.x, m.y, n.san.v, 2)
+    xem("đang ở chính ô nối (canh bấm): _huong_diem trả None (đi như cũ)", r is None, r)
+    # 7. tắt công tắc = y hệt: _huong_diem không bao giờ được gọi
+    with patch.object(NaoPro, "_huong_diem", side_effect=AssertionError("tắt mà vẫn gọi _huong_diem")):
+        n, _ = nao(ban(3, 2), cu=True); c = so(chay(n, Z, giu=0))
+    n, _ = nao(ban(3, 2), cu=True); b = so(chay(n, Z, giu=0))
+    xem("TẮT (nua_o.diem_nua_o = false): dno None, _huong_diem không được gọi, vết như lớp _huong_nc", n.dno is None and c == b, c, b)
+    # 8. CHỖ TRÚ NỬA Ô (dno.tru): bom (8,6) tầm 4 sắp nổ -> tia ngang hàng 6 qua (5,6); thân đứng giữa (5,6)
+    import nua_o
+    def tru(mx, my, bong):
+        n, _ = nao(ban(mx, my), bong=bong, dno={"tru": True}); m = n.ban.minh; kq = n.san.tim2(m.x, m.y); return n, kq
+    i = ô(5, 6); P = (tam_px(i)[0], tam_px(i)[1] + 12.0)
+    n, kq = tru(5, 6, [(8, 6, 2.6, 4)]); k = kq.khoa_sach.get(i); tg = kq.sach.get(i, 9) - n.now; td = kq.sach.get(ô(5, 7), 9) - n.now
+    n.dang = ("cho", i); h = n._huong0(kq.duong(i), i, n.ban.minh.x, n.ban.minh.y, n.san.v, None) if i in kq.sach else None
+    o_tia = [q for q in nua_o.o_than(*P, 4.0) if n.san.khoang[q]]
+    xem("(a) tia NGANG hàng mình sắp tới, ô dưới sạch: ô đang đứng thành chỗ trú ở lệch xuống 12 px (tới sớm hơn ô dưới), lái xuống, thước nua_o ở điểm đó không dính",
+        k == i * 16 + 15 and tg < td and h == 2 and o_tia == [i] and not nua_o.dinh(*P, o_tia, 0.0, n.cua.nl), k, round(tg, 3), round(td, 3), h, o_tia)
+    n, kq = tru(5, 6, [(8, 6, 2.6, 4), (2, 7, 2.6, 4)])
+    xem("(b) như (a) nhưng hàng dưới cũng sắp có tia (bom (2,7)): KHÔNG trú ở điểm lệch của (5,6)", kq.khoa_sach.get(i) != i * 16 + 15, kq.khoa_sach.get(i))
+    n, kq = tru(5, 6, [(5, 3, 2.6, 5)])
+    xem("(c) tia DỌC cột mình chạy qua cả ô dưới (bom (5,3) tầm 5): không có chỗ trú nửa ô ở (5,6), cũng không ở lệch ngang", kq.khoa_sach.get(i) != i * 16 + 15, kq.khoa_sach.get(i))
+    def tia_gia(bat):                                                         # tia ở ô (5,6) bắt đầu sau `bat` giây (âm = đang cháy), không bom nào khác
+        n, _ = nao(ban(5, 6), dno={"tru": True}); n.san.khoang[i] = [(n.now + bat, n.now + bat + 0.7)]; n.san.sach_tu[i] = n.now + bat + 0.7
+        m = n.ban.minh; return n.san.tim2(m.x, m.y).khoa_sach.get(i) == i * 16 + 15
+    khong = not tia_gia(-0.01) and tia_gia(0.2)
+    n4, kq4 = tru(5, 5, [(8, 6, 2.6, 4)]); khong2 = kq4.khoa_sach.get(i) != i * 16 + 15
+    xem("(d) tia ở ô mình ĐANG cháy (thân giữa ô đã dính): tới điểm trú không kịp, không chọn; tia sau 0,2 s: chọn; đứng (5,5) đã sạch: không thêm chỗ trú ở ô kề (chỉ thêm khi sớm hơn mọi ô sạch)", khong and khong2, khong, khong2)
+    n3, _ = nao(ban(5, 6), bong=[(8, 6, 2.6, 4)], dno={"tru": False}); m3 = n3.ban.minh; kq3 = n3.san.tim2(m3.x, m3.y)
+    xem("(e) dno.tru tắt: không có khoá chỗ trú, lớp San như cũ ((5,6) chỉ sạch SAU đợt tia)", kq3.khoa_sach.get(i) != i * 16 + 15 and "Tru" not in type(n3.san).__name__ and kq3.sach.get(i, 9) - n3.now > 0.5, type(n3.san).__name__, kq3.sach.get(i))
+    return ok
+
+
 def nua_o_dinh(n, x, y):
     """thước nua_o: đứng yên ở (x, y) có dính với MỌI đợt tia sẽ tới trong 1 s trên các ô thân chạm không (dùng cho kiem_duong_nc)"""
     import nua_o
@@ -1877,6 +1974,16 @@ def kiem_kich_ra_bom():
     from kieu import Bong
     import contextlib, io
 
+    def cap_nhat(n, dt, ds, kip, x, y):
+        b, tam, s = n.ban, n.tam, n.s_tho
+        nguoi = b.minh._replace(x=x, y=y, x2=x, y2=y)
+        m = b.mau._replace(stt=b.mau.stt+1, t=b.mau.t+dt, gio=b.mau.gio+dt, bong=ds, nguoi=(nguoi,))
+        sks = b.cap_nhat(m); tam.cap_nhat(b, sks)
+        s["nguoi"][0].update(x=x, y=y, x2=x, y2=y)
+        s.update(t=m.t, gio=m.gio, bong=ds, tho={"bong": [bytes(0x5c) + bytes([z.id == kip]) for z in ds]})
+        n.now = m.t; n.tt.cap_nhat(s, b, sks, tam)
+        n.san = n.cua.moi_nhip(b, tam, m.t)
+
     def bi_o_46():
         # 013149 giây 29,758. ID 77..87 lần lượt là 1..11 trên bàn tay.
         hang = ["xxx............", "x#..xx.......#.", "x..x...........", ".M...xx........",
@@ -1899,7 +2006,50 @@ def kiem_kich_ra_bom():
             ra = c._san(*c._lich([(46, t, 8)])).tim2(55.1, 140).duong(90)
         finally: c.now = t
         bam = n.mon.nhip(x, y, 3, 46, 2, 0)[0]
+        if bam:
+            # Vòng 2 cho kích khi từng nhánh còn lối. Nhận #88 phải cứu ngay mẫu đầu.
+            n.tam.tam_cua(11).minh = True
+            cap_nhat(n, .073, b.mau.bong + (Bong(12, 1, 3, 1, 0, 8, "B"),), 11, 55.1, 140)
+            loi = n.san.tim2(55.1, 140).duong(90)
+            nhan = [v["id_bom"] for k, v in sk if k == "pro_kich_ra_bom"]
+            return bool(chi_kich and bi and ra and loi and nhan == [12] and 11 in c.xa
+                        and 11 not in c.dang_no and 12 in c.lich.du_bao), loi, nhan, c.dang_no
         return chi_kich and bi and ra and not bam and not c.dang_no, chi_kich, bi, bool(ra), bam
+
+    def loi_rieng():
+        # Sàn 63–65, 79, 80. Kích kíp 79 thì trú ở 63. Bom thường ở 63 thì phải rời chỗ.
+        n, *_ = ban_tay(kc.ve("M..", "#.."), suc=4, so_bong=6, toc=9)
+        kip = Bong(87, 4, 5, 0, 0, 4, "B")
+        cap_nhat(n, .01, (kip,), 87, 140, 180)
+        n.mon.kip["bam"] = n.now - .25; n.t_space = n.now - 2
+        n.cua.giu = n.giu_h = 1
+        kq = n.mon.nhip(140, 180, 1, 63, 5, 0)
+        return kq == (True, "kich") and 87 in n.cua.dang_no, kq, n.cua.vi_no
+
+    def tranh_id(ca):
+        hang = ["..............."] * 6 + [".......M......."] + ["..............."] * 6
+        n, b, _, _, _, sk = ban_tay(hang, suc=4, so_bong=6, toc=9)
+        c = n.cua; kip = Bong(87, 3, 3, 0, 0, 4, "B")
+        cap_nhat(n, .01, (kip,), 87, 300, 260)
+        n.mon.kip["bam"] = n.now - .25; n.t_space = n.now - 2
+        if ca in ("ke", "trung"): c.da_bam_space(82 if ca == "ke" else 97, n.now - .415, 4)
+        if not n.mon.nhip(300, 260, None, 97, 5, 0)[0]: return False, "chưa kích"
+        n.tt.t_nhay = n.now
+        x = 420 if ca == "khac_o" else 300
+        if ca in ("bam_lai", "khac_o"):
+            cap_nhat(n, .36, (kip,), 87, x, 260)
+            if not n.mon.nhip(x, 260, None, o_cua(x, 260), 5, 0)[0]: return False, "chưa kích lại"
+        lich = c.dang_no[87]
+        ds = (kip, Bong(88, 7, 6, 1, 0, 4, "B"))
+        if ca == "hai_bom": ds += (Bong(89, 8, 6, 0, 0, 4, "B"),)
+        cap_nhat(n, .065, ds, 87, x, 260)
+        cap_nhat(n, .01, ds[:2], 87, x, 260)
+        mo = [v["lan"] for k, v in sk if k == "pro_kich_mo_ho"]
+        chac = [v["lan"] for k, v in sk if k == "pro_kich_ra_bom"]
+        dung = c.dang_no.get(87) == lich and 88 in c.lich.du_bao and 97 in n.san.bong
+        if ca == "khac_o": dung &= chac == [1] and not mo
+        else: dung &= not chac and mo == ([1, 2] if ca == "bam_lai" else [1])
+        return dung, ca, mo, chac, c.dang_no
 
     def chan_duoi():
         # Hình ở 63, y+4 đã sang 78. Bom ở 63 còn lối rẽ. Bom tại 78 bịt cửa duy nhất.
@@ -1941,7 +2091,13 @@ def kiem_kich_ra_bom():
         return bam and dung and kq == [(87, 88, 97)], bam, dung, kq
 
     ok = True
-    for ten, ham in (("013149 · Kích được ở ô 46 nhưng thêm #88 là bí khi còn lịch kích, phải hoãn Space", bi_o_46),
+    for ten, ham in (("013149 · Không tự chặn ở 46, nếu kích ra #88 phải nhận ngay và thoát tới 90", bi_o_46),
+                     ("Space kích · Kíp 79, hai khả năng có lối riêng thì kích ngay ở 63", loi_rieng),
+                     ("Space kích · Lệnh thường trễ 480 ms ở ô kề tranh ID", lambda: tranh_id("ke")),
+                     ("Space kích · Lệnh thường trùng ô tranh ID", lambda: tranh_id("trung")),
+                     ("Space kích · Hai bom cùng khớp, một quả mất vẫn không được nhận nhầm", lambda: tranh_id("hai_bom")),
+                     ("Space kích · Hai lần bấm cùng khớp một ID, giữ dự báo kích", lambda: tranh_id("bam_lai")),
+                     ("Space kích · Bom lần đầu hiện sau lần hai ở ô khác, giữ dự báo lần hai", lambda: tranh_id("khac_o")),
                      ("Space kích · Y + 4 sang hàng dưới, bom chặn lối sau khiên, bác cả kích thường và kích lệch", chan_duoi),
                      ("Space kích · Bỏ qua bom máy, nhận bom mình ngay, kíp còn nằm, ghi đúng một lần", nhan_bom)):
         with contextlib.redirect_stdout(io.StringIO()): dung, *ct = ham()
@@ -1964,6 +2120,7 @@ if __name__ == "__main__":
         ok &= kiem_v3()
         ok &= kiem_chen()
         ok &= kiem_duong_nc()
+        ok &= kiem_diem_nua_o()
         ok &= kiem_kip()
         ok &= kiem_kich_ra_bom()
         ok &= kiem_o_cu()
