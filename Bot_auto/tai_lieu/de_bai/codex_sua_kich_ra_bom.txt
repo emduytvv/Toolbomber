@@ -1,0 +1,34 @@
+Bạn là PHIÊN CODEX SỬA não HLM36 (KHÁC phiên đã soi). Việc: sửa lỗi "Space để kích Bóng điều khiển lại ra bom thường, tự chặn lối" theo báo cáo soi lô 20 phát hiện 1. ~30 phút. Viết tiếng Việt có dấu, câu ngắn. Đường dẫn tính từ ~/BomberTool/Bot_auto.
+
+ĐỌC TRƯỚC: tai_lieu/phan_tich/20261222_pro_lo20.md (đọc hết, nhất là phát hiện 1 và mục "Phán quyết Claude chính" ở cuối); tai_lieu/phan_tich/20261221_so_nua_o_tu_ban_ghi.md mục C (Bóng điều khiển: 13 / 148 lần phải bấm lại, 6 / 13 ca bấm lại thấy thêm bom thường gần chân, nghi đặt thay vì kích); CHOT.md mục 4 (Bóng điều khiển: đặt xong Space là nổ; dùng kiểu nhanh) và mục 11 (cách dùng Bóng điều khiển 21/12 ~19:00).
+BẢN ĐANG CÓ: commit b0b6c33 (não = 7423c3f). Bản để so: chính nó.
+
+ĐÃ KIỂM (Claude chính, bản ghi 20261222_013149): Space giây 29,39 (bom thường #85, #86 ở 78, 77), đặt kíp #87 ở 62 (bấm 29,532, hiện 29,596), Space 29,764 (dat_kich 0,223 s, 168 ms sau khi kíp hiện) ra bom THƯỜNG #88 ở 46 hiện 29,829; kíp vẫn nằm; 29,834 hết đường; Space 30,579 mới nổ kíp (30,762).
+
+VIỆC PHẢI SỬA: CHỈ phát hiện 1 (Claude chính đánh ĐÚNG).
+1. Trước khi đo / sửa: đếm trên mọi bản ghi HLM36 có sẵn (do_dac/ban_ghi/2026122*_pro.jsonl.gz, bỏ file hỏng) bao nhiêu lần Space để kích lại sinh bom thường, kèm: ms từ lúc kíp hiện, từ lúc bấm đặt kíp, mình đang chạy hay đứng, ô mình so với ô kíp, còn suất bom không. Tìm điều kiện khiến game đặt bom thay vì kích (giả thuyết cần xác nhận hoặc bác: kíp chưa được game nhận là "đã đặt" theo phía máy chủ; ô đứng khác ô kíp; quá sớm). Nói rõ chắc tới đâu.
+2. Cửa an toàn: mọi lần gửi Space để KÍCH thì cửa phải coi như có thể ra thêm một bom thường ở ô thân đang đứng (theo luật ô (x, y + 4)), và chỉ cho bấm khi cả hai khả năng (kích được / ra bom thường) đều còn đường sống. Nếu ra bom thường thật thì nhịp sau não phải nhận quả mới vào lịch ngay và xét lại đường (không tin là đã kích).
+3. Nếu bước 1 tìm ra điều kiện rõ (ví dụ quá sớm sau khi hiện) thì thêm chốt chờ theo số đo, ghi số vào thong_so_pro.json khối mon (THÊM khoá). Không đoán số.
+4. Ca bàn tay MỚI dựng lại cảnh 013149 giây 29,5–29,9: SAI trên bản đang có (bấm kích khi ra bom thường là hết đường), ĐẠT trên bản sửa.
+5. Ghi sự kiện khi Space kích ra bom thường (để lô sau đếm được).
+Phát hiện 3–8 và mọi GỢI Ý: KHÔNG làm. Thấy lỗi mới ngoài danh sách: ghi vào báo cáo, không tự sửa.
+KHÔNG làm: đổi cách chọn chỗ đặt kíp, P trúng, thời gian giữ quả, đường nâng cao, cách tìm đường, nối bom.
+
+Được sửa: nao_pro/mon_danh.py, nao_pro/cua_pro.py, nao_pro/nao_pro.py (chỉ chỗ nhận bom mới sau Space kích), nao_pro/kiem_pro.py (chỉ THÊM ca).   Được đổi thông số: thong_so_pro.json khối mon (THÊM khoá). Ngoài danh sách = KHÔNG đụng; buộc phải đụng thì dừng và báo.
+CẤM sửa (thước chấm, Claude chính giữ): Bot_auto/cham/ (cả quy_tac.json, kiem_nhanh.sh), nao_pro/dat_lo.py, nao_pro/dem_*.py, nao_pro/mo_tran.py,
+  nao_pro/do/, nao_pro/an_toan.py, truoc_tran.py, danh_lo.py, phong_lo.py, phong_khoa.py, vong_pro.py, vong_noi.py, duong_nc.py, nua_o.py, bộ kiểm có sẵn (kiem_canh,
+  dien_tap*), san_boss/, nao_boss_moi/, nao/, mon/, CLAUDE.md, CHOT.md, TIEN_DO.md, NOI_TIEP.md, mọi file trong tai_lieu/thiet_ke/.
+  Ca bàn tay cũ: không sửa, không xoá. Một agent khác đang viết tài liệu thiết kế song song (chỉ viết tai_lieu/thiet_ke/), không đụng file của bạn.
+
+SỐ PHẢI ĐẠT: KHÔNG có ngưỡng tuyệt đối; so với b0b6c33 trên cùng thước.
+  Tự kiểm được: bàn tay `do_dac/nang.sh PY nao_pro/kiem_pro.py --ban-tay` đạt hết (đang 213 / 0, chạy lúc máy rảnh) + ca mới (ca mới phải SAI trên bản đang có); `nao_pro/vong_pro.py --xem` 013149 không văng.
+  Không tự chấm: bàn cảnh / diễn tập / trễ (cham/kiem_nhanh.sh, Claude chính chạy), trận thật, Codex soi lại.
+  Không đạt thì KHÔNG tự chỉnh thông số cho đẹp: báo số thật.
+
+Kiểm dài: KHÔNG tự chạy kiem_nhanh / 160 lượt. Không ngồi chờ bằng sleep / vòng lặp.
+Lệnh nặng qua do_dac/nang.sh, mỗi lệnh chạy xong là thoát. Script tạm ở thư mục con mới dưới /private/tmp, chạy python -I, có `if __name__ == "__main__":`, không trùng tên module dự án.
+Không chạy / mở game, không gửi phím / chuột, không commit git, không tạo .bak, không in mật khẩu.
+PY = ~/SacNuocAutoClick/.venv/bin/python.
+
+BÁO CÁO: tai_lieu/phan_tich/20261222_kich_ra_bom_sua1.md. VIẾT SỚM rồi bổ sung. Gồm: số đếm bước 1; diff theo file : hàm; từng việc làm thế nào; mọi thay đổi NGOÀI đề (kể cả thông số);
+  số tự kiểm (số thật + lệnh); điều còn lo; việc còn dở. Dòng cuối cùng: <!-- DU -->
