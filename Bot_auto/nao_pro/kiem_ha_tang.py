@@ -1,5 +1,6 @@
 """Thử ngoại tuyến. Không gọi main của các trình điều khiển, không tạo PID hay kết nối game."""
 import gzip
+import importlib.util
 import io
 import json
 import os
@@ -972,6 +973,177 @@ class Thu(unittest.TestCase):
         with self.assertRaises(SystemExit): self.dung()
         self.assertTrue(self.don())
         self.assertEqual(self.gui,[CP.TAO_PHONG,CP.HUY_TAO])
+
+    def map_gia(self, nick="hlm36", lon=False):
+        """Dùng đúng Dung800 và PhongDo, thay Tab và thư viện điều khiển bằng giả."""
+        dp = sys.modules["dieu_khien"].dung_phong
+        dp.Dung = object
+        for k, ten in (("TEN_PHONG","tc15"), ("TEN_PHONG_L9","leo9")):
+            setattr(dp,k,cv2.imread(str(D.parents[1]/"train"/"mau"/f"ten_map_{ten}_phong.png")))
+        st = ExitStack()
+        self.addCleanup(st.close)
+        st.enter_context(patch.object(CP,"co_ban_do",lambda a: self.bang))
+        self.bang = False
+        spec = importlib.util.spec_from_file_location("phong_do_gia", D.parent/"do_dac"/"phong_do.py")
+        pd = importlib.util.module_from_spec(spec)
+        with patch.dict(sys.modules,chung=NS(hang_so=NS(log=Mock()))), patch.dict(os.environ), \
+                patch.object(sys,"path",sys.path.copy()), patch.object(CP,"M",None,create=True), \
+                patch.object(sys.modules["phim"],"F5",96,create=True):
+            spec.loader.exec_module(pd)
+        st.enter_context(patch.object(CP,"ghi",Mock(),create=True))
+        t = self.ph.t
+        t.lon = lon
+        self.ph = pd.PhongDo.__new__(pd.PhongDo)
+        self.ph.t, self.ph.nick, self.ph.d = t, nick, pd.Dung800()
+        d = self.ph.d
+        d.t, d.ten_map, d.map = t, "Thuyền Chiến 15", "tc15"
+        d.ck = lambda x: True
+        self.x.update(man=3, phong=phong())
+        self.cong.phong_lo = "R344"
+        self.anh_map = {}
+        for ten in ("leo9","bang_chon","lang"):
+            a = np.zeros((632,800,3), np.uint8)
+            a[372:402,640:780] = cv2.imread(str(D/"mau"/"kiem_map"/f"{ten}_800.png"))
+            self.anh_map[ten] = a
+        self.anh = self.anh_map["lang"]
+        t.chup = lambda: self.anh
+        t.cho = lambda *args: t.chup()
+        t.luu = Mock(return_value="ảnh giả")
+        def bam_den(xy, dk, **kw):
+            t.bam(*xy)
+            return self.anh if dk(self.anh) else None
+        t.bam_den = bam_den
+        self.gan(self.cong)
+        return self.x["phong"]["room"]
+
+    def test_map_chon_mot_lan(self):
+        """Làng → bảng chọn → Leo hạng 9 chỉ xác nhận một lần, không có mã map"""
+        r = self.map_gia()
+        dp = sys.modules["dieu_khien"].dung_phong
+        dp.XEM_TOAN_BO = (490,170)
+        bang = self.anh_map["bang_chon"]
+        # Dòng 5 sao và ô xem trước giả. Vùng tên trong phòng giữ nguyên ba ảnh thật.
+        dp.SAO5 = dp.TEN_TC15 = dp.TEN_TC15_L9 = np.arange(90,dtype=np.uint8).reshape(5,6,3)
+        bang[245:250,500:506] = bang[155:160,200:206] = dp.SAO5
+        def doi(xy):
+            if xy == CP.CHON_BAN_DO:
+                self.bang, self.anh = True, bang
+            elif xy == CP.XN_BAN_DO:
+                self.bang, self.anh = False, self.anh_map["leo9"]
+                r.update(map="warship")
+        self.apres = doi
+        self.assertTrue(self.ph.dung())
+        self.assertEqual(self.gui,[CP.CHON_BAN_DO,dp.XEM_TOAN_BO,(415,253),CP.XN_BAN_DO])
+        self.assertFalse(self.cong.bang_map)
+        self.assertTrue(p.xac_minh(self.ph,self.cong,"R344")[0])
+
+    def test_map_anh_800(self):
+        """Ba vùng ảnh thật 800, chỉ nhận Leo hạng 9 khi thiếu khoá bản đồ"""
+        self.map_gia()
+        for ten,a in self.anh_map.items():
+            self.anh = a
+            self.assertEqual(self.ph.d.phong_dung(a), ten=="leo9", ten)
+            self.assertEqual(p.xac_minh(self.ph,self.cong,"R344")[0], ten=="leo9", ten)
+
+    def test_map_nho(self):
+        """Bộ nhớ đủ từng khoá hoặc cả hai, không chọn lại dù ảnh tên trượt"""
+        r = self.map_gia()
+        self.ph.d.chon = Mock(return_value=False)
+        for label, omap in (("Thuyền Chiến 15",None), (None,"Patrit14"), ("Thuyền Chiến 15","Patrit14")):
+            r.update(olabel=label,omap=omap,map="warship")
+            self.assertTrue(self.ph.dung())
+            self.assertTrue(p.xac_minh(self.ph,self.cong,"R344")[0])
+        self.ph.d.chon.assert_not_called()
+
+    def test_map_mau_thuan(self):
+        """Ảnh khớp không cứu được trường bộ nhớ sai hay mâu thuẫn"""
+        r = self.map_gia()
+        self.anh = self.anh_map["leo9"]
+        for k,v in (("omap","Patrit13"),("olabel","Thuyền Chiến 14"),("map","village"),("omap",True)):
+            r.update(olabel="Thuyền Chiến 15",omap="Patrit14",map="warship")
+            r[k]=v
+            self.assertFalse(self.ph.d.phong_dung(self.anh))
+            self.assertFalse(p.xac_minh(self.ph,self.cong,"R344")[0])
+
+    def test_map_khong_ro(self):
+        """Chỉ có nhóm warship chưa đủ. Mất phòng thì ảnh đúng vẫn không được F5"""
+        r = self.map_gia()
+        r.update(map="warship")
+        self.assertFalse(p.xac_minh(self.ph,self.cong,"R344")[0])
+        self.anh = self.anh_map["leo9"]
+        self.x["phong"] = None
+        self.assertFalse(p.xac_minh(self.ph,self.cong,"R344")[0])
+        with self.assertRaises(p.CanNguoi):
+            p.gac_phim(PhimGia(self.phim),self.cong).bam(96)
+        self.assertFalse(self.phim)
+
+    def test_map_bang_con_mo(self):
+        """Bảng chọn còn mở trên ảnh dù mã đúng vẫn chặn"""
+        r = self.map_gia()
+        r.update(omap="Patrit14")
+        self.bang = True
+        self.anh = self.anh_map["leo9"]
+        self.assertFalse(p.xac_minh(self.ph,self.cong,"R344")[0])
+
+    def test_map_f5_doc_lai(self):
+        """F5 lần hai đổi map ngay khi chụp, chặn theo lần đọc cuối"""
+        r = self.map_gia()
+        r.update(omap="Patrit14")
+        phim = p.gac_phim(PhimGia(self.phim),self.cong)
+        phim.bam(96)
+        self.ph.t.chup = lambda: r.update(omap="Patrit13") or self.anh_map["leo9"]
+        with self.assertRaises(p.CanNguoi): phim.bam(96)
+        self.assertEqual(self.phim,[(96,True),(96,False)])
+
+    def test_map_log(self):
+        """Chọn hai lần trượt, một dòng nêu bước và điểm tên bản đồ"""
+        self.map_gia()
+        self.ph.d.chon = Mock(side_effect=lambda: self.ph.d.phong_dung(self.anh))
+        self.assertFalse(self.ph.dung())
+        self.assertEqual(self.ph.d.chon.call_count,2)
+        self.cong.log.assert_called_once()
+        dong = self.cong.log.call_args.args[0]
+        self.assertIn("bản đồ",dong)
+        self.assertIn("0.478",dong)
+        self.assertIn("0.580",dong)
+
+    def test_map_log_buoc_khac(self):
+        """Lỗi sảnh, tạo phòng, thêm máy và cấp máy đều ghi đúng bước một lần"""
+        self.map_gia()
+        ph, log = self.ph, self.cong.log
+        def hong(buoc, moi=False):
+            log.reset_mock()
+            self.assertFalse(ph.dung(moi=moi))
+            log.assert_called_once()
+            self.assertIn(buoc, log.call_args.args[0])
+        ph.t.ve_sanh = lambda: False
+        hong("về sảnh", True)
+        ph.t.ve_sanh = lambda: True
+        ph.d.tao_dau_truong = lambda: False
+        hong("tạo phòng", True)
+        self.anh = self.anh_map["leo9"]
+        dp = sys.modules["dieu_khien"].dung_phong
+        dp.co_may = lambda a,x: False
+        ph.t.bam_den = lambda *args, **kw: None
+        hong("thêm máy")
+        dp.co_may = lambda a,x: True
+        ph.d.ck = lambda x: False
+        hong("Cực khó")
+
+    def test_map_nick_khac(self):
+        """Nick khác giữ nguyên mẫu và ngưỡng cũ"""
+        r = self.map_gia("bluee")
+        r.update(omap="Patrit14")
+        self.assertFalse(self.ph.d.phong_dung(self.anh_map["leo9"]))
+
+    def test_map_1200(self):
+        """HLM36 cỡ 1200 vẫn gọi phép so ảnh cũ"""
+        r = self.map_gia(lon=True)
+        r.update(omap="Patrit14")
+        sys.modules["dieu_khien"].dung_phong.NGUONG_CK = .93
+        self.ph.d.trong_phong_map = Mock(return_value=False)
+        self.assertFalse(p.xac_minh(self.ph,self.cong,"R344")[0])
+        self.ph.d.trong_phong_map.assert_called_once_with(self.anh)
 
     def test_f5_sai_map(self):
         """Ảnh bản đồ thay đổi trước F5"""

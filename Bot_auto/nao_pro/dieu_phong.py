@@ -307,13 +307,21 @@ def gac_phim(p, cong):
                 if ma == 96:  # F5
                     if cong.lay_mau_cap: raise Hong("chỉ lấy mẫu cấp máy, cấm F5")
                     # F5 có thể bị nuốt. Đọc lại ảnh sau chọn nhân vật và mỗi lần thử.
-                    ok, ly = kiem_anh(cong.ph, cong)
+                    if _hlm800(cong.ph):
+                        a = cong.ph.t.chup()
+                        ok, ly = _kiem_may(cong.ph, cong, a)
+                    else:
+                        a = None
+                        ok, ly = kiem_anh(cong.ph, cong)
                     x = cong.kiem("F5", (3, 4), gui=True)
                     if x["man"] == 4: return None
                     if not ok: cong._khoa(ly)
                     cong.phong(x, du=True)
                     if len(x["phong"]["players"]) != cong.so_may + 1:
                         cong._khoa("không đủ người trước F5")
+                    if a is not None:
+                        ok, ly = _map_800(cong, a, x["phong"]["room"])
+                        if not ok: cong._khoa(ly)
                 elif not cong.dang_choi:
                     cong.bang()
                 else:
@@ -434,6 +442,16 @@ def gan(ph, cong):
         ghi.BoGhi = BoGhiGac
     ghi.BoGhi.CONG = cong
     cong.ph = ph
+    if _hlm800(ph):
+        # PhongDo.dung và Dung800.chon đều gọi phong_dung trên cùng đối tượng.
+        # Không đổi phép xem trước tên trong bảng chọn.
+        def phong_dung(a):
+            x = cong.kiem("soát bản đồ", (3,))
+            cong.phong(x)
+            ok, ph.d.ly_map = _map_800(cong, a, x["phong"]["room"])
+            return ok
+        ph.d.phong_dung = phong_dung
+        ph.log_dung = cong.log
     if cong.level == "rat_de": _theo_cap_may(ph, cong)
     return ph
 
@@ -611,8 +629,38 @@ def _theo_cap_may(ph, cong):
 CAP_MAY = {"rat_de": "Rất dễ", "cuc_kho": "Cực khó", "thuong": "Thường (chưa kiểm bằng ảnh)"}
 
 
+def _hlm800(ph):
+    return (not ph.t.lon and getattr(ph, "nick", None) == "hlm36"
+            and getattr(ph.d, "map", None) == "tc15")
+
+
+def _map_800(cong, a, room):
+    """Chỉ dùng ảnh thay tên khi đã xác minh phòng và thiếu cả hai mã riêng."""
+    import cv2, phong
+    from dieu_khien import dung_phong as dp
+    if cong.bang_map or cong.cho_dong_map: return False, "chưa đóng bảng bản đồ"
+    if getattr(a, "shape", ()) != (632, 800, 3): return False, "thiếu ảnh phòng 800×632"
+    if phong.co_ban_do(a): return False, "bảng chọn bản đồ còn mở"
+    label, ma, nhom = (room.get(k) for k in ("olabel", "omap", "map"))
+    sai = (label not in (None, "", "Thuyền Chiến 15") or ma not in (None, "", "Patrit14")
+           or nhom not in (None, "", "warship"))
+    if not sai and (label or ma): return True, "bộ nhớ Thuyền Chiến 15"
+    # Bộ nhớ sai thì điểm chỉ để chẩn đoán. Không dùng nhóm warship để nhận TC15.
+    vung = a[372:402, 640:780]
+    def diem(mau):
+        if mau is None: return -1.
+        return cv2.minMaxLoc(cv2.matchTemplate(vung, mau, cv2.TM_CCOEFF_NORMED))[1]
+    tc, l9 = diem(dp.TEN_PHONG), diem(dp.TEN_PHONG_L9)
+    moi = diem(cv2.imread(str(MAU_DUYET / "ten_map_leo9_phong_800.png")))
+    cu, nguong = cong.ph.d.TEN, .95
+    ly = f"tên bản đồ TC15 {tc:.4f}, Leo9 {l9:.4f} (cần > {cu}), Leo9_800 {moi:.4f} (cần ≥ {nguong})"
+    if sai:
+        return False, f"bộ nhớ sai olabel={label!r}, omap={ma!r}, map={nhom!r}. {ly}"
+    return max(tc, l9) > cu or moi >= nguong, ly
+
+
 def xac_minh(ph, cong, ma_phong=None):
-    """(đúng?, lời, mã phòng). Chỉ ĐỌC: bộ nhớ (khoá, người, chủ) + ảnh (máy, level, map). Phòng phải: khoá, có mình, đúng so_may máy, không người lạ,
+    """(đúng?, lời, mã phòng). Chỉ ĐỌC: bộ nhớ (khoá, người, chủ, map) + ảnh (máy, level, map dự phòng). Phòng phải: khoá, có mình, đúng so_may máy, không người lạ,
     mình là chủ (cần trường chủ trong bộ nhớ), đúng cấp máy, Thuyền Chiến 15; ma_phong (nếu có) phải trùng."""
     p, x = doc_phong(cong)
     if x is None: return False, "không đọc được bộ nhớ", None
@@ -621,20 +669,36 @@ def xac_minh(ph, cong, ma_phong=None):
     if x.get("hop", 0) != 0: return False, "đang có hộp thoại", None
     ly, ma, may = kiem_phong(p, cong, ma_phong)
     if ly: return False, ly, ma
-    ok, ly = kiem_anh(ph, cong)
+    ok, ly = kiem_anh(ph, cong, p["room"])
     if not ok: return False, ly, ma
     cap = CAP_MAY[cong.level]
     if cong.lay_mau_cap: cap = "đã hạ hai lần, chờ duyệt mẫu"
     return True, f"phòng {ma} khoá, mình + {len(may)} máy, {cap}, {ph.d.ten_map}", ma
 
 
-def kiem_anh(ph, cong):
-    """Đối chiếu đủ máy, cấp và bản đồ bằng ảnh. Không bấm."""
+def kiem_anh(ph, cong, room=None):
+    """Đối chiếu ảnh máy và bản đồ của chính phòng đã kiểm."""
+    a = ph.t.chup()
+    ok, ly = _kiem_may(ph, cong, a)
+    if not ok: return False, ly
+    if _hlm800(ph):
+        if room is None:
+            x = cong.kiem("soát bản đồ", (3,))
+            cong.phong(x, du=True)
+            room = x["phong"]["room"]
+        return _map_800(cong, a, room)
+    dung_map = ph.d.trong_phong_map if ph.t.lon else ph.d.phong_dung
+    if not dung_map(a):
+        anh = ph.t.luu("xac_minh_map")
+        return False, f"ảnh: khung BẢN ĐỒ không khớp {ph.d.ten_map}, ảnh {anh}"
+    return True, ""
+
+
+def _kiem_may(ph, cong, a):
     if not isinstance(cong.level, str) or cong.level not in CAP_MAY:
         return False, f"cấp máy lạ: {cong.level!r}"
     from dieu_khien import dung_phong as dp
     t = ph.t
-    a = t.chup()
     if a is None: return False, "không chụp được cửa sổ"
     xs = dp.SLOT_X[:cong.so_may]
     if not all(dp.co_may(a, x) for x in xs): return False, f"ảnh: ô máy {[dp.co_may(a, x) for x in xs]}"
@@ -669,10 +733,6 @@ def kiem_anh(ph, cong):
                 if not (nhom == "xám" and rat_de >= nguong and rat_de - max(thuong, de) >= bien):
                     return False, (f"ô {x}: Thường {thuong:.4f}, Dễ {de:.4f}, Rất dễ {rat_de:.4f}, "
                                    f"{so}. Cần nắp xám, Rất dễ ≥ {nguong} và hơn cả hai cấp ≥ {bien}")
-    dung_map = ph.d.trong_phong_map if t.lon else ph.d.phong_dung
-    if not dung_map(a):
-        anh = t.luu("xac_minh_map")
-        return False, f"ảnh: khung BẢN ĐỒ không khớp {ph.d.ten_map}, ảnh {anh}"
     return True, ""
 
 

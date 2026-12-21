@@ -245,6 +245,7 @@ Từ `Bot_auto/`, `PY` = `~/SacNuocAutoClick/.venv/bin/python`:
 (con chơi bản não bất kỳ, không bao giờ dựng phòng) + khoá flock. `vong_pro.py` bỏ `--ten / --kenh / --o-lai / --ke-ban`; `--giu-phong / --cua-so / --dung-khi-bam` không còn tác dụng.
 Từ 21/12/2026, có thể đưa game lên trước để xem. Tool chỉ ghi khi game lên trước hoặc hết ở trước. Không đọc được tiêu điểm thì vẫn chạy.
 Tránh gõ phím khi xem. Nếu game nhận hướng lạ quá 1 giây, bot nhả phím và chờ 0,4 giây. Nếu vẫn có hướng thì nhường quyền. Để khôi phục cách khoá cũ, đặt `KHOA_KHI_GAME_TRUOC = True` trong `nao_pro/dieu_phong.py`.
+HLM36 cỡ 800 soát Thuyền Chiến 15 khi dựng và trước từng F5 bằng `room.olabel` hoặc `room.omap`. Thiếu cả hai mới xét ảnh tên trong phòng, kể cả mẫu `nao_pro/mau/ten_map_leo9_phong_800.png`. Bộ nhớ mâu thuẫn thì chặn.
 Mã và lệnh thử từng chốt: [../../cham/README.md](../../cham/README.md) mục 2. Đoạn dưới là bản trước vòng 2a.
 An toàn mới trong `vong_pro.py` (cũng dùng khi gọi thẳng): đọc bộ nhớ đúng nick + đúng kênh (`free6`, json 0x7bca38) TRƯỚC cú bấm đầu, sai thì mã 5 không bấm gì; `phong_khoa`
 kiểm lại trước nút TẠO PHÒNG; dựng / khoá hỏng thì rời phòng về sảnh; `finally` rời phòng / đóng bảng (trừ khi đang trong trận hoặc người dùng cầm game; `--o-lai` để ở lại phòng);
