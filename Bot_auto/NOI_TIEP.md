@@ -7,7 +7,7 @@
 - **Bản não đang dùng: `e6ca429`** (nhánh `bot-auto`, chưa đẩy lên mạng). Đầu nhánh `c09abc6` (não y hệt, thêm thước `cham/do_buoc2.py` + đề bài).
 - **ĐANG LÀM: bước 2 mở lại = ĐƯỜNG MOVE NÂNG CAO** (người dùng bàn + duyệt 21/12 ~21:30–21:57, CHOT.md mục 4 khối "BÀN LẠI BƯỚC 2"). Đề bài + SỐ NỀN: [de_bai_buoc2_duong_nang_cao.md](tai_lieu/thiet_ke/de_bai_buoc2_duong_nang_cao.md).
 - **Người dùng ~22:10: agent từ nay là FABLE 5.2 high.** Agent Opus `a902e2002d1bbdf79` đã dừng, bàn giao ở `tai_lieu/ban_giao/buoc2_viec0_ban_giao.md` (bản sửa việc 0 nằm trong cây làm việc, CHƯA commit: `nao_pro/nao_pro.py` + `nao_pro/kiem_pro.py`, +103 / −5; ca riêng 3/3, chưa chạy bàn tay đầy đủ).
-- **Agent Fable 5.2 high `a303b4da56e3d3233`** (mở ~22:20): soát bản sửa + làm nốt việc 0. Xong thì Claude chính kiểm file cấm, commit, rồi **SendMessage cho chính agent này** làm VIỆC 1 (đường nâng cao).
+- **Agent Fable 5.2 high `a303b4da56e3d3233`**: VIỆC 0 XONG 22:42 (soát + sửa 4 chỗ của bản Opus; bàn tay 187 / 0; phát lại 3 trận lô 19 không văng, 0 lần chặn thả, 27 lần bỏ vòng / 3 trận; nhịp tính không đổi). Đã commit. **Đang làm VIỆC 1 (đường nâng cao), giao bằng SendMessage ~22:45.** Đứt thì SendMessage tiếp cho mã này.
 - **Máy (22:00):** game HLM36 PID 4339 (3.0.1) còn mở. Không lô, không Codex đang chạy. Game đã có bản 3.0.2: HLM36 cập nhật thì mở bằng `dylib/mo_game.sh 1` và kiểm lại ô nhớ.
 
 ## 2. VIỆC KẾ TIẾP (người dùng chốt 21/12 ~21:57)
@@ -105,6 +105,7 @@
 ## 9. Còn nợ
 - Hạ tầng: cú XÁC NHẬN tạo phòng bị nuốt khi cửa sổ game được đưa lên trước rồi ra sau (17:01) → lô dừng mã 7, hộp TẠO PHÒNG còn mở (bấm HỦY rồi chạy lại). Người dùng thao tác cùng lúc với tool ([20261221_canh_nguoi_soi.md](tai_lieu/phan_tich/20261221_canh_nguoi_soi.md)). Chế độ lô "chỉ bản mới" cho `danh_lo.py`.
 - KHÔNG làm: đổi chỗ rút để giết máy đã hết Kim. Người dùng ~20:05: máy chỉ để train, không cần giết; sau này đánh người 1 đấu 1 (CHOT.md mục 3). Số máy chết / thắng chỉ để xem, không dùng để chê bản mới.
+- **Vòng đã chết theo cửa mà bot vẫn đuổi** (agent Fable đo 21/12 22:40, bàn giao việc 0 mục 4b): 9 / 206 vòng (~3 mỗi trận) cửa báo chết sớm 0,18–0,71 s trước giờ thả mà vẫn đuổi 4–15 nhịp; ca 192205 giây 153 nằm trong số này. "Cửa báo chết là bỏ ngay" sẽ mất oan ~1 / 9 vòng (cửa hỏi từ xa không ổn định). Đề xuất: thôi đuổi khi cửa báo chết 2–3 nhịp liền vì bom thật. CHƯA sửa (việc 0 đã chặn ca nguy hiểm); làm thành việc riêng có số nền, bàn với người dùng khi gộp bước 2 + 3.
 - Não: giữ đích CHẠM khi đường còn an toàn (soi vòng 1 #6); máy chặn dọc lối tới ô trú (#2); P của Đinh quá cao khi máy bật bất tử sát lúc nổ; mạng trễ làm huỷ 30 vòng nối (`du_lieu_cu`, soi vòng 2 #8).
 - Ý đã nói với người dùng, chưa làm: chấm công thức tính trúng trên 289 cú món thật (`do_dac/ban_ghi/bo_mau_don_mon.json`) trước mỗi lô, thành bước cố định cạnh phòng giả.
 - Codex còn nợ bộ mẫu đòn món việc B + D (`tai_lieu/de_bai/codex_bo_mau_don_mon.txt`).

@@ -789,6 +789,93 @@ def kiem_v3():
     return ok
 
 
+def kiem_chen():
+    """BƯỚC 2 VIỆC 0 (đề bài de_bai_buoc2_duong_nang_cao.md; soi 3B vòng cuối mục 4): 192205 giây 153,16. Đang nối gốc 101 (của mình, tầm 8) ở ô 104 lại thả CHEN đòn lẻ ở 102;
+    cửa đòn lẻ thấy lối 117 -> 116 -> 115 nhưng bot đuổi tiếp 104 (nhánh "noi" không kiểm lại lối ra, _rut_chac không thấy máy gần), đảo ở 103, hết đường 153,37, phải bật khiên.
+    Bàn dựng lại: lưới Thuyền Chiến 15 lúc đó, 7 quả đúng ô / tuổi / tầm (bản ghi 20261221_192205_pro), 4 máy, mình ở 102 lệch xuống 12,2 px đang đi lên (giây 153,133), tốc 10, sức 8.
+    Thân đi theo đúng hướng não chọn (không va chạm), quả chen hiện sau 68 ms như trận thật; đồng hồ máy cố định để không phụ thuộc tải."""
+    import contextlib, io, random
+    from types import SimpleNamespace
+    from unittest.mock import patch
+    import nao_pro, vong_noi
+    from kieu import Bong
+    ok = True; im = lambda: contextlib.redirect_stdout(io.StringIO())
+    def xem(ten, dung, *ct): nonlocal ok; ok &= bool(dung); print("ĐẠT " if dung else "SAI ", ten, *(() if dung else ct))
+    H = ["..............."] * 13; H[1] = H[11] = ".#...........#."; H[6] = "......###...M.."
+    BONG = [(11, 6, 2.263, 8), (12, 2, 2.069, 3), (13, 3, 1.688, 3), (14, 4, 1.310, 3), (14, 8, 1.201, 3), (13, 9, 0.578, 3), (12, 10, 0.054, 3)]
+    def canh(giu_vong=None, dai=0.6, may_gia=None):
+        """may_gia = ô: từ lúc bấm quả chen, _rut_chac (hỏi _may_tai_cho với tầm mặc định 170 px) được báo có máy tầm 8 đứng ở ô đó"""
+        random.seed(5)
+        with im(), patch.object(NaoPro, "_dat", lambda self, *a: (0, False, "dung")):      # dựng bàn: chưa cho thả gì
+            n, ban, tam, q, s, sk = ban_tay(H, bong=BONG, suc=8, so_bong=9, toc=10, may=[(14, 0), (12, 10), (14, 12), (12, 10)], lech=(0, 12.2), xem=False)
+        goc = next(i for i, z in ban.bong.items() if z.o == (11, 6)); n.tt.bong_minh.add(goc); n.t_space = -9.0; n._tt = None
+        v = next(v for v in vong_noi.vong.tim(n._tt_chung(8)) if v.day == (104,)); n._nhan_vong((4.01, v, 0.35)); no = n.kh["no"]
+        sk.clear(); x, y = ban.minh.x, ban.minh.y; giu = 3; t_bam = None; ds = []; t0 = s["t"]
+        if may_gia is not None:
+            may_that = n._may_tai_cho; n._may_tai_cho = lambda px, py, xa=170, so=2: [[(may_gia, 8)]] if xa == 170 and t_bam else may_that(px, py, xa, so)
+        while s["t"] - t0 < dai:
+            t = s["t"] + 0.0083
+            if giu is not None: x += VEC[giu][0] * n.san.v * 0.0083; y += VEC[giu][1] * n.san.v * 0.0083
+            bs = tuple(ban.mau.bong)
+            if t_bam and t - t_bam[0] >= 0.068 and not any((b.c, b.r) == (t_bam[1] % COT, t_bam[1] // COT) for b in bs): bs += (Bong(100, t_bam[1] % COT, t_bam[1] // COT, 0, 0, 8, ""),)
+            ng = [dict(z) for z in s["nguoi"]]; ng[0].update(x=x, y=y, x2=x, y2=y); s = {**s, "t": t, "gio": s["gio"] + 0.0083, "nguoi": ng}; cu = ban.mau
+            sks = ban.cap_nhat(cu._replace(t=t, gio=s["gio"], bong=bs, nguoi=(cu.nguoi[0]._replace(x=x, y=y, x2=x, y2=y),) + cu.nguoi[1:])); tam.cap_nhat(ban, sks)
+            if 100 in ban.bong: n.tt.bong_minh.add(100)
+            with im():
+                if giu_vong is None: q = n.quyet(ban, tam, s, sks, giu)
+                else:
+                    with patch.object(n.cua, "duyet_tai", return_value=giu_vong): q = n.quyet(ban, tam, s, sks, giu)
+            ds.append((t - t0, o_cua(x, y), q, n.kh is not None))
+            if q.space and t_bam is None: t_bam = (t, o_cua(x, y))
+            giu = q.huong
+            if giu_vong is not None and t_bam and t - t_bam[0] > 0.02: break
+        return n, ds, sk, t_bam, no - t0
+    dong_ho = SimpleNamespace(perf_counter=lambda: 100.0)
+    with patch.object(nao_pro, "time", dong_ho), patch.object(vong_noi, "time", dong_ho):
+        n, ds, sk, t_bam, no = canh()
+        chen = [z for k, z in sk if k == "pro_don" and z["o"] == 102]
+        k_bam = next((k for k, z in enumerate(ds) if z[2].space), None); sau = ds[k_bam + 1:] if k_bam is not None else []
+        duoi_vong = [round(z[0], 3) for z in sau if z[2].dich == 104]
+        het = [k for k, _ in sk if k == "pro_het_duong"] + [z[2].viec for z in sau if z[2].viec == "cuu_nguy"]
+        den = next((z for z in sau if z[1] == 115), None)                     # tới ô trú 115 (ngoài mọi tia) trước khi gốc nổ
+        du = [z[2].du for z in sau if den is None or z[0] <= den[0]]
+        vi = [z["vi"] for k, z in sk if k == "pro_vong"]
+        nhan = [z for k, z in sk if k == "pro_chen"]; lac = [(round(z[0], 3), z[1]) for z in (sau if den is None else [q for q in sau if q[0] <= den[0]]) if z[1] not in (102, 117, 116, 115)]      # trên đường ra không được lạc sang ô khác (103 = đảo hướng như trận thật)
+        xem("chen giây 153,16: thả chen ở 102 lúc đang nối 104 thì bỏ vòng (pro_vong chen), không nhịp nào còn nhắm 104, đi đúng lối 117 -> 116 -> 115 cửa vừa thấy (pro_chen giu_loi), dư nhỏ nhất >= du_don, không hết đường",
+            chen and not duoi_vong and vi[:1] == ["chen"] and not het and den is not None and den[0] < no and min(du) >= n.tsp["du_don"] and not lac and nhan[:1] and nhan[0]["giu_loi"] and nhan[0]["ra"] == 115 and not nhan[0]["giu_vong"],
+            "chen", bool(chen), "nhắm 104 sau chen ở giây", duoi_vong[:4], "pro_vong", vi, "hết đường", het, "tới ô trú", den and (round(den[0], 3), den[1]), "gốc nổ sau", round(no, 3), "dư nhỏ nhất", round(min(du), 3) if du else None, "lạc", lac[:4], nhan[:1])
+        n, ds, sk, t_bam, no = canh(giu_vong=0.5)
+        nhan = [z for k, z in sk if k == "pro_chen"]
+        xem("chen mà vòng vẫn làm được (GIẢ cửa duyệt ô nối: dư 0,5 s): giữ vòng như cũ, không ghi lối giữ, có ghi pro_chen giu_vong",
+            t_bam and ds[-1][3] and not n._loi_rut and getattr(n, "_loi_chen", None) is None and not [z for k, z in sk if k == "pro_vong"] and len(nhan) == 1 and nhan[0]["tha"] and nhan[0]["giu_vong"] and nhan[0]["du_vong"] == 0.5 and not nhan[0]["giu_loi"], t_bam, ds[-1][3], n._loi_rut, nhan)
+        n, ds, sk, t_bam, no = canh(dai=0.3, may_gia=116)
+        k_bam = next((k for k, z in enumerate(ds) if z[2].space), None); sau = ds[k_bam + 1:k_bam + 11] if k_bam is not None else []
+        rut = [z for k, z in sk if k == "pro_rut_chac" and tuple(z["bo"]) == ("cho", 115)]
+        xem("chen giây 153,16 + GIẢ có máy đứng ở 116 trên lối giữ: _rut_chac vẫn xét máy thả bom (không bỏ qua cửa đó), đổi sang lối không qua 116 và giữ lối mới, không hết đường",
+            sau and rut and rut[0]["toi"] != 115 and all(116 not in z[2].duong and z[2].dich == rut[0]["toi"] and z[2].ly_do == "rút đường chắc" for z in sau) and not [z for z in ds if z[2].viec == "cuu_nguy"],
+            rut[:1], [(round(z[0], 3), z[1], z[2].viec, z[2].dich, z[2].ly_do) for z in sau[:4]])
+        # CỬA THẬT (không giả duyet_tai): cảnh lúc vòng 104 VỪA DỰNG (192205 t 157,171 = 1,06 s trước quả chen thật): mới có 5 quả, chưa có 2 quả máy (13,9) (12,10) chặn lối ra 103 -> 118. Gọi thẳng _chen_duoc
+        def moi_dung(c, r):
+            B = list(H); B[6] = "......###......"; h = list(B[r]); h[c] = "M"; B[r] = "".join(h)
+            with im(), patch.object(NaoPro, "_dat", lambda self, *a: (0, False, "dung")):
+                n, ban, tam, q, s, sk = ban_tay(B, bong=[(11, 6, 1.201, 8), (12, 2, 1.007, 3), (13, 3, 0.626, 3), (14, 4, 0.248, 3), (14, 8, 0.139, 3)], suc=8, so_bong=9, toc=10, may=[(14, 0), (12, 10), (14, 12), (12, 10)], xem=False)
+            goc = next(i for i, z in ban.bong.items() if z.o == (11, 6)); n.tt.bong_minh.add(goc); n._tt = None
+            v = next(v for v in vong_noi.vong.tim(n._tt_chung(8)) if v.day == (104,)); n._nhan_vong((4.01, v, 0.35)); sk.clear(); m = ban.minh
+            r = n._chen_duoc(o_cua(m.x, m.y), m.x, m.y, None, "don") if hasattr(n, "_chen_duoc") else None
+            return n, r, [z for k, z in sk if k == "pro_chen"], [z["vi"] for k, z in sk if k == "pro_vong"]
+        n, r, z, vi = moi_dung(12, 6)
+        xem("chen cửa thật: thả ở 102 lúc vòng 104 vừa dựng (lối ra 103 -> 118 còn nguyên) thì cửa vẫn cho ô nối (dư >= du_don): giữ vòng, không ghi lối",
+            r is True and n.kh is not None and not vi and not n._loi_rut and len(z) == 1 and z[0]["giu_vong"] and z[0]["du_vong"] is not None and z[0]["du_vong"] >= n.tsp["du_don"], r, z, vi)
+        n, r, z, vi = moi_dung(10, 7)
+        xem("chen cửa thật: thả ở 115 (hàng 7, tia cắt lối ra 118 của vòng) thì bỏ vòng; quả chen còn lâu mới nổ (không nổ lây theo gốc) nên KHÔNG ép lối, đi tiếp như quả múa / farm thường",
+            r is True and n.kh is None and vi == ["chen"] and not n._loi_rut and n._loi_chen is None and len(z) == 1 and z[0]["tha"] and not z[0]["giu_vong"] and z[0]["du_vong"] < n.tsp["du_don"] and z[0]["du"] > 1.3 and not z[0]["giu_loi"], r, z, vi, n._loi_rut)
+    with im(): n, ban, tam, q, s, sk = ban_tay(kc.ve("xM..x"), suc=2, so_bong=2, toc=10)
+    m = n.ban.minh; o = o_cua(m.x, m.y); n.kh = {"no": n.now + 2.0, "day": (o,), "gio": (n.now + 1.5,), "k": 0, "ra": (o + 1,), "o": o, "tha": n.now + 1.5, "p": 0.5, "x": 1.0, "goc": 0, "tao": n.now}; sk.clear()      # vòng giả đặt ngay ô mình: quả chen làm vòng hết làm được -> tới chốt "còn lối không"
+    r = n._chen_duoc(o, m.x, m.y, None, "don") if hasattr(n, "_chen_duoc") else None; z = [v for k, v in sk if k == "pro_chen"]
+    xem("chen mà thả xong không còn ô dư >= du_don (hốc thẳng 3 ô, tầm 2): không thả, giữ vòng", r is False and n.kh is not None and z and z[0]["tha"] is False and z[0]["giu_vong"] and not n._loi_rut, r, z)
+    return ok
+
+
 def kiem_tay():
     loi = []; ô = lambda c, r: (4 + r) * COT + 3 + c
     def xem(ten, dung, *ct): print("ĐẠT " if dung else "SAI ", ten, *ct); loi.append(ten) if not dung else None
@@ -1603,6 +1690,7 @@ if __name__ == "__main__":
     if a.ban_tay:
         ok &= kiem_v2()
         ok &= kiem_v3()
+        ok &= kiem_chen()
         ok &= kiem_kip()
         ok &= kiem_o_cu()
         ok &= kiem_goc()
