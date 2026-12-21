@@ -1,0 +1,12 @@
+Nối tiếp phiên SỬA gói 3B (bạn hết lượt lúc đang đo hiệu năng). ~25 phút. Luật an toàn, danh sách file được sửa, CẤM sửa: y như tai_lieu/de_bai/codex_sua_buoc3_goi_b.txt. Đường dẫn tính từ ~/BomberTool/Bot_auto. Cây làm việc chính là bản bạn để lại.
+
+ĐÃ CÓ (người điều phối chạy, không làm lại): bàn tay 0 sai; hiệu năng trận 171132: p50 / p99 nền 2,82 / 6,43 ms, bản sửa 2,72 / 6,07 ms (đạt).
+BỘ LỌC do_dac/ban_ghi/kiem_nhanh/1805 KHÔNG SẠCH, hai việc:
+1. VĂNG: tre_ca.txt · `cua_pro.py:158` `_doi_chieu` đọc `self.tam` khi CuaPro chưa có thuộc tính đó (`do/canh.py` gọi `_doi_chieu` trước `moi_nhip`). Trận thật gán ở `moi_nhip` (dòng 71) trước nên chưa thấy văng, nhưng phải chắc: không đường nào (đầu trận, sau `xoa`, đổi trận) được văng.
+   Chưa có số tầm thì coi như không biết chủ bóng, dùng `tt.bong_minh`. KHÔNG sửa do/canh.py. Thêm ca bàn tay. Chạy lại đủ 5 ca: `cd nao_pro/do && ../../do_dac/nang.sh PY tre.py ca` (trước khi sửa, bản đầu phiên: dính 0/0/0/0, ca 51,95 dính 5).
+2. HẾT ĐƯỜNG 1 ở bàn cảnh trận 060434 (bản đầu phiên 0/100): `cd nao_pro/do && ../../do_dac/nang.sh PY canh.py 060434 --buoc 3 --dai 5 --in` (~4 phút) để lấy giây, rồi dựng riêng cảnh đó. Tìm việc nào trong 4 việc sửa nền (#3 hai ô, #1 giữ lối rút, `_du`) gây ra: tắt từng việc trong bộ nhớ rồi chạy đúng cảnh đó.
+   Nếu là lỗi của bản sửa (giữ lối rút khi đã có lối tốt hơn, bác nhầm quả nối vì ô kề...): sửa. Nếu chỉ là trận rẽ nhánh và chỗ bí có sẵn ở bản nền: chứng minh bằng số, KHÔNG vá thêm.
+Sửa xong tự kiểm: bàn tay đạt hết; hạt 1002 hết đường 0; cảnh 060434 hết đường 0 hoặc có chứng minh; 5 ca trễ không văng.
+KHÔNG tự chạy kiem_nhanh (Claude chính chạy). Không commit git.
+
+BÁO CÁO: ghi nối vào tai_lieu/phan_tich/20261221_buoc3_goi_b_sua1.md mục "## Nối phiên (sau bộ lọc 1805)", bỏ dòng "Đang đo lại hiệu năng" và thay bằng số ở trên. VIẾT SỚM. Dòng cuối: <!-- DU -->
