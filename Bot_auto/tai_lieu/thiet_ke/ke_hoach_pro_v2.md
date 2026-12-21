@@ -45,6 +45,7 @@ Nguồn: [thao_luan_slide_20261220.md](thao_luan_slide_20261220.md) (mục 5 là
 - Luật rank: không có khiên tự động, hết giờ là hoà.
 
 ## Bước 2. Nửa ô (train kỹ, là nền của mọi thứ)
+> **MỞ LẠI (người dùng 21/12 ~19:10):** khép lúc 11:45 là sớm, chưa đạt (6 trận: 137 lần nối, chỉ 2 lần thả lệch). Làm lại ngay sau gói 3B, xong bước này mới làm tiếp bước 3.
 - Đứng lệch nửa ô sẵn làm tư thế thường xuyên.
 - Giẫm Đinh kiểu nửa ô, 100 % không dính (Đinh lướt đã có, giữ).
 - Đứng nửa ô rồi bắn Phi tiêu / kích Bóng điều khiển: không dính, không phải rẽ.
