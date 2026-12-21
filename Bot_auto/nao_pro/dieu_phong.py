@@ -356,6 +356,18 @@ def gac_phim(p, cong):
     return p
 
 
+SONG = "/private/tmp/hlm36_truc_tiep.jsonl"
+
+
+def _mo_song():
+    """File trực tiếp của trận này. Tạo file MỚI rồi đổi tên đè lên để cửa sổ đang mở nhận ra trận mới."""
+    try:
+        f = open(SONG + ".moi", "w", encoding="utf-8", buffering=1)
+        os.replace(SONG + ".moi", SONG)
+        return f
+    except OSError: return None
+
+
 def gan(ph, cong):
     """gắn cổng vào PhongDo: mọi Tab.bam (kể cả bấm lại trong bam_den, ve_sanh, chọn nhân vật) và phím F5 của vao_tran; bộ ghi trận đọc hộ cổng.
     Kiểm thêm: tệp lệnh chuột của Tab là của RIÊNG PID này (không game nào dùng chung)."""
@@ -413,7 +425,7 @@ def gan(ph, cong):
         class BoGhiGac(goc_ghi):
             _gac = True; CONG = None
             def __init__(s, pid, file=None, nghi=0.0015, moi=None):
-                s.trang = None; s._t = 0.0; s._moi0 = moi
+                s.trang = None; s._t = 0.0; s._moi0 = moi; s._song = _mo_song() if file else None
                 if BoGhiGac.CONG is not None:
                     BoGhiGac.CONG.may_tran = (frozenset(), frozenset())
                 super().__init__(pid, file, nghi, moi=s._kiem)
@@ -436,6 +448,15 @@ def gan(ph, cong):
                         c.hong = c.hong or "lỗi hoặc quá hạn đọc phòng qua bộ ghi"
                     s.trang = x or {"t": now}
 
+            def _viet(s, d):
+                """Chép thêm một bản không nén cho cửa sổ theo dõi (bang_theo_doi.py). Hỏng thì bỏ, không được làm phiền bộ ghi."""
+                if s._song is None: return super()._viet(d)
+                dong = json.dumps(d, ensure_ascii=False, separators=(",", ":")) + "\n"      # cùng dạng ghi.BoGhi._viet, mã hoá một lần cho cả hai file
+                with s.khoa:
+                    if s.f: s.f.write(dong)
+                    try: s._song.write(dong)
+                    except (OSError, ValueError): s._song = None
+
             def su_kien(s, ten, **kw):
                 c = BoGhiGac.CONG
                 if ten == "vao_tran" and c and c.dau_ban:
@@ -446,6 +467,8 @@ def gan(ph, cong):
                 c = BoGhiGac.CONG
                 if c is not None and c.ghi is s: c.ghi = None
                 super().dong()
+                f, s._song = s._song, None
+                if f is not None: f.close()
         ghi.BoGhi = BoGhiGac
     ghi.BoGhi.CONG = cong
     cong.ph = ph

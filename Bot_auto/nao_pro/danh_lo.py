@@ -155,9 +155,17 @@ class Lo:
         if a.thu_kho:
             log(f"THỬ KHÔ: thứ tự {((['moi', 'cu'] if a.dao else ['cu', 'moi']) * a.so)[:a.so]}; kiểm máy mã {r.returncode}. Không bấm gì"); return r.returncode
         if r.returncode != 0 and not a.bo_kiem_may: log("MÁY / GAME CHƯA SẴN SÀNG: không đánh. Báo người dùng các dòng KHÔNG ở trên"); return 1
+        self.mo_bang()
         lo = {"ten": a.ten, "bat_dau": time.strftime("%Y-%m-%d %H:%M:%S"), "cu": ma_cu, "moi": ma_moi,
               "pid": pid, "tran": [], "bo_kiem_may": a.bo_kiem_may, "thu_xem": bool(a.thu_xem), "ma_ra": None}
         return self.danh(lo, {"cu": goc_cu, "moi": goc_moi}, so_bu)
+
+    @staticmethod
+    def mo_bang():
+        """Mở cửa sổ theo dõi cạnh game (đã mở thì nó tự thoát). BANG_THEO_DOI=0 là không mở. Không mở được cũng đánh như thường."""
+        if os.environ.get("BANG_THEO_DOI") == "0": return
+        try: subprocess.Popen([PY, os.path.join(D, "bang_theo_doi.py")], cwd=BA, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+        except OSError as e: log(f"không mở được bảng theo dõi: {e}")
 
     def danh(self, lo, goc, so_bu):
         self.cong = cong = dieu_phong.Cong(lo["pid"], "hlm36", log)

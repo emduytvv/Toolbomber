@@ -1,0 +1,31 @@
+Bạn là PHIÊN CODEX SOI não HLM36. Việc: soi VÒNG 3 (vòng cuối) gói 3B: bản sửa 2 + lô 19, để CHỐT giữ hay lùi. CHỈ ĐỌC. ~20 phút. Viết tiếng Việt có dấu, câu ngắn. Đường dẫn tính từ ~/BomberTool/Bot_auto.
+
+ĐỌC TRƯỚC: tai_lieu/de_bai/codex_sua_buoc3_goi_b_2.txt (đề bài sửa); tai_lieu/phan_tich/20261221_buoc3_goi_b_sua2.md (báo cáo người sửa); NOI_TIEP.md mục 3, 4; CHOT.md các dòng "CÁCH DÙNG BÓNG ĐIỀU KHIỂN", "BỎ 2 LUẬT CỦA BƯỚC 3".
+PHẠM VI: ec89586 → e6ca429 (`git diff ec89586 e6ca429 -- nao_pro/lap_don.py nao_pro/kiem_pro.py nao_pro/thong_so_pro.json`) | lô 19 = 191851 192205 192520 (do_dac/ban_ghi/lo_lo19.json) so lô 18 = 182502 182816 183131 và lô 17d = 170501 170815 171132: `PY cham/bang_diem.py --cu 182502 182816 183131 --moi 191851 192205 192520`.
+Đọc thêm tai_lieu/phan_tich/20261221_buoc3_goi_b_soi2.md và mục "Phán quyết Claude chính" ở cuối nó. KHÔNG báo lại phát hiện đã bị bác (SAI), trừ khi có số mới; nói rõ phát hiện ĐÚNG nào đã hết THẬT (bằng số).
+
+CÂU HỎI (trả lời theo thứ tự, mỗi câu có số thật + file:dòng)
+1. BẢN SỬA 2: bỏ giữ kíp và cụm chỉ tính bom mình đã đúng THẬT trong trận chưa (9 cú Bóng điều khiển lô 19: đặt → kích từng cú, mấy cú theo luật cụm, cụm có quả nào của địch không). 5 ca bàn tay cũ được ghim cấu hình cũ (`cum_bom_dich=True, giu_kich=0.45` ở hàm dựng `kiem_cum.ban`): có che mất lỗi nào của luật mới không.
+2. BA LẦN HẾT ĐƯỜNG trong trận thật (0 ở lô 18): 191851 giây 124,88; 192205 giây 153,37 (bật khiên cứu); 192520 giây 49,15. Dựng lại từng lần: vì sao tới đó, cửa nào đáng lẽ chặn (file:dòng), có cùng gốc với `_bi_bit_cuoi` cắt 3 ô (vòng 1 #2) hay `_rut_chac` không, có do bản sửa 2 không. Vì sao không dính: còn lối thật hay may.
+3. BÓNG ĐIỀU KHIỂN còn 6/9 cú gặp khiên, 7/9 cú P lúc kích chưa đạt ngưỡng: máy bật khiên TRƯỚC hay SAU lúc hộp hiện (từng cú, ms). Có thông tin nào biết trước lúc ĐẶT (khiên đang chạy, bất tử còn mấy giây) mà não bỏ qua không.
+4. ĐINH 7/9: 2 cú hụt vì sao. Gộp 27 cú Đinh ba lô: P so với trúng thật, nhóm nào P sai nhiều nhất.
+5. NHỐT MÀ KHÔNG GIẾT: 19 lần nhốt do bom mình của lô 19, đếm theo lý do như bảng vòng 1 (xa, tia chắn, không nhắm, bỏ ngang, máy tự thoát). Một thay đổi duy nhất nào lấy lại được nhiều máy chết nhất.
+6. CHỐT: giữ e6ca429 làm nền cho bước 2, hay phải sửa gì trước. Đây là vòng cuối của gói 3B: chỉ xếp NẶNG cái thật sự chặn.
+
+LUẬT SOI
+- Đề bài / thiết kế im lặng KHÔNG có nghĩa là được phép: chỗ không nói thì xét theo điều người chơi pro kỳ vọng. Xếp mức nặng theo tác động trong trận, không theo việc đề có nhắc hay không.
+- Soi cả cái "đạt" và trận THẮNG: thắng chậm, món xịt, bom phí, nước đi thừa đều là lỗi. Kiểm lỗi lô trước đã hết THẬT chưa bằng số.
+- Mỗi phát hiện đánh số, ghi: file:dòng | mức NẶNG (sai cách chơi, chết, sai số đo, sai thước) / VỪA (chạy đúng nhưng phí, chậm, khó sửa) / GỢI Ý | lý do + số thật (trận, giây) | cách sửa đề xuất. KHÔNG tự sửa.
+- Không có lỗi mới thì phải nói đã soi những gì.
+- Trước KẾT LUẬN, mục "GẠT RA NGOÀI": mọi thứ bạn không soi hoặc không kiểm được, mỗi thứ một dòng kèm lý do. Rỗng nghĩa là không gạt gì.
+
+LUẬT AN TOÀN
+- CHỈ ĐỌC code và bản ghi. Không sửa file nào ngoài báo cáo. Không commit git.
+- KHÔNG chạy gì đụng game, không gửi phím / chuột, không mở socket /tmp/sacnuoc_*, không chạy danh_lo.py / phong_lo.py / truoc_tran.py / vong_pro.py --choi.
+- Lệnh nặng (phát lại, bàn tay) qua do_dac/nang.sh, MỖI LỆNH CHẠY XONG LÀ THOÁT: không giữ phiên python -i trong nang.sh (giữ khoá chung, tool không đánh được lô).
+  nang.sh đứng chờ quá 2 phút thì làm phần đọc code trước rồi quay lại; không chạy lệnh nặng ngoài nang.sh.
+- Script tạm ở thư mục con mới dưới /private/tmp, chạy python -I, không đặt tên trùng module dự án. Đừng in nguyên văn log / bản ghi.
+- PY = ~/SacNuocAutoClick/.venv/bin/python.
+
+BÁO CÁO: tai_lieu/phan_tich/20261221_buoc3_goi_b_soi3.md (tối đa ~40 dòng). VIẾT FILE SỚM (sau 1–2 câu đầu) rồi bổ sung từng câu (tài khoản có thể hết lượt giữa chừng).
+Cuối báo cáo: mục GẠT RA NGOÀI, rồi KẾT LUẬN: (A) giữ / (B) giữ nhưng phải sửa thêm (liệt kê theo mức nặng) / (C) lùi về ec89586. Dòng cuối cùng: <!-- DU -->

@@ -41,6 +41,9 @@ def phong(ma="R344", khoa=True):
                 players=[dict(name="xHyo")] + [dict(name=str(i), bot=True) for i in range(4)])
 
 
+os.environ["BANG_THEO_DOI"] = "0"      # bộ kiểm chạy danh_lo giả, không mở cửa sổ thật
+
+
 class PhimGia:
     def __init__(self, log):
         self.giu, self.khoa, self.log = set(), threading.RLock(), log
