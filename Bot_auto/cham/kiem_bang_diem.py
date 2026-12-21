@@ -79,8 +79,9 @@ def tran(gio):
        == s["dinh"][1] == (5 if gio == "091251" else 0))
     ca("món ngoài ô 8, bỏ món không dùng nếu bẩn", lambda: {"needle","trap","cautoshield"} <= mon.keys()
        and bool(s["mon_khong_dung"]) == s["_sach"]["sach"])
-    ca("món có ích + phí + chưa rõ bằng dùng", lambda: all(
-        x["hieu_qua"] + x["phi"] + x["chua_ro"] == x["dung"] for x in mon.values() if x["hieu_qua"] is not None))
+    ca("ích + gặp khiên + phí + chưa rõ bằng dùng", lambda: all(
+        x["hieu_qua"] + x.get("gap_khien", 0) + x["phi"] + x["chua_ro"] == x["dung"]
+        for x in mon.values() if x["hieu_qua"] is not None))
     ca("in được mọi món, Keo và bẫy chưa đo", lambda: all(b.dong_mon([x]) for x in mon.values()) and
        all("chưa đo" in b.dong_mon([mon[k]]) for k in ("glue","trap","banana") if k in mon))
     ca("mỗi lần dính tối đa một đòn", lambda: len({hit for u in v["dung"] for hit in u.get("trung", [])})
@@ -109,9 +110,10 @@ def tran(gio):
         ca("+ Đinh 37,63 #76/#78, nhốt 37,689 chưa rõ chủ", lambda: dung("pin",37.63)["cum"]==[76,78]
            and dinh(37.689)["don"]==("pin",37.63) and dinh(37.689)["nguon"]=="khong_ro")
         ca("− Đinh 29,14 #57 nổ, #61 còn", lambda: B[61]["no"]>B[57]["no"]==29.201 and dung("pin",29.14)["cum"]==[57] and not dung("pin",29.14)["ich"])
-        ca("+ Phi tiêu 102,47 #199 hai khiên máy, một đòn", lambda: B[199]["no"]==102.726 and dung("dart",102.47)["cum"]==[199]
-           and all(dinh(t)["nguon"]=="may" and dinh(t)["don"]==("dart",102.47) for t in (102.602,102.636))
-           and mon["dart"]["hieu_qua"]==1)
+        ca("Phi tiêu 102,47 #199 hai khiên trước nổ, một lần gặp", lambda:
+           B[199]["no"]==102.726 and dung("dart",102.47)["cum"]==[199] and dung("dart",102.47)["gap_khien"]
+           and all(dinh(t)["nguon"]=="may" and "don" not in dinh(t) for t in (102.602,102.636))
+           and mon["dart"]["hieu_qua"]==0 and mon["dart"]["gap_khien"]==1)
         ca("− Phi tiêu 114,95 #225 nổ 115,203", lambda: dung("dart",114.95)["cum"]==[225]
            and dung("dart",114.95)["no"]==115.203 and not dung("dart",114.95)["ich"])
         ca("− Kích 32,87 #72 cùng #67–70", lambda: dung("remote",32.87)["cum"]==[67,68,69,70,72] and not dung("remote",32.87)["ich"])
@@ -120,9 +122,9 @@ def tran(gio):
     elif gio == "232748":
         ca("+ #66 nhốt 28,642 và bật khiên 28,675 chỉ một món", lambda:
            dung("remote",28.51)["cum"]==[66] and dinh(28.642)["don"]==dinh(28.675)["don"]==("remote",28.51))
-        ca("− Đinh #54/#55 không nhận khiên 25,000 của #59", lambda: B[54]["no"]==B[55]["no"]==24.725 and dinh(25.)["tranh"]
-           and 59 in dinh(25.)["bong"] and not dung("pin",24.59).get("ich"))
-        ca("− #101 không nhận khiên 48,884 của #102", lambda: B[101]["no"]==48.376 and B[102]["no"]==49.11 and dinh(48.884)["tranh"]
+        ca("− Đinh #54/#55 không phủ khiên 25,000 của #59", lambda: B[54]["no"]==B[55]["no"]==24.725 and not dinh(25.)["tranh"]
+           and 59 in dinh(25.)["bong"] and "don" not in dinh(25.) and dung("pin",24.59)["ich"] is False)
+        ca("− #101 không nhận khiên 48,884 ngoài 400 ms", lambda: B[101]["no"]==48.376 and B[102]["no"]==49.11 and not dinh(48.884)["tranh"]
            and 102 in dinh(48.884)["bong"] and not dinh(48.884).get("don"))
         ca("+ #108 lệnh 52,53 hiện 52,610, nổ 53,052 với #105", lambda: B[108]["dat"]==30 and bong(108)["o"]==15 and bong(108)["gio"]==52.53
            and bong(108)["hien"]==52.61 and bong(108)["no"]==53.052 and bong(108)["cuoi"]
@@ -152,9 +154,9 @@ def tran(gio):
         ca("Đinh 29,38 tâm 32 → máy R ô 40, đủ 480 px²", lambda:
            dinh(29.667)["tam"] == [32] and dinh(29.667)["px"] == 480
            and dinh(29.667)["don"] == ("pin",29.38) and mon["pin"]["hieu_qua"] == 2)
-        ca("Bóng điều khiển 50,87 · #109 lên ô 56 trước #113", lambda:
-           dinh(50.918)["bong"] == [109] and dinh(50.918)["don"] == ("remote",50.87)
-           and mon["remote"]["hieu_qua"] == 2)
+        ca("Bóng điều khiển 50,87 · #109 lên ô 56 trước #113, khiên có trước nổ", lambda:
+           dinh(50.918)["bong"] == [109] and "don" not in dinh(50.918)
+           and dung("remote",50.87)["gap_khien"] and mon["remote"]["hieu_qua"] == 1)
     elif gio == "232433":
         ca("+ Lò xo cạnh #308 bấm 165,135, trừ 165,275", lambda: B[308]["dat"]==118 and B[308]["hien"]==165.126 and dung("spring",165.275)["ich"])
     else:
@@ -359,6 +361,112 @@ def bien():
     thu("tóm kiểm A lặp",lambda:tom(ab.replace("B","A"),False)==(2,True))
 
 
+def thu_mon():
+    """Mẫu nổ ở t=1. Thân hình vẽ luôn trọn ô 0, x2 có thể ở ngoài."""
+    def gia_mon(dt=0, co="khien", x2=20, y2=20, truoc=None, het=2, den=1, khac=False):
+        def mau(f, dau):
+            for sk in ("pro_bam", "pro_mon"):
+                yield {}, dict(sk=sk, t=.91, gio=.21, mon="pin", kieu="dinh", o=0)
+            for t in sorted({.8, .9, 1., 1+dt, den, 1.5}):
+                ns = [dict(id=str(i), minh=i==0, ma="N01", song=1, guc=0, nhot=0,
+                           khien=0, bat_tu=0, khien_ms=0, x=20, y=20, x2=x2, y2=y2)
+                      for i in range(5)]
+                if truoc:
+                    ns[1][truoc] = 1
+                if t >= 1+dt:
+                    ns[1][co] = 1
+                    ns[1]["khien_ms"] = 900
+                tia = []
+                if t >= 1:
+                    tia.append([0, 0, .6, 0, 0])
+                    if den <= t <= het:
+                        tia.append([1, 0, .6, 1, 2])
+                    if khac:
+                        tia.extend([[2, 0, .6, 0, 0], [1, 0, .6, 1, 0]])
+                tho = {f"{c},{r},{l},{h}": (bytes(47)+b"\x01\0\0").hex() for c,r,_,l,h in tia}
+                s = dict(gio=t-.7, t=t, nguoi=ns, man=4, xong=t==1.5, luoi="0"*195,
+                         bong=[], tia=tia, tui={"pin":int(t<1)})
+                yield s, dict(tho_tia=tho, tia=tia, tui=s["tui"])
+        with patch.object(b, "mau", mau):
+            r = b.doc_tho(None)
+        b.kich(r)
+        return r["dung"][0], b.mon_tran(r)["pin"]
+
+    def gap(**kw):
+        u, m = gia_mon(**kw)
+        return (u.get("gap_khien") and not u.get("ich") and not u["trung"]
+                and m["gap_khien"] == 1 and m["phi"] == m["chua_ro"] == 0
+                and "gặp khiên 1" in b.dong_mon([m]))
+    thu("khiên bật trước 1 ms → gặp khiên", lambda: gap(dt=-.001))
+    thu("khiên đã bật rồi gia hạn → gặp khiên", lambda: gap(truoc="khien", dt=.1))
+    thu("bất tử từ trước nổ → gặp khiên", lambda: gap(truoc="bat_tu", dt=.1))
+    thu("nhốt sớm 1 ms không tính", lambda: gia_mon(-.001,"nhot")[1]["phi"] == 1)
+    for co, ten in (("nhot", "Nhốt"), ("khien", "Khiên")):
+        thu(ten+" đúng mẫu nổ", lambda: gia_mon(0,co)[0]["cung_mau"] and gia_mon(0,co)[0]["ich"])
+        thu(ten+" +400 nhận, +401 loại", lambda: gia_mon(.4,co)[0]["ich"] and gia_mon(.401,co)[1]["phi"] == 1)
+    thu("hình đủ, thân chồng 315 px² loại, 316 nhận", lambda:
+        gia_mon(x2=75)[1]["phi"] == 1 and gia_mon(y2=26.125)[0]["ich"])
+    thu("tia đến sau cờ", lambda: gia_mon(x2=60, den=1.1)[1]["phi"] == 1)
+    thu("tia đã tắt trước cờ", lambda: gia_mon(.02, x2=60, het=1)[1]["phi"] == 1)
+    thu("cụm khác cũng đủ → chưa rõ, chỉ chồng 165 px² → nhận", lambda:
+        gia_mon(x2=60, khac=True)[1]["chua_ro"] == 1 and gia_mon(x2=35, khac=True)[1]["hieu_qua"] == 1)
+
+    def tieu():
+        s = b.mot_tran(doc_21("021408"), QT)
+        m = s["mon"][1]["dart"]
+        u = next(u for u in s["_vet"]["dung"] if u.get("kich")==66.65)
+        return (m["dung"], m["no"], m["no_do_tieu"]) == (2,1,0) and u["no"] == 67.025 and not u["no_do_tieu"] and "ich" not in u
+    def doi():
+        s = b.mot_tran(doc_21("020846"), QT)
+        m = s["mon"][1]["needle"]
+        return (9.025 not in m["gio"] and m["doi_do"] == 1 and "đổi đồ 1" in b.dong_mon([m])
+                and any(u["gio"] == 9.025 and u["mon"] == "needle" for u in s["_vet"]["doi_do"]))
+    def doc_21(gio):
+        return b.BG / f"20261221_{gio}_pro.jsonl.gz"
+    thu("021408 · #145 có nổ, chưa xác nhận do tiêu", tieu)
+    thu("020846 · Kim giảm khi nhặt Kính, không bấm", doi)
+
+    def doi_co_bam():
+        def mau(f, dau):
+            yield {}, dict(sk="pro_bam", t=.9, gio=.2, mon="pin")
+            for t in (.8, 1., 1.2):
+                ns = [dict(id=str(i), minh=i==0, ma="N01", song=1, guc=0, nhot=0,
+                           khien=0, bat_tu=0, x=20, y=20, x2=20, y2=20) for i in range(5)]
+                tui = dict(pin=2*int(t<1), scanner=int(t>=1))
+                yield dict(gio=t-.7, t=t, nguoi=ns, man=4, xong=t==1.2, luoi="0"*195,
+                           bong=[], tia=[], tui=tui), dict(tui=tui)
+        with patch.object(b, "mau", mau):
+            m = b.mon_tran(b.doc_tho(None))["pin"]
+        return m["dung"] == m["doi_do"] == 1
+    thu("giảm hai Đinh, một lệnh, nhặt một Kính → dùng một, đổi một", doi_co_bam)
+
+    def don(gio, t):
+        r = b.doc_tho(doc_21(gio))
+        b.cuu(r)
+        b.kich(r)
+        return next(u for u in r["dung"] if u.get("kich")==t)
+    thu("120613 · Đinh phủ 480, tâm 193 chỉ 291,2 px²", lambda: don("120613",28.66)["ich"])
+    thu("135051 · bật khiên lúc còn bất tử, không nhận bào", lambda: don("135051",76.46)["gap_khien"])
+    def tranh():
+        r = b.doc_tho(doc_21("132741"))
+        b.cuu(r)
+        b.kich(r)
+        u = next(u for u in r["dung"] if u.get("kich")==32.37)
+        co = [z["gio"] for z in r["ds"] if not z["minh"] and 32.3 <= z["gio"] <= 33.1 and z["tranh"]]
+        return co == [32.632] and u["tranh"] and not u["trung"] and "ich" not in u and not u.get("gap_khien")
+    thu("132741 · Đinh và tâm 185 đều phủ đủ, chỉ một lần tranh", tranh)
+
+    for gio, ds in [("132426", [66.87,14.93,32.64]), ("133057", [32.99,83.16]),
+                    ("133726", [118.42,91.62]), ("134115", [23.34]),
+                    ("134737", [87.93,30.72,52.50]), ("135408", [14.41])]:
+        r = b.doc_tho(doc_21(gio))
+        b.cuu(r)
+        b.kich(r)
+        for t in ds:
+            u = next((u for u in r["dung"] if u.get("kich")==t), {})
+            thu(f"{gio} · {t:.2f} gặp khiên", lambda: u.get("gap_khien") and "ich" not in u and not u["trung"])
+
+
 def main():
     for gio in ("060434","060749","232433","232748","091251","153556","161802","161135"):
         try:
@@ -373,6 +481,7 @@ def main():
         thu(f"lỗi đo tia {exc}",lambda: False)
     gia()
     bien()
+    thu_mon()
     print(f"{so-sai}/{so} ĐẠT · {sai} KHÔNG")
     return int(bool(sai))
 

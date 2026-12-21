@@ -33,4 +33,4 @@ Báo lại (ngắn): diff theo file : hàm; mọi thay đổi NGOÀI đề (kể
 - Trước khi gửi đề: kiểm "số phải đạt" có ĐẠT ĐƯỢC không (ít nhất 1 bản cũ đạt trên dữ liệu có sẵn), không có 2 yêu cầu chọi nhau.
 - Sau khi agent nộp: `git diff --stat -- Bot_auto/cham Bot_auto/nao_pro/dat_lo.py Bot_auto/nao_pro/dem_*.py Bot_auto/nao_pro/mo_tran.py Bot_auto/nao_pro/do/loai_goc.py` phải RỖNG;
   mã băm cuối bảng `bang_diem.py` không đổi.
-- Rồi: `cham/kiem_nhanh.sh` (lọc) → Codex soi diff so với đề (10 phút, trước khi đánh) → `truoc_tran.py` → `danh_lo.py` → `bang_diem.py --lo`.
+- Rồi: `cham/kiem_nhanh.sh` (lọc) → Codex soi diff so với đề (10 phút, trước khi đánh; theo skill `codex-soi`) → `truoc_tran.py` → `danh_lo.py` → `bang_diem.py --lo`.

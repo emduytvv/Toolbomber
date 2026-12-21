@@ -156,7 +156,7 @@ class San:
             if loai == 0:
                 b = mat.get(i)
                 tam = dict(o=i, t=t, gio=g, id=b and b["id"], minh=b and b["minh"],
-                           kieu=self.kieu.get(i), tia={},
+                           kieu=self.kieu.get(i), tia={}, dot_tia=[],
                            vung=phu(s["luoi"], i, (b and b["pw"]) or 14), het=[15]*4)
                 self.tam.append(tam)
         ht = {}
@@ -196,6 +196,8 @@ class San:
                 for a in uv:
                     khoang = [t, t]
                     a["tia"][i] = khoang
+                    # Một ô có thể cháy nhiều đợt hoặc từ nhiều hướng.
+                    a["dot_tia"].append((i, khoang))
                     ht[k].append(khoang)
             for khoang in ht[k]:
                 khoang[1] = t
@@ -215,6 +217,7 @@ class San:
                     if id(b) not in thay and abs(b["t"] - a["t"]) < .05:
                         thay.add(id(b))
                         ds.append(b)
+            a["cum_tam"] = ds  # Giữ cả tâm tức thì không có ID.
             a["cum"] = {b["id"] for b in ds if b["id"] is not None}
             a["lay"] = False
             if a["id"] is not None:
@@ -275,6 +278,8 @@ def doc_tho(f):
     san = San()
     dau = hashlib.sha256()
     ds, sk, dung, guc, khien = [], [], [], [], []
+    bao_ve, dang_che = [], {}
+    nhat = {}
     cu, dang, tui, mang = {}, {}, {}, {}
     loi = set()
     cu_dinh = DinhCu()
@@ -319,6 +324,9 @@ def doc_tho(f):
                 thieu = khoa_tui - {k for k,v in mau_tui.items() if type(v) is int}
                 if thieu or not mau_tui:
                     thieu_tui.append(g)
+                tang = [k for k,v in mau_tui.items() if k in tui and type(v) is int and v > tui[k]]
+                if tang:
+                    nhat[t] = tang
             for k, v in mau_tui.items():
                 if k not in TEN_MON or type(v) is not int:
                     continue
@@ -333,11 +341,20 @@ def doc_tho(f):
         for n in ns:
             i = n["id"]
             p = cu.get(i)
+            if not n["minh"] and n["song"] and not n["guc"] and (n["khien"] or n["bat_tu"]):
+                if i not in dang_che:
+                    dang_che[i] = []
+                    bao_ve.append((i, dang_che[i]))
+                dang_che[i].append((t, n["x2"], n["y2"]))
+            else:
+                dang_che.pop(i, None)
             if not p or p["guc"] or not p["song"]:
                 continue
             chet = n["guc"] or not n["song"]
             x, y = (n["x"], n["y"]) if n["minh"] else (n["x2"], n["y2"])
             vi_tri = dict(t=t, gio=g, ai=i, minh=n["minh"], x=x, y=y, hinh=(n["x"], n["y"]))
+            if not n["minh"]:
+                vi_tri["da_che"] = bool(p["khien"] or p["bat_tu"])
             if n["nhot"] and not p["nhot"]:
                 dang[i] = dict(**vi_tri, loai="nhot", kq="het_tran")
                 ds.append(dang[i])
@@ -355,6 +372,7 @@ def doc_tho(f):
                         khien[-1]["het"] = t
                     khien.append(z)
                 else:
+                    z["gia_han"] = bool(p["khien"])
                     ds.append(z)
         if khien and "het" not in khien[-1]:
             z = khien[-1]
@@ -384,7 +402,9 @@ def doc_tho(f):
     if not tui or not san.nt or san.thieu_nt:
         loi.add("thiếu túi hoặc byte tia")
     san.cum_no()
-    return dict(san=san, sk=sk, mang=list(mang), dung=dung, ds=ds, guc=guc, khien=khien,
+    dung, doi_do = tach_doi_do(dung, nhat, sk)
+    return dict(san=san, sk=sk, mang=list(mang), dung=dung, doi_do=doi_do, bao_ve=bao_ve,
+                ds=ds, guc=guc, khien=khien,
                 gio=gio, tong=tong, bom=100*bom/tong, yen=yen, dai=dai, loi=sorted(loi),
                 dau=dau.hexdigest(), ban=(vao or {}).get("ban"), dau_nao=(vao or {}).get("dau_nao"),
                 dinh_cu=cu_dinh.dem(), thieu_tui=thieu_tui)
@@ -404,6 +424,26 @@ def ghep(ds, con, diem):
             a.add(i)
             b.add(j)
             yield ds[i], con[j]
+
+
+def diem_tui(b, u):
+    dt = u["t"] - b["t"]
+    if b["mon"] == u["mon"] and -.1 <= dt <= 1.5:
+        return abs(dt)
+
+
+def tach_doi_do(tru, nhat, sk):
+    """Tăng món khác trong cùng mẫu túi. Mỗi lệnh chỉ giải thích một đơn vị giảm."""
+    bam = [e for e in sk if e["sk"] == "pro_bam"]
+    co_lenh = {id(u) for _, u in ghep(bam, tru, diem_tui)}
+    dung, doi = [], []
+    for u in tru:
+        # Khiên tự động không có lệnh bấm, kể cả khi tiêu thật.
+        if u["mon"] not in AUTO and u["t"] in nhat and id(u) not in co_lenh:
+            doi.append(dict(u, nhat=nhat[u["t"]]))
+        else:
+            dung.append(u)
+    return dung, doi
 
 
 def cuu(r):
@@ -441,7 +481,7 @@ def cuu(r):
 
 
 def gan_nguon(z, san):
-    """Chủ bóng theo BN. Không dùng lệnh, mục tiêu hay vùng dự báo của não."""
+    """Giữ phép gán chủ bóng BN của thước cũ. Không dùng để công nhận ích của món."""
     z.update(nguon="khong_ro", bong=[], tam=[], tranh=False)
     if "x" not in z:
         return []
@@ -460,8 +500,6 @@ def gan_nguon(z, san):
     z["tam"] = [a["o"] for a in tam]
     z["bong"] = [a["id"] for a in tam if a["id"] is not None]
     z["px"] = round(dien_tich(x, y, set.union(*(v for _, v in ung_vien))), 2)
-    if z["loai"] == "khien" and not z["minh"]:
-        z["px"] = max(z["px"], dien_tich(*z["hinh"], set.union(*(v for _, v in ung_vien))))
     chu = set()
     for a in tam:
         ben = a["minh"]
@@ -474,9 +512,42 @@ def gan_nguon(z, san):
         z["nguon"] = "moi" if any(a["lay"] for a in tam) else "may"
     elif True in chu and False in chu:
         z["nguon"] = "chung"
-    z["tranh"] = any(a is not b and b["o"] not in a["tia"] and a["o"] not in b["tia"]
-                     and not a["cum"] & b["cum"] for a in tam for b in tam)
+    z["tranh_bn"] = any(a is not b and b["o"] not in a["tia"] and a["o"] not in b["tia"]
+                        and not a["cum"] & b["cum"] for a in tam for b in tam)
     return tam
+
+
+def tia_cum(cum, t):
+    return {i for a in cum for i, (dau, het) in a["dot_tia"] if dau <= t <= het}
+
+
+def gap_khien(a, bao_ve):
+    """Máy đã được che từ trước và còn được che ở mẫu nổ.
+
+    Máy có thể rời vùng trước khi tia tới. Chỉ ở nhãn này mới so vị trí
+    trước nổ với các ô thực sự đã cháy trong cụm.
+    """
+    t0, cum = a["t"], a["cum_tam"]
+    vung = {i for b in cum for i in b["tia"]}
+    for ai, mau_che in bao_ve:
+        if not mau_che[0][0] < t0 <= mau_che[-1][0]:
+            continue
+        for t, x, y in mau_che:
+            if t0 - .35 <= t <= t0 + .4 and dien_tich(x, y, vung if t <= t0 else tia_cum(cum, t)) >= 316:
+                yield ai
+                break
+
+
+def tranh_nguon(a, z, san):
+    """So riêng từng cụm còn lại. Không cộng diện tích giữa hai nguồn."""
+    trong = {id(b) for b in a["cum_tam"]}
+    for b in san.tam:
+        if id(b) in trong or b["t"] > z["t"]:
+            continue
+        khac = (c for c in b["cum_tam"] if id(c) not in trong)
+        if dien_tich(z["x"], z["y"], tia_cum(khac, z["t"])) >= 316:
+            return True
+    return False
 
 
 def kich(r):
@@ -490,10 +561,7 @@ def kich(r):
         if MON_DANH[e["kieu"]] == b["mon"] and -.05 <= dt <= 1.5:
             return abs(dt)
     def tui(eb, u):
-        e, b = eb
-        dt = u["t"] - b["t"]
-        if b["mon"] == u["mon"] and -.1 <= dt <= 1.5:
-            return abs(dt)
+        return diem_tui(eb[1], u)
     don = []
     for (e, b), u in ghep(list(ghep(lenh, bam, diem)), dung, tui):
         k = u["mon"]
@@ -509,45 +577,59 @@ def kich(r):
                 if k == "remote":
                     ok = ok and a["minh"] and a["id"] in san.kip
                 elif ok:
-                    ok = a["o"] == e["o"] and a["t"] - san.bong[a["id"]]["t"] < 2.85
+                    ok = a["o"] == e["o"]
             if ok:
                 uv.append(a)
         if len(uv) != 1:
             continue
         a = uv[0]
-        u.update(no=a["gio"], cum=sorted(a["cum"]), ich=False)
-        don.append((u, a, e))
+        u.update(no=a["gio"], cum=sorted(a["cum"]))
+        if k == "dart":
+            u["no_do_tieu"] = a["t"] < san.bong[a["id"]]["t"] + 2.85
+            if not u["no_do_tieu"]:
+                continue
+        u["may_da_che"] = sorted(set(gap_khien(a, r["bao_ve"])))
+        don.append((u, a))
     for z in r["ds"]:
         tt = gan_nguon(z, san)
-        if not tt:
-            continue
-        # Vùng dự báo chỉ dùng để phát hiện tranh chấp với đợt nổ khác.
-        for u, a, e in don:
-            if not -.35 <= z["t"] - a["t"] <= .9:
-                continue
-            khop = [b is a or b["id"] in a["cum"] for b in tt]
-            if z["minh"]:
-                if all(khop):
+        if z["minh"]:
+            # Giữ cửa cũ cho chỉ báo tự dính. Phần ghép cờ máy bên dưới độc lập.
+            for u, a in don:
+                if tt and -.35 <= z["t"] - a["t"] <= .9 and all(
+                        b is a or b["id"] in a["cum"] for b in tt):
                     u["tu_dinh"] = True
+            continue
+        if z.get("gia_han"):
+            continue
+        uv = []
+        for u, a in don:
+            if not a["t"] <= z["t"] <= a["t"] + .4:
                 continue
-            if all(khop) and z["px"] >= 316 and not z["tranh"]:
-                z.setdefault("uv", []).append(u)
-            elif any(khop) or any(cach(o(z["x"], z["y"]), i) <= 1 for i in e.get("vung", [])):
+            px = dien_tich(z["x"], z["y"], tia_cum(a["cum_tam"], z["t"]))
+            if px < 316:
+                continue
+            uv.append((u, a, px))
+        if not uv:
+            continue
+        u, a, px = uv[0]
+        if len(uv) > 1 or tranh_nguon(a, z, san):
+            z["tranh"] = True
+            for u, _, _ in uv:
                 u["tranh"] = True
-                z["tranh"] = True
-        uv = z.pop("uv", [])
-        if len(uv) == 1 and not z["tranh"]:
-            u = uv[0]
+        elif not z["da_che"] and z["ai"] not in u["may_da_che"]:
             u["ich"] = True
             u["trung"].append((z["gio"], z["ai"], z["loai"]))
             z["don"] = (u["mon"], u["kich"])
-        elif uv:
-            z["tranh"] = True
-            for u in uv:
-                u["tranh"] = True
-    for u, _, _ in don:
-        if u.get("tranh") and not u["ich"]:
-            u.pop("ich")
+            z["px_mon"] = round(px, 2)
+            if z["t"] == a["t"]:
+                z["cung_mau"] = u["cung_mau"] = True
+    for u, a in don:
+        if u.get("ich") or u.get("tranh"):
+            continue
+        if u["may_da_che"]:
+            u["gap_khien"] = True
+        else:
+            u["ich"] = False
 
 
 def noi(r, cua=.25):
@@ -592,19 +674,25 @@ def noi(r, cua=.25):
 
 def mon_tran(r):
     mon = {}
+    doi = Counter(u["mon"] for u in r["doi_do"])
     for k in r["mang"]:
         lan = [u for u in r["dung"] if u["mon"] == k]
-        x = dict(dung=len(lan), gio=[u["gio"] for u in lan], hieu_qua=None, phi=None)
+        x = dict(dung=len(lan), gio=[u["gio"] for u in lan], doi_do=doi[k], hieu_qua=None, phi=None)
         if k in (*MON_DANH.values(), *KHIEN_TAY, *KIM, "spring"):
             x["hieu_qua"] = sum(u.get("ich") is True for u in lan)
             x["phi"] = sum(u.get("ich") is False for u in lan)
             x["chua_ro"] = len(lan) - x["hieu_qua"] - x["phi"]
         if k in MON_DANH.values():
+            x["gap_khien"] = sum(bool(u.get("gap_khien")) for u in lan)
+            x["chua_ro"] -= x["gap_khien"]
+            x["cung_mau"] = sum(bool(u.get("cung_mau")) for u in lan)
             x["nhot"] = sum(any(z[2] == "nhot" for z in u.get("trung", [])) for u in lan)
             x["chi_khien"] = x["hieu_qua"] - x["nhot"]
             x["tranh"] = sum(bool(u.get("tranh")) for u in lan)
             x["tu_dinh"] = sum(bool(u.get("tu_dinh")) for u in lan)
             x["no"] = sum("no" in u for u in lan)
+            if k == "dart":
+                x["no_do_tieu"] = sum(u.get("no_do_tieu", False) for u in lan)
         elif k in KHIEN_TAY:
             x["het_trong"] = sum(u.get("het_trong", False) for u in lan)
         elif k in DAU_TRAN:
@@ -641,7 +729,8 @@ def mot_tran(f, qt):
     mon = mon_tran(r)
     phut = r["gio"] / 60
     S = dict(_thieu_tui=r["thieu_tui"], _dau_nao=r["dau_nao"], _sach=sm, _gio=r["gio"], _loi=r["loi"], _dau=r["dau"], _ban=r["ban"],
-             _vet=dict(bong=r["san"].bong, dinh=r["ds"], guc=r["guc"], dung=r["dung"], vong=vt, goc=gm),
+             _vet=dict(bong=r["san"].bong, dinh=r["ds"], guc=r["guc"], dung=r["dung"],
+                       doi_do=r["doi_do"], vong=vt, goc=gm),
              thang=("ti", int(thang), 1), minh_guc=("ti", int(guc), 1),
              may_chet_moi_tran=("dem", len(chet)), giay_ha_may_dau=("ds", [z["gio"] for z in cham[:1]]),
              giay_thang=("ds", [r["gio"]] if thang else []),
@@ -755,17 +844,25 @@ def dong_mon(ds):
     n = sum(x["dung"] for x in ds)
     if not ds:
         return "—"
-    s = f"dùng {n}"
+    s = f"dùng {n}" if "no_do_tieu" not in ds[0] else f"ném {n}"
+    if "no" in ds[0]:
+        s += f" · có nổ {sum(x['no'] for x in ds)}"
+    if "no_do_tieu" in ds[0]:
+        s += f" · nổ do tiêu {sum(x['no_do_tieu'] for x in ds)}"
     if ds[0]["hieu_qua"] is None:
         s += " · ích — · phí — (chưa đo)"
     else:
         h = sum(x["hieu_qua"] for x in ds)
         s += f" · ích {h}" + (f" ({100*h/n:.1f} %)" if n else "")
-    for key, ten in [("phi","phí"), ("chua_ro","chưa rõ"), ("no","nổ"), ("nhot","nhốt"),
+    for key, ten in [("gap_khien","gặp khiên"), ("phi","phí"), ("chua_ro","chưa rõ"),
+                     ("cung_mau","cùng mẫu"), ("nhot","nhốt"),
                      ("chi_khien","chỉ bào"), ("tranh","có tranh chấp"), ("tu_dinh","tự dính"),
                      ("het_trong","hết trong tia")]:
         if ds[0].get(key) is not None:
             s += f" · {ten} {sum(x[key] for x in ds)}"
+    doi = sum(x["doi_do"] for x in ds)
+    if doi:
+        s += f" · đổi đồ {doi}"
     if "dau_tran" in ds[0]:
         s += f" · trước 5 s {sum(x['dau_tran'] for x in ds)}/{len(ds)} · giây {[t for x in ds for t in x['gio']]}"
     return s
@@ -785,7 +882,7 @@ def in_bang(nhom, tung):
             if tung:
                 for x, ds in nhom.items():
                     print("   ", NHAN[x], " · ".join(f"{t} {gop([s[k]])}" for t, s in ds))
-    print("\n[MÓN] Dùng theo túi BN. Nguồn đầu dòng áp dụng cho hiệu quả.")
+    print("\n[MÓN] Dùng theo túi BN, trừ đổi đồ. Nguồn đầu dòng áp dụng cho hiệu quả.")
     def hien(s, k):
         return k in s["mon"][1] and (s["mon_khong_dung"] or s["mon"][1][k]["dung"])
     for k in dict.fromkeys(k for ds in nhom.values() for _, s in ds if tung or s["_tinh"]
