@@ -1,0 +1,19 @@
+Bạn là PHIÊN CODEX SOI hạ tầng HLM36. Việc: soi bản SỬA "canh người" (commit c84343f). CHỈ ĐỌC. ~12 phút, làm gọn. Tiếng Việt có dấu, câu ngắn. Đường dẫn tính từ ~/BomberTool/Bot_auto.
+ĐỌC TRƯỚC: tai_lieu/de_bai/codex_sua_canh_nguoi.txt (đề bài sửa, có lời người dùng); tai_lieu/phan_tich/20261221_sua_canh_nguoi.md (báo cáo của phiên sửa); CHOT.md mục 3 (hai dòng 21/12).
+PHẠM VI: `git diff c84343f~1 c84343f -- nao_pro/dieu_phong.py nao_pro/an_toan.py nao_pro/kiem_ha_tang.py tai_lieu/ban_giao/hlm36.md`. Bối cảnh: người dùng báo lỗi "cứ mỗi lần tôi click vào game bom là nó tự dừng lại";
+  từ nay đưa cửa sổ game lên trước để XEM không được làm tool dừng; chỉ dừng khi game nhận hướng lạ kéo dài (`VongPro._phim_la`).
+CÂU HỎI (mỗi câu số thật + file:dòng)
+1. Sau sửa, còn đường nào khiến tool dừng / đặt cờ nhường chỉ vì cửa sổ game ở trước không (trong trận, dựng phòng, phòng chờ, dọn phòng, `phong_lo.py`, `danh_lo.py`, `choi_lo.py`, `truoc_tran.py`)? Liệt kê.
+2. `_phim_la` có thật sự chạy trong trận của lô không (đường gọi từ `choi_lo.py` → `VongPro`), với bản não xuất theo commit cf33657 (vong_pro.py lấy từ bản xuất)? Người dùng click vào game giữa trận: game xoá phím đang giữ, bot nhấn lại sau bao lâu;
+   có ca nào cú mất phím do đổi tiêu điểm bị tính nhầm là "người dùng bấm" rồi dừng không? Người dùng GÕ phím thật 1–2 lần ngắn (lỡ tay) thì sao: dừng hay đánh tiếp?
+3. Ngoài trận, tool bấm chuột ngầm qua dylib trong lúc cửa sổ game đang ở trước và người dùng cũng có thể click: có chốt nào bắt được khi trạng thái bị người dùng làm lệch (sai phòng, mở bảng lạ) không, hay giờ hở? Mức nặng từng lỗ.
+4. 7 ca mới + 2 ca đổi trong `kiem_ha_tang.py`: có ca nào chỉ kiểm cho có (không sai trên bản cũ) không.
+LUẬT SOI
+- Đề bài im lặng KHÔNG có nghĩa là được phép: xét theo điều người chơi kỳ vọng (xem được mà bot không dừng; khi họ thật sự muốn tự chơi thì bot phải nhường).
+- Mỗi phát hiện: file:dòng | mức NẶNG / VỪA / GỢI Ý | lý do + số thật | cách sửa đề xuất (không tự sửa).
+- Trước KẾT LUẬN, mục "GẠT RA NGOÀI": mọi thứ bạn không soi, mỗi thứ một dòng kèm lý do.
+LUẬT AN TOÀN
+- Không sửa file nào ngoài báo cáo. Không commit git. Không chạy gì đụng game, không gửi phím / chuột, không mở socket /tmp/sacnuoc_*, không chạy danh_lo.py / phong_lo.py / truoc_tran.py / vong_pro.py --choi / choi_lo.py.
+- ĐANG CÓ LÔ TRẬN THẬT (lô 17c, ~11 phút): lệnh nặng qua do_dac/nang.sh sẽ đứng chờ; làm phần đọc code trước. Mỗi lệnh chạy xong là thoát (không giữ phiên python -i). Script tạm ở thư mục con mới dưới /private/tmp, chạy python -I.
+- PY = ~/SacNuocAutoClick/.venv/bin/python. Đừng in nguyên văn log / bản ghi.
+BÁO CÁO: tai_lieu/phan_tich/20261221_canh_nguoi_soi.md (~25 dòng). VIẾT FILE SỚM rồi bổ sung từng câu. Cuối: KẾT LUẬN (A giữ / B giữ nhưng sửa / C lùi bản), dòng cuối <!-- DU -->.

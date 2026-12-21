@@ -1,0 +1,25 @@
+Bạn là PHIÊN CODEX SỬA HẠ TẦNG của não HLM36 (vừa sửa CanhNguoi, commit c84343f). Việc: sửa LỖI dựng phòng: tool chọn đúng bản đồ nhưng bước SOÁT TÊN BẢN ĐỒ bằng ảnh trượt ngưỡng 0,01 nên bỏ phòng. ~15 phút, làm gọn. Tiếng Việt có dấu, câu ngắn. Đường dẫn tính từ ~/BomberTool/Bot_auto.
+
+HIỆN TƯỢNG (21/12 16:31–16:40, 8 lần liền; người dùng thấy: "nó cứ vào phòng chọn 2 map rồi out"; lần cuối chạy tốt 16:18): `PhongDo.dung` (do_dac/phong_do.py 69–86) tạo phòng khoá xong → `phong_dung(a)` sai → `chon()` 2 lần đều trả False → `dung` False → "dựng phòng hỏng", tool tự dọn về sảnh (mã 3).
+BẰNG CHỨNG (người điều phối chụp cửa sổ 800×632 trong lúc tool dựng phòng; ảnh + script ở do_dac/ban_ghi/chan_doan_phong_20261221/):
+  - phong_moi_tao_lang_ngau_nhien.png: phòng mới tạo mặc định là "Làng · ngẫu nhiên" → điểm `TEN_PHONG` 0,33, `TEN_PHONG_L9` 0,48 (đúng là phải chọn lại).
+  - bang_chon_ban_do.png: bảng CHỌN BẢN ĐỒ, tool mở nhóm Thuyền Chiến và chọn mục 5 sao.
+  - sau_chon_leo_hang_9_diem_0.64.png: sau khi XÁC NHẬN, khung BẢN ĐỒ trong phòng hiện tên "Leo hạng 9", 5 sao (đúng map tc15, game đang hiện tên này). Điểm `TEN_PHONG_L9` = 0,64 (ổn định 0,63–0,64 trên 10 ảnh liên tiếp), `TEN_PHONG` 0,14–0,35.
+    Ngưỡng `Dung800.TEN` = 0,65 → trượt 0,01. Con trỏ game lúc đó nằm trên nút CHỌN BẢN ĐỒ (không che vùng tên 372:402, 640:780).
+  - diem_ten_map_hlm.py: script tính điểm (chạy `PY -I <script> <thư mục ảnh> 0 99`, chỉ đọc ảnh).
+  Chưa rõ vì sao trước 16:18 qua được (có thể điểm vốn sát ngưỡng ~0,66; mẫu cắt ở cỡ 1200, cửa sổ HLM36 xưa nay là 800×600). Bộ nhớ game đọc được tên bản đồ của phòng: `an_toan.doc_sanh(pid, phong=True)["phong"]["room"]` có `olabel` ("Thuyền Chiến 15"), `omap` ("Patrit14"), `map` ("warship") (số thật 21/12 14:05, phòng R1011).
+
+VIỆC PHẢI SỬA (chọn cách chắc nhất, nêu lý do)
+1. Soát bản đồ của phòng HLM36 phải CHẮC: ưu tiên đọc BỘ NHỚ (chỉ đọc) `room.olabel` / `room.omap` khi có; ảnh chỉ là đường dự phòng. Áp cho cả lúc dựng (`PhongDo.dung` / `Dung800.chon` / `phong_dung`, hoặc chỗ `phong_khoa` / `dieu_phong` vá vào `ph`) lẫn `dieu_phong.xac_minh` (quanh 664–668 đang soát ảnh).
+   Giữ luật cũ: chưa chắc đúng bản đồ thì KHÔNG vào trận.
+2. Đường ảnh dự phòng cho cửa sổ 800: làm cho không còn sát ngưỡng. Gợi ý: cắt MẪU MỚI tên "Leo hạng 9" đúng cỡ 800 từ ảnh sau_chon_leo_hang_9_diem_0.64.png (lưu cạnh các mẫu 800 hiện có của dự án, tên theo quy ước `..._800.png`),
+   dùng thêm vào `Dung800.ten_dung`; hoặc hạ ngưỡng nếu bạn chứng minh được biên an toàn (đúng 0,64 so với sai 0,48). Nêu điểm trước → sau trên 3 ảnh bằng chứng.
+3. Khi `PhongDo.dung` trả False, phải có MỘT dòng log nói rõ hỏng ở bước nào + điểm khớp (hiện "xem log phòng" nhưng không có dòng nào trong log lô): thêm log ở các nhánh `return False` (qua `hs.log` / log đang dùng).
+4. `nao_pro/kiem_ha_tang.py`: thêm ca cho 1–3 (ca mới sai trên bản đang có), dùng 3 ảnh bằng chứng làm dữ liệu (chép ảnh cần dùng vào chỗ bộ kiểm đọc được, ví dụ nao_pro/mau/ hoặc thư mục dữ kiện của bộ kiểm; do_dac/ban_ghi/ không vào git).
+KHÔNG làm: không đổi cách bấm / chọn bản đồ đang chạy đúng; không đụng file não đang sửa dở của agent khác (nao_pro/mon_danh.py, kiem_pro.py, thong_so_pro.json, lap_don.py, tinh_trung.py, nao_pro.py); không sửa cham/, san_boss/, train/ (train/dieu_khien/dung_phong.py là code cũ đóng băng: chỉ GỌI).
+
+Được sửa ĐÚNG: do_dac/phong_do.py, nao_pro/phong_khoa.py, nao_pro/dieu_phong.py, nao_pro/kiem_ha_tang.py, file mẫu ảnh MỚI (không ghi đè mẫu cũ), tai_lieu/ban_giao/hlm36.md (ghi chú). Lưu ý do_dac/phong_do.py còn được nao/choi.py, do_dac/chay_do.py, do_radar.py, do_bang_v.py gọi: giữ nguyên hành vi cho cửa sổ 1200 và cho nick khác.
+SỐ PHẢI ĐẠT (tự chạy, số thật + lệnh): `do_dac/nang.sh PY nao_pro/kiem_ha_tang.py` đạt hết (đang 91/91) + ca mới; điểm khớp 3 ảnh trước → sau; `PY -m py_compile` file đã sửa.
+LUẬT: không chạy / mở game, không gửi phím / chuột, không mở socket /tmp/sacnuoc_*, không chạy danh_lo.py / phong_lo.py / truoc_tran.py / choi_lo.py (người điều phối sẽ tự thử thật bằng `phong_lo.py dung_roi` sau khi bạn xong); không commit git; không tạo .bak.
+  Lệnh nặng qua do_dac/nang.sh, mỗi lệnh chạy xong là thoát. Script tạm ở thư mục con mới dưới /private/tmp, chạy python -I. Sửa bằng apply_patch. PY = ~/SacNuocAutoClick/.venv/bin/python.
+BÁO CÁO: tai_lieu/phan_tich/20261221_sua_soat_map.md (~20 dòng): sửa gì ở hàm nào; khoá bộ nhớ đã dùng + xử lý khi không đọc được; điểm trước → sau; ca kiểm; điều còn lo. VIẾT SỚM rồi bổ sung. Dòng cuối: <!-- DU -->
