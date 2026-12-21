@@ -1,0 +1,31 @@
+Bạn là PHIÊN CODEX SỬA não HLM36 (KHÁC phiên đã soi). Việc: sửa cách dùng Bóng điều khiển (gói 3B) theo báo cáo soi. ~15 phút. Viết tiếng Việt có dấu, câu ngắn. Đường dẫn tính từ ~/BomberTool/Bot_auto.
+
+ĐỌC TRƯỚC: tai_lieu/phan_tich/20261221_buoc3_goi_b_soi2.md (đọc hết, nhất là mục "Phán quyết Claude chính" ở cuối); CHOT.md hai dòng "CÁCH DÙNG BÓNG ĐIỀU KHIỂN" và "Đinh / kích nổ là bom CỦA MÌNH đặt ra" (lời người dùng, là yêu cầu cao nhất); khối "cum" trong nao_pro/thong_so_pro.json.
+BẢN ĐANG CÓ: commit ec89586 (HEAD, cây não sạch). Bản để so: ec89586.
+
+VIỆC PHẢI SỬA: CHỈ các phát hiện Claude chính đánh ĐÚNG: 7. Ghi lại ngắn từng việc để khỏi hiểu lệch:
+1. BỎ QUÃNG GIỮ: đặt Bóng điều khiển xong, lách ra tư thế nửa ô, thân mình an toàn là kích NGAY ở nhịp đầu tiên cửa an toàn cho. Không chờ P lúc kích. Thông số `cum.giu_kich` = 0 (0 = không giữ, code phải hiểu đúng), vẫn ghi P lúc kích để chấm. Không đổi `mon.kich_sau_dat` 0,12 s (số đo thật: kích sớm hơn bị nuốt).
+2. CỤM CHỈ TÍNH BOM MÌNH: `LapDon.cum_tai` và mọi chỗ của `kip_cum` chỉ đếm quả có chủ là mình (`b[4] is True`); chủ chưa rõ thì không đếm. Bom địch nổ lây vẫn phải tính vào vùng nổ và an toàn của mình như cũ. Thêm khoá `cum.cum_bom_dich` = false; true thì y hệt ec89586 (chứng minh bằng phát lại).
+3. Không còn cụm bom mình thì Bóng điều khiển đi đúng đường cũ của quả lẻ, không đổi điều kiện đặt của đường cũ.
+Phát hiện bị bác (SAI) hoặc GỢI Ý: KHÔNG làm. Thấy lỗi mới ngoài danh sách: ghi vào báo cáo, không tự sửa.
+KHÔNG làm: đổi ngưỡng P, `p_dat`, cửa an toàn, duyệt hai ô, giữ lối rút, Đinh, Phi tiêu; bật `chon_p` / `keo_kich` / `boi` / `tieu_cum` / `mon.kip_lech`.
+
+Được sửa: nao_pro/lap_don.py, nao_pro/mon_danh.py (chỉ chỗ gọi giữ / kích của kíp), nao_pro/kiem_pro.py (chỉ THÊM ca), nao_pro/thong_so_pro.json.   Được đổi thông số: `cum.giu_kich`, thêm `cum.cum_bom_dich`, câu giải thích trong `cum._`. Ngoài danh sách = KHÔNG đụng; buộc phải đụng thì dừng và báo.
+CẤM sửa (thước chấm, Claude chính giữ): Bot_auto/cham/ (cả quy_tac.json, kiem_nhanh.sh), nao_pro/dat_lo.py, nao_pro/dem_*.py, nao_pro/mo_tran.py,
+  nao_pro/do/loai_goc.py, nao_pro/do/gon.py, nao_pro/an_toan.py, truoc_tran.py, danh_lo.py, phong_lo.py, phong_khoa.py, bộ kiểm có sẵn (kiem_pro, kiem_canh,
+  dien_tap*, do/canh.py, do/tre.py) trừ việc THÊM ca bàn tay mới, san_boss/, nao_boss_moi/, nao/, mon/ (trừ khi đề cho), CLAUDE.md, CHOT.md, TIEN_DO.md, NOI_TIEP.md.
+  Ca bàn tay cũ: không sửa, không xoá.
+
+SỐ PHẢI ĐẠT: KHÔNG có ngưỡng tuyệt đối; so với ec89586 trên cùng thước.
+  Tự kiểm được: bàn tay `do_dac/nang.sh PY nao_pro/kiem_pro.py --ban-tay` đạt hết + ca mới của bạn (ca mới phải SAI trên bản đang có); ca: cửa cho phép thì kích ngay dù P lúc kích = 0; chỉ có bom địch gần thì luật cụm không mở; 1 bom mình + 1 bom địch chỉ đếm 1; chủ chưa rõ không đếm; `nao_pro/vong_pro.py --xem` 182502 và 183131 không văng.
+  Phát lại lô 18 (182502 182816 183131) + 17d: số lần luật cụm mở trước / sau, giây đặt → kích trung vị và lâu nhất trước / sau.
+  Không tự chấm: bàn cảnh / diễn tập / trễ (cham/kiem_nhanh.sh, Claude chính chạy), trận thật, Codex soi lại.
+  Không đạt thì KHÔNG tự chỉnh thông số cho đẹp: báo số thật.
+
+Kiểm dài: KHÔNG tự chạy kiem_nhanh / 160 lượt. Không ngồi chờ bằng sleep / vòng lặp.
+Lệnh nặng qua do_dac/nang.sh, mỗi lệnh chạy xong là thoát. Script tạm ở thư mục con mới dưới /private/tmp, chạy python -I, có `if __name__ == "__main__":`, không trùng tên module dự án.
+Không chạy / mở game, không gửi phím / chuột, không commit git, không tạo .bak, không in mật khẩu.
+PY = ~/SacNuocAutoClick/.venv/bin/python.
+
+BÁO CÁO: tai_lieu/phan_tich/20261221_buoc3_goi_b_sua2.md. VIẾT SỚM rồi bổ sung. Gồm: diff theo file : hàm; từng việc làm thế nào; mọi thay đổi NGOÀI đề (kể cả thông số);
+  số tự kiểm (số thật + lệnh); điều còn lo; việc còn dở. Dòng cuối cùng: <!-- DU -->
