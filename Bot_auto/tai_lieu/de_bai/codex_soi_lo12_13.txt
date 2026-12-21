@@ -1,0 +1,29 @@
+Bạn là PHIÊN CODEX SOI não + lô (đã soi lô 6–11 và bản gói B). Việc lần này: SOI LÔ 12 + LÔ 13 và bản GÓI C của bước 2 (~20–25 phút). Viết tiếng Việt có dấu, câu ngắn. Đường dẫn tính từ ~/BomberTool/Bot_auto.
+
+HAI LÔ (21/12, phòng khoá, 4 máy Cực khó, 12/12 trận mạng sạch): cùng một cặp bản, lô 13 đảo bên đánh trước.
+  Bản CŨ e4ed044 (= gói B: thước nửa ô, gỡ kẹt sat_ranh, thả lệch nhưng chốt nhip_dai 12 ms làm nó gần như không chạy). Bản MỚI 4759c22 (= gói C: Phi tiêu lối đứng lệch thử sau lối rẽ, giữ mặt chắc 50 ms
+  sau ném, Bóng điều khiển kích sau đặt ≥ 120 ms + kích lệch, ghi nhánh bác; tách chốt nhip_dai thành 30 ms khoảng mẫu / 12 ms thời gian tính nên thả lệch nay chạy).
+  `git diff e4ed044 4759c22 -- nao_pro/`. Đề bài gói C: tai_lieu/thiet_ke/de_bai_buoc2_goi_c.md. Code bản mới: đọc ở do_dac/ban_ghi/ban_lo/4759c22792/ hoặc `git show 4759c22:<đường dẫn>`.
+  Danh sách trận: do_dac/ban_ghi/lo_lo12.json, lo_lo13.json. Chấm: `~/SacNuocAutoClick/.venv/bin/python cham/bang_diem.py --lo <file> --tung-tran` (qua do_dac/nang.sh).
+  Bảng điểm cả hai lô: CHƯA KẾT LUẬN. Số cũ → mới (lô 12 | lô 13): dính 0 → 0 | 0 → 0; hết đường tự khai 1 → 1 | 2 → 1; thắng 1/3 → 0/3 | 0/3 → 0/3; máy chết 7 → 6 | 9 → 9;
+  **giây mình hạ máy đầu 68,4 → 123,5 | 65,6 → 116,5**; **nhốt do bom mình / phút 2,57 → 2,00 | 2,89 → 2,33**; bào khiên do bom mình / phút 0,47 → 0,89 | 1,33 → 0,78;
+  chạm chết / lần nhắm 6/13 → 6/21 | 9/17 → 9/19; gốc múa đã nối 15,0 → 23,0 % | 18,7 → 15,7 %; quả cuối ≤ 0,35 s 48,9 → 33,3 % | 45,2 → 50,0 %; quả cuối phủ mới 53,2 → 68,5 % | 57,1 → 56,2 %;
+  Bóng điều khiển ích 4/9 → 3/9 | 3/9 → 3/9; Đinh ích 9/9 → 7/9 | 7/9 → 9/9; Phi tiêu dùng 7 ích 5 → dùng 3 ích 2 | dùng 1 ích 1 → dùng 4 ích 2.
+  Sự kiện ở 6 trận bản mới (người điều phối đếm): thả lệch hoàn tất 2 + 3 = 5, cả 5 đúng ô, nổ cùng gốc, không dính (bỏ: doi_viec 4, dat_thuong 3, khong_muc_tieu 1);
+  Phi tiêu 3 + 4 = 7 cú, đều lối `re`, `pro_nem_kq` trúng 7/7, phím hướng kế tiếp sau 53–86 ms; lối ném lệch 0 lần (bác: tia_ben 14, khoi 4, may_tha 2, bom_sap_no 2);
+  Bóng điều khiển 18 lần kích, bấm lại 0, đặt → kích 121–551 ms; kích lệch hoàn tất 2 (111105 giây 148,7 và 111734 giây 118,1; cả hai `nham` rỗng, p = 0,0), không dính.
+
+CÂU HỎI (mỗi câu vài dòng, có số, có giây trong trận)
+1. Gói C có làm TẤN CÔNG kém đi không? Hai lô cùng chiều: nhốt do bom mình / phút giảm ~20 %, giây hạ máy đầu muộn hơn ~50 s. Dao động của chính bản e4ed044 qua lô 11 / 12 / 13 là 3,22 / 2,57 / 2,89.
+   Tìm nguyên nhân cụ thể nếu có: (a) `kich_sau_dat` 0,12 s làm Bóng điều khiển nổ muộn, máy kịp chạy (so đặt → nổ và tỉ lệ nhốt của ĐK hai bản); (b) `giu_mat_chac` giữ 50 ms sau ném làm lỡ việc kế;
+   (c) thả lệch nay chạy: các lần vào tư thế rồi bỏ (`dat_thuong`, `doi_viec`) có làm mất quả / mất nhịp đòn không; (d) kích lệch với `nham` rỗng có phải tiêu phí Bóng điều khiển không;
+   (e) thứ khác trong diff. Nếu không tìm được nguyên nhân thì nói rõ là không tách được khỏi dao động.
+2. Giữ mạng: 6 trận bản mới có pha suýt dính nào liên quan tư thế lệch (thả lệch, kích lệch, giữ mặt 50 ms) không. Hai lần `pro_dung_lech` chồng 114 và 188 px²: an toàn thật hay may.
+3. Soi nhanh code gói C (mon_danh.py, cua_pro.py `duyet_dung` / `giu_nem`, nao_pro.py `_giu_mat_chac`, `_nhip_mon_lech`): có đường nào làm mình đứng trong vùng nổ mà không còn lối, hoặc bấm kích khi chưa an toàn không.
+   Agent tự khai: `giu_mat_chac` ép giữ 50 ms cả khi `duyet_di` bác (miễn không có bóng mới và đường giữ không chạm tia); đã sửa 2 ca bàn tay cũ; lối rẽ thử trước lối lệch.
+4. Thả lệch: 5 lần hoàn tất có đời quả cuối bao nhiêu so với quả thường; nó có làm quả cuối SÁT hơn thật không. Vì sao vẫn ít (điều kiện nào chặn nhiều nhất).
+5. KẾT LUẬN một dòng, chọn một: (A) GIỮ 4759c22 làm nền; (B) GIỮ 4759c22 nhưng TẮT công tắc nào đó (nêu tên khoá trong thong_so_pro.json); (C) quay về e4ed044.
+   Kèm tối đa 3 việc nên sửa, xếp theo mức quan trọng, và nói rõ cần thêm lô hay không.
+
+LUẬT: CHỈ ĐỌC. Không sửa .py / .json, không commit. Không chạy tool đụng game, không gửi phím / chuột, không mở socket /tmp/sacnuoc_*, không đụng san_boss/ và các nick cày vàng. Lệnh nặng qua do_dac/nang.sh (được chạy tối đa 3 cái cùng lúc; hiện không có trận nào). Script tạm để thư mục con mới dưới /private/tmp, chạy python -I. Đừng in nguyên văn log / bản ghi.
+CHỈ GHI ĐÚNG 1 FILE: tai_lieu/phan_tich/20261221_pro_lo12_13.md (tối đa ~50 dòng). Viết file SỚM (sau câu 1) rồi bổ sung. Dòng cuối file: <!-- DU -->
