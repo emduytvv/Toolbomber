@@ -1,0 +1,21 @@
+Bạn là PHIÊN CODEX SOI não + lô (đã soi lô 6–10 và bản gói B). Việc lần này: SOI NGẮN LÔ 11 (~15–20 phút). Viết tiếng Việt có dấu, câu ngắn. Đường dẫn tính từ ~/BomberTool/Bot_auto.
+
+LÔ 11 (21/12 09:34–09:54, phòng khoá, 3 máy Cực khó, 6/6 trận mạng sạch, bản mới đánh trước): danh sách do_dac/ban_ghi/lo_lo11.json.
+  Bản CŨ 9d87ee7 (= não 07af325): trận 093751, 094410, 095038. Bản MỚI e4ed044 (= gói B sau sửa 1: thước nửa ô, gỡ kẹt sat_ranh chỉ khi kẹt thật, thả lệch quả nối, pro_o_ngo): trận 093436, 094055, 094724.
+  Chấm: `~/SacNuocAutoClick/.venv/bin/python cham/bang_diem.py --lo do_dac/ban_ghi/lo_lo11.json --tung-tran` (qua do_dac/nang.sh). Bảng điểm: KẾT LUẬN GIỮ (dính +0; nhốt do bom mình / phút 2,15 → 3,22, hơn 2/3 cặp).
+  Số chính cũ → mới: thắng 1/3 → 0/3; máy chết 6 → 7; giây hạ máy đầu 98,4 → 77,4; nhốt do bom mình 19 → 29 lần; bào khiên do bom mình 9 → 5; chạm chết / lần nhắm 5/21 → 7/19;
+  gốc múa đã nối 22,6 % → 22,1 %; **quả cuối ≤ 0,35 s 25/51 → 18/47**; quả cuối phủ mới 58,8 % → 70,2 %; quả nối vào gốc máy 13 → 7; dính 0 → 0; hết đường tự khai 1 → 0;
+  Đinh ích 5/9 → 8/9; Bóng điều khiển 3/9 → 3/9; **Phi tiêu dùng 4 (ích 1) → dùng 0**; khiên tay 4 → 6 (1 phí).
+  Sự kiện gói B ở 3 trận mới: `pro_tha_lech_vao` 12, `pro_tha_lech_bo` 11 (lý do: nhip_dai 9, mat_dieu_kien 1, doi_viec 1), hoàn tất 1 (094055 giây 175,9: đúng ô 43, nổ cùng gốc, không dính);
+  `pro_go_ranh` 1; `pro_o_ngo` 32. Người điều phối đã biết: chốt `nhip_dai` so dt_mau với 12 ms trong khi nhịp thật trung bình ~12,3 ms nên bắn gần như liên tục; đang cho tách ngưỡng (0,030 s cho dt_mau).
+
+CÂU HỎI (mỗi câu vài dòng, có số, có giây trong trận)
+1. Vì sao "quả cuối ≤ 0,35 s" giảm (49,0 % → 38,3 %)? Có phải do 11 lần vào tư thế lệch rồi bỏ (về cửa thường sớm hơn / muộn hơn / mất quả), hay do thứ khác, hay chỉ là dao động 3 trận. So đời quả cuối ở các vòng có `pro_tha_lech_vao` với các vòng không có.
+2. 32 sự kiện `pro_o_ngo` (thước báo không chắc / ô khác mà cửa vẫn cho đặt): bom thật rơi đúng ô muốn mấy lần, sai mấy lần; ca sai có gây nguy hiểm không (vd 094055 giây 87,4: muốn ô 115, thước đoán 116).
+3. Giữ mạng ở 3 trận mới: có pha SUÝT dính nào liên quan tư thế lệch / gỡ ranh / giữ chỗ sau Space không (chồng 250–316 px², bật khiên tay, khiên tay phí 1 lần là lúc nào và vì sao).
+4. Phi tiêu bản mới dùng 0: cửa ném bác hết, không có quả đáng ném, hay thay đổi của gói B làm mất cơ hội? Đếm số quả đáng ném và số lần `pro_nem_khong` ở 3 trận mới so với 3 trận cũ.
+5. Bản mới không thắng trận nào trong 180 s dù nhốt nhiều hơn (29 so với 19) và hạ 7 máy: thiếu gì ở cuối trận (nhốt mà không kịp chạm, máy tự thoát, hay hết giờ)? Chỉ nêu số, không đề nghị đổi cách đánh (đó là bước 3–5).
+6. Kết luận một dòng: gói B (e4ed044) ĐƯỢC GIỮ làm nền / CHƯA; nêu tối đa 3 việc nên sửa hoặc đo thêm, xếp theo mức quan trọng.
+
+LUẬT: CHỈ ĐỌC. Không sửa .py / .json, không commit. Không chạy tool đụng game, không gửi phím / chuột, không mở socket /tmp/sacnuoc_*, không đụng san_boss/ và các nick cày vàng. Đang có một agent khác sửa code trong nao_pro/ cho gói C: bạn đọc CODE của bản mới ở do_dac/ban_ghi/ban_lo/e4ed044b5b/ (bản xuất của lô) hoặc `git show e4ed044:<đường dẫn>`, KHÔNG đọc cây làm việc. Lệnh nặng qua do_dac/nang.sh (được chạy tối đa 2 cái cùng lúc). Script tạm để thư mục con mới dưới /private/tmp, chạy python -I. Đừng in nguyên văn log / bản ghi.
+CHỈ GHI ĐÚNG 1 FILE: tai_lieu/phan_tich/20261221_pro_lo11.md (tối đa ~45 dòng). Viết file SỚM (sau câu 1–2) rồi bổ sung. Dòng cuối file: <!-- DU -->
