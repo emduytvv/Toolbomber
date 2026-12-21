@@ -11,6 +11,8 @@ CẤM sửa (thước chấm, Claude chính giữ): Bot_auto/cham/ (cả quy_tac
   nao_pro/do/loai_goc.py, nao_pro/do/gon.py, nao_pro/an_toan.py, truoc_tran.py, danh_lo.py, phong_lo.py, phong_khoa.py, bộ kiểm có sẵn (kiem_pro, kiem_canh,
   dien_tap*, do/canh.py, do/tre.py), san_boss/, nao_boss_moi/, nao/, mon/ (trừ khi đề cho), CLAUDE.md, CHOT.md, TIEN_DO.md.
 
+SỐ NỀN (Claude chính điền TRƯỚC khi giao; chưa có thì chưa giao): bảng chung + từng món của <các trận sạch của bản gốc>.
+ĐO TỪNG DÒNG của bước: <dòng người dùng chốt> | <con số đo nó> | <số nền> | <script / sự kiện lấy số>. Code mới phải ghi đủ sự kiện để đo được dòng của nó.
 Số phải đạt: KHÔNG có ngưỡng tuyệt đối. Bản mới so với bản <cũ> trên CÙNG thước, đánh xen kẽ cùng buổi (cham/bang_diem.py chấm, Claude chính đọc).
   Agent TỰ KIỂM được: bàn tay (kiem_pro --ban-tay) đạt hết; ca nhỏ của chính lỗi đang sửa; phát lại vong_pro.py --xem không văng.
   Agent KHÔNG tự chấm: bàn cảnh / diễn tập / trễ (cham/kiem_nhanh.sh, Claude chính chạy), trận thật (danh_lo + bang_diem), Codex soi.
