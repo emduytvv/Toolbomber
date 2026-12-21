@@ -57,6 +57,7 @@ class CuaPro(Cua):
         if not z or z[0] != o or max(abs(m.x-z[2]), abs(m.y-z[3])) > self.nl["ket_px"]:
             self.ket = None if q.bac == "hoan_nhip_sau" else (o, self.now, m.x, m.y)
     def xoa_mon(self):
+        self._san_kip = {}
         self.dinh = set(); self.xa = frozenset(); self.het_khien = 0.0; self.dang_no = {}; self.kich_space = False; self.dinh_ke = (); self.lan = {}; self.vet_bong = {}; self.gio_bam = {}; self.ghi_tre = []
         self.da_xet_id = set(); self.thu_ke = ()
 
@@ -69,6 +70,7 @@ class CuaPro(Cua):
 
     lay_mon = None
     def moi_nhip(self, ban, tam, now):
+        self._san_kip.clear()
         self.ban, self.tam, self.now = ban, tam, now
         if self.lay_mon: self.lay_mon(now)
         self.lan = self._lan_bong() if ban.luoi else {}
@@ -316,11 +318,19 @@ class CuaPro(Cua):
         if kq.sach and not all(self.song_neu_may_tha(san, x, y, z, t) for z in may): return -1.0      # may = [kịch bản máy thả bom]
         return max((min(kq.du(j), 9.0) for j in kq.sach), default=-1.0)
 
+    def _san_mot_kha_nang(self, no_som=None, them=()):
+        """Chỉ nhớ sân trong nhịp hiện tại. Mỗi lần hỏi vẫn thử lại lối từ vị trí và hướng thật."""
+        lich = {**self.dang_no, **(no_som or {})}
+        khoa = (self.now, self.xa, frozenset(lich.items()), tuple(self.cho), them,
+                self.lech_o, self.het_khien, self.tre_dung)
+        if khoa not in self._san_kip:
+            self._san_kip[khoa] = self._san(*self._lich(them, no_som))
+        self.san_thu = self._san_kip[khoa]
+        return self.san_thu
+
     def _san_thu_kich(self, x, y, h, no_som):
-        """Thử kích, đặt thường và lối chung khi chưa biết kết quả Space.
-        Tính lây riêng rồi mới gộp tia. Không cho kíp kích lây quả giả của nhánh kia."""
-        bt, kich = self._lich((), no_som)
-        yield self._san(bt, kich)
+        """Kích hoặc đặt thường. Mỗi khả năng tính nổ lây và tìm lối riêng."""
+        yield self._san_mot_kha_nang(no_som)
         # 4/10 lần sinh bom ở ô kề. Xét cả chân (x, y+4) và quãng trôi tới khi chốt ô.
         diem = self._diem_bom(x, y, h, None)
         o, chac = nua_o.bom_roi_diem(diem, self.nl)
@@ -334,12 +344,7 @@ class CuaPro(Cua):
         for j in sorted(cac_o):
             # Luôn thử ô chân, kể cả khi còn lệnh chờ tại đó. Bỏ ô phụ bị bịt.
             if j != o and (self.san.luoi[j] != "0" or j in self.san.bong): continue
-            bt, dat = self._lich([(j, self.now, self.tt.minh["suc"])])
-            yield self._san(bt, dat)
-            # 013149: kích thì chỉ trú được ở 46, đặt thì phải chạy qua 61 ngay.
-            # Không được dựa vào hai đường trái nhau khi chưa biết Space ra gì.
-            for p, ks in kich.o.items(): dat.o[p].extend(ks)
-            yield self._san(bt, dat)
+            yield self._san_mot_kha_nang(them=((j, self.now, self.tt.minh["suc"]),))
 
     def duyet_no(self, x, y, h, no_som, du=None, giu=0.0, *, kich=False):
         """các quả trong no_som nổ SỚM trong khoảng đã cho thì mình còn đường sống (tính cả trôi theo hướng đang giữ) không.
@@ -367,6 +372,8 @@ class CuaPro(Cua):
 
     def san_no(self, no_som):
         """sân thử khi các quả no_som = {id: (sớm, muộn)} bị kích nổ sớm (cùng cách dựng với duyet_no, cả nổ lây) -> (sân, giờ hết quãng phải xét = nổ muộn nhất + tia sống + dung_them)"""
+        if no_som and self.xa.issuperset(no_som):
+            return self._san_mot_kha_nang(no_som), self._het_tia(no_som)
         return self._san(*self._lich((), no_som)), self._het_tia(no_som)
 
     def _het_tia(self, no_som):
