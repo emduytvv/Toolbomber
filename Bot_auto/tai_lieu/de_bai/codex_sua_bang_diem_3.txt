@@ -1,0 +1,33 @@
+Bạn là PHIÊN CODEX SỬA HẠ TẦNG của não HLM36 (bạn đã sửa hạ tầng đánh lô và công cụ đo). Việc lần này: SỬA THƯỚC CHẤM cham/bang_diem.py theo phát hiện của phiên soi. ~25 phút. Viết tiếng Việt có dấu, câu ngắn. Đường dẫn tính từ ~/BomberTool/Bot_auto.
+
+ĐỌC TRƯỚC: cham/README.md; tai_lieu/phan_tich/20261221_buoc3_goi_a_soi_sua1.md mục 3 (12 cú bị tính dư, bảng từng cú, đề xuất sửa); tai_lieu/phan_tich/20261221_pro_lo15_16.md mục 2; tai_lieu/phan_tich/20261221_pro_lo10.md mục 4 việc 2.
+HIỆN TRẠNG: `gan_nguon` (cham/bang_diem.py quanh 443–464) cho biến cố "khiên" ghép với tâm nổ SỚM tới 350 ms (`som = .35`); vòng ghép đòn (quanh 518–551) nhận `-.35 <= z["t"] - a["t"]`. Hậu quả: khiên của máy bật TRƯỚC khi
+  tâm nổ (lúc bật, thân chồng 0 px² lên tia sống của đòn) vẫn được tính là đòn món "có ích" (bào khiên). Phiên soi đếm ở 6 trận mới lô 15 + 16: 12 cú bị tính dư (9 Bóng điều khiển, 3 Phi tiêu);
+  bỏ các cú đó thì lô 14 / 15 / 16 giảm 7 / 13 / 7 cú ích, tổng 78 → 51.
+
+VIỆC PHẢI SỬA
+1. Món "có ích" do bào khiên / nhốt chỉ được nhận khi: cờ mới (khiên bật, bị nhốt) xuất hiện TỪ mẫu thấy nổ tới +400 ms (không nhận cờ có trước mẫu nổ; cờ đổi đúng ngay mẫu nổ thì nhận và đánh dấu `cung_mau`),
+   thân máy (x2, y2) chồng ≥ 316 px² lên TIA SỐNG của đúng cụm nổ của đòn lúc đó; tranh nguồn (bom / cụm khác cũng phủ đủ cùng lúc) thì ghi "chưa rõ" như hiện nay (không tính ích).
+   Khiên / bất tử đã có TRƯỚC nổ: đếm riêng là "gặp khiên" (cột mới trong bảng, không tính ích, không tính hụt).
+   Lưu ý: chưa ai chứng minh máy chủ tính trúng đúng lúc mẫu thấy nổ. Trước khi chốt cửa sổ, đo trên bản ghi lô 11–16: phân bố (giờ cờ khiên bật − giờ mẫu thấy tâm nổ) của các lần khiên bật có thân chồng đủ trên tia sống;
+   nếu có một cụm rõ rệt ở phía ÂM vài chục ms (cờ tới trước tia một nhịp mẫu) thì cho phép sớm đúng bằng mức đó (ví dụ 1 nhịp mẫu ~35 ms) và nêu số; không thì giữ 0.
+2. Tách "có nổ" khỏi "xác nhận do tiêu" cho Phi tiêu (bang_diem.py quanh 508–516 đang loại cú có tuổi quả ≥ 2,85 s): bảng ghi cả hai số (ném / có nổ / nổ do tiêu). Dòng 327–330 đang tính mọi lần giảm túi là "dùng":
+   giảm túi trùng lúc nhặt món khác và không có lệnh bấm món thì đánh dấu "đổi đồ", không tính là dùng.
+3. Thêm ca vào cham/kiem_bang_diem.py cho từng ý trên (ca mới phải SAI trên bản hiện tại); các ca cũ giữ nguyên ý (ca cũ nào đổi kết quả vì luật mới thì liệt kê rõ từng ca + lý do, không lặng lẽ sửa).
+4. Quy tắc kết luận GIỮ / BỎ / CHƯA KẾT LUẬN (cham/quy_tac.json): KHÔNG đổi. Các dòng không liên quan (dính, hết đường, nhốt do bom mình / phút, gốc nối, quả cuối, máy chết, thắng) phải ra Y NGUYÊN số cũ.
+KHÔNG làm: không sửa code não (nao_pro/ ngoài phần hạ tầng bạn giữ), không sửa nhãn `pro_mon_kq` của não, không đổi `cham/kiem_nhanh.sh`.
+
+SỐ PHẢI ĐẠT (bạn tự chạy, báo số thật + lệnh)
+ a. `PY cham/kiem_bang_diem.py`: ca cũ đạt (hoặc liệt kê ca đổi vì luật mới) + ca mới.
+ b. CHẤM LẠI lô 11, 12, 13, 14, 15 (`PY cham/bang_diem.py --lo do_dac/ban_ghi/lo_loN.json`) trước → sau: bảng các dòng món (Đinh / Phi tiêu / Bóng điều khiển: dùng, có nổ, ích, gặp khiên, chưa rõ) của bản cũ và bản mới trong từng lô;
+    xác nhận các dòng không liên quan không đổi; kết luận GIỮ / BỎ / CHƯA KẾT LUẬN của từng lô có đổi không. Lô 16 (5 trận sạch, lo_lo16.json bị bảng điểm từ chối vì mã 7): nói rõ cách chấm tay và ra số tương ứng.
+ c. 12 cú trong bảng mục 3 của báo cáo soi: sau sửa cả 12 phải ra "gặp khiên", không còn "ích".
+ d. Mã băm cuối bảng điểm: cũ → mới.
+
+LUẬT
+- Được sửa ĐÚNG: cham/bang_diem.py, cham/kiem_bang_diem.py, cham/README.md (ghi luật mới + ngày). KHÔNG sửa: cham/quy_tac.json, cham/kiem_nhanh.sh, nao_pro/ (đang có agent khác sửa mon_danh.py, tinh_trung.py, nao_pro.py: tuyệt đối không đụng), nao/, mon/, do_dac/ (trừ file tạm của bạn), san_boss/, CLAUDE.md, CHOT.md, TIEN_DO.md, NOI_TIEP.md. Không commit git. Không tạo .bak.
+- KHÔNG chạy gì đụng game, không gửi phím / chuột, không mở socket /tmp/sacnuoc_*, không chạy danh_lo.py / phong_lo.py / truoc_tran.py.
+- Lệnh nặng qua do_dac/nang.sh, mỗi lệnh chạy xong là THOÁT (không giữ phiên python tương tác trong nang.sh). nang.sh đứng chờ quá 2 phút = đang có lô trận thật (lô 17 có thể bắt đầu bất cứ lúc nào): làm việc đọc / viết trước rồi quay lại.
+- Script tạm ở thư mục con mới dưới /private/tmp, chạy python -I. Sửa bằng apply_patch. Đừng in nguyên văn log / bản ghi.
+- PY = ~/SacNuocAutoClick/.venv/bin/python.
+- BÁO CÁO: tai_lieu/phan_tich/20261221_sua_bang_diem_3.md (tối đa ~35 dòng): sửa gì ở hàm nào; phân bố giờ cờ khiên so với mẫu nổ + cửa sổ đã chọn; bảng số a–d; ca cũ đổi kết quả; điều còn lo. VIẾT FILE SỚM rồi bổ sung. Dòng cuối: <!-- DU -->
