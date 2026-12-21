@@ -38,7 +38,23 @@ class CuaPro(Cua):
 
     san_thu = None; kq_thu = None
     lech_o = None; ranh_thuoc = False                       # lech_o = (ô P, phía ±1, giờ được rời chỗ | None): não đang THẢ LỆCH quả nối ở ô P -> sân có thêm lối góc dưới (nua_o.SanLech); ranh_thuoc: lần duyet_dat vừa rồi qua được nhờ thước nửa ô
-    def xoa(self): super().xoa(); self.xoa_mon(); self.lech_o = None
+    ket = None
+    def xoa(self): super().xoa(); self.xoa_mon(); self.lech_o = self.ket = None
+
+    def ket_ranh(self, x, y):
+        z = self.ket
+        return (z is not None and z[0] == o_cua(x, y) and self.now - z[1] >= self.nl["ket_giay"]
+                and max(abs(x - z[2]), abs(y - z[3])) <= self.nl["ket_px"])
+
+    def nho_ranh(self, m, q):
+        """Đếm chuỗi quyết định bị bác, kể cả nhịp dùng lại lý do trong bac_dat."""
+        if m is None or q.space or not (q.bac.endswith("sat_ranh") or q.bac == "hoan_nhip_sau"):
+            self.ket = None
+            return
+        # Bóng luôn đặt tại ô thân, kể cả đang định tới đích khác.
+        z = self.ket; o = o_cua(m.x, m.y)
+        if not z or z[0] != o or max(abs(m.x-z[2]), abs(m.y-z[3])) > self.nl["ket_px"]:
+            self.ket = None if q.bac == "hoan_nhip_sau" else (o, self.now, m.x, m.y)
     def xoa_mon(self): self.dinh = set(); self.xa = frozenset(); self.het_khien = 0.0; self.dang_no = {}; self.kich_space = False; self.dinh_ke = (); self.lan = {}; self.vet_bong = {}; self.gio_bam = {}; self.ghi_tre = []
 
     def dat_mon(self, now, dinh, xa, dinh_ke=()):
@@ -63,27 +79,34 @@ class CuaPro(Cua):
         finally: self.ts["cho_hien_bong"] = cu
 
     tre_dung = 0.0; tre_bo = False
-    def duyet_dat(self, x, y, h, suat):
-        """+ LUẬT SÁT RANH theo thước nửa ô (bước 2 gói B; nao/cua.py dùng chung nên ghi đè ở đây): luật hộp cũ (cách tâm <= 20 - bien_space) cho thì y như cũ; luật hộp BÁC vì sat_ranh mà thước (a) nói CHẮC bom rơi
-        đúng ô đang đứng (nua_o.bom_roi, tính cả quãng trôi / trượt làn trong lúc game chốt ô) thì vẫn duyệt tiếp phần đường sống như thường. 054445: đứng lệch lên 13,8 px, bị bác đặt suốt 140 s"""
+    def duyet_dat(self, x, y, h, suat, lech=False):
+        """Giữ hộp cũ, trừ khi kẹt thật hoặc duyệt riêng tư thế lệch đã đứng chắc."""
         self.ranh_thuoc = False
         if self.tre_bo: return False, "mang_tre_het_duong", None
         r = super().duyet_dat(x, y, h, suat)
-        if r[1] != "sat_ranh" or not self.bom_chac(x, y, h): return r
+        if r[1] != "sat_ranh" or not (lech or self.ket_ranh(x, y)) or not self.bom_chac(x, y, h): return r
         ts = self.ts; cu = ts["bien_space"]; ts["bien_space"] = -1e9         # chỉ bỏ phép so hộp; "sau du_doan giây vẫn trong ô" của bản chung giữ nguyên
         try: r = super().duyet_dat(x, y, h, suat)
         finally: ts["bien_space"] = cu
-        self.ranh_thuoc = r[0]; self.ranh_dung = self.ranh_dung or r[0]; return r
-
-    ranh_dung = False                                       # trong nhịp này đã có lần duyệt đặt qua được nhờ thước (não xoá đầu mỗi nhịp, đọc lúc ghi quả thả)
+        self.ranh_thuoc = r[0]
+        return r
 
     giu = None                                              # phím hướng ĐANG giữ từ nhịp trước (não gán đầu mỗi nhịp): thân còn đi theo nó vài ms sau khi đổi phím
     def bom_chac(self, x, y, h, con=None):
+        o, chac = self.do_bom(x, y, h, con)
+        return chac and o == o_cua(x, y)
+
+    def do_bom(self, x, y, h, con=None):
         """thước (a): Space (đã / sắp bấm) mà từ nhịp này giữ hướng h thì bom CHẮC rơi vào ô đang đứng không. Thân đi theo phím đang giữ thêm tre_mau + tre_phim giây rồi mới theo h, tới hết quãng game chốt ô
         (con = giây còn lại của quãng đó tính từ mẫu này; None = vừa bấm ở nhịp này). Quãng đi có tính vật cản + trượt làn (diem_toi)"""
         c = self.nl; con = c["tre_mau"] + c["quyet"][1] if con is None else con; ta = min(con, c["tre_mau"] + c["tre_phim"]); g = self.giu
         x1, y1 = self.diem_toi(x, y, g, ta) if g is not None else (x, y); x2, y2 = self.diem_toi(x1, y1, h, con - ta) if con > ta and h is not None else (x1, y1)
-        o, chac = nua_o.bom_roi_diem([(x, y), (x1, y1), (x2, y2)], c); return chac and o == o_cua(x, y)
+        diem = [(x, y), (x1, y1), (x2, y2)]
+        o, chac = nua_o.bom_roi_diem(diem, c)
+        if not chac:
+            px, py = self.diem_toi(x, y, g, min(ta, c["quyet_tb"])) if g is not None else (x, y)
+            o = nua_o.bom_roi_diem([(px, py)], c)[0]
+        return o, chac
 
     def _doi_chieu(self, ban, now):
         """LỆNH BOM CHƯA HIỆN (review lô 6, P0; bản chung quên sau cho_hien_bong = 0,25 s dù mạng đang trễ):
@@ -175,7 +198,11 @@ class CuaPro(Cua):
         self.tt.duoc_giam = gap
         try: san = self.san_thu = super()._san(bt, lich, gap)
         finally: self.tt.duoc_giam = False
-        if self.lech_o is not None: san.__class__ = nua_o.SanLech; san.lech = self.lech_o; san.nl = self.nl      # đang thả lệch quả nối: thêm lối góc dưới (chỉ thêm đích, không đổi gì của sân)
+        if self.lech_o is not None:
+            o, s, _ = self.lech_o
+            goc = nua_o.o_goc(o, s)
+            if goc and all(san.di[i] and i not in san.bong for i in goc) and not san.khoang[goc[2]]:
+                san.__class__ = nua_o.SanLech; san.lech = self.lech_o; san.nl = self.nl
         tre = self.tre_dung
         if tre > 0:                                                          # MẠNG TRỄ: máy chủ chấm trúng ở chỗ nó còn thấy mình (chỗ mình đứng `tre` giây trước) -> phải ra khỏi tia sớm hơn chừng ấy: mọi đợt nguy bắt đầu sớm lên (đầu kết thúc giữ nguyên = phía an toàn)
             for i, ks in enumerate(san.khoang):
@@ -214,10 +241,10 @@ class CuaPro(Cua):
         if h is None or di_dung.truot(self.san, x, y, h, self.now) is None: return super().diem_toi(x, y, h, dt)
         return di_dung.diem_truot(self.san, x, y, h, self.tt.toc(self.now) * ((self.ts["tam_xet"] if dt is None else dt) + 0.035), self.now)
 
-    def duyet_don(self, x, y, h, suat):
+    def duyet_don(self, x, y, h, suat, lech=False):
         """như duyet_dat, cho phép thả lúc thân đã gần ra khỏi ô (nửa ô) và dư ít hơn -> (được, lý do, dư giây lớn nhất)"""
         ts = self.ts; cu = ts["bien_space"], ts["du_dat"]; ts["bien_space"], ts["du_dat"] = self.tsp["bien_space"], self.tsp["du_don"]
-        try: ok, vi, kq = self.duyet_dat(x, y, h, suat)
+        try: ok, vi, kq = self.duyet_dat(x, y, h, suat, lech) if lech else self.duyet_dat(x, y, h, suat)
         finally: ts["bien_space"], ts["du_dat"] = cu
         self.kq_thu = kq
         if not ok: return False, vi, 0.0

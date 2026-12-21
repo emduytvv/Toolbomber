@@ -159,6 +159,63 @@ def kiem_nua_o():
         a = lay("bat"); c = lay("toc6", toc=6); d = lay("doi_toc", doi_toc=(0.8, 9))
         return len(a["lech"]) == 1 and not c["lech"] and not d["lech"] and not c["dinh"] and not d["dinh"], c["noi"], d["noi"], c["lech"], d["lech"], c["dinh"], d["dinh"]
     xem("tốc thấp (tốc 6) / tốc vừa đổi 0,5 s trước lúc bấm (10 -> 9, kiểu Sâm hết): không thả lệch, không dính", toc_thap)
+
+    def trong(lech):
+        with im():
+            return ban_tay(["..............."] * 6 + [".......M......."] + ["..............."] * 6,
+                           suc=5, so_bong=9, toc=10, lech=lech)
+
+    def co_huong():
+        n, b, _, q, _, sk = trong((13.6, -5))
+        n.cua.ket = (97, n.now-0.6, b.minh.x, b.minh.y)
+        q = q._replace(viec="mua", dich=97, bac="sat_ranh", huong=0, space=False)
+        ra = n._go_ranh(b, q)
+        return ra == q and not any(k == "pro_go_ranh" for k, _ in sk), ra
+    xem("đang múa có hướng phải thì không nhích hay nhả dù đứng sát ranh", co_huong)
+
+    def hop_cu():
+        n, b, _, q, _, _ = trong((13.6, -5))
+        x, y = b.minh.x, b.minh.y
+        c = n.cua; c.giu = None
+        a = c.duyet_dat(x, y, None, 2)[:2]
+        c.ket = (97, n.now-0.49, x, y)
+        b1 = c.duyet_dat(x, y, None, 2)[:2]
+        c.ket = (97, n.now-0.51, x, y)
+        b2 = c.duyet_dat(x+1.1, y, None, 2)[:2]
+        d = c.duyet_dat(x, y, None, 2)[:2]
+        return a == b1 == b2 == (False, "sat_ranh") and d[0], a, b1, b2, d
+    xem("quả thường dùng hộp cũ, chỉ nới sau 0,5 s kẹt trong 1 px", hop_cu)
+
+    def han_thuong():
+        from types import SimpleNamespace
+        n, b, _, _, _, sk = trong((10, 12))
+        t = n.now; no = t+0.34
+        n.kh = dict(o=97, no=no, tha=t-0.099, p=1., k=0, day=(97,), v=None, x=1., moi=0)
+        n.lech = dict(t_bam=None, s=1, o=97, no=no, thay=t, D=113)
+        n.td.no_luc = lambda *a: (no, [(1, 0, 0, 0, True)], {}, 0)
+        n._doan_dich = lambda s: SimpleNamespace(loi_ich=lambda *a: 1., phu=lambda *a: 1.)
+        n.cua.duyet_don = lambda *a, **kw: (True, "", 0.06)
+        n._lech_goc = lambda: True
+        n._duyet_sau = lambda *a: ""
+        r = n._dat_vong(b.minh.x, b.minh.y, 1, 97, 2, 0)
+        return r and r[1] and not any(k == "pro_tha_lech" for k, _ in sk), r
+    xem("tới hạn cửa thường, thân còn chạy thì đặt thường ngay nhịp này", han_thuong)
+
+    def nhip_dai():
+        from unittest.mock import patch
+        cu = NaoPro._lech_cho
+        def cham(n, i):
+            n.dt_mau = 0.013
+            return cu(n, i)
+        with patch.object(NaoPro, "_lech_cho", cham): a = chay()
+        return not a["lech"] and a["noi"] == lay("tat", tat=True)["noi"], a["noi"], a["lech"]
+    xem("nhịp 13 ms không vào góc, không thả lệch, giữ quả thường", nhip_dai)
+
+    def goc_cheo():
+        import nua_o
+        z = nua_o.tia_trung(319, 276, [82, 96, 97, 98, 112], 334)
+        return z[0] and z[1] == 359, z
+    xem("sai số góc chữ thập (+19,+16) ở tốc 334 phải tính cả (-4,-4)", goc_cheo)
     return ok
 
 

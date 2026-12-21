@@ -17,6 +17,7 @@ from kieu import COT, HANG, O_PX
 from nguy import dien_tich_chong
 
 MAC_DINH = {
+    "ket_giay": 0.5, "ket_px": 1.0, "nhip_max": 0.012,
     "tha_lech": True,                 # công tắc việc 3 (quả nối thả lệch); thước + gỡ kẹt sát ranh luôn bật
     "quyet": [0.0, 0.03],             # s sau lúc gửi phím: game chốt ô bom trong khoảng này (xem số đo ở đầu file; 0,03 s = 10 px ở tốc 10, bộ số 86 bản ghi đề nghị chừa >= 6 px)
     "quyet_tb": 0.012,                # s: mốc để ĐOÁN ô khi không chắc
@@ -83,7 +84,8 @@ def tia_trung(x, y, cac_o, v=0.0, c=MAC_DINH):
     """đứng ở (x, y), tốc đang chạy v px/s (đứng yên = 0), tia ở cac_o -> (dính theo thước, px² xấu nhất, [ô có tia chồng lên thân]).
     Dính theo thước = ở chính điểm đó >= dt_an_toan, HOẶC xê dịch trong sai số của tốc (A6) mà >= dt_dinh"""
     cac_o = [o if isinstance(o, tuple) else (o % COT, o // COT) for o in set(cac_o)]; e = sai_so(v, c) if v > 0 else c["sai_so"][0]
-    tai = chong(x, y, cac_o); xau = max(chong(x + a, y + b, cac_o) for a, b in ((0, 0), (e, 0), (-e, 0), (0, e), (0, -e)))
+    tai = chong(x, y, cac_o)
+    xau = max(chong(x + a, y + b, cac_o) for a in (-e, 0, e) for b in (-e, 0, e))
     return tai >= c["dt_an_toan"] or xau >= c["dt_dinh"], xau, [o for o in cac_o if dien_tich_chong(x, y, o) > 0]
 
 
@@ -116,11 +118,12 @@ def loi_goc(san, x, y, P, s, t_di, cam=(), c=MAC_DINH):
     cx, cy = tam_px(P); ex, ey = (x - cx) * s, y - cy
     if not (c["vao_y"][0] <= ey <= c["vao_y"][1] and 0.0 <= ex < 20.0): return None
     now = san.now; v = san.v; t0 = (now + giu_yen(ex, v, c) if t_di is None else max(now, t_di)) + c["tre_phim"]
-    dx, dy = tam_px(D); gx = dx - s * san.ts["lech_re"]
+    dx, dy = tam_px(D); gx = dx
     ok, t, _ = san.doan([(x, y), (gx, y), (gx, dy)], t0)
     if not ok: return None
     o_tia = [q for q in (P - s, P, S, P + COT - s, U) if 0 <= q < COT * HANG and abs(q % COT - P % COT) <= 1 and san.khoang[q]]      # ô quanh thân sẽ có tia (D đã chắc sạch)
     if not o_tia: return D, t, 9.0
+    if dinh(gx, y, o_tia, v, c): return None
     het = min((a for q in o_tia for a, b in san.khoang[q] if b > now), default=None)
     if het is None: return D, t, 9.0
     q = abs(gx - x); n = int(q // 2) + 1; cuoi = 0                         # mẫu cuối cùng trên đoạn ngang mà thước còn báo dính
