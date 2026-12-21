@@ -205,6 +205,27 @@ Công thức dựng xong ở trận thứ 5; 3 trận sau là kiểm độc lậ
 - Đi / ép phím vào quả bóng kề: bóng **lăn thẳng tới khi gặp vật cản / mép bàn** (dài nhất 11 ô), ~0,055 s / ô (0,024–0,09), giờ nổ KHÔNG đổi. Ô của bóng trong bộ nhớ đổi theo từng ô nó lăn qua.
 - Trận đó bot không biết mình đá được: ép vào bom để đứng yên là đá nó đi; 6 / 7 lần hết đường của trận nằm sau mốc này.
 
+## L. Nửa ô: đứng lệch, bom rơi ô nào, quả nối trễ (21/12/2026, game 3.0.1, HLM36)
+Hai nguồn: (1) 13 trận đo trực tiếp bằng `do_dac/do_dinh_luot.py` (11 lượt xong, đọc bằng `do_dac/doc_do_luot.py do_dac/ban_ghi/20261221_*_luot.jsonl.gz`);
+(2) Codex rút từ 86 bản ghi sẵn có (66 trận pro + 20 trận đo, 1,09 triệu mẫu): báo cáo `tai_lieu/phan_tich/20261221_so_nua_o_tu_ban_ghi.md`, bảng thô `do_dac/ban_ghi/so_nua_o_tu_ban_ghi.json`.
+- **Bom rơi ô nào (chắc cao):** ô chứa điểm **(x, y + 4) của vị trí HÌNH** ở mẫu cuối trước khi bấm Space: đúng 11.536 / 11.563. So với tâm ô: ranh ngang ±20 px, ranh dọc −24 (lên) và +16 (xuống).
+  Đứng yên: lệch dọc từ −13,4 tới +15,8 px bom giữ hàng (664 lần); từ +16,2 tới +19,8 px bom xuống hàng dưới (18 lần); |lệch ngang| 15–19,5 px vẫn cùng cột (24 lần).
+  Đang chạy ngang: lệch về phía trước 12–<15 px đổi cột 0/71; 15–<16 px 2/5; 16–<18 px 1/6 → khi lướt chừa ≥ 6 px tới mép phía trước, không bấm ở nhịp vừa đảo chiều (6 quả rơi ô phía sau đều sát lúc đổi hướng).
+  Trễ Space → bom hiện: nhỏ nhất 35,6, p50 69,5, p90 89,9 ms.
+- **Luật một phần ba (chắc cao với vị trí hình của mình, x2 / y2 với máy):** ngưỡng 316 px² giữ: dưới 316 mình dính 1 / 3.058 đợt (ca đó máy chủ đạt 480 ngay sau), từ 316 dính 22 / 23.
+  **Phải CỘNG diện tích trên mọi ô có tia** (thân phủ hai ô, mỗi ô < 316 nhưng tổng 480 vẫn dính: 2 ca). Tia đơn: an toàn khi lệch xuống > 6,1 px (tia ngang ở hàng mình) hoặc lệch ngang > 14,9 px
+  (tia dọc ở cột mình); nên chừa ~4 px: nhắm xuống 10–13 px hoặc ngang 19–20 px. Đo trực tiếp: lệch xuống 6,8 / 6,9 / 8,6 / 11,7 px 0/4 dính (chồng 294 / 291 / 237 / 138 px²);
+  lệch ngang 16,5 / 20,9 px 0/2 dính (chồng 292 / 227). Không áp dụng khi đang bị game kéo trượt làn (ca dính 063435 giây 35,0: ép phím vào tường lúc lệch dọc, bị kéo xuống, chồng 272 → 358).
+- **Cửa sổ "đặt được mà không dính" của HÀNG:** đứng lệch xuống 7–15 px: bom vẫn vào hàng đó, tia ngang của hàng đó không trúng. Của CỘT: lệch ngang 15–19 px (hẹp hơn).
+  Bom của chính mình còn nhánh vuông góc: muốn nổ ngay mà không dính thì đứng ở góc ô (lệch cả hai chiều), như Đinh lướt.
+- **Quả nối trễ (chắc vừa):** tuổi quả B (từ lúc HIỆN) lúc quả A nổ: < 150 ms nối 5/24; 150–<175: 3/7; 175–<200: 12/12; 200–<250: 41/41; ≥ 250: gần hết. Tính từ lúc BẤM: < 200 ms 0/16;
+  200–<250: 2/7; 250–<300: 28/28; ≥ 300: 4.633 / 4.636. Quả chưa hiện lúc A nổ: 0/3. → nhắm quả hiện trước ≥ 200 ms, tức bấm trước ≥ 290 ms.
+- **Bóng điều khiển (148 lần, chắc vừa):** đặt → hiện p50 72, p90 89 ms; Space kích → nổ p50 150, p90 182 ms (lần Space cuối), nhanh nhất không có bom khác kéo theo 105 ms.
+  Bấm kích sớm hơn 120 ms sau khi đặt thì 13/38 lần phải bấm lại; từ 120 ms trở lên 0/110.
+- **Phi tiêu (102 lần, chắc vừa):** trúng 92, hụt 9, chưa rõ 1; trễ bấm → nổ p50 240, p90 354 ms. **Rẽ dưới 10 ms sau khi bấm: trúng 12/21; rẽ sau 10–50 ms: 42/42; từ 50 ms: 38/39** → giữ hướng ≥ 50 ms sau ném.
+  Lệch so với làn lúc ném: < 4 px trúng 58/60; 4–<8 px 28/33; 8–<10 px 6/9; chưa có mẫu ≥ 10 px. Cách bom 3 ô: trúng 32/34.
+- **Máy để đo / tập:** máy Rất dễ và Thường tự nhốt mình rồi chết, 8/9 trận hết ở giây 30–70; máy Cực khó sống đủ 180 s nhưng bom tầm dài quét khắp sân (xem `../../BOTS.md`).
+
 ## Cách đo
 Bộ ghi đọc bộ nhớ liên tục, chỉ ghi phần đổi, kèm giờ mọi phím đã gửi. Động tác đo chạy ngẫu nhiên, né trước. Phân tích sau trên bản ghi:
 `phan_tich.py ban_ghi/*.jsonl.gz --muc di,re,day,dat,bong,tam,trung,nguong,soi`.
