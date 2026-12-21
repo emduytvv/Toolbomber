@@ -1,0 +1,18 @@
+Bạn là PHIÊN CODEX SOI não + lô (đã soi lô 6–10, bước 0, và vừa rút số nửa ô từ 86 bản ghi). Việc lần này: SOI NGẮN (~15–20 phút) bản GÓI B của bước 2 trước khi đánh lô 11. Viết tiếng Việt có dấu, câu ngắn. Đường dẫn tính từ ~/BomberTool/Bot_auto.
+
+BẢN CẦN SOI: commit __MOI__ so với __GOC__ (não gốc = bản 07af325 đã chốt ở lô 10):
+`git diff __GOC__ __MOI__ -- nao_pro/nua_o.py nao_pro/cua_pro.py nao_pro/nao_pro.py nao_pro/vong_noi.py nao_pro/kiem_pro.py nao_pro/thong_so_pro.json`
+Đề bài agent nhận: tai_lieu/thiet_ke/de_bai_buoc2_goi_b.md. Bộ số agent dùng: báo cáo của chính bạn tai_lieu/phan_tich/20261221_so_nua_o_tu_ban_ghi.md. Lời người dùng về nửa ô: CHOT.md mục 4 (ba dòng đầu).
+Agent báo: 4 việc đều làm (thước nửa ô `nua_o.py`; gỡ kẹt `sat_ranh` bằng ghi đè `CuaPro.duyet_dat` + `_go_ranh`; thả lệch quả nối kiểu 1 từ góc dưới, công tắc `nua_o.tha_lech` đang BẬT; sự kiện `pro_tha_lech`, `pro_tha_lech_kq`, `pro_go_ranh`). Tự kiểm: bàn tay 99/99 (8 ca mới sai 8/8 trên bản gốc); thước báo CHẮC 1.432 lần đúng 1.432; phát lại trận 054445: bản gốc đứng im, bản sửa Space sau 0,16 s; `--xem` 6 trận lô 10 không văng. Agent tự khai: (1) nới luật sát ranh cho MỌI quả (25–57 lần `pro_go_ranh:dat` mỗi trận khi phát lại); (2) thêm "giữ chỗ sau Space sát ranh" tối đa ~0,03 s; (3) game chốt ô bom theo vị trí thân 0–0,03 s SAU lúc gửi phím (đo riêng của agent, 1.513 lần); (4) chỉ làm kiểu 1 của A4; (5) chưa làm A6 "nhịp dài hơn 12 ms thì không vào tư thế hẹp".
+Kết quả lọc phòng giả của người điều phối: __KIEM_NHANH__
+
+CÂU HỎI (mỗi câu ĐẠT / CHƯA / LO, kèm dòng code)
+1. Giữ mạng: nới `sat_ranh` + giữ chỗ 0,03 s sau Space có đường nào làm mình đứng trong vùng nổ lâu hơn bản gốc, hoặc bom rơi nhầm ô mà cửa vẫn duyệt theo ô cũ không. Thước (b) có CỘNG diện tích trên mọi ô có tia như số liệu đòi không; có dùng vị trí HÌNH cho mình không; có loại tư thế đang bị game kéo trượt không.
+2. Thả lệch: mọi cửa cũ (duyet_no, rút chắc, khoá, khiên, máy thả bom chặn lối) có còn duyệt đòn thả lệch không; `hien_truoc` 0,21 / `hien_min` 0,20 s cộng trễ hiện p90 90 ms có khớp số "bấm trước ≥ 290 ms" không, hay có ca bấm muộn hơn; thiếu ô đáp / tốc thấp / tốc vừa đổi có thật sự rơi về cửa cũ không.
+3. Công thức "game chốt ô trong 0–0,03 s sau gửi phím" của agent: đối chiếu nhanh với bảng thô của bạn (do_dac/ban_ghi/so_nua_o_tu_ban_ghi.json) xem có mâu thuẫn không.
+4. Tác dụng phụ lên cách đánh: nới sát ranh làm bom farm / múa rơi sớm hơn và nhiều hơn; có nguy cơ tăng "hết đường", "huỷ vòng", hay làm lệch nhịp nối không. Phát lại 1–2 trận lô 10 nếu cần.
+5. Sự kiện ghi (`pro_tha_lech*`, `pro_go_ranh`) có đủ để chấm lô 11 không; thiếu trường nào.
+6. Kết luận một dòng: ĐƯỢC ĐÁNH lô 11 với thả lệch BẬT / ĐƯỢC ĐÁNH nhưng TẮT thả lệch (chỉ thước + gỡ kẹt) / CHƯA (tối đa 3 việc phải sửa trước, ghi dòng code). Nêu 3 con số nên nhìn nhất ở lô 11.
+
+LUẬT: CHỈ ĐỌC. Không sửa .py / .json, không commit. Không chạy tool đụng game, không gửi phím / chuột, không mở socket /tmp/sacnuoc_*, không đụng san_boss/ và các nick cày vàng. Được chạy `kiem_pro.py --ban-tay`, `--nua-o`, `vong_pro.py --xem`, bàn cảnh và thử giả của riêng bạn. Lệnh nặng chạy từng cái một qua do_dac/nang.sh (đứng chờ quá 2 phút = đang có trận thật: bỏ lệnh đó, ghi vào báo cáo). Script tạm để thư mục con mới dưới /private/tmp, chạy python -I. Đừng in nguyên văn log / bản ghi ra màn hình.
+CHỈ GHI ĐÚNG 1 FILE: tai_lieu/phan_tich/20261221_buoc2_goi_b_soi.md (tối đa ~45 dòng). Viết file SỚM (ngay sau câu 1–2) rồi bổ sung. Dòng cuối file: <!-- DU -->

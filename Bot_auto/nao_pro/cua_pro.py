@@ -11,6 +11,7 @@ from cua import Cua, BanThem, TamThem, bong_gia
 from duong import San, MAI, BEN, VEC, o_phu, phu_nho, gop, o_cua, tam_px
 from kieu import Khoang, COT
 from tam import TamBong
+import nua_o
 
 di_dung, _dn = nap_mon("di_dung", "don_no")
 NGAY = 2.99                                                 # bóng giả định "đặt từ ngần này giây trước" = sắp nổ ngay
@@ -33,10 +34,11 @@ class BanPro(BanThem):
 
 
 class CuaPro(Cua):
-    def __init__(self, so, ts, tsp, tt): super().__init__(so, ts, tt); self.tsp = tsp; self.xoa_mon()
+    def __init__(self, so, ts, tsp, tt): super().__init__(so, ts, tt); self.tsp = tsp; self.nl = nua_o.thong_so(tsp); self.xoa_mon()
 
     san_thu = None; kq_thu = None
-    def xoa(self): super().xoa(); self.xoa_mon()
+    lech_o = None; ranh_thuoc = False                       # lech_o = (ô P, phía ±1, giờ được rời chỗ | None): não đang THẢ LỆCH quả nối ở ô P -> sân có thêm lối góc dưới (nua_o.SanLech); ranh_thuoc: lần duyet_dat vừa rồi qua được nhờ thước nửa ô
+    def xoa(self): super().xoa(); self.xoa_mon(); self.lech_o = None
     def xoa_mon(self): self.dinh = set(); self.xa = frozenset(); self.het_khien = 0.0; self.dang_no = {}; self.kich_space = False; self.dinh_ke = (); self.lan = {}; self.vet_bong = {}; self.gio_bam = {}; self.ghi_tre = []
 
     def dat_mon(self, now, dinh, xa, dinh_ke=()):
@@ -62,8 +64,26 @@ class CuaPro(Cua):
 
     tre_dung = 0.0; tre_bo = False
     def duyet_dat(self, x, y, h, suat):
+        """+ LUẬT SÁT RANH theo thước nửa ô (bước 2 gói B; nao/cua.py dùng chung nên ghi đè ở đây): luật hộp cũ (cách tâm <= 20 - bien_space) cho thì y như cũ; luật hộp BÁC vì sat_ranh mà thước (a) nói CHẮC bom rơi
+        đúng ô đang đứng (nua_o.bom_roi, tính cả quãng trôi / trượt làn trong lúc game chốt ô) thì vẫn duyệt tiếp phần đường sống như thường. 054445: đứng lệch lên 13,8 px, bị bác đặt suốt 140 s"""
+        self.ranh_thuoc = False
         if self.tre_bo: return False, "mang_tre_het_duong", None
-        return super().duyet_dat(x, y, h, suat)
+        r = super().duyet_dat(x, y, h, suat)
+        if r[1] != "sat_ranh" or not self.bom_chac(x, y, h): return r
+        ts = self.ts; cu = ts["bien_space"]; ts["bien_space"] = -1e9         # chỉ bỏ phép so hộp; "sau du_doan giây vẫn trong ô" của bản chung giữ nguyên
+        try: r = super().duyet_dat(x, y, h, suat)
+        finally: ts["bien_space"] = cu
+        self.ranh_thuoc = r[0]; self.ranh_dung = self.ranh_dung or r[0]; return r
+
+    ranh_dung = False                                       # trong nhịp này đã có lần duyệt đặt qua được nhờ thước (não xoá đầu mỗi nhịp, đọc lúc ghi quả thả)
+
+    giu = None                                              # phím hướng ĐANG giữ từ nhịp trước (não gán đầu mỗi nhịp): thân còn đi theo nó vài ms sau khi đổi phím
+    def bom_chac(self, x, y, h, con=None):
+        """thước (a): Space (đã / sắp bấm) mà từ nhịp này giữ hướng h thì bom CHẮC rơi vào ô đang đứng không. Thân đi theo phím đang giữ thêm tre_mau + tre_phim giây rồi mới theo h, tới hết quãng game chốt ô
+        (con = giây còn lại của quãng đó tính từ mẫu này; None = vừa bấm ở nhịp này). Quãng đi có tính vật cản + trượt làn (diem_toi)"""
+        c = self.nl; con = c["tre_mau"] + c["quyet"][1] if con is None else con; ta = min(con, c["tre_mau"] + c["tre_phim"]); g = self.giu
+        x1, y1 = self.diem_toi(x, y, g, ta) if g is not None else (x, y); x2, y2 = self.diem_toi(x1, y1, h, con - ta) if con > ta and h is not None else (x1, y1)
+        o, chac = nua_o.bom_roi_diem([(x, y), (x1, y1), (x2, y2)], c); return chac and o == o_cua(x, y)
 
     def _doi_chieu(self, ban, now):
         """LỆNH BOM CHƯA HIỆN (review lô 6, P0; bản chung quên sau cho_hien_bong = 0,25 s dù mạng đang trễ):
@@ -155,6 +175,7 @@ class CuaPro(Cua):
         self.tt.duoc_giam = gap
         try: san = self.san_thu = super()._san(bt, lich, gap)
         finally: self.tt.duoc_giam = False
+        if self.lech_o is not None: san.__class__ = nua_o.SanLech; san.lech = self.lech_o; san.nl = self.nl      # đang thả lệch quả nối: thêm lối góc dưới (chỉ thêm đích, không đổi gì của sân)
         tre = self.tre_dung
         if tre > 0:                                                          # MẠNG TRỄ: máy chủ chấm trúng ở chỗ nó còn thấy mình (chỗ mình đứng `tre` giây trước) -> phải ra khỏi tia sớm hơn chừng ấy: mọi đợt nguy bắt đầu sớm lên (đầu kết thúc giữ nguyên = phía an toàn)
             for i, ks in enumerate(san.khoang):
