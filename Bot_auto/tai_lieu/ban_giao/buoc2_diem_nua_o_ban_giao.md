@@ -36,7 +36,7 @@ Bản gốc: HEAD c36686a / fe67776 (não e403f2a). Agent: Claude Opus. CHƯA co
 
 ## 3. Công tắc
 - `nua_o.diem_nua_o` (mặc định true): false = y hệt HEAD (`_huong_nc`). Cần `duong_nang_cao` = true (dùng chung số `dnc`).
-- `nua_o.dno` (đè `duong_nc.DNO`): `co_vong` (false), `tru` (false), `thong_tha`, `nhin`, `dung_viec`, `dy_san`, `dy_san_giu`, `tru_dy`, `tru_dx`.
+- `nua_o.dno` (đè `duong_nc.DNO`): `co_vong` (vòng 1 false; VÒNG 2 true), `tru` (false), `luon` (vòng 2, true), `luon_viec`, `tra_luon`, `ve_noi`, `thong_tha`, `nhin`, `dung_viec`, `dy_san`, `dy_san_giu`, `tru_dy`, `tru_dx`.
 - Sự kiện: `pro_duong_vao / roi / khong` như cũ; MỚI `pro_tru` (o, viec, toi = giây tới chỗ trú, cu = giây tới ô sạch sớm nhất cách cũ, px), tối đa 1 / 0,5 s.
 
 ## 4. Số tự kiểm (số thật, chạy qua `do_dac/nang.sh`; script tạm ở `/private/tmp/claude-501/s/457364351353/scratchpad/agent_td/`)
@@ -80,3 +80,40 @@ Bản gốc: HEAD c36686a / fe67776 (não e403f2a). Agent: Claude Opus. CHƯA co
 - `pro_duong_khong` di_vong / het_lan ghi nhiều hơn (phát lại 192205: 3.328 sự kiện so với 2.771).
 - Script tạm viết 1 file bằng heredoc (`chay_dno.py`, chỉ là trình chạy ca thử trong thư mục tạm, không phải code dự án).
 - Chưa tự chạy `cham/kiem_nhanh.sh` (Claude chính chạy), chưa lô thật.
+
+## Vòng 2 (22/12 ~06:40–07:30; người dùng: 25–37 % là quá ít, muốn "gần như cả trận")
+### Đã đổi
+- `dno.luon` (MỚI, mặc định true): ngoài pha farm, đứng chỗ sạch thì không giới hạn px đi thêm (`tra_luon` 40), được bấm căn giữa quãng, đứng chờ ở điểm nửa ô với mọi việc.
+  Chỉ áp cho việc trong `dno.luon_viec` (mặc định ["cho", "nhat"]); việc khác (múa, nối, đòn, farm...) vẫn 2 px = chỉ chọn phía không làm đường dài thêm. Lý do ở bảng dưới.
+- `dno.co_vong` BẬT (mặc định true) + `dno.ve_noi` 0,4 s: đi tới ô nối bằng điểm nửa ô; còn < 0,4 s tới giờ bấm quả kế (`kh["tha"]`) hoặc đang ở ô nối thì về cách đi cũ
+  (hướng (b) của đề). Pha farm, chỗ không sạch: như vòng 1. Đích, đường theo ô, cửa: không đổi. `nao_pro.py:_huong_diem`, `duong_nc.DNO`, `thong_so_pro.json nua_o.dno`.
+### Kiểm giả thuyết "lệch giờ làm vòng kém" (trận giả, 4 lượt mỗi cấu hình; vòng xong = pro_vong xong)
+| Cấu hình | Trên đường (4 lượt) | Bom | Vòng xong | Dính / hết đường |
+|---|---|---|---|---|
+| cũ (HEAD tắt diem_nua_o) | 31, 24, 28, 25 % | 124 | 10 | 0 / 0 |
+| vòng 1 (luon tắt, co_vong tắt) | 27, 29, 28, 24 % | 133 | 16 | 0 / 0 |
+| luon mọi việc, co_vong tắt | 31, 33, 43, 35 % | 108 | 3 | 0 / 0 |
+| luon mọi việc, co_vong bật, ve_noi 0,4 | 53, 41, 60, 46 % | 108 | 5 | 0 / 0 |
+| luon mọi việc, co_vong bật, ve_noi 0 | 53, 46, 62, 47 % | 106 | 6 | 0 / 0 |
+| **luon chỉ cho + nhặt, co_vong bật, ve_noi 0,4 (MẶC ĐỊNH)** | **47, 41, 47, 40 %** | **113** | **12** | 0 / 0 |
+| luon chỉ cho + nhặt, co_vong tắt | 31, 28, 29, 23 % | 119 | 10 | 0 / 0 |
+- Giả thuyết KHÔNG đúng: ve_noi 0,4 và 0 cho cùng số; co_vong bật / tắt không làm vòng kém (12 so với 10). Thứ làm bom và vòng tụt là cho MỌI việc (múa, nối...) tốn px để
+  vào điểm nửa ô (108 bom, 3–6 vòng xong). Giới hạn ở cho + nhặt giữ vòng xong 12 (bản tắt co_vong 10), bom 113 (bản tắt co_vong 119, cũ 124; chênh trong nhiễu nhưng vẫn thấp hơn chút).
+  Muốn cao hơn nữa (~50 %): `dno.luon_viec` = null, giá là bom / vòng nối ít đi rõ (trận giả). Trận giả chưa thẩm định: máy đứng yên, không thùng, không va chạm.
+### het_lan (đề mục 2): đo, KHÔNG nới
+- Phát lại 012959 đếm chi tiết từng lần bác het_lan (lượt gọi, nhiều lượt mỗi nhịp): ô dưới / ô bên bị chặn ngay ở ô ĐANG ĐỨNG 641 + 539 (chỗ hẹp thật, người dùng: "đứng giữa
+  bình thường"); ở ô KẾ 286 + 200 (cần: game kéo / trượt làn khi tới); ở ô thứ ba 59 + 28 (nhỏ); đứng chờ: ô trên chặn 182, ô dưới chặn 169, cột bên có ô chặn 81; mép bàn 107.
+- Phần có thể nới: ô thứ ba (nhin 3 → 2, ~5 % số lần) và "đứng chờ khi ô dưới chặn" (lắc ở nửa trên ô). Cả hai chưa có số chứng minh an toàn (lắc có quãng trôi p95 9 px có thể chạm ô
+  dưới bị chặn → trượt làn, đúng ca soi1 #6) nên GIỮ.
+### Số tự kiểm (bản cuối)
+- Bàn tay đầy đủ: **237 ĐẠT / 1 SAI** (mã 1). SAI duy nhất: ca CŨ "đường nâng cao 1f" (đòi đang có vòng thì không đổi làn, viết cho `_huong_nc`): đúng thiết kế vì co_vong nay bật.
+  Đổi `dno.co_vong` = false thì ca này đạt (đã đạt ở vòng 1). Ca mới: 16 ca `kiem_diem_nua_o` đạt hết (thêm: luon chỉ cho + nhặt; múa đi giữa ở mặc định / farm / tắt; còn < ve_noi thì như cũ).
+- Tắt `diem_nua_o` ≡ 94bdb85: phát lại 192205 `--dong-ho`, bản 94bdb85 (`--goc`) và bản mới tắt cùng mã băm quyết định d7576f4df8f4, sự kiện 065026072b7d.
+- 2 cảnh 060749 giây 62 và 152, phim_tre 1, 2, 3: dính 0, hết đường 0.
+- Phát lại lô 20 (bản cuối): hết đường 0 / 0 / 0; vòng xong 7 / 6 / 8 (vòng 1: 7 / 6 / 7); nhịp p50 / p99 3,88 / 8,30; 3,44 / 8,13; 3,58 / 7,35 ms (vòng 1: 3,45–3,80 / 7,88–8,41).
+  `pro_duong_khong` (vòng 1 → vòng 2, 3 trận cộng): co_vong 358 → 155, di_vong 680 → 1.071, het_lan 499 → 694, lich_no 131 → 208, hai_tia 193 → 274, lay_mon 63 → 70.
+  Số lần ghi tăng vì giờ não MUỐN vào đường ở nhiều chỗ hơn (mỗi lý do mỗi ô 1 lần / 1 s); không phải số giây. di_vong còn lại là pha farm + chỗ không sạch + việc ngoài luon_viec.
+  Phát lại giữ vết thân cũ nên KHÔNG đo được thời gian trên đường thật: phải lô thật (`cham/do_buoc2.py` dòng 1).
+### Còn lo
+- Trận giả chưa thẩm định; chênh giữa các lượt lớn (bom 25–33 cùng cấu hình). Lô thật mới nói được bom / nối sát.
+- `dno.tru` vẫn TẮT, chưa làm theo báo cáo Codex (báo cáo `20261222_diem_nua_o_soi1.md` lúc đọc chưa có phần tru).

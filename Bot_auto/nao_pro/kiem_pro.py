@@ -936,7 +936,9 @@ def kiem_duong_nc():
     with patch.object(NaoPro, "_huong_nc", side_effect=AssertionError("tắt mà vẫn gọi _huong_nc")):
         n, _ = nao(ban(3, 2), tat=True); c = so(chay(n, Z, giu=0))
     xem("đường nâng cao TẮT: _huong_nc không bao giờ được gọi, vết y hệt lần chạy tắt trước", c == b, c, b)
-    n, sk = nao(ban(3, 2)); n.kh = {"tao": 1.0}; c = so(chay(n, Z, giu=0)); kv = [z["vi"] for k, z in sk if k == "pro_duong_khong"]
+    n, sk = nao(ban(3, 2)); n.kh = {"tao": 1.0}
+    if n.dno: n.dno["co_vong"] = False      # Claude chính 22/12: ca này kiểm luật CŨ "có vòng thì không đổi làn"; từ bước 2 vòng 2 mặc định dno.co_vong = true (đi nửa ô tới ô nối, có ca riêng trong kiem_diem_nua_o)
+    c = so(chay(n, Z, giu=0)); kv = [z["vi"] for k, z in sk if k == "pro_duong_khong"]
     xem("đường nâng cao 1f: đang có vòng nối (dnc.co_vong = false): không đổi làn, vết y hệt bản tắt, ghi pro_duong_khong co_vong đúng 1 lần cho vòng đó", c == b and kv == ["co_vong"], c, b, kv)
     # 1a ngang: từ dưới đi lên rồi chạy ngang 5 ô, rẽ xuống ở cuối -> đường hàng không tốn px
     N5 = [ô(3, 8), ô(3, 7), ô(3, 6), ô(4, 6), ô(5, 6), ô(6, 6), ô(7, 6), ô(8, 6), ô(8, 7)]
@@ -1098,8 +1100,14 @@ def kiem_diem_nua_o():
         return sum(abs(z[1]) >= 15 for z in doc), len(doc), sum(6.2 <= dy(z) < 16 for z in ngang), len(ngang), len(di)
     Z = [ô(3, 2), ô(4, 2), ô(5, 2), ô(5, 3), ô(5, 4), ô(5, 5), ô(5, 6), ô(6, 6), ô(7, 6)]
     # 1. đi dọc nhắm 17 px: rẽ ở toạ độ lệch, không chậm hơn
-    n, sk = nao(ban(3, 2)); a = so(chay(n, Z, giu=0)); n, _ = nao(ban(3, 2), cu=True); b = so(chay(n, Z, giu=0))
-    xem("đi ngang 2 ô rồi DỌC 4 ô (việc múa): >= 85 % nhịp chạy dọc ở lệch ngang >= 15 px, không chậm hơn cách giữa ô quá 1 nhịp", a[1] and a[0] >= 0.85 * a[1] and a[4] <= b[4] + 1, "mới", a, "cũ", b)
+    n, sk = nao(ban(3, 2), dno={"luon": False}); a = so(chay(n, Z, giu=0)); n, _ = nao(ban(3, 2), cu=True); b = so(chay(n, Z, giu=0)); n, _ = nao(ban(3, 2)); l = so(chay(n, Z, giu=0))
+    xem("đi ngang 2 ô rồi DỌC 4 ô (việc múa): >= 85 % nhịp chạy dọc ở lệch ngang >= 15 px; luon tắt: không chậm hơn cách giữa ô quá 1 nhịp; luon bật (vòng 2): cũng >= 85 %, chậm hơn không quá 8 nhịp (~67 ms, lệch 17 px giữa quãng)",
+        a[1] and a[0] >= 0.85 * a[1] and a[4] <= b[4] + 1 and l[1] and l[0] >= 0.85 * l[1] and l[4] <= b[4] + 8, "luon tắt", a, "cũ", b, "luon", l)
+    D4 = [ô(5, 2), ô(5, 3), ô(5, 4), ô(5, 5), ô(5, 6)]
+    n, _ = nao(ban(5, 2), dno={"luon_viec": None}); m = so(chay(n, D4, viec="mua")); n, _ = nao(ban(5, 2), dno={"luon": False}); m0 = so(chay(n, D4, viec="mua")); n, _ = nao(ban(5, 2)); md = so(chay(n, D4, viec="mua"))
+    F = ban(5, 2, [(c, 12, "x") for c in range(15)]); n, _ = nao(F, dno={"luon_viec": None}); f = so(chay(n, D4, viec="mua"))
+    xem("VÒNG 2 luon: đứng giữa ô rồi chạy dọc 4 ô (việc múa): luon_viec = mọi việc thì lệch ra điểm nửa ô (>= 70 % nhịp dọc trên đường); luon tắt, pha farm (15 thùng), hay mặc định (luon_viec chỉ cho / nhặt) thì múa đi giữa như cũ",
+        m[1] and m[0] >= 0.7 * m[1] and m0[0] == 0 and f[0] == 0 and md[0] == 0, "luon mọi việc", m, "tắt", m0, "farm", f, "mặc định", md)
     # 2. đi ngang nhắm 8,5 px; hàng dưới có lịch tia ở XA (2,5 s) thì vẫn đi đường hàng ở dy_san (cũ: bỏ cả quãng)
     N5 = [ô(3, 8), ô(3, 7), ô(3, 6), ô(4, 6), ô(5, 6), ô(6, 6), ô(7, 6), ô(8, 6), ô(8, 7)]
     def ngang6(vet): return [z[2] for z in vet if z[3] in (0, 1) and z[0] in (ô(5, 6), ô(6, 6), ô(7, 6))]
@@ -1130,6 +1138,8 @@ def kiem_diem_nua_o():
     n, _ = nao(ban(5, 2))
     n.dang = ("noi", ô(5, 2)); n.kh = {"tao": 1.0, "o": ô(5, 2)}; m = n.ban.minh; r = n._huong_diem([(ô(5, 3), 0.0, 0.0), (ô(5, 4), 0.0, 0.0)], ô(5, 2), m.x, m.y, n.san.v, 2)
     xem("đang ở chính ô nối (canh bấm): _huong_diem trả None (đi như cũ)", r is None, r)
+    n, _ = nao(ban(3, 2), dno={"co_vong": True}); kx = {"tao": 1.0, "o": Z[-1], "tha": n.now + 0.25}; a = so(chay(n, Z, giu=0, kh=kx)); n, _ = nao(ban(3, 2), cu=True); c = so(chay(n, Z, giu=0, kh=kx))
+    xem("VÒNG 2 · đi tới ô nối mà còn < dno.ve_noi (0,4 s) tới giờ bấm: về cách đi cũ (vết y hệt cũ)", a == c, a, c)
     # 7. tắt công tắc = y hệt: _huong_diem không bao giờ được gọi
     with patch.object(NaoPro, "_huong_diem", side_effect=AssertionError("tắt mà vẫn gọi _huong_diem")):
         n, _ = nao(ban(3, 2), cu=True); c = so(chay(n, Z, giu=0))

@@ -198,9 +198,15 @@ def lan_ngang(san, c, nl, x, y, v, o, sau, now, cho=(), tra=None, dy_cu=None, le
 # Não: NaoPro._huong_diem (thay _huong_nc khi bật). Công tắc: thong_so_pro.json nua_o.diem_nua_o (cần duong_nang_cao bật: dùng chung số dnc); số riêng: nua_o.dno đè DNO.
 DNO = {
     "co_vong": False,                 # true: đi TỚI ô nối (vòng nối đang chạy) cũng nhắm điểm nửa ô; canh bấm trong ô nối, thả lệch thì vẫn như cũ. False = có vòng là đi như cũ.
-                                      # Để false 22/12: trận giả 4 lượt bật thì trên đường 35-39 % (tắt 24-29 %) nhưng vòng xong 7 (tắt 16), bom 116 (tắt 133); Claude chính quyết bằng lô thật
+                                      # Vòng 1 để false (trận giả: vòng xong 7 so với 16). Vòng 2 (thong_so_pro.json) BẬT cùng ve_noi + luon_viec: vòng xong 12 so với 10 khi tắt (bàn giao mục Vòng 2)
     "thong_tha": ["cho"],             # việc được tốn tới dnc.tra_thong_tha px (kể cả bấm căn giữa quãng) để vào điểm nửa ô, khi đứng chỗ sạch, ngoài pha farm. Việc khác: dnc.tra = 2 px,
                                       # tức chỉ chọn phía / điểm KHÔNG làm đường dài thêm ("vẫn move kiểu bình thường"; bàn tay 1a: tốn 18 px cho việc múa thì chậm 6 nhịp)
+    "luon": True,                     # VÒNG 2 (người dùng 22/12 ~06:40: muốn > 90 %, "chỉ khác điểm đứng của ô"): ngoài pha farm, đứng chỗ sạch thì LUÔN nhắm điểm nửa ô (tốn tới tra_luon px,
+                                      # được bấm căn giữa quãng), đứng chờ ở điểm nửa ô với mọi việc. false = như vòng 1 (thong_tha, dung_viec)
+    "luon_viec": ["cho", "nhat"],     # việc được tốn tra_luon px (việc khác: 2 px, chỉ chọn phía không làm đường dài thêm); None = mọi việc.
+                                      # Trận giả 22/12 (4 lượt): mọi việc -> trên đường ~50 %, bom 108, vòng xong 5; chỉ cho + nhặt -> ~44 %, bom 113, vòng xong 12; bản vòng 1: 27 %, 133, 16
+    "tra_luon": 40.0,                # px được đi thêm khi luon (40 = không giới hạn thực tế: lệch tối đa 17 + 17)
+    "ve_noi": 0.4,                    # s: đang có vòng nối (co_vong) mà còn ít hơn ngần này tới giờ bấm quả kế thì về cách đi cũ (giờ tới / giờ bấm của vòng tính theo cách cũ)
     "nhin": 3,                        # số ô nhìn trước dọc quãng (kể cả ô đang đứng) phải có làn bên / làn dưới trống; xa hơn thì tới gần mới xét (cũ: cả quãng, thiếu 1 ô là bỏ)
     "dung_viec": ["cho", "nhat", "farm"],      # việc mà lúc ĐỨNG CHỜ trong ô thì đứng ở điểm nửa ô (đường cột, lắc dọc); việc khác đứng như cũ
     "dy_san": 8.0,                    # px lệch xuống khi hàng dưới còn đợt tia ở XA (ngoài cửa sổ giờ): San.o_trung vẫn coi thân ở ô mình / kẽ (< 9), cửa duyet_di không coi là bước vào hàng dưới

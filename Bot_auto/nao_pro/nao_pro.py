@@ -1269,12 +1269,14 @@ class NaoPro(VongNoi, BoNao):
         (5) đứng chờ ở điểm nửa ô với các việc dno.dung_viec; (6) món cần nhặt: chỉ trục ngang về tâm (lệch xuống <= 12 px vẫn nhặt: SO_DO M). Mọi thước / quãng trôi / trượt / thoát dùng lại của _huong_nc."""
         c = self.dnc; dm = self.dno; san = self.san; now = self.now; viec, dich = self.dang; cua = self.cua; nl = cua.nl
         if viec in ("day", "khoan", "cham", "dinh", "ra_kip", "nhay", "nem", "da", None) or self.lech is not None: return self._dnc_ghi(None, False, i0, "")
-        if self.kh and (not dm["co_vong"] or self.kh.get("o") == i0): return self._dnc_ghi(None, False, i0, "co_vong")      # canh bấm trong ô nối (_dat_vong) hoặc tắt co_vong: như cũ
+        if self.kh and (not dm["co_vong"] or self.kh.get("o") == i0 or self.kh.get("tha", MAI) - now < dm["ve_noi"]):      # canh bấm trong ô nối (_dat_vong), sắp tới giờ bấm (về đúng tư thế cũ), hoặc tắt co_vong: như cũ
+            return self._dnc_ghi(None, False, i0, "co_vong")
         farm = san.luoi.count("2") > c["farm_thung"]
         if farm and not c["farm"]: return self._dnc_ghi(None, False, i0, "")
         cho = {z[0] for z in cua.cho}; sach = san.sach_diem(x, y, now); cx, cy = tam_px(i0); ex, ey = x - cx, y - cy; tt = self._dnc_tt
         px, py = (x + VEC[giu][0] * v * c["tre"], y + VEC[giu][1] * v * c["tre"]) if giu is not None else (x, y)
-        tra = c["tra_thong_tha"] if viec in dm["thong_tha"] and not farm and sach else c["tra"]
+        if dm["luon"]: tra = dm["tra_luon"] if not farm and sach and (dm["luon_viec"] is None or viec in dm["luon_viec"]) else c["tra"]      # VÒNG 2 (người dùng: "gần như cả trận"): ngoài pha farm, đứng chỗ sạch thì luôn nhắm điểm nửa ô, chịu tốn px
+        else: tra = c["tra_thong_tha"] if viec in dm["thong_tha"] and not farm and sach else c["tra"]
         def truot(h):
             if di_dung.truot(san, x, y, h, now) is not None: return True
             if giu is None or giu == h: return False
@@ -1284,7 +1286,7 @@ class NaoPro(VongNoi, BoNao):
         chan_vao = "toc_doi" if now - self._toc_cu[1] < c["toc_on"] else "may_ban" if self.dt_mau > c["nhip_dai"] else ""
         i, t, roi = duong[0]
         if i == i0 and (len(duong) == 1 or roi - t > 0.03):                    # ---- đứng chờ: như _huong_nc, thêm việc
-            if not c["dung"] or viec not in dm["dung_viec"] or not sach: return self._dnc_ghi(None, False, i0, "")
+            if not c["dung"] or viec not in dm["dung_viec"] and not dm["luon"] or not sach: return self._dnc_ghi(None, False, i0, "")
             if chan_vao and not on_cot: return self._dnc_ghi(None, False, i0, chan_vao)
             X, s, ly = duong_nc.diem_dung(san, c, nl, x, y, i0, now, cho, tra, tt[1] if tt and tt[0] == "cot" else None, giu)
             if X is None: return self._dnc_ghi(None, False, i0, ly)
@@ -1331,7 +1333,7 @@ class NaoPro(VongNoi, BoNao):
             tren = c["dx_giu"][0] <= ex * s <= c["dx_giu"][1]
             if chan_vao and not tren: return self._dnc_ghi(None, False, i0, chan_vao)
             if giu is not None and VEC[giu][0] == s: X -= s * c["ra_bot"]
-            k = self._dnc_can(X - x, X - px, tren, VEC[giu][0] if giu is not None else 0, c["dx_vao"], giu is None and tra > c["tra"] or abs(X - x) <= c["sua"])
+            k = self._dnc_can(X - x, X - px, tren, VEC[giu][0] if giu is not None else 0, c["dx_vao"], (giu is None or dm["luon"]) and tra > c["tra"] or abs(X - x) <= c["sua"])      # luon: được bấm căn giữa quãng
             if k is None: return self._dnc_ghi(None, False, i0, "dang_chay")
             h = hy if not k else 0 if k > 0 else 1
             if truot(h): return self._dnc_ghi(None, False, i0, "het_lan")
@@ -1345,7 +1347,7 @@ class NaoPro(VongNoi, BoNao):
         if Y is None: return self._dnc_ghi(None, False, i0, ly)
         hx = 0 if buoc > 0 else 1
         tren = dm["dy_san_giu"][0] <= y - cy <= dm["dy_san_giu"][1] if xa else abs(y - Y) <= c["dy_giu"]
-        k = self._dnc_can(Y - y, Y - py, tren, VEC[giu][1] if giu is not None else 0, c["dy_vao"], giu is None and tra > c["tra"] or abs(Y - y) <= c["sua"])
+        k = self._dnc_can(Y - y, Y - py, tren, VEC[giu][1] if giu is not None else 0, c["dy_vao"], (giu is None or dm["luon"]) and tra > c["tra"] or abs(Y - y) <= c["sua"])
         if k is None: return self._dnc_ghi(None, False, i0, "dang_chay")
         if k > 0 and abs(ex) > 4.0 and not duong_nc.mo(san, cho, i0 + COT + (1 if ex > 0 else -1)): k = 0
         h = hx if not k else 2 if k > 0 else 3
