@@ -1,6 +1,6 @@
 # Làm lại cách TÌM ĐƯỜNG để đi thẳng trên mạng đường move nâng cao · tư duy · 22/12/2026
 
-Trạng thái: **CHỜ NGƯỜI DÙNG DUYỆT, chưa code.** Chỉ phần DI CHUYỂN (lời người dùng 22/12 ~02:00: "làm move cho ổn trước").
+Trạng thái: **KHÔNG DÙNG nguyên bản này.** Người dùng 22/12 ~06:10 chọn cách đơn giản hơn: tìm đường theo ô giữ nguyên, chỉ đổi điểm nhắm trong ô từ tâm sang điểm nửa ô (CHOT.md mục 4). Phần số đo, ca nguy (mục 5) và cách đo (mục 6) vẫn dùng. Chỉ phần DI CHUYỂN (lời người dùng 22/12 ~02:00: "làm move cho ổn trước").
 Nhãn số: [ĐO] có trong file đo / báo cáo; [MÃ] đọc từ code; [SUY] suy luận, chưa kiểm. Ô: H1–H13 (hàng, trên xuống), C1–C15 (cột, trái sang phải).
 
 ## 1. Tóm tắt (lời thường)
