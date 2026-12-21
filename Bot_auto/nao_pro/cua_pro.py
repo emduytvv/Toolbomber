@@ -207,7 +207,7 @@ class CuaPro(Cua):
     def khien_con(self): return max(0.0, self.het_khien - self.now)
 
     def da_bam_space(self, i, t, tam):
-        if self.kich_space: self.kich_space = False; return            # Space này là lệnh KÍCH: không có bóng mới
+        if self.kich_space: self.kich_space = False; return  # MonDanh theo dõi riêng, chưa xác nhận có bom thường
         super().da_bam_space(i, t, tam)
 
     tach = True
@@ -316,11 +316,42 @@ class CuaPro(Cua):
         if kq.sach and not all(self.song_neu_may_tha(san, x, y, z, t) for z in may): return -1.0      # may = [kịch bản máy thả bom]
         return max((min(kq.du(j), 9.0) for j in kq.sach), default=-1.0)
 
-    def duyet_no(self, x, y, h, no_som, du=None, giu=0.0):
+    def _san_thu_kich(self, x, y, h, no_som):
+        """Thử kích, đặt thường và lối chung khi chưa biết kết quả Space.
+        Tính lây riêng rồi mới gộp tia. Không cho kíp kích lây quả giả của nhánh kia."""
+        bt, kich = self._lich((), no_som)
+        yield self._san(bt, kich)
+        # 4/10 lần sinh bom ở ô kề. Xét cả chân (x, y+4) và quãng trôi tới khi chốt ô.
+        diem = self._diem_bom(x, y, h, None)
+        o, chac = nua_o.bom_roi_diem(diem, self.nl)
+        cac_o = {o}
+        if not chac:
+            bien = self.nl["bien"]
+            for px, py in diem:
+                for a in (-bien, bien):
+                    for b in (-bien, bien):
+                        cac_o.add(nua_o.bom_roi_diem([(px+a, py+b)], self.nl)[0])
+        for j in sorted(cac_o):
+            # Luôn thử ô chân, kể cả khi còn lệnh chờ tại đó. Bỏ ô phụ bị bịt.
+            if j != o and (self.san.luoi[j] != "0" or j in self.san.bong): continue
+            bt, dat = self._lich([(j, self.now, self.tt.minh["suc"])])
+            yield self._san(bt, dat)
+            # 013149: kích thì chỉ trú được ở 46, đặt thì phải chạy qua 61 ngay.
+            # Không được dựa vào hai đường trái nhau khi chưa biết Space ra gì.
+            for p, ks in kich.o.items(): dat.o[p].extend(ks)
+            yield self._san(bt, dat)
+
+    def duyet_no(self, x, y, h, no_som, du=None, giu=0.0, *, kich=False):
         """các quả trong no_som nổ SỚM trong khoảng đã cho thì mình còn đường sống (tính cả trôi theo hướng đang giữ) không.
         giu > 0 (ném Phi tiêu; soi lô 8, 161448 giây 77,45: ném xong còn giữ mặt 0,05 s rồi mới chạy, cửa cũ coi như chạy được ngay -> bí): `giu` giây đầu thân còn bị GIỮ theo hướng h,
-        đường sống phải tính TỪ chỗ + TỪ lúc hết giữ (giờ nổ sớm nhất của no_som không đổi), suốt lúc giữ không chạm tia. giu = 0: y như cũ (kích Bóng điều khiển)"""
-        bt, l = self._lich((), no_som); san = self._san(bt, l); x1, y1 = self.diem_toi(x, y, h, self.ts["du_doan"] + giu); self.vi_no = ""      # vi_no (gói C việc 4): NHÁNH bác của lần hỏi này, chỉ để ghi log
+        đường sống phải tính TỪ chỗ + TỪ lúc hết giữ (giờ nổ sớm nhất của no_som không đổi), suốt lúc giữ không chạm tia.
+        kich=True cho Space kích Bóng điều khiển, kể cả lần bấm lại."""
+        if kich:
+            return all(self._duyet_no_san(san, x, y, h, du, giu) for san in self._san_thu_kich(x, y, h, no_som))
+        return self._duyet_no_san(self._san(*self._lich((), no_som)), x, y, h, du, giu)
+
+    def _duyet_no_san(self, san, x, y, h, du, giu):
+        x1, y1 = self.diem_toi(x, y, h, self.ts["du_doan"] + giu); self.vi_no = ""      # vi_no (gói C việc 4): NHÁNH bác của lần hỏi này, chỉ để ghi log
         if san.cham(x1, y1, self.now)[0]: self.vi_no = "cham_tia"; return False
         if o_cua(x1, y1) != o_cua(x, y) and not san.tim2(x, y).sach: self.vi_no = "qua_ranh_het_duong"; return False      # sắp qua ranh ô mà chưa qua: chỗ ĐANG đứng cũng phải có đường sống (diễn tập hạt 340: kích xong nhịp sau thân chưa qua ranh, não báo bí, quay đầu, phí Lò xo)
         du = self.tsp["du_don"] if du is None else du
@@ -336,8 +367,17 @@ class CuaPro(Cua):
 
     def san_no(self, no_som):
         """sân thử khi các quả no_som = {id: (sớm, muộn)} bị kích nổ sớm (cùng cách dựng với duyet_no, cả nổ lây) -> (sân, giờ hết quãng phải xét = nổ muộn nhất + tia sống + dung_them)"""
-        bt, l = self._lich((), no_som); so = self.so
-        return self._san(bt, l), max(e[1] for e in no_som.values()) + so.tia_song + so.bien_tan + nua_o.so_mon(self.nl, "dung_them")
+        return self._san(*self._lich((), no_som)), self._het_tia(no_som)
+
+    def _het_tia(self, no_som):
+        return max(e[1] for e in no_som.values()) + self.so.tia_song + self.so.bien_tan + nua_o.so_mon(self.nl, "dung_them")
+
+    def duyet_kich_lech(self, x, y, no_som, may):
+        den = self._het_tia(no_som)
+        for san in self._san_thu_kich(x, y, None, no_som):
+            kq = self.duyet_dung(x, y, san, den, may=may)
+            if not kq[0]: return kq
+        return kq
 
     def duyet_dung(self, x, y, san=None, den=None, lan=None, sau=True, may=()):
         """ĐỨNG LỆCH (bước 2 gói C): ĐỨNG YÊN tại (x, y) suốt từ bây giờ tới khi mọi đợt tia chạm thân trong quãng đó tắt, mình có an toàn không -> (được, lý do, px² xấu nhất theo thước, giờ tia cuối tắt).

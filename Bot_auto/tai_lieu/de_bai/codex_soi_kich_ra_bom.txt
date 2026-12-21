@@ -1,0 +1,28 @@
+Bạn là PHIÊN CODEX SOI não HLM36. Việc: soi bản SỬA lỗi "Space để kích Bóng điều khiển ra bom thường" (lô 20 phát hiện 1), TRƯỚC khi đánh trận thật. CHỈ ĐỌC. ~15 phút. Viết tiếng Việt có dấu, câu ngắn. Đường dẫn tính từ ~/BomberTool/Bot_auto.
+
+ĐỌC TRƯỚC: tai_lieu/phan_tich/20261222_pro_lo20.md (phát hiện 1 + phán quyết); tai_lieu/de_bai/codex_sua_kich_ra_bom.txt (đề bài sửa); tai_lieu/phan_tich/20261222_kich_ra_bom_sua1.md (báo cáo người sửa); CHOT.md mục 4 và 11 về Bóng điều khiển (đặt là nổ nhanh, không để dành, không giữ quả chờ máy).
+PHẠM VI: `git diff b0b6c33 HEAD -- nao_pro` (cua_pro.py: _san_thu_kich, duyet_no, _duyet_no_san, duyet_kich_lech, san_no; mon_danh.py: nhip, _kich_lech, xoa, _theo_kich, gio_gui, doc, _nhan_bom_kich; kiem_pro.py: kiem_kich_ra_bom).
+
+CÂU HỎI (trả lời theo thứ tự, mỗi câu có số thật + file:dòng)
+1. Cửa kích mới (đòi còn lối chung cho cả "kích được" lẫn "ra bom thường ở chân / ô kề") có đúng và đủ không? Còn đường nào Space kích ra bom thường mà vẫn tự chặn lối như 013149 giây 29,76?
+2. Bản sửa BỎ ngoại lệ cũ "giữ quả quá 1,2 s mà khiên còn > 1,2 s thì kích bất chấp cửa" (mon_danh.py, dòng `or lau > 1.2 and k_(cua) > 1.2`). Người dùng muốn Bóng điều khiển nổ nhanh, không để dành. Bỏ ngoại lệ có làm quả nằm lâu / không bao giờ kích ở ca nào không? Phát lại lô 19 + lô 20 (191851, 192205, 192520, 012645, 012959, 013149): bao nhiêu lần kích bị hoãn thêm, hoãn bao lâu, có lần nào kíp tự nổ hết giờ hoặc bị bỏ không?
+3. Phần nhận bom mới sau Space (`_nhan_bom_kich`): có thể nhận nhầm bom máy / bom mình đặt thường cùng lúc không; nhận rồi có xoá đúng dự báo kích của kíp, giữ đúng nguy cơ nổ lây không?
+4. Nhịp tính thêm bao nhiêu ms (p50 / p99) ở nhịp có kíp trên sân.
+5. Ca bàn tay mới `kiem_kich_ra_bom`: ca nào không chứng minh gì?
+
+LUẬT SOI
+- Đề bài / thiết kế im lặng KHÔNG có nghĩa là được phép: chỗ không nói thì xét theo điều người chơi pro kỳ vọng. Xếp mức nặng theo tác động trong trận, không theo việc đề có nhắc hay không.
+- Mỗi phát hiện đánh số, ghi: file:dòng | mức NẶNG (sai cách chơi, chết, sai số đo, sai thước) / VỪA (chạy đúng nhưng phí, chậm, khó sửa) / GỢI Ý | lý do + số thật (trận, giây) | cách sửa đề xuất. KHÔNG tự sửa.
+- Không có lỗi mới thì phải nói đã soi những gì.
+- Trước KẾT LUẬN, mục "GẠT RA NGOÀI": mọi thứ bạn không soi hoặc không kiểm được, mỗi thứ một dòng kèm lý do. Rỗng nghĩa là không gạt gì.
+
+LUẬT AN TOÀN
+- CHỈ ĐỌC code và bản ghi. Không sửa file nào ngoài báo cáo. Không commit git.
+- KHÔNG chạy gì đụng game, không gửi phím / chuột, không mở socket /tmp/sacnuoc_*, không chạy danh_lo.py / phong_lo.py / truoc_tran.py / vong_pro.py --choi.
+- Lệnh nặng (phát lại, bàn tay) qua do_dac/nang.sh, MỖI LỆNH CHẠY XONG LÀ THOÁT: không giữ phiên python -i trong nang.sh.
+  nang.sh đứng chờ quá 2 phút thì làm phần đọc code trước rồi quay lại; không chạy lệnh nặng ngoài nang.sh. Bộ lọc phòng giả đang chạy song song khoảng 7 phút đầu: đừng chạy bàn tay trong lúc đó.
+- Script tạm ở thư mục con mới dưới /private/tmp, chạy python -I, không đặt tên trùng module dự án. Đừng in nguyên văn log / bản ghi.
+- PY = ~/SacNuocAutoClick/.venv/bin/python.
+
+BÁO CÁO: tai_lieu/phan_tich/20261222_kich_ra_bom_soi1.md (tối đa ~35 dòng). VIẾT FILE SỚM rồi bổ sung từng câu.
+Cuối báo cáo: mục GẠT RA NGOÀI, rồi KẾT LUẬN: (A) giữ, được đánh lô thật / (B) giữ nhưng phải sửa thêm TRƯỚC khi đánh (liệt kê theo mức nặng) / (C) lùi về b0b6c33. Dòng cuối cùng: <!-- DU -->

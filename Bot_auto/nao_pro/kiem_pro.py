@@ -1872,6 +1872,84 @@ def kiem_cum():
     return ok
 
 
+def kiem_kich_ra_bom():
+    """Lô 20. Dựng từ ô và tuổi bóng, không cần bản ghi hay bộ gửi phím."""
+    from kieu import Bong
+    import contextlib, io
+
+    def bi_o_46():
+        # 013149 giây 29,758. ID 77..87 lần lượt là 1..11 trên bàn tay.
+        hang = ["xxx............", "x#..xx.......#.", "x..x...........", ".M...xx........",
+                "x..xxxx........", ".....x.........", "....xx###......", "...............",
+                ".....x.........", "...............", "...............", ".#...........#.", "..............."]
+        ds = [(38, 2.335, 8), (151, 2.135, 2), (22, 2.077, 8), (36, 1.878, 8), (107, 1.508, 3),
+              (123, 1.011, 3), (79, .585, 8), (139, .553, 3), (78, .427, 8), (77, .319, 8), (62, .159, 8)]
+        n, b, _, _, _, sk = ban_tay(hang, bong=[(*o_(o), tuoi, suc) for o, tuoi, suc in ds],
+                                    suc=8, so_bong=9, toc=9, lech=(5.5, 12.1))
+        c = n.cua; t = n.now; x, y = b.minh.x, b.minh.y
+        c.xa = frozenset({11}); c.giu = n.giu_h = 3
+        n.t_space = t - .366  # Space đặt #86 lúc 29,39. Bỏ giờ Space do bàn dựng tự chọn.
+        n.mon.kip = dict(id=11, o=62, t=t-.223, hien=t-.159, bam=t-.223, dg=None)
+        kich = {11: (t+.06, t+.2)}
+        chi_kich = c.duyet_no(x, y, 3, kich, .12)
+        # Mẫu sau khi #88 đã hiện. Lịch cũ vẫn coi #87 sắp nổ.
+        c.now = t + .073
+        try:
+            bi = not c._san(*c._lich([(46, t, 8)], kich)).tim2(55.1, 140).sach
+            ra = c._san(*c._lich([(46, t, 8)])).tim2(55.1, 140).duong(90)
+        finally: c.now = t
+        bam = n.mon.nhip(x, y, 3, 46, 2, 0)[0]
+        return chi_kich and bi and ra and not bam and not c.dang_no, chi_kich, bi, bool(ra), bam
+
+    def chan_duoi():
+        # Hình ở 63, y+4 đã sang 78. Bom ở 63 còn lối rẽ. Bom tại 78 bịt cửa duy nhất.
+        n, b, *_ = ban_tay(kc.ve("M##", "..#", "###", "..#"), bong=[(4, 7, 1.4, 3)],
+                          suc=4, toc=9, so_bong=6, lech=(0, 17))
+        c = n.cua; t = n.now; x, y = b.minh.x, b.minh.y
+        c.xa = frozenset({1}); c.het_khien = t + 1.4
+        n.t_space = t - 2
+        n.mon.kip = dict(o=109, id=1, t=t-1.5, hien=t-1.4, bam=t-1.5, dg=None)
+        def con_loi(o): return bool(c._san(*c._lich([(o, t, 4)])).tim2(x, y).sach)
+        tren, duoi = con_loi(63), con_loi(78)
+        thuong = n.mon.nhip(x, y, None, 63, 5, 0)[0]
+        lech = n.mon._kich_lech(x, y, 63, None)
+        return tren and not duoi and not thuong and lech is None, tren, duoi, thuong, lech
+
+    def nhan_bom():
+        hang = ["..............."] * 6 + [".......M......."] + ["..............."] * 6
+        n, b, tam, _, s, sk = ban_tay(hang, suc=4, so_bong=6, toc=9)
+        def mau(dt, ds):
+            m = b.mau._replace(stt=b.mau.stt+1, t=b.mau.t+dt, gio=b.mau.gio+dt, bong=ds)
+            sks = b.cap_nhat(m); tam.cap_nhat(b, sks)
+            s.update(t=m.t, gio=m.gio, bong=ds, tho={"bong": [bytes(0x5c) + bytes([z.id == 87]) for z in ds]})
+            n.s_tho = s; n.now = m.t; n.tt.cap_nhat(s, b, sks, tam)
+            n.san = n.cua.moi_nhip(b, tam, m.t)
+        kip = Bong(87, 3, 3, 0, 0, 4, "B")
+        mau(.01, (kip,)); mau(.2, (kip,))
+        n.t_space = n.now - 1
+        n.mon.kip["bam"] = n.now - .26
+        bam = n.mon.nhip(300, 260, None, 97, 5, 0)[0]
+        may = Bong(89, 8, 6, 0, 0, 3, "")
+        mau(.03, (kip, may))
+        dung = 87 in n.cua.dang_no and not any(k == "pro_kich_ra_bom" for k, z in sk)
+        ds = (kip, may, Bong(88, 7, 6, 1, 0, 4, "B"))
+        mau(.035, ds)
+        dung &= (87 in n.cua.xa and 87 not in n.cua.dang_no and 97 in n.san.bong
+                 and 88 in n.cua.lich.du_bao and bool(n.san.tim2(300, 260).sach))
+        mau(.01, ds)
+        kq = [(v["id_kip"], v["id_bom"], v["o_bom"]) for k, v in sk if k == "pro_kich_ra_bom"]
+        return bam and dung and kq == [(87, 88, 97)], bam, dung, kq
+
+    ok = True
+    for ten, ham in (("013149 · Kích được ở ô 46 nhưng thêm #88 là bí khi còn lịch kích, phải hoãn Space", bi_o_46),
+                     ("Space kích · Y + 4 sang hàng dưới, bom chặn lối sau khiên, bác cả kích thường và kích lệch", chan_duoi),
+                     ("Space kích · Bỏ qua bom máy, nhận bom mình ngay, kíp còn nằm, ghi đúng một lần", nhan_bom)):
+        with contextlib.redirect_stdout(io.StringIO()): dung, *ct = ham()
+        print("ĐẠT " if dung else "SAI ", ten, *(() if dung else ct))
+        ok &= bool(dung)
+    return ok
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--trung", action="store_true", help="chỉ các ca phép tính trúng (bước 3 gói A)"); ap.add_argument("--ban-tay", action="store_true"); ap.add_argument("--giong", nargs="*"); ap.add_argument("--ban-ghi", nargs="*"); ap.add_argument("--cu", action="store_true", help="chỉ các ca dữ liệu cũ / review lô 6"); ap.add_argument("--nua-o", action="store_true", help="chỉ các ca nửa ô (bước 2 gói B)"); ap.add_argument("--goi-c", action="store_true", help="chỉ các ca món từ tư thế lệch (bước 2 gói C)"); a = ap.parse_args(); ok = True
     if not a.ban_tay and not a.giong and not a.ban_ghi and not a.cu and not a.nua_o and not a.goi_c and not a.trung: ap.error("cần --ban-tay, --giong FILE hoặc --ban-ghi FILE (không có gì để kiểm)")
@@ -1887,6 +1965,7 @@ if __name__ == "__main__":
         ok &= kiem_chen()
         ok &= kiem_duong_nc()
         ok &= kiem_kip()
+        ok &= kiem_kich_ra_bom()
         ok &= kiem_o_cu()
         ok &= kiem_goc()
         ok &= kiem_dinh_khien()

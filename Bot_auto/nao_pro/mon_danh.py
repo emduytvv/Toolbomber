@@ -1,6 +1,6 @@
 """DÙNG MÓN TẤN CÔNG (người dùng 19/12/2026: dùng ngay, đổi kiểu liên tục). Không gửi phím: thêm tên món vào nao.bam, trả Space.
 
-  kip   Bóng điều khiển kiểu NHANH: thả ở cuối cụm (tia chạm cụm) -> chạy ra khỏi tia -> Space kích ngay (~0,2-0,5 s). KHÔNG đặt rồi chờ. Còn quả trên sàn thì mọi Space = kích
+  kip   Bóng điều khiển kiểu NHANH: thả ở cuối cụm (tia chạm cụm) -> chạy ra khỏi tia -> Space kích ngay (~0,2-0,5 s). Space kích có thể ra bom thường.
   nem   Phi tiêu: ném vào cụm của MÌNH cho nổ nhanh từ xa. Tốc / tầm đo ngay từ bộ nhớ (0x7bd448); chưa đo thì chỉ ném khi đứng NGOÀI vùng nổ hoặc có khiên
   dinh  Khiên -> Đinh dưới chân -> bóng (nổ ngay), khi máy ở sát trong chỗ chật. Mỗi bước chờ bộ nhớ xác nhận
 Chấm CHUNG một thang: p (tổng xác suất địch không kịp ra) + he_v * V (mức phủ vùng địch). Ngưỡng hạ dần khi món còn nhiều so với giờ còn lại, tăng khi đã xài nhanh.
@@ -95,6 +95,7 @@ class MonDanh:
     def xoa(self):
         self.ld.xoa()
         self.cho_gui = self.cho_space = None
+        self.cho_bom_kich = None
         self.xet_pin = None
         self.tia_cho = {}
         self.tia_da_doc = None
@@ -368,7 +369,9 @@ class MonDanh:
         if space:
             z, mau = space
             t = next((t - 0.05 for t, k in dk.t_len if k == 49 and t - 0.05 >= mau), None)
-            if t is not None: z["kich"][-1] = round(t - z["t"], 5)
+            if t is not None:
+                z["kich"][-1] = round(t - z["t"], 5)
+                if self.cho_bom_kich: self.cho_bom_kich["gui"] = t
 
     def ghi(self, now, kieu, dg, o, no, kq=None, ids=(), **kw):
         """kq = P của phép tính trúng lúc BẤM (Đinh: tính ngay ở đây); ids = id các quả bị kích (để biết lúc nổ thật)"""
@@ -416,6 +419,33 @@ class MonDanh:
         self._ghi_xet("pin", o, kq, "" if r else kq and kq.ly_do or "cach_cu", False, dg[0]); return r
 
     # ---- đọc bộ nhớ ----
+    def _nhan_bom_kich(self, now, xa, minh):
+        """Đối chiếu trước khi CuaPro dựng lịch của chính mẫu có ID mới."""
+        z = self.cho_bom_kich; n = self.nao; cua = n.cua
+        t = z["gui"] if z["gui"] is not None else z["mau"]
+        han = n.tsp["cu"]["cho_toi_da"] if n.tt.t_nhay >= t else cua.ts["cho_hien_bong"]
+        if now - t > han or any(g > t for _, g, _ in cua.cho):
+            self.cho_bom_kich = None
+            return
+        o = z["o"]
+        moi = [b for b in n.ban.bong.values()
+               if not b.mat and b.t_dau >= t and b.id not in z["cu"] and b.id not in xa
+               and abs(b.c - o % COT) <= 1 and abs(b.r - o // COT) <= 1
+               and (b.id in n.tt.bong_minh or (tb := n.tam.tam_cua(b.id)) and tb.minh)]
+        if not moi: return
+        self.cho_bom_kich = None
+        if len(moi) != 1: return
+        b = moi[0]; j = cs(b.o)
+        if any(p == j for p, _, _ in cua.cho): return  # còn lệnh đặt thường cùng ô, không gán nhầm
+        if b.t_dau - t > n.tsp["cu"]["tre_hien_la"]: cua.gio_bam[b.id] = t
+        # Giữ nguyên kíp trên sân và nguy cơ nổ lây. Chỉ bỏ dự báo kích của lần này.
+        con = z["ids"] & minh
+        for i in con: cua.dang_no.pop(i, None)
+        if self.dung and self.dung["kieu"] == "kip": self._dung_bo("kich_ra_bom")
+        self.sk("pro_kich_ra_bom", gio=round(n.ban.mau.gio, 3), id_kip=z["id"], id_bom=b.id,
+                o_kip=z["o_kip"], o_chan=o, o_bom=j, kip_con=bool(con), lan=z["lan"],
+                t_mau=z["mau"], t_gui=z["gui"], tre=round(b.t_dau - t, 4))
+
     def doc(self, s, now):
         """Đinh đang nằm, Bóng điều khiển của mình, phi tiêu đang bay"""
         # Bản phát lại chỉ lưu phần thay đổi. Trận thật có đủ byte trong tho.
@@ -431,6 +461,7 @@ class MonDanh:
                 c, r = struct.unpack_from("<2i", b, 0)
                 if 0 <= c < COT and 0 <= r < HANG: dinh.add(r * COT + c)
         xa = {b[0] for b, e in zip(s.get("bong") or (), tho.get("bong") or ()) if e[0x5c]}; nao = self.nao; minh = {i for i in xa if (z := nao.tam.tam_cua(i)) and z.minh}
+        if self.cho_bom_kich: self._nhan_bom_kich(now, xa, minh)
         if self.kip and self.kip["id"] is None and minh: self.kip["id"] = max(minh); self.kip["hien"] = now; self.sk("pro_kip_hien", tre=round(now - self.kip["t"], 3))
         if self.kip and (self.kip["id"] is None and now - self.kip["t"] > 0.4 or self.kip["id"] is not None and not minh):
             if self.kip["id"] is None: self.hut["remote"] = self.hut.get("remote", 0) + 1
@@ -506,7 +537,8 @@ class MonDanh:
                 e = (now + ts["kich"][0], now + ts["kich"][1]); lau = now - self.kip["hien"] if self.kip else 0.0      # còn quả này trên sàn thì MỌI Space bị giữ lại: để lâu là bot đứng im (diễn tập 19/12: 2 / ~45 lần kẹt tới hết trận, chưa rõ gốc)
                 if lau > 1.2 and self.kip and not self.kip.get("bao"): self.kip["bao"] = True; self.sk("pro_kip_ket", gio=round(n.ban.mau.gio, 2), o=[cs(n.ban.bong[i].o) for i in cua.xa if i in n.ban.bong], minh=i0, px=(round(x - cx), round(y - cy)), viec=n.dang, khoang=bool(n.san.khoang[i0]))
                 if lau > 2.0 and k_(cua) <= 0: self._bam_khien(now)               # kẹt thật: bật khiên rồi kích tại chỗ
-                if cua.duyet_no(x, y, h, {i: e for i in cua.xa}, ts["du_kich"] if lau < 1.0 else 0.0) or lau > 1.2 and k_(cua) > 1.2:
+                # Khiên đã được trừ trong sân thử. Vẫn phải còn lối khi khiên hết.
+                if cua.duyet_no(x, y, h, {i: e for i in cua.xa}, ts["du_kich"] if lau < 1.0 else 0.0, kich=True):
                     ids = list(cua.xa)
                     if self.ld.bat and self.ld.giu(ids): return False, "giu_kip"      # GÓI B việc 1a: quả kíp của một cụm mà P lúc kích chưa đạt: GIỮ một quãng ngắn (cum.giu_kich) chờ địch vào vùng / hết khiên; hết quãng thì kích như cũ
                     dg = td.danh_gia([cs(n.ban.bong[i].o) for i in ids], now + ts["kich_tb"], ts["kich_tb"]); self.t_kich = now; cua.dang_no.update({i: e for i in ids}); cua.kich_space = True
@@ -822,7 +854,8 @@ class MonDanh:
         """đang ĐỨNG YÊN ở điểm lệch: thước + cửa đứng lệch cho thì Space kích mọi Bóng điều khiển của mình rồi đứng tiếp -> quyết định | None (cửa bác)"""
         n = self.nao; now = n.now; cua = n.cua; ts = self.ts; ids = [i for i in cua.xa if i in n.ban.bong]
         if not ids: return None
-        e = (now + ts["kich"][0], now + ts["kich"][1]); san_t, den = cua.san_no({i: e for i in ids}); ok, vi, xau, _ = cua.duyet_dung(x, y, san_t, den, None, may=self._may_tha(x, y))
+        e = (now + ts["kich"][0], now + ts["kich"][1])
+        ok, vi, xau, _ = cua.duyet_kich_lech(x, y, {i: e for i in ids}, self._may_tha(x, y))
         if not ok:
             if z is not None: self.sk("pro_kip_lech_khong", gio=round(n.ban.mau.gio, 2), vi=vi, chong=round(xau))
             return None
@@ -842,6 +875,10 @@ class MonDanh:
         if z is None: self._theo_mo("kip", self.kip["bam"] if self.kip and self.kip.get("bam") else now, id=self.kip and self.kip["id"], loi=loi, co_bam=bool(self.kip and self.kip.get("bam")), giu=self.nao.giu_h); z = self.theo[-1]
         z["kich"].append(round(now - z["t"], 3)); z["loi"] = loi; z["px_kich"] = px
         self.cho_space = (z, now)
+        n = self.nao; m = n.ban.minh; i = z["id"]
+        self.cho_bom_kich = dict(mau=now, gui=None, id=i, ids=frozenset(n.cua.xa), cu=frozenset(n.ban.bong),
+                                o=nua_o.bom_roi_diem([(m.x, m.y)], n.cua.nl)[0], lan=len(z["kich"]),
+                                o_kip=cs(n.ban.bong[i].o) if i in n.ban.bong else None)
         if xau is not None: z["chong"] = round(xau)
 
     def _theo_nhip(self, now):
