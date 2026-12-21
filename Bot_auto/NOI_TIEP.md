@@ -6,7 +6,7 @@
 - **Mục tiêu:** bot HLM36 tự chơi bằng dữ liệu bộ nhớ game (chỉ đọc), đích là đánh như pro. Kế hoạch 7 bước: [ke_hoach_pro_v2.md](tai_lieu/thiet_ke/ke_hoach_pro_v2.md).
 - **Bản não đang dùng: `e6ca429`** (nhánh `bot-auto`, chưa đẩy lên mạng). Đầu nhánh `c09abc6` (não y hệt, thêm thước `cham/do_buoc2.py` + đề bài).
 - **ĐANG LÀM: bước 2 mở lại = ĐƯỜNG MOVE NÂNG CAO** (người dùng bàn + duyệt 21/12 ~21:30–21:57, CHOT.md mục 4 khối "BÀN LẠI BƯỚC 2"). Đề bài + SỐ NỀN: [de_bai_buoc2_duong_nang_cao.md](tai_lieu/thiet_ke/de_bai_buoc2_duong_nang_cao.md).
-- **Agent Opus high `a902e2002d1bbdf79`** (mở 22:00): đang làm VIỆC 0 (lỗi thả chen mất lối, 192205 giây 153). Xong thì Claude chính commit rồi **SendMessage cho chính agent này** làm VIỆC 1 (đường nâng cao). Không mở agent mới.
+- **Người dùng ~22:10: agent từ nay là FABLE 5.2 high.** Agent Opus `a902e2002d1bbdf79` (mở 22:00, đang làm VIỆC 0) đã được bảo DỪNG và viết bàn giao `tai_lieu/ban_giao/buoc2_viec0_ban_giao.md`. Nhận bàn giao xong thì mở agent Fable mới (`model: "fable"`, `effort: "high"`) làm nốt việc 0 rồi việc 1; mã agent mới ghi ở dòng dưới.
 - **Máy (22:00):** game HLM36 PID 4339 (3.0.1) còn mở. Không lô, không Codex đang chạy. Game đã có bản 3.0.2: HLM36 cập nhật thì mở bằng `dylib/mo_game.sh 1` và kiểm lại ô nhớ.
 
 ## 2. VIỆC KẾ TIẾP (người dùng chốt 21/12 ~21:57)
@@ -83,7 +83,7 @@
 - **Luật đo:** mỗi bước đo số nền trước khi code, đo từng dòng, báo 2 bảng sau mỗi lô (chung + từng món; từng dòng). Dòng chưa đạt thì không xin sang bước kế.
 - **1 lô = 3 trận chỉ bản mới**, so với số đã có của bản trước.
 - **Chủ động hỏi** khi vướng, thấy cần đổi, hoặc thắc mắc. Lỗi kỹ thuật nhỏ tự sửa.
-- **Agent Claude = Opus, effort high.** Không gọi dậy agent Fable cũ. Mỗi lúc 1 agent + 1 phiên Codex.
+- **Agent Claude = Fable 5.2, effort high** (đổi lại ~22:10; ~17:00–22:10 là Opus). Không gọi dậy agent Opus cũ để làm tiếp. Mỗi lúc 1 agent + 1 phiên Codex.
 - **Gọi skill thật** (công cụ Skill), không chỉ đọc file. Chưa gọi `codex-soi` thì `codex exec` bị chốt `.claude/hooks/chan_codex.py` chặn; dấu dùng được 2 giờ.
 - Dựng và đánh trận TẬP phòng khoá thì chủ động làm, không hỏi. Chỉ tập trên HLM36 (và xyztt).
 

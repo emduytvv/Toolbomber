@@ -1,6 +1,6 @@
 # Đề bài bước 2 (mở lại) · ĐƯỜNG MOVE NÂNG CAO làm đường đi mặc định · viết 21/12/2026 ~21:58
 
-Thuộc [ke_hoach_pro_v2.md](ke_hoach_pro_v2.md) bước 2. Người làm: 1 agent Claude Opus, effort high (tư duy + code). Người soi: Codex. Người dùng đã bàn và duyệt tư duy ngày 21/12 ~21:30–21:57 ([CHOT.md](../../CHOT.md) mục 4, khối "BÀN LẠI BƯỚC 2").
+Thuộc [ke_hoach_pro_v2.md](ke_hoach_pro_v2.md) bước 2. Người làm: 1 agent Claude Fable 5.2, effort high (tư duy + code; người dùng đổi 21/12 ~22:10, việc 0 do agent Opus bắt đầu rồi bàn giao: `tai_lieu/ban_giao/buoc2_viec0_ban_giao.md`). Người soi: Codex. Người dùng đã bàn và duyệt tư duy ngày 21/12 ~21:30–21:57 ([CHOT.md](../../CHOT.md) mục 4, khối "BÀN LẠI BƯỚC 2").
 Ảnh minh hoạ: [duong_move_nang_cao.png](../duong_move_nang_cao.png), [nua_o_cot_c2.png](../nua_o_cot_c2.png), [nua_o_hang_h5.png](../nua_o_hang_h5.png).
 
 ```

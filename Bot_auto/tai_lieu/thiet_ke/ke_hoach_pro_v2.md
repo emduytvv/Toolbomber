@@ -4,7 +4,7 @@ Nguồn: [thao_luan_slide_20261220.md](thao_luan_slide_20261220.md) (mục 5 là
 
 ## Quy trình (người dùng chốt 20/12/2026 ~08:25, bổ sung ~08:45; "mọi thứ chủ động, cần gì cứ hỏi")
 - **Làm TỪNG BƯỚC, không code thẳng cả 7 bước.** Bước nhiều điều (3, 4) chia thành 2–3 gói nhỏ, mỗi gói chạy đủ vòng dưới.
-- **Agent Claude OPUS, effort high làm CẢ tư duy lẫn code** (người dùng đổi 21/12 ~17:00, trước đó Fable 5.2). **Codex review.**
+- **Agent Claude FABLE 5.2, effort high làm CẢ tư duy lẫn code** (người dùng đổi lại 21/12 ~22:10; từ ~17:00 tới lúc đó là Opus). **Codex review.**
 - **CHIA VIỆC (người dùng chốt 20/12 ~15:25, sau 2 lần đổi ý):** agent Claude **Fable 5.2 high** = tư duy + code nhiệm vụ chính; **Codex phiên A = soi**; **Codex phiên B (phiên khác) = sửa những gì phiên A tìm ra**, rồi phiên A kiểm lại. Áp dụng sau khi agent Opus vòng 2a xong: vòng 2b (bảng điểm, quy tắc kết luận), vòng sửa bước 1 (sổ địch), sửa sau các lô. Codex hết usage thì báo người dùng và đợi.
 - **Mỗi lúc chỉ 1 việc, KHÔNG chạy nhiều agent song song** (tốn token, usage không hồi kịp).
 - **Codex hết usage thì BÁO người dùng rồi ĐỢI, không dùng Claude review thay** (người dùng nhắc lại 20/12 ~09:20).
