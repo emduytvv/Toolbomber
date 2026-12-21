@@ -26,3 +26,4 @@ LUẬT
 - Script tạm ở thư mục con mới dưới /private/tmp, chạy python -I. Đừng in nguyên văn log / bản ghi.
 - PY = ~/SacNuocAutoClick/.venv/bin/python.
 - BÁO CÁO: tai_lieu/phan_tich/20261221_buoc3_goi_a_soi_sua1.md (tối đa ~40 dòng). VIẾT FILE SỚM (sau câu 1–2) rồi bổ sung từng câu (tài khoản có thể hết lượt giữa chừng). Dòng cuối: <!-- DU -->
+Bản sửa để soi: commit cf33657 (gốc 0abbb53). Bộ lọc phòng giả trên cf33657 đang chạy lại (do_dac/ban_ghi/kiem_nhanh_1504.log); bàn tay 144/144.

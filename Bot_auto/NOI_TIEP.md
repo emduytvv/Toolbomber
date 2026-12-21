@@ -2,7 +2,15 @@
 
 Người dùng dặn 13:59: "tóm tắt vào folder để tôi compact". File này là bản ghi đó. Số liệu từng lô + từng vòng: bảng "Tiến độ" cuối [tai_lieu/thiet_ke/ke_hoach_pro_v2.md](tai_lieu/thiet_ke/ke_hoach_pro_v2.md). Bản NOI_TIEP dài của sáng 21/12 (từng mốc 04:50 → 13:22): `git show 4d38cbe:Bot_auto/NOI_TIEP.md`.
 
-## 0a. CẬP NHẬT 14:20 ngày 21/12 (đọc mục này trước, nó thay mục 0 và việc 1–2 của mục 1)
+## 0b. CẬP NHẬT 15:15 ngày 21/12 (MỚI NHẤT; đọc mục này trước)
+- **Nền đang dùng: `cf33657` = bước 3 gói A đã qua Codex sửa 1** (báo cáo [20261221_buoc3_goi_a_sua1.md](tai_lieu/phan_tich/20261221_buoc3_goi_a_sua1.md); Codex hết lượt lần 8 lúc 14:45 giữa chừng, người dùng báo có lại ~14:51, đã làm nốt). Bàn tay chạy RIÊNG 144/144; lọc `1504`: diễn tập 40/40 + bàn cảnh 187/187 dính 0, hết đường 0, văng 0. Lượt lọc đó bàn tay báo 7 SAI giả vì máy quá tải (người dùng mở League of Legends + Codex + 8 luồng, tải 25): **bàn tay có ca nhạy giờ thật, máy nặng thì chạy lại riêng**.
+- **ĐANG CHẠY 3 thứ:**
+  1. **Agent Fable gói 3B** `a1537ee689314babe` (từ 15:13; đề bài [de_bai_buoc3_goi_b.md](tai_lieu/thiet_ke/de_bai_buoc3_goi_b.md), gốc `cf33657`, thư mục tạm `scratchpad/buoc3_goi_b/`). Xong → kiểm diff ngoài danh sách → lọc → commit → lô → Codex soi → Codex khác sửa → báo người dùng số bước 3 → HỎI sang bước 4.
+  2. **Phiên Codex soi `01a2913b-…` kiểm lại bản sửa** (từ 15:05, PID bash `21277`, đề bài `tai_lieu/de_bai/codex_soi_buoc3_goi_a_sua1.txt`, log `do_dac/ban_ghi/codex_log/soi_buoc3_goi_a_sua1.log`, dấu `XONG_CODEX_SOI_SUA1 ma`, báo cáo `tai_lieu/phan_tich/20261221_buoc3_goi_a_soi_sua1.md`).
+  3. **Lệnh chờ lô 17** (chạy rời PID `32841`, log `do_dac/ban_ghi/lo17.log`, script `scratchpad/lo17/cho_lo17.sh` → `lo17.sh`): mỗi 60 s hỏi `truoc_tran.py`; khi người dùng đóng League of Legends thì TỰ đánh lô 17 `--cu ee8f5d7 --moi cf33657 --ten lo17` (khoá bận thì thử lại). Dấu kết thúc `XONG_LO17 ma`. Xong → `PY cham/bang_diem.py --lo do_dac/ban_ghi/lo_lo17.json` → nối phiên Codex soi để soi lô 17.
+- Sau các việc trên, Codex còn nợ: bộ mẫu đòn món việc B + D; đề xuất sửa bảng điểm (ghép "bào" sớm 350 ms).
+
+## 0a. (cũ) CẬP NHẬT 14:20 ngày 21/12
 - **Game HLM36 ĐÃ ĐƯỢC TRẢ QUYỀN** (người dùng 14:11 "bạn làm đi"): gỡ cờ, tool rời phòng R1011 về sảnh 14:15, `truoc_tran.py` = NÊN ĐÁNH.
 - **Codex soi lô 15 + 16 XONG 14:15** ([20261221_pro_lo15_16.md](tai_lieu/phan_tich/20261221_pro_lo15_16.md), commit `b49c4ff`): **A · GIỮ `0abbb53`**. Lô 16 đảo chiều lô 15 (máy chết 2 → 10; gộp nhốt do bom mình / phút 2,33 → 2,68; Phi tiêu ích 4/8 → 6/7; dính 0). Nhưng P mới trong trận thật chưa hơn phép cũ (Brier 40 cú rõ 0,234 → 0,274) + 2 lỗi tính + nhãn `pro_mon_kq` sai + giờ đặt → nổ của Bóng điều khiển ước trễ gấp đôi.
 - **ĐANG CHẠY (từ 14:17): phiên Codex SỬA não `01a294ae-…`**, PID bash `82181`, đề bài `tai_lieu/de_bai/codex_sua_buoc3_goi_a.txt` (7 việc), log `do_dac/ban_ghi/codex_log/sua_buoc3_goi_a.log`, dấu kết thúc `XONG_CODEX_SUA_3A ma`, báo cáo `tai_lieu/phan_tich/20261221_buoc3_goi_a_sua1.md`. Được sửa: `tinh_trung.py`, `mon_danh.py`, `kiem_pro.py` (thêm ca), khối `trung`.
