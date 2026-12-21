@@ -56,7 +56,9 @@ ngoặc), chỉ giữ TƯ DUY + LUẬT GAME, bỏ phần riêng của bot nhìn 
   (người dùng 18/12/2026: "có dữ liệu thì 1 map đủ rồi, cần gì 2 map"). Sau này nhiều nick: não mỗi nick chỉ dùng dữ liệu
   của chính nó (34).
 - Ở sân test **chưa đánh máy**: chỉ né + di chuyển + farm + nhặt đồ (người dùng 18/12/2026).
-- **1 lô = 2 trận mỗi nick**, rồi phân tích + sửa, không chạy lặp nhiều lô khi chưa sửa gì (37). **Não pro từ 20/12/2026: 1 lô = 6 trận XEN KẼ bản cũ / bản mới** (người dùng chốt sau báo cáo soát quy trình; `tai_lieu/thiet_ke/ke_hoach_pro_v2.md`).
+- **1 lô = 2 trận mỗi nick**, rồi phân tích + sửa, không chạy lặp nhiều lô khi chưa sửa gì (37). ~~Não pro từ 20/12/2026: 1 lô = 6 trận XEN KẼ bản cũ / bản mới~~ (bỏ 21/12).
+- **NÃO PRO TỪ 21/12/2026 ~16:20 (người dùng, nguyên văn): "từ lần sau cứ đánh 3 trận mới là đủ rồi, rồi so với 3 trận bản trước là được"; "tôi không hiểu sao đã có thông số mà lại đi đánh lại".** → **1 lô = 3 trận, CHỈ đánh bản MỚI; so với số ĐÃ CÓ của bản ngay trước** (bản mới của lần này là bản cũ của lần sửa sau). KHÔNG đánh lại bản cũ. Claude chính lưu ý (đã nói với người dùng): cùng một bản mỗi lô 3 trận dao động lớn (gói B: 3,22 / 2,57 / 2,89 / 2,21 nhốt / phút) nên khi so phải nhìn cả các lô cũ của bản trước, không kết luận mạnh từ chênh lệch nhỏ.
+- **Người dùng 21/12 ~16:22 (nguyên văn): "bị 1 lỗi nữa là cứ mỗi lần tôi click vào game bom là nó tự dừng lại"** → đây là LỖI: người dùng click / đưa cửa sổ game lên trước để XEM thì tool KHÔNG được dừng. Chỉ dừng khi có dấu hiệu người dùng thật sự điều khiển (game nhận phím lạ kéo dài). Hôm 21/12 lô đứt 3 lần vì thế (13:58, 16:10, 16:20).
 - Săn boss: 2 nick BLUEE + xyztt (19/12/2026, mục 11; thay ý 1 nick cũ (52)). Map nào tỉ lệ cũng như nhau, cứ tạo phòng lại
   liên tục (53).
 

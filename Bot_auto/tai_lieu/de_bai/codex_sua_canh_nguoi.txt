@@ -1,0 +1,23 @@
+Bạn là PHIÊN CODEX SỬA HẠ TẦNG của não HLM36 (bạn đã viết cổng khoá + CanhNguoi ở các vòng sửa hạ tầng trước). Việc: sửa LỖI người dùng vừa báo. ~15 phút, làm gọn. Viết tiếng Việt có dấu, câu ngắn. Đường dẫn tính từ ~/BomberTool/Bot_auto.
+
+LỜI NGƯỜI DÙNG (21/12 ~16:22, nguyên văn): "bị 1 lỗi nữa là cứ mỗi lần tôi click vào game bom là nó tự dừng lại". Họ click / đưa cửa sổ game lên trước để XEM bot đánh, không điều khiển.
+Hôm nay lô trận thật đứt 3 lần vì thế: 13:58:02 (lô 16), 16:10:17 (lô 17), 16:20:16 (lô 17b), log đều ghi "CỔNG KHOÁ: người dùng đã cầm game (… game ở trước)" rồi mã 7. Đã ghi vào CHOT.md mục 3.
+ĐỌC TRƯỚC: nao_pro/dieu_phong.py lớp `CanhNguoi` (quanh 750–790: `_truoc`, `kiem`, `_vong`); nao_pro/vong_pro.py `_phim_la` (quanh 289–320); nao_pro/an_toan.py phần cờ nhường (200–225); nao_pro/kiem_ha_tang.py các ca về CanhNguoi / cờ nhường.
+BẢN ĐANG CÓ: HEAD nhánh bot-auto. LƯU Ý: cây làm việc đang có sửa dở của agent khác ở nao_pro/mon_danh.py, tinh_trung.py, nao_pro.py, kiem_pro.py, thong_so_pro.json, lap_don.py: TUYỆT ĐỐI không đụng các file đó.
+
+VIỆC PHẢI SỬA
+1. `CanhNguoi.kiem` (dieu_phong.py): "game ở trước" và "không xác định được cửa sổ ở trước" KHÔNG còn làm hỏng cổng, KHÔNG đặt cờ nhường, KHÔNG dừng luồng canh. Hành vi mới mặc định: chỉ ghi MỘT dòng log mỗi lần trạng thái đổi
+   (game lên trước / game hết ở trước), tool đánh tiếp và dọn phòng như thường. Giữ một CÔNG TẮC để bật lại cách cũ (hằng / khoá cấu hình cạnh chỗ hợp lý, ví dụ `KHOA_KHI_GAME_TRUOC = False`), ghi chú ngày + lời người dùng.
+2. Dấu hiệu "người dùng thật sự cầm game" từ nay chỉ còn `_phim_la` (game nhận hướng lạ kéo dài sau khi bot nhả hết): GIỮ nguyên, và kiểm nó không phụ thuộc CanhNguoi (vẫn chạy khi cửa sổ ở trước).
+   Khi cửa sổ đổi tiêu điểm game xoá phím đang giữ (nhận (0, 0)): bot đã có "nhấn lại ngay"; kiểm đường đó vẫn đúng khi người dùng click vào game giữa trận (không coi cú mất phím do đổi tiêu điểm là "người dùng bấm").
+   Soát trên 2 bản ghi thật quanh lúc bị khoá: do_dac/ban_ghi/20261221_161828_pro.jsonl.gz (khoá 16:20:16) và trận thứ tư của lô 17 (bắt đầu 16:07:46, khoá 16:10:17): trước lúc khoá `huong_nhan` có về (0, 0) không, bot có nhấn lại không. Nêu số.
+3. Ngoài trận (dựng phòng, phòng chờ, dọn phòng): các chốt xác minh sau từng cú bấm đã có (đúng mã phòng, khoá, số máy, màn) giữ nguyên; không thêm chốt mới dựa trên cửa sổ ở trước.
+4. `nao_pro/kiem_ha_tang.py`: ca nào đang chờ "game ở trước → nhường / mã 7" thì đổi theo hành vi mới (liệt kê từng ca đã đổi + lý do); thêm ca: công tắc tắt (mặc định) → game ở trước không nhường, lô chạy tiếp; công tắc bật → như cũ; `_phim_la` vẫn dừng khi có hướng lạ kéo dài.
+5. Cập nhật chú thích đầu file nao_pro/an_toan.py (dòng 14 về cờ nhường) và mục liên quan trong tai_lieu/ban_giao/hlm36.md (nếu có nhắc "game ở trước") cho đúng hành vi mới.
+KHÔNG làm: không đổi cách gửi phím / chuột, không kéo cửa sổ, không thêm việc gì chiếm chuột / bàn phím / màn hình; không đổi các chốt phòng khoá, mã thoát 7 / 10 / 11; không sửa cham/.
+
+Được sửa ĐÚNG: nao_pro/dieu_phong.py, nao_pro/vong_pro.py (chỉ khi việc 2 cần), nao_pro/an_toan.py (chú thích / hằng công tắc), nao_pro/kiem_ha_tang.py, tai_lieu/ban_giao/hlm36.md. Ngoài danh sách = KHÔNG đụng.
+SỐ PHẢI ĐẠT (tự chạy, báo số thật + lệnh): `PY nao_pro/kiem_ha_tang.py` đạt hết (trước đây 84/84; nêu số mới) + ca mới sai trên bản đang có; `PY -m py_compile` các file đã sửa.
+LUẬT: không chạy / mở game, không gửi phím / chuột, không mở socket /tmp/sacnuoc_*, không chạy danh_lo.py / phong_lo.py / truoc_tran.py / vong_pro.py --choi; không commit git; không tạo .bak.
+  Lệnh nặng qua do_dac/nang.sh, mỗi lệnh chạy xong là thoát. Script tạm ở thư mục con mới dưới /private/tmp, chạy python -I. Sửa bằng apply_patch. PY = ~/SacNuocAutoClick/.venv/bin/python.
+BÁO CÁO: tai_lieu/phan_tich/20261221_sua_canh_nguoi.md (~20 dòng): sửa gì ở hàm nào; số ở việc 2; ca kiểm đã đổi / thêm; điều còn lo (nhất là: người dùng click vào game làm mất phím bao lâu; rủi ro khi họ gõ phím thật lúc cửa sổ game đang ở trước). VIẾT SỚM rồi bổ sung. Dòng cuối: <!-- DU -->
