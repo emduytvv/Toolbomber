@@ -24,6 +24,12 @@ def _khop(a, mau):
 class Dung800(dung_phong.Dung):
     """chọn Thuyền Chiến 15 khi cửa sổ là 800x632: mẫu của train/ cắt ở 1200 nên điểm thấp hơn (nhóm 0,71, 5 sao 0,89, khác <= 0,54) -> ngưỡng riêng"""
     NHOM, SAO, TEN, CK = 0.62, 0.8, 0.65, 0.85
+    XEM, MAU_XEM = 0.8, cv2.imread(os.path.join(GOC, "Bot_auto", "nao_pro", "mau", "xem_tc15_800.png"))   # hình thu nhỏ bàn thuyền ở ô xem trước
+
+    def xem_dung(self, a):
+        """Ô xem trước đang là bàn Thuyền Chiến 15? So HÌNH, không so tên: admin đổi tên (Leo hạng 9), và nhóm Leo hạng có nhiều dòng 5 sao"""
+        d = _khop(a[176:304, 156:304], self.MAU_XEM)[0]; phong.ghi("xem_tc15_800", d)
+        self.ly_map = f"hình xem trước {d:.4f}, cần > {self.XEM}"; return d > self.XEM
 
     def ten_dung(self, a, vung):
         y0, y1, x0, x1 = vung; mau = (dung_phong.TEN_TC15, dung_phong.TEN_TC15_L9) if x0 < 400 else (dung_phong.TEN_PHONG, dung_phong.TEN_PHONG_L9)
@@ -55,13 +61,14 @@ class Dung800(dung_phong.Dung):
             if a is None or not phong.co_ban_do(a):
                 self.ly_map = "mất ảnh bảng chọn"
                 return False
-            s, p = _khop(a[205:510, 500:560], dung_phong.SAO5)
-            if s > self.SAO:
+            # Đang chọn sẵn thì dòng tô sáng không khớp mẫu 5 sao: xác nhận luôn, không đi tìm dòng khác.
+            dung = self.xem_dung(a); s, p = _khop(a[205:510, 500:560], dung_phong.SAO5)
+            if not dung and s > self.SAO:
                 t.bam(415, 205 + p[1] + 8); time.sleep(0.7); b = t.chup()
-                if self.ten_dung(b, (148, 172, 150, 310)):
-                    t.bam_den(phong.XN_BAN_DO, lambda x: not phong.co_ban_do(x), ten="XÁC NHẬN map"); time.sleep(0.5)
-                    return self.phong_dung(t.chup())
-                continue
+                dung = b is not None and self.xem_dung(b)
+            if dung:
+                t.bam_den(phong.XN_BAN_DO, lambda x: not phong.co_ban_do(x), ten="XÁC NHẬN map"); time.sleep(0.5)
+                return self.phong_dung(t.chup())
             sao = s
             s, p = _khop(dung_phong.mask(a[205:510, 325:630]), dung_phong.NHOM_TC)
             self.ly_map = f"tìm dòng 5 sao {sao:.4f}, cần > {self.SAO}, nhóm {s:.4f}, cần > {self.NHOM}"

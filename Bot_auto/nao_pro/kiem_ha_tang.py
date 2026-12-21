@@ -1023,19 +1023,42 @@ class Thu(unittest.TestCase):
         dp.XEM_TOAN_BO = (490,170)
         bang = self.anh_map["bang_chon"]
         # Dòng 5 sao và ô xem trước giả. Vùng tên trong phòng giữ nguyên ba ảnh thật.
-        dp.SAO5 = dp.TEN_TC15 = dp.TEN_TC15_L9 = np.arange(90,dtype=np.uint8).reshape(5,6,3)
-        bang[245:250,500:506] = bang[155:160,200:206] = dp.SAO5
+        dp.SAO5 = np.arange(90,dtype=np.uint8).reshape(5,6,3)
+        dp.NHOM_TC, dp.CONG, dp.TRU = np.arange(30,dtype=np.uint8).reshape(5,6), dp.SAO5, dp.SAO5
+        dp.mask = lambda a: a[...,0]
+        bang[245:250,500:506] = dp.SAO5
         def doi(xy):
             if xy == CP.CHON_BAN_DO:
                 self.bang, self.anh = True, bang
+            elif xy == (415,253):
+                self.anh = bang.copy()
+                self.anh[184:296,164:296] = self.ph.d.MAU_XEM
             elif xy == CP.XN_BAN_DO:
                 self.bang, self.anh = False, self.anh_map["leo9"]
-                r.update(map="warship")
+                r.update(map="army")
         self.apres = doi
         self.assertTrue(self.ph.dung())
         self.assertEqual(self.gui,[CP.CHON_BAN_DO,dp.XEM_TOAN_BO,(415,253),CP.XN_BAN_DO])
         self.assertFalse(self.cong.bang_map)
         self.assertTrue(p.xac_minh(self.ph,self.cong,"R344")[0])
+
+    def test_map_dang_chon_san(self):
+        """Bàn thuyền đang chọn sẵn, còn dòng 5 sao khác: xác nhận luôn, không bấm dòng đó"""
+        r = self.map_gia()
+        dp = sys.modules["dieu_khien"].dung_phong
+        dp.XEM_TOAN_BO = (490,170)
+        bang = self.anh_map["bang_chon"]
+        dp.SAO5 = np.arange(90,dtype=np.uint8).reshape(5,6,3)
+        bang[245:250,500:506] = dp.SAO5
+        bang[184:296,164:296] = self.ph.d.MAU_XEM
+        def doi(xy):
+            if xy == CP.CHON_BAN_DO: self.bang, self.anh = True, bang
+            elif xy == CP.XN_BAN_DO:
+                self.bang, self.anh = False, self.anh_map["leo9"]
+                r.update(olabel="Leo hạng 9",omap="Patrit14",map="army")
+        self.apres = doi
+        self.assertTrue(self.ph.dung())
+        self.assertEqual(self.gui,[CP.CHON_BAN_DO,dp.XEM_TOAN_BO,CP.XN_BAN_DO])
 
     def test_map_anh_800(self):
         """Ba vùng ảnh thật 800, chỉ nhận Leo hạng 9 khi thiếu khoá bản đồ"""
@@ -1049,8 +1072,9 @@ class Thu(unittest.TestCase):
         """Bộ nhớ đủ từng khoá hoặc cả hai, không chọn lại dù ảnh tên trượt"""
         r = self.map_gia()
         self.ph.d.chon = Mock(return_value=False)
-        for label, omap in (("Thuyền Chiến 15",None), (None,"Patrit14"), ("Thuyền Chiến 15","Patrit14")):
-            r.update(olabel=label,omap=omap,map="warship")
+        for label, omap, nhom in (("Thuyền Chiến 15",None,"warship"), (None,"Patrit14","warship"), ("Thuyền Chiến 15","Patrit14","warship"),
+                                  ("Leo hạng 9","Patrit14","army"), ("Leo hạng 9","","army"), ("Tên mới","Patrit14","army")):
+            r.update(olabel=label,omap=omap,map=nhom)
             self.assertTrue(self.ph.dung())
             self.assertTrue(p.xac_minh(self.ph,self.cong,"R344")[0])
         self.ph.d.chon.assert_not_called()
@@ -1059,9 +1083,8 @@ class Thu(unittest.TestCase):
         """Ảnh khớp không cứu được trường bộ nhớ sai hay mâu thuẫn"""
         r = self.map_gia()
         self.anh = self.anh_map["leo9"]
-        for k,v in (("omap","Patrit13"),("olabel","Thuyền Chiến 14"),("map","village"),("omap",True)):
-            r.update(olabel="Thuyền Chiến 15",omap="Patrit14",map="warship")
-            r[k]=v
+        for label, omap in (("Thuyền Chiến 15","Patrit13"), ("Leo hạng 1","Camp08"), ("Leo hạng 1",""), ("Leo hạng 9",True)):
+            r.update(olabel=label,omap=omap,map="army")
             self.assertFalse(self.ph.d.phong_dung(self.anh))
             self.assertFalse(p.xac_minh(self.ph,self.cong,"R344")[0])
 

@@ -642,10 +642,11 @@ def _map_800(cong, a, room):
     if getattr(a, "shape", ()) != (632, 800, 3): return False, "thiếu ảnh phòng 800×632"
     if phong.co_ban_do(a): return False, "bảng chọn bản đồ còn mở"
     label, ma, nhom = (room.get(k) for k in ("olabel", "omap", "map"))
-    sai = (label not in (None, "", "Thuyền Chiến 15") or ma not in (None, "", "Patrit14")
-           or nhom not in (None, "", "warship"))
-    if not sai and (label or ma): return True, "bộ nhớ Thuyền Chiến 15"
-    # Bộ nhớ sai thì điểm chỉ để chẩn đoán. Không dùng nhóm warship để nhận TC15.
+    # Mã map là chuẩn. Tên và nhóm đổi theo admin (đo 21/12/2026: "Leo hạng 9", nhóm army, mã vẫn Patrit14) nên chỉ xét tên khi thiếu mã.
+    if ma == "Patrit14": return True, f"bộ nhớ Patrit14 ({label})"
+    sai = ma not in (None, "") or label not in (None, "", "Thuyền Chiến 15", "Leo hạng 9")
+    if not sai and label: return True, f"bộ nhớ {label}"
+    # Bộ nhớ sai thì điểm chỉ để chẩn đoán.
     vung = a[372:402, 640:780]
     def diem(mau):
         if mau is None: return -1.
