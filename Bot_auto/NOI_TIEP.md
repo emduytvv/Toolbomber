@@ -2,19 +2,19 @@
 
 Đọc file này trước, rồi [CLAUDE.md](../CLAUDE.md) và [CHOT.md](CHOT.md) (mục 3, mục 8 và các dòng ghi ngày 21/12). Bản dài trước đó (từng mốc giờ trong ngày): `git show 6813401:Bot_auto/NOI_TIEP.md`.
 
-## 1. Đang ở đâu
+## 1. Đang ở đâu (cập nhật 21/12 ~22:00)
 - **Mục tiêu:** bot HLM36 tự chơi bằng dữ liệu bộ nhớ game (chỉ đọc), đích là đánh như pro. Kế hoạch 7 bước: [ke_hoach_pro_v2.md](tai_lieu/thiet_ke/ke_hoach_pro_v2.md).
-- **Bản não đang dùng: `e6ca429`** (nhánh `bot-auto`, chưa đẩy lên mạng). Gồm bước 3 gói A (phép tính trúng P) + gói B sửa 2 (Bóng điều khiển). Đánh lô thì dùng commit MỚI NHẤT của nhánh (não y hệt `e6ca429`, thêm phần chép số cho bảng theo dõi; dùng commit cũ thì bảng có thể trống).
-- **Máy (20:05):** game HLM36 PID 4339 (bản 3.0.1) ở SẢNH, không phòng mở. Không lô, không Codex, không agent nào đang chạy. Có thêm một game khác bản 3.0.2 đang mở, không phải phiên này mở: game vừa có bản mới, HLM36 cập nhật thì phải mở bằng `dylib/mo_game.sh 1` và kiểm lại ô nhớ.
-- **Người dùng dặn: tổng kết rồi chuyển agent.** Phiên cũ đã dừng, không làm tiếp bước 2.
+- **Bản não đang dùng: `e6ca429`** (nhánh `bot-auto`, chưa đẩy lên mạng). Đầu nhánh `c09abc6` (não y hệt, thêm thước `cham/do_buoc2.py` + đề bài).
+- **ĐANG LÀM: bước 2 mở lại = ĐƯỜNG MOVE NÂNG CAO** (người dùng bàn + duyệt 21/12 ~21:30–21:57, CHOT.md mục 4 khối "BÀN LẠI BƯỚC 2"). Đề bài + SỐ NỀN: [de_bai_buoc2_duong_nang_cao.md](tai_lieu/thiet_ke/de_bai_buoc2_duong_nang_cao.md).
+- **Agent Opus high `a902e2002d1bbdf79`** (mở 22:00): đang làm VIỆC 0 (lỗi thả chen mất lối, 192205 giây 153). Xong thì Claude chính commit rồi **SendMessage cho chính agent này** làm VIỆC 1 (đường nâng cao). Không mở agent mới.
+- **Máy (22:00):** game HLM36 PID 4339 (3.0.1) còn mở. Không lô, không Codex đang chạy. Game đã có bản 3.0.2: HLM36 cập nhật thì mở bằng `dylib/mo_game.sh 1` và kiểm lại ô nhớ.
 
-## 2. VIỆC KẾ TIẾP, theo thứ tự người dùng chọn (~19:10)
-1. ~~Codex soi lô 19~~ **XONG: A, giữ `e6ca429`, gói 3B đã khép** ([20261221_buoc3_goi_b_soi3.md](tai_lieu/phan_tich/20261221_buoc3_goi_b_soi3.md), có phán quyết). Ba lần hết đường: hai lần máy thả bom phủ từ xa (còn chỗ chờ thật), một lần **bot tự thả chen làm mất lối của mình** (192205 giây 153; `nao_pro.py:789,819–823,869–880,1185–1198`): sửa chỗ này ĐẦU TIÊN khi vào bước 2, trước khi nới cửa nối.
-2. **QUAY LẠI BƯỚC 2 (nửa ô), làm đạt từng dòng.** Người dùng: "bước 2 có vẻ đang chưa đạt mà lỡ qua mất rồi". Bước 2 khép sớm lúc 11:45.
-   - TRƯỚC khi code: viết `cham/do_buoc2.py` đo đủ 5 dòng, lấy số nền từ 9 trận ở mục 3, viết đề bài theo [mau_de_bai.md](tai_lieu/thiet_ke/mau_de_bai.md), cho người dùng duyệt tư duy rồi mới giao code.
-   - Số nền thô đã có (mục 4).
-3. **Làm tiếp bước 3**, bắt đầu từ "kéo 2–3 quả rồi mới Đinh / tiêu / kích" (`cum.keo_kich`, mới là bản nháp, đang tắt). Đây cũng là đường duy nhất để Phi tiêu dùng đều lại. Trước đó sửa `cham/do_buoc3.py` (mục 5).
-4. Đủ cả 8 dòng của bước 3 mới xin người dùng sang bước 4.
+## 2. VIỆC KẾ TIẾP (người dùng chốt 21/12 ~21:57)
+1. Việc 0 xong → `git diff --stat` kiểm file cấm → commit → giao việc 1.
+2. Việc 1 xong → `cham/kiem_nhanh.sh` → Codex soi diff (gọi skill `codex-soi` trước) → `truoc_tran.py` → lô 20 (3 trận, chỉ bản mới) → `bang_diem.py` + `do_buoc2.py --cu 191851 192205 192520 --moi …` → báo người dùng 2 bảng (chung + từng món; từng dòng).
+3. **Sau đường nâng cao: GỘP bước 2 + bước 3 làm chung** (người dùng): Bóng điều khiển "đặt → sang ô kề → nổ", nối sát từ đường, Phi tiêu (kiểm phòng giả, trận thật ghi "chưa đủ mẫu"), rồi "kéo 2–3 quả rồi mới Đinh / tiêu / kích" (`cum.keo_kich`). Trước đó sửa `cham/do_buoc3.py` (mục 5).
+4. Đủ các dòng của bước 2 + 3 mới xin người dùng sang bước 4.
+- Người dùng đã trả lời: đi nửa ô GẦN NHƯ CẢ TRẬN; chỗ hẹp đứng giữa bình thường; đầu trận farm là chính; dải hẹp của đường hàng Claude tự tìm cách. Nói chuyện ô với người dùng bằng H1–H13 / C1–C15.
 
 ## 2b. BẢNG THEO DÕI cạnh game (bước 1 hiện ra cho người dùng xem, xong 21/12 ~20:05)
 - `nao_pro/bang_theo_doi.py`: **hai cửa sổ** "Theo dõi ĐỊCH" và "Theo dõi MÌNH" (bảng di chuyển), icon cắt từ game ở `nao_pro/mau/icon/`. Ảnh: [đánh máy](tai_lieu/bang_theo_doi_danh_may.jpg), [rank 1 đấu 1](tai_lieu/bang_theo_doi_rank.jpg) (rank là giả lập, chưa có trận thật).
