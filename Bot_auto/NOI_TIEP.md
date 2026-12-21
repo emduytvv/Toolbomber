@@ -5,7 +5,7 @@ Người dùng dặn 13:59: "tóm tắt vào folder để tôi compact". File n�
 ## 0. NGAY LÚC NÀY (14:00 ngày 21/12)
 - **Đang ở BƯỚC 3 (ba món kích nổ), gói 3A đã code xong, đang chờ chấm.** Bước 0, 1, 2 đã khép.
 - **GAME HLM36 ĐANG BỊ TOOL TỰ KHOÁ (cờ nhường quyền):** 13:58:02 giữa trận 6/6 của lô 16, tool thấy cửa sổ game được đưa lên trước ("người dùng đã cầm game") → không gửi phím / chuột nữa, KHÔNG dọn phòng. HLM36 (PID 4339, nick `xHyo`) đang ở PHÒNG CHỜ của phòng khoá **R1011** cùng 4 máy. **KHÔNG đụng game cho tới khi người dùng nói "trả quyền"**; khi đó: `PY nao_pro/an_toan.py --tra-quyen 4339` → `PY nao_pro/phong_lo.py dung_roi` hoặc đường dọn của tool để về sảnh → `PY nao_pro/truoc_tran.py` phải ra NÊN ĐÁNH. Chưa trả quyền thì `truoc_tran.py` báo KHÔNG NÊN ĐÁNH (đúng).
-- **Codex:** hết credits lần 7 lúc 12:32; **người dùng báo 13:59 "có codex rồi"**. Không phiên Codex nào đang chạy lúc viết file này (xem mục 1 việc 1: giao soi ngay sau khi viết xong). Không agent Claude nào đang chạy. Không lô nào đang chạy.
+- **Codex:** hết credits lần 7 lúc 12:32; **người dùng báo 13:59 "có codex rồi"**. **ĐANG CHẠY đúng 1 việc (từ 14:01): Codex SOI lô 15 + 16 + diff gói 3A** (mục 1 việc 1; chạy rời, PID bash `80815`, kết thúc có dòng `XONG_CODEX_SOI_LO1516 ma` trong log; lúc 14:02 đã chạy thật, 0 lỗi credits). Sau compact: `kill -0 80815` còn sống thì đặt lệnh chờ nền theo PID; đã xong thì đọc báo cáo `tai_lieu/phan_tich/20261221_pro_lo15_16.md`; log có "out of credits" thì báo người dùng. Không agent Claude nào đang chạy. Không lô nào đang chạy.
 - Cây làm việc sạch phần của mình (`TIEN_DO.md` và `san_boss/` là của phiên cày vàng, không commit hộ).
 
 ## 1. VIỆC TIẾP THEO, theo thứ tự (làm luôn, không hỏi, trừ chỗ ghi HỎI)
