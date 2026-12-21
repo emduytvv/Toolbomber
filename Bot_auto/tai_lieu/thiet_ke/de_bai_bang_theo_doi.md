@@ -5,6 +5,8 @@ Bản đầu đã chạy, commit `699a6ec`: `nao_pro/bang_theo_doi.py` (đọc d
 
 6 dòng của bước 1 (bảng phải thể hiện đủ): pet gì + còn mấy lượt cứu; còn Kim không, mấy khiên, mấy Lò xo, mấy món dame; tốc + tầm bom; giờ khiên của địch và của mình; phản xạ thật + thói quen rẽ từng đối thủ; luật rank (không khiên tự động, hết giờ là hoà).
 
+> **ĐỔI ~19:55 (người dùng): "làm thành 2 tab riêng, 1 tab địch 1 tab mình cho dễ nhìn, bảng di chuyển cho to xíu dễ nhìn".** Hai cửa sổ riêng hiện cùng lúc trong một tiến trình: "Theo dõi ĐỊCH" và "Theo dõi MÌNH" (bảng di chuyển là phần chính, ô bàn 26–30 px); nhớ vị trí người dùng kéo; đóng cả hai mới thoát; `--png` ra hai ảnh.
+
 ## Việc
 1. **Thử trực tiếp 1 trận tập** (được phép, không hỏi): từ `Bot_auto/`,
    `python3 do_dac/chay_roi.py do_dac/ban_ghi/thu_bang.log bash -c "cd ~/BomberTool/Bot_auto && ~/SacNuocAutoClick/.venv/bin/python -u nao_pro/danh_lo.py --cu 699a6ec --moi 699a6ec --so 1 --ten thu_bang; echo XONG_THU ma \$?"` (in PID; chờ nền theo PID, không ngồi `sleep` dài).
