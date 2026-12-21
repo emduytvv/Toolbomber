@@ -149,3 +149,60 @@ class SanLech(San):
         if cu is None or t < cu[0] - 1e-9: kq.nut[k] = (t, None, self.now, du, D)
         if D not in kq.sach or kq.khoa_sach[D] == k or t < kq.sach[D]: kq.sach[D] = kq.nut[k][0]; kq.khoa_sach[D] = k
         return kq
+
+
+# ---------------------------------------------------------------- ĐỨNG LỆCH cho món (bước 2 gói C, 21/12/2026): Phi tiêu / Bóng điều khiển nổ mà mình đứng yên không dính
+MON = {
+    "nem_y": [10.5, 13.8],            # px lệch XUỐNG so với tâm ô khi ném NGANG: [mép gần tính theo chỗ sắp tới, mép xa theo chỗ thật] (thước đòi > ~9,2; ranh hàng của bom ở +16, trừ nem_bien còn 14)
+    "nem_x": [19.0, 19.85],           # px lệch NGANG về phía cột sạch khi ném DỌC (thước đòi > ~18,9; ranh cột ở 20): vùng rất hẹp, hay không tới được -> về lối cũ
+    "nem_bien": [2.0, 0.1],           # px tối thiểu còn cách ranh hàng (+16) / ranh cột (20) lúc bấm ném: sát hơn thì tiêu có thể bay hàng / cột bên (GIẢ THUYẾT ô tiêu = ô chứa (x, y + 4), chưa đo)
+    "nem_han": 0.3,                   # s tối đa từ lúc quyết ném lệch tới lúc bấm (tới điểm + quay mặt + đứng yên); quá thì bỏ, về lối cũ
+    "dung_them": 0.15,                # s cộng thêm sau lúc tia của quả bị kích tắt (so.tia_song + so.bien_tan) khi tính quãng phải đứng yên
+    "dung_xa": 1.0,                   # s: đang đứng lệch mà không còn đợt tia nào chạm thân trong ngần này giây thì thôi đứng
+    "dung_yen": 0.6,                  # px: thân nhúc nhích ít hơn mức này giữa 2 mẫu thì coi là đã đứng yên
+    "kip_x": [29.0, 44.0], "kip_y": [12.0, 19.0],      # (mép gần theo chỗ sắp tới, mép xa theo chỗ thật; vùng rộng 15 x 7 px vì trận thật hai mẫu cách nhau tới ~25 ms = 8 px ở tốc 10; thước duyệt lại ở chỗ đứng thật) Bóng điều khiển đặt ở ô P: điểm đứng kích lệch = góc dưới ô BÊN, px so với tâm P (ngang tính về phía ô chéo, dọc xuống). Chữ thập của P + sai số 3 px:
+                                      # tổng chồng xấu nhất = 32 x (19 - ey) + (39 - ex) x (ey - 4) < 316 -> ey 12 cần ex > 27,5; ey 14 cần ex > 23,4 (thuoc_b: (26 ; 13,5) không dính)
+}
+
+
+def so_mon(c, k):
+    """số của phần món: khối nua_o của JSON (đã gộp vào c) nếu có, không thì MON"""
+    v = c.get(k); return MON[k] if v is None else v
+
+
+def khoi_nem(P, h):
+    """ném Phi tiêu theo hướng h (0 phải, 1 trái, 2 xuống, 3 lên) từ ô P ở tư thế LỆCH -> [(lx, ly, (ô dựa, ô trước mặt, ô chéo))], (lx, ly) = phía thân dựa sang.
+    Ném ngang: chỉ dựa XUỐNG (hộp thân nằm ở nửa dưới của hình: muốn hết dính tia hàng mình bằng cách lệch LÊN thì phải lên > 29 px, lúc đó đã sang hàng trên). Ném dọc: dựa trái hoặc phải.
+    Cả khối 2 x 2 phải trống thì game mới giữ nguyên độ lệch khi nhích quay mặt (SO_DO mục 3)"""
+    c, r = P % COT, P // COT; dc, dr = ((1, 0), (-1, 0), (0, 1), (0, -1))[h]; ra = []
+    for lx, ly in (((0, 1),) if h < 2 else ((1, 0), (-1, 0))):
+        o = ((c + lx, r + ly), (c + dc, r + dr), (c + lx + dc, r + ly + dr))
+        if all(0 <= a < COT and 0 <= b < HANG for a, b in o): ra.append((lx, ly, tuple(b * COT + a for a, b in o)))
+    return ra
+
+
+def o_than(x, y, e=0.0):
+    """các ô (chỉ số) mà hộp thân [x - 16, x + 16] x [y + 4, y + 19] chồng lên khi hình ở (x, y), nới thêm e px mỗi phía"""
+    c0 = int((x - 16.0 - e) // O_PX); c1 = int((x + 16.0 + e - 1e-6) // O_PX); r0 = int((y + 4.0 - e) // O_PX); r1 = int((y + 19.0 + e - 1e-6) // O_PX)
+    return [r * COT + q for r in range(max(r0, 0), min(r1, HANG - 1) + 1) for q in range(max(c0, 0), min(c1, COT - 1) + 1)]
+
+
+def lan_tieu(x, y, h, c=MAC_DINH):
+    """hàng (ném ngang) / cột (ném dọc) mà Phi tiêu bay theo khi ném lúc hình ở (x, y): GIẢ THUYẾT như bom, ô chứa điểm (x, y + 20 - ranh_hang) = (x, y + 4) (SO_DO mục L: chưa đo riêng cho tiêu)
+    -> (chỉ số hàng | cột, px còn cách ranh gần nhất của hàng / cột đó)"""
+    if h < 2: yy = y + 20.0 - c["ranh_hang"]; return int(yy // O_PX), min(yy % O_PX, O_PX - yy % O_PX)
+    return int(x // O_PX), min(x % O_PX, O_PX - x % O_PX)
+
+
+def dung_lech(x, y, tia, lan=None, c=MAC_DINH):
+    """ĐỨNG YÊN ở (x, y) trong lúc các ô `tia` (chỉ số ô, gộp MỌI đợt tia tới trong quãng đang xét, mỗi ô 1 lần) có tia -> (được, lý do, px² xấu nhất).
+    Được = thước (b) không báo dính (ở chính điểm đó < dt_an_toan, xê dịch trong sai số đứng yên < dt_dinh), VÀ nếu có lan = (trục, số): trục 0 = hàng số đó, trục 1 = cột số đó là LÀN của quả bị kích
+    thì tia chỉ được nằm trên làn đó: ô nào thân (đã nới sai số) chạm mà ngoài làn = phía mình đang DỰA sang, có tia là bác (đề bài gói C: hàng / cột bên phía dựa không có tia nào khác)"""
+    tia = set(tia)
+    if not tia: return True, "", 0.0
+    e = c["sai_so"][0]
+    if lan is not None:
+        truc, k = lan
+        if any(q in tia and (q // COT if truc == 0 else q % COT) != k for q in o_than(x, y, e)): return False, "tia_ben", 999.0
+    d, xau, _ = tia_trung(x, y, tia, 0.0, c)
+    return (False, "thuoc", xau) if d else (True, "", xau)

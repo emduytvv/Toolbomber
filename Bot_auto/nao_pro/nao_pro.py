@@ -186,6 +186,10 @@ class NaoPro(VongNoi, BoNao):
                 self._bo_lech("dinh"); self.cua.ket = None
                 if q.space: self._ghi_o_bom(ban, q, q.dich)
                 self.cho_tha = self.can_thu = None; self.q_cu = q; return q
+        if self.mon.nl or self.mon.kl or self.mon.dung:                      # GÓI C: đang ra điểm lệch để ném / kích, hoặc vừa ném / kích xong đang đứng lệch chờ nổ: giữ phím theo bài, không qua bộ tìm đường
+            q = self._nhip_mon_lech(ban, tam, s, sks, giu)
+            if q is not None:
+                self._bo_lech("mon_lech"); self.cua.ket = None; self.cho_tha = self.can_thu = None; self.q_cu = q; return q
         q = self._nhip_tha(ban, tam, s, sks, giu) if self.nhe and (self.cho_tha or self.can_thu) and self.lech is None else None
         self.cho_tha = self.can_thu = None                                             # _dat của nhịp đủ bên dưới có thể đặt lại cho nhịp sau
         if q is None:
@@ -198,7 +202,10 @@ class NaoPro(VongNoi, BoNao):
                 z = self._nhay_thoat(ban.minh.x, ban.minh.y, giu, False)
                 if z is not None: q = z
         q = self._giu_sau_ranh(ban, q)
-        if s["t"] < self.giu_mat[0] and q.huong != self.giu_mat[1] and q.viec not in ("ngoai", "nhot", "cuu_nguy") and self.cua.duyet_di(ban.minh.x, ban.minh.y, self.giu_mat[1], self.san, True)[0]: q = q._replace(huong=self.giu_mat[1], bac="giu_mat_nem")      # vừa bấm Phi tiêu: quay mặt sớm thì tiêu bay sai hướng
+        gm = self.giu_mat
+        if s["t"] < gm[0] and q.huong != gm[1] and q.viec not in ("ngoai", "nhot", "cuu_nguy"):      # vừa bấm Phi tiêu: quay mặt sớm thì tiêu bay sai hướng
+            if self.cua.duyet_di(ban.minh.x, ban.minh.y, gm[1], self.san, True)[0]: q = q._replace(huong=gm[1], bac="giu_mat_nem")
+            elif self._giu_mat_chac(ban, gm, s["t"]): q = q._replace(huong=gm[1], space=False, bac="giu_mat_chac")      # cứu nguy (hết đường thật) thì _cuu_nguy đã xoá giu_mat: không ép giữ
         if self.lech and self.lech["t_bam"] is None and (q.space or self.lech["thay"] != self.now):
             self._bo_lech("dat_thuong" if q.space else "doi_viec")
         if q.space and self.mon.t_kich != self.now: self._ghi_o_bom(ban, q)
@@ -244,6 +251,32 @@ class NaoPro(VongNoi, BoNao):
             self.t_space = now
             if not self.xem: self.cua.da_bam_space(o, now, self.suc)
         return QuyetDinh(l.h, l.space, "dinh", o, (o,), (o + (1 if d.h == 0 else -1) + 15,), 0, 0.5, False, suat, 0, f"Đinh lướt: {d.dang}", vi)
+
+    def _giu_mat_chac(self, ban, gm, now):
+        """GÓI C việc 2 (cú #128 lô 10: cửa ném đã duyệt cả quãng giữ mặt, nhịp sau duyet_di khắt khe hơn bác nên não đảo hướng 4,7 ms sau phím tiêu, tiêu hụt): quãng giữ mặt đã được cửa ném duyệt
+        (giữ đủ giu_mat giây rồi vẫn còn đường sống) thì CỨ GIỮ, miễn là từ lúc ném không có bóng mới nào và đi tiếp hết quãng đó thân không chạm tia. Công tắc mon.giu_mat_chac"""
+        if not self.tsp["mon"].get("giu_mat_chac") or len(gm) < 3 or ban.minh is None: return False
+        if any(b.id not in gm[2] for b in ban.bong.values() if not b.mat): return False
+        return self.cua.giu_nem(ban.minh.x, ban.minh.y, gm[1], gm[0] - now)
+
+    def _nhip_mon_lech(self, ban, tam, s, sks, giu):
+        """1 nhịp của đòn món từ tư thế ĐỨNG LỆCH (gói C; phần món: MonDanh.nhip_lech) -> QuyetDinh | None (đòn xong / bỏ: tính như thường). Mọi lệnh ĐI trong đòn vẫn qua cửa duyet_di;
+        lệnh ĐỨNG thì MonDanh đã duyệt bằng thước nửa ô (CuaPro.duyet_dung), cửa theo ô không biết tư thế này nên không hỏi lại"""
+        mon = self.mon; m = ban.minh; now = s["t"]
+        if m is None or m.nhot or m.guc or not m.song or not ban.trong_tran or ban.luoi is None or ban.xong:
+            mon.nl = mon.kl = mon.dung = None; self.sk("pro_mon_lech_ngat", gio=round(ban.mau.gio, 2)); return None
+        self.ban, self.tam, self.now = ban, tam, now; tt = self.tt; tt.cap_nhat(s, ban, sks, tam); self.suc = max(m.suc, 1); san = self.san = self.cua.moi_nhip(ban, tam, now); self.giu_h = giu; self._ghi_mang()
+        suat = m.bong - sum(not b.mat and b.id in tt.bong_minh for b in ban.bong.values()) - len(self.cua.cho); self._tt = None; self._nhin_dich(); i0 = o_cua(m.x, m.y)
+        r = mon.nhip_lech(m.x, m.y, giu, i0)
+        if r is None: return None
+        h, space, viec, chu = r
+        if h is not None and not self.cua.duyet_di(m.x, m.y, h, san, True)[0]:      # cửa không cho bước này: bỏ đòn, não tính lại đủ
+            if mon.nl: mon._nl_bo("cua_di")
+            if mon.kl: mon._kl_bo("cua_di")
+            return None
+        if space: self.t_space = now; self.cua.kich_space = False            # Space này là lệnh KÍCH Bóng điều khiển: không có bóng mới, không gọi da_bam_space
+        self.dang = (viec, i0); self.dt_tinh = time.perf_counter() - self.t_dau_nhip      # chốt máy bận (_nhip_dai) của nhịp sau cần giờ tính của nhịp này
+        return QuyetDinh(h, space, viec, i0, (i0,), (i0,), 0, 0.5, False, suat, 0, chu, "mon_lech")
 
     def _khong_di_bua(self, ban, q):
         """mọi hướng đều bị cửa bác mà đang đứng ô sạch thì nao/viec.py (bản khoá) vẫn trả hướng VỪA BỊ BÁC: 130312 giây 153,5 (bàn cảnh) lắc sát mép tia tới khi chạm. Đứng yên (nhả phím) nếu chỗ này không có tia"""
@@ -1246,7 +1279,10 @@ class NaoPro(VongNoi, BoNao):
         elif self.tt.ngung_noi or m.nhot or o_cua(m.x, m.y) != z["o"]: self._bo_lech("ngung_noi")
 
     def _nhip_dai(self):
-        return max(self.dt_mau, self.dt_tinh) > self.cua.nl["nhip_max"] + 1e-9
+        """máy đang BẬN (không vào tư thế hẹp, A6): hai ngưỡng riêng (việc thêm 21/12 sau lô 11: chung một ngưỡng nhip_max 12 ms thì 9 / 11 lần bỏ thả lệch là vì chốt này, trong khi trận thật
+        khoảng cách hai mẫu vốn hai đỉnh ~8 ms và ~20-25 ms: 094055 có 40 % khoảng > 12 ms, 0,6 % > 30 ms). nhip_dai: s giữa hai mẫu liền nhau (dt_mau); tinh_dai: s não tính nhịp trước (dt_tinh).
+        nhip_max vẫn chỉ dùng cho công thức giờ bấm (_con_lech, vong_noi._dat_vong): không đổi"""
+        c = self.cua.nl; return self.dt_mau > c.get("nhip_dai", 0.030) + 1e-9 or self.dt_tinh > c.get("tinh_dai", c["nhip_max"]) + 1e-9
 
     def _toc_lech(self):
         c = self.cua.nl; con = self.tt.tang_con(self.now)

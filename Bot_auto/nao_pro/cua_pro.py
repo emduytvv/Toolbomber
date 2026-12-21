@@ -264,16 +264,61 @@ class CuaPro(Cua):
         """các quả trong no_som nổ SỚM trong khoảng đã cho thì mình còn đường sống (tính cả trôi theo hướng đang giữ) không.
         giu > 0 (ném Phi tiêu; soi lô 8, 161448 giây 77,45: ném xong còn giữ mặt 0,05 s rồi mới chạy, cửa cũ coi như chạy được ngay -> bí): `giu` giây đầu thân còn bị GIỮ theo hướng h,
         đường sống phải tính TỪ chỗ + TỪ lúc hết giữ (giờ nổ sớm nhất của no_som không đổi), suốt lúc giữ không chạm tia. giu = 0: y như cũ (kích Bóng điều khiển)"""
-        bt, l = self._lich((), no_som); san = self._san(bt, l); x1, y1 = self.diem_toi(x, y, h, self.ts["du_doan"] + giu)
-        if san.cham(x1, y1, self.now)[0]: return False
-        if o_cua(x1, y1) != o_cua(x, y) and not san.tim2(x, y).sach: return False      # sắp qua ranh ô mà chưa qua: chỗ ĐANG đứng cũng phải có đường sống (diễn tập hạt 340: kích xong nhịp sau thân chưa qua ranh, não báo bí, quay đầu, phí Lò xo)
+        bt, l = self._lich((), no_som); san = self._san(bt, l); x1, y1 = self.diem_toi(x, y, h, self.ts["du_doan"] + giu); self.vi_no = ""      # vi_no (gói C việc 4): NHÁNH bác của lần hỏi này, chỉ để ghi log
+        if san.cham(x1, y1, self.now)[0]: self.vi_no = "cham_tia"; return False
+        if o_cua(x1, y1) != o_cua(x, y) and not san.tim2(x, y).sach: self.vi_no = "qua_ranh_het_duong"; return False      # sắp qua ranh ô mà chưa qua: chỗ ĐANG đứng cũng phải có đường sống (diễn tập hạt 340: kích xong nhịp sau thân chưa qua ranh, não báo bí, quay đầu, phí Lò xo)
         du = self.tsp["du_don"] if du is None else du
-        if giu <= 0: kq = self.kq_thu = san.tim2(x1, y1); return any(kq.du(j) >= du for j in kq.sach)
-        if not san.doan([(x, y), (x1, y1)], self.now)[0]: return False
-        san.now = self.now + giu                                             # san này cũng là san_thu: trả giờ lại ngay sau khi tìm
-        try: kq = self.kq_thu = san.tim2(x1, y1)
-        finally: san.now = self.now
-        return any(kq.du(j) >= du for j in kq.sach)
+        if giu <= 0: kq = self.kq_thu = san.tim2(x1, y1)
+        else:
+            if not san.doan([(x, y), (x1, y1)], self.now)[0]: self.vi_no = "giu_mat_cham_tia"; return False      # giờ nổ SỚM nhất tới trước khi hết quãng giữ mặt (quả cách 2 ô: sớm nhất ~0,05 s sau bấm)
+            san.now = self.now + giu                                         # san này cũng là san_thu: trả giờ lại ngay sau khi tìm
+            try: kq = self.kq_thu = san.tim2(x1, y1)
+            finally: san.now = self.now
+        if any(kq.du(j) >= du for j in kq.sach): return True
+        self.vi_no = "thieu_du" if kq.sach else "khong_o_tru"; return False
+    vi_no = ""
+
+    def san_no(self, no_som):
+        """sân thử khi các quả no_som = {id: (sớm, muộn)} bị kích nổ sớm (cùng cách dựng với duyet_no, cả nổ lây) -> (sân, giờ hết quãng phải xét = nổ muộn nhất + tia sống + dung_them)"""
+        bt, l = self._lich((), no_som); so = self.so
+        return self._san(bt, l), max(e[1] for e in no_som.values()) + so.tia_song + so.bien_tan + nua_o.so_mon(self.nl, "dung_them")
+
+    def duyet_dung(self, x, y, san=None, den=None, lan=None, sau=True, may=()):
+        """ĐỨNG LỆCH (bước 2 gói C): ĐỨNG YÊN tại (x, y) suốt từ bây giờ tới khi mọi đợt tia chạm thân trong quãng đó tắt, mình có an toàn không -> (được, lý do, px² xấu nhất theo thước, giờ tia cuối tắt).
+        san, den = san_no(no_som) của quả sắp bị kích (ném Phi tiêu / Space kích); để None = sân của nhịp này, xét dung_xa giây tới (đang đứng chờ nổ). Phải qua HẾT:
+          - thước nửa ô (nua_o.dung_lech): gộp mọi ô có tia trong quãng, tổng chồng < ngưỡng an toàn, xê dịch trong sai số < 316; lan = (trục, số) thì phía thân dựa sang không được có tia nào;
+          - luật vùng trúng của sân (San.cham, biên riêng của nó) ở đầu từng đợt tia;
+          - may: máy gần thả 1 quả vào chỗ sắp nổ (nổ lây cùng lúc) mà tia quét phần thân ngoài các ô đã tính thì bác (song_neu_may_tha chỉ biết đường theo ô, không biết tư thế lệch);
+          - sau: tia cuối tắt rồi từ đó phải còn đường sống theo cách tính thường.
+        Trả lý do "ngoai" (được) khi không đợt tia nào chạm thân trong quãng."""
+        c = self.nl; now = self.now
+        if san is None: san = self.san; den = now + nua_o.so_mon(c, "dung_xa")
+        kh = san.khoang; quanh = nua_o.o_than(x, y, c["sai_so"][0]); tia = [i for i in quanh if any(a < den and b > now for a, b in kh[i])]
+        if not tia: return True, "ngoai", 0.0, now
+        ok, vi, xau = nua_o.dung_lech(x, y, tia, lan, c)
+        if not ok: return False, vi, xau, now
+        het = now
+        for i in tia:
+            for a, b in kh[i]:
+                if a < den and b > now:
+                    het = max(het, b)
+                    if san.cham(x, y, max(a, now) + 1e-4)[0]: return False, "cham", xau, now
+        ngoai = set(quanh) - set(tia)
+        for p, t in may if ngoai else ():                                    # may = [(ô, tầm)]: chỗ máy gần có thể thả bom ngay (cùng kịch bản với song_neu_may_tha: NaoPro._may_tai_cho = ô nó đang đứng + ô nó tới sau 0,2 s)
+            if kh[p] and kh[p][0][0] < den and san.di[p] and p not in san.bong and ngoai & phu_nho(san.luoi, p, min(t, 14))[0]: return False, "may_tha", xau, now      # thả vào chỗ sắp nổ = nổ lây cùng lúc: tia quả đó không được quét phần thân còn lại
+        if sau:
+            cu = san.now; san.now = het + 0.01
+            try:
+                kq = san.tim2(x, y)
+                if not kq.sach: kq = san.tim2(x, y, cho=9.0)
+            finally: san.now = cu
+            if not kq.sach: return False, "het_duong_sau", xau, now
+        return True, "", xau, het
+
+    def giu_nem(self, x, y, h, con):
+        """vừa ném Phi tiêu theo lối rẽ, lúc ném cửa đã duyệt cả quãng giữ mặt: còn `con` giây giữ nữa, đi tiếp hướng h suốt quãng đó thân có chạm tia nào không (không chạm = cứ giữ, kể cả khi duyet_di khắt khe hơn bác)"""
+        x1, y1 = self.diem_toi(x, y, h, con + self.ts["du_doan"])
+        return self.san.doan([(x, y), (x1, y1)], self.now)[0]
 
     def duyet_dinh(self, x, y, i, sap_dat=False):
         """thả bóng lên ô Đinh mình đang đứng: nổ dưới chân sau 58-73 ms. Chỉ khi khiên ĐÃ XÁC NHẬN còn đủ lâu và hết khiên vẫn có đường"""

@@ -201,21 +201,155 @@ def kiem_nua_o():
         return r and r[1] and not any(k == "pro_tha_lech" for k, _ in sk), r
     xem("tới hạn cửa thường, thân còn chạy thì đặt thường ngay nhịp này", han_thuong)
 
-    def nhip_dai():
+    def nhip_dai(dt_mau=0.035, dt_tinh=None):
         from unittest.mock import patch
         cu = NaoPro._lech_cho
         def cham(n, i):
-            n.dt_mau = 0.013
+            n.dt_mau = dt_mau
+            if dt_tinh is not None: n.dt_tinh = dt_tinh
             return cu(n, i)
         with patch.object(NaoPro, "_lech_cho", cham): a = chay()
         return not a["lech"] and a["noi"] == lay("tat", tat=True)["noi"], a["noi"], a["lech"]
-    xem("nhịp 13 ms không vào góc, không thả lệch, giữ quả thường", nhip_dai)
+    xem("nhịp 35 ms (máy bận) không vào góc, không thả lệch, giữ quả thường", nhip_dai)      # trước việc thêm 21/12 ca này dùng 13 ms (ngưỡng chung nhip_max 12 ms); nay ngưỡng mẫu là nua_o.nhip_dai 30 ms
+    def nhip_tach():
+        from unittest.mock import patch
+        cu = NaoPro._lech_cho
+        def lo_khung(n, i): n.dt_mau = 0.017; return cu(n, i)
+        with patch.object(NaoPro, "_lech_cho", lo_khung): a = chay()
+        b = nhip_dai(0.008, 0.015); c = nhip_dai(0.035)
+        return len(a["lech"]) == 1 and not a["dinh"] and b[0] and c[0], a["lech"], a["noi"], b, c
+    xem("chốt máy bận tách hai ngưỡng (việc thêm sau lô 11): hai mẫu cách 17 ms (lỡ một khung hình) thì VẪN thả lệch, không dính; cách 35 ms hoặc não tính 15 ms thì bỏ, giữ quả thường", nhip_tach)
 
     def goc_cheo():
         import nua_o
         z = nua_o.tia_trung(319, 276, [82, 96, 97, 98, 112], 334)
         return z[0] and z[1] == 359, z
     xem("sai số góc chữ thập (+19,+16) ở tốc 334 phải tính cả (-4,-4)", goc_cheo)
+    return ok
+
+
+def kiem_goi_c():
+    """BƯỚC 2 GÓI C (21/12/2026): Phi tiêu / Bóng điều khiển từ tư thế ĐỨNG LỆCH, giữ hướng sau ném, kích chờ đủ 120 ms. Bàn dựng tay + chạy khép kín (phím ăn trễ 1 nhịp), không đụng game.
+    Ca nào cũng phải SAI trên bản trước gói C (e4ed044: không có lối lệch, không có sự kiện pro_nem_lech_* / pro_nem_kq / pro_kip_kq, kích ngay khi cửa cho, giữ mặt chỉ khi duyet_di cho)"""
+    import contextlib, io, random, time as _time
+    import nguy, nua_o, vong_noi
+    from duong import o_phu, tam_px
+    from kieu import Bong
+    ok = True; im = lambda: contextlib.redirect_stdout(io.StringIO()); TRONG = ["..............."] * 6 + [".......M......."] + ["..............."] * 6; i0 = 6 * COT + 7; np_ = sys.modules["nao_pro"]
+    def xem(ten, ham):
+        nonlocal ok
+        try: dung, *ct = ham()
+        except Exception as e:
+            import traceback; dung, ct = False, [repr(e), traceback.format_exc()[-600:]]
+        ok &= bool(dung); print("ĐẠT " if dung else "SAI ", ten, *(() if dung else ct))
+    class DongHo:                                                            # ngân sách giờ của não tất định (như bàn cảnh): máy bận hay rảnh đều ra y hệt
+        n = 0
+        def perf_counter(self): DongHo.n += 1; return 1e6 + DongHo.n * 25e-6
+        def __getattr__(self, k): return getattr(_time, k)
+    def ban(bong, may, lech=(0, 0), hang=None, doi=None, toc=10):
+        with im(): n, b, tam, q, s, sk = ban_tay(hang or TRONG, bong=bong, suc=7, so_bong=9, toc=toc, may=may, lech=lech)
+        n.o_do, n.tui = ["dart", "remote"], {"dart": 3, "remote": 3}; n.mon.khi.nem = lambda dg: True      # chỉ thử phần AN TOÀN + cách bấm: phần chấm "đáng ném không" coi như đạt
+        for k, v in (doi or {}).items(): n.tsp["mon"][k] = v
+        del sk[:]; n.bam = []; return n, b, tam, q, s, sk
+    def chay(n, b, tam, s, giu, dai, no=None, toc=10, dat_kip=False):
+        """đi đúng phím não trả, phím ăn trễ 1 nhịp. no = (id bóng, giây sau lần bấm món đầu tiên thì nó nổ). dat_kip: 'remote' được bấm thì 0,07 s sau Bóng điều khiển hiện ở ô chứa (x, y + 4), Space kích thì 0,15 s sau nó nổ.
+        -> nhật ký [(t, x, y, hướng, Space, món bấm, việc, bác)], dính (thân >= 316 px² trên ô có tia trong 0,45 s sau lúc nổ), giờ bấm món đầu, giờ nổ"""
+        cu_np, cu_vn = np_.time, vong_noi.time; np_.time = vong_noi.time = DongHo(); random.seed(2112)
+        try:
+            x, y = b.minh.x, b.minh.y; bong = list(b.mau.bong); dt = 0.0083; nk = []; t_bam = None; t_no = None; tia = set(); dinh = False; hien = None; kip = None; t_kich = None
+            with im():
+                for _ in range(int(dai / dt)):
+                    t = s["t"] + dt; DongHo.n = 0
+                    if hien and t >= hien[0]: kip = 900; bong.append(Bong(kip, hien[1] % COT, hien[1] // COT, 0, 0, 7, "B")); hien = None
+                    z = (no[0], t_bam + no[1]) if no and t_bam is not None else (kip, t_kich + 0.15) if kip and t_kich is not None else None
+                    if z and t_no is None and t >= z[1]: q_ = next(q for q in bong if q.id == z[0]); t_no = t; tia = set(o_phu(b.luoi, q_.r * COT + q_.c, q_.pw)[0]); bong = [q for q in bong if q.id != z[0]]
+                    ng = [dict(q) for q in s["nguoi"]]; ng[0].update(x=x, y=y, x2=x, y2=y)
+                    s = {**s, "t": t, "gio": s["gio"] + dt, "nguoi": ng, "bong": [tuple(q[:7]) for q in bong], "tho": {"bong": [bytes(0x5c) + (b"\x01" if q.id == kip else b"\x00") for q in bong]}}; cu = b.mau
+                    m = cu._replace(t=t, gio=s["gio"], nguoi=tuple(q._replace(x=x, y=y, x2=x, y2=y) if j == 0 else q for j, q in enumerate(cu.nguoi)), bong=tuple(bong)); sks = b.cap_nhat(m); tam.cap_nhat(b, sks); q = n.quyet(b, tam, s, sks, giu)
+                    if n.bam and t_bam is None: t_bam = t
+                    if dat_kip and "remote" in n.bam: hien = (t + 0.07, int((y + 4) // 40) * COT + int(x // 40))
+                    if q.space and kip and t_kich is None: t_kich = t
+                    if t_no is not None and t <= t_no + 0.45 and nguy.trung_hop(x, y, [(i % COT, i // COT) for i in tia], n.so): dinh = True
+                    nk.append((t, x, y, q.huong, q.space, list(n.bam), q.viec, q.bac)); cu_, giu = giu, q.huong
+                    if cu_ is not None: x += VEC[cu_][0] * 33.3 * toc * dt; y += VEC[cu_][1] * 33.3 * toc * dt
+            return dict(nk=nk, dinh=dinh, t_bam=t_bam, t_no=t_no, t_kich=t_kich, s=s)
+        finally: np_.time, vong_noi.time = cu_np, cu_vn
+    ten = lambda sk, k: [v for a, v in sk if a == k]
+    # ---- 1. ném NGANG: bom máy cách 3 ô cùng hàng, mình giữa ô trong tầm nó (bản trước: cửa bác, KHÔNG ném). Bản mới: xuống điểm lệch, quay mặt, đứng yên, ném, đứng tiếp tới khi tia tắt
+    nho = {}
+    def ngang(doi=None):
+        k = repr(doi)
+        if k not in nho:
+            n, b, tam, q, s, sk = ban([(10, 6, 1.2, 9)], [(11, 6)], doi=doi); n.giu_h = 0; bom = next(i for i, z in b.bong.items() if z.o == (10, 6))
+            with im(): r = n.mon._nem(b.minh.x, b.minh.y, 0, i0)
+            nho[k] = (n, sk, r, chay(n, b, tam, s, 0, 1.9, no=(bom, 0.24)), list(n.bam))
+        return nho[k]
+    def nem_ngang():
+        n, sk, r, a, bam0 = ngang(); nk = a["nk"]; mon = [v for v in ten(sk, "pro_mon") if v["kieu"] == "nem"]; kq = ten(sk, "pro_nem_kq"); sau = [z for z in nk if a["t_bam"] is not None and a["t_bam"] <= z[0] <= (a["t_no"] or 0) + 0.45]
+        dung = r == (False, "nem_lech_vao") and len(ten(sk, "pro_nem_lech_vao")) == 1 and sum("dart" in z[5] for z in nk) == 1 and len(mon) == 1 and mon[0]["loi"] == "lech" and 9.2 <= mon[0]["px"][1] <= 14.0 and mon[0]["chong"] < 316 \
+            and a["t_no"] is not None and sau and all(z[3] is None and not z[4] for z in sau) and max(abs(z[1] - sau[0][1]) + abs(z[2] - sau[0][2]) for z in sau) < 0.01 and not a["dinh"] and not ten(sk, "pro_het_duong") \
+            and len(kq) == 1 and kq[0]["loi"] == "lech" and kq[0]["trung"] and not kq[0]["dinh"] and (kq[0]["huong_sau"] is None or kq[0]["huong_sau"] >= 0.5) and kq[0]["du"] and a["t_bam"] - nk[0][0] <= 0.3      # huong_sau: phím hướng kế tiếp chỉ có SAU khi tia tắt
+        return dung, r, mon, kq, a["dinh"], a["t_bam"] and round(a["t_bam"] - nk[0][0], 3), [(round(z[1] - 300, 1), round(z[2] - 260, 1), z[3], z[5]) for z in nk[:16]], [k for k, _ in sk]
+    xem("ném NGANG từ điểm lệch xuống (bom máy cách 3 ô, mình trong tầm nó): ra điểm lệch 9,2-14 px, quay mặt, đứng yên rồi ném; quả nổ, không dính, KHÔNG rẽ (không phím hướng nào tới khi tia tắt); có pro_mon loi = lech + pro_nem_kq", nem_ngang)
+    # ---- 2. ném DỌC: bom cách 3 ô phía dưới cùng cột, thân đã lệch ngang 19,4 px về phía cột sạch (bản trước: lệch làn > 12 px là không ném)
+    def nem_doc():
+        n, b, tam, q, s, sk = ban([(7, 9, 1.2, 9)], [(7, 10)], lech=(19.4, 0)); n.giu_h = 2; bom = next(i for i, z in b.bong.items() if z.o == (7, 9))
+        with im(): r = n.mon._nem_xet(b.minh.x, b.minh.y, 2, i0); mo = r is not None and n.mon._nl_mo(b.minh.x, b.minh.y, 2, i0, *r[:4])
+        a = chay(n, b, tam, s, 2, 1.9, no=(bom, 0.24)); nk = a["nk"]; mon = [v for v in ten(sk, "pro_mon") if v["kieu"] == "nem"]; kq = ten(sk, "pro_nem_kq"); sau = [z for z in nk if a["t_bam"] is not None and a["t_bam"] <= z[0] <= (a["t_no"] or 0) + 0.45]
+        dung = mo and len(mon) == 1 and mon[0]["loi"] == "lech" and 18.9 <= mon[0]["px"][0] < 20 and mon[0]["huong"] == 2 and sau and all(z[3] is None for z in sau) and not a["dinh"] and len(kq) == 1 and kq[0]["trung"] and not kq[0]["dinh"] and not ten(sk, "pro_het_duong")
+        return dung, mo, mon, kq, a["dinh"], [(round(z[1] - 300, 1), round(z[2] - 260, 1), z[3], z[5]) for z in nk[:10]], [k for k, _ in sk]
+    xem("ném DỌC từ điểm lệch ngang 19,4 px (bom cách 3 ô phía dưới cùng cột): quay mặt xuống, đứng yên, ném; quả nổ, không dính, không rẽ", nem_doc)
+    # ---- 3. hàng dưới có tia trong quãng đó: không dùng lối lệch (bom thứ hai ở hàng dưới sắp nổ, tia nó quét ô ngay dưới chân)
+    def hang_duoi():
+        n, b, tam, q, s, sk = ban([(10, 6, 1.2, 9), (4, 7, 2.5, 5)], [(11, 6)]); n.giu_h = 0
+        with im(): r = n.mon._nem(b.minh.x, b.minh.y, 0, i0)
+        kh = ten(sk, "pro_nem_lech_khong")
+        return n.mon.nl is None and not ten(sk, "pro_nem_lech_vao") and len(kh) == 1 and kh[0]["vi"] == "tia_ben" and r != (False, "nem_lech_vao") and len(ngang()[1]) > 0 and ngang()[2] == (False, "nem_lech_vao"), r, kh, list(n.bam)
+    xem("hàng dưới có tia trong quãng quả đích nổ (bom khác ở hàng dưới sắp nổ): KHÔNG dùng lối lệch (pro_nem_lech_khong vi = tia_ben), cùng bàn không có quả đó thì dùng", hang_duoi)
+    # ---- 4. giữ hướng sau ném: (a) hành lang kín, không có điểm lệch, giữ mặt 50 ms xong hết đường -> KHÔNG ném; (b) cú ném lối rẽ đã được cửa duyệt -> 50 ms sau phím tiêu không đổi phím hướng dù duyet_di bác (cú #128 lô 10)
+    def giu_huong():
+        n, b, tam, q, s, sk = ban([(10, 6, 0.05, 9)], [(11, 6)], hang=kc.ve("############", "....M......#", "############")); n.giu_h = 0      # ve() đặt M ở cột 7 hàng 5
+        o = o_cua(b.minh.x, b.minh.y)
+        with im(): ra = n.mon._nem(b.minh.x, b.minh.y, 0, o)
+        a_ok = ra is None and not n.bam and n.mon.nl is None
+        n, b, tam, q, s, sk = ban([(14, 6, 0.05, 9)], [(13, 6)], doi={"nem_lech": False}); n.giu_h = 0
+        with im(): rb = n.mon._nem(b.minh.x, b.minh.y, 0, i0)
+        gm = n.giu_mat; goc = n.cua.duyet_di; n.cua.duyet_di = lambda x, y, h, san=None, qua=False: (False, "het_duong_lui") if h == 0 else goc(x, y, h, san, qua)      # dựng lại đúng ca #128: nhịp sau duyet_di bác hướng đang giữ
+        a = chay(n, b, tam, s, 0, 0.12); nk = a["nk"]; t0 = nk[0][0] - 0.0083; trong = [z for z in nk if z[0] < t0 + 0.05]; sau = [z for z in nk if z[0] >= t0 + 0.05]
+        b_ok = rb == (False, "nem") and len(gm) == 3 and trong and all(z[3] == 0 for z in trong) and any(z[7] == "giu_mat_chac" for z in trong) and any(z[3] != 0 for z in sau)
+        n2, b2, tam2, q2, s2, sk2 = ban([(14, 6, 0.05, 9)], [(13, 6)], doi={"nem_lech": False}); n2.giu_h = 0
+        with im(): n2.mon._nem(b2.minh.x, b2.minh.y, 0, i0)
+        moi = n2._giu_mat_chac(b2, (n2.giu_mat[0], 0, frozenset()), n2.now)      # có bóng mới từ lúc ném: thôi ép giữ
+        return a_ok and b_ok and not moi, ra, rb, len(gm), [(round(z[0] - t0, 3), z[3], z[7]) for z in nk[:9]], moi
+    xem("giữ hướng sau ném: hành lang kín (không điểm lệch, giữ 50 ms xong hết đường) thì KHÔNG ném; cú ném lối rẽ đã duyệt thì 50 ms đầu không đổi phím hướng dù duyet_di bác (giu_mat_chac), hết 50 ms mới rẽ; có bóng mới thì thôi ép giữ", giu_huong)
+    # ---- 5. Bóng điều khiển: Space kích không sớm hơn 120 ms sau phím ĐẶT (cách cũ cũng vậy)
+    def kich_120():
+        n, b, tam, q, s, sk = ban([(7, 3, 0.3, 2)], [(7, 2)]); id_ = next(iter(b.bong)); now = n.now; x, y = b.minh.x, b.minh.y
+        def thu(tre):
+            n.cua.xa = frozenset({id_}); n.mon.kip = {"o": 3 * COT + 7, "t": now - tre, "id": id_, "hien": now - 0.01, "dg": None, "bam": now - tre}; n.mon.t_kich = -9.0; n.mon.theo = []; n.cua.dang_no = {}; n.cua.kich_space = False
+            with im(): return n.mon.nhip(x, y, None, i0, 5, 0)
+        som, du = thu(0.08), thu(0.125); n.tsp["mon"]["kich_sau_dat"] = 0.0; cu = thu(0.08)
+        return som == (False, "con_bong_dieu_khien") and du == (True, "kich") and cu == (True, "kich"), som, du, cu
+    xem("kích Bóng điều khiển: mới 80 ms sau phím đặt thì CHƯA Space (dù cửa cho), đủ 125 ms thì kích; kich_sau_dat = 0 thì kích ngay như bản trước", kich_120)
+    # ---- 5b. Bóng điều khiển kiểu lệch, chạy khép kín: đặt giữa ô, lướt ra góc dưới ô bên, đủ 120 ms + thước cho thì kích, đứng yên, không dính; tắt công tắc thì kích muộn hơn (chạy hết ô)
+    def kip(doi=None):
+        k = "kip" + repr(doi)
+        if k not in nho:
+            n, b, tam, q, s, sk = ban([], [(9, 6)], doi=doi); n.mon.khi.duoc = lambda *a, **kw: True; n.mon.luot = 2      # nhịp tới xét Bóng điều khiển (loại 0)
+            nho[k] = (n, sk, chay(n, b, tam, s, None, 1.6, dat_kip=True))
+        return nho[k]
+    def kip_lech():
+        n, sk, a = kip(); n2, sk2, a2 = kip({"kip_lech": False}); kq = ten(sk, "pro_kip_kq"); mon = [v for v in ten(sk, "pro_mon") if v["kieu"] == "kip"]; mon2 = [v for v in ten(sk2, "pro_mon") if v["kieu"] == "kip"]
+        dung = len(ten(sk, "pro_kip_lech_vao")) == 1 and len(mon) == 1 and mon[0]["loi"] == "lech" and mon[0]["dat_kich"] >= 0.12 and not a["dinh"] and a["t_no"] is not None and len(kq) == 1 and not kq[0]["dinh"] and kq[0]["bam_lai"] == 0 and kq[0]["dat_kich"] >= 0.12 \
+            and not ten(sk, "pro_het_duong") and not ten(sk2, "pro_kip_lech_vao") and len(mon2) == 1 and mon2[0]["loi"] == "thuong" and mon2[0]["dat_kich"] >= 0.12 and not a2["dinh"] and mon[0]["dat_kich"] <= mon2[0]["dat_kich"]
+        return dung, mon, mon2, kq, a["dinh"], a2["dinh"], [k_ for k_, _ in sk], [(round(z[1] - 300, 1), round(z[2] - 260, 1), z[3], z[4], z[5]) for z in a["nk"][:26]]
+    xem("Bóng điều khiển kiểu lệch (bàn trống, máy cách 2 ô): đặt, lướt ra góc dưới ô bên, đủ 120 ms + thước cho thì kích tại chỗ rồi đứng yên, không dính, không bấm lại, không muộn hơn cách cũ; có pro_kip_kq; tắt kip_lech thì cách cũ (vẫn chờ đủ 120 ms)", kip_lech)
+    # ---- 6. tắt công tắc: như bản trước gói C (bàn ca 1: cửa cũ bác, không ném, không có sự kiện nào của lối lệch)
+    def tat():
+        n, b, tam, q, s, sk = ban([(10, 6, 1.2, 9)], [(11, 6)], doi={"nem_lech": False, "kip_lech": False, "giu_mat_chac": False, "kich_sau_dat": 0.0}); n.giu_h = 0; bat = ngang()
+        with im(): r = n.mon._nem(b.minh.x, b.minh.y, 0, i0)
+        return r is None and not n.bam and [k for k, _ in sk] == ["pro_nem_khong"] and n.mon.nl is None and n.mon.dung is None and bat[2] == (False, "nem_lech_vao"), r, list(n.bam), [k for k, _ in sk]
+    xem("tắt công tắc (nem_lech, kip_lech, giu_mat_chac = false, kich_sau_dat = 0): bàn của ca 1 lại như bản trước (cửa cũ bác, không ném, không sự kiện lối lệch); bật thì ném lệch", tat)
     return ok
 
 
@@ -337,6 +471,7 @@ def kiem_v2():
     def nem(cot, toc, lech=(0, 0)):
         with im(): n, ban, tam, q, s, sk = ban_tay(TRONG, bong=[(cot, 6, 0.05, 9)], suc=7, so_bong=9, toc=toc, may=[(cot + 1, 6)], lech=lech)
         n.o_do, n.tui = ["dart"], {"dart": 3}; n.mon.khi.nem = lambda dg: True; del sk[:]; n.bam = []      # chỉ thử CỬA an toàn: phần chấm "đáng ném không" coi như đạt
+        n.tsp["mon"]["nem_lech"] = False                                    # gói C (21/12): 3 ca này thử riêng cửa của LỐI RẼ; bàn trống thì lối đứng lệch mới sẽ nhận 2 ca đầu (xem kiem_goi_c ca 1)
         with im(): r = n.mon._nem(ban.minh.x, ban.minh.y, 0, i0)
         return r, list(n.bam), [k for k, _ in sk]
     r, bam, ten = nem(9, 8, (0, 4)); xem("Phi tiêu: bom máy cách 2 ô, mình trong tầm nó (thân lệch xuống 4 px: cửa cũ cho, dư 0,048 s), không khiên (161448 giây 77,45): KHÔNG ném, có ghi pro_nem_khong", r is None and not bam and "pro_nem_khong" in ten, r, bam, ten)
@@ -636,11 +771,12 @@ def cham(files):
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("--ban-tay", action="store_true"); ap.add_argument("--giong", nargs="*"); ap.add_argument("--ban-ghi", nargs="*"); ap.add_argument("--cu", action="store_true", help="chỉ các ca dữ liệu cũ / review lô 6"); ap.add_argument("--nua-o", action="store_true", help="chỉ các ca nửa ô (bước 2 gói B)"); a = ap.parse_args(); ok = True
-    if not a.ban_tay and not a.giong and not a.ban_ghi and not a.cu and not a.nua_o: ap.error("cần --ban-tay, --giong FILE hoặc --ban-ghi FILE (không có gì để kiểm)")
+    ap = argparse.ArgumentParser(); ap.add_argument("--ban-tay", action="store_true"); ap.add_argument("--giong", nargs="*"); ap.add_argument("--ban-ghi", nargs="*"); ap.add_argument("--cu", action="store_true", help="chỉ các ca dữ liệu cũ / review lô 6"); ap.add_argument("--nua-o", action="store_true", help="chỉ các ca nửa ô (bước 2 gói B)"); ap.add_argument("--goi-c", action="store_true", help="chỉ các ca món từ tư thế lệch (bước 2 gói C)"); a = ap.parse_args(); ok = True
+    if not a.ban_tay and not a.giong and not a.ban_ghi and not a.cu and not a.nua_o and not a.goi_c: ap.error("cần --ban-tay, --giong FILE hoặc --ban-ghi FILE (không có gì để kiểm)")
     if a.ban_tay: ok &= kiem_tay()
     if a.cu or a.ban_tay: ok &= kiem_cu()
     if a.nua_o or a.ban_tay: ok &= kiem_nua_o()
+    if a.goi_c or a.ban_tay: ok &= kiem_goi_c()
     if a.ban_tay:
         ok &= kiem_v2()
         ok &= kiem_v3()
