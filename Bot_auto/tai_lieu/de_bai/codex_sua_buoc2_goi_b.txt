@@ -1,0 +1,34 @@
+Bạn là PHIÊN CODEX SỬA não HLM36 (bạn đã sửa bước 0 vòng 3 ra bản 07af325). Việc lần này: SỬA bản GÓI B của bước 2 theo báo cáo của phiên soi, để bản này được đánh lô 11. ~40 phút. Viết tiếng Việt có dấu, câu ngắn. Đường dẫn tính từ ~/BomberTool/Bot_auto.
+
+ĐỌC TRƯỚC (theo thứ tự): tai_lieu/phan_tich/20261221_buoc2_goi_b_soi.md (danh sách việc, đọc hết); tai_lieu/thiet_ke/de_bai_buoc2_goi_b.md (đề bài agent đã làm); tai_lieu/phan_tich/20261221_so_nua_o_tu_ban_ghi.md (bộ số); CHOT.md mục 4 ba dòng đầu (lời người dùng về nửa ô).
+BẢN ĐANG CÓ: commit 7aa5caf (agent viết gói B) so với bản nền 9d87ee7 (= não 07af325). `git diff 9d87ee7 7aa5caf -- nao_pro/`.
+LỌC PHÒNG GIẢ: bản nền (do_dac/ban_ghi/kiem_nhanh/20261221_0149/): mã 0; diễn tập 40/40 dính 0, hết đường 0; bàn cảnh 187: dính 0, hết đường 0, gốc múa nối 80/231, quả cuối ≤ 0,35 s 60/94, phủ 54/104.
+  Bản 7aa5caf (do_dac/ban_ghi/kiem_nhanh/20261221_0815/): mã 1; diễn tập hết đường 1 (hạt 1012); bàn cảnh: DÍNH 1 (060749 từ giây 62, dính 66,055) + hết đường 1 (060749 từ giây 104); quả cuối ≤ 0,35 s 50/91; 13 cảnh thử ra góc, 0 lần thả lệch được ghi.
+
+VIỆC PHẢI SỬA (theo thứ tự ưu tiên)
+1. THU HẸP phần nới `sat_ranh` (nao_pro/cua_pro.py `CuaPro.duyet_dat` quanh dòng 66–76): cửa chỉ được "hỏi thước rồi cho đặt dù hộp cũ bác sat_ranh" trong ĐÚNG hai trường hợp: (a) đang KẸT thật: bị bác `sat_ranh` liên tục và thân đứng yên trong ~1 px đủ lâu (ngưỡng trong JSON, đề nghị 0,5 s); (b) quả thả lệch có chủ đích của việc 3. Mọi lần đặt khác dùng đúng luật hộp cũ như bản nền. Mục tiêu: ngoài hai trường hợp đó, hành vi GIỐNG HỆT bản nền.
+2. Cú nhích gỡ kẹt (`nao_pro.py` `_go_ranh`, quanh 1165–1192) chỉ được chạy khi kẹt thật như (a) và não không đang chạy một việc có hướng (soi thấy nó đổi "chạy phải" thành "nhả" ở (10,9) lúc 64,386 giữa một dãy múa). "Giữ chỗ sau Space" chỉ áp cho quả đã qua cửa nhờ thước ở (a) / (b), và phải thử lại ô + đường sống khi đứng; không kéo dài quá 0,03 s.
+3. THẢ LỆCH phải thật sự chạy được và không làm mất quả:
+   - Tìm vì sao 13 cảnh thử ra góc mà 0 lần thả (điều kiện `lech_chua_yen`, vùng `vung_x` / `vung_y`, `_lech_dau_nhip`, nhịp nhẹ gọi `_dat` thẳng…), sửa cho hợp lý. Không nới an toàn: mọi cửa cũ vẫn duyệt.
+   - Chốt "về cửa cũ kịp giờ": nếu tới hạn của cửa THƯỜNG mà chưa vào được tư thế lệch chắc chắn thì đặt thường ngay ở nhịp đó (không được vì đợi lệch mà mất quả, mất cụm như cảnh 060749 giây 47).
+   - Giờ bấm: bảo đảm lúc GỬI phím quả còn ≥ (hien_min + trễ hiện p90 90 ms) = 290 ms trước lúc gốc nổ, có trừ trễ mẫu → phím. Không có ca bấm muộn hơn cửa thường mà thiếu điều kiện lệch.
+   - Thước (b) (`nua_o.py` quanh 73–87, 116–131): sai số phải xét cả GÓC (lệch đồng thời hai trục), không chỉ từng trục; điểm đáp tính ở y THẬT của thân, không phải y giả định 12,5.
+   - Thêm chốt A6: nhịp vừa rồi dài hơn 12 ms thì không vào / không bấm thả lệch (về cửa cũ).
+   - `_lech_dau_nhip` không được bật lại lối góc cũ trước khi xét lại điều kiện (thiếu ô, tốc < 230 px/s, tốc vừa đổi).
+4. LỖ "thước nói KHÔNG CHẮC mà cửa vẫn cho đặt theo ô cũ" (cua_pro.py 71–86, 212–224): KHÔNG đổi hành vi ở vòng này (đổi sẽ làm lệch mọi đường chạy). Chỉ GHI: mỗi lần đặt mà thước báo không chắc hoặc báo ô khác ô muốn thì ghi một sự kiện (vd `pro_o_ngo`: ô muốn, ô thước đoán, px, hướng, tốc), nhịp sau ghi ô bom thật. Để lô 11 đếm.
+5. SỰ KIỆN (mục 5 của báo cáo soi): `pro_tha_lech_kq` chỉ nhận bom CỦA MÌNH theo ID (ghi ID quả con + ID gốc), "nổ cùng gốc" chỉ khi lệch ≤ 50 ms, ghi giờ gửi Space thật, có trạng thái "chưa rõ" khi hết trận, "dính" gồm cả mất thú / khiên tự bật; ghi thêm sự kiện lúc VÀO tư thế lệch và lúc BỎ kèm lý do (kể cả khi cuối cùng đặt thường). `pro_go_ranh`: tách cờ nhịp / hướng, ghi số nhịp giữ và ô bom thật.
+
+SỐ PHẢI ĐẠT (bạn tự chạy được, báo số thật + lệnh)
+ a. Bàn tay `do_dac/nang.sh PY nao_pro/kiem_pro.py --ban-tay`: 99 ca cũ đạt + ca mới của bạn (ca mới phải SAI trên 7aa5caf): ít nhất "đang chạy có hướng thì không nhích", "quả thường ngoài ca kẹt dùng luật hộp cũ", "tới hạn cửa thường mà chưa vào lệch thì đặt thường", "nhịp dài > 12 ms không thả lệch", "sai số góc".
+ b. Phát lại bằng nao_pro/do/canh.py ĐÚNG ba chỗ phiên soi nêu: 060749 từ giây 62 (hết dính), 060749 từ giây 104 (hết bí), và hạt 1012 của diễn tập (hết bí). Tắt công tắc `nua_o.tha_lech` thì ba chỗ đó phải cho đường chạy như bản nền.
+ c. Trên bộ 42 cảnh của trận 060749 (hoặc cả 187 nếu kịp, chạy qua nang.sh): dính 0, hết đường 0; số lần THẢ LỆCH hoàn tất > 0 và bảng nhỏ: mỗi lần thả lệch đúng ô không, nổ cùng gốc không, dính không; "quả cuối ≤ 0,35 s" không thấp hơn bản nền trên cùng bộ cảnh.
+ d. Phát lại do_dac/ban_ghi/20261221_054445_luot.jsonl.gz quanh giờ máy 178,9–186 (script của agent: /private/tmp/claude-501/s/756992140192/scratchpad/buoc2_goi_b/phat_lai_ket.py, được đọc và chạy bằng python -I): vẫn gỡ được kẹt (có Space trong ≤ ~1 s kể từ lúc đủ điều kiện kẹt).
+ e. `PY nao_pro/vong_pro.py --xem` 2 trận lô 10 (020846, 022028) không văng.
+ Người điều phối sẽ chạy lại cả bộ lọc `cham/kiem_nhanh.sh` sau khi bạn xong; bạn KHÔNG chạy bộ đó.
+
+LUẬT
+- Được sửa ĐÚNG: nao_pro/nua_o.py, nao_pro/cua_pro.py, nao_pro/nao_pro.py, nao_pro/vong_noi.py, nao_pro/kiem_pro.py (chỉ THÊM ca), nao_pro/thong_so_pro.json (chỉ khối "nua_o"). KHÔNG sửa: nao/, mon/, do_dac/, cham/, nao_pro/do/, nao_pro/vong_pro.py, mon_danh.py, dat_lo.py, mo_tran.py, an_toan.py, hạ tầng đánh lô (danh_lo, phong_lo, dieu_phong, choi_lo, kiem_ha_tang), san_boss/, CLAUDE.md, CHOT.md, TIEN_DO.md, NOI_TIEP.md. Không commit. Không tạo .bak.
+- KHÔNG chạy gì đụng game (vong_pro.py --choi, danh_lo.py, phong_lo.py, truoc_tran.py, choi_lo.py, do_dinh_luot.py với PID), không gửi phím / chuột, không mở socket /tmp/sacnuoc_*.
+- Lệnh nặng chạy từng cái một qua do_dac/nang.sh (đứng chờ quá 2 phút = đang có trận thật: làm việc khác rồi quay lại). Script tạm ở thư mục con mới dưới /private/tmp, chạy python -I. Sửa bằng apply_patch. Đừng in nguyên văn log / bản ghi.
+- PY = ~/SacNuocAutoClick/.venv/bin/python.
+- BÁO CÁO: tai_lieu/phan_tich/20261221_buoc2_goi_b_sua1.md (tối đa ~40 dòng): từng việc sửa gì ở hàm nào; bảng số a–e trước → sau; vì sao trước đây thả lệch không chạy; điều còn lo; việc chưa làm. VIẾT FILE SỚM (sau việc 1–2) rồi bổ sung. Dòng cuối: <!-- DU -->
