@@ -1,0 +1,30 @@
+Bạn là PHIÊN CODEX SỬA não HLM36 (bạn vừa sửa gói B ra bản e4ed044). Việc lần này: SỬA NHỎ bản GÓI C theo báo cáo soi lô 12 + 13. ~25 phút. Viết tiếng Việt có dấu, câu ngắn. Đường dẫn tính từ ~/BomberTool/Bot_auto.
+
+ĐỌC TRƯỚC: tai_lieu/phan_tich/20261221_pro_lo12_13.md (mục 3 và mục 5 là danh sách việc; đọc hết); tai_lieu/thiet_ke/de_bai_buoc2_goi_c.md (đề bài gói C).
+BẢN ĐANG CÓ: commit 4759c22 (gói C) + người điều phối vừa TẮT `mon.kip_lech` trong nao_pro/thong_so_pro.json (cây làm việc, chưa commit; giữ nguyên là false). Bản để so: e4ed044 (gói B).
+Lô 12 + 13 (6 + 6 trận): dính 0 → 0; thả lệch hoàn tất 5 (5/5 đúng ô, nổ cùng, không dính, tuổi quả 217–306 ms); Phi tiêu 7 cú trúng 7; Bóng điều khiển bấm lại 0/18.
+
+VIỆC PHẢI SỬA (được chạy các phép thử song song, tối đa 3 lệnh nặng cùng lúc qua do_dac/nang.sh)
+1. `cua_pro.py` `duyet_dung` (quanh 296–315): hiện "không tia nào chạm hộp đã nới" thì trả `ngoai` TRƯỚC khi kiểm máy thả bom và lối thoát sau tia. Đưa kiểm máy thả + đường sống sau tia lên trước nhánh đó.
+   Ca phiên soi dựng: Bóng điều khiển ô 97, mình ô 98 lệch xuống, máy vừa tới 98: ở +18,9 px bị bác `may_tha`, đúng +19,0 px lại cho Space; phải bị bác ở cả hai.
+2. Lúc ĐỨNG CHỜ ở tư thế lệch (chờ đủ giờ kích, chờ quả đích nổ: mon_danh.py quanh 325–341, 369–381, 403–430; nao_pro.py 262–279): kiểm lại đường sống + máy thả MỖI NHỊP, không chỉ lúc bấm;
+   hết an toàn thì bỏ tư thế, trả quyền cho não thường ngay nhịp đó.
+3. Mốc 120 ms (đặt → kích Bóng điều khiển) và 50 ms (ném → đổi hướng) tính từ GIỜ GỬI PHÍM thật, không phải giờ mẫu (mon_danh.py 181, 204, 262, 443–446): lô có 1 cú kích ở 119,04 ms và 1 cú đổi hướng ở 49,91 ms.
+4. `giu_mat_chac` (nao_pro.py 205–208, 255–260; cua_pro.py 318–321): khi phải ép giữ dù cửa đi bác, kiểm lại có lối ra ở CUỐI quãng giữ (kể cả khả năng trượt làn); không có thì không ép, ưu tiên cứu nguy.
+5. Ca bàn tay ném dọc ở 19,4 px đang gọi thẳng `_nl_mo`, bỏ qua chốt lệch > 12 px của `_nem` (kiem_pro.py 293–301): thêm ca đi qua đúng đường `_nem` thật.
+6. GHI để chấm lô sau: mỗi vòng nối mà KHÔNG vào được tư thế thả lệch thì ghi lý do theo gốc (thiếu giờ < 290 ms, thiếu khối 2×2 / tia chéo, không kịp tới góc, vòng định 2 quả chỉ thả 1, máy áp sát…), một sự kiện mỗi vòng, không ghi lặp mỗi nhịp.
+KHÔNG làm: không bật lại `mon.kip_lech`; không đổi cách thả lệch, cách chọn mục tiêu, số quả; không đổi `kich_sau_dat`, `giu_mat`, `du_nem`.
+
+SỐ PHẢI ĐẠT (bạn tự chạy, báo số thật + lệnh)
+ a. Bàn tay `do_dac/nang.sh PY nao_pro/kiem_pro.py --ban-tay`: 112 ca cũ đạt + ca mới của bạn (ca mới phải SAI trên 4759c22).
+ b. Ca ô 97–98 ở việc 1: bác ở +18,9 và +19,0 px.
+ c. Tắt mọi công tắc gói C (`nem_lech`, `kip_lech`, `giu_mat_chac` false, `kich_sau_dat` 0) thì đường chạy trên 1 trận lô 12 (104651) trùng bản e4ed044 như agent đã kiểm (0 dòng quyết định khác), trừ các sự kiện ghi thêm.
+ d. `PY nao_pro/vong_pro.py --xem` 2 trận lô 13 bản mới (110436, 111734) không văng.
+ Người điều phối sẽ chạy bộ lọc `cham/kiem_nhanh.sh`; bạn KHÔNG chạy bộ đó.
+
+LUẬT
+- Được sửa ĐÚNG: nao_pro/cua_pro.py, nao_pro/mon_danh.py, nao_pro/nao_pro.py, nao_pro/nua_o.py, nao_pro/kiem_pro.py (chỉ THÊM ca), nao_pro/thong_so_pro.json (chỉ thêm khoá; `kip_lech` giữ false). KHÔNG sửa: nao/, mon/, do_dac/, cham/, nao_pro/do/, nao_pro/vong_pro.py, vong_noi.py, dat_lo.py, mo_tran.py, an_toan.py, hạ tầng đánh lô, san_boss/, CLAUDE.md, CHOT.md, TIEN_DO.md, NOI_TIEP.md. Không commit. Không tạo .bak.
+- KHÔNG chạy gì đụng game, không gửi phím / chuột, không mở socket /tmp/sacnuoc_*.
+- Lệnh nặng qua do_dac/nang.sh (đứng chờ quá 2 phút = đang có trận thật: làm việc khác rồi quay lại). Script tạm ở thư mục con mới dưới /private/tmp, chạy python -I. Sửa bằng apply_patch. Đừng in nguyên văn log / bản ghi.
+- PY = ~/SacNuocAutoClick/.venv/bin/python.
+- BÁO CÁO: tai_lieu/phan_tich/20261221_buoc2_goi_c_sua1.md (tối đa ~30 dòng): từng việc sửa gì ở hàm nào; bảng số a–d; điều còn lo. VIẾT FILE SỚM rồi bổ sung. Dòng cuối: <!-- DU -->
