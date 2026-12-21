@@ -142,6 +142,7 @@ class NaoPro(VongNoi, BoNao):
         self._toc_cu = (0.0, -9.0)
         self.dt_mau = self.dt_tinh = 0.0
         self.do_bom = []
+        self._goc_tam = {}
 
     def dat_do(self, o_do, tui): self.o_do, self.tui = list(o_do), tui
     ctrl = None; mo_bang = False
@@ -165,6 +166,8 @@ class NaoPro(VongNoi, BoNao):
         if self.lech or self.do_bom:
             self._ket_qua_bom(ban, tam, s["t"])
         if any(k.loai == "tran_moi" for k in sks): self.xoa(); sks = [k for k in sks if k.loai != "tran_moi"]
+        if self.mon.cho_gui or self.mon.cho_space: self.mon.gio_gui(s["t"])
+        if self.kh and ban.xong: self._chot_lech(self.kh, "het_tran")
         self.dt_mau = s["t"] - self.mau_truoc if self.mau_truoc is not None else 0.0
         self.mau_truoc = s["t"]
         self.d = self.d_tron
@@ -190,6 +193,7 @@ class NaoPro(VongNoi, BoNao):
             q = self._nhip_mon_lech(ban, tam, s, sks, giu)
             if q is not None:
                 self._bo_lech("mon_lech"); self.cua.ket = None; self.cho_tha = self.can_thu = None; self.q_cu = q; return q
+            self.nhe = False  # Vừa bỏ tư thế. Tính đủ ngay, không dùng hướng của nhịp nhẹ.
         q = self._nhip_tha(ban, tam, s, sks, giu) if self.nhe and (self.cho_tha or self.can_thu) and self.lech is None else None
         self.cho_tha = self.can_thu = None                                             # _dat của nhịp đủ bên dưới có thể đặt lại cho nhịp sau
         if q is None:
@@ -254,7 +258,7 @@ class NaoPro(VongNoi, BoNao):
 
     def _giu_mat_chac(self, ban, gm, now):
         """GÓI C việc 2 (cú #128 lô 10: cửa ném đã duyệt cả quãng giữ mặt, nhịp sau duyet_di khắt khe hơn bác nên não đảo hướng 4,7 ms sau phím tiêu, tiêu hụt): quãng giữ mặt đã được cửa ném duyệt
-        (giữ đủ giu_mat giây rồi vẫn còn đường sống) thì CỨ GIỮ, miễn là từ lúc ném không có bóng mới nào và đi tiếp hết quãng đó thân không chạm tia. Công tắc mon.giu_mat_chac"""
+        Chỉ ép giữ khi không có bóng mới, đoạn đi an toàn và cuối quãng giữ vẫn còn đường sống. Công tắc mon.giu_mat_chac"""
         if not self.tsp["mon"].get("giu_mat_chac") or len(gm) < 3 or ban.minh is None: return False
         if any(b.id not in gm[2] for b in ban.bong.values() if not b.mat): return False
         return self.cua.giu_nem(ban.minh.x, ban.minh.y, gm[1], gm[0] - now)
@@ -928,9 +932,40 @@ class NaoPro(VongNoi, BoNao):
 
     def _nhan_vong(self, tot, lich=None):
         if tot and self.tt.ngung_noi: return
+        cu = self.kh
         super()._nhan_vong(tot, lich)
         if self.kh:
             self.kh["id_goc"] = next((b[0] for b in self.td.bong if b[1] == self.kh["goc"]), None)
+            if cu and cu["tao"] != self.kh["tao"]: self._chot_lech(cu, "doi_goc")
+            elif cu:
+                # Cùng giờ dựng có thể xếp lại A → B → A. Chưa ghi bỏ A khi
+                # vừa chuyển sang B, vì A có thể trở lại và vào góc.
+                self._goc_tam[cu["goc"], cu.get("id_goc")] = cu
+                truoc = self._goc_tam.pop((self.kh["goc"], self.kh["id_goc"]), {})
+                for k in ("vao_lech", "bac_lech", "da_ghi_lech"):
+                    if k in truoc: self.kh[k] = truoc[k]
+
+    def _bo_vong(self, vi):
+        if self.kh: self._chot_lech(self.kh, vi)
+        super()._bo_vong(vi)
+
+    def _chot_lech(self, kh, vi):
+        for cu in self._goc_tam.values(): self._ghi_khong_lech(cu, "doi_goc")
+        self._goc_tam.clear()
+        self._ghi_khong_lech(kh, vi)
+
+    def _ghi_khong_lech(self, kh, ket):
+        """Chốt một lần khi vòng kết thúc, kể cả vòng chưa đi tới ô cuối."""
+        if kh.get("vao_lech") or kh.get("da_ghi_lech"): return
+        kh["da_ghi_lech"] = True
+        du, tha = len(kh["day"]), kh["k"]
+        if du == 2 and tha == 1: vi = "hai_tha_mot"
+        elif "bac_lech" in kh: vi = kh["bac_lech"][1]
+        elif tha < du: vi = "chua_toi_qua_cuoi"
+        elif kh["no"] - self.now - self.cua.nl["nhip_max"] < self.cua.nl["hien_min"] + self.tsp["tre_hien"]: vi = "thieu_gio"
+        else: vi = "khong_cho_o_cuoi"
+        self.sk("pro_tha_lech_khong", gio=round(self.ban.mau.gio, 3), goc=kh.get("goc"), id_goc=kh.get("id_goc"),
+                tao=kh.get("tao"), o=kh["day"][-1], du=du, tha=tha, vi=vi, ket=ket)
 
     def _ke_hoach(self, kq, suat):
         """VongNoi cắt [:xet] ngay khi xếp hạng. Xin đủ danh sách rồi lọc trước khi cắt."""
@@ -1301,24 +1336,33 @@ class NaoPro(VongNoi, BoNao):
         công tắc bật; mạng sạch; tốc đủ, không vừa đổi, Sâm / Superman không sắp hết; ô bên + ô dưới + ô chéo đi được, không bóng, không lệnh bom đang chờ hiện; ô chéo không có đợt tia nào đã biết;
         không máy nào sát ô dưới / ô chéo; thước (b): đứng ở điểm đáp (làn ô chéo, cùng độ lệch xuống) thì tia của quả sắp thả + của cụm quanh đó không trúng"""
         c = self.cua.nl; kh = self.kh; san = self.san; now = self.now
-        if not c["tha_lech"] or not kh or kh["o"] != i0 or kh["k"] != len(kh["day"]) - 1 or self.tt.ngung_noi or self.cua.tre_dung > 0 or self.cua.khien_con() > 0: return None
-        if self._nhip_dai() or not self._toc_lech() or self.nhe: return None
-        if self._con_lech(kh["no"]) < c["hien_min"] + self.tsp["tre_hien"]: return None
+        if not kh or kh["o"] != i0 or kh["k"] != len(kh["day"]) - 1: return None
+        def bac(buoc, vi):
+            # Giữ cửa xa nhất đã tới qua cả hai phía và tất cả các nhịp.
+            if buoc > kh.get("bac_lech", (-1,))[0]: kh["bac_lech"] = (buoc, vi)
+        if not c["tha_lech"]: return bac(0, "tat")
+        if self.tt.ngung_noi or self.cua.tre_dung > 0: return bac(1, "mang")
+        if self.cua.khien_con() > 0: return bac(2, "khien")
+        if self._nhip_dai(): return bac(3, "nhip_dai")
+        if not self._toc_lech(): return bac(4, "toc")
+        if self.nhe: return bac(5, "nhip_nhe")
+        if self._con_lech(kh["no"]) < c["hien_min"] + self.tsp["tre_hien"]: return bac(6, "thieu_gio")
         v = self.tt.toc(now); m = self.ban.minh
         phu = self.phu(i0)[0]; cx, cy = tam_px(i0); cho = {z[0] for z in self.cua.cho}; ra = kh["ra"][0]; tot = None
         for s in (1, -1):
             z = nua_o.o_goc(i0, s)
-            if z is None or any(not san.di[q] or q in san.bong or q in cho for q in z) or san.khoang[z[2]]: continue
+            if z is None or any(not san.di[q] or q in san.bong or q in cho for q in z): bac(7, "thieu_khoi"); continue
+            if san.khoang[z[2]]: bac(8, "tia_cheo"); continue
             S, U, D = z; dx = tam_px(D)[0]
-            if any(max(abs(e["x"] - px), abs(e["y"] - py)) < c["may_xa"] for e in self.td.dich for px, py in (tam_px(U), tam_px(D))): continue
+            if any(max(abs(e["x"] - px), abs(e["y"] - py)) < c["may_xa"] for e in self.td.dich for px, py in (tam_px(U), tam_px(D))): bac(9, "may_sat"); continue
             tia = phu | {q for q in (i0 - s, U - s) if 0 <= q < N and abs(q % COT - i0 % COT) == 1 and san.khoang[q]}
             # Tiếp cận phải kịp giờ thường. Không vay thời gian của đường thoát.
             ex, ey = (m.x - cx) * s, m.y - cy
             if not giu_s:
                 dx0, dy0 = c["vung_x"], c["vung_y"]
                 con = max(0, dx0[0]-ex, ex-dx0[1]) + max(0, dy0[0]-ey, ey-dy0[1])
-                if con and con / v + c["tre_phim"] > kh["tha"] - now: continue
-            if c["vung_y"][0] <= ey <= c["vung_y"][1] and nua_o.dinh(dx, m.y, tia, v, c): continue
+                if con and con / v + c["tre_phim"] > kh["tha"] - now: bac(10, "khong_kip_toi_goc"); continue
+            if c["vung_y"][0] <= ey <= c["vung_y"][1] and nua_o.dinh(dx, m.y, tia, v, c): bac(11, "thuoc"); continue
             g = (s == giu_s, ra in (S, D), s)
             if tot is None or g > tot: tot = g
         return tot and tot[2]
@@ -1331,6 +1375,7 @@ class NaoPro(VongNoi, BoNao):
         if s is None:
             self._bo_lech("mat_dieu_kien")
             return False
+        self.kh["vao_lech"] = True
         if z is None or z["o"] != i0 or z["s"] != s:
             self._bo_lech("doi_phia")
             self.lech = z = {"o": i0, "s": s, "D": nua_o.o_goc(i0, s)[2], "t_bam": None}

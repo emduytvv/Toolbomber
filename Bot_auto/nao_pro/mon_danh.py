@@ -6,6 +6,7 @@
 Chấm CHUNG một thang: p (tổng xác suất địch không kịp ra) + he_v * V (mức phủ vùng địch). Ngưỡng hạ dần khi món còn nhiều so với giờ còn lại, tăng khi đã xài nhanh.
 """
 import struct
+from giu_phim import PHIM_O
 from dataclasses import replace as _dn_thay
 from duong import BEN, VEC, buoc_tu, cs, o_, o_cua, tam_px
 from kieu import COT, HANG, O_PX
@@ -69,6 +70,7 @@ class MonDanh:
     def __init__(self, nao): self.nao = nao; self.ts = nao.tsp["mon"]; self.sk = nao.sk; self.khi = KhiNao(self); self.toc_pt = None; self.tre_pt = None; self.xoa()
 
     def xoa(self):
+        self.cho_gui = self.cho_space = None
         self.dl = _dn.Dinh(); self.t_thu_luot = -9.0; self.vi_luot = ""; self.t_mon = {}; self.hut = {}; self.so = {"remote": 3, "dart": 3, "pin": 3, "khien": 3}; self.kip = None; self.t_kich = -9.0; self.buoc = None; self.t = 0.0; self.o = None; self.t_danh = -9.0; self.cho_nem = None; self.dinh_cu = set(); self.khien_tay = -9.0; self.luot = 0; self.kieu_cu = ""; self.da_dung = {}; self.t_bay = -9.0; self.cho_bay = None; self.o_bay = {}; self.het_tang = -9.0; self.hb = 0; self.dinh_bay = {}; self.t_mo_xong = -9.0; self.n_o_bay = True; self.nem_bo = None
         self.t_nem_bo = {}; self.nho_nem = {}; self._nem_uv = {}; self.t_tim_nem = -9.0
         self.nl = self.kl = self.dung = None; self.t_nl_bo = {}; self.nl_khong = None; self.theo = []      # gói C: đòn ném lệch / kích lệch đang làm, đang đứng lệch chờ nổ, các cú đang theo dõi kết quả
@@ -96,7 +98,33 @@ class MonDanh:
     def _bam(self, mon, now):
         if self.nao.mo_bang: return False                                 # bảng V đang mở: phím bị nuốt (19/12 trận 105248 giây 43,9: mất 1 lần mở đòn Đinh)
         if self.con(mon) <= 0 or now - self.t_mon.get(mon, -9) < self.ts["nghi_mon"] or now - max(self.t_mon.values(), default=-9) < self.ts["cach_bam"]: return False
+        if mon in ("remote", "dart"):
+            self.cho_gui = (mon, now, PHIM_O[self.nao.o_do.index(mon) + 1])
         self.t_mon[mon] = now; self.nao.bam.append(mon); self.da_dung[mon] = self.da_dung.get(mon, 0) + 1; return True
+
+    def gio_gui(self, now):
+        """Nhịp sau khi bấm. DieuKhien._nhap lưu giờ ngay sau xuống phím + thời gian giữ.
+        Hai món nhanh chỉ dùng ô 1–8. Phát lại không có phím thật nên dùng giờ mô phỏng."""
+        n = self.nao
+        dk = getattr(getattr(n.sk, "__self__", None), "dk", None)
+        gui, space = self.cho_gui, self.cho_space
+        self.cho_gui = self.cho_space = None
+        if getattr(dk, "p", None) is None: return
+        if gui:
+            mon, mau, ma = gui
+            # Đứt mẫu, phím đã nhả thì chờ đủ từ mẫu mới, không đoán lùi.
+            t = max((t - 0.06 for t, k in dk.t_len if k == ma and t - 0.06 >= mau), default=now)
+            if mon == "remote" and self.kip and self.ts.get("kich_sau_dat"):
+                self.kip["bam"] = t
+            if mon == "dart":
+                if self.ts.get("giu_mat_chac") and n.giu_mat[0] > mau:
+                    n.giu_mat = (t + self.ts["giu_mat"], *n.giu_mat[1:])
+                for z in self.theo:
+                    if z["kieu"] == "nem" and z["t"] == mau: z["t"] = z["t_truoc"] = t
+        if space:
+            z, mau = space
+            t = next((t - 0.05 for t, k in dk.t_len if k == 49 and t - 0.05 >= mau), None)
+            if t is not None: z["kich"][-1] = round(t - z["t"], 5)
 
     def ghi(self, now, kieu, dg, o, no, **kw):
         n = self.nao; self.kieu_cu = kieu; self.t_danh = now; n.kieu_cu = kieu; n.hang.clear(); n.nho.clear()
@@ -232,9 +260,15 @@ class MonDanh:
 
     def _nem(self, x, y, h, i0):
         n = self.nao; dc, dr = VEC[h]; hn = n.s_tho.get("huong_nhan"); lech = abs(y - tam_px(i0)[1]) if h < 2 else abs(x - tam_px(i0)[0])
-        if hn is not None and tuple(hn) != (dc, dr) or lech > 12: return None
+        if hn is not None and tuple(hn) != (dc, dr): return None
+        if lech > 12:
+            # Đã đứng ở dải ném dọc. Không mở rộng cửa ném rồi rẽ.
+            if h < 2 or not self.ts.get("nem_lech") or not self.ts.get("nem_lech_doc"): return None
+            a, b = nua_o.so_mon(n.cua.nl, "nem_x")
+            if not a <= lech <= b: return None
         z = self._nem_xet(x, y, h, i0)
         if z is None: return None
+        if lech > 12: return (False, "nem_lech_vao") if self._nl_mo(x, y, h, i0, *z[:4]) else None
         # GÓI C việc 1: hai lối sống của cú ném. nem_lech_truoc = true: có điểm ĐỨNG LỆCH hợp lệ thì ra đó đứng yên mà ném, không có mới dùng lối cũ (đúng thứ tự đề bài).
         # false (đang để): lối cũ "ném ngay rồi rẽ" duyệt thì ném ngay như trước, cửa cũ BÁC mới thử lối lệch -> không mất cú ném nào bản trước ném được (ném từ lệch >= 10 px chưa có mẫu trúng / hụt)
         truoc = self.ts.get("nem_lech_truoc")
@@ -310,10 +344,29 @@ class MonDanh:
 
     def nhip_lech(self, x, y, giu, i0):
         """1 nhịp của đòn đứng lệch -> (hướng | None, Space?, việc, chữ) | None (đòn xong / bỏ: não tính như thường)"""
-        if self.nl: return self._nl_nhip(x, y, giu, i0)
-        if self.kl: return self._kl_nhip(x, y, giu, i0)
         if self.dung: return self._dung_nhip(x, y, giu, i0)
-        return None
+        if self.nl: r = self._nl_nhip(x, y, giu, i0)
+        elif self.kl: r = self._kl_nhip(x, y, giu, i0)
+        else: return None
+        if not r or r[0] is not None or self.dung: return r
+        # Nhả, đợi yên hoặc đợi đủ giờ. Quả điều khiển chưa kích không có tia
+        # trên sân thường, nên thử thêm lịch kích sớm với vị trí máy vừa đọc.
+        n = self.nao; cua = n.cua; now = n.now; may = self._may_tha(x, y)
+        lan = None
+        if self.nl:
+            truc = self.nl["h"] // 2
+            lan = (truc, i0 // COT if truc == 0 else i0 % COT)
+        ok, vi, *_ = cua.duyet_dung(x, y, lan=lan, may=may)
+        if ok and (self.nl or cua.xa):
+            if self.nl:
+                a, b = self.gio_nem(self.nl["d"]); ids = (self.nl["id"],)
+            else:
+                a, b = self.ts["kich"]; ids = cua.xa
+                b += max(0.0, self.kip.get("bam", -9.0) + self.ts.get("kich_sau_dat", 0.0) - now)
+            san, den = cua.san_no({i: (now + a, now + b) for i in ids})
+            ok, vi, *_ = cua.duyet_dung(x, y, san, den, lan, may=may)
+        if ok: return r
+        return self._nl_bo("cho:" + vi) if self.nl else self._kl_bo("cho:" + vi)
 
     def _nl_nhip(self, x, y, giu, i0):
         """tới điểm lệch -> nhích 1-2 khung về phía quả đích cho quay mặt -> nhả, đợi đứng yên -> ném -> đứng yên (self.dung)"""
@@ -370,7 +423,7 @@ class MonDanh:
         """đã ném / kích từ tư thế lệch: ĐỨNG YÊN tới khi tia tắt. Mỗi nhịp soát lại bằng lịch thật (mọi đợt tia tới thân trong dung_xa giây): thước báo dính, hoặc thân bị trôi khỏi chỗ đã duyệt, thì trả quyền cho não chạy"""
         n = self.nao; now = n.now; z = self.dung; cua = n.cua; c = cua.nl; ts = self.ts
         if abs(x - z["x"]) + abs(y - z["y"]) > 6.0: return self._dung_bo("troi")
-        ok, vi, xau, _ = cua.duyet_dung(x, y, None, None, z["lan"], sau=False); z["xau"] = max(z["xau"], xau)      # không xét "máy có thể thả bom": đang đứng chỗ thước cho mà bỏ chạy vì một giả định thì tệ hơn
+        ok, vi, xau, _ = cua.duyet_dung(x, y, lan=z["lan"], may=self._may_tha(x, y)); z["xau"] = max(z["xau"], xau)
         if not ok: return self._dung_bo(vi)
         if z["kieu"] == "kip" and cua.xa and now - self.t_kich > ts["cho_kich"]:      # Space đầu không ăn (đo: 0 / 110 khi đã chờ đủ 120 ms): còn đứng được thì kích lại tại chỗ
             if now - z["t"] > 1.2: return self._dung_bo("kich_khong_an")
@@ -438,6 +491,7 @@ class MonDanh:
         z = next((q for q in self.theo if q["kieu"] == "kip" and q["t_no"] is None), None)
         if z is None: self._theo_mo("kip", self.kip["bam"] if self.kip and self.kip.get("bam") else now, id=self.kip and self.kip["id"], loi=loi, co_bam=bool(self.kip and self.kip.get("bam")), giu=self.nao.giu_h); z = self.theo[-1]
         z["kich"].append(round(now - z["t"], 3)); z["loi"] = loi; z["px_kich"] = px
+        self.cho_space = (z, now)
         if xau is not None: z["chong"] = round(xau)
 
     def _theo_nhip(self, now):

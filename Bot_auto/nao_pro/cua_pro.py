@@ -294,7 +294,6 @@ class CuaPro(Cua):
         c = self.nl; now = self.now
         if san is None: san = self.san; den = now + nua_o.so_mon(c, "dung_xa")
         kh = san.khoang; quanh = nua_o.o_than(x, y, c["sai_so"][0]); tia = [i for i in quanh if any(a < den and b > now for a, b in kh[i])]
-        if not tia: return True, "ngoai", 0.0, now
         ok, vi, xau = nua_o.dung_lech(x, y, tia, lan, c)
         if not ok: return False, vi, xau, now
         het = now
@@ -313,12 +312,26 @@ class CuaPro(Cua):
                 if not kq.sach: kq = san.tim2(x, y, cho=9.0)
             finally: san.now = cu
             if not kq.sach: return False, "het_duong_sau", xau, now
-        return True, "", xau, het
+        return True, "" if tia else "ngoai", xau, het
 
     def giu_nem(self, x, y, h, con):
-        """vừa ném Phi tiêu theo lối rẽ, lúc ném cửa đã duyệt cả quãng giữ mặt: còn `con` giây giữ nữa, đi tiếp hướng h suốt quãng đó thân có chạm tia nào không (không chạm = cứ giữ, kể cả khi duyet_di khắt khe hơn bác)"""
-        x1, y1 = self.diem_toi(x, y, h, con + self.ts["du_doan"])
-        return self.san.doan([(x, y), (x1, y1)], self.now)[0]
+        """Chỉ ép giữ khi cả đoạn đi và lối ra từ cuối đoạn còn sạch. diem_toi đã cộng quãng trượt làn."""
+        san = self.san; cu = san.now
+        # Thử cả lúc được nhả và vị trí sau quãng trôi khi đổi phím.
+        cuoi = di_dung.diem_truot(san, x, y, h, self.tt.toc(self.now) * con, self.now)
+        troi = self.diem_toi(x, y, h, con + self.ts["du_doan"])
+        for x1, y1 in (cuoi, troi) if cuoi != troi else (cuoi,):
+            # Khi ép vào vật cản, thân đi tới tâm rồi mới trượt ngang.
+            goc = (x1, y) if h < 2 else (x, y1)
+            ok, den, _ = san.doan([(x, y), goc, (x1, y1)], self.now)
+            if not ok: return False
+            try:
+                san.now = max(den, self.now + con)
+                if san.cham(x1, y1, san.now)[0]: return False
+                kq = san.tim2(x1, y1)
+                if not any(kq.du(j) >= self.tsp["mon"]["du_nem"] for j in kq.sach): return False
+            finally: san.now = cu
+        return True
 
     def duyet_dinh(self, x, y, i, sap_dat=False):
         """thả bóng lên ô Đinh mình đang đứng: nổ dưới chân sau 58-73 ms. Chỉ khi khiên ĐÃ XÁC NHẬN còn đủ lâu và hết khiên vẫn có đường"""

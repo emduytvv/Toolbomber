@@ -339,7 +339,7 @@ def kiem_goi_c():
             nho[k] = (n, sk, chay(n, b, tam, s, None, 1.6, dat_kip=True))
         return nho[k]
     def kip_lech():
-        n, sk, a = kip(); n2, sk2, a2 = kip({"kip_lech": False}); kq = ten(sk, "pro_kip_kq"); mon = [v for v in ten(sk, "pro_mon") if v["kieu"] == "kip"]; mon2 = [v for v in ten(sk2, "pro_mon") if v["kieu"] == "kip"]
+        n, sk, a = kip({"kip_lech": True}); n2, sk2, a2 = kip({"kip_lech": False}); kq = ten(sk, "pro_kip_kq"); mon = [v for v in ten(sk, "pro_mon") if v["kieu"] == "kip"]; mon2 = [v for v in ten(sk2, "pro_mon") if v["kieu"] == "kip"]
         dung = len(ten(sk, "pro_kip_lech_vao")) == 1 and len(mon) == 1 and mon[0]["loi"] == "lech" and mon[0]["dat_kich"] >= 0.12 and not a["dinh"] and a["t_no"] is not None and len(kq) == 1 and not kq[0]["dinh"] and kq[0]["bam_lai"] == 0 and kq[0]["dat_kich"] >= 0.12 \
             and not ten(sk, "pro_het_duong") and not ten(sk2, "pro_kip_lech_vao") and len(mon2) == 1 and mon2[0]["loi"] == "thuong" and mon2[0]["dat_kich"] >= 0.12 and not a2["dinh"] and mon[0]["dat_kich"] <= mon2[0]["dat_kich"]
         return dung, mon, mon2, kq, a["dinh"], a2["dinh"], [k_ for k_, _ in sk], [(round(z[1] - 300, 1), round(z[2] - 260, 1), z[3], z[4], z[5]) for z in a["nk"][:26]]
@@ -350,6 +350,135 @@ def kiem_goi_c():
         with im(): r = n.mon._nem(b.minh.x, b.minh.y, 0, i0)
         return r is None and not n.bam and [k for k, _ in sk] == ["pro_nem_khong"] and n.mon.nl is None and n.mon.dung is None and bat[2] == (False, "nem_lech_vao"), r, list(n.bam), [k for k, _ in sk]
     xem("tắt công tắc (nem_lech, kip_lech, giu_mat_chac = false, kich_sau_dat = 0): bàn của ca 1 lại như bản trước (cửa cũ bác, không ném, không sự kiện lối lệch); bật thì ném lệch", tat)
+
+    # Sau lô 12–13. Mọi phím dưới đây đều là dữ liệu dựng trong bộ nhớ.
+    from types import SimpleNamespace
+    from unittest.mock import patch
+    def goc_98(dy):
+        n, b, tam, q, s, sk = ban([(7, 6, 0.3, 7)], [(8, 6)], lech=(40, dy))
+        i = next(iter(b.bong)); n.cua.xa = frozenset({i})
+        n.mon.kip = dict(o=97, t=n.now, bam=n.now, id=i, hien=n.now)
+        san, den = n.cua.san_no({i: tuple(n.now + dt for dt in n.mon.ts["kich"])})
+        return n, b.minh.x, b.minh.y, san, den, sk
+
+    def may_98():
+        ds = []
+        for dy in (18.9, 19.0):
+            n, x, y, san, den, sk = goc_98(dy)
+            ds.append(n.cua.duyet_dung(x, y, san, den, may=[(98, 2)])[:2])
+        return ds == [(False, "may_tha")] * 2, ds
+    xem("C sửa 1 · ĐK 97, máy tầm 2 vừa tới 98, +18,9 và +19,0 px đều bác may_tha", may_98)
+
+    def ngoai_bi():
+        n, x, y, san, den, sk = goc_98(19.0)
+        with patch.object(san, "tim2", return_value=SimpleNamespace(sach={})):
+            r = n.cua.duyet_dung(x, y, san, den)
+        return r[:2] == (False, "het_duong_sau"), r
+    xem("C sửa 1 · Ngoài tia vẫn phải còn đường sau tia", ngoai_bi)
+
+    def cho_98():
+        n, x, y, san, den, sk = goc_98(19.0)
+        n.mon.kl = dict(P=97, s=1, t0=n.now, vt=(x, y))
+        r = n.mon.nhip_lech(x, y, None, 98)
+        vi = [z["vi"] for z in ten(sk, "pro_kip_lech_bo")]
+        return r is None and not n.mon.kl and vi == ["cho:may_tha"], r, vi
+    xem("C sửa 1 · Máy áp sát lúc chờ 120 ms, bỏ góc ngay", cho_98)
+
+    def cho_no_98():
+        n, x, y, san, den, sk = goc_98(19.0)
+        n.cua.san = n.san = san
+        n.mon.dung = dict(kieu="kip", t=n.now, x=x, y=y, lan=None, xau=0, o=97)
+        n.mon.t_kich = n.now
+        r = n.mon.nhip_lech(x, y, None, 98)
+        vi = [z["vi"] for z in ten(sk, "pro_dung_lech")]
+        return r is None and not n.mon.dung and vi == ["may_tha"], r, vi
+    xem("C sửa 1 · Máy áp sát sau khi kích, không đứng chờ nổ", cho_no_98)
+
+    def tra_quyen():
+        n, b, tam, q, s, sk = ban([(7, 6, 0.3, 7)], [(8, 6)], lech=(40, 19))
+        n.mon.dung = dict(kieu="nem", t=n.now, x=b.minh.x, y=b.minh.y, lan=None, xau=0, o=98)
+        n.cua.dang_no[next(iter(b.bong))] = (n.now + 0.1, n.now + 0.2)
+        n.hoan = n.can_thu = True
+        with patch.object(n, "_nhip_tha", return_value=q) as nhe:
+            a = chay(n, b, tam, s, None, 0.009)
+        vi = [z["vi"] for z in ten(sk, "pro_dung_lech")]
+        return vi == ["may_tha"] and not nhe.called and a["nk"][0][7] != "mon_lech", vi, nhe.called, a["nk"]
+    xem("C sửa 1 · Bỏ tư thế sau ném thì tính đủ ngay cùng nhịp dù đang hẹn nhịp nhẹ", tra_quyen)
+
+    def gui_gia(n, ma, t):
+        # Chỉ dựng lịch nhả của ô số. Không có bộ gửi phím.
+        n.sk.__self__ = SimpleNamespace(dk=SimpleNamespace(p=True, t_len=[(t + 0.06, ma)]))
+
+    def gio_dat():
+        n, b, tam, q, s, sk = ban([(7, 3, 0.3, 2)], [(7, 2)])
+        t = n.now; i = next(iter(b.bong)); gui_gia(n, 84, t + 0.006)
+        n.mon._bam("remote", t)
+        n.mon.kip = dict(o=52, t=t, bam=t, id=None, hien=t)
+        chay(n, b, tam, s, None, 0.009)
+        n.cua.xa = frozenset({i}); n.mon.kip["id"] = i
+        def kich(dt):
+            n.now = n.cua.now = t + dt
+            return n.mon.nhip(b.minh.x, b.minh.y, None, i0, 5, 0)
+        a, b1 = kich(0.12504), kich(0.127)
+        return a == (False, "con_bong_dieu_khien") and b1 == (True, "kich"), a, b1
+    xem("C sửa 1 · Từ lúc gửi đặt ĐK, 119,04 ms chưa kích, 121 ms được kích", gio_dat)
+
+    def gio_nem():
+        n, b, tam, q, s, sk = ban([(14, 6, 0.05, 9)], [(13, 6)], doi={"nem_lech": False})
+        n.giu_h = 0; t = n.now + 0.00819; gui_gia(n, 83, t)
+        with im(): r = n.mon._nem(b.minh.x, b.minh.y, 0, i0)
+        nk = chay(n, b, tam, s, 0, 0.09)["nk"]
+        trong = [z[3] for z in nk if z[0] < t + 0.05]
+        return r == (False, "nem") and abs(n.giu_mat[0] - t - 0.05) < 1e-7 and trong == [0] * 7, r, trong, n.giu_mat[0]-t
+    xem("C sửa 1 · Từ lúc gửi Phi tiêu, 49,91 ms vẫn giữ mặt", gio_nem)
+
+    def truot_bi():
+        hang = list(TRONG); hang[6] = ".......M#......"
+        n, b, tam, q, s, sk = ban([], [], hang=hang, lech=(0, 15))
+        t = n.san.now
+        with patch.object(n.san, "tim2", return_value=SimpleNamespace(sach={})) as tim:
+            ep = n._giu_mat_chac(b, (t + 0.03, 0, frozenset()), t)
+        return not ep and tim.called and tim.call_args.args[1] > b.minh.y and n.san.now == t, ep, tim.call_args
+    xem("C sửa 1 · Ép phải bị trượt xuống, cuối quãng hết đường thì không ép giữ", truot_bi)
+
+    def doc_qua_nem():
+        n, b, tam, q, s, sk = ban([(7, 9, 1.2, 9)], [(7, 10)], lech=(19.4, 0))
+        n.giu_h = 2; bom = next(iter(b.bong))
+        with im(): r = n.mon._nem(b.minh.x, b.minh.y, 2, i0)
+        a = chay(n, b, tam, s, 2, 1.9, no=(bom, 0.24))
+        kq = ten(sk, "pro_nem_kq")
+        return (r == (False, "nem_lech_vao") and sum("dart" in z[5] for z in a["nk"]) == 1
+                and len(kq) == 1 and kq[0]["loi"] == "lech" and kq[0]["huong"] == 2
+                and kq[0]["trung"] and not kq[0]["dinh"] and not a["dinh"]), r, kq
+    xem("C sửa 1 · Ném dọc từ 19,4 px qua _nem thật, trúng và không dính", doc_qua_nem)
+
+    def ly_do_vong():
+        n, b, tam, q, s, sk = ban([], [])
+        kh = dict(goc=52, id_goc=35, k=0, o=i0, day=(i0,), no=n.now + 0.28, tao=n.now, p=0.5, x=0.5)
+        n.kh = kh.copy()
+        for _ in range(3): n._lech_cho(i0)
+        n.kh["k"] = 1; n._bo_vong("xong")
+        n.kh = dict(kh, day=(i0, i0+1), tao=n.now + 1, k=1)
+        n._bo_vong("rut")
+        n.kh = dict(kh, tao=n.now + 2)
+        with patch.object(n, "_lech_chon", return_value=1): n._lech_cho(i0)
+        n._bo_vong("rut")
+        ds = [(z["id_goc"], z["vi"]) for z in ten(sk, "pro_tha_lech_khong")]
+        return ds == [(35, "thieu_gio"), (35, "hai_tha_mot")], ds
+    xem("C sửa 1 · Ba nhịp thiếu giờ chỉ ghi một lần, vòng hai thả một có lý do riêng", ly_do_vong)
+
+    def doi_goc():
+        n, b, tam, q, s, sk = ban([(7, 3, 0.3, 7), (4, 6, 0.3, 7)], [])
+        n.kh = None
+        for goc in (52, 94, 52):
+            v = SimpleNamespace(goc=goc, day=(i0,), no=n.now+0.8, gio=(n.now+0.4,),
+                                ra=(98,), cho=0, moi=0, cuoi=0)
+            n._nhan_vong((0.5, v, 0.5))
+        som = len(ten(sk, "pro_tha_lech_khong"))
+        n._bo_vong("lo_gio")
+        ds = sorted((z["goc"], z["ket"]) for z in ten(sk, "pro_tha_lech_khong"))
+        return not som and ds == [(52, "lo_gio"), (94, "doi_goc")], som, ds
+    xem("C sửa 1 · Cùng vòng đổi gốc 52 → 94 → 52, chỉ chốt một lần mỗi gốc", doi_goc)
     return ok
 
 
