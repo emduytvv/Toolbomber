@@ -1,0 +1,42 @@
+Bạn là PHIÊN CODEX SỬA não HLM36 (bạn đã sửa gói B ra e4ed044 và gói C ra ee8f5d7). Việc lần này: SỬA bản BƯỚC 3 GÓI A (phép tính trúng P) theo báo cáo soi lô 15 + 16. ~35 phút. Viết tiếng Việt có dấu, câu ngắn. Đường dẫn tính từ ~/BomberTool/Bot_auto.
+
+ĐỌC TRƯỚC: tai_lieu/phan_tich/20261221_pro_lo15_16.md (mục 2, 4, 6 là danh sách việc; đọc hết); tai_lieu/thiet_ke/de_bai_buoc3_goi_a.md (đề bài gói A); tai_lieu/thiet_ke/pro_tan_cong.md mục C1, C2; do_dac/SO_DO.md mục L (luật một phần ba: dính khi TỔNG diện tích thân trên MỌI ô có tia ≥ 316 px²).
+BẢN ĐANG CÓ: commit 0abbb53 (gói 3A), cây làm việc sạch phần não. Bản để so: ee8f5d7 (nền bước 3). Phiên soi kết luận GIỮ 0abbb53 và giữ `trung.chi_ghi = ["remote"]`.
+Lô 15 + 16 (5 trận cũ, 6 trận mới): dính 0 → 0; nhốt do bom mình / phút 2,33 → 2,68; Phi tiêu ích 4/8 → 6/7. Nhưng trên 40 cú bấm rõ kết quả của 6 trận mới, điểm Brier của P mới KÉM hơn phép cũ (0,234 → 0,274; Đinh 0,177 → 0,244, Bóng điều khiển 0,312 → 0,356, Phi tiêu 0,176 → 0,142).
+
+VIỆC PHẢI SỬA (được chạy các phép thử song song, tối đa 3 lệnh nặng cùng lúc qua do_dac/nang.sh)
+1. `tinh_trung.py` `_du` (quanh 200–230): hiện xét từng ô tia riêng. Luật thật là CỘNG diện tích thân trên mọi ô có tia cùng lúc. Ca phiên soi dựng: thân ở (315, 270), tia cùng lúc ở ô 97 / 112 / 113, tổng chồng 414 px²
+   mà `_du` báo "ngoài" (None). Sửa để chỗ đứng chỉ được coi là NGOÀI / đã ra khi tổng diện tích trên các ô tia (của đòn + ô đang cháy còn tới lúc tia tới + ô sắp có tia quả khác) < 316 px². Dùng thước có sẵn ở nao_pro/nua_o.py (chỉ GỌI).
+2. `tinh_trung.py` `_nhanh` (quanh 146–197): nhánh dưới `nhanh_min` (3 %) bị bỏ mà không chia lại, tổng trọng số < 1 (ca dựng: từ tâm ô 97 chạy phải 88 px trên sân trống, tổng còn 0,800) nên P bị kéo thấp.
+   Sửa: tổng các nhánh trả về luôn = 1 (chia lại, hoặc gộp phần bỏ vào nhánh gần nhất; bạn chọn cách ít làm lệch nhất và nêu lý do).
+3. `mon_danh.py` `_kq_nhip` (quanh 165–186) = NHÃN kết quả thật của từng cú (`pro_mon_kq`), đang sai hai chiều:
+   a. lấy cả biến cố của máy KHÔNG liên quan tới đòn (bị nhốt / bật khiên do bom khác trong 0,4 s sau nổ): chỉ gán `nhot` / `mat_khien` cho máy mà lúc tia tới thân nó chồng các ô nổ của ĐÚNG đòn này
+      (tập ô nổ của đòn kể cả nổ lây; thân theo x2, y2; dùng luật một phần ba), và biến cố xảy ra SAU lúc nổ thật (không trước);
+   b. khiên bật TRƯỚC lúc nổ (kể cả trước lúc kích 22–192 ms như 132426 giây 14,93) phải ra `gap_khien`, không ra `mat_khien`;
+   c. ví dụ sai chiều ngược: 135408 giây 12,41 Đinh báo nhốt nhưng bảng điểm hụt. Soát lại, nói rõ ai đúng.
+   Giữ tên sự kiện + các khoá cũ; được THÊM khoá (ví dụ `trong_vung`: id các máy trong vùng lúc tia tới, `nguon`). Gói 3B sẽ dùng nhãn này để biết đòn nào thật sự hụt rồi mới bồi: nhãn phải đúng.
+4. `mon_danh.py` Đinh: ghi thêm P NGAY TRƯỚC lúc ĐẶT Đinh (hiện chỉ có P lúc Space; 4/18 cú P lúc Space đã tụt dưới ngưỡng nhưng Đinh đã đặt thì vẫn thả, đúng chủ ý). Chỉ ghi, không đổi hành vi.
+5. `mon_danh.py` `_ghi_xet` / `_xa_xet` (quanh 141–158): dòng gộp đang ghi P của nhịp CAO NHẤT nhưng lý do của nhịp CUỐI. Thêm khoá lý do tại nhịp P cao nhất (giữ khoá `ly_do` cũ).
+6. Bóng điều khiển, P lúc ĐẶT (mon_danh.py quanh 311–322, 354): giờ nổ dự kiến lúc đặt trễ hơn thật ở 17/17 cú (trung vị 660 so với 368 ms; 132426 giây 14,93: dự 720, thật 327 ms) vì `_ra` tính tới gần TÂM ô trú rồi mới cộng trễ.
+   Sửa RIÊNG phần ước giờ nổ dùng cho P lúc đặt (theo giờ mình ra khỏi TIA theo px thân + mốc `kich_sau_dat` + kích muộn; kiểm bằng 17 cú này + các cú Bóng điều khiển trong bộ mẫu). KHÔNG đổi lúc nào thật sự bấm kích, không đổi `_ra` cho việc khác.
+7. Phi tiêu: bảng `trung.tre.tieu_muon`: cú cách 3 ô ở 132426 giây 138,99 mất 258 ms, vượt mốc 250 ms. Đối chiếu bộ mẫu (do_dac/ban_ghi/bo_mau_don_mon.json) + 7 cú lô 15 + 16: chỉ nâng mốc nếu ≥ 10 % số cú cùng khoảng cách vượt mốc; nêu số.
+KHÔNG làm: không bật P cho Bóng điều khiển (`chi_ghi` giữ nguyên); không đổi ngưỡng `nguong.giet` / `nguong.bao`, `phan_xa`, `quan_tinh`, `bang_du` (trừ khi việc 1–2 làm P dịch rõ và bạn chứng minh bằng số ở mục b bên dưới: khi đó ĐỀ XUẤT trong báo cáo, không tự đổi);
+  không đổi cửa an toàn của mình; không đổi cách đánh của bước 2; không sửa bảng điểm (chuyện bảng điểm ghép "bào" sớm 350 ms ghi lại ở báo cáo để người điều phối xử lý sau).
+
+SỐ PHẢI ĐẠT (bạn tự chạy, báo số thật + lệnh)
+ a. Bàn tay `do_dac/nang.sh PY nao_pro/kiem_pro.py --ban-tay`: 134 ca cũ đạt + ca mới của bạn (ca mới phải SAI trên 0abbb53): ít nhất ca (315, 270) ô 97 / 112 / 113 → không "ngoài"; ca tổng nhánh = 1 (ô 97 chạy phải 88 px);
+    ca nhãn "khiên bật trước nổ → gap_khien"; ca nhãn "máy ngoài vùng bị nhốt do bom khác → không tính cho đòn".
+ b. CHẤM LẠI P trước → sau khi sửa, đặt cạnh phép cũ: (1) bộ mẫu 289 đòn (Brier cả bộ + tách món + tập kiểm lô 5–11; trước khi sửa: cũ 0,226 → mới 0,170); (2) 42 cú bấm của 6 trận mới lô 15 + 16 với NHÃN ĐÃ SỬA
+    (trước khi sửa: 0,234 → 0,274). Phải nêu rõ: sau sửa P mới hơn hay kém phép cũ ở từng món, trên từng tập. Không đạt thì KHÔNG tự chỉnh thông số cho đẹp: báo số thật.
+ c. Số cú bấm trên phát lại: với P sau sửa, trong các cú Phi tiêu + Đinh mà bản 0abbb53 đã bấm ở 6 trận mới, bao nhiêu cú sẽ KHÔNG bấm nữa và ngược lại (ước lượng; nêu cách tính).
+ d. `PY nao_pro/vong_pro.py --xem` 2 trận lô 16 bản mới (134115, 135408) không văng; thời gian tính p99 không tăng quá 10 %.
+ e. Chạy 1 lượt diễn tập ngắn qua nang.sh (nao_pro/dien_tap.py, xem cách gọi trong cham/kiem_nhanh.sh) để chắc khoá mới trong sự kiện không làm văng bộ kiểm (gói A từng văng 40 / 40 vì khoá `vi` khác kiểu).
+ Người điều phối sẽ chạy bộ lọc `cham/kiem_nhanh.sh`; bạn KHÔNG chạy bộ đó.
+
+LUẬT
+- Được sửa ĐÚNG: nao_pro/tinh_trung.py, nao_pro/mon_danh.py, nao_pro/kiem_pro.py (chỉ THÊM ca), nao_pro/thong_so_pro.json (chỉ khối `trung`: thêm khoá, hoặc đổi `tre.tieu_muon` theo việc 7). KHÔNG sửa: nao_pro/nao_pro.py, cua_pro.py, nua_o.py, vong_noi.py, dich_pro.py, nao/, mon/, do_dac/, cham/, nao_pro/do/, nao_pro/vong_pro.py, dat_lo.py, mo_tran.py, an_toan.py, dien_tap*.py, hạ tầng đánh lô, san_boss/, CLAUDE.md, CHOT.md, TIEN_DO.md, NOI_TIEP.md, tai_lieu/thiet_ke/. Không commit git. Không tạo .bak.
+- KHÔNG chạy gì đụng game, không gửi phím / chuột, không mở socket /tmp/sacnuoc_*, không chạy danh_lo.py / phong_lo.py / truoc_tran.py / vong_pro.py --choi.
+- Lệnh nặng qua do_dac/nang.sh, chạy xong là THOÁT (không giữ một phiên python tương tác mở suốt buổi trong nang.sh: nó giữ khoá chung làm tool không rời được phòng). Đứng chờ quá 2 phút = đang có trận thật: làm việc khác rồi quay lại.
+- Script tạm ở thư mục con mới dưới /private/tmp, chạy python -I. Sửa bằng apply_patch. Đừng in nguyên văn log / bản ghi.
+- PY = ~/SacNuocAutoClick/.venv/bin/python.
+- BÁO CÁO: tai_lieu/phan_tich/20261221_buoc3_goi_a_sua1.md (tối đa ~35 dòng): từng việc sửa gì ở hàm nào; bảng số a–e (trước → sau); đề xuất thông số nếu có; chuyện bảng điểm; điều còn lo. VIẾT FILE SỚM (sau việc 1–2) rồi bổ sung. Dòng cuối: <!-- DU -->
