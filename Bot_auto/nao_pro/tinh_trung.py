@@ -232,44 +232,88 @@ class TinhTrung:
         return None
 
     # ---- C1.5: dư của đường né tốt nhất theo px thân
+    def _du_doan(self, x, y, h, dai, t, v, tia, chay, cam):
+        """Dư trên đoạn thẳng. Mỗi lần một ô bật hoặc tắt tia, xét lại cả tập ô.
+        Giữa hai lần mép thân qua ranh, diện tích là hàm bậc nhất của quãng đi.
+        Nội suy đoạn chồng >= 316 để không bỏ lọt lúc dính giữa hai tâm."""
+        dc, dr = VEC[h]
+        dau, cuoi = (x - 16, x + 16) if dc else (y + 4, y + 19)
+        sign = dc or dr
+        moc = {0.0, dai}
+        for a in (dau, cuoi):
+            q = (-sign * a) % 40.0
+            if q == 0: q = 40.0
+            while q < dai:
+                moc.add(q); q += 40.0
+        diem = [(q, x + dc*q, y + dr*q) for q in sorted(moc)]
+        o = {j for _, px, py in diem for j in nua_o.o_than(px, py)}
+        lich = []
+        for j in o:
+            if j in tia: lich.append((j, tia[j], tia[j] + TIA_SONG))
+            if j in cam:
+                for a in (cam[j] if isinstance(cam, dict) else (min(tia.values()),)):
+                    lich.append((j, a, a + TIA_SONG))
+            if j in chay and chay[j] - 0.12 > t: lich.append((j, t, chay[j] - 0.12))
+        du = 9.0; nguong = nua_o.MAC_DINH["dt_dinh"]
+        gio = sorted({m for _, bat, tat in lich for m in (bat, tat)})
+        for a, het in zip(gio, gio[1:]):
+            if het <= t: continue
+            co = {j for j, bat, tat in lich if bat <= a < tat}
+            if not co: continue
+            q0, dt0 = diem[0][0], nua_o.chong(x, y, co)
+            for q, px, py in diem[1:]:
+                dt = nua_o.chong(px, py, co)
+                if max(dt, dt0) >= nguong:
+                    vao = q0 if dt0 >= nguong else q0 + (q-q0)*(nguong-dt0)/(dt-dt0)
+                    ra = q if dt >= nguong else q0 + (q-q0)*(nguong-dt0)/(dt-dt0)
+                    if t + vao/v < het: du = min(du, a - t - ra/v)
+                q0, dt0 = q, dt
+        return du
+
     def _du(self, x, y, v, t0, tia, nen, chay, cam):
-        """địch ở (x, y) bắt đầu né lúc t0 (hết quãng phản xạ) -> giây dư của đường né tốt nhất (âm = không kịp, -9 = hết lối); None = thân đang ở ngoài mọi ô sẽ có tia.
-        Ra khỏi một ô tia = thân lệch qua mép hộp trúng về phía ô bên (ngang 15 px, xuống 6 px, lên 29 px): ô bên phải ĐI ĐƯỢC (không tường / thùng / bóng), không có tia của đòn này, không sắp có tia quả khác (cam),
-        và nếu đang cháy thì phải tắt trước lúc tia của đòn tới (hai ô cùng có tia thì đứng ở khe giữa vẫn dính: diện tích cộng lại). Mẫu 104651 giây 32,9: 2 máy né Bóng điều khiển bằng cách nhích xuống 6-13 px.
-        Đi XUYÊN qua ô sẽ có tia thì ô đó không được đang cháy"""
-        T = self.c["than"]; o = o_cua(x, y); cx, cy = tam_px(o); dx, dy = x - cx, y - cy
+        """Tìm lối tới ô sạch. Ô có tia khác vẫn đi xuyên được nếu thân ra kịp."""
+        T = self.c["than"]; o = o_cua(x, y); cx, cy = tam_px(o)
         cham = self._cham(x, y, tia, chay, cam)
         if cham is None: return None
-        if o not in tia and o not in cam and chay.get(o, 0.0) - 0.12 <= cham and dy > 0:
-            # Tâm đã sang ô sạch, thân còn vắt trên hàng dưới. Kiểm cả góc khi lùi.
-            for q in range(1, int(dy) + 2):
-                if self._cham(x, y - q, tia, chay, cam) is None: return cham - t0 - q / v
-        tot = None; thay = {o}; hang = [(o, 0, None, 9.0)]; k = 0
-        while k < len(hang):
-            i, b, h0, sl = hang[k]; k += 1
+        if o not in tia and o not in cam and chay.get(o, 0.0) - 0.12 <= cham and y > cy:
+            # Thân còn vắt sang hàng dưới. Lùi trong chính ô đang đứng.
+            for q in range(1, int(y - cy) + 2):
+                if self._cham(x, y - q, tia, chay, cam) is None:
+                    return min(cham - t0 - q/v, self._du_doan(x, y, 3, q, t0, v, tia, chay, cam))
+        tot = -9.0; thay = {o: 9.0}; hang = [(o, 0, x, y, t0, 9.0)]
+        for i, b, px, py, t, sl in hang:
             if b > 6: break
-            den = tia[i] if b else cham
-            han = den - t0
+            if sl <= tot: continue
+            cx, cy = tam_px(i)
             for h, j in BEN[i]:
-                if not nen(j): continue
-                trong = j in tia
-                if trong and (j in thay or chay.get(j, 0.0) > t0) or not trong and (j in cam or chay.get(j, 0.0) - 0.12 > den): continue
-                g = h if h0 is None else h0; di = b * 40.0 + T[h] - dx * VEC[g][0] - dy * VEC[g][1]
-                if b == 0:                                                   # rẽ ngay từ chỗ lệch làn: ô chéo phía lệch bị chặn thì phải về làn trước
-                    le = dy if h < 2 else dx
-                    if abs(le) > 6.0:
-                        z = next((z for a, z in BEN[j] if a == ((2 if le > 0 else 3) if h < 2 else (0 if le > 0 else 1))), None)
-                        if z is None or not nen(z): di += abs(le) - 6.0
-                    if not trong and abs(le) > (1.0 if h < 2 else 4.0):
-                        # Mép tia đơn chỉ là điểm thử. Khi còn chồng ô chéo,
-                        # đi tiếp tới khi cả thân sạch hoặc hết đoạn đến tâm j.
-                        dc, dr = VEC[h]; q = max(0.0, T[h] - dx * dc - dy * dr)
-                        while self._cham(x + q * dc, y + q * dr, tia, chay, cam) is not None:
-                            q += 1.0
-                            if q > 40 - dx * dc - dy * dr: break
-                        if q > 40 - dx * dc - dy * dr: continue
-                        di += q - (T[h] - dx * dc - dy * dr)
-                s = min(sl, han - max(di, 0.0) / v)
-                if trong: thay.add(j); hang.append((j, b + 1, g, s))
-                elif tot is None or s > tot: tot = s
-        return -9.0 if tot is None else tot
+                if not nen(j) or j == o or thay.get(j, -9.0) >= sl: continue
+                dc, dr = VEC[h]; a, e = px, py; luc = t; s = sl
+                le = py - cy if dc else px - cx
+                if abs(le) > 6.0:
+                    # Làn chéo bị chặn: về làn trước, cũng phải kiểm đoạn ngang này.
+                    g = (2 if le > 0 else 3) if dc else (0 if le > 0 else 1)
+                    if not any(k == g and nen(z) for k, z in BEN[j]):
+                        q = abs(le) - 6.0
+                        s = min(s, self._du_doan(a, e, g ^ 1, q, luc, v, tia, chay, cam))
+                        a -= VEC[g][0]*q; e -= VEC[g][1]*q; luc += q/v
+                lech = (a-cx)*dc + (e-cy)*dr
+                dai = 40.0 - lech; den = luc + dai/v
+                # Hộp [x-16,x+16] × [y+4,y+19] chỉ quét hai ô i, j.
+                # Một tia duy nhất thì dùng ngay mốc rời tia đơn đã đo.
+                hai_o = (-24 <= e-cy <= 1 and lech >= -4) if dc else (abs(a-cx) <= 4 and lech >= (-24 if dr > 0 else -1))
+                if hai_o and j not in tia and i not in cam and j not in cam and i not in chay and j not in chay:
+                    if i in tia and lech < T[h] and tia[i] + TIA_SONG > luc:
+                        s = min(s, tia[i] - luc - (T[h] - lech)/v)
+                    tot = max(tot, s)
+                    continue
+                else:
+                    s = min(s, self._du_doan(a, e, h, dai, luc, v, tia, chay, cam))
+                if s <= tot or s <= thay.get(j, -9.0): continue
+                u, w = a + dc*dai, e + dr*dai
+                tro = tia.get(j) if hai_o and j not in cam and j not in chay else self._cham(u, w, tia, chay, cam)
+                if tro is None and chay.get(j, 0.0) - 0.12 <= den:
+                    tot = s
+                else:
+                    thay[j] = s
+                    hang.append((j, b + 1, u, w, den, s))
+        return tot

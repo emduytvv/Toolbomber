@@ -136,6 +136,7 @@ class NaoPro(VongNoi, BoNao):
     def xoa(self):
         super().xoa(); self.bam = []; self.ck = di_dung.ChongKet(self.sk); self.kim = Kim(dich_kip=self.tsp["pet"]["dich_kip"]); self.kh = None; self.gia_goc = {}; self._tt = None; self.noi_dem = {}; self.t_ke = -9.0; self.het_nhay = -9.0; self.nhay = None; self.hut_nhay = 0; self.dem_bac = {}; self.vi_don = ""; self._thoat_cho = None; self._kim0 = 0; self._khoa_nho = []
         if hasattr(self, "mon"): self.mon.xoa()
+        self._loi_rut = ()
         self.pha = "farm"; self.muon = 1.0; self.muon_ghi = (9.0, -9.0); self.t_muon = self.t_con = -9.0; self.so_con = 0.0; self.goc_cu = [0, 0, 0]; self.t_goc = [0.0, 0.0, 0.0]; self.thieu = {}; self.d_tron = self.d_pha["farm"] if hasattr(self, "d_pha") else self.d; self.nho = {}; self.hang = deque(); self.kieu_cu = ""; self.so_don = 0; self.t_cum = -9.0; self.n_cum = 0; self.dich_tt = {}; self.don_i0 = None; self.n_khoan = 0; self.t_khoan = -9.0; self.khoan_o = None; self.t_minh_nhot = None
         self.hut_khoan = 0; self.o_do, self.tui = [], {}; self._it = {}; self.sat_dich = set(); self.muc_nho = {}; self.rinh = {}; self.luot = 0; self.hoan = False; self.theo_cham = {}; self.nham_cham = None; self.gian = []; self.bit = {}; self.can_thu = None; self.t_dung_san = -9.0; self.o_cum = []; self.cach = 0.15; self.nghi = 0.45; self.qua = 2
         self.lech = self.giu_ranh = self.mau_truoc = None
@@ -194,7 +195,7 @@ class NaoPro(VongNoi, BoNao):
             if q is not None:
                 self._bo_lech("mon_lech"); self.cua.ket = None; self.cho_tha = self.can_thu = None; self.q_cu = q; return q
             self.nhe = False  # Vừa bỏ tư thế. Tính đủ ngay, không dùng hướng của nhịp nhẹ.
-        q = self._nhip_tha(ban, tam, s, sks, giu) if self.nhe and (self.cho_tha or self.can_thu) and self.lech is None else None
+        q = self._nhip_tha(ban, tam, s, sks, giu) if self.nhe and (self.cho_tha or self.can_thu) and self.lech is None and not self._loi_rut else None
         self.cho_tha = self.can_thu = None                                             # _dat của nhịp đủ bên dưới có thể đặt lại cho nhịp sau
         if q is None:
             self.nhe = False; self.doi_ben = False
@@ -848,6 +849,22 @@ class NaoPro(VongNoi, BoNao):
         """ĐANG Ở TRONG VÙNG SẮP NỔ mà có máy gần: đường định đi còn sống không nếu máy thả bom ngay (ô nó đứng + ô nó sắp tới)? Không thì đi theo đường rút tìm được trong chính tình huống xấu đó.
         232748 giây 115,1: rút được cả 2 bên mà chọn bên đi qua ô máy đang tới -> bị bịt, hết đường"""
         san = self.san; i0 = kq.i0; ks = san.khoang[i0]; m = self.ban.minh
+        # Nhớ các ô tới chỗ trú đầu tiên, không dùng lại cây đường nhịp cũ.
+        loi, self._loi_rut = self._loi_rut, ()
+        if loi and tot and i0 in loi and not san.sach_diem(m.x, m.y, self.now):
+            loi = loi[loi.index(i0):]
+            j = loi[-1]
+            du_doi = max(self.dt_mau, self.cua.nl["nhip_max"]) + self.ts["tre_server"] + self.cua.tre_dung
+            if j in kq.sach and kq.du(j) >= 0 and san.o_sach(j, kq.sach[j]):
+                duong = tuple(p[0] for p in kq.duong(j) if p[0] != i0)
+                if duong == loi[1:]:
+                    # Đi tiếp cùng lối không phải đảo hướng. Đừng quên lối
+                    # chỉ vì nhịp này chọn lại nó với dư lớn.
+                    if tot[2] not in kq.sach or kq.du(tot[2]) < du_doi:
+                        self._loi_rut = loi
+                        return (tot[0], "cho", j, "rút đường chắc", None)
+                    if tuple(p[0] for p in kq.duong(tot[2]) if p[0] != i0)[:len(duong)] == duong:
+                        self._loi_rut = loi
         if not tot or tot[1] in ("cham", "dinh", "ra_kip", "nhay", "khoan") or not ks or not 0 < ks[0][0] - self.now < 1.3 or self.cua.khien_con() > ks[0][0] - self.now + 0.9: return tot
         if tot[1] == "noi" and self.kh and self.kh["o"] == i0: return tot      # đang canh bấm trong ô nối: _dat_vong tự duyệt
         kb = self._may_tai_cho(m.x, m.y)
@@ -871,6 +888,11 @@ class NaoPro(VongNoi, BoNao):
             if z and z[0] <= r: j = z[2]
         if giu and r >= r0: return tot
         self._rut_buoc = dau(j)                                              # chỉ ghi hướng rút SAU khi thật sự nhận đường rút (soi lô 8: trước đây ghi cả lúc không nhận, nhịp rút sau "giữ" một hướng chưa từng đi)
+        loi = [i0]
+        for p, den, _ in kx.duong(j):
+            if p != i0: loi.append(p)
+            if s.o_sach(p, den): break
+        self._loi_rut = tuple(loi)
         cu = [p[0] for p in kq.duong(tot[2])] if tot[2] in kq.sach else [tot[2]]
         kq.nut, kq.sach, kq.khoa_sach, kq.qua, kq.o_qua = kx.nut, kx.sach, kx.khoa_sach, kx.qua, kx.o_qua      # từ đây nhịp này đi theo đường của tình huống xấu
         kh = self.kh; huy = self._khoa_that(cu) if kh else None
@@ -1208,6 +1230,23 @@ class NaoPro(VongNoi, BoNao):
 
     cam_tha = (None, -9.0, "", "")
     def _duyet_sau(self, i0, x, y, no, can, sau=0, nhanh="don"):
+        cua = self.cua
+        if not cua.thu_ke: return self._duyet_mot_o(i0, x, y, no, can, sau, nhanh)
+        chinh = cua.san_thu, cua.kq_thu, cua.thu_ke
+        try:
+            ke, cua.thu_ke = cua.thu_ke, ()
+            vi = self._duyet_mot_o(i0, x, y, no, can, sau, nhanh)
+            if vi: return vi
+            for j, san, kq in ke:
+                cua.san_thu, cua.kq_thu = san, kq
+                no_ke = self.td.no_luc(j, self.now, self.suc)[0]
+                # Chỉ bom đổi ô. Đếm lối ra từ chỗ thân đang đứng.
+                vi = self._duyet_mot_o(i0, x, y, no_ke, can, sau, nhanh)
+                if vi: return vi
+            return ""
+        finally: cua.san_thu, cua.kq_thu, cua.thu_ke = chinh
+
+    def _duyet_mot_o(self, i0, x, y, no, can, sau, nhanh):
         """CỬA CHUNG CHO MỌI NHÁNH (vòng nối, đòn lẻ, múa, farm) sau khi duyet_don / duyet_dat cho phép: thả quả này xong máy gần có bịt được lối ra không -> lý do bác | "".
         Nhánh này bác vì máy bịt thì 0,25 s sau nhánh khác cũng không được thả ở ô đó (145019 giây 138,6: vòng nối bác mà đòn lẻ vẫn thả -> hết đường).
         sau = số quả của vòng này đã thả trước đó. Đo lại 557 quả nối của 9 trận 19/12 (23 quả sau đó hết đường, 3 vụ dính): _bi_bit_cuoi bác 15 %, trúng 7 / 23, 2 / 3 vụ dính;
@@ -1244,7 +1283,9 @@ class NaoPro(VongNoi, BoNao):
         """thả quả này rồi còn ít nhất `can` ô thoát (không đi sát địch, không dính tia nào kể cả cụm vừa rải) trong 5 bước; không địch nào gần thì thôi xét"""
         c, r = o_(i0)
         if not any(abs(e["x"] / 40 - c - 0.5) + abs(e["y"] / 40 - r - 0.5) <= 7 for e in self.td.dich): return True
-        return self._o_thoat(i0, self.cua.san_thu, 6, can) >= can
+        if self._o_thoat(i0, self.cua.san_thu, 6, can) < can: return False
+        # Kíp gọi thẳng cửa này, không qua vòng lặp của _duyet_sau.
+        return all(self._o_thoat(i0, san, 6, can) >= can for _, san, _ in self.cua.thu_ke)
 
     def _ghi_don(self, d, i0, x, y, du, kieu, thung, v=0.0):
         """ghi mọi quả thả ra; chỉ đòn thật (d) mới tính là kiểu vừa dùng"""

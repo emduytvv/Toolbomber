@@ -36,10 +36,10 @@ class BanPro(BanThem):
 class CuaPro(Cua):
     def __init__(self, so, ts, tsp, tt): super().__init__(so, ts, tt); self.tsp = tsp; self.nl = nua_o.thong_so(tsp); self.xoa_mon()
 
-    san_thu = None; kq_thu = None
+    san_thu = None; kq_thu = None; thu_ke = ()
     lech_o = None; ranh_thuoc = False                       # lech_o = (ô P, phía ±1, giờ được rời chỗ | None): não đang THẢ LỆCH quả nối ở ô P -> sân có thêm lối góc dưới (nua_o.SanLech); ranh_thuoc: lần duyet_dat vừa rồi qua được nhờ thước nửa ô
     ket = None
-    def xoa(self): super().xoa(); self.xoa_mon(); self.lech_o = self.ket = None
+    def xoa(self): super().xoa(); self.xoa_mon(); self.lech_o = self.ket = self.tam = None
 
     def ket_ranh(self, x, y):
         z = self.ket
@@ -55,7 +55,9 @@ class CuaPro(Cua):
         z = self.ket; o = o_cua(m.x, m.y)
         if not z or z[0] != o or max(abs(m.x-z[2]), abs(m.y-z[3])) > self.nl["ket_px"]:
             self.ket = None if q.bac == "hoan_nhip_sau" else (o, self.now, m.x, m.y)
-    def xoa_mon(self): self.dinh = set(); self.xa = frozenset(); self.het_khien = 0.0; self.dang_no = {}; self.kich_space = False; self.dinh_ke = (); self.lan = {}; self.vet_bong = {}; self.gio_bam = {}; self.ghi_tre = []
+    def xoa_mon(self):
+        self.dinh = set(); self.xa = frozenset(); self.het_khien = 0.0; self.dang_no = {}; self.kich_space = False; self.dinh_ke = (); self.lan = {}; self.vet_bong = {}; self.gio_bam = {}; self.ghi_tre = []
+        self.da_xet_id = set(); self.thu_ke = ()
 
     def dat_mon(self, now, dinh, xa, dinh_ke=()):
         """gọi TRƯỚC moi_nhip: trạng thái món đọc từ bộ nhớ"""
@@ -81,9 +83,37 @@ class CuaPro(Cua):
     tre_dung = 0.0; tre_bo = False
     def duyet_dat(self, x, y, h, suat, lech=False):
         """Giữ hộp cũ, trừ khi kẹt thật hoặc duyệt riêng tư thế lệch đã đứng chắc."""
+        self.thu_ke = ()
         self.ranh_thuoc = False
         if self.tre_bo: return False, "mang_tre_het_duong", None
         r = super().duyet_dat(x, y, h, suat)
+        if r[0]:
+            i = o_cua(x, y)
+            doan, chac = self.do_bom(x, y, h)
+            if chac and doan == i: return r
+            # Hai khả năng loại trừ nhau. Mỗi lần chỉ thêm MỘT quả.
+            o = {doan}
+            if not chac:
+                bien = self.nl["bien"]
+                for px, py in self._diem_bom(x, y, h, None):
+                    for a in (-bien, bien):
+                        for b in (-bien, bien):
+                            o.add(nua_o.bom_roi_diem([(px + a, py + b)], self.nl)[0])
+            chinh = self.san_thu
+            x1, y1 = self.diem_toi(x, y, h, self.ts["du_doan"])
+            ke = []
+            try:
+                for j in sorted(o - {i}):
+                    if self.san.luoi[j] != "0" or j in self.san.bong or any(z[0] == j for z in self.cho):
+                        return False, "o_ke_bi_chan", None
+                    san = self._san(*self._lich([(j, self.now, self.tt.minh["suc"])]))
+                    kq = san.tim2(x1, y1)
+                    if not any(kq.du(q) >= self.ts["du_dat"] for q in kq.sach):
+                        return False, "o_ke_het_loi", None
+                    ke.append((j, san, kq))
+            finally: self.san_thu = chinh
+            self.thu_ke = ke
+            return r
         if r[1] != "sat_ranh" or not (lech or self.ket_ranh(x, y)) or not self.bom_chac(x, y, h): return r
         ts = self.ts; cu = ts["bien_space"]; ts["bien_space"] = -1e9         # chỉ bỏ phép so hộp; "sau du_doan giây vẫn trong ô" của bản chung giữ nguyên
         try: r = super().duyet_dat(x, y, h, suat)
@@ -96,12 +126,17 @@ class CuaPro(Cua):
         o, chac = self.do_bom(x, y, h, con)
         return chac and o == o_cua(x, y)
 
+    def _diem_bom(self, x, y, h, con):
+        c = self.nl; con = c["tre_mau"] + c["quyet"][1] if con is None else con; ta = min(con, c["tre_mau"] + c["tre_phim"]); g = self.giu
+        x1, y1 = self.diem_toi(x, y, g, ta) if g is not None else (x, y)
+        x2, y2 = self.diem_toi(x1, y1, h, con - ta) if con > ta and h is not None else (x1, y1)
+        return [(x, y), (x1, y1), (x2, y2)]
+
     def do_bom(self, x, y, h, con=None):
         """thước (a): Space (đã / sắp bấm) mà từ nhịp này giữ hướng h thì bom CHẮC rơi vào ô đang đứng không. Thân đi theo phím đang giữ thêm tre_mau + tre_phim giây rồi mới theo h, tới hết quãng game chốt ô
         (con = giây còn lại của quãng đó tính từ mẫu này; None = vừa bấm ở nhịp này). Quãng đi có tính vật cản + trượt làn (diem_toi)"""
         c = self.nl; con = c["tre_mau"] + c["quyet"][1] if con is None else con; ta = min(con, c["tre_mau"] + c["tre_phim"]); g = self.giu
-        x1, y1 = self.diem_toi(x, y, g, ta) if g is not None else (x, y); x2, y2 = self.diem_toi(x1, y1, h, con - ta) if con > ta and h is not None else (x1, y1)
-        diem = [(x, y), (x1, y1), (x2, y2)]
+        diem = self._diem_bom(x, y, h, con)
         o, chac = nua_o.bom_roi_diem(diem, c)
         if not chac:
             px, py = self.diem_toi(x, y, g, min(ta, c["quyet_tb"])) if g is not None else (x, y)
@@ -114,14 +149,32 @@ class CuaPro(Cua):
           - chưa hiện: giữ tiếp tới cho_toi_da giây khi từ lúc bấm mạng có dấu hiệu trễ (TinPro.t_nhay) hoặc ô còn Đinh (Space trên Đinh: Đinh mất mới là đã nổ; 091251 giây 47,81: quên sau 0,25 s, 0,68 s sau nó mới nổ);
           - mạng sạch thì y như cũ: quá cho_hien_bong mà không thấy = lệnh bị nuốt, bỏ."""
         c = self.tsp["cu"]; han = self.ts["cho_hien_bong"]; o_b = {b.r * COT + b.c: b for b in ban.bong.values() if not b.mat}; giu = []; nhay = getattr(self.tt, "t_nhay", -9.0)
-        for z in self.cho:
+        # Ưu tiên khớp đúng ô. Chỉ dùng ô kề khi duy nhất theo cả hai chiều.
+        ke = {}
+        if self.cho:
+            dung = {z[0] for z in self.cho}
+            # Nạp lệnh cũ có thể đi trước moi_nhip đầu tiên của trận.
+            tam = getattr(self, "tam", None)
+            for i, b in o_b.items():
+                if i in dung or b.id in self.da_xet_id or b.id in self.gio_bam: continue
+                if b.id not in self.tt.bong_minh and not (tam and (tb := tam.tam_cua(b.id)) and tb.minh): continue
+                for k, (j, t, _) in enumerate(self.cho):
+                    if j not in o_b and t < b.t_dau <= t + c["cho_toi_da"] and abs(i % COT - j % COT) + abs(i // COT - j // COT) == 1:
+                        ke.setdefault(k, []).append(b)
+        for k, z in enumerate(self.cho):
             b = o_b.get(z[0])
+            if len(ke.get(k, ())) == 1:
+                q = ke[k][0]
+                if sum(q in ds for ds in ke.values()) == 1: b = q
             if b is not None:
-                if b.t_dau >= z[1] - 0.02 and b.t_dau - z[1] > c["tre_hien_la"] and b.id not in self.gio_bam: self.gio_bam[b.id] = z[1]; self.ghi_tre.append((b.id, z[0], round(b.t_dau - z[1], 3)))
+                if b.t_dau >= z[1] - 0.02 and b.t_dau - z[1] > c["tre_hien_la"] and b.id not in self.gio_bam: self.gio_bam[b.id] = z[1]; self.ghi_tre.append((b.id, b.r * COT + b.c, round(b.t_dau - z[1], 3)))
                 continue
             tuoi = now - z[1]
             if tuoi < han or tuoi < c["cho_toi_da"] and (z[0] in self.dinh or nhay >= z[1]): giu.append(z)
         self.cho = giu
+        # Chỉ đối chiếu ô kề ở lần đầu thấy ID. Không biến ca mơ hồ thành
+        # duy nhất vì một trong hai bóng vừa mất hoặc một lệnh hết hạn.
+        self.da_xet_id = {b.id for b in o_b.values()}
         if self.gio_bam: self.gio_bam = {i: t for i, t in self.gio_bam.items() if i in ban.bong and not ban.bong[i].mat}
 
     def _lan_bong(self):
@@ -248,7 +301,9 @@ class CuaPro(Cua):
         finally: ts["bien_space"], ts["du_dat"] = cu
         self.kq_thu = kq
         if not ok: return False, vi, 0.0
-        return True, "", min(9.0, max(kq.du(j) for j in kq.sach))
+        du = max(kq.du(j) for j in kq.sach)
+        for _, _, khac in self.thu_ke: du = min(du, max(khac.du(j) for j in khac.sach))
+        return True, "", min(9.0, du)
 
     def duyet_tai(self, o, t, huong_ra=None, may=(), truoc=()):
         """hỏi TRƯỚC: lúc t (tương lai) đứng ở ô o (lệch sẵn 9 px về phía ô `huong_ra`) mà thả thì cửa có cho không -> dư giây lớn nhất (< 0: không có chỗ trú). Cùng lịch, cùng biên với duyet_don.
