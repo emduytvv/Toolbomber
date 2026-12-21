@@ -1,0 +1,33 @@
+Bạn là PHIÊN CODEX SOI não HLM36. Việc: soi diff theo đề bài (bước 2 mở lại: việc 0 "thả chen mất lối" + việc 1 "đường move nâng cao"), TRƯỚC khi đánh trận thật. CHỈ ĐỌC. ~25 phút. Viết tiếng Việt có dấu, câu ngắn. Đường dẫn tính từ ~/BomberTool/Bot_auto.
+(Phiên này trước đó soi bước 3 gói B. Đây là chủ đề MỚI, vòng 1.)
+
+ĐỌC TRƯỚC: tai_lieu/thiet_ke/de_bai_buoc2_duong_nang_cao.md (đề bài gốc, có SỐ NỀN và định nghĩa đường nâng cao); tai_lieu/ban_giao/buoc2_viec0_ban_giao.md và tai_lieu/ban_giao/buoc2_viec1_ban_giao.md (báo cáo của người làm); CHOT.md mục 4 (khối "NỬA Ô LÀ GÌ" và "BÀN LẠI BƯỚC 2"), mục 5, mục 6; do_dac/SO_DO.md mục 7 và L; tai_lieu/phan_tich/20261221_so_nua_o_tu_ban_ghi.md; tai_lieu/phan_tich/20261221_buoc3_goi_b_soi3.md mục 4.
+PHẠM VI: việc 0 = `git diff c09abc6 7525d45 -- nao_pro`; việc 1 = `git diff 7525d45 4f72369 -- nao_pro` (file mới nao_pro/duong_nc.py; nao_pro/nao_pro.py: _huong_nc, _dnc_can, _dnc_ghi, _huong0, quyet; nao_pro/cua_pro.py: tren_duong, duyet_dat; nao_pro/kiem_pro.py: kiem_chen, kiem_duong_nc; nao_pro/thong_so_pro.json khối nua_o.dnc). Bản ghi 3 trận nền của bản gốc: do_dac/ban_ghi/20261221_191851_pro.jsonl.gz, …_192205_…, …_192520_….
+
+CÂU HỎI (trả lời theo thứ tự, mỗi câu có số thật + file:dòng)
+1. Việc 0: `_chen_duoc`, ba chỗ gọi trong `_dat`, khối giữ lối của `_rut_chac`, `_loi_chen`. Có làm đúng "thả xong không còn lối thì không thả; sau chen xét lại vòng và giữ lối ra" không? Có đường nào còn dẫn tới hết đường / dính như 192205 giây 153,16 không? Lưu / khôi phục trạng thái cửa có sót không? Có làm bot bớt thả bom farm / múa vô cớ không (đếm trên phát lại)?
+2. Việc 1, AN TOÀN: liệt kê mọi tình huống bot đang ở trên đường nâng cao mà SẼ DÍNH hoặc hết đường do chính lớp chọn làn: hai cột / hai hàng kề cùng có tia (kể cả lệch giờ, tia còn 0,5 s); tia cắt ngang đường đang đi; làn bên / làn dưới bị chặn phía trước làm game kéo về tâm làn hoặc trượt xuống hàng dưới (đo 82 / 83); bom chưa hiện / máy vừa thả vào ô bên; tốc vừa đổi; nổ lây. Với mỗi tình huống: code có chặn không, ở dòng nào, có ca kiểm không. Hướng trả về có LUÔN qua `duyet_di` và thước `nua_o` với px thật không, có nhánh nào đi tắt không?
+3. Việc 1, BOM ĐÚNG Ô: khi đang chạy dọc lệch 17 px (hoặc 15,5) và chạy ngang lệch xuống 8,5–11,5 px, mọi lần bấm Space / Đinh / Bóng điều khiển có rơi đúng ô não định không (luật ô = (x // 40, (y + 4) // 40); số đo: chạy ngang lệch về trước 15–<18 px đã đổi cột 3 / 11 lần)? Chỗ `duyet_dat` gặp `sat_ranh` lúc `tren_duong` thì hỏi `bom_chac`: có mở ra ca rơi sai ô, hoặc chặn oan làm mất bom không? Vòng nối / thả lệch / Đinh lướt / kíp có chỗ nào còn ngầm coi thân ở giữa ô mà nay sai vì thân lệch 17 px không (bàn giao việc 0 mục 5 có danh sách nghi)?
+4. Tắt công tắc `nua_o.duong_nang_cao` có cho hành vi y hệt 7525d45 không? Tự kiểm lại bằng phát lại ÍT NHẤT 1 trận có gieo hạt + đồng hồ cố định, so mã băm quyết định (đừng chỉ tin số của người làm).
+5. FARM và NHẶT ĐỒ: có nhánh nào làm farm chậm đi (đi vòng, chờ căn làn rồi mới đặt bóng, đổi phím thừa) không? Thân lệch 17 px có còn nhặt được món ở ô mình không (theo mã game bo_nho/TOAN_BO.md hoặc số đo có sẵn; chưa có số thì nói rõ)? Món cấm (MA_CAM) ở ô bên có bị thân lấn sang chạm phải không?
+6. BỘ KIỂM: 6 ca `kiem_chen` và 14 ca `kiem_duong_nc`: ca nào không chứng minh gì (giả quá tay, đạt cả trên bản gốc, chỉ đạt nhờ thứ tự phép kiểm)? Thiếu ca quan trọng nào cho câu 2 và 3?
+7. `dnc.co_vong` đang false (có vòng nối thì đi như cũ; người làm nói vòng có mặt ~50 % số nhịp nên đây là công tắc tăng thời gian trên đường nhiều nhất, bật thì 4 ca thả lệch của `kiem_nua_o` SAI). 4 ca đó sai vì ca dựng cứng quỹ đạo hay vì code mới làm hỏng thả lệch thật? Bật `co_vong` có rủi ro gì cho nối sát (quả cuối, cửa thả)? `dnc.sat_tia` = true (được đứng vắt 13 px sang cột sắp nổ, chồng 195 → 240 px² < 316) có đủ biên không so với sai số vị trí thật (trễ mạng p95 ~45 ms, lệch vị trí)?
+8. Nhịp tính và log: lớp mới thêm bao nhiêu ms mỗi nhịp (p50 / p99 trên phát lại); `pro_duong_khong` 600–700 dòng mỗi trận có đáng lo không (ghi file trong vòng chơi).
+
+LUẬT SOI
+- Đề bài / thiết kế im lặng KHÔNG có nghĩa là được phép: chỗ không nói thì xét theo điều người chơi pro kỳ vọng. Xếp mức nặng theo tác động trong trận, không theo việc đề có nhắc hay không.
+- Soi cả cái "đạt" và trận THẮNG: thắng chậm, món xịt, bom phí, nước đi thừa đều là lỗi. Kiểm lỗi lô trước đã hết THẬT chưa bằng số.
+- Mỗi phát hiện đánh số, ghi: file:dòng | mức NẶNG (sai cách chơi, chết, sai số đo, sai thước) / VỪA (chạy đúng nhưng phí, chậm, khó sửa) / GỢI Ý | lý do + số thật (trận, giây) | cách sửa đề xuất. KHÔNG tự sửa.
+- Không có lỗi mới thì phải nói đã soi những gì.
+- Trước KẾT LUẬN, mục "GẠT RA NGOÀI": mọi thứ bạn không soi hoặc không kiểm được, mỗi thứ một dòng kèm lý do. Rỗng nghĩa là không gạt gì.
+
+LUẬT AN TOÀN
+- CHỈ ĐỌC code và bản ghi. Không sửa file nào ngoài báo cáo. Không commit git.
+- KHÔNG chạy gì đụng game, không gửi phím / chuột, không mở socket /tmp/sacnuoc_*, không chạy danh_lo.py / phong_lo.py / truoc_tran.py / vong_pro.py --choi.
+- Lệnh nặng (phát lại, bàn tay) qua do_dac/nang.sh, MỖI LỆNH CHẠY XONG LÀ THOÁT: không giữ phiên python -i trong nang.sh (giữ khoá chung, tool không đánh được lô).
+  nang.sh đứng chờ quá 2 phút thì làm phần đọc code trước rồi quay lại; không chạy lệnh nặng ngoài nang.sh.
+- Script tạm ở thư mục con mới dưới /private/tmp, chạy python -I, không đặt tên trùng module dự án. Đừng in nguyên văn log / bản ghi.
+- PY = ~/SacNuocAutoClick/.venv/bin/python.
+
+BÁO CÁO: tai_lieu/phan_tich/20261221_buoc2_duong_nc_soi1.md (tối đa ~40 dòng). VIẾT FILE SỚM (sau 1–2 câu đầu) rồi bổ sung từng câu (tài khoản có thể hết lượt giữa chừng).
+Cuối báo cáo: mục GẠT RA NGOÀI, rồi KẾT LUẬN: (A) giữ, được đánh lô thật / (B) giữ nhưng phải sửa thêm TRƯỚC khi đánh (liệt kê theo mức nặng) / (C) lùi về 7525d45 (chỉ giữ việc 0) hoặc c09abc6. Dòng cuối cùng: <!-- DU -->
