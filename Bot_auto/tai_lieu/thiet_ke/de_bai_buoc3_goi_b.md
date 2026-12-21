@@ -10,7 +10,8 @@ Mục tiêu: ba món kích nổ (Đinh, Phi tiêu, Bóng điều khiển) thôi 
 Bản gốc: commit Claude chính nêu trong lời giao việc (= bản gói A của bước 3 sau khi Codex soi). Cây làm việc sạch phần não ở commit đó.
 Đọc trước: Bot_auto/CHOT.md (mục về Đinh / Phi tiêu / Bóng điều khiển, mục 8 "cấm Đinh xịt"); Bot_auto/tai_lieu/thiet_ke/thao_luan_slide_20261220.md mục 5;
   Bot_auto/tai_lieu/thiet_ke/pro_tan_cong.md mục "Số dùng chung" + B3, B4, C1, C4, C5, C6 (ĐỌC KỸ: C4–C6 + B4 là thiết kế của gói này); Bot_auto/do_dac/SO_DO.md mục I, L;
-  Bot_auto/tai_lieu/thiet_ke/de_bai_buoc3_goi_a.md (gói trước) + báo cáo Codex soi gói A: Bot_auto/tai_lieu/phan_tich/20261221_pro_lo15_16.md;
+  Bot_auto/tai_lieu/thiet_ke/de_bai_buoc3_goi_a.md (gói trước) + báo cáo Codex soi gói A: Bot_auto/tai_lieu/phan_tich/20261221_pro_lo15_16.md
+  + báo cáo Codex sửa gói A: Bot_auto/tai_lieu/phan_tich/20261221_buoc3_goi_a_sua1.md (nhãn kết quả mới, sự kiện mới, ước giờ đặt → nổ của Bóng điều khiển);
   Bot_auto/tai_lieu/phan_tich/20261221_bo_mau_don_mon.md + Bot_auto/do_dac/ban_ghi/bo_mau_don_mon.json (bộ mẫu 289 đòn món có kết quả thật: thước chấm P);
   Bot_auto/tai_lieu/phan_tich/20261221_pro_lo12_13.md (Bóng điều khiển, Phi tiêu trong trận thật); Bot_auto/tai_lieu/ban_giao/hlm36.md mục 10–14.
 
@@ -22,6 +23,11 @@ HIỆN TRẠNG (đọc code để nắm trước khi sửa)
       (không thả được bom thường). Bộ mẫu: P lúc KÍCH đoán tốt (Brier 0,351 → 0,240; 23 / 24 cú nhốt có P cao), P lúc ĐẶT đoán kém (0,296 → 0,334): ép theo P lúc đặt thì mất 23 / 26 cú nhốt.
     · Phi tiêu: `_nem_xet` ném vào quả đầu tiên trên hướng đang chạy (bom địch bị nhân 0,8 / 0,6); `_cho_nem` (chủ động đi tới chỗ ném) chỉ xét bom của MÌNH.
     · Đinh: `mo_luot` (Đinh lướt tại ô đang đứng khi máy kẹt trong tia) và đòn Đinh có khiên; không có kiểu "thả 1–2 quả rồi quả chót lên Đinh".
+  - Sau vòng Codex sửa 1 (21/12 ~14:45): `TinhTrung._cham` cộng diện tích thân trên mọi ô có tia (luật một phần ba đúng nghĩa); `_nhanh` trả tổng nhánh = 1; nhãn kết quả `pro_mon_kq` chỉ nhận máy có thân
+    chồng ≥ 316 px² lên ĐÚNG vùng nổ của đòn, khiên có trước nổ = `gap_khien`, thêm khoá `nguon`, `trong_vung`, `cung_mau` (đây là nhãn để biết đòn nào thật sự HỤT cho việc 3); `pro_dinh_dat` ghi P lúc đặt Đinh;
+    `MonDanh._cho_kich_p` ước giờ đặt → nổ của Bóng điều khiển (sai số trung bình 277 → 35 ms trên 17 cú thật). Brier phép cũ / gói A / sau sửa: bộ mẫu 0,226 / 0,170 / 0,164; tập kiểm lô 5–11 0,208 / 0,177 / 0,167;
+    Bóng điều khiển lúc ĐẶT 0,296 / 0,334 / 0,259 (sau sửa đã hơn phép cũ). Riêng 40 cú bấm của 6 trận mới lô 15 + 16 thì P CHƯA hơn phép cũ (mẫu nhỏ, lại là các cú đã được P chọn): coi P là thước tốt hơn cũ
+    nhưng chưa chắc; mọi quyết định mới dựa trên P phải có công tắc và có ghi để chấm lại.
   - nao_pro/vong_noi.py: quả nối luôn bám vào một GỐC GIÀ sắp nổ (`keo_toi_da` 2); chưa có đòn "cụm tự chủ, không cần gốc già".
   - Lô 12–16 (4 máy Cực khó, mỗi bản 3 trận): Đinh ích 5–6 / 9, Bóng điều khiển ích 4–7 / 9 nhưng nhốt chỉ 0–3 / 9, Phi tiêu dùng 3–6 cú / 3 trận ích 3. Bóng điều khiển là món yếu nhất.
 

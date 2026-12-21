@@ -1,0 +1,20 @@
+LÀM NỐT (phiên Codex SỬA não HLM36): lần trước bạn hết lượt lúc đang tự kiểm bản sửa bước 3 gói A (đề bài tai_lieu/de_bai/codex_sua_buoc3_goi_a.txt, báo cáo tai_lieu/phan_tich/20261221_buoc3_goi_a_sua1.md). Code 7 việc đã nằm trong cây làm việc (chưa commit). ~10 phút. Đường dẫn tính từ ~/BomberTool/Bot_auto.
+
+Người điều phối đã chạy bộ lọc `cham/kiem_nhanh.sh` trên cây làm việc (do_dac/ban_ghi/kiem_nhanh_1448.log): diễn tập 40/40 dính 0, hết đường 0, văng 0; bàn cảnh 187/187 dính 0, hết đường 0; NHƯNG bàn tay 142 ĐẠT, 1 SAI:
+  ca CŨ `ghi_lai` trong nao_pro/kiem_pro.py (quanh 1019–1025, tên "trúng: 3 nhịp xét liên tiếp cùng đòn ... cú đã bấm thì sau lúc nổ ghi pro_mon_kq kết quả thật từng địch").
+  Nửa đầu (gộp một dòng pro_xet_mon) vẫn đúng. Nửa sau: ca gọi `_kq_mo("dinh", ...)` rồi cho máy bị nhốt mà mẫu KHÔNG có tia thật; bản sửa ra `no: False`, `kq: {may0: "dang_nhot"}`, `trung: 0` (ca chờ "nhot", trung 1).
+
+VIỆC
+1. Xác định rõ rồi xử lý ca này:
+   a. Nếu ca cũ sai với luật nhãn mới (không có tia thật thì không được nhận): được phép SỬA ĐÚNG ca `ghi_lai` này cho mẫu có tia thật ở tâm Đinh và thân máy chồng ≥ 316 px², giữ nguyên ý kiểm
+      ("cú đã bấm thì sau lúc nổ ghi pro_mon_kq kết quả thật từng địch": kq nhot, trung 1). Không sửa ca cũ nào khác.
+   b. Nếu là code sai thì sửa code (mon_danh.py). Xét riêng hai điểm: (i) máy bị nhốt SAU lúc bấm nhưng không thấy nổ mà ra "dang_nhot" (nghĩa cũ của dang_nhot là nhốt SẴN từ trước cú bấm): nhãn nào đúng ý, có làm lẫn
+      "nhốt sẵn" với "bị nguồn khác nhốt trước khi đòn nổ" không; nếu lẫn thì tách (thêm nhãn / khoá), giữ tương thích khoá cũ; (ii) Đinh không có ID: nếu mẫu không thấy tia ở tâm thì `no` False.
+      Trên 18 cú Đinh thật của 6 trận mới lô 15 + 16 (phát lại nhãn mới): bao nhiêu cú `no` True? Có cú nào Đinh nổ thật mà nhãn mới báo `no` False (mẫu thưa / tia hiện trễ)? Có thì sửa cách bắt nổ.
+2. Chạy lại `do_dac/nang.sh PY nao_pro/kiem_pro.py --ban-tay`: phải ĐẠT HẾT (143 ca hoặc hơn). Ghi số vào mục a của báo cáo.
+3. Việc d còn dở: `nao_pro/vong_pro.py --xem` 2 trận lô 16 bản mới (134115, 135408) không văng; p99 thời gian tính 0abbb53 → bản sửa. Ghi số.
+4. Bổ sung báo cáo tai_lieu/phan_tich/20261221_buoc3_goi_a_sua1.md (mục a, d + việc 1 ở trên: ca cũ sai hay code sai, đã sửa gì). Giữ dòng cuối <!-- DU -->.
+
+LUẬT như đề bài trước: chỉ sửa nao_pro/tinh_trung.py, nao_pro/mon_danh.py, nao_pro/kiem_pro.py (thêm ca + ĐÚNG ca `ghi_lai` nói trên), khối `trung` của nao_pro/thong_so_pro.json. Không commit git. Không đụng game.
+Lệnh nặng qua do_dac/nang.sh, mỗi lệnh chạy xong là THOÁT (không giữ phiên python tương tác trong nang.sh). PY = ~/SacNuocAutoClick/.venv/bin/python. Sửa bằng apply_patch. Đừng in nguyên văn log.
+Nếu bạn đổi code trong mon_danh.py / tinh_trung.py ở lần này: ghi rõ ở đầu báo cáo "CÓ ĐỔI CODE LẦN NỐI" để người điều phối chạy lại bộ lọc; chỉ sửa ca kiểm thì ghi "CHỈ ĐỔI CA KIỂM".

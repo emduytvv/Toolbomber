@@ -1,0 +1,28 @@
+Bạn là PHIÊN CODEX SOI não HLM36 (bạn vừa soi lô 15 + 16 và viết tai_lieu/phan_tich/20261221_pro_lo15_16.md). Việc lần này: KIỂM LẠI bản SỬA 1 của bước 3 gói A do phiên Codex khác sửa theo báo cáo của bạn. CHỈ ĐỌC, không sửa code. ~25 phút. Viết tiếng Việt có dấu, câu ngắn. Đường dẫn tính từ ~/BomberTool/Bot_auto.
+
+ĐỌC TRƯỚC: tai_lieu/de_bai/codex_sua_buoc3_goi_a.txt (đề bài sửa, 7 việc); tai_lieu/phan_tich/20261221_buoc3_goi_a_sua1.md (báo cáo sửa; phiên sửa HẾT LƯỢT giữa chừng: mục a "bàn tay" và mục d "p99" chưa kịp ghi số).
+BẢN: gốc 0abbb53 (gói 3A) → bản sửa = commit người điều phối ghi ở dòng cuối đề bài này (nếu dòng đó chưa có thì là cây làm việc: `git diff 0abbb53 -- nao_pro/tinh_trung.py nao_pro/mon_danh.py nao_pro/kiem_pro.py nao_pro/thong_so_pro.json`).
+Người điều phối đã chạy: bàn tay + bộ lọc phòng giả `cham/kiem_nhanh.sh` trên bản sửa (kết quả ở do_dac/ban_ghi/kiem_nhanh/1448/ và do_dac/ban_ghi/kiem_nhanh_1448.log).
+
+CÂU HỎI (trả lời theo thứ tự, mỗi câu có số thật + file:dòng)
+1. Từng việc 1–7 của đề bài sửa: ĐÚNG / CHƯA / SAI. Có chỗ nào đổi QUYẾT ĐỊNH bấm hoặc cửa an toàn của mình ngoài ý đề bài không (đề bài: việc 3, 4, 5, 6 chỉ ghi / chỉ sửa ước lượng cho P; việc 1, 2 làm P đổi nên
+   Phi tiêu + Đinh bấm khác đi là đúng chủ ý). Bóng điều khiển phải vẫn "chỉ ghi P".
+2. `TinhTrung._cham` + `_du` mới (tinh_trung.py): dựng 8–10 ca biên bằng tay (thân trên 1 / 2 / 3 ô tia; ô đang cháy sắp tắt; tia quả khác tới lệch giờ; lùi lên khỏi hàng dưới; đi xuyên ô sẽ có tia; sát ranh 316 px²).
+   Tìm cả hai chiều sai: báo "ngoài / kịp ra" khi thật dính, và báo dính khi thật ra được. Vòng `while` nhích 1 px trong `_du` có thể chạy lâu / lặp vô hạn không.
+3. NHÃN kết quả mới (`MonDanh._kq_nhip`, `_tia_don`, `_tia_song`): trên 42 cú bấm của 6 trận mới lô 15 + 16, nhãn mới nhận 12/18 Đinh, 3/7 Phi tiêu, 4/17 Bóng điều khiển; bảng điểm tính ích 12/16, 6/7, 13/17.
+   Lệch lớn ở Phi tiêu và Bóng điều khiển: xem TỪNG cú lệch (trận, giây, máy nào, thân chồng bao nhiêu px², khiên bật lúc nào so với nổ) rồi nói bên nào đúng. Kết luận rõ: nhãn mới dùng được để quyết định "đòn này hụt" cho gói 3B chưa.
+   Bảng điểm (cham/bang_diem.py 443–459 ghép "bào" sớm 350 ms): đề xuất sửa cụ thể (không sửa), kèm số cú sẽ đổi ở lô 14–16.
+4. THIÊN LỆCH CHỌN MẪU: 40 cú của 6 trận mới là các cú đã được P chọn (Phi tiêu, Đinh chỉ bấm khi P đạt ngưỡng) nên Brier bất lợi cho P mới. Chấm lại trên các cú KHÔNG bị P chọn: mọi cú bấm của 5 trận bản CŨ lô 15 + 16
+   và 6 trận lô 14 (dựng P của bản sửa tại lúc bấm bằng phát lại): Brier phép cũ / 0abbb53 / bản sửa, tách món, dùng nhãn bạn tin nhất (nêu rõ nhãn nào). Đây là câu quyết định "P có đáng tin hơn phép cũ trong trận thật không".
+5. Việc d dở: `nao_pro/vong_pro.py --xem` 2 trận lô 16 bản mới (134115, 135408) không văng; p99 thời gian tính mỗi nhịp 0abbb53 → bản sửa (không tăng quá 10 %).
+6. KẾT LUẬN: (A) giữ bản sửa làm nền cho gói 3B / (B) giữ nhưng phải sửa thêm (liệt kê, xếp theo mức nặng) / (C) về 0abbb53. Gói 3B (tai_lieu/thiet_ke/de_bai_buoc3_goi_b.md) sẽ dùng P để quyết định đặt Bóng điều khiển làm kíp
+   cho cụm và dùng nhãn để bồi khi hụt: nêu điều gì trong bản sửa CHƯA đủ chắc cho hai việc đó.
+
+LUẬT
+- CHỈ ĐỌC code và bản ghi. Không sửa file nào ngoài báo cáo. Không commit git.
+- KHÔNG chạy gì đụng game, không gửi phím / chuột, không mở socket /tmp/sacnuoc_*, không chạy danh_lo.py / phong_lo.py / truoc_tran.py / vong_pro.py --choi.
+- Lệnh nặng (phát lại, bàn tay) qua do_dac/nang.sh, MỖI LỆNH CHẠY XONG LÀ THOÁT: KHÔNG mở một phiên python tương tác (-i) giữ suốt buổi trong nang.sh (lần trước nó giữ khoá chung, tool không rời được phòng và không đánh được lô).
+  CÓ THỂ ĐANG CÓ LÔ 17 ĐÁNH THẬT (~20 phút): nang.sh đứng chờ quá 2 phút thì làm phần đọc code (câu 1, 2, 3) trước rồi quay lại; không chạy lệnh nặng ngoài nang.sh.
+- Script tạm ở thư mục con mới dưới /private/tmp, chạy python -I. Đừng in nguyên văn log / bản ghi.
+- PY = ~/SacNuocAutoClick/.venv/bin/python.
+- BÁO CÁO: tai_lieu/phan_tich/20261221_buoc3_goi_a_soi_sua1.md (tối đa ~40 dòng). VIẾT FILE SỚM (sau câu 1–2) rồi bổ sung từng câu (tài khoản có thể hết lượt giữa chừng). Dòng cuối: <!-- DU -->
