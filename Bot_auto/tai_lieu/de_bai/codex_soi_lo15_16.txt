@@ -1,0 +1,29 @@
+Bạn là PHIÊN CODEX SOI não + lô (đã soi lô 6–14, gói B, gói C của bước 2, và dựng bộ mẫu đòn món). Việc lần này: SOI LÔ 15 + LÔ 16 và bản GÓI 3A của BƯỚC 3 (~25 phút). Viết tiếng Việt có dấu, câu ngắn. Đường dẫn tính từ ~/BomberTool/Bot_auto.
+
+HAI LÔ (21/12 13:22–13:58, phòng khoá, 4 máy Cực khó): cùng một cặp bản, lô 16 đảo bên đánh trước.
+  Bản CŨ ee8f5d7 (= nền bước 3: gói C bước 2 đã vá, `mon.kip_lech` tắt). Bản MỚI 0abbb53 (= bước 3 gói A: phép tính trúng dùng chung `nao_pro/tinh_trung.py`; Phi tiêu bấm theo P mới;
+  Đinh phải qua cả P mới lẫn công thức cũ; Bóng điều khiển CHỈ GHI P, chưa dùng để quyết định; ngưỡng giết 0,6 / bào 0,7; phản xạ máy 0,20 s).
+  `git diff ee8f5d7 0abbb53 -- nao_pro/`. Đề bài gói 3A: tai_lieu/thiet_ke/de_bai_buoc3_goi_a.md. Code bản mới: đọc ở do_dac/ban_ghi/ban_lo/0abbb532b8/ hoặc `git show 0abbb53:<đường dẫn>`.
+  Danh sách trận: do_dac/ban_ghi/lo_lo15.json (6 trận sạch), lo_lo16.json (5 trận sạch: mới 134115, 134737, 135408; cũ 134422, 135051; trận thứ 6 (cũ, 135641) HỎNG vì tool tự khoá lúc 13:58:02 do
+  người dùng đưa cửa sổ game lên trước: bỏ trận đó). Bảng điểm lô 16 từ chối chấm (mã 7): bạn tự chấm 5 trận sạch bằng cùng định nghĩa của cham/bang_diem.py (đọc, không sửa) và ghi rõ là chấm tay.
+  Lô 15, cũ → mới (bảng điểm CHƯA KẾT LUẬN): dính 0 → 0; hết đường 1 → 1; thắng 0/3 → 0/3; **máy chết 8 → 3**; **chạm chết / lần nhắm 8/18 → 3/12**; nhốt do bom mình / phút 2,56 → 2,67;
+  bào khiên do bom mình / phút 0,56 → 1,22; gốc múa đã nối 24,5 → 24,6 %; quả cuối ≤ 0,35 s 38,7 → 27,5 %; Phi tiêu dùng 6 ích 3 → dùng 3 ích 3; Đinh ích 6/9 → 5/9; Bóng điều khiển ích 4/9 → 7/9.
+  Sự kiện mới của gói 3A trong bản ghi bản mới: `pro_xet_mon` (mỗi lần xét một đòn món: P từng địch, nhánh lớn nhất, ly_do, có bấm không, p cũ; lý do từng địch ở khoá `P_vi`), `pro_mon_kq`
+  (kết quả thật từng địch 0,4 s sau nổ: nhot / mat_khien / gap_khien / dang_nhot / thoat), `pro_xet_loi`; `pro_mon` có thêm `P`, `P_tong`, `P_dat`.
+  Thước sẵn có: do_dac/ban_ghi/bo_mau_don_mon.json + tai_lieu/phan_tich/20261221_bo_mau_don_mon.md (bạn dựng). Agent báo trên bộ mẫu: Brier 0,226 → 0,170; hụt ở nhóm P ≥ 0,9: 27 → 8.
+
+CÂU HỎI (mỗi câu vài dòng, có số, có giây trong trận)
+1. VÌ SAO BẢN MỚI HẠ ÍT MÁY ở lô 15 (8 → 3; chạm chết 8/18 → 3/12) dù nhốt ngang nhau? Lô 16 (5 trận sạch) có cùng chiều không. Tách: số lần nhốt theo nguồn, số lần nhốt mà mình TỚI CHẠM kịp / không kịp /
+   không lao, khoảng cách mình tới máy lúc nó bị nhốt. Gói 3A có đổi gì làm mình đứng xa hơn / chậm lao hơn không (vd bỏ cú Phi tiêu / Đinh mở đường, đổi chỗ đứng ném `_cho_nem`, tốn nhịp tính), hay chỉ là dao động.
+2. P MỚI ĐÚNG TỚI ĐÂU TRONG TRẬN THẬT: từ `pro_xet_mon` + `pro_mon_kq` của 6 trận bản mới: chia nhóm P (< 0,3 · 0,3–0,5 · 0,5–0,7 · 0,7–0,9 · ≥ 0,9) × món: bấm mấy cú, kết quả thật (nhốt / mất khiên / thoát / gặp khiên).
+   Với các lần xét mà KHÔNG bấm vì P thấp: nếu bấm thì nhiều khả năng ra sao (máy sau đó có rời vùng không). Phi tiêu bỏ nhầm cú ngon không; Đinh bị P chặn mấy cú; Bóng điều khiển (chỉ ghi): P lúc đặt và lúc kích so với kết quả.
+3. Giữ mạng: 6 trận bản mới có pha suýt dính nào liên quan món / giữ mặt / đứng chờ không. `pro_xet_loi` có lần nào không.
+4. Soi nhanh code gói 3A (tinh_trung.py `tinh`, `_nhanh`, `_du`; mon_danh.py `KhiNao._theo_p`, `_xet*`, `_hoi`): có lỗi logic nào làm P sai hệ thống không (vd dùng vị trí hình thay vì x2 / y2 của địch, quên nổ lây,
+   mốc "thấy" của Bóng điều khiển, trễ món); có đường nào bỏ qua cửa an toàn của mình không; chi phí tính.
+5. CÂU CŨ CÒN TREO (lô 12, 13, 14: e4ed044 so với 4759c22 / ee8f5d7, 9 + 9 trận): họ gói C hạ máy đầu muộn hơn gói B ở CẢ 3 lô (68 → 123, 66 → 116, 44 → 107 s) dù nhốt / phút bằng nhau (2,56 và 2,44).
+   Tìm nguyên nhân trong 60–90 s đầu: nhốt do bom mình trước 60 s, số lần lao chạm, `kich_sau_dat` 0,12, `giu_mat_chac`, thả lệch (vào rồi bỏ), Bóng điều khiển đầu trận. Không tìm ra thì nói rõ.
+6. KẾT LUẬN một dòng, chọn một: (A) GIỮ 0abbb53 làm nền; (B) GIỮ 0abbb53 nhưng đổi công tắc nào trong khối `trung` (nêu tên khoá + giá trị); (C) quay về ee8f5d7. Kèm tối đa 3 việc nên sửa xếp theo mức quan trọng,
+   và điều gói 3B (kéo 2–3 quả rồi kích, Bóng điều khiển làm kíp cho cụm dày, bồi khi hụt, chọn món) nên chú ý nhất.
+
+LUẬT: CHỈ ĐỌC. Không sửa .py / .json, không commit. Không chạy tool đụng game, không gửi phím / chuột, không mở socket /tmp/sacnuoc_*, không đụng san_boss/ và các nick cày vàng. Game HLM36 đang bị tool tự khoá ở phòng chờ: không liên quan tới bạn, đừng chạy gì đọc game. Lệnh nặng qua do_dac/nang.sh (được chạy tối đa 3 cái cùng lúc; hiện không có trận nào). Script tạm để thư mục con mới dưới /private/tmp, chạy python -I. Đừng in nguyên văn log / bản ghi.
+CHỈ GHI ĐÚNG 1 FILE: tai_lieu/phan_tich/20261221_pro_lo15_16.md (tối đa ~55 dòng). VIẾT FILE SỚM (sau câu 1) rồi bổ sung từng câu, để lỡ đứt thì phần đã có vẫn còn. Dòng cuối file: <!-- DU -->
