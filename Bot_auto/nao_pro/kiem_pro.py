@@ -876,6 +876,100 @@ def kiem_chen():
     return ok
 
 
+def kiem_duong_nc():
+    """BƯỚC 2 VIỆC 1 · ĐƯỜNG MOVE NÂNG CAO (đề bài de_bai_buoc2_duong_nang_cao.md; luật: duong_nc.py; não: NaoPro._huong_nc). Phép kiểm tự viết, CHƯA THẨM ĐỊNH.
+    Bàn trống 15 x 13, cho sẵn một đường theo ô; mỗi nhịp hỏi NaoPro._huong rồi cho THÂN ĐI THEO hướng đó (8,3 ms mỗi nhịp, tốc 10, không va chạm, phím ăn ngay nhịp sau).
+    Đếm theo đúng luật của thước cham/do_buoc2.py: nhịp chạy DỌC có |dx| >= 15; nhịp chạy NGANG có 6,2 <= dy < 16 (dy theo ô bom (y + 4) // 40)."""
+    import contextlib, io, json
+    from unittest.mock import patch
+    from duong import tam_px
+    ok = True; im = lambda: contextlib.redirect_stdout(io.StringIO()); ô = lambda c, r: r * COT + c
+    def xem(ten, dung, *ct): nonlocal ok; ok &= bool(dung); print("ĐẠT " if dung else "SAI ", ten, *(() if dung else ct))
+    def ban(mx, my, them=()):
+        H = [["."] * COT for _ in range(13)]; H[my][mx] = "M"
+        for c, r, k in them: H[r][c] = k
+        return ["".join(r) for r in H]
+    def nao(H, bong=(), lech=(0, 0), tat=False):
+        tsp = doc_tsp()
+        if tat: tsp["nua_o"]["duong_nang_cao"] = False
+        with im(), patch.object(NaoPro, "_dat", lambda self, *a: (0, False, "dung")), patch(__name__ + ".doc_tsp", lambda: tsp):
+            n, ban_, tam, q, s, sk = ban_tay(H, bong=bong, suc=8, so_bong=9, toc=10, may=[(14, 12)], lech=lech, xem=False)
+        sk.clear(); return n, sk
+    def chay(n, o, viec="mua", giu=None, them=0, toi_da=400):
+        """-> vết [(ô, lệch ngang, lệch dọc so với tâm ô đang đứng, phím đang giữ, hướng não trả, đã tới đích)]"""
+        m = n.ban.minh; x, y = m.x, m.y; v = n.san.v; vet = []; n.dang = (viec, o[-1]); xong = 0
+        for _ in range(toi_da):
+            if giu is not None: x += VEC[giu][0] * v * 0.0083; y += VEC[giu][1] * v * 0.0083
+            i0 = o_cua(x, y); cx, cy = tam_px(i0)
+            if i0 not in o: vet.append((i0, x - cx, y - cy, giu, "LAC", False)); break
+            con = o[o.index(i0) + 1:]; h = n._huong([(j, 0.0, 0.0) for j in con] if con else [(i0, 0.0, 9.0)], i0, x, y, v, giu)
+            vet.append((i0, x - cx, y - cy, giu, h, not con)); giu = h; xong += not con
+            if xong > them: break
+        return vet
+    def so(vet):
+        di = [z for z in vet if not z[5]]; doc = [z for z in di if z[3] in (2, 3)]; ngang = [z for z in di if z[3] in (0, 1)]; dy = lambda z: z[2] if z[2] < 16 else z[2] - 40
+        return sum(abs(z[1]) >= 15 for z in doc), len(doc), sum(6.2 <= dy(z) < 16 for z in ngang), len(ngang), len(di)
+    Z = [ô(3, 2), ô(4, 2), ô(5, 2), ô(5, 3), ô(5, 4), ô(5, 5), ô(5, 6), ô(6, 6), ô(7, 6)]
+    # 1a + "không đi vòng": việc không thong thả (múa) chỉ vào đường khi không tốn thêm px nào
+    n, sk = nao(ban(3, 2)); a = so(chay(n, Z, giu=0)); n, _ = nao(ban(3, 2), tat=True); b = so(chay(n, Z, giu=0))
+    vao = [(z["loai"], z["phia"]) for k, z in sk if k == "pro_duong_vao"]
+    xem("đường nâng cao 1a: chạy ngang 2 ô, DỌC 4 ô, rẽ phải (việc múa): >= 85 % nhịp chạy dọc ở trên đường cột, vào làn ngay chỗ rẽ, không chậm hơn bản tắt quá 1 nhịp, có ghi pro_duong_vao cot",
+        a[1] and a[0] >= 0.85 * a[1] and a[4] <= b[4] + 1 and b[0] == 0 and ("cot", -1) in vao, "bật", a, "tắt", b, vao)
+    xem("đường nâng cao TẮT (nua_o.duong_nang_cao = false): não không có bảng số (dnc None), không nhịp nào chạy dọc trên đường cột, cửa không bật tren_duong", n.dnc is None and b[0] == 0 and not n.cua.tren_duong, n.dnc, b)
+    with patch.object(NaoPro, "_huong_nc", side_effect=AssertionError("tắt mà vẫn gọi _huong_nc")):
+        n, _ = nao(ban(3, 2), tat=True); c = so(chay(n, Z, giu=0))
+    xem("đường nâng cao TẮT: _huong_nc không bao giờ được gọi, vết y hệt lần chạy tắt trước", c == b, c, b)
+    n, sk = nao(ban(3, 2)); n.kh = {"tao": 1.0}; c = so(chay(n, Z, giu=0)); kv = [z["vi"] for k, z in sk if k == "pro_duong_khong"]
+    xem("đường nâng cao 1f: đang có vòng nối (dnc.co_vong = false): không đổi làn, vết y hệt bản tắt, ghi pro_duong_khong co_vong đúng 1 lần cho vòng đó", c == b and kv == ["co_vong"], c, b, kv)
+    # 1a ngang: từ dưới đi lên rồi chạy ngang 5 ô, rẽ xuống ở cuối -> đường hàng không tốn px
+    N5 = [ô(3, 8), ô(3, 7), ô(3, 6), ô(4, 6), ô(5, 6), ô(6, 6), ô(7, 6), ô(8, 6), ô(8, 7)]
+    n, sk = nao(ban(3, 8)); vet = chay(n, N5, giu=3); h6 = [z[2] for z in vet if z[3] in (0, 1) and z[0] // COT == 6]; ng = [z[2] for z in vet if z[3] in (0, 1) and z[0] in (ô(5, 6), ô(6, 6), ô(7, 6))]
+    xem("đường nâng cao 1a / 1e: đi lên rồi chạy NGANG 5 ô ở hàng 6: >= 85 % nhịp chạy ngang của hàng đó ở trên đường hàng (6,2 <= dy < 16); từ ô thứ ba trở đi lệch xuống giữ trong 6,2-10,8 px (vùng né cả hai hàng)",
+        h6 and sum(6.2 <= e < 16 for e in h6) >= 0.85 * len(h6) and ng and min(ng) >= 6.2 and max(ng) <= 10.8, len(h6), sum(6.2 <= e < 16 for e in h6), ng and (round(min(ng), 1), round(max(ng), 1)))
+    # thong thả (việc cho, sân thoáng, chỗ sạch): được tốn tới tra_thong_tha px để vào đường; đứng giữa ô rồi chạy dọc 4 ô
+    D4 = [ô(5, 2), ô(5, 3), ô(5, 4), ô(5, 5), ô(5, 6)]
+    n, _ = nao(ban(5, 2)); a = so(chay(n, D4, viec="cho")); n, _ = nao(ban(5, 2)); m = so(chay(n, D4, viec="mua"))
+    xem("đường nâng cao 1a / 1d: đứng giữa ô rồi chạy dọc 4 ô tới đích: việc cho (thong thả) lệch ra đường rồi chạy (>= 85 % nhịp dọc trên đường); việc múa không chịu tốn 17 px nên đi giữa làn như cũ",
+        a[0] >= 0.85 * a[1] and m[0] == 0 and m[3] == 0, "cho", a, "múa", m)
+    # 1c: cột bên bị chặn giữa quãng -> cả đoạn còn ô chặn phía trước đi giữa làn
+    n, sk = nao(ban(3, 2, [(4, 4, "x"), (6, 4, "x")])); vet = chay(n, Z[:-1], giu=0); hep = [abs(z[1]) for z in vet if z[0] in (ô(5, 2), ô(5, 3), ô(5, 4)) and z[3] in (2, 3)]
+    xem("đường nâng cao 1c: thùng ở (4,4) và (6,4) chặn cả hai làn bên giữa quãng dọc: từ lúc rẽ tới hết hàng 4 không nhịp nào lệch quá 11 px (đi giữa làn như cũ), có ghi pro_duong_khong het_lan",
+        hep and max(hep) <= 11 and any(k == "pro_duong_khong" and z["vi"] == "het_lan" for k, z in sk), hep and round(max(hep), 1), [(k, z.get("vi")) for k, z in sk][:6])
+    # 1b: lịch nổ chọn phía
+    n, sk = nao(ban(3, 2), bong=[(4, 9, 2.0, 8), (5, 10, 2.0, 8)]); a = so(chay(n, Z[:-1], giu=0))
+    xem("đường nâng cao 1b: cột 4 và cột 5 CÙNG sắp nổ (bom (4,9) (5,10) tầm 8): chạy dọc cột 5 không nhịp nào ở trên đường", a[1] and a[0] == 0, a)
+    n, sk = nao(ban(3, 2), bong=[(4, 9, 2.0, 8)]); vet = chay(n, Z[:-1], giu=0); a = so(vet); ph = [z[1] for z in vet if z[3] in (2, 3) and abs(z[1]) >= 15]
+    xem("đường nâng cao 1b: chỉ cột 4 sắp nổ, chạy dọc cột 5: chọn đường phía cột 6 (lệch dương), không đi sát cột có tia", a[0] >= 0.8 * a[1] and ph and min(ph) > 0, a, ph[:3])
+    # đứng chờ trên đường cột: lắc dọc, lệch ngang giữ nguyên, luôn có phím
+    n, sk = nao(ban(5, 2)); vet = chay(n, D4, viec="cho", them=120); dg = [z for z in vet if z[5]][25:]
+    xem("đường nâng cao 1a: tới đích rồi ĐỨNG CHỜ (việc cho): >= 90 % nhịp đứng có |dx| trong 15-20, lệch dọc trong -17..+1 (thân không vắt xuống hàng dưới), luôn giữ một phím dọc",
+        dg and sum(15 <= abs(z[1]) < 20 for z in dg) >= 0.9 * len(dg) and all(-17 <= z[2] <= 1 and z[4] in (2, 3) for z in dg), dg and (round(min(abs(z[1]) for z in dg), 1), round(max(abs(z[1]) for z in dg), 1), round(min(z[2] for z in dg), 1), round(max(z[2] for z in dg), 1)))
+    n, sk = nao(ban(5, 6), bong=[(4, 9, 2.0, 8), (6, 9, 2.0, 8)]); vet = chay(n, [ô(5, 6)], viec="cho", them=60)
+    xem("đường nâng cao 1b: đứng chờ ở cột 5 mà cột 4 và cột 6 đều sắp nổ: được đứng lệch về một phía (một cột bên riêng lẻ không đủ dính) hoặc đứng giữa, nhưng thước nua_o ở chỗ đứng phải báo không dính với mọi đợt đó",
+        all(not nua_o_dinh(n, tam_px(ô(5, 6))[0] + z[1], tam_px(ô(5, 6))[1] + z[2]) for z in vet), [(round(z[1], 1), round(z[2], 1)) for z in vet[-3:]])
+    # thoát thẳng theo đường: đang chạy dọc trên đường thì cột mình có bom mới (chỗ đứng hết sạch)
+    L3 = [ô(5, 5), ô(5, 4), ô(5, 3), ô(5, 2)]
+    n, sk = nao(ban(5, 5), bong=[(5, 11, 2.0, 8)], lech=(-17, 0)); sach0 = n.san.sach_diem(n.ban.minh.x, n.ban.minh.y, n.now); vet = chay(n, L3, viec="cho", giu=3); trong = [z for z in vet if z[0] in L3[:3]]
+    xem("đường nâng cao (thoát): đang chạy dọc trên đường cột thì cột mình sắp nổ (bom (5,11) tầm 8, cột bên sạch): chạy thẳng theo đường ra ô sạch (5,2), không nhịp nào bấm ngang về giữa làn",
+        not sach0 and trong and all(z[4] == 3 for z in trong) and vet[-1][5], sach0, [(z[0], round(z[1], 1), z[4]) for z in vet[:6]], vet[-1][5])
+    n, sk = nao(ban(5, 5), bong=[(5, 11, 2.0, 8), (4, 11, 2.0, 8)], lech=(-17, 0)); vet = chay(n, L3, viec="cho", giu=3); trong = [z for z in vet if z[0] in L3[:3]]
+    xem("đường nâng cao (thoát): cùng cảnh nhưng cột bên (4) cũng sắp nổ: KHÔNG chạy thẳng trên đường giữa hai cột, bấm về giữa làn như cũ rồi mới chạy", trong and trong[0][4] == 0 and sum(abs(z[1]) >= 15 for z in trong[8:]) == 0, [(z[0], round(z[1], 1), z[4]) for z in vet[:8]])
+    # 1f: bom trên đường phải rơi đúng ô: cửa chỉ cho khi thước bom_chac báo chắc
+    n, sk = nao(ban(5, 6), lech=(17, 0)); m = n.ban.minh; cua = n.cua
+    with im():
+        cua.tren_duong = False; r0 = cua.duyet_dat(m.x, m.y, 2, 5)[:2]; cua.tren_duong = True; r1 = cua.duyet_dat(m.x, m.y, 2, 5)[:2]; r2 = cua.duyet_dat(m.x + 2.5, m.y, 2, 5)[:2]; r3 = cua.duyet_dat(m.x, m.y, 0, 5)[:2]
+    xem("đường nâng cao 1f: đứng lệch ngang 17 px đang chạy dọc: không báo trên đường thì cửa bác sat_ranh như cũ; báo trên đường thì cửa cho (thước chắc ô); lệch 19,5 px hoặc đang bấm ngang ra phía ranh thì vẫn bác",
+        r0 == (False, "sat_ranh") and r1[0] and r2 == (False, "sat_ranh") and r3 == (False, "sat_ranh"), r0, r1, r2, r3)
+    return ok
+
+
+def nua_o_dinh(n, x, y):
+    """thước nua_o: đứng yên ở (x, y) có dính với MỌI đợt tia sẽ tới trong 1 s trên các ô thân chạm không (dùng cho kiem_duong_nc)"""
+    import nua_o
+    san = n.san; tia = [q for q in nua_o.o_than(x, y, 4.0) if any(b > n.now and a < n.now + 1.0 for a, b in san.khoang[q])]
+    return bool(tia) and nua_o.dinh(x, y, tia, 0.0, n.cua.nl)
+
+
 def kiem_tay():
     loi = []; ô = lambda c, r: (4 + r) * COT + 3 + c
     def xem(ten, dung, *ct): print("ĐẠT " if dung else "SAI ", ten, *ct); loi.append(ten) if not dung else None
@@ -1691,6 +1785,7 @@ if __name__ == "__main__":
         ok &= kiem_v2()
         ok &= kiem_v3()
         ok &= kiem_chen()
+        ok &= kiem_duong_nc()
         ok &= kiem_kip()
         ok &= kiem_o_cu()
         ok &= kiem_goc()

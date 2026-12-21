@@ -1,0 +1,138 @@
+"""ĐƯỜNG MOVE NÂNG CAO (bước 2 mở lại, 21/12/2026; đề bài tai_lieu/thiet_ke/de_bai_buoc2_duong_nang_cao.md; tên do người dùng đặt). Không đọc game, không bấm.
+Chọn LÀN cho một quãng đi thẳng của đường đã tìm theo ô (nao/duong.py): đi giữa làn như cũ, hay đi trên đường nâng cao. Thước px: nua_o.py (không có thước thứ hai ở đây).
+
+  đường CỘT  : chạy DỌC ở lệch ngang dx (17 px) về phía s so với giữa cột -> thân vắt sang cột bên 13 px (195 px²), còn 19 px ở cột mình (285 px²): tia dọc của RIÊNG một cột không đủ 316
+  đường HÀNG : chạy NGANG ở lệch XUỐNG dy so với giữa hàng (8,5: né cả hàng mình lẫn hàng dưới khi từng hàng nổ riêng; 11,5: chỉ né hàng mình) -> thân vắt xuống hàng dưới
+  Cần ô bên (cột) / ô dưới (hàng) của MỌI ô trên quãng chạy đi được, không bom, không món hại: thiếu một ô thì cả quãng đi giữa làn (không để game kéo về tâm làn giữa chừng).
+
+Luật chọn (một cách chung cho mọi việc, không cấm lẻ từng ca):
+  1. LÀN TRỐNG suốt quãng (trên).
+  2. THƯỚC + LỊCH NỔ: mọi ô thân sẽ vắt lên trong quãng mà có đợt tia tới trước lúc chạy xong + `xa` giây -> nua_o.dinh ở từng điểm mẫu trên làn phải báo KHÔNG dính
+     (đủ biên sai số theo tốc). Hai cột / hai hàng kề cùng có tia, hoặc chính cột / hàng mình có tia (285 >= 256) thì thước bác -> giữa làn như cũ, các cửa cũ lo phần còn lại.
+  3. KHÔNG ĐI VÒNG: quãng lệch ngang phải đi thêm so với cách cũ (về giữa làn rồi rẽ) không quá `tra` px. Rẽ về phía nào sau quãng thì đường phía đó không tốn thêm px nào
+     (tổng quãng ngang không đổi); đang thong thả (việc "cho", sân thoáng, đứng chỗ sạch) thì cho tốn tới `tra_thong_tha` px.
+Mọi cửa an toàn cũ (duyet_di, duyet_dat, tìm đường theo px thật) vẫn chạy sau đó trên hướng trả về; hàm ở đây chỉ chọn LÀN, không cho phép gì thêm.
+Số đo nền: tai_lieu/phan_tich/20261221_so_nua_o_tu_ban_ghi.md, do_dac/SO_DO.md mục 7 và L, pro_nen_tang.md A1-A3, A6. Chạy song song với ranh thì game giữ nguyên độ lệch (161 quãng ngang: trôi giữa 0 px)."""
+from duong import tam_px
+from kieu import COT, HANG
+import nua_o
+
+N = COT * HANG
+MAC_DINH = {
+    "doc": True,                      # (i) chạy DỌC trên đường cột
+    "ngang": True,                    # (ii) chạy NGANG trên đường hàng
+    "dung": True,                     # (iii) đứng chờ / rình trên đường cột (lắc DỌC, lệch ngang giữ nguyên)
+    "farm": True,                     # (iv) pha farm (còn hơn farm_thung thùng): chỉ vào đường khi không tốn px nào (tra); false = pha farm đi giữa làn như cũ
+    "co_vong": False,                 # false: đang có vòng nối (NaoPro.kh) thì không đổi làn, đi như cũ cho tới khi vòng xong / bỏ (giờ tới ô nối + thả lệch tính theo cách đi cũ); true: chỉ riêng việc "noi" đi như cũ
+    "sat_tia": True,                 # true: có đợt tia sắp tới trên ô thân sẽ vắt lên thì THƯỚC nua_o quyết (một cột / hàng bên riêng lẻ 195-240 px² < 256 là được đi); false: hễ có đợt tia nào như vậy là đi giữa làn như cũ
+    "thoat": True,                    # đang trên đường cột mà phải chạy dọc thoát: đi thẳng theo đường (nhanh hơn về giữa làn rồi mới chạy) nếu San.doan báo đoạn đó không chạm tia
+    "farm_thung": 14,                 # cùng mốc với thước cham/do_buoc2.py
+    "dx": 17.0,                       # px lệch ngang mục tiêu của đường cột (vùng game không dính tia riêng cột mình: > 14,93; thước bom chắc ô: <= 18; đổi ô ở 20)
+    "tre": 0.0085,                    # s: từ lúc đổi phím tới lúc thân thôi đi theo phím cũ. ĐO 21/12 từ 6 bản ghi lô 17d + 19 (scratchpad do_troi.py, 1.710 lần đổi dọc -> ngang ở tốc 10, không đổi phím lại trong 70 ms):
+                                      # thân trôi thêm theo hướng cũ giữa 2,7 px (1 khung), p10 0,0, p90 7,3; chỉ ~60 % nằm trong ±2,3 px quanh số giữa -> vào dải hẹp một phát chỉ trúng ~6 / 10, phần còn lại sửa bằng nhịp bấm một khung (`sua`)
+    "ra_bot": 1.5,                    # px: đang chạy RA phía ranh ô để vào đường cột thì nhắm gần hơn chừng này (trôi quá tay p90 +4,6 px mà nhắm 17 là lọt sang ô bên)
+    "dx_vao": 1.4,                    # px: lệch còn cách mục tiêu không quá mức này thì thôi căn, chạy dọc (1 khung ở tốc 10 = 2,8 px)
+    "dx_giu": [15.3, 18.6],           # px: đang chạy dọc mà lệch còn trong khoảng này thì giữ, không căn lại
+    "dy": [8.5, 11.5],                # px lệch xuống mục tiêu của đường hàng, thử lần lượt: 8,5 = giữa dải né cả hai hàng (6,2-10,8); 11,5 = chỉ né hàng mình (dùng khi chỉ hàng mình sắp có tia)
+    "dy_vao": 1.4, "dy_giu": 1.9,     # px: như dx_vao; đang chạy ngang mà lệch còn cách mục tiêu không quá dy_giu thì giữ
+    "dy_bom": 14.0,                   # px: lệch xuống quá mức này bom không còn chắc rơi ô mình (ranh 16 - biên 2)
+    "tra": 2.0,                       # px lệch ngang được phép đi THÊM so với cách cũ
+    "tra_thong_tha": 18.0,            # như trên khi đang thong thả (việc trong `thong_tha`, sân thoáng, đứng chỗ sạch, quãng >= 2 ô)
+    "thong_tha": ["cho"],             # việc coi là thong thả. Thêm "mua" thì lúc đi thả gốc múa cũng chịu tốn px để vào đường (chưa đo: mỗi chuyến chậm tới ~50 ms)
+    "sua": 4.5,                       # px: đang chạy dọc theo quãng mà lệch còn cách mục tiêu không quá mức này thì được bấm sửa một khung; xa hơn thì không chen phím vuông góc vào giữa quãng
+                                      # (vào làn là ở chỗ rẽ hoặc lúc đang đứng; chen giữa quãng làm đường theo ô đổi qua lại, hai phím đảo nhau từng nhịp: mô phỏng cả não 21/12)
+    "xa": 0.6,                        # s nhìn thêm sau lúc chạy xong quãng khi gom đợt tia cho thước
+    "dung_xa": 1.0,                   # s nhìn trước khi đứng trên đường (pro_nen_tang A2: mọi đợt nổ có thể tới trong 1 s)
+    "dung_y": [-13.0, -2.0],          # px (so với giữa ô): khoảng lắc DỌC khi đứng trên đường cột; nửa trên của ô để thân không vắt xuống hàng dưới (ép xuống ô chặn lúc lệch ngang là bị trượt làn)
+    "toc_on": 0.3,                    # s: tốc vừa đổi (Sâm hết, Keo, Superman) trong ngần này giây thì không dùng dải hẹp của đường hàng
+    "nhip_dai": 0.030,                # s giữa hai mẫu: dài hơn thì không VÀO dải hẹp của đường hàng (A6: máy bận; cùng mốc nua_o.nhip_dai: mẫu vốn có hai đỉnh ~8 ms và ~20-25 ms, đặt 20 ms thì phát lại 3 trận bác ~150 lần mỗi trận)
+    "ghi_cach": 1.0,                  # s: mỗi lý do "muốn mà không đi được" mỗi ô ghi tối đa 1 lần trong ngần này giây (đề bài cho tới 0,5 s; phát lại ra ~1.400 dòng mỗi trận nên nới ra)
+}
+
+
+def thong_so(nl):
+    """nl = khối nua_o đã gộp (nua_o.thong_so). Công tắc chung: nl["duong_nang_cao"]; số: nl["dnc"] đè lên MAC_DINH -> dict | None (tắt)"""
+    if not nl.get("duong_nang_cao"): return None
+    return {**MAC_DINH, **{k: v for k, v in (nl.get("dnc") or {}).items() if not k.startswith("_")}}
+
+
+def chay(duong, i0):
+    """đường [(ô, giờ tới, giờ rời)] -> quãng đi THẲNG đầu tiên tính từ ô đang đứng: (trục 0 ngang | 1 dọc, bước ô, [ô của quãng, ô đầu = i0], ô rẽ sau quãng | None) | None"""
+    o = [p[0] for p in duong]
+    if not o: return None
+    if o[0] != i0: o = [i0] + o
+    if len(o) < 2: return None
+    d = o[1] - o[0]
+    if d not in (1, -1, COT, -COT) or (abs(d) == 1 and o[1] // COT != o[0] // COT): return None
+    k = 1
+    while k < len(o) and o[k] - o[k - 1] == d and (abs(d) != 1 or o[k] // COT == o[0] // COT): k += 1
+    return (1 if abs(d) == COT else 0), d, o[:k], (o[k] if k < len(o) else None)
+
+
+def mo(san, cho, j):
+    """ô j cho thân vắt sang được: trong bàn, sàn trống, không bom (kể cả lệnh Space chưa hiện), không món hại"""
+    return 0 <= j < N and san.di[j] and san.luoi[j] == "0" and j not in san.bong and j not in cho
+
+
+def _tia(san, cac_o, now, den):
+    return [q for q in cac_o if 0 <= q < N and any(b > now and a < den for a, b in san.khoang[q])]
+
+
+def them_px(e, dich, re, lech):
+    """px lệch ngang phải đi THÊM nếu chạy quãng này ở lệch `dich` (so với tâm làn) thay vì về giữa làn (±lech) như cũ. e = lệch hiện tại; re = -1 / +1: sau quãng rẽ về phía đó, 0: quãng kết thúc ở đích"""
+    b = max(-lech, min(lech, e)); cu = abs(e - b) + (abs(re * 40.0 - b) if re else 0.0)
+    return abs(e - dich) + (abs(re * 40.0 - dich) if re else 0.0) - cu
+
+
+def lan_doc(san, c, nl, x, y, v, o, sau, now, cho=(), tra=None, s_cu=None, lech=6.0):
+    """quãng chạy DỌC qua các ô o (cùng cột, o[0] = ô đang đứng; sau = ô rẽ sau quãng | None) -> (x mục tiêu, phía s, "") | (None, 0, lý do không đi được).
+    Hai phía cùng qua được thì lấy: phía đang đi (khỏi đổi qua lại) > phía cột bên KHÔNG có đợt tia nào > phía gần chỗ đang đứng"""
+    i0 = o[0]; cx, cy = tam_px(i0); ex, ey = x - cx, y - cy; cot = i0 % COT; D = c["dx"]; tra = c["tra"] if tra is None else tra
+    re = 0 if sau is None else max(-1, min(1, sau % COT - o[-1] % COT)); ly = "cho_hep"; ung = []
+    y1 = tam_px(o[-1])[1]; r0 = int((min(y, y1) + 4) // 40); r1 = int((max(y, y1) + 19 - 1e-6) // 40); den = now + abs(y1 - y) / max(v, 60.0) + c["xa"]
+    for s in (-1, 1):
+        if not 0 <= cot + s < COT: continue
+        ben = [q + s for q in o] + ([i0 + COT + s] if ey > 1.0 and i0 + COT < N else [])
+        if not all(mo(san, cho, q) for q in ben): ly = "het_lan" if ly == "cho_hep" else ly; continue
+        if them_px(ex, s * D, re, lech) > tra + 1e-6 and not (s == s_cu and c["dx_giu"][0] <= ex * s <= c["dx_giu"][1]): ly = "di_vong"; continue
+        tia = _tia(san, [r * COT + q for r in range(max(r0, 0), min(r1, HANG - 1) + 1) for q in (cot, cot + s)], now, den)
+        if tia:
+            X = cx + s * D; n = int(abs(y1 - y) // 8) + 1
+            if not c["sat_tia"] or any(nua_o.dinh(X, y + (y1 - y) * k / n, tia, v, nl) for k in range(n + 1)):
+                ly = "hai_tia" if any(q % COT == cot for q in tia) and any(q % COT != cot for q in tia) else "lich_no"; continue
+        ung.append((s != s_cu, bool(tia), abs(ex - s * D), s))
+    if not ung: return None, 0, ly
+    s = min(ung)[3]; return cx + s * D, s, ""
+
+
+def lan_ngang(san, c, nl, x, y, v, o, sau, now, cho=(), tra=None, dy_cu=None, lech=6.0):
+    """quãng chạy NGANG qua các ô o (cùng hàng) -> (y mục tiêu, dy, "") | (None, 0, lý do). Chỉ có đường lệch XUỐNG (lệch lên phải ~30 px, bom đã sang hàng trên)"""
+    i0 = o[0]; cx, cy = tam_px(i0); ex, ey = x - cx, y - cy; hang = i0 // COT; tra = c["tra"] if tra is None else tra
+    if hang + 1 >= HANG: return None, 0, "cho_hep"
+    if not all(mo(san, cho, q + COT) for q in o): return None, 0, "het_lan"
+    if any(san.sach_tu[q + COT] >= now for q in o): return None, 0, "lich_no"      # lệch xuống quá 9 px là sân coi mình chịu tia của hàng DƯỚI (San.o_trung): hàng dưới còn đợt tia nào, dù xa, thì cửa duyet_di sẽ bác bước hạ xuống -> khỏi thử
+    re = 0 if sau is None else max(-1, min(1, sau // COT - o[-1] // COT)); ly = "di_vong"
+    x1 = tam_px(o[-1])[0]; c0 = int((min(x, x1) - 16) // 40); c1 = int((max(x, x1) + 16 - 1e-6) // 40); den = now + abs(x1 - x) / max(v, 60.0) + c["xa"]
+    tia = _tia(san, [r * COT + q for q in range(max(c0, 0), min(c1, COT - 1) + 1) for r in (hang, hang + 1)], now, den); n = int(abs(x1 - x) // 8) + 1
+    for d in sorted(c["dy"], key=lambda d: d != dy_cu):
+        if them_px(ey, d, re, lech) > tra + 1e-6 and not (d == dy_cu and abs(ey - d) <= c["dy_giu"]): continue
+        if tia and (not c["sat_tia"] or any(nua_o.dinh(x + (x1 - x) * k / n, cy + d, tia, v, nl) for k in range(n + 1))):
+            ly = "hai_tia" if any(q // COT == hang for q in tia) and any(q // COT != hang for q in tia) else "lich_no"; continue
+        return cy + d, d, ""
+    return None, 0, ly
+
+
+def diem_dung(san, c, nl, x, y, i0, now, cho=(), tra=None, s_cu=None):
+    """ĐỨNG chờ ở ô i0 trên đường CỘT -> (x mục tiêu, phía s, "") | (None, 0, lý do). Mọi đợt tia tới trong dung_xa giây trên ô mình / ô bên (và hàng dưới nếu thân đang vắt xuống) phải qua thước đứng yên.
+    Thứ tự chọn phía như lan_doc"""
+    cx, cy = tam_px(i0); ex, ey = x - cx, y - cy; cot = i0 % COT; D = c["dx"]; tra = c["tra"] if tra is None else tra; ly = "cho_hep"; ung = []
+    for s in (-1, 1):
+        if not 0 <= cot + s < COT: continue
+        duoi = ey > 1.0 and i0 + COT < N
+        if not mo(san, cho, i0 + s) or (duoi and not mo(san, cho, i0 + COT + s)): ly = "het_lan" if ly == "cho_hep" else ly; continue
+        if abs(ex - s * D) - max(abs(ex) - 6.0, 0.0) > tra + 1e-6 and not (s == s_cu and c["dx_giu"][0] <= ex * s <= c["dx_giu"][1]): ly = "di_vong"; continue
+        tia = _tia(san, [i0, i0 + s, i0 + COT, i0 + COT + s], now, now + c["dung_xa"])
+        if tia and (not c["sat_tia"] or any(nua_o.dinh(cx + s * D, py, tia, 0.0, nl) for py in (y, cy + c["dung_y"][0], cy + c["dung_y"][1]))): ly ="hai_tia" if len({q % COT for q in tia}) > 1 else "lich_no"; continue
+        ung.append((s != s_cu, bool(tia), abs(ex - s * D), s))
+    if not ung: return None, 0, ly
+    s = min(ung)[3]; return cx + s * D, s, ""

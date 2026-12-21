@@ -70,6 +70,9 @@ Bản ghi `do_dac/ban_ghi/20261221_192205_pro.jsonl.gz`. Phím mac: 123 trái, 1
   Cái thấy được: nhịp 153,158 bản sửa bấm chen, bỏ vòng, ghi lối (102, 117, 116, 115) dư 0,227 s; 5 nhịp kế (thân còn ở 102) nhắm 115 dư 0,222 → 0,148 s, bản gốc cùng các nhịp đó nhắm 104.
   Chứng minh đi tới nơi là ca bàn tay 1 (thân đi theo não): tới 115 lúc +0,299 s, dư 0,234–0,256 s, gốc nổ +0,712 s.
 - Phát lại không lặp lại y hệt giữa các lần chạy (ngân sách giờ cắt theo đồng hồ máy): số ở bảng trên lệch ±2–4 mỗi lần; muốn so sạch thì dùng `dem_chen.py --dong-ho`.
+  **SỬA (agent Fable, lúc làm việc 1):** dòng "so gốc / sửa bằng ĐỒNG HỒ CỐ ĐỊNH (lặp lại được)" ở trên SAI ở chữ "lặp lại được". Lúc đó `--dong-ho` chưa gieo hạt `random` (não dùng random cho số quả / quãng nghỉ của cụm múa)
+  nên hai lần chạy cùng một bản vẫn khác nhau (đo lại: bản gốc chạy 2 lần ra 2 mã băm quyết định khác nhau). Các số 191 → 192, 263 → 261, 55 → 53, 24 → 23 vì vậy lẫn cả nhiễu đó, chỉ nên đọc là "không thấy đổi rõ".
+  Từ việc 1 `--dong-ho` gieo hạt cố định: bản gốc chạy 2 lần ra cùng một mã băm.
 - Chú ý (hành vi sẵn có, không thuộc việc 0): trong mô phỏng, tới 115 xong não quay lại 116 làm đòn lẻ dư 0,11–0,13 s rồi ra lại. Nhớ `self.nho` có thể còn ô vừa thả sau khi bóng hiện.
 - Còn một kẽ sẵn có: `_khong_di_bua` và `giu_mat_chac` có thể đổi `space` thành False SAU khi `_dat` đã cho thả. Khi đó vòng đã bị bỏ mà bóng không ra (bản gốc cũng đã ghi `t_space` + `cua.cho` cho quả không ra đó). Chưa đo tần suất.
 

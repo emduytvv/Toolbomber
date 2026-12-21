@@ -39,7 +39,8 @@ class CuaPro(Cua):
     san_thu = None; kq_thu = None; thu_ke = ()
     lech_o = None; ranh_thuoc = False                       # lech_o = (ô P, phía ±1, giờ được rời chỗ | None): não đang THẢ LỆCH quả nối ở ô P -> sân có thêm lối góc dưới (nua_o.SanLech); ranh_thuoc: lần duyet_dat vừa rồi qua được nhờ thước nửa ô
     ket = None
-    def xoa(self): super().xoa(); self.xoa_mon(); self.lech_o = self.ket = self.tam = None
+    tren_duong = False                                      # não báo thân đang ở trên ĐƯỜNG MOVE NÂNG CAO (duong_nc.py; lệch ngang ~17 px có chủ đích): duyet_dat được hỏi thước bom_chac thay cho phép so hộp, như lúc kẹt sát ranh
+    def xoa(self): super().xoa(); self.xoa_mon(); self.lech_o = self.ket = self.tam = None; self.tren_duong = False
 
     def ket_ranh(self, x, y):
         z = self.ket
@@ -114,7 +115,7 @@ class CuaPro(Cua):
             finally: self.san_thu = chinh
             self.thu_ke = ke
             return r
-        if r[1] != "sat_ranh" or not (lech or self.ket_ranh(x, y)) or not self.bom_chac(x, y, h): return r
+        if r[1] != "sat_ranh" or not (lech or self.tren_duong or self.ket_ranh(x, y)) or not self.bom_chac(x, y, h): return r
         ts = self.ts; cu = ts["bien_space"]; ts["bien_space"] = -1e9         # chỉ bỏ phép so hộp; "sau du_doan giây vẫn trong ô" của bản chung giữ nguyên
         try: r = super().duyet_dat(x, y, h, suat)
         finally: ts["bien_space"] = cu
