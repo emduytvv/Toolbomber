@@ -1,154 +1,104 @@
-# NỐI TIẾP · não chuyên nghiệp HLM36 · viết lại 21/12/2026 ~14:00 (ĐỌC FILE NÀY TRƯỚC sau khi compact)
+# NỐI TIẾP · não chuyên nghiệp HLM36 · viết lại 21/12/2026 ~19:35 để chuyển agent
 
-Người dùng dặn 13:59: "tóm tắt vào folder để tôi compact". File này là bản ghi đó. Số liệu từng lô + từng vòng: bảng "Tiến độ" cuối [tai_lieu/thiet_ke/ke_hoach_pro_v2.md](tai_lieu/thiet_ke/ke_hoach_pro_v2.md). Bản NOI_TIEP dài của sáng 21/12 (từng mốc 04:50 → 13:22): `git show 4d38cbe:Bot_auto/NOI_TIEP.md`.
+Đọc file này trước, rồi [CLAUDE.md](../CLAUDE.md) và [CHOT.md](CHOT.md) (mục 3, mục 8 và các dòng ghi ngày 21/12). Bản dài trước đó (từng mốc giờ trong ngày): `git show 6813401:Bot_auto/NOI_TIEP.md`.
 
-## 0f. CẬP NHẬT 17:05 ngày 21/12 (MỚI NHẤT)
-- **DỰNG PHÒNG ĐÃ SỬA XONG, thử thật mã 0** (R394, 17:03). Nguyên nhân thật (xem bằng ảnh + in bộ nhớ): lần chọn ĐẦU đã đúng bàn thuyền, nhưng bước soát từ chối nhầm (bộ nhớ phòng đúng: `olabel='Leo hạng 9'`, `omap='Patrit14'`, `map='army'`; code đòi "Thuyền Chiến 15" + `warship`) → chọn lại lần 2, dòng đang tô sáng không khớp mẫu 5 sao → cuộn tiếp, bấm "Leo hạng 1" (Camp08; nhóm Leo hạng có nhiều dòng 5 sao). Sửa: soát theo MÃ `omap`; `Dung800.chon` so HÌNH ô xem trước (`nao_pro/mau/xem_tc15_800.png`: đúng 1,00, sai ≤ 0,14), đang chọn sẵn thì xác nhận luôn. Bài học: chỉnh ngưỡng tên 3 vòng không ra vì chưa ai xem ảnh TỪNG bước + in giá trị thật của phòng đúng.
-- 17:01 một lần cú XÁC NHẬN tạo phòng bị nuốt đúng lúc cửa sổ game được đưa lên trước rồi ra sau → mã 7, hộp TẠO PHÒNG còn mở (đã bấm HỦY). Chưa sửa: gộp vào việc 4 (vòng hạ tầng kế).
-- **Lô lo17d XONG 17:14: 3 trận sạch, dính 0** (170501, 170815, 171132; `lo_lo17d_170500.json`). **Dựng phòng nhanh 27 s → 11 s** (người dùng 17:05 "thao tác tạo chậm quá"): `Dung800.ck_nhanh` 3 bấm + chờ theo ảnh thay chờ cứng, hụt thì về `ck` cũ; thử thật 2 lần mã 0.
-- **Lô 17d chấm (so 3 trận `0abbb53` lô 16):** nhốt 22 = 22, máy chết 10 → 5, chạm chết 9/17 → 5/12, dính 0, hết đường 2 (trận 171132, bản nền). Lô 15 cùng `0abbb53` chỉ 3 máy chết → còn trong dao động, chưa kết luận mạnh yếu.
-- **Gói 3B:** bàn tay chạy riêng 157/157. Ca hết đường hạt 1002: phát lại từng công tắc → chỉ `kip_cum` gây ra, `tieu_cum` sạch (`do_dac/ban_ghi/het_duong_1002/`). CHƯA commit.
-- **ĐANG CHẠY (17:2x): Codex soi gói 3B + lô 17d**, phiên soi não `01a2913b-…`, PID 68573, đề bài `tai_lieu/de_bai/codex_soi_buoc3_goi_b.txt`, log `codex_log/soi_buoc3_goi_b.log`, dấu `XONG_CODEX_SOI_3B ma`, báo cáo `tai_lieu/phan_tich/20261221_buoc3_goi_b_soi1.md`. Xong → phán → phiên sửa não `01a294ae-…` sửa (kèm `_du` + nhãn hụt chắc) → lọc → commit → lô 3 trận.
-- **Codex soi gói 3B XONG: B** ([20261221_buoc3_goi_b_soi1.md](tai_lieu/phan_tich/20261221_buoc3_goi_b_soi1.md), có phán quyết: #1–#6 đúng, #7 gợi ý). **ĐANG CHẠY: phiên Codex sửa não `01a294ae-…`**, PID 70132, đề bài `tai_lieu/de_bai/codex_sua_buoc3_goi_b.txt` (6 việc: #5, #4, #3, #1 + `_du` + nhãn), log `codex_log/sua_buoc3_goi_b.log`, dấu `XONG_CODEX_SUA_3B ma`, báo cáo `tai_lieu/phan_tich/20261221_buoc3_goi_b_sua1.md`. Xong → bàn tay + `kiem_nhanh.sh` + diff ngoài danh sách → commit → lô 3 trận, so lô 17d.
-- **Gói kế (đo riêng): giữ đích CHẠM khi đường còn an toàn (#6)** + máy chặn dọc lối tới ô trú (#2). Số lô 17d: 19 lần nhốt không thành gục, 15 lần máy ở xa > 100 px rồi tự thoát nhanh (12 ca chạy thẳng cũng không kịp).
-- **LUẬT ĐO MỚI (người dùng ~18:15): số nền trước khi code + đo từng dòng của bước** (CHOT.md mục 3). Bước 3: `PY cham/do_buoc3.py --cu … --moi … [--tung-cu]` (dòng 2–10 chưa thẩm định, nhờ Codex soi khi có lượt).
-  **Số nền bước 3** (6 trận `0abbb53` | 3 trận lô 17d): Đinh trúng 12/18 | 8/9; Phi tiêu 3/7 | 0/4; Bóng điều khiển 4/17 | 2/9 (gặp khiên 10 | 5); ĐK bấm lúc P đạt 5/17 | 4/9; máy giữ hướng cũ 0,13 | 0,14 s; đoán đúng ô 7/7 | 2/4; nổ ≥ 2 quả 25/42 | 15/22; bồi sau hụt 0/9 | 0/6; đặt → kích 0,21 | 0,17 s; cách hai món 9,4 | 7,0 s; máy dính do món 1,0 | 1,3 / trận (do bom 9,2 | 9,0). Phi tiêu ở bản nền ĐÃ toàn ném vào bom địch vừa thả (11/11, kiểm độc lập 7 cú).
-- **Codex sửa gói 3B xong 6 việc rồi HẾT LƯỢT (có lại 22:18)**, báo cáo [20261221_buoc3_goi_b_sua1.md](tai_lieu/phan_tich/20261221_buoc3_goi_b_sua1.md): bàn tay 165/165 (Claude chính chạy lại), hạt 1002 hết đường 0. **ĐANG CHẠY bộ lọc `kiem_nhanh/1805`** (PID 74486). Sạch → commit gói 3B → lô 18 (3 trận) → `bang_diem` + `do_buoc3`.
-- **18:03 bộ lọc `1805` KHÔNG SẠCH** (bàn tay 0 sai, diễn tập 40/40 sạch; bàn trễ VĂNG `CuaPro.tam`, bàn cảnh 060434 hết đường 1). Người dùng báo có lại Codex → **ĐANG CHẠY nối phiên sửa `01a294ae-…`**, PID 92201, đề bài `tai_lieu/de_bai/codex_sua_buoc3_goi_b_noi.txt`, log `codex_log/sua_buoc3_goi_b_noi.log`, dấu `XONG_CODEX_SUA_3B_NOI ma`. Xong → lọc lại → commit → lô 18 → phiên soi `01a2913b-…` soi bản sửa + lô 18 + `cham/do_buoc3.py`.
-- **18:10 NGƯỜI DÙNG BỎ 2 LUẬT của bước 3** ("kích hụt thì bồi / không kích chỉ để lùa" và "bom địch cũng bắn Phi tiêu"): bước 3 còn 8 dòng. 18:12 người dùng chọn **CẤM HẲN Phi tiêu vào bom địch**. ĐANG CHẠY nối đuôi (`scratchpad/noi_duoi.sh`): Codex sửa bộ lọc → Codex `codex_cam_tieu_bom_dich.txt` (cùng phiên `01a294ae-…`, log `codex_log/cam_tieu.log`) → lọc `kiem_nhanh/noi3b`. Rồi commit → lô 18.
-- **18:24 lô 18 lần 1 hỏng lúc dựng phòng (0 trận):** đọc bộ nhớ ra None đúng một lần khi game đang cập nhật danh sách máy (lộ ra sau khi bấm nhanh hơn) → `Cong.kiem` đọc lại tối đa 4 lần khi None; sai nick / kênh vẫn khoá ngay. Đánh lại, log `do_dac/ban_ghi/lo18b.log`.
-- **18:2x commit gói 3B `3b47828`** (lọc `noi3b`: bàn tay 176/176, dính 0, văng 0, hết đường 1 ở cảnh 060434 giây 65,593: Codex chứng minh có sẵn ở bản nền). **ĐANG ĐÁNH lô 18** (3 trận chỉ bản mới), PID 16367, log `do_dac/ban_ghi/lo18.log`. Xong → `bang_diem` + `do_buoc3` so lô 17d (170501 170815 171132) → GỌI skill `codex-soi` → phiên soi `01a2913b-…` soi vòng 2 (chép NGUYÊN khung, bù 2 ý thiếu vòng 1) + lô 18 + `cham/do_buoc3.py`.
-- **Chốt chặn Codex** (người dùng duyệt 18:2x): `.claude/hooks/chan_codex.py`, chưa gọi skill `codex-soi` thì `codex exec` bị chặn, dấu dùng được 2 giờ.
-- **LÔ 18 XONG 18:34** (`ec89586`; 182502 182816 183131; sạch 3/3, nhưng trễ p95 63–67 ms so 40–42 của lô 17d). So lô 17d → lô 18: dính 0 → 0; hết đường 2 → 0; thắng 0 → 0; máy chết 5 → 4; **nhốt do bom mình 22 → 15**; bào 9 → 7; quả cuối ≤ 0,35 s 30/56 → 16/47. Món: **Đinh trúng 8/9 → 3/9**; Phi tiêu 0/4 → 0/1 (gặp khiên 1; ném bom địch 4 → 0); Bóng điều khiển 2/9 → 2/9 (gặp khiên 5 → 0, hụt 2 → 7; đặt → kích lâu nhất 0,68 s). TẤN CÔNG KÉM ĐI, chưa rõ do bản mới hay do mạng / ngẫu nhiên.
-- **ĐANG CHẠY 18:4x: Codex soi vòng 2** (skill `codex-soi`, nguyên khung), phiên `01a2913b-…`, PID 17527, đề bài `tai_lieu/de_bai/codex_soi_buoc3_goi_b_v2.txt`, log `codex_log/soi_buoc3_goi_b_v2.log`, dấu `XONG_CODEX_SOI_3B_V2 ma`, báo cáo `tai_lieu/phan_tich/20261221_buoc3_goi_b_soi2.md`. Chưa chốt giữ gói 3B trước khi đọc báo cáo này.
-- **19:0x NGƯỜI DÙNG DẠY cách dùng Bóng điều khiển** (CHOT.md, cạnh dòng "BỎ 2 LUẬT"): đặt → lách nửa ô sang ô kề → nổ NGAY; bỏ quãng giữ; cụm chỉ tính bom mình kéo, không vì bom địch. Số thật 18 cú lô 17d + 18: lúc kích đã đứng lệch nửa ô gần hết, 11/18 cú kích trong ≤ 0,21 s; 4 cú > 0,32 s (2 cú do giữ). Việc giao Codex SỬA sau khi đọc soi vòng 2: bỏ `giu` của lap_don; cụm lọc `b[4]` (bom mình); siết điều kiện đặt theo P.
-- **THỨ TỰ LÀM (người dùng chọn ~19:10): xong gói 3B (sửa theo soi vòng 2 → 3 trận) RỒI QUAY LẠI BƯỚC 2 (nửa ô), làm đạt từng dòng, sau đó mới làm tiếp bước 3.** Người dùng: "bước 2 có vẻ đang chưa đạt mà lỡ qua mất rồi".
-  Số nền bước 2 (6 trận lô 17d + 18): nối 137 lần, thả lệch nửa ô 2 lần (lý do không: `chua_toi_qua_cuoi` 634, `hai_tha_mot` 57, `khong_kip_toi_goc` 19, `thieu_khoi` 17, `tia_cheo` 14); Phi tiêu đứng lệch ném 0; `kip_lech` + `dung_lech_san` đang tắt. Trước khi code: viết `cham/do_buoc2.py` đo đủ 5 dòng (luật đo từng bước).
-- **19:1x Codex soi vòng 2 XONG: B, giữ `ec89586`, sửa thêm** ([20261221_buoc3_goi_b_soi2.md](tai_lieu/phan_tich/20261221_buoc3_goi_b_soi2.md), có phán quyết). Đinh 8/9 → 3/9 KHÔNG do công thức (Brier cùng 18 cú y nhau; máy bật bất tử sát lúc nổ). **ĐANG CHẠY (`scratchpad/sua2.sh`): phiên sửa `01a294ae-…`** đề bài `tai_lieu/de_bai/codex_sua_buoc3_goi_b_2.txt` (bỏ giữ kíp, cụm chỉ tính bom mình), log `codex_log/sua_buoc3_goi_b_2.log` → phòng giả `kiem_nhanh/sua2_3b`. Rồi commit → lô 19 (3 trận) → QUAY LẠI BƯỚC 2.
-- Nợ để sau: sửa `cham/do_buoc3.py` theo #11–18 (lúc quay lại bước 3); giữ đích chạm; P Đinh quá cao; `du_lieu_cu` huỷ 30 vòng nối khi mạng trễ (xem ở bước 2).
-- **NGƯỜI DÙNG DẶN (~19:20): đánh xong 3 trận lô 19 thì TỔNG KẾT vào file để chuyển agent khác.** → viết lại NOI_TIEP.md cho gọn (bản dài xem git), KHÔNG tự bắt đầu bước 2 trước khi người dùng nói ai làm tiếp.
+## 1. Đang ở đâu
+- **Mục tiêu:** bot HLM36 tự chơi bằng dữ liệu bộ nhớ game (chỉ đọc), đích là đánh như pro. Kế hoạch 7 bước: [ke_hoach_pro_v2.md](tai_lieu/thiet_ke/ke_hoach_pro_v2.md).
+- **Bản não đang dùng: `e6ca429`** (nhánh `bot-auto`, chưa đẩy lên mạng). Gồm bước 3 gói A (phép tính trúng P) + gói B sửa 2 (Bóng điều khiển).
+- **Máy:** game HLM36 PID 4339 ở SẢNH, không phòng mở. Không lô, không Codex, không agent nào đang chạy.
+- **Người dùng dặn: tổng kết rồi chuyển agent.** Phiên cũ đã dừng, không làm tiếp bước 2.
 
-## 0e. CẬP NHẬT (cũ) 16:55 ngày 21/12 (MỚI NHẤT) · NGƯỜI DÙNG BẢO TẠM DỪNG ("sửa xong tạm dừng xíu để lát làm tiếp vì hết usage")
-**17:00 NGƯỜI DÙNG GỌI LÀM TIẾP, và đổi: mọi agent Claude từ giờ là OPUS effort high (thay Fable). Codex giữ nguyên vai soi / sửa.**
-**Khi được gọi làm tiếp, làm theo thứ tự:**
-1. **Bước soát bản đồ (đang hỏng, chặn mọi lô):** Codex sửa hạ tầng `01a292e2-…` đang / đã sửa (PID bash `58714`, đề bài `tai_lieu/de_bai/codex_sua_soat_map.txt`, log `do_dac/ban_ghi/codex_log/sua_soat_map.log`, dấu `XONG_CODEX_SUA_SOAT_MAP ma`, báo cáo `tai_lieu/phan_tich/20261221_sua_soat_map.md`). Nguyên nhân đã chẩn đoán bằng ảnh (`do_dac/ban_ghi/chan_doan_phong_20261221/`): phòng mới mặc định "Làng · ngẫu nhiên" → tool chọn đúng map (game hiện tên "Leo hạng 9") → điểm khớp tên 0,64 < ngưỡng 0,65 (`Dung800.TEN`, `do_dac/phong_do.py`) → bỏ phòng (8 lần 16:31–16:40; người dùng: "nó cứ vào phòng chọn 2 map rồi out"). Cửa sổ HLM36 xưa nay 800×600 (người dùng xác nhận), không phải nguyên nhân.
-   Sau khi Codex xong: `do_dac/nang.sh PY nao_pro/kiem_ha_tang.py` đạt hết → commit RIÊNG file hạ tầng → thử thật `PY nao_pro/phong_lo.py dung_roi --pid 4339` (phải ra mã 0) → rồi mới đánh lô.
-2. **Lô 17d (bản `cf33657`, 3 trận chỉ bản mới):** `python3 do_dac/chay_roi.py do_dac/ban_ghi/lo17d.log bash /private/tmp/claude-501/s/756992140192/scratchpad/lo17/lo17d.sh` (script mất thì: `PY -u nao_pro/danh_lo.py --cu cf33657 --moi cf33657 --so 3 --ten lo17d`). `cf33657` mới có 1 trận sạch (trận 2 của lô 17).
-3. **Gói 3B (agent `a1537ee689314babe` ĐÃ NỘP 16:32, chưa commit; file ở cây làm việc: `nao_pro/lap_don.py` mới, `mon_danh.py`, `kiem_pro.py`, khối `cum` trong `thong_so_pro.json`):** BẬT `kip_cum` (1a Bóng điều khiển làm kíp cho cụm) + `tieu_cum` (1b ném Phi tiêu vào cụm có bom địch); TẮT `chon_p` (1c: bật thì 2 ca bàn tay cũ sai), `keo_kich` (2: mới bản đầu), `boi` (3: chờ chọn định nghĩa hụt chắc). Agent tự kiểm: bàn tay 157/157, p99 +2,9 % nhiều nhất. Diff ngoài danh sách rỗng (đã kiểm). **Bộ lọc `kiem_nhanh/1645` đang / đã chạy** (PID `58851`, log `do_dac/ban_ghi/kiem_nhanh_1645.log`; bàn tay báo SAI lúc máy nặng thì chạy lại riêng). Sạch → commit → lô 3 trận chỉ bản 3B → Codex soi (skill `codex-soi`, phiên soi não `01a2913b-…`) → phán → phiên Codex sửa não `01a294ae-…` sửa (kèm vòng sửa 2 của gói 3A: `_du` đường né + nhãn hụt chắc) → báo người dùng số bước 3 → HỎI sang bước 4.
-   Việc cần người dùng quyết ở gói 3B (hỏi khi báo số): bật 1c không (phải cho phép đổi 2 ca bàn tay cũ); định nghĩa "hụt chắc" cho bồi (bản chặt ra 0 cơ hội / 17 trận, bản lỏng 4); mức 2 "kéo quả rồi kích" còn dở (cần sửa `nao_pro.py` để lái đường) → giao tiếp agent hay để gói sau.
-4. **Vòng hạ tầng kế** (phán quyết ở `20261221_canh_nguoi_soi.md`): người dùng thật sự thao tác cùng lúc với tool (giữ hướng lúc bot đứng yên, mở bảng lạ, tự bấm bắt đầu) + thêm chế độ lô "chỉ bản mới" cho `danh_lo.py` / `bang_diem.py`.
-5. Codex còn nợ: bộ mẫu đòn món việc B + D.
-**CODEX SỬA SOÁT BẢN ĐỒ XONG 16:50 (mã 0, không hết lượt), CHƯA AI KIỂM, CHƯA COMMIT:** file ở cây làm việc: `do_dac/phong_do.py`, `nao_pro/dieu_phong.py`, `nao_pro/kiem_ha_tang.py`, `tai_lieu/ban_giao/hlm36.md`, mới `nao_pro/mau/ten_map_leo9_phong_800.png` + `nao_pro/mau/kiem_map/`; báo cáo `tai_lieu/phan_tich/20261221_sua_soat_map.md` (đọc trước). Việc ĐẦU TIÊN khi làm tiếp = bước 1 ở trên: đọc báo cáo → `kiem_ha_tang.py` → commit riêng các file này (KHÔNG add file gói 3B) → `phong_lo.py dung_roi` thử thật.
-**KẾT QUẢ LỌC GÓI 3B (`kiem_nhanh/1645`, xong 16:49): mã 1, CHƯA SẠCH.** Bàn tay 155 đạt, 2 SAI (lúc đó Codex đang chạy cùng: phải chạy lại RIÊNG `do_dac/nang.sh PY nao_pro/kiem_pro.py --ban-tay`, agent báo chạy riêng 157/157); **diễn tập 40/40: dính 0, HẾT ĐƯỜNG 1** (bản gốc `cf33657` là 0 → phải xem lượt nào, do `kip_cum` / `tieu_cum` hay ngẫu nhiên: xem `do_dac/ban_ghi/kiem_nhanh/1645/`), văng 0; bàn cảnh 187/187 dính 0, hết đường 0. → CHƯA commit gói 3B, CHƯA đánh lô 3B; theo skill thì giao phiên Codex soi não xem ca hết đường rồi phiên Codex sửa.
-**Trạng thái máy lúc dừng:** game HLM36 PID 4339 ở SẢNH, không phòng mở, không cờ nhường. Không lô nào chạy. Không agent Claude nào chạy.
+## 2. VIỆC KẾ TIẾP, theo thứ tự người dùng chọn (~19:10)
+1. **Codex soi lô 19 + bản sửa 2** (chưa làm). Gọi skill `codex-soi`, nối phiên soi não (mục 7), vòng 3 = vòng cuối của gói 3B. Hỏi chính: 3 lần hết đường trong trận thật (mục 3), và chốt giữ `e6ca429`.
+2. **QUAY LẠI BƯỚC 2 (nửa ô), làm đạt từng dòng.** Người dùng: "bước 2 có vẻ đang chưa đạt mà lỡ qua mất rồi". Bước 2 khép sớm lúc 11:45.
+   - TRƯỚC khi code: viết `cham/do_buoc2.py` đo đủ 5 dòng, lấy số nền từ 9 trận ở mục 3, viết đề bài theo [mau_de_bai.md](tai_lieu/thiet_ke/mau_de_bai.md), cho người dùng duyệt tư duy rồi mới giao code.
+   - Số nền thô đã có (mục 4).
+3. **Làm tiếp bước 3**, bắt đầu từ "kéo 2–3 quả rồi mới Đinh / tiêu / kích" (`cum.keo_kich`, mới là bản nháp, đang tắt). Đây cũng là đường duy nhất để Phi tiêu dùng đều lại. Trước đó sửa `cham/do_buoc3.py` (mục 5).
+4. Đủ cả 8 dòng của bước 3 mới xin người dùng sang bước 4.
 
-## 0d. (cũ) CẬP NHẬT 16:27 ngày 21/12
-- **NGƯỜI DÙNG ĐỔI LUẬT LÔ (16:20, đã ghi CHOT.md mục 3):** "từ lần sau cứ đánh 3 trận mới là đủ rồi, rồi so với 3 trận bản trước" → **1 lô = 3 trận CHỈ bản mới**, so với số đã có của bản ngay trước; KHÔNG đánh lại bản cũ. Cách chạy tạm (chưa sửa tool): `danh_lo.py --cu <mới> --moi <mới> --so 3 --ten loN` (cả hai bên cùng commit); chấm tay: `PY cham/bang_diem.py --cu <tên các trận bản trước> --moi <tên 3 trận mới>`. Việc treo: thêm chế độ "chỉ bản mới" cho `danh_lo.py` + quy tắc kết luận không theo cặp cho `bang_diem.py` (đụng thước chấm → hỏi người dùng cách kết luận).
-- **NGƯỜI DÙNG BÁO LỖI (16:22): "cứ mỗi lần tôi click vào game bom là nó tự dừng lại"** → ba lần lô đứt hôm nay (13:58, 16:10, 16:20) đều do `dieu_phong.CanhNguoi` thấy cửa sổ game ở trên cùng. **ĐANG CHẠY: phiên Codex sửa hạ tầng `01a292e2-…`** (từ 16:25, PID bash `55638`, đề bài `tai_lieu/de_bai/codex_sua_canh_nguoi.txt`, log `do_dac/ban_ghi/codex_log/sua_canh_nguoi.log`, dấu `XONG_CODEX_SUA_CANH_NGUOI ma`, báo cáo `tai_lieu/phan_tich/20261221_sua_canh_nguoi.md`): cửa sổ ở trước chỉ ghi log, không khoá; còn `_phim_la` (phím lạ kéo dài) mới dừng.
-  Xong → `PY nao_pro/kiem_ha_tang.py` đạt hết → commit RIÊNG các file hạ tầng (KHÔNG add file não đang sửa dở của agent 3B) → commit đó = não `cf33657` + hạ tầng mới → `an_toan.py --tra-quyen 4339` → `phong_lo.py roi --ma-phong R449` → nhắn agent nhường khoá → lô 17c: 3 trận `--cu <commit> --moi <commit> --so 3 --ten lo17c`. KHÔNG chạy tool phòng / lô khi Codex còn đang sửa `dieu_phong.py`.
-- **Lô 17b dừng mã 7 lúc 16:20:16** (phòng R449; trận 161828 bản mới đứt giữa chừng, 0 trận sạch). Game HLM36 ở phòng chờ R449, cờ nhường CÒN. Lô 17: 3 trận sạch (2 nền, 1 bản sửa).
-- Số đã có để so: `ee8f5d7` 10 trận sạch (lô 14 mới ×3, lô 15 cũ ×3, lô 16 cũ ×2, lô 17 cũ ×2); `0abbb53` 6 trận (lô 15, 16); `cf33657` 1 trận (lô 17).
+## 3. Số ba lô gần nhất (mỗi lô 3 trận sạch, 4 máy Cực khó, Thuyền Chiến 15)
+| | Lô 17d (chưa có gói B) | Lô 18 (gói B, có giữ quả) | **Lô 19 (`e6ca429`)** |
+|---|---|---|---|
+| Trận | 170501 170815 171132 | 182502 182816 183131 | 191851 192205 192520 |
+| Trễ mạng p95 (ms) | 40–42 | 63–67 | 41–47 |
+| Dính bom | 0 | 0 | 0 |
+| Hết đường (bot tự khai) | 2 | 0 | **3** |
+| Thắng | 0/3 | 0/3 | 0/3 |
+| Máy chết | 5 | 4 | 4 |
+| Nhốt do bom mình | 22 | 15 | 19 |
+| Bào khiên do bom mình | 9 | 7 | 6 |
+| Gốc nối được | 49/231 | 50/236 | **75/244** |
+| Quả cuối nối sát ≤ 0,35 s | 30/56 | 16/47 | 30/58 |
+| Đinh: trúng / gặp khiên / hụt | 8 / 0 / 1 | 3 / 0 / 6 | 7 / 0 / 2 |
+| Phi tiêu: trúng / gặp khiên / hụt | 0 / 1 / 3 | 0 / 1 / 0 | 1 / 0 / 0 |
+| Bóng điều khiển: trúng / gặp khiên / hụt | 2 / 5 / 2 | 2 / 0 / 7 | **3 / 6 / 0** |
+| Bóng điều khiển, đặt → kích: giữa / lâu nhất (s) | 0,17 / 0,44 | 0,20 / 0,68 | 0,16 / **0,18** |
+| Phi tiêu ném vào bom địch (cấm) | 4 | 0 | 0 |
 
-## 0c. (cũ) CẬP NHẬT 16:12 ngày 21/12
-- **Người dùng ~15:50: "cứ làm đi, không tắt League được"** → (a) bảng điểm MỚI đã commit `0ab84b5` (từ nay chấm bằng nó); (b) lô 17 được đánh dù League of Legends đang mở: `danh_lo.py … --bo-kiem-may` (script `scratchpad/lo17/lo17.sh`).
-- **LÔ 17 DỪNG MÃ 7 lúc 16:10:17** (phòng R707): đánh được 3 trận sạch (cũ, mới, cũ; mạng sạch, trễ p95 40–43 ms dù League mở), trận 4 (bản mới) đứt giữa chừng vì **cửa sổ game HLM36 lại nhảy lên trước → tool TỰ KHOÁ** (lần 2 trong ngày; lần 1 lúc 13:58). Nghi do League chuyển cửa sổ làm macOS đưa game lên trước, không phải người dùng cầm game; nhưng luật vẫn là KHÔNG đụng game tới khi người dùng nói trả quyền. **ĐÃ HỎI người dùng 16:12.** Game HLM36 đang ở trận / phòng chờ R707, cờ nhường CÒN.
-  Khi được trả quyền: `PY nao_pro/an_toan.py --tra-quyen 4339` → `PY nao_pro/phong_lo.py roi --ma-phong R707 --pid 4339` → đánh bù lô 17b (`--cu ee8f5d7 --moi cf33657 --ten lo17b --dao --bo-kiem-may` nếu League còn mở) → chấm 2 lô gộp. Bảng điểm từ chối `lo_lo17.json` (mã 7): chấm tay bằng `--cu <2 trận cũ> --moi <1 trận mới>`.
-- Lô chỉ vào được sau khi nhắn agent 3B ngưng mở lệnh `nang.sh` mới (các lệnh nặng của agent chạy nối nhau giữ khoá chia sẻ liên tục): lần sau, TRƯỚC khi đánh lô phải nhắn agent nhường khoá.
-- Agent gói 3B `a1537ee689314babe` vẫn đang làm (từ 15:13).
+- **Đọc số:** bỏ giữ quả + chỉ tính bom mình cho kết quả tốt hơn lô 18 ở nối bom và cả ba món. Nhưng mạng lô 18 trễ hơn, và mỗi lô chỉ 9 cú mỗi món, nên CHƯA chứng minh được phần nào do code.
+- **Chưa giải được:** cả 9 trận hết 180 s không thắng. Nhốt nhiều nhưng ít giết: lô 17d có 19 lần nhốt không thành gục, 15 lần do bom nổ lúc mình ở xa, máy tự thoát trước khi mình tới.
+- **Phải soi:** 3 lần hết đường lô 19 ở 191851 giây 124,88; 192205 giây 153,37 (bật khiên cứu); 192520 giây 49,15. Không lần nào dính.
+- Bóng điều khiển còn 6/9 cú nổ đúng chỗ nhưng máy đang có khiên; 7/9 cú lúc kích P chưa đạt ngưỡng.
 
-## 0b. (cũ) CẬP NHẬT 15:15 ngày 21/12
-- **Nền đang dùng: `cf33657` = bước 3 gói A đã qua Codex sửa 1** (báo cáo [20261221_buoc3_goi_a_sua1.md](tai_lieu/phan_tich/20261221_buoc3_goi_a_sua1.md); Codex hết lượt lần 8 lúc 14:45 giữa chừng, người dùng báo có lại ~14:51, đã làm nốt). Bàn tay chạy RIÊNG 144/144; lọc `1504`: diễn tập 40/40 + bàn cảnh 187/187 dính 0, hết đường 0, văng 0. Lượt lọc đó bàn tay báo 7 SAI giả vì máy quá tải (người dùng mở League of Legends + Codex + 8 luồng, tải 25): **bàn tay có ca nhạy giờ thật, máy nặng thì chạy lại riêng**.
-- **ĐANG CHẠY 3 thứ:**
-  1. **Agent Fable gói 3B** `a1537ee689314babe` (từ 15:13; đề bài [de_bai_buoc3_goi_b.md](tai_lieu/thiet_ke/de_bai_buoc3_goi_b.md), gốc `cf33657`, thư mục tạm `scratchpad/buoc3_goi_b/`). Xong → kiểm diff ngoài danh sách → lọc → commit → lô → Codex soi → Codex khác sửa → báo người dùng số bước 3 → HỎI sang bước 4.
-  2. **Phiên Codex soi `01a2913b-…` kiểm lại bản sửa** (từ 15:05, PID bash `21277`, đề bài `tai_lieu/de_bai/codex_soi_buoc3_goi_a_sua1.txt`, log `do_dac/ban_ghi/codex_log/soi_buoc3_goi_a_sua1.log`, dấu `XONG_CODEX_SOI_SUA1 ma`, báo cáo `tai_lieu/phan_tich/20261221_buoc3_goi_a_soi_sua1.md`).
-  3. **Lệnh chờ lô 17** (chạy rời PID `32841`, log `do_dac/ban_ghi/lo17.log`, script `scratchpad/lo17/cho_lo17.sh` → `lo17.sh`): mỗi 60 s hỏi `truoc_tran.py`; khi người dùng đóng League of Legends thì TỰ đánh lô 17 `--cu ee8f5d7 --moi cf33657 --ten lo17` (khoá bận thì thử lại). Dấu kết thúc `XONG_LO17 ma`. Xong → `PY cham/bang_diem.py --lo do_dac/ban_ghi/lo_lo17.json` → nối phiên Codex soi để soi lô 17.
-- **15:17 Codex soi kiểm lại bản sửa XONG** ([20261221_buoc3_goi_a_soi_sua1.md](tai_lieu/phan_tich/20261221_buoc3_goi_a_soi_sua1.md), commit `150a5c9`): **B · GIỮ `cf33657`, sửa thêm TRƯỚC khi tin dùng cho 3B**: (1) `mon_danh.py` 234–266 tách "hụt chắc / gặp khiên / không rõ" (chỉ bồi khi hụt chắc); (2) `tinh_trung.py` `_du` 251–274 sai 2 / 10 ca trên đường né (cả hai chiều); (3) giữ `chi_ghi = ["remote"]`, đo riêng P đặt kíp cho cụm dày. Việc (1) + (2) giao phiên Codex sửa não `01a294ae-…` SAU KHI agent 3B nộp (đang chung file). Đã nhắn agent 3B 4 điều này (SendMessage 15:20).
-  Số quan trọng: trên 75 cú KHÔNG bị P chọn (11 trận lô 14–16), Brier phép cũ / `0abbb53` / `cf33657` = 0,369 / 0,260 / 0,262 (Bóng điều khiển lúc kích 0,464 / 0,203 / 0,210; lúc đặt 0,427 / 0,362 / 0,436; Đinh 0,255 / 0,248 / 0,246; Phi tiêu 0,411 / 0,387 / 0,387) → P hơn phép cũ trong trận thật, trừ P lúc đặt Bóng điều khiển.
-- **ĐANG CHẠY thứ 4 (từ 15:19): phiên Codex MỚI sửa BẢNG ĐIỂM `01a297af-222e-7e51-aa54-3d9f6a847c1a`**, PID bash `33853`, đề bài `tai_lieu/de_bai/codex_sua_bang_diem_3.txt`, log `do_dac/ban_ghi/codex_log/sua_bang_diem_3.log`, dấu `XONG_CODEX_SUA_BANG_DIEM3 ma`, báo cáo `tai_lieu/phan_tich/20261221_sua_bang_diem_3.md`. Lý do: bảng điểm tính dư "món ích" khi khiên máy bật TRƯỚC nổ (lô 14–16: 78 → 51 cú ích nếu bỏ). Xong → kiểm `cham/kiem_bang_diem.py` → commit → phiên soi kiểm lại ngắn → chấm lô 17 bằng bảng mới. **Chưa chấm lô 17 khi bảng điểm còn đang sửa.**
-- **15:34 Codex sửa bảng điểm XONG** ([20261221_sua_bang_diem_3.md](tai_lieu/phan_tich/20261221_sua_bang_diem_3.md)): bộ thử 180/180; 12 cú chuyển từ "ích" sang "gặp khiên"; lô 14 / 15 / 16 ích 27 → 21 / 28 → 15 / 23 → 15; Bóng điều khiển ích thật chỉ 1–6 / 18 mỗi lô, gặp khiên 5–11 / 18; KHÔNG lô nào đổi kết luận; các dòng khác y nguyên. **Bản sửa nằm ở cây làm việc (`cham/bang_diem.py`, `cham/kiem_bang_diem.py`, `cham/README.md`), CHƯA COMMIT: chờ người dùng chọn** (xem dòng dưới).
-- **SKILL MỚI `codex-soi`** (người dùng duyệt 21/12 ~15:17, dựng bởi phiên khác: `~/BomberTool/.claude/skills/codex-soi/SKILL.md` + `khung_soi.txt`, `khung_sua.txt`; thiết kế [skill_codex_soi.md](tai_lieu/thiet_ke/skill_codex_soi.md)). TỪ NAY mọi vòng soi làm theo nó: đề bài soi / sửa chép từ khung; sau khi soi **Claude chính PHÁN từng phát hiện** (ĐÚNG / SAI — lý do) ghi mục cuối "Phán quyết Claude chính" trong file báo cáo soi; lỗi kỹ thuật thì tự giao sửa; **đụng lối chơi / thước chấm `cham/` / điều đã chốt thì KHÔNG giao sửa mà hỏi người dùng**; trần 3 vòng sửa → soi; đề bài soi có mục "GẠT RA NGOÀI". Đã ghi bù phán quyết vào `20261221_pro_lo15_16.md` và `20261221_buoc3_goi_a_soi_sua1.md` (đã tự dựng lại 2 ca `_du`: Codex đúng).
-- **ĐANG HỎI người dùng (15:45):** dùng bảng điểm mới hay giữ bảng cũ (vì đã lỡ giao sửa thước chấm trước khi biết skill). Chưa trả lời thì KHÔNG commit `cham/`; lô 17 chấm bằng cả hai nếu cần.
-- **Vòng sửa 2 của gói 3A (chờ agent 3B nộp rồi mới giao phiên Codex sửa não `01a294ae-…`):** (1) `tinh_trung._du` kiểm tổng chồng theo giờ trên từng đoạn đường né (2 ca sai đã dựng lại: script `scratchpad/phan_3a/thu_du_3a.py`); (2) nhãn `pro_mon_kq`: tách hụt chắc / gặp khiên / không rõ, kiểm tranh nguồn, thiếu tâm không được ghi `thoat`.
-- Sau các việc trên, Codex còn nợ: bộ mẫu đòn món việc B + D (thêm câu: vì sao khiên máy hay bật 200–300 ms trước tâm nổ).
-
-## 0a. (cũ) CẬP NHẬT 14:20 ngày 21/12
-- **Game HLM36 ĐÃ ĐƯỢC TRẢ QUYỀN** (người dùng 14:11 "bạn làm đi"): gỡ cờ, tool rời phòng R1011 về sảnh 14:15, `truoc_tran.py` = NÊN ĐÁNH.
-- **Codex soi lô 15 + 16 XONG 14:15** ([20261221_pro_lo15_16.md](tai_lieu/phan_tich/20261221_pro_lo15_16.md), commit `b49c4ff`): **A · GIỮ `0abbb53`**. Lô 16 đảo chiều lô 15 (máy chết 2 → 10; gộp nhốt do bom mình / phút 2,33 → 2,68; Phi tiêu ích 4/8 → 6/7; dính 0). Nhưng P mới trong trận thật chưa hơn phép cũ (Brier 40 cú rõ 0,234 → 0,274) + 2 lỗi tính + nhãn `pro_mon_kq` sai + giờ đặt → nổ của Bóng điều khiển ước trễ gấp đôi.
-- **ĐANG CHẠY (từ 14:17): phiên Codex SỬA não `01a294ae-…`**, PID bash `82181`, đề bài `tai_lieu/de_bai/codex_sua_buoc3_goi_a.txt` (7 việc), log `do_dac/ban_ghi/codex_log/sua_buoc3_goi_a.log`, dấu kết thúc `XONG_CODEX_SUA_3A ma`, báo cáo `tai_lieu/phan_tich/20261221_buoc3_goi_a_sua1.md`. Được sửa: `tinh_trung.py`, `mon_danh.py`, `kiem_pro.py` (thêm ca), khối `trung`.
-- **Sau khi Codex sửa xong:** kiểm diff ngoài danh sách rỗng → `cham/kiem_nhanh.sh … 8` → commit → lô 17 `--cu ee8f5d7 --moi <bản sửa>` (+ lô đảo nếu cần) → cùng lúc giao **agent Fable gói 3B** trên bản sửa (đề bài nháp đã có: [de_bai_buoc3_goi_b.md](tai_lieu/thiet_ke/de_bai_buoc3_goi_b.md), commit `0d9889e`; trước khi giao: sửa mục HIỆN TRẠNG theo kết quả sửa) → phiên Codex soi `01a2913b-…` kiểm lại bản sửa + lô 17.
-- Lưu ý mới: Codex soi từng giữ một phiên python tương tác trong `nang.sh` suốt buổi → khoá chung bị giữ, tool không rời được phòng (đã dặn trong đề bài sửa: lệnh nặng chạy xong là thoát).
-
-## 0. (cũ, 14:00 ngày 21/12)
-- **Đang ở BƯỚC 3 (ba món kích nổ), gói 3A đã code xong, đang chờ chấm.** Bước 0, 1, 2 đã khép.
-- **GAME HLM36 ĐANG BỊ TOOL TỰ KHOÁ (cờ nhường quyền):** 13:58:02 giữa trận 6/6 của lô 16, tool thấy cửa sổ game được đưa lên trước ("người dùng đã cầm game") → không gửi phím / chuột nữa, KHÔNG dọn phòng. HLM36 (PID 4339, nick `xHyo`) đang ở PHÒNG CHỜ của phòng khoá **R1011** cùng 4 máy. **KHÔNG đụng game cho tới khi người dùng nói "trả quyền"**; khi đó: `PY nao_pro/an_toan.py --tra-quyen 4339` → `PY nao_pro/phong_lo.py dung_roi` hoặc đường dọn của tool để về sảnh → `PY nao_pro/truoc_tran.py` phải ra NÊN ĐÁNH. Chưa trả quyền thì `truoc_tran.py` báo KHÔNG NÊN ĐÁNH (đúng).
-- **Codex:** hết credits lần 7 lúc 12:32; **người dùng báo 13:59 "có codex rồi"**. **ĐANG CHẠY đúng 1 việc (từ 14:01): Codex SOI lô 15 + 16 + diff gói 3A** (mục 1 việc 1; chạy rời, PID bash `80815`, kết thúc có dòng `XONG_CODEX_SOI_LO1516 ma` trong log; lúc 14:02 đã chạy thật, 0 lỗi credits). Sau compact: `kill -0 80815` còn sống thì đặt lệnh chờ nền theo PID; đã xong thì đọc báo cáo `tai_lieu/phan_tich/20261221_pro_lo15_16.md`; log có "out of credits" thì báo người dùng. Không agent Claude nào đang chạy. Không lô nào đang chạy.
-- Cây làm việc sạch phần của mình (`TIEN_DO.md` và `san_boss/` là của phiên cày vàng, không commit hộ).
-
-## 1. VIỆC TIẾP THEO, theo thứ tự (làm luôn, không hỏi, trừ chỗ ghi HỎI)
-1. **Codex SOI lô 15 + 16 + diff gói 3A** (phiên soi não `01a2913b-6e8d-72e0-869d-0ef6acf7de26`, resume; đề bài `tai_lieu/de_bai/codex_soi_lo15_16.txt`, log `do_dac/ban_ghi/codex_log/soi_lo15_16.log`, báo cáo `tai_lieu/phan_tich/20261221_pro_lo15_16.md`). Câu hỏi chính: (a) bản 3A hạ ít máy hơn hẳn ở lô 15 (8 → 3; chạm chết 8/18 → 3/12) dù nhốt ngang nhau: vì sao; (b) P mới đúng tới đâu trong trận thật (`pro_xet_mon`, `pro_mon_kq`); (c) họ gói C hạ máy đầu muộn hơn gói B ~55 s ở cả 3 lô 12 / 13 / 14: vì sao; (d) chọn: giữ `0abbb53` / giữ nhưng tắt công tắc / về `ee8f5d7`.
-2. Sau soi: lỗi thì giao phiên Codex SỬA não `01a294ae-6598-7ce2-822b-4b264f3eb3d2` → `cham/kiem_nhanh.sh <thư mục mới> 8` → commit → lô (cần người dùng TRẢ QUYỀN game trước) → báo người dùng số trước / sau của gói 3A.
-3. Codex làm nốt bộ mẫu đòn món (việc B: phân bố phản xạ của máy + bảng "quãng phải đi × trễ → tỉ lệ thoát"; việc D: hướng ở ngã rẽ): resume phiên `01a2913b-…` với đề bài `tai_lieu/de_bai/codex_bo_mau_don_mon.txt` + lời "làm nốt B, D, ghi nối báo cáo". Chỉ chạy khi không có phiên Codex khác.
-4. **Gói 3B** (agent Fable 5.2 high; viết đề bài theo `tai_lieu/thiet_ke/mau_de_bai.md`, thiết kế `tai_lieu/thiet_ke/pro_tan_cong.md` mục C4, C5, C6, B4): kéo 2–3 quả rồi kích; Bóng điều khiển làm KÍP cho cụm dày (đây là chỗ gỡ Bóng điều khiển: P lúc KÍCH đoán tốt 23/24, P lúc ĐẶT đoán kém); hụt thì bồi món khác trong 0,76 s; chọn món theo P; bom địch làm gốc cho Phi tiêu. → lọc → lô → soi → báo.
-5. Báo người dùng số trước / sau của bước 3 → **HỎI phép sang bước 4** (dồn địch hết đường + nối tự do; sau bước 4 dựng nick xyztt cho 2 bot đấu).
-6. Việc nhỏ treo (giao Codex khi rảnh): bảng điểm tách "có nổ" khỏi "xác nhận do tiêu" + không tính "giảm túi do đổi món nhặt" là dùng (`20261221_pro_lo10.md` mục 4); bước 1 kênh đọc riêng `nao_pro/doc_o_them.py`; "đứng lệch sẵn khi rình" (A2 của nửa ô) và ném Phi tiêu lối đứng lệch (0 lần dùng được) xem lại khi bước 3–4 đổi cách đánh.
-
-## 2. Kế hoạch 7 bước tới đâu
-| Bước | Trạng thái |
+## 4. Từng dòng của bước 2 và bước 3
+**Bước 2 (số thô, 9 trận trên; chưa có script đo):**
+| Dòng | Thực tế |
 |---|---|
-| 0. Sửa lỗi nền | XONG 21/12 02:31, nền `07af325`. |
-| 1. Tool phân tích địch | Dùng được để GHI + PHÂN TÍCH (`0487c3f`); chưa nối vào quyết định đánh (não không chạy `mon/so_dich.SoDich`). |
-| 2. Nửa ô | **KHÉP 11:45 ngày 21/12** (người dùng chọn "Sang bước 3"). Gói A (đo trực tiếp) dừng sau 13 trận / 11 lượt, thay bằng rút số từ 86 bản ghi (`do_dac/SO_DO.md` mục L). Gói B `e4ed044`: thước `nao_pro/nua_o.py`, gỡ kẹt sát ranh, thả lệch quả nối. Gói C `4759c22` → vá `ee8f5d7`: Phi tiêu giữ hướng ≥ 50 ms, Bóng điều khiển kích sau ≥ 120 ms, ném lệch (chưa dùng được lần nào), kích lệch TẮT. Được: 30 trận lô 11–14 dính 0; thả lệch 6/6 đúng ô + nổ cùng + không dính (tuổi quả ~232 ms so với 333 ms); Phi tiêu 7/7 trúng; ĐK bấm lại 0/18. Chưa được: nửa ô dùng còn ít (< 1 lần thả lệch / trận); chưa thấy đánh mạnh hơn. |
-| 3. Ba món kích nổ | **ĐANG LÀM** (từ 11:45). Gói 3A `0abbb53` code xong + lọc sạch, lô 15 xong, lô 16 được 5/6 trận, chờ Codex soi. Gói 3B: chưa. |
-| 4–7 | chưa. Sau bước 4 mới dựng nick xyztt cho 2 bot đấu. |
+| Đứng lệch nửa ô sẵn làm tư thế thường xuyên | CHƯA làm (`mon.dung_lech_san` tắt) |
+| Giẫm Đinh kiểu nửa ô, không dính | Đạt: 27 cú Đinh, dính 0 |
+| Đứng nửa ô bắn Phi tiêu | 0 lần |
+| Đứng nửa ô kích Bóng điều khiển | Đa số có đứng lệch lúc kích, dính 0; `mon.kip_lech` tắt |
+| Dùng nửa ô để nối sát hơn | Chỉ 4 lần thả lệch / 212 quả thả trong vòng nối. Lý do không thả lệch nhiều nhất: `chua_toi_qua_cuoi`, rồi `hai_tha_mot`, `tia_cheo`, `khong_kip_toi_goc`, `thieu_khoi` |
 
-## 3. Điều người dùng chốt hôm 21/12 (đã ghi CLAUDE.md / CHOT.md)
-- 01:25 "cứ chủ động fix thôi không cần dừng lại hỏi mấy câu nhỏ": sửa lỗi, chọn ngưỡng, sửa thêm vòng hay đánh luôn, thứ tự giao việc → Claude tự quyết theo hướng an toàn rồi báo. VẪN hỏi: rank / người thật, tiêu Xu, đổi cách chơi lớn, sang bước mới.
-- 06:18 hỏi "sao lại có máy Rất dễ": chỉ ở trận ĐO; máy yếu tự nhốt mình rồi chết (8/9 trận hết ở giây 30–70); đã bỏ. Lô luôn đánh **4 máy Cực khó**.
-- 06:45 (nguyên văn) **"đứng 1 phần ở hàng, cột đó, vẫn đặt bom được ở hàng, cột đó, nhưng không dính dame"** = định nghĩa nửa ô (CHOT.md mục 4). Và lời cũ 20/12 "không chờ đo hết mới làm": Claude đã sa vào đo trực tiếp gần 4 tiếng, sai với lời này.
-- 08:48–08:52 "máy không bật gì nhiều nên cứ cho chạy nhanh" + "các agent thì vẫn làm từ từ, không nhiều agent song song quá, hết usage" → phần MÁY tăng tốc (`kiem_nhanh.sh … 8` luồng; lọc sạch là đánh lô luôn, Codex soi sau / lúc lô chạy; Codex được chạy phép thử song song); AGENT: mỗi lúc tối đa 1 agent Claude + 1 phiên Codex.
-- 11:45 (hộp chọn) **"Sang bước 3"**.
-- Giữ nguyên: Claude Fable 5.2 high = tư duy + code; một phiên Codex SOI; phần SỬA sau soi do phiên Codex KHÁC làm; Codex hết credits → báo người dùng rồi ĐỢI, không làm thay; 1 lô = 6 trận xen kẽ; phòng giả chỉ là bộ lọc; chỉ tập trên HLM36; trận tập phòng khoá thì Claude chủ động dựng và đánh; tool không chiếm chuột / bàn phím; bộ nhớ game chỉ đọc.
+**Bước 3 (còn 8 dòng, người dùng bỏ 2):**
+| Dòng | Trạng thái |
+|---|---|
+| 1. Chỉ bấm khi tính ra trúng | MỘT PHẦN: Đinh 9/9, Phi tiêu có; Bóng điều khiển vẫn đặt theo cách cũ (`trung.chi_ghi = ["remote"]`) vì P lúc ĐẶT đoán kém, P lúc KÍCH đoán tốt |
+| 2. Địch chạy tiếp hướng cũ 0,15 s | Có (người 0,15, máy 0,20). Đo thô 0,12–0,14 s |
+| 3. Dự đoán hướng địch | MỘT PHẦN, còn đoán sai lúc máy rẽ |
+| 4. Bắn xa hay gần không quan trọng | Có, chỉ xét trúng hay không |
+| 5. Địch đứng yên núp thì chủ động kích | CHƯA chủ động đi tìm |
+| 6. Kéo 2–3 quả rồi mới Đinh / tiêu / kích | **CHƯA** (`keo_kich` tắt; các cú nổ kèm nhiều quả là bom nằm sẵn) |
+| 7. Bóng điều khiển nổ nhanh, không để dành | ĐẠT ở lô 19 (lâu nhất 0,18 s) |
+| 8. Đan xen bom với món | MỘT PHẦN: xoay vòng 3 món, cách nhau 5–7 s |
 
-## 4. Trạng thái code (nhánh bot-auto, không đẩy lên mạng)
-- Não: `07af325` (nền bước 0) = `9d87ee7` → **`e4ed044` (bước 2 gói B)** → `4759c22` (gói C) → **`ee8f5d7` (NỀN BƯỚC 3: gói C vá + `mon.kip_lech` false)** → **`0abbb53` (bước 3 gói A, chờ chấm)**.
-- Gói 3A: `nao_pro/tinh_trung.py` (mới; `TinhTrung.tinh` = phép tính trúng C1, `_nhanh` = dự đoán hướng C2), `nao_pro/mon_danh.py` (`KhiNao.P`, `_xet*`, `_ghi_xet`, `_kq_*`), khối `trung` trong `nao_pro/thong_so_pro.json`: `bat` true; Phi tiêu bấm theo P; Đinh qua cả P lẫn công thức cũ (`boc: ["pin"]`); **Bóng điều khiển chỉ ghi P** (`chi_ghi: ["remote"]`); ngưỡng giết 0,6 / bào 0,7; `phan_xa.may` 0,20 s, `nguoi` 0,15 s. Sự kiện: `pro_xet_mon` (mỗi lần xét; lý do từng địch ở `P_vi`), `pro_mon_kq` (kết quả thật từng địch), `pro_xet_loi`.
-- Sự kiện bước 2: `pro_tha_lech_vao / _bo / pro_tha_lech / _gui / _kq / pro_tha_lech_khong`, `pro_go_ranh`, `pro_o_ngo`, `pro_nem_kq`, `pro_kip_kq`, `pro_nem_khong` (có `vi`), `pro_nem_lech_*`, `pro_kip_lech_*`, `pro_dung_lech`.
-- Bộ mẫu đòn món (thước chấm P): `do_dac/ban_ghi/bo_mau_don_mon.json` (289 đòn, 618 cặp đòn × máy, 40 trận lô 5–13) + `tai_lieu/phan_tich/20261221_bo_mau_don_mon.md`. Phép tính cũ Brier 0,226 (Đinh 0,092, Phi tiêu 0,241, ĐK 0,351) → mới 0,170 (tập kiểm lô 5–11: 0,208 → 0,177); hụt ở nhóm P ≥ 0,9: 27 → 8.
-- Hạ tầng đánh lô `ec6f81e` + `vong_pro.choi_that` vá ở gói A bước 2 (canh người tới hết dọn, mã 11 khi phòng có thể còn mở, mã 7 = cổng khoá cần người). Công cụ đo `do_dac/do_dinh_luot.py` tới `2119f46` (không dùng nữa). Mẫu cấp máy: `nao_pro/mau/level_thuong.png`, `level_de.png`, `level_rat_de.png`.
-- Commit tài liệu mới nhất trước file này: `4d38cbe`.
+## 5. Số nào CHƯA tin được
+- `cham/do_buoc3.py` (viết 21/12) còn sai, Codex chỉ ra ở [20261221_buoc3_goi_b_soi2.md](tai_lieu/phan_tich/20261221_buoc3_goi_b_soi2.md) mục 11–18: ghép sai mốc giờ đặt / Space, chỉ lấy máy nhắm đầu tiên, dòng 6 không tách bot kéo với bom nằm sẵn, chia nguồn máy dính sai. Các dòng 2–8 của script chỉ để tham khảo. Sửa trước khi làm tiếp bước 3.
+- `cham/bang_diem.py` (bảng chung, từng món) tin được, có bộ thử riêng.
+- **Phòng giả (`cham/kiem_nhanh.sh`) chỉ bắt lỗi tự hại mình** (dính, bí đường, văng): máy trong đó không né, không phản ứng. Không cho biết đánh trúng hay không. Bản hiện tại: dính 0, văng 0, 1 cảnh hết đường (060434 giây 65,593) đã chứng minh có sẵn ở bản cũ.
 
-## 5. Số các lô hôm 21/12 (4 máy Cực khó, mỗi bên 3 trận; cũ → mới)
-| Lô | Cặp bản | Bảng điểm | Dính | Nhốt do bom mình / phút | Máy chết | Ghi chú |
-|---|---|---|---|---|---|---|
-| 10 | `fbbc6f8` → `07af325` | GIỮ | 0 → 0 | 2,84 → 3,98 | 11 → 11 | chốt nền bước 0 |
-| 11 | `9d87ee7` → `e4ed044` | GIỮ | 0 → 0 | 2,15 → 3,22 | 6 → 7 | thả lệch chỉ 1 lần (chốt nhịp dài 12 ms đặt sai) |
-| 12 | `e4ed044` → `4759c22` | chưa kết luận | 0 → 0 | 2,57 → 2,00 | 7 → 6 | hạ máy đầu 68 → 123 s |
-| 13 (đảo) | `e4ed044` → `4759c22` | chưa kết luận | 0 → 0 | 2,89 → 2,33 | 9 → 9 | hạ máy đầu 66 → 116 s |
-| 14 (đảo) | `e4ed044` → `ee8f5d7` | GIỮ | 0 → 0 | 2,21 → 2,99 | 8 → 9 | hạ máy đầu 44 → 107 s |
-| 15 | `ee8f5d7` → `0abbb53` | chưa kết luận | 0 → 0 | 2,56 → 2,67 | **8 → 3** | Phi tiêu dùng 6 ích 3 → dùng 3 ích 3; Đinh 6/9 → 5/9; ĐK 4/9 → 7/9; chạm chết 8/18 → 3/12 |
-| 16 (đảo) | `ee8f5d7` → `0abbb53` | không chấm được (mã 7) | 0 trong 5 trận sạch | chưa chấm | chưa chấm | 5 trận sạch: mới 134115 (172,8 s), 134737, 135408 (138,6 s); cũ 134422, 135051. Trận 6 (cũ, 135641) hỏng vì tool tự khoá |
-Dao động của cùng một bản qua các lô rất lớn (gói B: 3,22 / 2,57 / 2,89 / 2,21): 3 trận mỗi bên chỉ đủ để bắt hồi quy an toàn, không đủ để kết luận mạnh / yếu hơn 20 %.
+## 6. Người dùng chốt hôm 21/12 (đã ghi CLAUDE.md / CHOT.md)
+- **Bóng điều khiển:** đặt → lách nửa ô sang ô kề → NỔ NGAY. Không giữ quả chờ máy.
+- **Đinh / kích nổ là bom của mình đặt ra:** không chọn chỗ vì có bom địch nằm gần.
+- **Phi tiêu: CẤM HẲN ném vào bom địch** (`mon.nem_bom_dich` false; không rõ chủ thì không ném).
+- **Bỏ 2 luật bước 3:** "kích hụt thì bồi / không kích chỉ để lùa" và "bom địch cũng bắn Phi tiêu vào được".
+- **Luật đo:** mỗi bước đo số nền trước khi code, đo từng dòng, báo 2 bảng sau mỗi lô (chung + từng món; từng dòng). Dòng chưa đạt thì không xin sang bước kế.
+- **1 lô = 3 trận chỉ bản mới**, so với số đã có của bản trước.
+- **Chủ động hỏi** khi vướng, thấy cần đổi, hoặc thắc mắc. Lỗi kỹ thuật nhỏ tự sửa.
+- **Agent Claude = Opus, effort high.** Không gọi dậy agent Fable cũ. Mỗi lúc 1 agent + 1 phiên Codex.
+- **Gọi skill thật** (công cụ Skill), không chỉ đọc file. Chưa gọi `codex-soi` thì `codex exec` bị chốt `.claude/hooks/chan_codex.py` chặn; dấu dùng được 2 giờ.
+- Dựng và đánh trận TẬP phòng khoá thì chủ động làm, không hỏi. Chỉ tập trên HLM36 (và xyztt).
 
-## 6. Lệnh hay dùng (từ `Bot_auto/`, PY = `~/SacNuocAutoClick/.venv/bin/python`)
-- Kiểm máy: `PY nao_pro/truoc_tran.py`. Trạng thái phòng (chỉ đọc): `PY nao_pro/phong_lo.py kho`. Dựng phòng khoá rồi rời: `PY nao_pro/phong_lo.py dung_roi`.
-- Lô 6 trận: `python3 do_dac/chay_roi.py do_dac/ban_ghi/loN.log bash -c "cd ~/BomberTool/Bot_auto && PY -u nao_pro/danh_lo.py --cu <commit> --moi <commit> --ten loN [--dao]; echo XONG_LON ma \$?"` → `do_dac/ban_ghi/lo_loN.json`. LUÔN dùng commit cho cả hai bên. Hai lô liền: mẫu script `/private/tmp/claude-501/s/756992140192/scratchpad/lo11/hai_lo.sh` (có thể đã bị dọn; viết lại dễ).
-- Chấm: `PY cham/bang_diem.py --lo do_dac/ban_ghi/lo_loN.json [--tung-tran]`.
-- Lọc phòng giả (8 luồng, ~5 phút): `python3 do_dac/chay_roi.py do_dac/ban_ghi/kiem_nhanh_<giờ>.log bash -c 'cd ~/BomberTool/Bot_auto && bash cham/kiem_nhanh.sh do_dac/ban_ghi/kiem_nhanh/<giờ> 8; echo "XONG_KIEM_NHANH ma $?"'` (mã 0 = sạch). Bàn tay: `do_dac/nang.sh PY nao_pro/kiem_pro.py --ban-tay` (đang 134/134).
-- Codex nối phiên: `python3 do_dac/chay_roi.py do_dac/ban_ghi/codex_log/<tên>.log bash -c 'cd ~/BomberTool && codex exec resume -m gpt-6.3-astra -c model_reasoning_effort="high" -c approval_policy="never" --skip-git-repo-check -o Bot_auto/do_dac/ban_ghi/codex_log/<tên>.out <id phiên> - < Bot_auto/tai_lieu/de_bai/<đề bài>.txt; echo "XONG_<TÊN> ma $?"'`. `chay_roi.py` in ra PID: **chờ theo PID** (`while kill -0 <PID> 2>/dev/null; do sleep 15; done`, chạy nền), KHÔNG chờ theo dòng `HET ma` (Codex có thể in lại log khác). Hết credits: log có "out of credits" / "usage limit" → báo người dùng, đợi. Nối khi phiên còn chạy thì báo "already has an active writer" (vô hại). Dặn Codex viết báo cáo SỚM rồi bổ sung.
-- Agent Claude: công cụ Agent, `model: "opus"`, `effort: "high"` (người dùng đổi 21/12 ~17:00; KHÔNG SendMessage gọi dậy agent Fable cũ), đề bài để trong file rồi bảo agent đọc; gọi lại agent cũ bằng SendMessage theo mã agent. Agent hay sửa nhầm ca bàn tay cũ / dùng heredoc cho script tạm: kiểm `git diff HEAD -- nao_pro/kiem_pro.py | grep "^-"`.
-- Sau khi ai đó nộp code: `git diff --stat HEAD -- cham nao mon do_dac nao_pro/dat_lo.py nao_pro/mo_tran.py nao_pro/do nao_pro/vong_pro.py nao_pro/dien_tap.py` phải RỖNG (trừ file đề bài cho phép).
-- zsh không tách chữ ở `$BIEN` chứa nhiều tên file: ghi thẳng tên file hoặc viết script bash.
+## 7. Phiên Codex (nối, không mở mới)
+- **Soi não + lô:** `01a2913b-6e8d-72e0-869d-0ef6acf7de26`. **Sửa não:** `01a294ae-6598-7ce2-822b-4b264f3eb3d2`.
+- Soi hạ tầng: `01a29274-d1e5-7750-8041-c88192c33f8b`. Sửa hạ tầng: `01a292e2-fd33-7122-b30c-357fbf6e34c5`. Sửa bảng điểm: `01a297af-222e-7e51-aa54-3d9f6a847c1a`.
+- Hết lượt thì báo người dùng rồi đợi (hôm nay hết một lần ~17:50, người dùng cho lại ~18:03).
 
-## 7. Phiên / agent
-- **Codex soi:** não + lô + phân tích số `01a2913b-6e8d-72e0-869d-0ef6acf7de26` (soi lô 6–14, gói B, gói C, rút số nửa ô, dựng bộ mẫu); hạ tầng + công cụ đo `01a29274-d1e5-7750-8041-c88192c33f8b`; bước 1 `01a29165-676f-7f60-9c72-51e9c7160ad7`.
-- **Codex sửa:** não `01a294ae-6598-7ce2-822b-4b264f3eb3d2` (bước 0 vòng 3, gói B sửa 1, gói C sửa 1); hạ tầng + công cụ đo `01a292e2-fd33-7122-b30c-357fbf6e34c5`; bước 1 `01a292c4-08b4-7aa1-97ec-b51b47306c56`.
-- **Agent Fable đã xong (gọi lại bằng SendMessage nếu cần):** bước 2 gói B `a79e71a7f7e97c157`; gói C `ae129bfe7040ebf07`; **bước 3 gói A `a7ea99e4f1fe2a4e4`** (kết quả tạm ở `/private/tmp/claude-501/s/756992140192/scratchpad/buoc3_goi_a/`).
-- Codex hết credits 7 lần trong 22 tiếng (16:28, 20:55, 01:33, 03:32, 07:02, 08:39, 12:32). Phiên Claude khác trên máy: "Tool treo cày vàng 3 nick"; phiên này KHÔNG sửa gì trong `san_boss/`, không commit `TIEN_DO.md` hộ.
+## 8. Lệnh hay dùng (từ `Bot_auto/`, PY = `~/SacNuocAutoClick/.venv/bin/python`)
+- Kiểm máy: `PY nao_pro/truoc_tran.py`. Trạng thái phòng (chỉ đọc): `PY nao_pro/phong_lo.py kho`. Rời phòng còn sót: `PY nao_pro/phong_lo.py roi --ma-phong R…`.
+- Đánh lô: `python3 do_dac/chay_roi.py do_dac/ban_ghi/loN.log bash -c "cd ~/BomberTool/Bot_auto && PY -u nao_pro/danh_lo.py --cu <commit> --moi <commit> --so 3 --ten loN; echo XONG_LON ma \$?"` (lệnh in ra PID, chờ nền theo PID; thay PY bằng đường dẫn đầy đủ).
+- Chấm: `PY cham/bang_diem.py --cu <3 trận trước> --moi <3 trận mới>` và `PY cham/do_buoc3.py --cu … --moi … [--tung-cu]`.
+- Bàn kiểm (~1,5 phút, chạy RIÊNG lúc máy rảnh): `do_dac/nang.sh PY nao_pro/kiem_pro.py --ban-tay` (đang 181/181). Hạ tầng: `PY nao_pro/kiem_ha_tang.py` (104/104).
+- Phòng giả (~5 phút, 8 luồng): `bash cham/kiem_nhanh.sh do_dac/ban_ghi/kiem_nhanh/<tên mới> 8` (mã 0 sạch, 1 có lỗi, 2 có bàn không xong).
+- Sau khi ai nộp code: `git diff --stat HEAD -- cham nao mon do_dac nao_pro/dat_lo.py nao_pro/mo_tran.py nao_pro/do nao_pro/vong_pro.py nao_pro/dien_tap.py` phải rỗng (trừ file đề bài cho phép).
+- zsh không tách chữ trong biến: lệnh có danh sách trận thì viết script bash.
 
-## 8. Báo cáo quan trọng (tai_lieu/phan_tich/) và đề bài
-`20261221_so_nua_o_tu_ban_ghi.md` (số nửa ô từ 86 bản ghi) · `20261221_buoc2_goi_b_soi.md`, `20261221_buoc2_goi_b_sua1.md` · `20261221_pro_lo11.md` · `20261221_pro_lo12_13.md` · `20261221_buoc2_goi_c_sua1.md` · `20261221_bo_mau_don_mon.md` · `20261221_pro_lo10.md`. Đề bài: `tai_lieu/thiet_ke/de_bai_buoc2_goi_b.md`, `de_bai_buoc2_goi_c.md`, **`de_bai_buoc3_goi_a.md`**; `tai_lieu/de_bai/codex_*.txt`. Thiết kế: `tai_lieu/thiet_ke/pro_tan_cong.md` (bước 3–4: mục C, A, B), `pro_nen_tang.md` (nửa ô, khiên, Lò xo), bản người dùng chốt `thao_luan_slide_20261220.md` mục 5.
+## 9. Còn nợ
+- Hạ tầng: cú XÁC NHẬN tạo phòng bị nuốt khi cửa sổ game được đưa lên trước rồi ra sau (17:01) → lô dừng mã 7, hộp TẠO PHÒNG còn mở (bấm HỦY rồi chạy lại). Người dùng thao tác cùng lúc với tool ([20261221_canh_nguoi_soi.md](tai_lieu/phan_tich/20261221_canh_nguoi_soi.md)). Chế độ lô "chỉ bản mới" cho `danh_lo.py`.
+- Não: giữ đích CHẠM khi đường còn an toàn (soi vòng 1 #6); máy chặn dọc lối tới ô trú (#2); P của Đinh quá cao khi máy bật bất tử sát lúc nổ; mạng trễ làm huỷ 30 vòng nối (`du_lieu_cu`, soi vòng 2 #8).
+- Ý đã nói với người dùng, chưa làm: chấm công thức tính trúng trên 289 cú món thật (`do_dac/ban_ghi/bo_mau_don_mon.json`) trước mỗi lô, thành bước cố định cạnh phòng giả.
+- Codex còn nợ bộ mẫu đòn món việc B + D (`tai_lieu/de_bai/codex_bo_mau_don_mon.txt`).
+- `CLAUDE.md` có sửa đổi chưa commit (lẫn phần của phiên khác). `TIEN_DO.md`, `san_boss/` là của phiên cày vàng: không sửa, không commit hộ.
 
-## 9. Còn nợ người dùng
-- Số trước / sau của gói 3A (sau khi soi lô 15 + 16) và nhận định "bản 3A hạ ít máy hơn".
-- Câu chưa giải thích: họ gói C hạ máy đầu muộn hơn gói B ~55 s ở 3 lô.
-- Món mã 42 trong bộ nhớ là gì (chụp hình gửi khi gặp). Game Sặc Nước PID 693 mở không có dylib từ chiều 20/12 (tool không dùng): nhắc đóng khi tiện.
+## 10. Báo cáo nên đọc (tai_lieu/phan_tich/)
+`20261221_buoc3_goi_b_soi2.md` (mới nhất, có phán quyết) · `20261221_buoc3_goi_b_soi1.md` · `20261221_buoc3_goi_b_sua1.md`, `_sua2.md` · `20261221_so_nua_o_tu_ban_ghi.md`, `20261221_buoc2_goi_b_soi.md`, `20261221_buoc2_goi_c_sua1.md` (nửa ô, cần cho bước 2) · `20261221_bo_mau_don_mon.md`. Thiết kế: `tai_lieu/thiet_ke/pro_nen_tang.md` (nửa ô), `pro_tan_cong.md` (món, kéo quả).
