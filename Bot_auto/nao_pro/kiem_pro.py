@@ -854,6 +854,23 @@ def kiem_chen():
         xem("chen giây 153,16 + GIẢ có máy đứng ở 116 trên lối giữ: _rut_chac vẫn xét máy thả bom (không bỏ qua cửa đó), đổi sang lối không qua 116 và giữ lối mới, không hết đường",
             sau and rut and rut[0]["toi"] != 115 and all(116 not in z[2].duong and z[2].dich == rut[0]["toi"] and z[2].ly_do == "rút đường chắc" for z in sau) and not [z for z in ds if z[2].viec == "cuu_nguy"],
             rut[:1], [(round(z[0], 3), z[1], z[2].viec, z[2].dich, z[2].ly_do) for z in sau[:4]])
+        # Cùng bàn, chỉ thay đề xuất khi lối sau quả chen đang được giữ.
+        rut_goc = NaoPro._rut_chac
+        du_thap = []
+        def de_xuat_70(n, tot, kq):
+            if not du_thap and n._loi_chen == 115 and 70 in kq.sach and 115 in kq.sach:
+                moc = max(n.dt_mau, n.cua.nl["nhip_max"]) + n.ts["tre_server"] + n.cua.tre_dung
+                if kq.du(70) < moc:
+                    du_thap.append((kq.du(70), moc, kq.du(115)))
+                    tot = (tot[0], "cho", 70, "đề xuất dư thấp", None)
+            return rut_goc(n, tot, kq)
+        with patch.object(NaoPro, "_rut_chac", de_xuat_70):
+            n, ds, sk, _, _ = canh(dai=0.3, may_gia=116)
+        sau = ds[next(k for k, z in enumerate(ds) if z[2].space) + 1:]
+        xem("Rút sau chen · Đề xuất 70 dư thấp vẫn thử máy thả ở 116 trước khi giữ 115",
+            du_thap and sau and sau[0][2].dich == 85 and 116 not in sau[0][2].duong
+            and any(k == "pro_rut_chac" and tuple(z["bo"]) == ("cho", 115) for k, z in sk),
+            du_thap, [(z[2].dich, z[2].duong) for z in sau[:2]])
         # CỬA THẬT (không giả duyet_tai): cảnh lúc vòng 104 VỪA DỰNG (192205 t 157,171 = 1,06 s trước quả chen thật): mới có 5 quả, chưa có 2 quả máy (13,9) (12,10) chặn lối ra 103 -> 118. Gọi thẳng _chen_duoc
         def moi_dung(c, r):
             B = list(H); B[6] = "......###......"; h = list(B[r]); h[c] = "M"; B[r] = "".join(h)
@@ -960,6 +977,89 @@ def kiem_duong_nc():
         cua.tren_duong = False; r0 = cua.duyet_dat(m.x, m.y, 2, 5)[:2]; cua.tren_duong = True; r1 = cua.duyet_dat(m.x, m.y, 2, 5)[:2]; r2 = cua.duyet_dat(m.x + 2.5, m.y, 2, 5)[:2]; r3 = cua.duyet_dat(m.x, m.y, 0, 5)[:2]
     xem("đường nâng cao 1f: đứng lệch ngang 17 px đang chạy dọc: không báo trên đường thì cửa bác sat_ranh như cũ; báo trên đường thì cửa cho (thước chắc ô); lệch 19,5 px hoặc đang bấm ngang ra phía ranh thì vẫn bác",
         r0 == (False, "sat_ranh") and r1[0] and r2 == (False, "sat_ranh") and r3 == (False, "sat_ranh"), r0, r1, r2, r3)
+
+    import nua_o
+    from nao_pro import di_dung
+    doc = [112, 127, 142, 143]
+    ngang = [98, 99, 100, 115]
+    def mau(dx, dy, tia=()):
+        n, _ = nao(ban(7, 6), lech=(dx, dy))
+        n.kh = None; n._dnc_tt = None; n.dt_mau = 0.0083
+        n._toc_cu = (n.san.v, n.now - 1)
+        for j, bat in tia:
+            n.san.khoang[j] = [(n.now + bat, n.now + bat + 0.45)]
+            n.san.sach_tu[j] = n.now + bat + 0.45
+        return n
+
+    def buoc(n, ds, giu, rieng=False):
+        n.dang = ("cho", ds[-1])
+        m = n.ban.minh
+        duong = [(j, n.now, n.now) for j in ds]
+        return (n._huong_nc if rieng else n._huong)(duong, 97, m.x, m.y, n.san.v, giu)
+
+    n = mau(10.8, 0, [(98, 0.53)])
+    h = buoc(n, doc, 0)
+    on = mau(17, 0, [(98, 0.53)])
+    h2 = buoc(on, doc, 2)
+    xem("Làn · Chạy phải về phía 98 sắp nổ thì bỏ căn, đã dọc ổn định +17 vẫn giữ",
+        h == 1 and h2 == 2 and on.cua.tren_duong and not n.cua.tren_duong, h, h2)
+
+    n = mau(17, -1); n.san.bong.add(82)
+    h = buoc(n, [97], 3)
+    xem("Làn · Đứng chờ lệch 17, ô trên bị chặn thì không ép lên trượt sang 98",
+        di_dung.truot(n.san, 317, 259, 3, n.now) == 0 and h != 3
+        and di_dung.truot(n.san, 317, 259, h, n.now) is None and not n.cua.tren_duong, h)
+
+    n = mau(17, 0); a = buoc(n, doc, 2)
+    n.san.bong.add(112); n.now += 0.0083; b = buoc(n, doc, 2)
+    t = mau(0, 8.5); c = buoc(t, ngang, 0)
+    t.san.bong.add(98); t.now += 0.0083; d = buoc(t, ngang, 0)
+    xem("Làn · Bom mới chặn ngay trước giữa bước dọc hoặc ngang, về tâm thay vì trượt",
+        (a, b, c, d) == (2, 1, 0, 3) and not n.cua.tren_duong, a, b, c, d)
+
+    n = mau(17, 0, [(97, 0.72)]); n.san.bong.add(128)
+    h = buoc(n, doc, 2)
+    xem("Làn · Đang thoát có ô chéo thứ ba bị bịt thì về tâm", h == 1 and not n.cua.tren_duong, h)
+
+    n = mau(17, 0, [(97, 0.72), (127, 0.21)])
+    h = buoc(n, doc, 2)
+    xem("Làn · Thoát dọc qua 112 sạch nhưng gặp tia 127 giữa quãng thì bỏ làn",
+        h == 1 and not n.cua.tren_duong, h)
+
+    n = mau(17, -1); n.san.bong.add(83)
+    h = buoc(n, [97], 3)
+    xem("Làn · Đứng chờ có ô chéo trên bên lệch bị chặn thì bỏ lắc", h != 3 and not n.cua.tren_duong, h)
+
+    for ly in ("toc_doi", "may_ban"):
+        n = mau(10.8, 0)
+        if ly == "toc_doi": n._toc_cu = (n.san.v, n.now - 0.02)
+        else: n.dt_mau = 0.031
+        h = buoc(n, doc, 0)
+        xem("Làn · Không vào đường cột khi " + ly, h == 1 and n._dnc_tt is None, h)
+
+    n = mau(16.14, 8.5, [(98, 0.31), (113, 0.53)])
+    n.san.v = 320.0
+    h = buoc(n, doc, 0)
+    dt = [nua_o.chong(316.14 + 9.1, 268.5, [j]) for j in (98, 113)]
+    xem("Làn · Hai hàng kề nổ lệch 220 ms, trôi phải 9,1 px chồng cả hai nên bỏ làn",
+        max(dt) < 316 <= sum(dt) and h == 1 and not n.cua.tren_duong, dt, h)
+
+    n = mau(0, 9.61, [(97, 0.53)])
+    n._dnc_tt = ("hang", 11.5, n.now)
+    h = buoc(n, ngang, 0, True)
+    xem("Làn · Giữ đường hàng phải thử y thật 9,61 thay vì chỉ thử đích 11,5",
+        nua_o.dinh(300, 269.61, [97], n.san.v, n.cua.nl) and h is None, h)
+
+    n = mau(17, 0)
+    n.hoan = True; n._dnc_dc = False; n.cho_tha = (97,); n._loi_rut = ()
+    n.cua.tren_duong = True
+    doc_co = []
+    def doc_nhe(*args):
+        doc_co.append(n.cua.tren_duong)
+        return n.q_cu
+    with im(), patch.object(n, "_nhip_tha", doc_nhe):
+        n.quyet(n.ban, n.tam, dict(n.s_tho, t=n.now + 0.0083), [], 2)
+    xem("Làn · Nhịp nhẹ không còn cờ trên đường của nhịp trước", doc_co == [False], doc_co)
     return ok
 
 

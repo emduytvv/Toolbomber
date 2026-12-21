@@ -163,6 +163,7 @@ class NaoPro(VongNoi, BoNao):
 
     # ---- 1 nhịp ----
     def quyet(self, ban, tam, s, sks, giu):
+        self.cua.tren_duong = False
         if not self.danh: return super().quyet(ban, tam, s, sks, giu)
         self.t_dau_nhip = time.perf_counter(); self.nhe, self.hoan = self.hoan, False; self.luot += 1; self.so_tinh = 0; self.bam = []; self.s_tho = s; self.sks = sks; self.cua.ranh_thuoc = False; self.cua.giu = giu
         if self.lech or self.do_bom:
@@ -862,12 +863,8 @@ class NaoPro(VongNoi, BoNao):
                 if duong == loi[1:]:
                     # Đi tiếp cùng lối không phải đảo hướng. Đừng quên lối
                     # chỉ vì nhịp này chọn lại nó với dư lớn.
-                    if tot[2] not in kq.sach or kq.du(tot[2]) < du_doi:
-                        self._loi_rut = loi; self._loi_chen = chen
-                        return (tot[0], "cho", j, "rút đường chắc", None)
-                    if chen == j and kq.du(j) >= du_doi:
-                        # Lối giữ sau quả chen sắp nổ (_chen_duoc): còn dư >= du_doi thì đi tiếp lối đó, không đổi sang đích khác, kể cả khi không có máy gần.
-                        # Không trả về ngay: có máy gần thì phần xét "máy thả bom ngay" bên dưới vẫn chạy trên chính lối này (không bỏ qua cửa đó).
+                    if tot[2] not in kq.sach or kq.du(tot[2]) < du_doi or (chen == j and kq.du(j) >= du_doi):
+                        # Cả lối giữ vì dư thấp và lối sau quả chen đều phải thử máy thả ngay.
                         self._loi_rut = loi; self._loi_chen = chen; tot = (tot[0], "cho", j, "rút đường chắc", None)
                     elif tuple(p[0] for p in kq.duong(tot[2]) if p[0] != i0)[:len(duong)] == duong:
                         self._loi_rut = loi; self._loi_chen = chen
@@ -1163,53 +1160,88 @@ class NaoPro(VongNoi, BoNao):
         cho = {z[0] for z in cua.cho}; sach = san.sach_diem(x, y, now); cx, cy = tam_px(i0); ex, ey = x - cx, y - cy; tt = self._dnc_tt
         px, py = (x + VEC[giu][0] * v * c["tre"], y + VEC[giu][1] * v * c["tre"]) if giu is not None else (x, y)      # chỗ thân lúc phím mới ăn (như chon_huong, nhưng dùng quãng trôi ĐO được: duong_nc.MAC_DINH["tre"])
         tra = c["tra_thong_tha"] if viec in c["thong_tha"] and not farm and sach else c["tra"]
+        def truot(h):
+            if di_dung.truot(san, x, y, h, now) is not None: return True
+            # Giữ nguyên phím không có quãng đổi hướng. Qua ranh ô không có nghĩa
+            # là vẫn ép phím sau khi đã tới đích của quãng đang xét.
+            if giu is None or giu == h: return False
+            a, b = di_dung.diem_truot(san, x, y, giu, v * c["tre_p95"], now)
+            return di_dung.truot(san, a, b, h, now) is not None
+
+        # Chỉ giữ nguyên làn khi đã chạy dọc trên đó. Đang cắt ngang thì vẫn là vào mới.
+        on_cot = giu in (2, 3) and c["dx_giu"][0] <= abs(ex) <= c["dx_giu"][1]
+        chan_vao = "toc_doi" if now - self._toc_cu[1] < c["toc_on"] else "may_ban" if self.dt_mau > c["nhip_dai"] else ""
         i, t, roi = duong[0]
         if i == i0 and (len(duong) == 1 or roi - t > 0.03):                    # ---- đứng chờ
             if not c["dung"] or viec != "cho" or not sach: return self._dnc_ghi(None, False, i0, "")
-            X, s, ly = duong_nc.diem_dung(san, c, nl, x, y, i0, now, cho, tra, tt[1] if tt and tt[0] == "cot" else None)
+            if chan_vao and not on_cot: return self._dnc_ghi(None, False, i0, chan_vao)
+            X, s, ly = duong_nc.diem_dung(san, c, nl, x, y, i0, now, cho, tra, tt[1] if tt and tt[0] == "cot" else None, giu)
             if X is None: return self._dnc_ghi(None, False, i0, ly)
-            tren = c["dx_giu"][0] <= ex * s <= c["dx_giu"][1]; cua.tren_duong = tren; self._dnc_ghi(("cot", s), tren, i0, "")
+            tren = c["dx_giu"][0] <= ex * s <= c["dx_giu"][1]
+            if chan_vao and not tren: return self._dnc_ghi(None, False, i0, chan_vao)
             k = self._dnc_can(X - x, X - px, tren, VEC[giu][0] if giu is not None else 0, c["dx_vao"])
-            if k: self._dnc_dc = True; return 0 if k > 0 else 1
             a, b = c["dung_y"]; e = py - cy
-            if giu == 3: return 2 if e < a else 3
-            if giu == 2: return 3 if e > b else 2
-            return 3 if e > (a + b) / 2 else 2
+            if k: h = 0 if k > 0 else 1
+            elif giu == 3: h = 2 if e < a else 3
+            elif giu == 2: h = 3 if e > b else 2
+            else: h = 3 if e > (a + b) / 2 else 2
+            if truot(h): return self._dnc_ghi(None, False, i0, "het_lan")
+            cua.tren_duong = tren; self._dnc_ghi(("cot", s), tren, i0, ""); self._dnc_dc = bool(k)
+            return h
         q = duong_nc.chay(duong, i0)
         if q is None: return self._dnc_ghi(None, False, i0, "")
         truc, buoc, o, sau = q
         if any(k in self.do_can for k in o[1:]) or viec == "nhat" and dich in o: return self._dnc_ghi(None, False, i0, "lay_mon")
+        if not c["doc" if truc else "ngang"]: return self._dnc_ghi(None, False, i0, "")
+        if not duong_nc.mo(san, cho, o[1]):
+            # Bom vừa bịt ô tới. Cách rẽ thường còn có thể giữ phím cũ ở lệch
+            # 8–10 px. Nếu game sẽ trượt, trả thân về tâm trước khi tiến tiếp.
+            self._dnc_ghi(None, False, i0, "het_lan")
+            h = chon_huong(self.ts, v, x, y, o[1], giu)
+            g = di_dung.truot(san, x, y, h, now)
+            if g is None: return None
+            for ve in (di_dung.NGUOC[g], di_dung.NGUOC[h]):
+                if not truot(ve):
+                    self._dnc_dc = True
+                    return ve
+            return None
         if len(o) < 3: tra = c["tra"]                                         # quãng chỉ 1 ô: không đáng tốn thêm px để vào đường
         if truc:                                                             # ---- chạy DỌC: đường cột
-            if not c["doc"]: return self._dnc_ghi(None, False, i0, "")
             hy = 2 if buoc > 0 else 3
-            X, s, ly = duong_nc.lan_doc(san, c, nl, x, y, v, o, sau, now, cho, tra, tt[1] if tt and tt[0] == "cot" else None, self.ts["lech_re"])
+            if chan_vao and not on_cot: return self._dnc_ghi(None, False, i0, chan_vao)
+            X, s, ly = duong_nc.lan_doc(san, c, nl, x, y, v, o, sau, now, cho, tra, tt[1] if tt and tt[0] == "cot" else None, self.ts["lech_re"], giu)
             if X is None:                                                    # lịch nổ / thước không cho chọn làn (thường là cột mình sắp nổ, đang chạy thoát)
                 s = (1 if ex > 0 else -1) if c["dx_giu"][0] <= abs(ex) <= c["dx_giu"][1] else 0      # theo chỗ thân THẬT, không theo trạng thái nhớ
                 ben = [k + s for k in o[:3]] + [i0 + COT + s]                    # đang CHẠY / LẮC DỌC trên đường (không phải chạy ngang cắt qua), làn bên trống và cột bên không có đợt tia nào sắp tới: chạy thẳng theo đường, khỏi mất ~35 ms về giữa làn
-                if (c["thoat"] and ly in ("lich_no", "hai_tia", "di_vong") and s and giu in (2, 3) and all(duong_nc.mo(san, cho, k + s) for k in o[:2])
-                        and not duong_nc._tia(san, ben, now, now + 2 * O_PX / max(v, 60.0) + c["xa"]) and san.doan([(x, y), (x, tam_px(o[1])[1])], now)[0]):
+                if (c["thoat"] and ly in ("lich_no", "hai_tia", "di_vong") and on_cot and 0 <= i0 % COT + s < COT
+                        and all(duong_nc.mo(san, cho, k + s) for k in o) and not truot(hy)
+                        and not duong_nc._tia(san, ben, now, now + 2 * O_PX / max(v, 60.0) + c["xa"])
+                        and duong_nc.thoat_doc(san, c, nl, x, y, o, v, giu, hy, now)):
                     cua.tren_duong = True; self._dnc_ghi(("cot", s), True, i0, ""); return hy
                 return self._dnc_ghi(None, False, i0, ly)
             tren = c["dx_giu"][0] <= ex * s <= c["dx_giu"][1]
+            if chan_vao and not tren: return self._dnc_ghi(None, False, i0, chan_vao)
             if giu is not None and VEC[giu][0] == s: X -= s * c["ra_bot"]         # đang chạy RA phía ranh ô: nhắm gần hơn một chút, trôi quá tay không lọt sang ô bên (ranh ở 20 px)
             k = self._dnc_can(X - x, X - px, tren, VEC[giu][0] if giu is not None else 0, c["dx_vao"], giu is None and tra > c["tra"] or abs(X - x) <= c["sua"])
             if k is None: return self._dnc_ghi(None, False, i0, "dang_chay")
+            h = hy if not k else 0 if k > 0 else 1
+            if truot(h): return self._dnc_ghi(None, False, i0, "het_lan")
             cua.tren_duong = tren; self._dnc_ghi(("cot", s), tren, i0, ""); self._dnc_dc = bool(k)
-            return hy if not k else 0 if k > 0 else 1
-        if not c["ngang"]: return self._dnc_ghi(None, False, i0, "")         # ---- chạy NGANG: đường hàng (dải hẹp: thêm chốt tốc vừa đổi + máy bận)
+            return h
+        # ---- chạy NGANG: đường hàng
         dy_cu = tt[1] if tt and tt[0] == "hang" else None
         if now - self._toc_cu[1] < c["toc_on"]: return self._dnc_ghi(None, False, i0, "toc_doi")
         if dy_cu is None and self.dt_mau > c["nhip_dai"]: return self._dnc_ghi(None, False, i0, "may_ban")
-        Y, d, ly = duong_nc.lan_ngang(san, c, nl, x, y, v, o, sau, now, cho, tra, dy_cu, self.ts["lech_re"])
+        Y, d, ly = duong_nc.lan_ngang(san, c, nl, x, y, v, o, sau, now, cho, tra, dy_cu, self.ts["lech_re"], giu)
         if Y is None: return self._dnc_ghi(None, False, i0, ly)
         hx = 0 if buoc > 0 else 1; tren = abs(y - Y) <= c["dy_giu"]
         k = self._dnc_can(Y - y, Y - py, tren, VEC[giu][1] if giu is not None else 0, c["dy_vao"], giu is None and tra > c["tra"] or abs(Y - y) <= c["sua"])
         if k is None: return self._dnc_ghi(None, False, i0, "dang_chay")
-        self._dnc_ghi(("hang", d), tren, i0, "")
-        if not k: return hx
-        if k > 0 and abs(ex) > 4.0 and not duong_nc.mo(san, cho, i0 + COT + (1 if ex > 0 else -1)): return hx      # thân còn vắt sang cột bên mà ô chéo dưới phía đó bị chặn: chưa hạ xuống được, cứ chạy ngang
-        self._dnc_dc = True; return 2 if k > 0 else 3
+        if k > 0 and abs(ex) > 4.0 and not duong_nc.mo(san, cho, i0 + COT + (1 if ex > 0 else -1)): k = 0
+        h = hx if not k else 2 if k > 0 else 3
+        if truot(h): return self._dnc_ghi(None, False, i0, "het_lan")
+        self._dnc_ghi(("hang", d), tren, i0, ""); self._dnc_dc = bool(k)
+        return h
 
     @staticmethod
     def _dnc_can(e, e_doan, tren, dang, vao, tu_do=True):
