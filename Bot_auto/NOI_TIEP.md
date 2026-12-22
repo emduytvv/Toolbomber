@@ -1,6 +1,41 @@
-# NỐI TIẾP · não chuyên nghiệp HLM36 · viết lại 22/12/2026 ~07:10 để compact
+# NỐI TIẾP · não chuyên nghiệp HLM36 · cập nhật 22/12/2026 ~16:45 để đổi máy
 
 Đọc file này trước, rồi [CLAUDE.md](../CLAUDE.md) và [CHOT.md](CHOT.md) (mục 3; mục 4 các dòng 21–22/12 về nửa ô). Bản trước: `git show 40bbca6:Bot_auto/NOI_TIEP.md` (từng mốc giờ đêm 21 → sáng 22/12).
+
+## ★ ĐỔI MÁY 22/12/2026 ~16:45 — ĐỌC MỤC NÀY TRƯỚC (người dùng sang máy Mac kia)
+
+**Máy mới làm gì đầu tiên:** `cd ~/BomberTool && git pull` (nhánh `bot-auto`, remote PRIVATE `https://github.com/emduytvv/Toolbomber.git`), rồi `bash dong_bo_icloud.sh keo` (dữ liệu nặng: video pro, ảnh slide, bot2000, BOT800). Xong việc: commit + push + `bash dong_bo_icloud.sh day`. **Chỉ push khi người dùng báo dừng.**
+
+**Luật mới hôm nay (đã ghi CLAUDE.md / CHOT.md):**
+- Chạy NHIỀU agent song song; việc quan trọng (tư duy / code / sửa lỗi) = Opus 5.6 high (`model: "opus"`), việc phụ (đo, đếm, tổng hợp, vẽ ảnh) = Sonnet 5.6 high (`model: "sonnet"`). Việc song song sửa cùng file thì dùng git worktree.
+- Người dùng cho TỰ CHẠY các vòng nửa ô (sửa → lọc → soi → lô → chấm) tới khi ĐẠT, không chờ bàn từng vòng; đạt thì gộp bước 2 + 3. **Sửa move trước**, mục 5 (kill / nhốt / từng món) xét từ các lô SAU khi move đạt (vẫn ghi số mỗi lô).
+- Mục phải đạt (CHOT mục 4): (1) **> 75 %** thời gian đi nửa ô trong PHA ĐÁNH, mẫu số = lúc đi nửa ô được (bỏ vật cản + hai ô cùng cháy) — thước `cham/do_buoc2.py` **dòng 0**; GIỮ đường ngắn nhất (không đi vòng để tăng %). (2) nối bom KHÔNG tụt so lô 21. (3) dính 0, hết đường 0. (4) farm không chậm.
+- Luật nửa ô người dùng chốt: chọn làn theo CẢ ĐƯỜNG (luật 2 px chỉ tốn vì so từng quãng; slide `tai_lieu/luat_2px_nua_o.pdf`); một cột có tia vẫn an toàn và được đi dọc trên đường; tới ô nối nửa ô là ƯU TIÊN không bắt buộc; farm chỉ khi không tốn.
+- Đinh (CHOT mục 8): Đinh nằm sàn KHÔNG phải nguy (bom đặt lên Đinh nổ ngay, chỉ né tia thật); không để sót Đinh; tầm máy theo Radar cả trận.
+- Codex hết lượt 2 lần hôm nay (mở lại ~18:30). Người dùng: Codex hết thì cứ để agent Opus sửa thay, Codex soi lại sau.
+
+**Não hiện tại: HEAD `201a5d6`** (bàn tay 303/303, diễn tập 1004–1019 sạch) = nới luật nửa ô (công tắc `nua_o.dno`: ca_duong, vong_mem, mot_cot, tren_nhe, quet_chung, giu_diem_cuu, re_lan 2, tia_that; tia_gan / het_gan có nhưng TẮT) + gộp nhánh Đinh (công tắc khối `mon`: dinh_doi_huong, dinh_don, dinh_ke_may, dinh_ke_bo, dinh_loi_chac, dinh_radar). **Bản này CHƯA đánh trận thật, CHƯA chạy kiem_nhanh, CHƯA Codex soi** (lô 24 là bản 3e840e1, trước vòng 3 + Đinh).
+
+**Chuỗi lô (3 trận mỗi lô, so lô 21 nền):**
+| Lô · não | mục 1 (dòng 0) | gốc nối | quả cuối ≤ 0,35 s | vòng 2 quả | dính / hết đường |
+|---|---|---|---|---|---|
+| 21 · 69a8198 | 13,2 % | 26,8 % | 53 % | 30 | 0 / 0 |
+| 22 · 42370f0 | 32,7 % | 21,5 % | 56 % | 17 | 0 / 0 |
+| 23 · 6e999b3 | 29,9 % | 22,7 % | 40 % | 15 | 1 / 4 (Đinh sót, cũ) |
+| 24 · 3e840e1 | 28,6 % | **15,1 %** | **35 %** | **10** | 0 / 3 |
+→ Mục 1 kẹt ~30 %; **nối tụt dần** (mục 2 hỏng).
+
+**Chẩn đoán nối tụt** (`tai_lieu/phan_tich/20261222_noi_tut_chan_doan.md`): khâu tụt = VÒNG 2 QUẢ (bắt đầu 56 → 38; đã bắt đầu xong 54 → 26 %, bỏ sau quả 1 46 → 74 %); gốc múa không ít, giờ tới ô không trễ. Chưa công tắc nào tách được là thủ phạm (3 trận / lô quá nhiễu). 3 hết đường lô 24 đều ngay sau vòng 2 bỏ dở (69a8198 cũng khai trên cùng quỹ đạo).
+**Phân tích thời gian ngoài đường** (`tai_lieu/phan_tich/20261222_noi_luat_thoi_gian_bo.md` + bàn giao mục VÒNG 3): lớn nhất là VÒNG NỐI (noi_giua + co_vong + đứng canh ô nối ≈ 32 %), "đang vào làn" 45 s, hai_tia 14 %, het_lan 11 %. Không gỡ vòng nối thì không tới 75 %.
+
+**VIỆC KẾ (theo thứ tự):**
+1. `cham/kiem_nhanh.sh` trên 201a5d6 → lô 25 **xen kẽ ≥ 4 trận mỗi bên**: 201a5d6 mặc định vs 201a5d6 tắt `ca_duong` (danh_lo hỗ trợ --cu / --moi khác commit: cần commit riêng bản tắt, vd JSON đổi 1 khoá) — để biết ca_duong có làm nối tụt không (đề xuất 1 của chẩn đoán).
+2. Sửa rẻ, giá 0 % (đề xuất 2 + 3 của chẩn đoán): quả 1 của vòng rơi sang ô quả 2 (`vong_noi._dat_vong` / sau Space: chấm bom_chac theo hướng tới ô kế); sau vòng bỏ dở 0,5 s không nhận việc múa / farm / cho khi đường dư < 0,1 s.
+3. Gỡ phần vòng nối của mục 1 sao cho nối KHÔNG tụt (soi2 #3, noi_du, re_lan, co_vong / vong_mem) — chỉ sau khi có số xen kẽ.
+4. tia_gan / het_gan: bật cần đổi 6 ca bàn tay cũ (danh sách ở bàn giao VÒNG 3) → cần Claude chính quyết + chạy lại cảnh.
+5. Codex soi gói (từ 69a8198 tới HEAD) khi có lượt.
+6. Nợ: cham/ tách sự kiện `pro_mon kieu=dinh don=true` (Space dọn Đinh) khỏi bảng Đinh; tầm máy chung `nao/cua.py _may_gan` + `h.tam if h else 8` trong nao_pro.py nên dùng `MonDanh.tam_may` (Radar).
+**Báo cáo / bàn giao chính:** `tai_lieu/ban_giao/buoc2_noi_luat_nua_o_ban_giao.md` (lượt 1–3, sửa sau soi 1, VÒNG 2, SAU LÔ 23, VÒNG 3), `tai_lieu/ban_giao/dinh_luot_ban_giao.md`, `tai_lieu/phan_tich/20261222_noi_luat_nua_o_soi1.md` / `_soi2.md` / `_sua1.md`.
 
 ## 0. Luật làm việc mới (22/12, đã ghi CLAUDE.md + CHOT)
 - **Agent = Opus high** (`model: "opus"`, `effort: "high"`). Không gọi dậy agent Fable cũ.
