@@ -1,0 +1,10 @@
+hat 1012 dinh 0 het duong 1
+   5.39 pro_mon {'kieu': 'nem', 'o': 54, 'gio': 10.39, 'p': 0.16, 'v': 0.7, 'nham': ['m0'], 'cum': [5], 'vung': [9, 24, 39, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 69, 84, 99, 114, 129, 144, 159, 174], 'no': 0.25, 'd': 3, 'minh': True, 'muc': 'nhot', 'may_vung': 1, 'p_may': {'m0': 0.16}, 'loi': 're', 'px': (13.4, -5
+   5.39 pro_bam {'mon': 'dart', 'cach': 'so', 'gio': 10.39}
+   5.4 pro_nem_bay {'tu': [6.0, 3.0], 'den': [9.0, 3.0], 'ms': 166, 'o_moi_giay': 18.1, 'tre': 0.008}
+   5.4 pro_duong_khong {'gio': 10.4, 'o': 51, 'vi': 'hai_tia', 'viec': 'cho'}
+   5.43 pro_tru {'gio': 10.43, 'o': 52, 'moi': True, 'ly': 'trú nửa ô (hết lối khác)', 'toi': 0.104, 'cu': None, 'px': (-18.3, -14.8), 'h': 0}
+   5.44 pro_duong_khong {'gio': 10.44, 'o': 52, 'vi': 'di_vong', 'viec': 'cho'}
+   5.44 pro_het_duong {'gio': 10.44}
+XONG 1010 1015 dinh 0 het duong 1 vang 0
+MA 0 GIAY 191

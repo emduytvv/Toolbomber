@@ -1,0 +1,11 @@
+11:40:25 kiem_nhanh: bắt đầu, 8 luồng, kết quả ở /Users/mai.ngx/BomberTool/Bot_auto/do_dac/ban_ghi/kiem_nhanh/20261222_1140, bản: đang sửa
+11:45:51 kiem_nhanh: các bàn xong sau 5 phút
+bàn tay: 280 ĐẠT, 1 SAI (195 s, mã 1)
+    SAI  C sửa 1 · Máy áp sát lúc chờ 120 ms, bỏ góc ngay None ['dieu_kien']
+diễn tập: 40/40 lượt chạy xong: dính 0, hết đường 1, văng 0 (lâu nhất 4 phút). Chỉ bắt lỗi tự gây (máy không thả bom).
+bàn cảnh: 187/187 cảnh, dính 1, hết đường 0 | gốc múa nối 70/221 = 31.7 % | quả cuối <= 0,35 s 52/86 = 60.5 % | quả cuối phủ máy mới 52/94 = 55.3 %. Bàn thường cao hơn trận thật 6-10 điểm gốc nối; 4 trận này là trận đã dùng để chỉnh.
+bàn trễ (chỉ báo, ca 51,95 biết trước còn dính): 5,96 s: dính 0; 5,96 s: dính 0; 9,06 s: dính 0; 44,38 s: dính 0; 51,95 s: dính 5
+kiem_canh (2 ca review lô 4): 2 ĐẠT, 0 SAI
+30 giây đầu (060434, có farm, không trễ): dính 0, hết đường 0
+Đây là BỘ LỌC lỗi, không phải bằng chứng bot giỏi hơn: so bản phải bằng trận thật xen kẽ (nao_pro/danh_lo.py + cham/bang_diem.py).
+XONG ma 1
