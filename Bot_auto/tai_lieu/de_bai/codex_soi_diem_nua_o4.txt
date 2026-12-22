@@ -1,0 +1,20 @@
+Bạn là PHIÊN CODEX SOI não HLM36. Việc: SOI KIỂM bản sửa vòng 3 (vòng sửa CUỐI) "đi nửa ô" + chỗ trú, TRƯỚC lô 21. CHỈ ĐỌC. ~15 phút. Viết tiếng Việt có dấu, câu ngắn. Đường dẫn tính từ ~/BomberTool/Bot_auto.
+ĐỌC TRƯỚC: tai_lieu/phan_tich/20261222_diem_nua_o_soi3.md (báo cáo vòng 3 của bạn + "Phán quyết Claude chính" cuối file); tai_lieu/de_bai/codex_sua_diem_nua_o3.txt; tai_lieu/phan_tich/20261222_diem_nua_o_sua3.md.
+PHẠM VI: `git diff a24d414 21d5252 -- nao_pro/nao_pro.py nao_pro/duong_nc.py nao_pro/thong_so_pro.json nao_pro/kiem_pro.py`. Các commit giữa hai mốc ngoài nao_pro chỉ là đẩy GitHub (.gitignore, bản ghi, file phiên khác): bỏ qua.
+CẤU HÌNH LÔ 21: diem_nua_o true, dno.luon true, dno.co_vong FALSE, dno.tru TRUE.
+KHÔNG báo lại phát hiện đã bị bác / hoãn. Nói rõ soi3 #1 #3 #4 #5 đã hết THẬT chưa, bằng số.
+CÂU HỎI (mỗi câu có số thật + file:dòng)
+1. Bản sửa có tạo ca dính / hết đường mới không (đường lui sau thả, căn về tâm theo hướng rẽ, tính lại giờ tới hộp đặt, cắt phím ngang ở ranh)? Tắt diem_nua_o có còn y hệt 94bdb85 không?
+2. Trận giả: vòng xong 9 → 6, bom 118 → 110 (người sửa tự đo, chưa thẩm định). Có phải dấu hiệu sửa #4 làm hỏng nối / thả không, cơ chế nào? Có đáng chặn lô 21 không?
+3. 7 ca bàn tay mới: ca nào không chứng minh gì?
+LUẬT SOI
+- Đề bài / thiết kế im lặng KHÔNG có nghĩa là được phép: chỗ không nói thì xét theo điều người chơi pro kỳ vọng. Xếp mức nặng theo tác động trong trận.
+- Mỗi phát hiện đánh số, ghi: file:dòng | mức NẶNG / VỪA / GỢI Ý | lý do + số thật | cách sửa đề xuất. KHÔNG tự sửa. Không có lỗi mới thì nói đã soi những gì.
+- Trước KẾT LUẬN, mục "GẠT RA NGOÀI": mọi thứ không soi / không kiểm được, mỗi thứ một dòng kèm lý do.
+LUẬT AN TOÀN
+- CHỈ ĐỌC code và bản ghi. Không sửa file nào ngoài báo cáo. Không commit git. Không sửa / xoá bản ghi trong do_dac/ban_ghi (nay git theo dõi).
+- KHÔNG chạy gì đụng game, không gửi phím / chuột, không mở socket /tmp/sacnuoc_*, không chạy danh_lo.py / phong_lo.py / truoc_tran.py / vong_pro.py --choi.
+- Lệnh nặng qua do_dac/nang.sh, MỖI LỆNH CHẠY XONG LÀ THOÁT. Bộ lọc phòng giả chạy song song ~8 phút đầu: đừng chạy bàn tay lúc máy bận.
+- Script tạm ở thư mục con mới dưới /private/tmp, chạy python -I. PY = ~/SacNuocAutoClick/.venv/bin/python.
+BÁO CÁO: tai_lieu/phan_tich/20261222_diem_nua_o_soi4.md (tối đa ~30 dòng). VIẾT FILE SỚM rồi bổ sung.
+Cuối: GẠT RA NGOÀI, rồi KẾT LUẬN: (A) được đánh lô 21 / (B) còn lỗi NẶNG phải sửa (liệt kê) / (C) lùi. Dòng cuối cùng: <!-- DU -->
