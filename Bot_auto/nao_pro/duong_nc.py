@@ -227,6 +227,8 @@ DNO = {
     "mot_dx": 19.5, "mot_tol": 0.5,   # px: điểm giữ + biên phía trong (19,0: thân trên cột mình 255 px² < 256; xê 4 px còn 315 < 316). Ra phía ngoài (trôi) chỉ bớt chồng
     "mot_e": 1.0,                     # px (SỬA ĐIỀU 3, người dùng ~10:45: "vẫn coi là an toàn và được move ở đường đó"): trên đường phía sạch, trục lệch không đổi khi chạy song song,
                                       # nên chỉ xê mot_e px về phía tia rồi so chuẩn dính 316 (không 256 ở điểm, không sai số 3-4 px theo tốc). 17 px: 285 + 15 = 300 < 316; đi ngang sát hơn 16 px là bác
+    "tre_viec": ["mua", "noi"],       # (lượt 3) ca_duong, KHÔNG có vòng nối: chỉ các việc có hẹn giờ này mới chặn căn qua tâm làm trễ ô đầu (tre_re; có vòng: mọi việc như cũ).
+                                      # Lượt 2 chặn mọi việc: phát lại lô 21 tụt nhịp muốn đi nửa ô 35-41 % -> 26-33 %. Cảnh 232433 giây 94,94 (hết đường) là việc múa: vẫn chặn
 }
 
 

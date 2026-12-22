@@ -336,11 +336,16 @@ def kiem_goi_c():
     def kip(doi=None):
         k = "kip" + repr(doi)
         if k not in nho:
-            n, b, tam, q, s, sk = ban([], [(9, 6)], doi=doi); n.mon.khi.duoc = lambda *a, **kw: True; n.mon.luot = 2      # nhịp tới xét Bóng điều khiển (loại 0)
+            cu_np, cu_vn = np_.time, vong_noi.time; np_.time = vong_noi.time = DongHo()      # lượt 3 nới luật 22/12 (Claude chính duyệt, chỉ cách chạy): nhịp DỰNG BÀN cũng theo đồng hồ tất định (trước: đồng hồ thật -> hoãn / nhịp nhẹ tuỳ tải máy)
+            doi = dict(doi or {}); cd = doi.pop("ca_duong", None)      # Claude chính 22/12 (nới luật): "cách cũ" của ca kip_lech = kip_lech tắt VÀ ca_duong tắt (như các ca "luon tắt"); kỳ vọng không đổi
+            try: n, b, tam, q, s, sk = ban([], [(9, 6)], doi=doi)
+            finally: np_.time, vong_noi.time = cu_np, cu_vn
+            if cd is not None and n.dno: n.dno["ca_duong"] = cd
+            n.mon.khi.duoc = lambda *a, **kw: True; n.mon.luot = 2      # nhịp tới xét Bóng điều khiển (loại 0)
             nho[k] = (n, sk, chay(n, b, tam, s, None, 1.6, dat_kip=True))
         return nho[k]
     def kip_lech():
-        n, sk, a = kip({"kip_lech": True}); n2, sk2, a2 = kip({"kip_lech": False}); kq = ten(sk, "pro_kip_kq"); mon = [v for v in ten(sk, "pro_mon") if v["kieu"] == "kip"]; mon2 = [v for v in ten(sk2, "pro_mon") if v["kieu"] == "kip"]
+        n, sk, a = kip({"kip_lech": True}); n2, sk2, a2 = kip({"kip_lech": False, "ca_duong": False}); kq = ten(sk, "pro_kip_kq"); mon = [v for v in ten(sk, "pro_mon") if v["kieu"] == "kip"]; mon2 = [v for v in ten(sk2, "pro_mon") if v["kieu"] == "kip"]
         dung = len(ten(sk, "pro_kip_lech_vao")) == 1 and len(mon) == 1 and mon[0]["loi"] == "lech" and mon[0]["dat_kich"] >= 0.12 and not a["dinh"] and a["t_no"] is not None and len(kq) == 1 and not kq[0]["dinh"] and kq[0]["bam_lai"] == 0 and kq[0]["dat_kich"] >= 0.12 \
             and not ten(sk, "pro_het_duong") and not ten(sk2, "pro_kip_lech_vao") and len(mon2) == 1 and mon2[0]["loi"] == "thuong" and mon2[0]["dat_kich"] >= 0.12 and not a2["dinh"] and mon[0]["dat_kich"] <= mon2[0]["dat_kich"]
         return dung, mon, mon2, kq, a["dinh"], a2["dinh"], [k_ for k_, _ in sk], [(round(z[1] - 300, 1), round(z[2] - 260, 1), z[3], z[4], z[5]) for z in a["nk"][:26]]
@@ -774,6 +779,7 @@ def kiem_v3():
         for b in n.td.bong: b[4] = True
         n._tt = None
         n.luot = 2
+        n.nhe = n.hoan = False      # lượt 3 nới luật 22/12 (Claude chính duyệt, chỉ cách chạy): nhịp dựng bàn trước có thể hoãn (_thu_loi) -> nhịp này "nhẹ", _cho_nem bỏ qua; ca kiểm luật bác / rủ ném, không kiểm nhịp nhẹ
         with patch.object(n.cua, "duyet_no", return_value=False):
             n.mon._nem(300, 260, 0, 97)
         a, b = [SimpleNamespace(dung=97, bom=i, h=h, toi=n.now, bay=0.1, som=2.0) for i, h in ((99, 0), (52, 3))]

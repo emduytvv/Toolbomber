@@ -1425,7 +1425,7 @@ class NaoPro(VongNoi, BoNao):
         def tre_re(k, lech, can, doc, h):
             # Khi đã có hẹn nối, đừng tiếp tục căn qua tâm nếu đến lúc rẽ.
             # them_px có thể bằng 0 nhờ bù ở cuối quãng, nhưng ô đầu vẫn tới trễ.
-            if not (self.kh or cd) or not k or k * lech >= 0: return False      # ca_duong: căn qua tâm làm trễ ô đầu thì cũng không (cảnh 232433 giây 94,94 hết đường)
+            if not (self.kh or cd and viec in dm["tre_viec"]) or not k or k * lech >= 0: return False      # ca_duong: việc có hẹn giờ (múa / nối) căn qua tâm làm trễ ô đầu thì cũng không (cảnh 232433 giây 94,94 hết đường); lượt 3: chỉ dno.tre_viec
             toi = duong[0 if i != i0 else 1][1]
             return (toi > now and abs(can) + abs(doc) > (toi - now) * v
                     and chon_huong(self.ts, v, x, y, o[1], giu) == h)

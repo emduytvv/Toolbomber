@@ -124,3 +124,47 @@ Không cập nhật: "phanh tại 36" (sửa code, xem trên), "1a / 1e ngang" v
 ### Việc dở lượt 2
 1. Cảnh 060749 từ 62 phim_tre 1 dính 65,921 (mới, bản cuối). 2. Phi tiêu ×2 + Bóng lệch (chờ Claude chính quyết cách sửa ca). 3. (xong: mã băm + diễn tập trên mã não cuối.)
 4. `tre_re` khi không có vòng kéo tỉ lệ đi nửa ô xuống (35,9 → 28,6 %): có thể chỉ chặn khi việc có hẹn giờ (nối / múa) thay vì mọi việc. 5. Chỗ trú lệch khi ô chưa sạch.
+
+## LƯỢT 3 (22/12 ~11:22–, lượt dọn; agent Opus mới; script `/private/tmp/claude-501/s/457364351353/scratchpad/agent_noi3/`)
+### Diff theo file : hàm
+- `nao_pro/duong_nc.py` : `DNO` thêm `"tre_viec": ["mua", "noi"]`.
+- `nao_pro/nao_pro.py` : `_huong_diem` (hàm trong `tre_re`): `self.kh or cd` → `self.kh or cd and viec in dm["tre_viec"]`. Chỉ chạy khi `ca_duong` bật.
+- `nao_pro/kiem_pro.py` : `kiem_v3` (ca "Phi tiêu: vừa bác 99…" và "hết nghỉ 0,6 s…"): thêm `n.nhe = n.hoan = False` sau `n.luot = 2`.
+  `kiem_goi_c.kip` (ca "Bóng điều khiển kiểu lệch"): nhịp dựng bàn (`ban(...)`) chạy dưới đồng hồ tất định `DongHo` (như `chay`). Kỳ vọng các ca: KHÔNG đổi.
+- Không đổi `thong_so_pro.json` (khoá mới lấy mặc định từ `DNO`).
+
+### a. Cảnh 060749 từ 62 phim_tre 1, dính 65,921: KHÔNG phải lỗi luật mới, là giả định của thước cảnh. CHƯA sạch (không sửa code để né)
+- Tách (`tach.py`: nạp não từ cây làm việc, thay từng sửa của lượt 2 trong bộ nhớ): bỏ riêng sửa `hai_tia` (cột mình + cột bên cùng có tia trong dung_xa) → sạch;
+  bỏ riêng `tre_re` chạy khi không có vòng → sạch. Bỏ riêng các sửa khác (dung_xa dọc / ngang, thứ tự làn ngang, `diem_dung ca`, `mot_cot tren`, `_tra_vong now`) → vẫn dính.
+  Cả hai sửa chỉ đổi QUỸ ĐẠO sớm (vd `tre_re` bắn ở 62,767 việc múa, không có vòng); từ đó đường đi khác hẳn.
+- Nhịp quyết định 65,794: việc nhặt (13, 0), đường theo ô của nao/duong đi (13, 2) → (12, 2) → (12, 1) → (12, 0). `_huong_diem` trả None (lich_no): đi giữa ô như cũ.
+  Bom máy 131 ở (12, 5): trong bản ghi sức = 0 (không biết); não ước tầm theo máy đặt = 2 (chắc), nên thấy (12, 2) chỉ có tia từ 67,17 (bom mình (14, 2)).
+  `do/canh.py` coi sức không biết là 8 (`self.pw[...] or 8`) → tia cột 12 tới (12, 2) lúc 65,92 → dính.
+- Kiểm: cho bom 131 sức 2 (chỉ trong script chẩn đoán, `PW=131:2`): bản mới sạch; sức 3: dính. 8 hạt (`hat.py`, canh `hat` 0–7), sức 8 như thước:
+  bản mới dính hạt 0 và 7; TẮT CẢ BA (= 69a8198) dính hạt 1 (cùng 65,921, cùng ô (12, 2), việc nhặt). Sức 2: cả hai bản 8 / 8 sạch.
+  → Bản cũ cũng dính ở cảnh này, tuỳ quỹ đạo. Sửa code cho hạt 0 sạch là né may rủi, không sửa gì thật. Cần Claude chính quyết (thước cảnh, hoặc nhận cảnh này).
+
+### b. 3 ca bàn tay cũ
+- Phi tiêu ×2 (`kiem_v3`): đồng hồ ĐÃ cố định (100,0) trong ca; nhịp nhẹ KHÔNG do `tran_dat` mà do `_thu_loi` (máy gần, đường băng qua vùng sắp nổ) đặt `hoan` ở nhịp dựng bàn
+  cuối (ca_duong đổi đường nên `_thu_loi` bắn thêm 1 nhịp). Sửa: `n.nhe = n.hoan = False` trước nhịp ném. Nay ĐẠT.
+- Bóng điều khiển kiểu lệch (`kiem_goi_c`): nhịp dựng bàn trước chạy đồng hồ THẬT (lúc tắt ca_duong còn thấy `hoan_nhip_sau` khi dựng). Sửa: dựng bàn dưới `DongHo`. Nay tất định,
+  nhưng VẪN SAI, không phải do đồng hồ: kỳ vọng "kiểu lệch không muộn hơn cách cũ". Bật ca_duong: kiểu lệch Space 13,3577 (dat_kich 0,149), cách cũ (kip_lech tắt)
+  Space 13,3494 (0,141): cách cũ nay chạy xuống ô 113 theo làn, nhanh hơn 6 nhịp; kiểu lệch nhanh hơn 2 nhịp. Tắt ca_duong (đã tất định): 13,3743 / 13,3992 → ĐẠT.
+  Không đổi kỳ vọng. Đề nghị Claude chính chọn: (1) "cách cũ" của ca = kip_lech tắt VÀ ca_duong tắt (như các ca "luon tắt" ở lượt 2); hoặc (2) xem lại lối lệch Bóng điều khiển khi có ca_duong.
+
+### c. `tre_re` chỉ với việc có hẹn giờ
+- `tre_viec` = múa, nối (có vòng nối: mọi việc như cũ). Lý do chọn: `log_tre` cho thấy cảnh 232433 bắn `tre_re` không có vòng ở việc múa (93,47–93,64) và 1 lần "don" (91,998);
+  chỉ múa đã đủ giữ sạch (thử cả múa + don: cũng sạch).
+- Phát lại lô 21 (`dem_noi.py sua 085249 085603 085916`): nhịp muốn đi nửa ô 28,6 / 33,2 / 25,8 % → **31,2 / 35,9 / 28,3 %** (lượt 1: 35,9 / 41,1 / 34,5; nền 12,2 / 14,0 / 10,6).
+  di_vong 281 / 222 / 231 → 219 / 163 / 168. Vòng xong 11 / 10 / 10, hết đường 0 / 0 / 0. Phần còn thiếu so lượt 1 là các sửa an toàn khác của lượt 2 (vd `hai_tia`: 231 / 174 / 236).
+
+### Số tự kiểm trên bản cuối (lượt 3)
+- Bàn tay `do_dac/nang.sh PY -u nao_pro/kiem_pro.py --ban-tay`: **280 ĐẠT, 1 SAI** (Bóng điều khiển kiểu lệch, xem b), mã 1. Chưa đạt "HẾT (mã 0)".
+- Cảnh (`agent_noi/canh_noi.py`, 5 s): 232433 từ 92 phim_tre 1–3: 0 / 0; 060749 từ 152 phim_tre 1–3: 0 / 0; 060749 từ 62 phim_tre 2, 3: 0 / 0;
+  **060749 từ 62 phim_tre 1: dính 65,921** (xem a).
+- Diễn tập `cd nao_pro/do && PY dien_tap_dinh.py 1004 1005`: dính 0, hết đường 0, văng 0; `1018 1019`: 0 / 0 / 0.
+- Mã băm (`agent_noi/bam.sh`, 012959, 7.746 nhịp): tắt cả ba `a4e275d66e667464` (= 69a8198); tắt diem_nua_o `7803fbdc1cfb2a72` (= 94bdb85).
+- Phát lại lô 21: như mục c.
+### Còn lo / việc dở lượt 3
+1. Cảnh 060749 g62 pt1: chờ Claude chính quyết thước (sức bom máy không biết = 8 trong canh; não ước theo máy). 2. Bóng điều khiển kiểu lệch: chờ quyết (1) hay (2) ở mục b.
+3. Tỉ lệ đi nửa ô vẫn dưới lượt 1 (31 / 36 / 28 % so 36 / 41 / 35 %). 4. (vẫn dở, ngoài lượt này) chỗ trú lệch khi ô chưa sạch.
