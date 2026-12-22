@@ -3170,6 +3170,93 @@ def kiem_luot_khoa_rieng():
     return ok
 
 
+def _choi_mang(m, dx, dy, v, h, gio_mau, hien, no, pha=0.0, tre_phim=0.004, tre_o=0.004, bit=None):
+    """1 đòn Đinh lướt trên đồng hồ THẬT của máy mới (23/12/2026): game vẽ 120 khung/s, bot chỉ thấy vị trí ở các giờ mẫu gio_mau (ms, lấy từ bản ghi; hết thì mỗi 8,3 ms), phím ăn sau tre_phim, ô bom chốt tre_o sau Space.
+    hien = ms phím Đinh -> Đinh hiện; no = ms Space -> nổ (số ĐO của đúng cú đó); bit = (ms sau Space, ô bị bom chặn) -> dict(kq, dinh, no_dung, space, dx, dy lúc bấm, hao)"""
+    import kiem_luot as kl
+    from nguy import trung_nhieu
+    tt = kl.tt_(c=5, r=5, dx=dx, dy=dy, v=v); P = tt.o; m.mo_luot(tt, h); gx, gy = tt.x, tt.y; t0 = 100.0; mau = [t0 + z / 1000 for z in gio_mau]; tk = mau[0] + pha; phim = None; hen = []; viec = []; ra = dict(kq=None, dinh=False, no_dung=False, space=None, dx=None, dy=None, hao=False); t_no = o_bom = None; tia = []; s = 1 if h == 0 else -1; ts = mau.pop(0)
+    while ts < t0 + 2.6:
+        if tk <= ts:
+            t = tk; tk += 1 / 120
+            for z in [z for z in hen if z[0] <= t]: phim = z[1]; hen.remove(z)
+            if phim is not None: gx += kl.VEC[phim][0] * v / 120; gy += kl.VEC[phim][1] * v / 120
+            for z in [z for z in viec if z[0] <= t]:
+                viec.remove(z); o = int((gy + 4) // 40) * 15 + int(gx // 40)
+                if z[1] == "pin": tt.bay[z[2]] = "pin"; tt.tui["pin"] -= 1
+                elif z[1] == "o": o_bom = o
+                elif z[1] == "bit": tt.bong[z[2]] = (t + 2.9, 4, False)
+                elif z[1] == "no" and tt.bay.pop(o_bom, None): t_no = t; tia = [kl.o_(i) for i, _ in kl.nen.canh(tt.luoi, o_bom, 8)]; ra["no_dung"] = o_bom == P
+            if t_no and t - t_no < 0.76 and trung_nhieu(gx, gy, tia, kl.so): ra["dinh"] = True
+            continue
+        tt.now = ts; tt.x, tt.y = gx, gy
+        if m.dang:
+            l = m.nhip(tt, True); ra["kq"] = l.xong or ra["kq"]; hh = None if l.xong else l.h
+            if hh != tt.h: hen.append((ts + tre_phim, hh)); tt.h = hh
+            if l.bam == "pin": viec.append((ts + hien / 1000, "pin", int((gy + 4) // 40) * 15 + int(gx // 40)))
+            if l.space:
+                ra.update(space=round((ts - t0) * 1e3), dx=round((gx - P % 15 * 40 - 20) * s, 1), dy=round(gy - P // 15 * 40 - 20, 1)); viec += [(ts + tre_o, "o"), (ts + no / 1000, "no")]
+                if bit: viec.append((ts + bit[0] / 1000, "bit", bit[1]))
+        ts = mau.pop(0) if mau else ts + 0.0083
+    ra["hao"] = tt.tui["pin"] < 2 and not ra["no_dung"]; return ra
+
+
+def kiem_dinh_mang_nhanh():
+    """ĐINH GÓC trên MẠNG NHANH (23/12/2026, lô 25: 4 / 4 lần dính là Đinh lướt; đề agent_dinh_mang_nhanh.md). 4 ca đầu dựng từ 4 cú dính THẬT (giờ mẫu, tốc, chỗ đứng, giờ nổ của bản ghi). Chỉ THÊM ca"""
+    import contextlib, io, traceback, kiem_luot as kl
+    ok = True; im = lambda: contextlib.redirect_stdout(io.StringIO())
+    def xem(ten, ham):
+        nonlocal ok
+        try: dung, *ct = ham()
+        except Exception as e: dung, ct = False, [repr(e), traceback.format_exc(limit=-2)]
+        ok &= bool(dung); print("ĐẠT " if dung else "SAI ", "Đinh mạng nhanh ·", ten, *(() if dung else ct))
+    def may(goc=True):
+        m = kl.don_no.Dinh()
+        if goc: m.goc = kl.don_no.GOC
+        return m
+    THAT = [("013827 giây 35,33", 0.3, 13.0, 320.0, 0, [-29, -19, -12, -5, 22, 30, 53, 60, 77, 80, 96], 22, 22, 0.0), ("014633 giây 60,03", 8.1, 12.8, 320.0, 1, [-27, -7, -3, 4, 27, 31, 38, 63, 80], 31, 12, 0.0),
+            ("015302 giây 36,99", -2.0, 12.9, 288.0, 0, [-28, -22, -18, -12, -3, 26, 29, 49, 73, 94, 98, 114], 29, 19, 0.0), ("015302 giây 53,15 (phím vừa đảo)", -5.3, 14.3, 288.0, 0, [-27, -7, 1, 7, 14, 24, 47, 51, 69, 91, 115, 139, 147, 151, 168, 190], 38, 17, 0.0)]
+    for ten, dx, dy, v, h, gio, hien, no, pha in THAT:
+        def ca(dx=dx, dy=dy, v=v, h=h, gio=gio, hien=hien, no=no, pha=pha):
+            x = dx if h == 0 else -dx; cu = [_choi_mang(may(False), x, dy, v, h, gio, hien, no, pha + k * 0.0014) for k in range(6)]; moi = [_choi_mang(may(), x, dy, v, h, gio, hien, no, pha + k * 0.0014) for k in range(6)]
+            return any(z["dinh"] for z in cu) and all(z["kq"] == "an" and z["no_dung"] and not z["dinh"] for z in moi), "cũ:", cu, "mới:", moi
+        xem(f"cú dính thật {ten}: lướt cũ dính trên cùng giờ mẫu + giờ nổ, Đinh góc nổ đúng ô mà không dính (6 pha khung hình)", ca)
+    NO = [12, 17, 21, 25, 30, 37, 51, 75]; NHIP = [5, 20, 6, 24, 7, 8, 21, 5]
+    def quet(goc, bit=None):
+        c = dict(dinh=0, no=0, hao=0, bo=0); xau = []
+        for v in (200.0, 256.0, 288.0, 320.0, 333.0):
+            for h in (0, 1):
+                for dx, dy in ((0, 0), (9, -12), (-15, 6), (14, 12)):
+                    for k, no in enumerate(NO):
+                        g = [-30]; [g.append(g[-1] + NHIP[(k + q) % 8]) for q in range(80)]
+                        for tre_o in (0.002, min(0.02, (no - 6) / 1000)):
+                            z = _choi_mang(may(goc), dx, dy, v, h, g, 22 + 7 * k, no, 0.001 * k, 0.002 + 0.001 * k, tre_o, bit); x = "dinh" if z["dinh"] else "no" if z["no_dung"] else "hao" if z["hao"] else "bo"; c[x] += 1
+                            if x in ("dinh", "hao"): xau.append((v, h, dx, dy, no, tre_o, z))
+        return c, xau
+    def l1():
+        a, _ = quet(False); b, xau = quet(True); print("   lướt cũ:", a, "Đinh góc:", b); return b["dinh"] == 0 and b["hao"] == 0 and b["no"] >= a["no"] and a["dinh"] > 0, a, b, xau[:3]
+    xem("lưới 640 ca giờ nổ 12-75 ms (bảng đo máy mới), nhịp lắc 5-24 ms, ô bom chốt 2-20 ms sau Space: 0 dính, 0 hao Đinh, nổ đúng không ít hơn lướt cũ", l1)
+    def l2():
+        b, xau = quet(True, (4.0, 5 * 15 + 6)); return b["dinh"] == 0 and b["hao"] == 0, b, xau[:3]
+    xem("ô bên PHẢI bị bom chặn ngay sau Space: đứng yên ở góc đợi tia tan, không dính", l2)
+    def l3():
+        m = may(); return m.o_goc(18.2, 14.7) and not m.o_goc(17.4, 13.0) and not m.o_goc(16.5, 12.8) and not m.o_goc(15.7, 12.9) and not m.o_goc(11.8, 14.3) and not m.o_goc(19.8, 14.0) and not m.o_goc(18.0, 16.1), "o_goc"
+    xem("thước góc: 4 chỗ đứng của 4 cú dính thật đều bị bác; quá ranh cột (19,8) / ranh hàng (16,1) cũng bác", l3)
+    def l4():
+        m = may(); tt = kl.tt_(dx=18.2, dy=14.7); m.mo_luot(tt, 0); a = m.nhip(tt, True); tt.now += 0.03; b = m.nhip(tt, False); tt.now += 0.008; c = m.nhip(tt, True); tt.bay[tt.o] = "pin"; tt.x += 2.7; tt.now += 0.008; d = m.nhip(tt, True)
+        return a.bam is None and b.bam is None and c.bam == "pin" and not d.space, a, b, c, d
+    xem("chưa đứng yên đủ / não bác / thân vừa nhúc nhích thì không bấm Đinh, không Space", l4)
+    def l5():
+        out = []
+        for bat in (True, False):
+            B = [list("...............") for _ in range(13)]; B[6][7] = "M"
+            with im(): n, ban, tam, q, s, sk = ban_tay(["".join(x) for x in B], suc=8, so_bong=9, toc=10, may=[(13, 0)], xem=False)
+            n.tsp["mon"]["luot_goc"] = bat; n.mon.xoa(); n.tui = {**n.tui, "pin": 3}; tt = n.mon._tt_luot(8); out.append((n.mon.dl.goc is not None, n.mon.duyet_luot(tt, 6 * COT + 7, 0)))
+        return out[0] == (True, (True, "")) and out[1] == (False, (True, "")) and kl.don_no.Dinh().goc is None, out
+    xem("công tắc mon.luot_goc: bật thì não pro dùng Đinh góc + cửa duyet_goc, tắt thì lướt cũ; Dinh() mặc định (não boss) luôn là lướt cũ", l5)
+    return ok
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--trung", action="store_true", help="chỉ các ca phép tính trúng (bước 3 gói A)"); ap.add_argument("--ban-tay", action="store_true"); ap.add_argument("--giong", nargs="*"); ap.add_argument("--ban-ghi", nargs="*"); ap.add_argument("--cu", action="store_true", help="chỉ các ca dữ liệu cũ / review lô 6"); ap.add_argument("--nua-o", action="store_true", help="chỉ các ca nửa ô (bước 2 gói B)"); ap.add_argument("--goi-c", action="store_true", help="chỉ các ca món từ tư thế lệch (bước 2 gói C)"); a = ap.parse_args(); ok = True
     if not a.ban_tay and not a.giong and not a.ban_ghi and not a.cu and not a.nua_o and not a.goi_c and not a.trung: ap.error("cần --ban-tay, --giong FILE hoặc --ban-ghi FILE (không có gì để kiểm)")
@@ -3200,6 +3287,7 @@ if __name__ == "__main__":
         ok &= kiem_dinh_khong_khien()
         ok &= kiem_luot_doi_nhip()
         ok &= kiem_luot_khoa_rieng()
+        ok &= kiem_dinh_mang_nhanh()
         import kiem_canh; hong_c = []; kiem_canh.kiem(lambda ten, dung, *ct: (print("ĐẠT " if dung else "SAI ", ten, *(() if dung else ct)), dung or hong_c.append(ten))); ok &= not hong_c      # để CUỐI: bàn cảnh thay đồng hồ của não
         from vong_pro import VongPro
         s = {"nguoi": [{"id": "toi", "minh": True}, {"id": "m1", "minh": False}], "bong": [(1, 2, 3, 0, 0, 5, "A"), (2, 4, 3, 0, 0, 5, "B"), (3, 5, 3, 0, 0, 5, "")]}; s1, _ = VongPro._mot_kieu(None, s, {"toi": "A", "m1": ""}, None); VongPro.kieu_minh = set()

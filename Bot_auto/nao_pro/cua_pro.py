@@ -448,6 +448,23 @@ class CuaPro(Cua):
         san = self._san(bt, l)
         return not san.cham(x, y, self.now)[0] and bool(san.tim2(x, y).sach)
 
+    def duyet_goc(self, x, y, i, vao, ngang, cuoi, cho, giu, no_som):
+        """ĐINH GÓC (../mon/don_no.GOC): đi tới góc `vao` của ô Đinh i, đứng đợi `cho` giây (Đinh hiện), Space, đứng yên tới khi nổ (0 .. `giu` giây) rồi chạy tới `ngang`, `cuoi`. Bom nổ no_som .. no_muon giây sau Space, theo mạng nhanh nhất đo được.
+        Mọi chỗ đứng + cả hai trường hợp đi sớm / đi muộn đều không chạm tia (kể cả bom nổ lây), tới nơi còn đường sống -> (được, lý do)"""
+        ts = self.ts; now = self.now; v = max(self.v, 60.0); dau = [(x, y)] if cho <= 0 else [(x, y), vao]; x0, y0 = dau[-1]; t1 = now + (abs(x0 - x) + abs(y0 - y)) / v + max(cho, 0.0)
+        bu = ts["tre_server_gap"] - ts["bot_bien_no_gap"]; cu = self.dinh; self.dinh = cu | {i}
+        try: bt, l = self._lich([(i, now, self.tt.minh["suc"])], {-10 - len(self.cho): (t1 + no_som + bu, t1 + _dn.LUOT["no_muon"] + bu)})
+        finally: self.dinh = cu
+        san = self._san(bt, l, True)
+        if cho > 0:
+            if not san.doan(dau, now)[0]: return False, "duong_vao"
+            if any(san.cham(x0, y0, t1 - cho * k)[0] for k in (0.75, 0.5, 0.25, 0.0)): return False, "cho_dinh"
+        if any(san.cham(x0, y0, t1 + giu * k / 4)[0] for k in range(5)): return False, "dung_goc"
+        for g in (0.0, giu):
+            ok, t, _ = san.doan([(x0, y0), (ngang[0], y0), cuoi], t1 + g)
+            if not ok: return False, "duong_ra"
+        san.now = t; kq = san.tim2(*cuoi); return (True, "") if any(kq.du(j) >= 0.05 for j in kq.sach) else (False, "het_duong_lui")
+
     def duyet_luot(self, x, y, i, h, vao, ngang, cuoi, nguong, cho):
         """ĐINH LƯỚT (../mon/don_no.Dinh): đi tới điểm `vao`, đợi `cho` giây (Đinh hiện), chạy ngang tới lệch `nguong` px thì Space, chạy tiếp tới `ngang` rồi `cuoi`. Bom ở ô i nổ 0,035-0,13 s sau Space.
         Suốt đường không chạm tia nào (kể cả bom nổ lây) và tới nơi vẫn còn đường sống -> (được, lý do)"""

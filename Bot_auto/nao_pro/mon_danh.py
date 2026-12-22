@@ -102,7 +102,7 @@ class MonDanh:
         self.xet_pin = None
         self.tia_cho = {}
         self.tia_da_doc = None
-        self.khoa_dinh = -9.0; self.dl = _dn.Dinh(); self.dl.doi_nhip = tuple(self.ts["luot_doi_nhip_han"]) if self.ts.get("luot_doi_nhip") else None; self.t_thu_luot = -9.0; self.vi_luot = ""; self.t_mon = {}; self.hut = {}; self.so = {"remote": 3, "dart": 3, "pin": 3, "khien": 3}; self.kip = None; self.t_kich = -9.0; self.buoc = None; self.t = 0.0; self.o = None; self.t_danh = -9.0; self.cho_nem = None; self.dinh_cu = set(); self.khien_tay = -9.0; self.luot = 0; self.kieu_cu = ""; self.da_dung = {}; self.t_bay = -9.0; self.cho_bay = None; self.o_bay = {}; self.het_tang = -9.0; self.hb = 0; self.dinh_bay = {}; self.t_mo_xong = -9.0; self.n_o_bay = True; self.nem_bo = None
+        self.khoa_dinh = -9.0; self.dl = _dn.Dinh(); self.dl.goc = _dn.GOC if self.ts.get("luot_goc") else None; self.dl.doi_nhip = tuple(self.ts["luot_doi_nhip_han"]) if self.ts.get("luot_doi_nhip") else None; self.t_thu_luot = -9.0; self.vi_luot = ""; self.t_mon = {}; self.hut = {}; self.so = {"remote": 3, "dart": 3, "pin": 3, "khien": 3}; self.kip = None; self.t_kich = -9.0; self.buoc = None; self.t = 0.0; self.o = None; self.t_danh = -9.0; self.cho_nem = None; self.dinh_cu = set(); self.khien_tay = -9.0; self.luot = 0; self.kieu_cu = ""; self.da_dung = {}; self.t_bay = -9.0; self.cho_bay = None; self.o_bay = {}; self.het_tang = -9.0; self.hb = 0; self.dinh_bay = {}; self.t_mo_xong = -9.0; self.n_o_bay = True; self.nem_bo = None
         self.t_nem_bo = {}; self.nho_nem = {}; self._nem_uv = {}; self.t_tim_nem = -9.0
         self.nl = self.kl = self.dung = None; self.t_nl_bo = {}; self.nl_khong = None; self.theo = []      # gói C: đòn ném lệch / kích lệch đang làm, đang đứng lệch chờ nổ, các cú đang theo dõi kết quả
         self.dinh_sot = {}; self.don_o = None; self.don_t = -9.0; self.vi_don = ""; self.pw_may = {}; self._n_tb = 0; self.vi_loi = ""      # Đinh MÌNH đã bấm mà đòn bỏ dở, còn nằm sàn {ô: [giờ, đã thấy trên sàn]}; ô / giờ mở lướt dọn (công tắc mon.dinh_don)
@@ -408,6 +408,9 @@ class MonDanh:
 
     def _duyet_luot(self, tt, o, h, cho=None):
         n = self.nao; vao, ngang, cuoi = self.dl.diem_luot(o, h); dy = tt.y - tam_px(o)[1]; L = _dn.LUOT; co = o in n.cua.dinh
+        if self.dl.goc:                                                      # ĐINH GÓC (mon.luot_goc)
+            if cho is None: cho = (0.0 if self.dl.o_goc((tt.x - tam_px(o)[0]) * (1 if h == 0 else -1), dy) else 0.02) if co else max(0.1 - (n.now - self.dl.t_pin), 0.02) if self.dl.dang and self.dl.t_pin else 0.12
+            return n.cua.duyet_goc(n.ban.minh.x, n.ban.minh.y, o, vao, ngang, cuoi, cho, self.dl.goc["giu"], self.ts.get("dinh_som_nhat", 0.012))
         if cho is None: cho = 0.0 if co and _dn.dy_du(tt.v)[0] <= dy <= _dn.dy_du(tt.v)[1] else 0.02 if co else max(0.1 - (n.now - self.dl.t_pin), 0.02) if self.dl.dang and self.dl.t_pin else 0.1
         return n.cua.duyet_luot(n.ban.minh.x, n.ban.minh.y, o, h, vao, ngang, cuoi, _dn.nguong_luot(tt.v, dy if cho <= 0 else L["dy"]), cho)
 
@@ -415,7 +418,7 @@ class MonDanh:
         """mở đòn Đinh lướt ngay tại ô đang đứng: máy đang kẹt trong tia + có đường lướt sống -> bool"""
         n = self.nao; now = n.now
         if now - self.t_thu_luot < self.ts["luot"]["nghi"]: return False
-        self.t_thu_luot = now; dg = n.td.danh_gia([i0], now + 0.25, 0.1, n.suc); kq = self._xet_dinh(i0, 0.25)
+        self.t_thu_luot = now; dg = n.td.danh_gia([i0], now + (0.35 if self.dl.goc else 0.25), 0.1, n.suc); kq = self._xet_dinh(i0, 0.35 if self.dl.goc else 0.25)
         if not self._hoi(self.khi.dinh, kq, dg, True): self._ghi_xet("pin", i0, kq, kq and kq.ly_do or "cach_cu", False, dg[0]); return False
         if self.ld.hon("pin", kq): return False                               # gói B việc 1c: món khác P cao hơn đã mở đòn ở nhịp này (kết quả ở ld.ra)
         tt = self._tt_luot(suat); x = self.dl.xet_luot(tt, i0); vi = x.ly_do
@@ -435,6 +438,7 @@ class MonDanh:
         n = self.nao; dg = n.td.danh_gia([o], n.now + 0.2, 0.1, n.suc); kq = self._xet_dinh(o, 0.2, self.khi.sap_dinh()); r = self._hoi(self.khi.dat_dinh, kq, dg)
         self.xet_pin = (n.now, o, kq, True)
         self._ghi_xet("pin", o, kq, "" if r else kq and kq.ly_do or "cach_cu", False, dg[0])
+        if r and self.dl.goc and self.dl.dang and getattr(self, "_tt_l", None) is not None and not self.dl.xet_luot(self._tt_l, o, (1 - self.dl.h,)).duoc: return False      # lối đang nhắm vừa có bẫy / bom / máy: chưa bấm Đinh (soi 22/12 #6a)
         if r and self.ts.get("dinh_loi_chac") and self.dl.dang and self.dl.o == o and self.dl.t_pin is None and getattr(self, "_tt_l", None) is not None:
             ok, vi = self._loi_chac(self._tt_l, o, self.dl.h)
             if not ok:

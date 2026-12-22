@@ -266,7 +266,7 @@ class NaoPro(VongNoi, BoNao):
         if d.dang != "luot_ra":
             chot, vi = self.mon.duyet_luot(t, o, d.h)
             if chot and d.t_pin is None: chot = self.mon.canh_luot(o); vi = "" if chot else "dich_di_mat"      # canh máy TRƯỚC khi đặt Đinh; đặt rồi là phải nổ
-            if not chot and (d.t_pin is None and (vi != "dich_di_mat" or now - d.t0 > 0.25) or any(a < now + 0.45 and b > now for a, b in san.khoang[o_cua(m.x, m.y)])): d.bo(vi)
+            if not chot and (d.t_pin is None and (vi != "dich_di_mat" or now - d.t0 > (d.goc["cho_dich"] if d.goc else 0.25)) or any(a < now + 0.45 and b > now for a, b in san.khoang[o_cua(m.x, m.y)])): d.bo(vi)
         dang = d.dang; l = d.nhip(t, chot) if dang else None
         if l is None or l.xong:
             kq = d.kq[-1][1] if d.kq else "?"
