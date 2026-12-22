@@ -53,6 +53,9 @@
 - ~04:29: soi Đinh góc XONG = (B), không có lỗi NẶNG chặn đánh tập. Nợ trước khi đánh NGƯỜI: 3 mục VỪA trong `tai_lieu/phan_tich/20261223_dinh_goc_soi1.md` (nổ lây ô bên lúc đứng góc; máy sát ô bên khi bấm Đinh; tia hàng dưới chạm thân mà không thấy).
 - ~04:55: lọc bản nối `3487a29` KHÔNG sạch: dính 1 (232433 g95,05), hết đường 3 (232433 g94,94; 232748 một cảnh; 060434 g29,81 pha farm); nối lên (gốc 35,2 → 40,5 %, quả cuối 52,6 → 59,1 %). Giao lại agent gói 2 `adcf345296014518c` sửa. CHƯA đánh lô 27.
 - **Đang chạy ~04:16:** agent soi Đinh góc `a1dcde867e5f3f8c4` (Claude thay Codex) · agent gói 2 nối `adcf345296014518c` · agent LÕI ĐI NỬA Ô viết lại `a8b07e0fb67166440` (đề `tai_lieu/de_bai/agent_di_khe_loi_moi.md`: mặc định là khe; gốc cũ: `chon_huong` lệch > 6 px là lái về tâm). Người dùng đi ngủ ~04:15, dặn cứ làm. Vào lô dùng `do_dac/vao_lo.sh` (giữ chỗ + tự đăng nhập lại).
+- **~06:35 23/12 (mới nhất):** gói 2 nối bản sửa `e2f333f` đã gộp = `d1c3112`, bốn công tắc (`tron_diem`, `tha_khe`, `hen_chac`, `bang_chac`) vẫn TẮT. Ba ca của bộ lọc 0425 đã gỡ, nhưng lợi nối (quả cuối điểm ≥ 0,08, ba mốc giờ) tụt từ 93 → 119 còn **93 → 108 (z +1,3, trong nhiễu)**: CHƯA đáng đánh lô 27.
+  - Ca dính 060749 g65,92 là lỗi BÀN GIẢ: quả 131 thiếu pw bị `canh.py` gán tầm 8, tầm thật 2. Đã sửa `canh.py` (`6b741f9`, đo từ tia thật; kiểm chéo với quả có pw đúng ~92 % số quả đo được).
+  - Đang chạy: lọc đủ bàn bản bật bốn công tắc (`thu-noi-4` `8801e77`) → `kiem_nhanh/20261223_0635_noi4`; agent `adcf345296014518c` tách chốt nào ăn mất lợi + đo `bang_chac` một mình; agent lõi nửa ô `a8b07e0fb67166440`.
 
 ## ★ ĐỔI MÁY 22/12/2026 ~16:45 — ĐỌC MỤC NÀY TRƯỚC (người dùng sang máy Mac kia)
 
