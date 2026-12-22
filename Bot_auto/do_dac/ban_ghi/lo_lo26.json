@@ -1,0 +1,111 @@
+{
+ "ten": "lo26",
+ "bat_dau": "2026-12-23 04:00:38",
+ "cu": "bd03e2fdf1",
+ "moi": "bd03e2fdf1",
+ "pid": 10274,
+ "tran": [
+  {
+   "file": "20261223_040054_pro.jsonl.gz",
+   "ban": "cu",
+   "dau_nao": "39f98703824fb80ca0f5930542f119684a9ffb5187a1234c671ec9746e328c96",
+   "guc": false,
+   "so_nhot": 0,
+   "mat_auto": 0,
+   "nguoi_that": [],
+   "tai": 2.7,
+   "ma": 0,
+   "dau_ban": "a97fdfeb",
+   "commit": "bd03e2fdf1",
+   "tai_dau": 4.0,
+   "tai_cuoi": 2.7,
+   "sach": true,
+   "mang": {
+    "tre_p50": 0.01062,
+    "tre_p95": 0.01319,
+    "lech_p95": 19.400000000000006,
+    "im_goi": 0.11441000000000034,
+    "dut_60": 1
+   },
+   "danh_bu": false
+  },
+  {
+   "file": "20261223_040409_pro.jsonl.gz",
+   "ban": "moi",
+   "dau_nao": "39f98703824fb80ca0f5930542f119684a9ffb5187a1234c671ec9746e328c96",
+   "guc": false,
+   "so_nhot": 0,
+   "mat_auto": 0,
+   "nguoi_that": [],
+   "tai": 2.7,
+   "ma": 0,
+   "dau_ban": "a97fdfeb",
+   "commit": "bd03e2fdf1",
+   "tai_dau": 2.7,
+   "tai_cuoi": 2.4,
+   "sach": true,
+   "mang": {
+    "tre_p50": 0.01101,
+    "tre_p95": 0.01764,
+    "lech_p95": 19.799999999999983,
+    "im_goi": 0.27468999999999255,
+    "dut_60": 0
+   },
+   "danh_bu": false
+  },
+  {
+   "file": "20261223_040723_pro.jsonl.gz",
+   "ban": "cu",
+   "dau_nao": "39f98703824fb80ca0f5930542f119684a9ffb5187a1234c671ec9746e328c96",
+   "guc": false,
+   "so_nhot": 0,
+   "mat_auto": 0,
+   "nguoi_that": [],
+   "tai": 3.1,
+   "ma": 0,
+   "dau_ban": "a97fdfeb",
+   "commit": "bd03e2fdf1",
+   "tai_dau": 2.6,
+   "tai_cuoi": 3.1,
+   "sach": true,
+   "mang": {
+    "tre_p50": 0.01105,
+    "tre_p95": 0.01612,
+    "lech_p95": 19.700000000000045,
+    "im_goi": 0.1318299999999999,
+    "dut_60": 6
+   },
+   "danh_bu": false
+  },
+  {
+   "file": "20261223_041037_pro.jsonl.gz",
+   "ban": "moi",
+   "dau_nao": "39f98703824fb80ca0f5930542f119684a9ffb5187a1234c671ec9746e328c96",
+   "guc": false,
+   "so_nhot": 0,
+   "mat_auto": 0,
+   "nguoi_that": [],
+   "tai": 2.6,
+   "ma": 0,
+   "dau_ban": "a97fdfeb",
+   "commit": "bd03e2fdf1",
+   "tai_dau": 3.1,
+   "tai_cuoi": 2.8,
+   "sach": true,
+   "mang": {
+    "tre_p50": 0.01025,
+    "tre_p95": 0.0128,
+    "lech_p95": 15.899999999999977,
+    "im_goi": 0.10040000000000049,
+    "dut_60": 0
+   },
+   "danh_bu": false
+  }
+ ],
+ "bo_kiem_may": false,
+ "thu_xem": false,
+ "ma_ra": 0,
+ "ma_phong": "R235",
+ "xong": "2026-12-23 04:13:52",
+ "don": "ok"
+}
