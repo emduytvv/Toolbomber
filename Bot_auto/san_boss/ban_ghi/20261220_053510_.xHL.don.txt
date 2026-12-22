@@ -1,0 +1,17 @@
+
+=== ban_ghi/20261220_053510_.xHL.jsonl.gz: 19 sự kiện
+  [  1.01] boss_pet           pet={'p7472688': '', 'p7474823': '', 'p5785824': ''}
+  [  3.21] boss_no            id=1 o=[10, 1] tu_space=None tu_kich=None
+  [  3.33] boss_dinh          lan=1 tu_no=0.134 don=0 o=[7, 6] mau=None
+  [  5.61] boss_dinh          lan=2 tu_no=2.412 don=0 o=[8, 7] mau=None
+  [  6.27] boss_no            id=12 o=[9, 2] tu_space=None tu_kich=None
+  [ 11.09] boss_dinh          lan=3 tu_no=4.814 don=0 o=[12, 11] mau=None
+  [ 11.43] boss_no            id=34 o=[12, 2] tu_space=None tu_kich=None
+  [ 12.77] boss_dinh          lan=4 tu_no=1.351 don=0 o=[8, 12] mau=None
+  [ 26.33] boss_dinh          lan=5 tu_no=14.912 don=0 o=[14, 10] mau=None
+  [ 27.21] boss_chet          gio=27.23 bien_mat=False so_nhot=5
+  [ 27.21] boss_tui_guc       moi=[[3, 0], [9, 2], [10, 10], [0, 12]] cu=[]
+  [ 27.26] boss_nhat          ma=33 o=[5, 8] vang=None mot_minh=True
+  [ 27.26] boss_nhat          ma=31 o=[5, 9] vang=None mot_minh=True
+không có số đo nào
+boss dính 5 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []

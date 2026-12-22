@@ -1,0 +1,32 @@
+
+=== ban_ghi/20261220_143333_.Marcelina.jsonl.gz: 28 sự kiện
+  [  0.00] boss_ket           o=[3, 5] px=[140.0, 220.0] giu=0 doi=1 giay=0.2
+  [  0.00] boss_ket           o=[3, 5] px=[140.0, 220.0] giu=0 doi=1 giay=1.22
+  [  0.00] boss_ket           o=[3, 5] px=[140.0, 220.0] giu=0 doi=1 giay=2.23
+  [  1.07] boss_pet           pet={'p9469596': '', 'p9470666': '', 'p9471851': '', 'p9468727': ''}
+  [  2.79] boss_dinh          lan=1 tu_no=None don=0 o=[11, 11] mau=None
+  [  3.01] boss_bam           mon=shield buoc=None
+  [  3.01] boss_khien_cuu     gio=3.01
+  [  3.09] boss_khien         con=2.84 noi=False con_cu=0.0 tre=0.089
+  [  3.29] boss_chieu         id=9 so=1 o=[11, 11]
+  [  4.28] boss_no            id=5 o=[6, 6] tu_space=None tu_kich=None
+  [  5.53] boss_khien         con=4.84 noi=True con_cu=0.39 tre=2.534
+  [  5.55] boss_ket           o=[0, 11] px=[20.0, 460.0] giu=0 doi=1 giay=1.23
+  [  5.86] boss_dinh          lan=2 tu_no=1.588 don=0 o=[13, 11] mau=None
+  [  6.69] boss_chieu         id=13 so=2 o=[13, 11]
+  [  9.39] boss_dinh          lan=3 tu_no=5.119 don=0 o=[14, 11] mau=None
+  [ 10.20] boss_chieu         id=16 so=3 o=[14, 11]
+  [ 10.29] boss_chieu         id=18 so=4 o=[12, 11]
+  [ 10.50] boss_khien_tat     lech=0.133
+  [ 11.56] boss_bam           mon=tshield buoc=None
+  [ 11.56] boss_che           con=1.1 khien_cu=0.0
+  [ 11.66] boss_khien         con=4.81 noi=False con_cu=0.0 tre=0.116
+  [ 11.73] boss_dinh          lan=4 tu_no=7.462 don=0 o=[13, 11] mau=None
+  [ 12.23] boss_chet          gio=12.25 bien_mat=False so_nhot=4
+  [ 12.23] boss_tui_guc       moi=[[14, 2], [8, 3], [0, 7], [3, 8], [6, 9]] cu=[[13, 11]]
+  [ 16.60] boss_khien_tat     lech=0.129
+SỐ ĐO:
+  khiên: bấm -> bộ nhớ báo lên (tre_mon): trung vị 0.116, nhỏ nhất 0.089, lớn nhất 2.534 s (n 3)
+  khiên nối: còn lại của khiên cũ lúc khiên mới ăn: trung vị 0.390, nhỏ nhất 0.390, lớn nhất 0.390 s (n 1)
+  khiên tắt lệch so với ms đã đọc (bien_khien): trung vị 0.131, nhỏ nhất 0.129, lớn nhất 0.133 s (n 2)
+boss dính 4 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []

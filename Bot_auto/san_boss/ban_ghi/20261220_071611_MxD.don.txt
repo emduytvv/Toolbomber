@@ -1,0 +1,54 @@
+
+=== ban_ghi/20261220_071611_MxD.jsonl.gz: 46 sự kiện
+  [  0.00] boss_ket           o=[5, 2] px=[220.0, 100.0] giu=0 doi=1 giay=0.18
+  [  0.00] boss_ket           o=[5, 2] px=[220.0, 100.0] giu=0 doi=1 giay=1.19
+  [  0.00] boss_ket           o=[5, 2] px=[220.0, 100.0] giu=0 doi=1 giay=2.2
+  [  0.16] boss_bam           mon=ginseng buoc=None
+  [  0.45] boss_sam           tre=0.301 chi_so=[7, 7, 10] gio=0.47
+  [  1.00] boss_pet           pet={'p7472688': '', 'p7474823': '', 'p5785824': ''}
+  [  3.03] boss_ket           o=[7, 1] px=[300.7, 60.0] giu=2 doi=1 giay=0.19
+  [  3.49] boss_no            id=7 o=[6, 2] tu_space=None tu_kich=None
+  [  3.49] boss_no            id=9 o=[8, 2] tu_space=None tu_kich=None
+  [  3.50] boss_bam           mon=remote buoc=None
+  [  3.50] boss_xa_bam        o=66 p=0.91 ra=0.21
+  [  3.60] boss_xa_dat        id=22 tre=0.09
+  [  3.73] boss_kich          id=[22] gia=0.12 p=0.0 khien=0.0
+  [  3.92] boss_no            id=22 o=[6, 4] tu_space=None tu_kich=0.206
+  [  3.98] boss_no            id=10 o=[9, 3] tu_space=None tu_kich=0.271
+  [  3.98] boss_no            id=12 o=[10, 3] tu_space=None tu_kich=0.271
+  [  5.37] boss_no            id=17 o=[5, 3] tu_space=None tu_kich=None
+  [  6.09] boss_no            id=19 o=[7, 1] tu_space=None tu_kich=None
+  [  6.09] boss_no            id=26 o=[5, 7] tu_space=None tu_kich=None
+  [  6.15] boss_dinh          lan=1 tu_no=0.071 don=0 o=[8, 5] mau=None
+  [  6.54] boss_chieu         id=33 so=1 o=[9, 5]
+  [  6.59] boss_chieu         id=34 so=2 o=[8, 5]
+  [  7.89] boss_bam           mon=tshield buoc=None
+  [  7.89] boss_che           con=1.1 khien_cu=0.0
+  [  7.94] boss_khien         con=4.85 noi=False con_cu=0.0 tre=0.051
+  [  8.41] boss_no            id=31 o=[2, 6] tu_space=None tu_kich=None
+  [  9.10] boss_no            id=42 o=[3, 7] tu_space=None tu_kich=None
+  [  9.32] boss_dinh          lan=2 tu_no=0.235 don=0 o=[6, 1] mau=None
+  [ 11.30] boss_bam           mon=glue buoc=None
+  [ 11.30] boss_keo           o=[7, 5] p=0.67 toc_boss=110
+  [ 12.16] boss_no            id=46 o=[5, 6] tu_space=None tu_kich=None
+  [ 12.66] boss_no            id=49 o=[8, 7] tu_space=None tu_kich=None
+  [ 12.89] boss_khien_tat     lech=0.12
+  [ 13.12] boss_no            id=50 o=[10, 5] tu_space=None tu_kich=None
+  [ 14.50] boss_bam           mon=shield buoc=None
+  [ 14.50] boss_khien_cuu     gio=14.5
+  [ 14.51] boss_dinh          lan=3 tu_no=1.381 don=0 o=[7, 7] mau=None
+  [ 14.64] minh_thoat         sau=0.073 nho=kim pet_da_cuu=0
+  [ 15.20] boss_chet          gio=15.21 bien_mat=False so_nhot=3
+  [ 15.20] boss_cham          px=[-20, -24] sau=0.69 guc=True
+  [ 15.20] boss_tui_guc       moi=[[4, 2], [12, 9], [6, 10], [0, 11]] cu=[[6, 6]]
+  [ 16.40] boss_no            id=58 o=[4, 8] tu_space=None tu_kich=None
+  [ 16.88] boss_no            id=60 o=[6, 8] tu_space=None tu_kich=None
+SỐ ĐO:
+  Sâm: bấm -> chỉ số tăng: trung vị 0.301, nhỏ nhất 0.301, lớn nhất 0.301 s (n 1)
+  Bóng điều khiển: bấm -> hiện: trung vị 0.090, nhỏ nhất 0.090, lớn nhất 0.090 s (n 1)
+  Bóng điều khiển: kích -> nổ (tre_kich): trung vị 0.271, nhỏ nhất 0.206, lớn nhất 0.271 s (n 3)
+  khiên: bấm -> bộ nhớ báo lên (tre_mon): trung vị 0.051, nhỏ nhất 0.051, lớn nhất 0.051 s (n 1)
+  khiên tắt lệch so với ms đã đọc (bien_khien): trung vị 0.120, nhỏ nhất 0.120, lớn nhất 0.120 s (n 1)
+  mình thoát nhốt nhờ kim: trung vị 0.073, nhỏ nhất 0.073, lớn nhất 0.073 s (n 1)
+boss dính 3 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []
+  tới gần lúc boss nhốt: lệch [-20, -24] px, sau 0.69 s -> GỤC

@@ -1,0 +1,34 @@
+
+=== ban_ghi/20261220_171803_.Marcelina.jsonl.gz: 30 sự kiện
+  [  0.00] boss_ket           o=[2, 3] px=[100.0, 140.0] giu=0 doi=1 giay=0.19
+  [  0.00] boss_ket           o=[2, 3] px=[100.0, 140.0] giu=0 doi=1 giay=1.2
+  [  0.00] boss_ket           o=[2, 3] px=[100.0, 140.0] giu=0 doi=1 giay=2.21
+  [  1.03] boss_pet           pet={'p9744871': '', 'p9745913': '', 'p9742706': '', 'p9743686': ''}
+  [  3.23] boss_dinh          lan=1 tu_no=None don=0 o=[5, 5] mau=None
+  [  3.67] boss_chieu         id=8 so=1 o=[5, 5]
+  [  3.85] boss_chieu         id=9 so=2 o=[6, 5]
+  [  5.04] boss_bam           mon=tshield buoc=None
+  [  5.04] boss_che           con=1.09 khien_cu=0.0
+  [  5.11] boss_khien         con=4.85 noi=False con_cu=0.0 tre=0.07
+  [  6.28] boss_ket           o=[5, 1] px=[220.1, 60.0] giu=0 doi=1 giay=0.47
+  [  6.36] boss_dinh          lan=2 tu_no=None don=0 o=[10, 3] mau=None
+  [  7.10] boss_chieu         id=17 so=3 o=[10, 3]
+  [  9.71] boss_dinh          lan=3 tu_no=None don=0 o=[12, 5] mau=None
+  [ 10.08] boss_khien_tat     lech=0.124
+  [ 10.08] boss_bam           mon=shield buoc=None
+  [ 10.08] boss_khien_cuu     gio=10.08
+  [ 10.22] minh_thoat         sau=0.064 nho=kim pet_da_cuu=0
+  [ 10.54] boss_chieu         id=19 so=4 o=[12, 5]
+  [ 11.89] boss_hut           mon=shield
+  [ 11.89] boss_bam           mon=tshield buoc=None
+  [ 11.89] boss_che           con=1.1 khien_cu=0.0
+  [ 11.97] boss_khien         con=4.85 noi=False con_cu=0.0 tre=0.074
+  [ 13.09] boss_dinh          lan=4 tu_no=None don=0 o=[10, 9] mau=None
+  [ 13.59] boss_chet          gio=13.6 bien_mat=False so_nhot=4
+  [ 13.59] boss_tui_guc       moi=[[1, 1], [1, 8], [6, 10], [11, 10], [8, 11]] cu=[[11, 8]]
+  [ 16.93] boss_khien_tat     lech=0.12
+SỐ ĐO:
+  khiên: bấm -> bộ nhớ báo lên (tre_mon): trung vị 0.072, nhỏ nhất 0.070, lớn nhất 0.074 s (n 2)
+  khiên tắt lệch so với ms đã đọc (bien_khien): trung vị 0.122, nhỏ nhất 0.120, lớn nhất 0.124 s (n 2)
+  mình thoát nhốt nhờ kim: trung vị 0.064, nhỏ nhất 0.064, lớn nhất 0.064 s (n 1)
+boss dính 4 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []

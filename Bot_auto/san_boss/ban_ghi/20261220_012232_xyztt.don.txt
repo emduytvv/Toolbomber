@@ -1,0 +1,32 @@
+
+=== ban_ghi/20261220_012232_xyztt.jsonl.gz: 31 sự kiện
+  [  1.02] boss_pet           pet={'p5785824': '', 'p4514879': ''}
+  [  3.21] boss_no            id=2 o=[10, 11] tu_space=None tu_kich=None
+  [  3.24] boss_ket           o=[9, 12] px=[383.0, 500.0] giu=3 doi=1 giay=2.47
+  [  3.53] boss_no            id=4 o=[11, 12] tu_space=None tu_kich=None
+  [  6.32] boss_no            id=5 o=[9, 12] tu_space=None tu_kich=None
+  [  6.35] boss_ket           o=[3, 8] px=[141.2, 340.0] giu=0 doi=1 giay=0.47
+  [  7.75] boss_no            id=11 o=[5, 10] tu_space=None tu_kich=None
+  [  9.39] boss_no            id=16 o=[3, 8] tu_space=None tu_kich=None
+  [ 10.09] boss_dinh          lan=1 tu_no=0.701 don=0 o=[7, 6] mau=None
+  [ 10.78] boss_no            id=20 o=[4, 3] tu_space=None tu_kich=None
+  [ 12.43] boss_no            id=24 o=[9, 2] tu_space=None tu_kich=None
+  [ 13.16] boss_dinh          lan=2 tu_no=0.727 don=0 o=[7, 3] mau=None
+  [ 13.85] boss_no            id=32 o=[5, 2] tu_space=None tu_kich=None
+  [ 16.91] boss_ket           o=[5, 4] px=[220.0, 178.3] giu=0 doi=3 giay=0.82
+  [ 18.74] boss_no            id=44 o=[3, 4] tu_space=None tu_kich=None
+  [ 18.74] boss_ket           o=[5, 0] px=[217.5, 20.0] giu=1 doi=0 giay=0.28
+  [ 21.11] boss_no            id=48 o=[3, 0] tu_space=None tu_kich=None
+  [ 21.76] boss_no            id=49 o=[5, 0] tu_space=None tu_kich=None
+  [ 21.78] boss_ket           o=[5, 4] px=[220.0, 176.2] giu=3 doi=2 giay=0.65
+  [ 25.86] boss_dinh          lan=3 tu_no=4.089 don=0 o=[14, 2] mau=None
+  [ 28.80] boss_khien         con=4.85 noi=False con_cu=0.0 tre=508.19
+  [ 33.76] boss_khien_tat     lech=0.124
+  [ 36.68] boss_dinh          lan=4 tu_no=14.917 don=0 o=[7, 6] mau=None
+  [ 48.17] boss_dinh          lan=5 tu_no=26.399 don=0 o=[10, 11] mau=None
+  [ 50.06] boss_chet          gio=50.06 bien_mat=False so_nhot=5
+  [ 50.06] boss_tui_guc       moi=[[2, 4], [10, 4], [4, 12]] cu=[[9, 11]]
+SỐ ĐO:
+  khiên: bấm -> bộ nhớ báo lên (tre_mon): trung vị 508.190, nhỏ nhất 508.190, lớn nhất 508.190 s (n 1)
+  khiên tắt lệch so với ms đã đọc (bien_khien): trung vị 0.124, nhỏ nhất 0.124, lớn nhất 0.124 s (n 1)
+boss dính 5 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []

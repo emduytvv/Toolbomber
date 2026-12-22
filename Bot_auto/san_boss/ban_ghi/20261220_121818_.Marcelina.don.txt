@@ -1,0 +1,35 @@
+
+=== ban_ghi/20261220_121818_.Marcelina.jsonl.gz: 31 sự kiện
+  [  0.00] boss_ket           o=[13, 9] px=[540.0, 380.0] giu=3 doi=1 giay=0.18
+  [  0.00] boss_ket           o=[13, 9] px=[540.0, 380.0] giu=3 doi=1 giay=1.2
+  [  0.00] boss_ket           o=[13, 9] px=[540.0, 380.0] giu=3 doi=1 giay=2.22
+  [  1.02] boss_pet           pet={'p8702416': '', 'p9008969': '', 'p7472688': '', 'p7474823': ''}
+  [  3.09] boss_dinh_keo      dinh=True toc=1 px_s=332 o=[12, 9]
+  [  3.35] boss_dinh_keo      dinh=False toc=8 px_s=65 o=[12, 9]
+  [  3.35] boss_dinh          lan=1 tu_no=None don=0 o=[12, 9] mau=None
+  [  3.78] boss_chieu         id=9 so=1 o=[12, 9]
+  [  3.92] boss_chieu         id=10 so=2 o=[12, 8]
+  [  5.15] boss_bam           mon=tshield buoc=None
+  [  5.15] boss_che           con=1.1 khien_cu=0.0
+  [  5.20] boss_khien         con=4.85 noi=False con_cu=0.0 tre=0.046
+  [  6.52] boss_dinh          lan=2 tu_no=None don=0 o=[13, 11] mau=None
+  [  6.96] boss_chieu         id=16 so=3 o=[13, 11]
+  [  9.56] boss_dinh          lan=3 tu_no=None don=0 o=[9, 5] mau=None
+  [  9.96] boss_ket           o=[1, 4] px=[60.0, 175.0] giu=1 doi=2 giay=0.19
+  [ 10.16] boss_khien_tat     lech=0.124
+  [ 10.59] boss_chieu         id=27 so=4 o=[9, 5]
+  [ 11.96] boss_bam           mon=shield buoc=None
+  [ 11.96] boss_che           con=1.1 khien_cu=0.0
+  [ 12.03] boss_khien         con=4.85 noi=False con_cu=0.0 tre=0.087
+  [ 13.15] boss_dinh          lan=4 tu_no=None don=0 o=[9, 10] mau=None
+  [ 14.27] boss_chet          gio=14.28 bien_mat=False so_nhot=4
+  [ 14.27] boss_cham          px=[-31, 40] sau=1.13 guc=True
+  [ 14.27] boss_tui_guc       moi=[[1, 1], [11, 3], [2, 10], [13, 10], [4, 11]] cu=[[9, 10]]
+  [ 14.30] boss_nhat          ma=33 o=[10, 9] vang=None mot_minh=True
+  [ 14.30] boss_nhat          ma=33 o=[10, 10] vang=None mot_minh=False
+  [ 17.00] boss_khien_tat     lech=0.132
+SỐ ĐO:
+  khiên: bấm -> bộ nhớ báo lên (tre_mon): trung vị 0.067, nhỏ nhất 0.046, lớn nhất 0.087 s (n 2)
+  khiên tắt lệch so với ms đã đọc (bien_khien): trung vị 0.128, nhỏ nhất 0.124, lớn nhất 0.132 s (n 2)
+boss dính 4 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []
+  tới gần lúc boss nhốt: lệch [-31, 40] px, sau 1.13 s -> GỤC

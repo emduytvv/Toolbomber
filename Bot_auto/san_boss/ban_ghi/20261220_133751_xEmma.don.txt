@@ -1,0 +1,32 @@
+
+=== ban_ghi/20261220_133751_xEmma.jsonl.gz: 29 sự kiện
+  [  0.00] boss_ket           o=[2, 10] px=[100.0, 420.0] giu=3 doi=1 giay=0.19
+  [  0.00] boss_ket           o=[2, 10] px=[100.0, 420.0] giu=3 doi=1 giay=1.2
+  [  0.00] boss_ket           o=[2, 10] px=[100.0, 420.0] giu=3 doi=1 giay=2.2
+  [  1.01] boss_pet           pet={'p8702416': '', 'p9008969': '', 'p7472688': '', 'p7474823': ''}
+  [  4.05] boss_no            id=6 o=[3, 8] tu_space=None tu_kich=None
+  [  4.82] boss_dinh          lan=1 tu_no=0.758 don=0 o=[6, 7] mau=None
+  [  5.26] boss_chieu         id=21 so=1 o=[6, 7]
+  [  5.47] boss_bam           mon=tshield buoc=None
+  [  5.47] boss_che           con=1.09 khien_cu=0.0
+  [  5.54] boss_khien         con=4.85 noi=False con_cu=0.0 tre=0.069
+  [ 10.51] boss_khien_tat     lech=0.127
+  [ 11.17] boss_ket           o=[2, 11] px=[97.2, 460.0] giu=3 doi=0 giay=0.2
+  [ 14.18] boss_dinh          lan=2 tu_no=10.125 don=0 o=[10, 10] mau=None
+  [ 15.05] boss_chieu         id=42 so=2 o=[10, 10]
+  [ 16.42] boss_bam           mon=tshield buoc=None
+  [ 16.42] boss_che           con=1.09 khien_cu=0.0
+  [ 16.46] boss_khien         con=4.85 noi=False con_cu=0.0 tre=0.048
+  [ 17.65] boss_dinh          lan=3 tu_no=13.593 don=0 o=[14, 8] mau=None
+  [ 18.26] boss_chieu         id=49 so=3 o=[14, 8]
+  [ 21.43] boss_khien_tat     lech=0.122
+  [ 23.23] boss_khien         con=4.85 noi=False con_cu=0.0 tre=6.816
+  [ 23.29] boss_dinh          lan=4 tu_no=19.232 don=0 o=[13, 5] mau=None
+  [ 24.29] boss_chet          gio=24.29 bien_mat=False so_nhot=4
+  [ 24.29] boss_tui_guc       moi=[[2, 4], [4, 4], [10, 5], [9, 6], [2, 7]] cu=[[14, 4]]
+  [ 24.33] boss_nhat          ma=31 o=[6, 6] vang=None mot_minh=True
+  [ 28.18] boss_khien_tat     lech=0.12
+SỐ ĐO:
+  khiên: bấm -> bộ nhớ báo lên (tre_mon): trung vị 0.069, nhỏ nhất 0.048, lớn nhất 6.816 s (n 3)
+  khiên tắt lệch so với ms đã đọc (bien_khien): trung vị 0.122, nhỏ nhất 0.120, lớn nhất 0.127 s (n 3)
+boss dính 4 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []

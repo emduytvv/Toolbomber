@@ -1,0 +1,31 @@
+16:43:08 khoa_chung: đang có trận thật, đợi xong mới chạy
+
+=== ban_ghi/20261220_163447_.Marcelina.jsonl.gz: 27 sự kiện
+  [  0.00] boss_ket           o=[0, 8] px=[20.0, 340.0] giu=3 doi=1 giay=0.19
+  [  0.00] boss_ket           o=[0, 8] px=[20.0, 340.0] giu=3 doi=1 giay=1.2
+  [  0.00] boss_ket           o=[0, 8] px=[20.0, 340.0] giu=3 doi=1 giay=2.21
+  [  1.03] boss_pet           pet={'p9743686': '', 'p9745913': '', 'p9744871': '', 'p9742706': ''}
+  [  1.52] boss_dinh          lan=1 tu_no=None don=0 o=[4, 6] mau=None
+  [  1.96] boss_chieu         id=5 so=1 o=[4, 6]
+  [  2.59] boss_bam           mon=tshield buoc=None
+  [  2.59] boss_che           con=1.1 khien_cu=0.0
+  [  2.68] boss_khien         con=4.85 noi=False con_cu=0.0 tre=0.083
+  [  7.18] boss_dinh          lan=2 tu_no=None don=0 o=[4, 10] mau=None
+  [  7.63] boss_khien_tat     lech=0.13
+  [  7.86] boss_chieu         id=16 so=2 o=[4, 10]
+  [  9.22] boss_bam           mon=tshield buoc=None
+  [  9.22] boss_che           con=1.1 khien_cu=0.0
+  [  9.30] boss_khien         con=4.85 noi=False con_cu=0.0 tre=0.077
+  [ 10.56] boss_dinh          lan=3 tu_no=None don=0 o=[9, 9] mau=None
+  [ 10.99] boss_chieu         id=23 so=3 o=[9, 9]
+  [ 11.22] boss_dinh_keo      dinh=True toc=1 px_s=338 o=[10, 9]
+  [ 13.57] boss_dinh_keo      dinh=False toc=8 px_s=67 o=[11, 6]
+  [ 13.57] boss_dinh          lan=4 tu_no=None don=0 o=[11, 6] mau=None
+  [ 14.27] boss_khien_tat     lech=0.124
+  [ 15.01] boss_chet          gio=15.02 bien_mat=False so_nhot=4
+  [ 15.01] boss_tui_guc       moi=[[14, 2], [7, 8], [14, 8], [11, 10], [11, 11]] cu=[[10, 5]]
+  [ 15.05] boss_nhat          ma=32 o=[8, 7] vang=None mot_minh=True
+SỐ ĐO:
+  khiên: bấm -> bộ nhớ báo lên (tre_mon): trung vị 0.080, nhỏ nhất 0.077, lớn nhất 0.083 s (n 2)
+  khiên tắt lệch so với ms đã đọc (bien_khien): trung vị 0.127, nhỏ nhất 0.124, lớn nhất 0.130 s (n 2)
+boss dính 4 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []

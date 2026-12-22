@@ -1,0 +1,7 @@
+
+=== ban_ghi/20261220_002828_xyztt.jsonl.gz: 3 sự kiện
+  [  1.00] boss_pet           pet={'p5785824': '', 'p7106575': '', 'p4514879': ''}
+  [  3.21] boss_no            id=1 o=[13, 2] tu_space=None tu_kich=None
+  [  3.89] boss_no            id=4 o=[10, 1] tu_space=None tu_kich=None
+không có số đo nào
+boss dính 0 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []

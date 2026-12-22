@@ -1,0 +1,69 @@
+
+=== ban_ghi/20261220_090215_MxD.jsonl.gz: 63 sự kiện
+  [  0.00] boss_ket           o=[1, 5] px=[60.0, 220.0] giu=0 doi=1 giay=0.19
+  [  0.00] boss_ket           o=[1, 5] px=[60.0, 220.0] giu=0 doi=1 giay=1.22
+  [  0.00] boss_ket           o=[1, 5] px=[60.0, 220.0] giu=0 doi=1 giay=2.22
+  [  0.14] boss_bam           mon=ginseng buoc=None
+  [  0.32] boss_bam           mon=shield buoc=None
+  [  0.32] boss_khien_cuu     gio=0.33
+  [  0.39] boss_khien         con=2.85 noi=False con_cu=0.0 tre=0.067
+  [  1.02] boss_pet           pet={'p7472688': '', 'p7474823': '', 'p5785824': ''}
+  [  3.35] boss_khien_tat     lech=0.127
+  [  3.36] boss_bam           mon=shield buoc=None
+  [  3.36] boss_khien_cuu     gio=3.36
+  [  3.52] minh_thoat         sau=0.096 nho=kim pet_da_cuu=0
+  [  3.72] boss_hut           mon=shield
+  [  3.72] boss_bam           mon=tshield buoc=None
+  [  3.72] boss_khien_cuu     gio=3.72
+  [  3.80] boss_khien         con=4.83 noi=False con_cu=0.0 tre=0.096
+  [  8.74] boss_khien_tat     lech=0.121
+  [  9.55] boss_no            id=21 o=[7, 6] tu_space=None tu_kich=None
+  [ 12.03] boss_bam           mon=remote buoc=None
+  [ 12.03] boss_xa_bam        o=115 p=0.39 ra=0.35
+  [ 12.11] boss_xa_dat        id=34 tre=0.072
+  [ 12.45] boss_bay_hut       mon=glue o=[10, 7]
+  [ 12.96] boss_no            id=28 o=[5, 5] tu_space=None tu_kich=None
+  [ 13.15] boss_kich          id=[34] gia=1.02 p=0.12 khien=0.0
+  [ 13.32] boss_no            id=34 o=[10, 7] tu_space=None tu_kich=0.18
+  [ 14.94] boss_bam           mon=spring buoc=None
+  [ 14.94] boss_nhay          o=[10, 10] huong=1 vi=het_duong
+  [ 15.03] boss_bam           mon=shield buoc=None
+  [ 15.03] boss_khien_cuu     gio=15.03
+  [ 15.10] boss_khien         con=2.85 noi=False con_cu=0.0 tre=0.073
+  [ 16.09] boss_bam           mon=remote buoc=None
+  [ 16.09] boss_xa_bam        o=115 p=0.67 ra=0.0
+  [ 16.12] boss_ket           o=[10, 7] px=[420.0, 300.0] giu=0 doi=1 giay=0.32
+  [ 16.19] boss_xa_dat        id=40 tre=0.088
+  [ 16.20] boss_kich          id=[40] gia=0.0 p=0.72 khien=1.75
+  [ 16.30] boss_no            id=40 o=[10, 7] tu_space=None tu_kich=0.125
+  [ 16.38] boss_no            id=37 o=[10, 11] tu_space=None tu_kich=0.192
+  [ 16.48] boss_bam           mon=remote buoc=None
+  [ 16.48] boss_xa_bam        o=117 p=0.61 ra=0.26
+  [ 16.56] boss_xa_dat        id=41 tre=0.087
+  [ 16.57] boss_kich          id=[41] gia=0.0 p=0.92 khien=1.38
+  [ 16.72] boss_no            id=41 o=[12, 7] tu_space=None tu_kich=0.156
+  [ 16.89] boss_bay_hut       mon=glue o=[12, 7]
+  [ 18.06] boss_khien_tat     lech=0.122
+  [ 18.23] boss_bam           mon=spring buoc=None
+  [ 18.23] boss_nhay          o=[8, 5] huong=2 vi=het_duong
+  [ 18.27] boss_dinh          lan=1 tu_no=1.553 don=0 o=[6, 6] mau=None
+  [ 18.57] boss_chieu         id=47 so=1 o=[7, 6]
+  [ 18.70] boss_chieu         id=48 so=2 o=[6, 6]
+  [ 19.04] boss_bam           mon=spring buoc=None
+  [ 19.04] boss_nhay          o=[8, 7] huong=3 vi=het_duong
+  [ 19.82] boss_no            id=43 o=[11, 7] tu_space=None tu_kich=None
+  [ 19.92] boss_khien         con=4.85 noi=False con_cu=0.0 tre=4.893
+  [ 21.04] boss_dinh          lan=2 tu_no=1.216 don=0 o=[10, 2] mau=None
+  [ 21.91] boss_chieu         id=52 so=3 o=[10, 2]
+  [ 24.47] boss_dinh          lan=3 tu_no=4.647 don=0 o=[8, 2] mau=None
+  [ 24.88] boss_khien_tat     lech=0.126
+  [ 25.16] boss_chet          gio=25.17 bien_mat=False so_nhot=3
+  [ 25.16] boss_tui_guc       moi=[[6, 0], [9, 0], [7, 3], [13, 7]] cu=[[7, 2]]
+  [ 25.19] boss_nhat          ma=31 o=[4, 8] vang=None mot_minh=True
+SỐ ĐO:
+  khiên: bấm -> bộ nhớ báo lên (tre_mon): trung vị 0.084, nhỏ nhất 0.067, lớn nhất 4.893 s (n 4)
+  khiên tắt lệch so với ms đã đọc (bien_khien): trung vị 0.124, nhỏ nhất 0.121, lớn nhất 0.127 s (n 4)
+  mình thoát nhốt nhờ kim: trung vị 0.096, nhỏ nhất 0.096, lớn nhất 0.096 s (n 1)
+  Bóng điều khiển: bấm -> hiện: trung vị 0.087, nhỏ nhất 0.072, lớn nhất 0.088 s (n 3)
+  Bóng điều khiển: kích -> nổ (tre_kich): trung vị 0.168, nhỏ nhất 0.125, lớn nhất 0.192 s (n 4)
+boss dính 3 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []

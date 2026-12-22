@@ -1,0 +1,23 @@
+
+=== ban_ghi/20261220_032603_.Marcelina.jsonl.gz: 21 sự kiện
+  [  1.00] boss_pet           pet={'p7472688': '', 'p7474823': '', 'p5785824': ''}
+  [  3.56] boss_no            id=4 o=[4, 1] tu_space=None tu_kich=None
+  [  4.33] boss_ket           o=[3, 0] px=[141.9, 20.0] giu=3 doi=0 giay=3.44
+  [  5.12] boss_dinh          lan=1 tu_no=1.545 don=0 o=[9, 10] mau=None
+  [  9.53] boss_dinh          lan=2 tu_no=5.973 don=0 o=[13, 8] mau=None
+  [ 11.35] boss_no            id=29 o=[10, 1] tu_space=None tu_kich=None
+  [ 12.45] boss_dinh          lan=3 tu_no=1.091 don=0 o=[13, 8] mau=None
+  [ 13.46] boss_dinh_keo      dinh=True toc=1 px_s=335 o=[12, 7]
+  [ 13.79] boss_dinh_keo      dinh=False toc=8 px_s=64 o=[13, 7]
+  [ 13.79] boss_dinh          lan=4 tu_no=2.447 don=0 o=[13, 7] mau=None
+  [ 24.08] boss_khien         con=4.85 noi=False con_cu=0.0 tre=96.948
+  [ 24.25] boss_dinh          lan=5 tu_no=12.902 don=0 o=[14, 0] mau=None
+  [ 24.74] boss_chet          gio=24.75 bien_mat=False so_nhot=5
+  [ 24.74] boss_tui_guc       moi=[[7, 5], [11, 5], [1, 7], [9, 9]] cu=[]
+  [ 24.79] boss_nhat          ma=32 o=[7, 4] vang=None mot_minh=True
+  [ 29.05] boss_khien_tat     lech=0.122
+  [  0.00] boss_pet           pet={'p7472688': '', 'p7474823': '', 'p5785824': ''}
+SỐ ĐO:
+  khiên: bấm -> bộ nhớ báo lên (tre_mon): trung vị 96.948, nhỏ nhất 96.948, lớn nhất 96.948 s (n 1)
+  khiên tắt lệch so với ms đã đọc (bien_khien): trung vị 0.122, nhỏ nhất 0.122, lớn nhất 0.122 s (n 1)
+boss dính 5 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []

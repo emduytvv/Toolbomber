@@ -1,0 +1,24 @@
+
+=== ban_ghi/20261220_004248_xyztt.jsonl.gz: 20 sự kiện
+  [  0.00] boss_ket           o=[6, 9] px=[260.0, 380.0] giu=3 doi=1 giay=0.19
+  [  0.00] boss_ket           o=[6, 9] px=[260.0, 380.0] giu=3 doi=1 giay=1.21
+  [  0.00] boss_ket           o=[6, 9] px=[260.0, 380.0] giu=3 doi=1 giay=2.21
+  [  1.03] boss_pet           pet={'p5785824': '', 'p4514879': ''}
+  [  2.79] boss_ket           o=[8, 10] px=[340.0, 416.8] giu=0 doi=2 giay=0.52
+  [  4.91] boss_ket           o=[14, 7] px=[580.0, 302.8] giu=0 doi=3 giay=0.33
+  [  6.17] boss_dinh_keo      dinh=True toc=1 px_s=228 o=[5, 7]
+  [ 13.10] boss_dinh_keo      dinh=False toc=8 px_s=92 o=[2, 8]
+  [ 13.10] boss_dinh          lan=1 tu_no=None don=0 o=[2, 8] mau=None
+  [ 27.48] boss_dinh          lan=2 tu_no=None don=0 o=[0, 10] mau=None
+  [ 28.49] boss_chieu         id=37 so=1 o=[0, 10]
+  [ 29.61] boss_khien         con=4.85 noi=False con_cu=0.0 tre=802.916
+  [ 34.55] boss_khien_tat     lech=0.121
+  [ 41.35] boss_dinh          lan=3 tu_no=None don=0 o=[7, 4] mau=None
+  [ 42.96] boss_chet          gio=42.97 bien_mat=False so_nhot=3
+  [ 42.96] boss_cham          px=[-57, 7] sau=1.61 guc=True
+  [ 42.96] boss_tui_guc       moi=[[11, 2], [10, 6], [1, 8]] cu=[[6, 4]]
+SỐ ĐO:
+  khiên: bấm -> bộ nhớ báo lên (tre_mon): trung vị 802.916, nhỏ nhất 802.916, lớn nhất 802.916 s (n 1)
+  khiên tắt lệch so với ms đã đọc (bien_khien): trung vị 0.121, nhỏ nhất 0.121, lớn nhất 0.121 s (n 1)
+boss dính 3 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []
+  tới gần lúc boss nhốt: lệch [-57, 7] px, sau 1.61 s -> GỤC

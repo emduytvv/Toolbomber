@@ -1,0 +1,40 @@
+
+=== ban_ghi/20261220_065626_.xHL.jsonl.gz: 35 sự kiện
+  [  0.00] boss_ket           o=[3, 2] px=[140.0, 100.0] giu=0 doi=1 giay=0.19
+  [  0.00] boss_ket           o=[3, 2] px=[140.0, 100.0] giu=0 doi=1 giay=1.21
+  [  0.00] boss_ket           o=[3, 2] px=[140.0, 100.0] giu=0 doi=1 giay=2.23
+  [  0.09] boss_bam           mon=ginseng buoc=None
+  [  0.17] boss_sam           tre=0.066 chi_so=[8, 7, 10] gio=0.17
+  [  1.01] boss_pet           pet={'p7472688': '', 'p7474823': '', 'p5785824': ''}
+  [  3.57] boss_no            id=3 o=[6, 3] tu_space=None tu_kich=None
+  [  4.52] boss_no            id=8 o=[10, 8] tu_space=None tu_kich=None
+  [  4.53] boss_noi           o=[3, 5] p=0.92 w=0.8 kieu=kich_dich khien=0.0 suat=8
+  [  5.42] boss_no            id=14 o=[3, 5] tu_space=None tu_kich=None
+  [  6.92] boss_dinh_keo      dinh=True toc=1 px_s=317 o=[6, 5]
+  [ 13.32] boss_ket           o=[2, 2] px=[99.9, 100.0] giu=0 doi=1 giay=0.53
+  [ 13.93] boss_dinh_keo      dinh=False toc=8 px_s=60 o=[8, 3]
+  [ 13.93] boss_dinh          lan=1 tu_no=8.506 don=0 o=[8, 3] mau=None
+  [ 14.73] boss_chieu         id=33 so=1 o=[8, 3]
+  [ 15.14] boss_sam_het       dai=14.97
+  [ 16.08] boss_bam           mon=shield buoc=None
+  [ 16.08] boss_che           con=1.1 khien_cu=0.0
+  [ 16.13] boss_khien         con=4.85 noi=False con_cu=0.0 tre=0.054
+  [ 17.06] boss_no            id=32 o=[3, 2] tu_space=None tu_kich=None
+  [ 17.33] boss_dinh          lan=2 tu_no=0.269 don=0 o=[10, 5] mau=None
+  [ 18.12] boss_chieu         id=39 so=2 o=[10, 5]
+  [ 20.69] boss_dinh          lan=3 tu_no=3.634 don=0 o=[9, 6] mau=None
+  [ 21.10] boss_khien_tat     lech=0.125
+  [ 21.11] boss_bam           mon=shield buoc=None
+  [ 21.11] boss_khien_cuu     gio=21.11
+  [ 21.15] boss_khien         con=2.85 noi=False con_cu=0.0 tre=0.052
+  [ 21.32] boss_chet          gio=21.33 bien_mat=False so_nhot=3
+  [ 21.32] boss_cham          px=[0, 35] sau=0.62 guc=True
+  [ 21.32] boss_tui_guc       moi=[[6, 0], [4, 8], [4, 9], [4, 10]] cu=[[10, 7]]
+  [ 24.12] boss_khien_tat     lech=0.126
+SỐ ĐO:
+  Sâm: bấm -> chỉ số tăng: trung vị 0.066, nhỏ nhất 0.066, lớn nhất 0.066 s (n 1)
+  Sâm kéo dài (sam_dai): trung vị 14.970, nhỏ nhất 14.970, lớn nhất 14.970 s (n 1)
+  khiên: bấm -> bộ nhớ báo lên (tre_mon): trung vị 0.053, nhỏ nhất 0.052, lớn nhất 0.054 s (n 2)
+  khiên tắt lệch so với ms đã đọc (bien_khien): trung vị 0.126, nhỏ nhất 0.125, lớn nhất 0.126 s (n 2)
+boss dính 3 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []
+  tới gần lúc boss nhốt: lệch [0, 35] px, sau 0.62 s -> GỤC

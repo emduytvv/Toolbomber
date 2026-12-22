@@ -1,0 +1,19 @@
+
+=== ban_ghi/20261220_050530_.xHL.jsonl.gz: 19 sự kiện
+  [  0.99] boss_pet           pet={'p7472688': '', 'p7474823': '', 'p5785824': ''}
+  [  3.15] boss_no            id=2 o=[4, 11] tu_space=None tu_kich=None
+  [  7.25] boss_dinh          lan=1 tu_no=4.094 don=0 o=[8, 7] mau=None
+  [  7.90] boss_ket           o=[3, 4] px=[142.4, 180.0] giu=2 doi=1 giay=0.9
+  [  8.28] boss_dinh          lan=2 tu_no=5.112 don=0 o=[8, 5] mau=None
+  [ 10.34] boss_ket           o=[2, 5] px=[98.4, 220.0] giu=2 doi=0 giay=1.22
+  [ 10.91] boss_no            id=26 o=[3, 4] tu_space=None tu_kich=None
+  [ 12.34] boss_dinh          lan=3 tu_no=1.418 don=0 o=[1, 8] mau=None
+  [ 16.62] boss_dinh          lan=4 tu_no=5.704 don=0 o=[4, 8] mau=None
+  [ 19.89] boss_dinh          lan=5 tu_no=8.981 don=0 o=[2, 10] mau=None
+  [ 21.90] boss_chet          gio=21.91 bien_mat=False so_nhot=5
+  [ 21.90] boss_cham          px=[-21, -24] sau=2.0 guc=True
+  [ 21.90] boss_tui_guc       moi=[[10, 5], [2, 8], [5, 8], [7, 8]] cu=[]
+  [  0.00] boss_pet           pet={'p7472688': '', 'p7474823': '', 'p5785824': ''}
+không có số đo nào
+boss dính 5 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []
+  tới gần lúc boss nhốt: lệch [-21, -24] px, sau 2.0 s -> GỤC

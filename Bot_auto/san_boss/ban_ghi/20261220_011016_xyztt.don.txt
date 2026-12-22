@@ -1,0 +1,19 @@
+
+=== ban_ghi/20261220_011016_xyztt.jsonl.gz: 16 sự kiện
+  [  1.02] boss_pet           pet={'p5785824': '', 'p4514879': ''}
+  [  3.16] boss_no            id=2 o=[4, 11] tu_space=None tu_kich=None
+  [  3.47] boss_no            id=4 o=[5, 12] tu_space=None tu_kich=None
+  [  6.22] boss_no            id=9 o=[3, 12] tu_space=None tu_kich=None
+  [  6.83] boss_no            id=12 o=[2, 10] tu_space=None tu_kich=None
+  [  9.33] boss_no            id=21 o=[3, 7] tu_space=None tu_kich=None
+  [  9.99] boss_dinh          lan=1 tu_no=0.663 don=0 o=[9, 2] mau=None
+  [ 12.10] boss_no            id=31 o=[11, 12] tu_space=None tu_kich=None
+  [ 15.14] boss_no            id=41 o=[3, 8] tu_space=None tu_kich=None
+  [ 17.85] boss_ket           o=[6, 7] px=[260.0, 300.0] giu=1 doi=3 giay=0.19
+  [ 23.88] boss_dinh_keo      dinh=True toc=1 px_s=198 o=[4, 4]
+  [ 35.89] boss_dinh_keo      dinh=False toc=8 px_s=67 o=[13, 8]
+  [ 52.42] boss_dinh_keo      dinh=True toc=1 px_s=347 o=[1, 4]
+  [ 64.43] boss_dinh_keo      dinh=False toc=8 px_s=66 o=[2, 7]
+  [ 97.40] boss_dinh          lan=2 tu_no=82.262 don=0 o=[13, 9] mau=None
+không có số đo nào
+boss dính 2 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []

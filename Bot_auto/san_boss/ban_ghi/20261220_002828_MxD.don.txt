@@ -1,0 +1,14 @@
+
+=== ban_ghi/20261220_002828_MxD.jsonl.gz: 9 sự kiện
+  [  0.00] boss_ket           o=[7, 11] px=[300.0, 460.0] giu=3 doi=1 giay=0.19
+  [  0.00] boss_ket           o=[7, 11] px=[300.0, 460.0] giu=3 doi=1 giay=1.2
+  [  0.00] boss_ket           o=[7, 11] px=[300.0, 460.0] giu=3 doi=1 giay=2.22
+  [  1.02] boss_pet           pet={'p5785824': '', 'p7106575': '', 'p4514879': ''}
+  [  2.91] boss_bam           mon=ginseng buoc=None
+  [  3.17] boss_sam           tre=0.289 chi_so=[7, 7, 10] gio=3.21
+  [  3.27] boss_no            id=2 o=[7, 10] tu_space=None tu_kich=None
+  [  3.64] boss_no            id=3 o=[8, 9] tu_space=None tu_kich=None
+  [  3.64] boss_ket           o=[6, 11] px=[263.0, 460.0] giu=3 doi=1 giay=0.21
+SỐ ĐO:
+  Sâm: bấm -> chỉ số tăng: trung vị 0.289, nhỏ nhất 0.289, lớn nhất 0.289 s (n 1)
+boss dính 0 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []

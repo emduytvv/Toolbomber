@@ -1,0 +1,24 @@
+
+=== ban_ghi/20261220_003341_xyztt.jsonl.gz: 19 sự kiện
+  [  1.00] boss_pet           pet={'p5785824': '', 'p4514879': ''}
+  [  3.25] boss_no            id=2 o=[1, 8] tu_space=None tu_kich=None
+  [  3.59] boss_no            id=3 o=[0, 9] tu_space=None tu_kich=None
+  [  7.91] boss_no            id=11 o=[2, 8] tu_space=None tu_kich=None
+  [  8.86] boss_no            id=16 o=[2, 11] tu_space=None tu_kich=None
+  [ 12.00] boss_no            id=26 o=[3, 5] tu_space=None tu_kich=None
+  [ 12.73] boss_no            id=27 o=[2, 3] tu_space=None tu_kich=None
+  [ 12.75] boss_ket           o=[9, 0] px=[381.3, 20.0] giu=0 doi=1 giay=0.24
+  [ 15.12] boss_no            id=37 o=[11, 0] tu_space=None tu_kich=None
+  [ 15.80] boss_no            id=39 o=[9, 0] tu_space=None tu_kich=None
+  [ 17.09] boss_dinh          lan=1 tu_no=1.282 don=0 o=[10, 3] mau=None
+  [ 23.91] boss_khien         con=4.85 noi=False con_cu=0.0 tre=250.503
+  [ 24.09] boss_dinh          lan=2 tu_no=8.282 don=0 o=[12, 1] mau=None
+  [ 28.87] boss_khien_tat     lech=0.128
+  [ 55.42] boss_dinh          lan=3 tu_no=39.627 don=0 o=[8, 6] mau=None
+  [ 74.36] boss_dinh          lan=4 tu_no=58.55 don=0 o=[13, 7] mau=None
+  [ 91.44] boss_thu           cuoi=ufobroken
+  [104.33] boss_thu           cuoi=False
+SỐ ĐO:
+  khiên: bấm -> bộ nhớ báo lên (tre_mon): trung vị 250.503, nhỏ nhất 250.503, lớn nhất 250.503 s (n 1)
+  khiên tắt lệch so với ms đã đọc (bien_khien): trung vị 0.128, nhỏ nhất 0.128, lớn nhất 0.128 s (n 1)
+boss dính 4 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []

@@ -1,0 +1,32 @@
+
+=== ban_ghi/20261220_112550_.Marcelina.jsonl.gz: 29 sự kiện
+  [  0.00] boss_ket           o=[12, 10] px=[500.0, 420.0] giu=3 doi=1 giay=0.19
+  [  0.00] boss_ket           o=[12, 10] px=[500.0, 420.0] giu=3 doi=1 giay=1.22
+  [  0.00] boss_ket           o=[12, 10] px=[500.0, 420.0] giu=3 doi=1 giay=2.24
+  [  1.00] boss_pet           pet={'p7472688': '', 'p8702416': '', 'p7474823': '', 'p5785824': ''}
+  [  4.67] boss_dinh_keo      dinh=True toc=1 px_s=284 o=[12, 5]
+  [  4.94] boss_dinh_keo      dinh=False toc=8 px_s=65 o=[13, 5]
+  [  4.94] boss_dinh          lan=1 tu_no=None don=0 o=[13, 5] mau=None
+  [  5.38] boss_chieu         id=11 so=1 o=[13, 5]
+  [  5.45] boss_chieu         id=12 so=2 o=[12, 4]
+  [  6.74] boss_bam           mon=tshield buoc=None
+  [  6.74] boss_che           con=1.1 khien_cu=0.0
+  [  6.83] boss_khien         con=4.84 noi=False con_cu=0.0 tre=0.086
+  [  8.01] boss_dinh          lan=2 tu_no=None don=0 o=[8, 1] mau=None
+  [  8.44] boss_chieu         id=20 so=3 o=[8, 1]
+  [ 11.07] boss_dinh          lan=3 tu_no=None don=0 o=[7, 1] mau=None
+  [ 11.08] boss_ket           o=[5, 12] px=[220.0, 497.0] giu=1 doi=3 giay=0.89
+  [ 11.51] boss_chieu         id=23 so=4 o=[7, 1]
+  [ 11.78] boss_khien_tat     lech=0.122
+  [ 12.44] boss_dinh          lan=4 tu_no=None don=0 o=[10, 2] mau=None
+  [ 12.87] boss_bam           mon=tshield buoc=None
+  [ 12.87] boss_che           con=1.1 khien_cu=0.0
+  [ 12.93] boss_chet          gio=12.93 bien_mat=False so_nhot=4
+  [ 12.93] boss_tui_guc       moi=[[10, 1], [9, 4], [14, 7], [2, 9], [7, 11]] cu=[[10, 3]]
+  [ 12.96] boss_khien         con=4.85 noi=False con_cu=0.0 tre=0.086
+  [ 17.42] boss_mang          xau=True lang=0.15 tre=0.06
+  [ 17.92] boss_khien_tat     lech=0.122
+SỐ ĐO:
+  khiên: bấm -> bộ nhớ báo lên (tre_mon): trung vị 0.086, nhỏ nhất 0.086, lớn nhất 0.086 s (n 2)
+  khiên tắt lệch so với ms đã đọc (bien_khien): trung vị 0.122, nhỏ nhất 0.122, lớn nhất 0.122 s (n 2)
+boss dính 4 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []

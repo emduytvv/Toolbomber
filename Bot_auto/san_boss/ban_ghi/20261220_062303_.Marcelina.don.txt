@@ -1,0 +1,22 @@
+
+=== ban_ghi/20261220_062303_.Marcelina.jsonl.gz: 21 sự kiện
+  [  1.01] boss_pet           pet={'p7472688': '', 'p7474823': '', 'p5785824': ''}
+  [  3.56] boss_no            id=4 o=[10, 1] tu_space=None tu_kich=None
+  [  6.66] boss_dinh          lan=1 tu_no=3.102 don=0 o=[14, 3] mau=None
+  [  9.83] boss_dinh          lan=2 tu_no=6.262 don=0 o=[8, 1] mau=None
+  [ 10.82] boss_dinh_keo      dinh=True toc=1 px_s=276 o=[8, 2]
+  [ 12.10] boss_no            id=30 o=[5, 9] tu_space=None tu_kich=None
+  [ 13.03] boss_dinh_keo      dinh=False toc=8 px_s=67 o=[8, 2]
+  [ 13.03] boss_dinh          lan=3 tu_no=0.924 don=0 o=[8, 2] mau=None
+  [ 18.18] boss_ket           o=[6, 11] px=[258.4, 460.0] giu=0 doi=1 giay=0.46
+  [ 18.68] boss_no            id=47 o=[3, 12] tu_space=None tu_kich=None
+  [ 18.74] boss_dinh          lan=4 tu_no=0.072 don=0 o=[12, 10] mau=None
+  [ 23.25] boss_dinh          lan=5 tu_no=4.589 don=0 o=[12, 10] mau=None
+  [ 24.91] boss_chet          gio=24.92 bien_mat=False so_nhot=5
+  [ 24.91] boss_cham          px=[8, 28] sau=1.65 guc=True
+  [ 24.91] boss_tui_guc       moi=[[9, 1], [10, 1], [2, 4], [14, 4]] cu=[]
+  [ 24.94] boss_nhat          ma=99 o=[12, 10] vang=None mot_minh=True
+  [  0.00] boss_pet           pet={'p7472688': '', 'p7474823': '', 'p5785824': ''}
+không có số đo nào
+boss dính 5 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []
+  tới gần lúc boss nhốt: lệch [8, 28] px, sau 1.65 s -> GỤC

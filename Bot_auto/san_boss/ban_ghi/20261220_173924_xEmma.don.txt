@@ -1,0 +1,24 @@
+
+=== ban_ghi/20261220_173924_xEmma.jsonl.gz: 19 sự kiện
+  [  0.00] boss_ket           o=[13, 5] px=[540.0, 220.0] giu=1 doi=0 giay=0.19
+  [  0.00] boss_ket           o=[13, 5] px=[540.0, 220.0] giu=1 doi=0 giay=1.21
+  [  0.00] boss_ket           o=[13, 5] px=[540.0, 220.0] giu=1 doi=0 giay=2.23
+  [  1.05] boss_pet           pet={'p9743686': '', 'p9744871': '', 'p9745913': '', 'p9742706': ''}
+  [ 15.09] boss_dinh          lan=1 tu_no=None don=0 o=[4, 2] mau=None
+  [ 15.51] boss_chieu         id=25 so=1 o=[4, 2]
+  [ 16.87] boss_bam           mon=tshield buoc=None
+  [ 16.87] boss_che           con=1.1 khien_cu=0.0
+  [ 16.93] boss_khien         con=4.85 noi=False con_cu=0.0 tre=0.058
+  [ 18.25] boss_dinh          lan=2 tu_no=None don=0 o=[3, 2] mau=None
+  [ 18.66] boss_chieu         id=28 so=2 o=[3, 2]
+  [ 21.24] boss_dinh          lan=3 tu_no=None don=0 o=[3, 0] mau=None
+  [ 21.88] boss_khien_tat     lech=0.122
+  [ 22.25] boss_chieu         id=29 so=3 o=[3, 0]
+  [ 23.58] boss_bam           mon=tshield buoc=None
+  [ 23.58] boss_che           con=1.1 khien_cu=0.0
+  [ 23.69] boss_khien         con=4.85 noi=False con_cu=0.0 tre=0.086
+  [ 28.65] boss_khien_tat     lech=0.136
+SỐ ĐO:
+  khiên: bấm -> bộ nhớ báo lên (tre_mon): trung vị 0.072, nhỏ nhất 0.058, lớn nhất 0.086 s (n 2)
+  khiên tắt lệch so với ms đã đọc (bien_khien): trung vị 0.129, nhỏ nhất 0.122, lớn nhất 0.136 s (n 2)
+boss dính 3 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []

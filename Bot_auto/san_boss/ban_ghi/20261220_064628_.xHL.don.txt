@@ -1,0 +1,24 @@
+
+=== ban_ghi/20261220_064628_.xHL.jsonl.gz: 24 sự kiện
+  [  1.01] boss_pet           pet={'p7472688': '', 'p7474823': '', 'p5785824': ''}
+  [  3.20] boss_no            id=2 o=[10, 1] tu_space=None tu_kich=None
+  [  3.31] boss_dinh          lan=1 tu_no=0.1 don=0 o=[3, 6] mau=None
+  [  4.62] boss_dinh_keo      dinh=True toc=1 px_s=329 o=[2, 6]
+  [  5.22] boss_dinh_keo      dinh=False toc=8 px_s=67 o=[1, 6]
+  [  5.22] boss_dinh          lan=2 tu_no=2.021 don=0 o=[1, 6] mau=None
+  [  7.15] boss_no            id=18 o=[10, 2] tu_space=None tu_kich=None
+  [ 12.34] boss_no            id=30 o=[14, 3] tu_space=None tu_kich=None
+  [ 13.79] boss_dinh          lan=3 tu_no=1.452 don=0 o=[10, 8] mau=None
+  [ 49.41] boss_ket           o=[5, 6] px=[221.0, 260.0] giu=1 doi=0 giay=0.51
+  [ 50.11] boss_dinh          lan=4 tu_no=37.814 don=0 o=[12, 8] mau=None
+  [ 56.01] boss_dinh_keo      dinh=True toc=1 px_s=328 o=[13, 3]
+  [ 59.09] boss_dinh_keo      dinh=False toc=8 px_s=67 o=[13, 4]
+  [ 59.09] boss_dinh          lan=5 tu_no=46.791 don=0 o=[13, 4] mau=None
+  [ 60.01] boss_bam           mon=ginseng buoc=None
+  [ 60.09] boss_sam           tre=0.064 chi_so=[8, 7, 10] gio=60.09
+  [ 60.30] boss_chet          gio=60.32 bien_mat=False so_nhot=5
+  [ 60.30] boss_tui_guc       moi=[[0, 6], [9, 9], [2, 12], [5, 12]] cu=[[13, 3]]
+  [ 60.35] boss_nhat          ma=31 o=[9, 6] vang=None mot_minh=True
+SỐ ĐO:
+  Sâm: bấm -> chỉ số tăng: trung vị 0.064, nhỏ nhất 0.064, lớn nhất 0.064 s (n 1)
+boss dính 5 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []

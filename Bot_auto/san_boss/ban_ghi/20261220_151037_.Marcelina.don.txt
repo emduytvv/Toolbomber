@@ -1,0 +1,32 @@
+
+=== ban_ghi/20261220_151037_.Marcelina.jsonl.gz: 29 sự kiện
+  [  0.00] boss_ket           o=[1, 9] px=[60.0, 380.0] giu=3 doi=1 giay=0.18
+  [  0.00] boss_ket           o=[1, 9] px=[60.0, 380.0] giu=3 doi=1 giay=1.19
+  [  0.00] boss_ket           o=[1, 9] px=[60.0, 380.0] giu=3 doi=1 giay=2.2
+  [  1.01] boss_pet           pet={'p9470666': '', 'p9471851': '', 'p9468727': '', 'p9469596': ''}
+  [  4.35] boss_dinh_keo      dinh=True toc=1 px_s=261 o=[13, 7]
+  [  4.86] boss_dinh_keo      dinh=False toc=8 px_s=66 o=[14, 7]
+  [  4.86] boss_dinh          lan=1 tu_no=None don=0 o=[14, 7] mau=None
+  [  5.31] boss_chieu         id=10 so=1 o=[14, 7]
+  [  5.46] boss_chieu         id=11 so=2 o=[14, 6]
+  [  6.67] boss_bam           mon=tshield buoc=None
+  [  6.67] boss_che           con=1.09 khien_cu=0.0
+  [  6.74] boss_khien         con=4.85 noi=False con_cu=0.0 tre=0.078
+  [  7.89] boss_dinh          lan=2 tu_no=None don=0 o=[7, 12] mau=None
+  [  8.32] boss_chieu         id=20 so=3 o=[7, 12]
+  [ 10.38] boss_ket           o=[4, 1] px=[180.0, 67.7] giu=1 doi=3 giay=0.18
+  [ 10.88] boss_dinh          lan=3 tu_no=None don=0 o=[8, 10] mau=None
+  [ 11.69] boss_khien_tat     lech=0.125
+  [ 11.88] boss_chieu         id=22 so=4 o=[8, 10]
+  [ 13.24] boss_bam           mon=tshield buoc=None
+  [ 13.24] boss_che           con=1.1 khien_cu=0.0
+  [ 13.29] boss_khien         con=4.85 noi=False con_cu=0.0 tre=0.057
+  [ 14.44] boss_dinh          lan=4 tu_no=None don=0 o=[7, 12] mau=None
+  [ 15.21] boss_chet          gio=15.22 bien_mat=False so_nhot=4
+  [ 15.21] boss_tui_guc       moi=[[7, 1], [9, 2], [2, 4], [6, 8], [5, 12]] cu=[[8, 11]]
+  [ 15.24] boss_nhat          ma=31 o=[5, 10] vang=None mot_minh=True
+  [ 18.26] boss_khien_tat     lech=0.122
+SỐ ĐO:
+  khiên: bấm -> bộ nhớ báo lên (tre_mon): trung vị 0.068, nhỏ nhất 0.057, lớn nhất 0.078 s (n 2)
+  khiên tắt lệch so với ms đã đọc (bien_khien): trung vị 0.123, nhỏ nhất 0.122, lớn nhất 0.125 s (n 2)
+boss dính 4 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []

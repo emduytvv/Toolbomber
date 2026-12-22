@@ -1,0 +1,34 @@
+
+=== ban_ghi/20261220_185135_.Marcelina.jsonl.gz: 30 sự kiện
+  [  0.00] boss_ket           o=[1, 8] px=[60.0, 340.0] giu=3 doi=1 giay=0.2
+  [  0.00] boss_ket           o=[1, 8] px=[60.0, 340.0] giu=3 doi=1 giay=1.21
+  [  0.00] boss_ket           o=[1, 8] px=[60.0, 340.0] giu=3 doi=1 giay=2.21
+  [  1.00] boss_pet           pet={'p9743686': '', 'p9744871': '', 'p9742706': ''}
+  [  3.04] boss_no            id=2 o=[1, 8] tu_space=None tu_kich=None
+  [  6.12] boss_dinh          lan=1 tu_no=3.101 don=0 o=[9, 2] mau=None
+  [  6.33] boss_bam           mon=tshield buoc=None
+  [  6.33] boss_che           con=0.16 khien_cu=0.0
+  [  6.42] boss_khien         con=4.84 noi=False con_cu=0.0 tre=0.096
+  [  6.58] boss_chieu         id=22 so=1 o=[9, 2]
+  [  7.93] boss_dinh_keo      dinh=True toc=1 px_s=332 o=[11, 4]
+  [ 11.36] boss_khien_tat     lech=0.13
+  [ 19.98] boss_dinh_keo      dinh=False toc=8 px_s=65 o=[11, 8]
+  [ 23.95] boss_dinh_keo      dinh=True toc=1 px_s=332 o=[2, 3]
+  [ 25.34] boss_dinh_keo      dinh=False toc=8 px_s=65 o=[2, 3]
+  [ 25.34] boss_dinh          lan=2 tu_no=22.304 don=0 o=[2, 3] mau=None
+  [ 25.39] boss_bam           mon=shield buoc=None
+  [ 25.39] boss_khien_cuu     gio=25.39
+  [ 25.44] boss_khien         con=2.85 noi=False con_cu=0.0 tre=0.057
+  [ 25.78] boss_chieu         id=56 so=2 o=[2, 3]
+  [ 27.19] boss_khien         con=4.85 noi=True con_cu=1.07 tre=1.819
+  [ 28.39] boss_dinh          lan=3 tu_no=25.347 don=0 o=[0, 11] mau=None
+  [ 29.33] boss_chet          gio=29.33 bien_mat=False so_nhot=3
+  [ 29.33] boss_tui_guc       moi=[[4, 5], [4, 7], [5, 7], [7, 12]] cu=[[1, 10]]
+  [ 29.62] boss_nhat          ma=35 o=[4, 5] vang=None mot_minh=True
+  [ 29.62] boss_co_tui        ma=35 o=[4, 5]
+  [ 32.13] boss_khien_tat     lech=0.122
+SỐ ĐO:
+  khiên: bấm -> bộ nhớ báo lên (tre_mon): trung vị 0.096, nhỏ nhất 0.057, lớn nhất 1.819 s (n 3)
+  khiên tắt lệch so với ms đã đọc (bien_khien): trung vị 0.126, nhỏ nhất 0.122, lớn nhất 0.130 s (n 2)
+  khiên nối: còn lại của khiên cũ lúc khiên mới ăn: trung vị 1.070, nhỏ nhất 1.070, lớn nhất 1.070 s (n 1)
+boss dính 3 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []

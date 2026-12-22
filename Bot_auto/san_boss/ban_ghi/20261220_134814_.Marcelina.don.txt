@@ -1,0 +1,32 @@
+
+=== ban_ghi/20261220_134814_.Marcelina.jsonl.gz: 29 sự kiện
+  [  0.00] boss_ket           o=[13, 8] px=[540.0, 340.0] giu=3 doi=1 giay=0.19
+  [  0.00] boss_ket           o=[13, 8] px=[540.0, 340.0] giu=3 doi=1 giay=1.2
+  [  0.00] boss_ket           o=[13, 8] px=[540.0, 340.0] giu=3 doi=1 giay=2.21
+  [  1.00] boss_pet           pet={'p8702416': '', 'p9008969': '', 'p7474823': '', 'p7472688': ''}
+  [  3.83] boss_no            id=9 o=[12, 8] tu_space=None tu_kich=None
+  [  6.36] boss_ket           o=[9, 7] px=[382.1, 300.0] giu=3 doi=1 giay=0.23
+  [  7.33] boss_dinh          lan=1 tu_no=3.496 don=0 o=[3, 10] mau=None
+  [  8.12] boss_chieu         id=25 so=1 o=[3, 10]
+  [  9.48] boss_bam           mon=tshield buoc=None
+  [  9.48] boss_che           con=1.09 khien_cu=0.0
+  [  9.58] boss_khien         con=4.85 noi=False con_cu=0.0 tre=0.086
+  [ 10.82] boss_dinh          lan=2 tu_no=6.998 don=0 o=[7, 12] mau=None
+  [ 11.23] boss_chieu         id=31 so=2 o=[6, 12]
+  [ 11.23] boss_chieu         id=32 so=3 o=[7, 12]
+  [ 13.93] boss_dinh          lan=3 tu_no=10.089 don=0 o=[9, 6] mau=None
+  [ 14.03] boss_ket           o=[4, 1] px=[180.0, 60.0] giu=1 doi=0 giay=0.19
+  [ 14.54] boss_khien_tat     lech=0.126
+  [ 14.83] boss_chieu         id=36 so=4 o=[9, 6]
+  [ 16.18] boss_bam           mon=shield buoc=None
+  [ 16.18] boss_che           con=1.09 khien_cu=0.0
+  [ 16.26] boss_khien         con=4.85 noi=False con_cu=0.0 tre=0.079
+  [ 17.42] boss_dinh          lan=4 tu_no=13.588 don=0 o=[3, 9] mau=None
+  [ 18.21] boss_chet          gio=18.22 bien_mat=False so_nhot=4
+  [ 18.21] boss_tui_guc       moi=[[10, 3], [3, 7], [2, 8], [14, 8], [13, 10]] cu=[[4, 10]]
+  [ 18.24] boss_nhat          ma=31 o=[8, 8] vang=None mot_minh=True
+  [ 21.24] boss_khien_tat     lech=0.132
+SỐ ĐO:
+  khiên: bấm -> bộ nhớ báo lên (tre_mon): trung vị 0.082, nhỏ nhất 0.079, lớn nhất 0.086 s (n 2)
+  khiên tắt lệch so với ms đã đọc (bien_khien): trung vị 0.129, nhỏ nhất 0.126, lớn nhất 0.132 s (n 2)
+boss dính 4 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []

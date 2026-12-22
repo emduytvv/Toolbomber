@@ -1,0 +1,33 @@
+
+=== ban_ghi/20261220_020304_xHyo.jsonl.gz: 30 sự kiện
+  [  0.00] boss_ket           o=[13, 5] px=[540.0, 220.0] giu=1 doi=0 giay=0.19
+  [  0.00] boss_ket           o=[13, 5] px=[540.0, 220.0] giu=1 doi=0 giay=1.2
+  [  0.00] boss_ket           o=[13, 5] px=[540.0, 220.0] giu=1 doi=0 giay=2.22
+  [  1.02] boss_pet           pet={'p5785824': '', 'p7374701': '', 'p4514879': ''}
+  [  3.66] boss_dinh          lan=1 tu_no=None don=0 o=[11, 10] mau=None
+  [  4.41] boss_chieu         id=7 so=1 o=[11, 10]
+  [  5.76] boss_bam           mon=tshield buoc=None
+  [  5.76] boss_che           con=1.09 khien_cu=0.0
+  [  5.83] boss_khien         con=4.85 noi=False con_cu=0.0 tre=0.071
+  [  7.18] boss_dinh          lan=2 tu_no=None don=0 o=[13, 8] mau=None
+  [  7.62] boss_chieu         id=16 so=2 o=[13, 8]
+  [ 10.25] boss_dinh          lan=3 tu_no=None don=0 o=[12, 11] mau=None
+  [ 10.64] boss_ket           o=[2, 3] px=[92.7, 140.0] giu=2 doi=0 giay=0.19
+  [ 10.80] boss_khien_tat     lech=0.13
+  [ 12.24] boss_chet          gio=12.24 bien_mat=False so_nhot=3
+  [ 12.24] boss_tui_guc       moi=[[6, 7], [14, 7], [6, 11], [8, 11]] cu=[[11, 10]]
+  [ 12.40] boss_nhat          ma=31 o=[7, 6] vang=None mot_minh=True
+  [ 12.57] boss_nhat          ma=32 o=[6, 6] vang=None mot_minh=True
+  [ 12.67] boss_nhat          ma=35 o=[6, 7] vang=None mot_minh=True
+  [ 12.67] boss_co_tui        ma=35 o=[6, 7]
+  [ 12.83] boss_nhat          ma=31 o=[5, 7] vang=None mot_minh=True
+  [ 12.96] boss_nhat          ma=33 o=[4, 7] vang=None mot_minh=True
+  [ 13.06] boss_nhat          ma=31 o=[4, 8] vang=None mot_minh=True
+  [ 13.16] boss_nhat          ma=32 o=[4, 9] vang=None mot_minh=True
+  [ 13.58] boss_nhat          ma=35 o=[6, 11] vang=None mot_minh=True
+  [ 13.58] boss_co_tui        ma=35 o=[6, 11]
+  [ 16.06] boss_nhat          ma=31 o=[14, 2] vang=None mot_minh=True
+SỐ ĐO:
+  khiên: bấm -> bộ nhớ báo lên (tre_mon): trung vị 0.071, nhỏ nhất 0.071, lớn nhất 0.071 s (n 1)
+  khiên tắt lệch so với ms đã đọc (bien_khien): trung vị 0.130, nhỏ nhất 0.130, lớn nhất 0.130 s (n 1)
+boss dính 3 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []

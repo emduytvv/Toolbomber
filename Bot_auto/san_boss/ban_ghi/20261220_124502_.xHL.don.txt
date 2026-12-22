@@ -1,0 +1,32 @@
+
+=== ban_ghi/20261220_124502_.xHL.jsonl.gz: 28 sự kiện
+  [  0.00] boss_ket           o=[10, 11] px=[420.0, 460.0] giu=3 doi=1 giay=0.19
+  [  0.00] boss_ket           o=[10, 11] px=[420.0, 460.0] giu=3 doi=1 giay=1.22
+  [  0.00] boss_ket           o=[10, 11] px=[420.0, 460.0] giu=3 doi=1 giay=2.22
+  [  1.03] boss_pet           pet={'p8702416': '', 'p9008969': '', 'p7472688': '', 'p7474823': ''}
+  [  3.51] boss_no            id=3 o=[10, 10] tu_space=None tu_kich=None
+  [  4.46] boss_dinh          lan=1 tu_no=0.958 don=0 o=[11, 9] mau=None
+  [  4.51] boss_cham          px=[-44, 5] sau=0.03 guc=False
+  [  4.92] boss_chieu         id=12 so=1 o=[11, 9]
+  [  6.27] boss_bam           mon=tshield buoc=None
+  [  6.27] boss_che           con=1.1 khien_cu=0.0
+  [  6.37] boss_khien         con=4.84 noi=False con_cu=0.0 tre=0.092
+  [  7.51] boss_no            id=18 o=[8, 11] tu_space=None tu_kich=None
+  [  7.51] boss_dinh          lan=2 tu_no=0.0 don=0 o=[3, 6] mau=None
+  [  7.95] boss_chieu         id=22 so=2 o=[3, 6]
+  [ 10.58] boss_dinh          lan=3 tu_no=3.062 don=0 o=[1, 5] mau=None
+  [ 10.59] boss_ket           o=[14, 11] px=[579.0, 460.0] giu=3 doi=0 giay=0.42
+  [ 11.31] boss_khien_tat     lech=0.128
+  [ 11.52] boss_chieu         id=25 so=3 o=[1, 5]
+  [ 12.87] boss_bam           mon=shield buoc=None
+  [ 12.87] boss_che           con=1.08 khien_cu=0.0
+  [ 12.96] boss_khien         con=4.85 noi=False con_cu=0.0 tre=0.06
+  [ 14.07] boss_dinh          lan=4 tu_no=6.558 don=0 o=[7, 5] mau=None
+  [ 14.57] boss_chet          gio=14.59 bien_mat=False so_nhot=4
+  [ 14.57] boss_tui_guc       moi=[[5, 2], [11, 5], [0, 6], [11, 8], [13, 8]] cu=[[8, 4]]
+  [ 17.91] boss_khien_tat     lech=0.125
+SỐ ĐO:
+  khiên: bấm -> bộ nhớ báo lên (tre_mon): trung vị 0.076, nhỏ nhất 0.060, lớn nhất 0.092 s (n 2)
+  khiên tắt lệch so với ms đã đọc (bien_khien): trung vị 0.127, nhỏ nhất 0.125, lớn nhất 0.128 s (n 2)
+boss dính 4 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []
+  tới gần lúc boss nhốt: lệch [-44, 5] px, sau 0.03 s -> thoát

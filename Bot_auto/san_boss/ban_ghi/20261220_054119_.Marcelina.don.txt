@@ -1,0 +1,38 @@
+
+=== ban_ghi/20261220_054119_.Marcelina.jsonl.gz: 34 sự kiện
+  [  1.03] boss_pet           pet={'p7472688': '', 'p7474823': '', 'p5785824': ''}
+  [  3.17] boss_no            id=2 o=[1, 4] tu_space=None tu_kich=None
+  [  5.91] boss_dinh          lan=1 tu_no=2.732 don=0 o=[4, 7] mau=None
+  [  8.12] boss_ket           o=[8, 5] px=[340.0, 220.0] giu=2 doi=1 giay=0.37
+  [  9.79] boss_no            id=23 o=[9, 3] tu_space=None tu_kich=None
+  [ 21.45] boss_thu           cuoi=owl
+  [ 28.73] boss_dinh_keo      dinh=True toc=1 px_s=144 o=[14, 11]
+  [ 40.78] boss_dinh_keo      dinh=False toc=1 px_s=65 o=[12, 1]
+  [ 41.55] boss_mang          xau=True lang=0.15 tre=0.039
+  [ 42.92] boss_mang          xau=False lang=0.03 tre=0.038
+  [ 45.03] boss_thu           cuoi=False
+  [ 53.28] boss_dinh          lan=2 tu_no=43.494 don=0 o=[10, 2] mau=None
+  [ 58.86] boss_khien         con=4.85 noi=False con_cu=0.0 tre=1142.66
+  [ 63.82] boss_khien_tat     lech=0.124
+  [ 64.31] boss_dinh          lan=3 tu_no=54.518 don=0 o=[8, 9] mau=None
+  [ 67.74] boss_dinh          lan=4 tu_no=57.947 don=0 o=[0, 11] mau=None
+  [ 73.33] boss_ket           o=[6, 7] px=[260.0, 300.0] giu=0 doi=1 giay=0.99
+  [ 90.01] boss_bam           mon=ginseng buoc=None
+  [ 90.08] boss_sam           tre=0.076 chi_so=[8, 7, 10] gio=90.09
+  [ 93.16] boss_no            id=149 o=[2, 9] tu_space=None tu_kich=None
+  [ 93.68] boss_bam           mon=remote buoc=None
+  [ 93.68] boss_xa_bam        o=164 p=0.78 ra=0.19
+  [ 96.15] boss_dinh          lan=5 tu_no=3.0 don=0 o=[12, 12] mau=None
+  [ 97.03] boss_bam           mon=spring buoc=None
+  [ 97.03] boss_nhay          o=[12, 9] huong=2 vi=cham
+  [ 97.43] boss_chet          gio=97.45 bien_mat=False so_nhot=5
+  [ 97.43] boss_cham          px=[0, 24] sau=1.29 guc=True
+  [ 97.43] boss_tui_guc       moi=[[4, 5], [0, 7], [4, 9], [8, 12]] cu=[[13, 12]]
+  [ 97.47] boss_nhat          ma=31 o=[12, 11] vang=None mot_minh=True
+  [ 97.67] boss_no            id=158 o=[13, 9] tu_space=None tu_kich=None
+SỐ ĐO:
+  khiên: bấm -> bộ nhớ báo lên (tre_mon): trung vị 1142.660, nhỏ nhất 1142.660, lớn nhất 1142.660 s (n 1)
+  khiên tắt lệch so với ms đã đọc (bien_khien): trung vị 0.124, nhỏ nhất 0.124, lớn nhất 0.124 s (n 1)
+  Sâm: bấm -> chỉ số tăng: trung vị 0.076, nhỏ nhất 0.076, lớn nhất 0.076 s (n 1)
+boss dính 5 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []
+  tới gần lúc boss nhốt: lệch [0, 24] px, sau 1.29 s -> GỤC

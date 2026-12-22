@@ -1,0 +1,39 @@
+
+=== ban_ghi/20261220_182345_.Marcelina.jsonl.gz: 34 sự kiện
+  [  0.00] boss_ket           o=[13, 9] px=[540.0, 380.0] giu=3 doi=1 giay=0.18
+  [  0.00] boss_ket           o=[13, 9] px=[540.0, 380.0] giu=3 doi=1 giay=1.19
+  [  0.00] boss_ket           o=[13, 9] px=[540.0, 380.0] giu=3 doi=1 giay=2.19
+  [  1.01] boss_pet           pet={'p9744871': '', 'p9745913': '', 'p9742706': '', 'p9743686': ''}
+  [  1.29] boss_dinh_keo      dinh=True toc=1 px_s=290 o=[12, 4]
+  [  1.48] boss_dinh_keo      dinh=False toc=8 px_s=65 o=[11, 4]
+  [  1.48] boss_dinh          lan=1 tu_no=None don=0 o=[11, 4] mau=None
+  [  1.48] boss_bam           mon=shield buoc=None
+  [  1.48] boss_khien_cuu     gio=1.49
+  [  1.58] boss_khien         con=2.84 noi=False con_cu=0.0 tre=0.102
+  [  1.81] boss_khien         con=4.85 noi=True con_cu=2.6 tre=0.332
+  [  2.42] boss_chieu         id=10 so=1 o=[11, 4]
+  [  6.73] boss_dinh_keo      dinh=True toc=1 px_s=332 o=[7, 6]
+  [  6.77] boss_khien_tat     lech=0.132
+  [ 18.77] boss_dinh_keo      dinh=False toc=8 px_s=68 o=[9, 10]
+  [ 19.78] boss_khien         con=4.84 noi=False con_cu=0.0 tre=18.307
+  [ 21.42] boss_dinh          lan=2 tu_no=None don=0 o=[7, 8] mau=None
+  [ 21.90] boss_chieu         id=45 so=2 o=[7, 8]
+  [ 24.47] boss_dinh          lan=3 tu_no=None don=0 o=[7, 11] mau=None
+  [ 24.76] boss_khien_tat     lech=0.127
+  [ 24.77] boss_bam           mon=shield buoc=None
+  [ 24.77] boss_khien_cuu     gio=24.77
+  [ 24.87] minh_thoat         sau=0.071 nho=kim pet_da_cuu=0
+  [ 25.34] boss_chieu         id=48 so=3 o=[7, 11]
+  [ 26.00] boss_dinh_keo      dinh=True toc=1 px_s=336 o=[10, 9]
+  [ 26.21] boss_dinh_keo      dinh=False toc=8 px_s=65 o=[10, 9]
+  [ 26.21] boss_dinh          lan=4 tu_no=None don=0 o=[10, 9] mau=None
+  [ 26.39] boss_khien         con=4.85 noi=False con_cu=0.0 tre=1.64
+  [ 26.71] boss_chet          gio=26.71 bien_mat=False so_nhot=4
+  [ 26.71] boss_tui_guc       moi=[[8, 2], [13, 3], [7, 4], [8, 6], [5, 7]] cu=[[9, 9]]
+  [ 31.36] boss_khien_tat     lech=0.128
+SỐ ĐO:
+  khiên: bấm -> bộ nhớ báo lên (tre_mon): trung vị 0.986, nhỏ nhất 0.102, lớn nhất 18.307 s (n 4)
+  khiên nối: còn lại của khiên cũ lúc khiên mới ăn: trung vị 2.600, nhỏ nhất 2.600, lớn nhất 2.600 s (n 1)
+  khiên tắt lệch so với ms đã đọc (bien_khien): trung vị 0.128, nhỏ nhất 0.127, lớn nhất 0.132 s (n 3)
+  mình thoát nhốt nhờ kim: trung vị 0.071, nhỏ nhất 0.071, lớn nhất 0.071 s (n 1)
+boss dính 4 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []

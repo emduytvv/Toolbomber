@@ -1,0 +1,33 @@
+
+=== ban_ghi/20261220_125707_.Marcelina.jsonl.gz: 31 sự kiện
+  [  0.00] boss_ket           o=[9, 2] px=[380.0, 100.0] giu=0 doi=1 giay=0.19
+  [  0.00] boss_ket           o=[9, 2] px=[380.0, 100.0] giu=0 doi=1 giay=1.2
+  [  0.00] boss_ket           o=[9, 2] px=[380.0, 100.0] giu=0 doi=1 giay=2.21
+  [  1.01] boss_pet           pet={'p7474823': '', 'p9008969': '', 'p8702416': '', 'p7472688': ''}
+  [  2.66] boss_ket           o=[4, 1] px=[180.0, 63.4] giu=1 doi=3 giay=0.19
+  [  3.26] boss_dinh          lan=1 tu_no=None don=0 o=[7, 4] mau=None
+  [  3.56] boss_no            id=9 o=[9, 3] tu_space=None tu_kich=None
+  [  3.82] boss_ket           o=[4, 1] px=[180.0, 63.2] giu=1 doi=3 giay=0.18
+  [  4.02] boss_chieu         id=20 so=1 o=[7, 4]
+  [  4.75] boss_bam           mon=tshield buoc=None
+  [  4.75] boss_che           con=1.09 khien_cu=0.0
+  [  4.87] boss_khien         con=4.83 noi=False con_cu=0.0 tre=0.107
+  [  5.97] boss_dinh          lan=2 tu_no=2.418 don=0 o=[13, 8] mau=None
+  [  6.40] boss_chieu         id=28 so=2 o=[13, 8]
+  [  9.14] boss_dinh          lan=3 tu_no=5.575 don=0 o=[9, 11] mau=None
+  [  9.82] boss_khien_tat     lech=0.124
+  [ 10.06] boss_chieu         id=33 so=3 o=[9, 11]
+  [ 11.42] boss_bam           mon=shield buoc=None
+  [ 11.42] boss_che           con=1.1 khien_cu=0.0
+  [ 11.58] boss_khien         con=4.85 noi=False con_cu=0.0 tre=0.164
+  [ 12.66] boss_dinh          lan=4 tu_no=9.109 don=0 o=[11, 8] mau=None
+  [ 13.45] boss_chieu         id=43 so=4 o=[11, 8]
+  [ 16.03] boss_dinh          lan=5 tu_no=12.461 don=0 o=[8, 12] mau=None
+  [ 16.55] boss_khien_tat     lech=0.127
+  [ 17.91] boss_chet          gio=17.92 bien_mat=False so_nhot=5
+  [ 17.91] boss_tui_guc       moi=[[6, 1], [0, 8], [1, 8], [8, 9], [12, 11]] cu=[[7, 11]]
+  [ 17.96] boss_nhat          ma=33 o=[5, 11] vang=None mot_minh=False
+SỐ ĐO:
+  khiên: bấm -> bộ nhớ báo lên (tre_mon): trung vị 0.136, nhỏ nhất 0.107, lớn nhất 0.164 s (n 2)
+  khiên tắt lệch so với ms đã đọc (bien_khien): trung vị 0.126, nhỏ nhất 0.124, lớn nhất 0.127 s (n 2)
+boss dính 5 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []

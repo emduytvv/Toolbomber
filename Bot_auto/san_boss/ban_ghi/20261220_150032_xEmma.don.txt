@@ -1,0 +1,33 @@
+
+=== ban_ghi/20261220_150032_xEmma.jsonl.gz: 31 sự kiện
+  [  0.00] boss_ket           o=[1, 8] px=[60.0, 340.0] giu=3 doi=1 giay=0.19
+  [  0.00] boss_ket           o=[1, 8] px=[60.0, 340.0] giu=3 doi=1 giay=1.21
+  [  0.00] boss_ket           o=[1, 8] px=[60.0, 340.0] giu=3 doi=1 giay=2.21
+  [  1.05] boss_pet           pet={'p9469596': '', 'p9470666': '', 'p9471851': '', 'p9468727': ''}
+  [  3.67] boss_dinh_keo      dinh=True toc=1 px_s=321 o=[7, 10]
+  [  3.82] boss_no            id=7 o=[2, 7] tu_space=None tu_kich=None
+  [  4.17] boss_dinh_keo      dinh=False toc=8 px_s=66 o=[8, 10]
+  [  4.17] boss_dinh          lan=1 tu_no=0.351 don=0 o=[8, 10] mau=None
+  [  4.57] boss_chieu         id=16 so=1 o=[8, 10]
+  [  4.77] boss_chieu         id=17 so=2 o=[8, 9]
+  [  5.45] boss_no            id=13 o=[6, 11] tu_space=None tu_kich=None
+  [  5.93] boss_bam           mon=tshield buoc=None
+  [  5.93] boss_che           con=1.09 khien_cu=0.0
+  [  6.02] boss_khien         con=4.85 noi=False con_cu=0.0 tre=0.083
+  [  7.17] boss_no            id=15 o=[1, 4] tu_space=None tu_kich=None
+  [  7.20] boss_dinh          lan=2 tu_no=0.042 don=0 o=[11, 11] mau=None
+  [  7.67] boss_chieu         id=23 so=3 o=[11, 11]
+  [ 10.28] boss_dinh          lan=3 tu_no=3.117 don=0 o=[12, 10] mau=None
+  [ 10.98] boss_khien_tat     lech=0.123
+  [ 11.00] boss_chieu         id=26 so=4 o=[12, 10]
+  [ 12.37] boss_bam           mon=tshield buoc=None
+  [ 12.37] boss_che           con=1.09 khien_cu=0.0
+  [ 12.45] boss_khien         con=4.85 noi=False con_cu=0.0 tre=0.088
+  [ 13.60] boss_dinh          lan=4 tu_no=6.418 don=0 o=[14, 8] mau=None
+  [ 14.07] boss_chet          gio=14.08 bien_mat=False so_nhot=4
+  [ 14.07] boss_tui_guc       moi=[[7, 1], [12, 3], [0, 9], [2, 10], [10, 11]] cu=[[14, 9]]
+  [ 17.42] boss_khien_tat     lech=0.132
+SỐ ĐO:
+  khiên: bấm -> bộ nhớ báo lên (tre_mon): trung vị 0.085, nhỏ nhất 0.083, lớn nhất 0.088 s (n 2)
+  khiên tắt lệch so với ms đã đọc (bien_khien): trung vị 0.128, nhỏ nhất 0.123, lớn nhất 0.132 s (n 2)
+boss dính 4 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []

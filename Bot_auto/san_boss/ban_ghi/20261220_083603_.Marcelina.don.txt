@@ -1,0 +1,47 @@
+
+=== ban_ghi/20261220_083603_.Marcelina.jsonl.gz: 40 sự kiện
+  [  0.00] boss_ket           o=[14, 8] px=[580.0, 340.0] giu=3 doi=1 giay=0.19
+  [  0.00] boss_ket           o=[14, 8] px=[580.0, 340.0] giu=3 doi=1 giay=1.2
+  [  0.00] boss_ket           o=[14, 8] px=[580.0, 340.0] giu=3 doi=1 giay=2.22
+  [  0.10] boss_bam           mon=ginseng buoc=None
+  [  0.16] boss_sam           tre=0.069 chi_so=[8, 7, 10] gio=0.17
+  [  1.00] boss_pet           pet={'p7472688': '', 'p7474823': '', 'p5785824': ''}
+  [  3.23] boss_no            id=2 o=[14, 7] tu_space=None tu_kich=None
+  [  3.64] boss_bam           mon=remote buoc=None
+  [  3.64] boss_xa_bam        o=126 p=0.52 ra=0.17
+  [  4.23] boss_bam           mon=shield buoc=None
+  [  4.23] boss_khien_cuu     gio=4.23
+  [  4.33] boss_khien         con=2.85 noi=False con_cu=0.0 tre=0.1
+  [  4.33] boss_bam           mon=remote buoc=None
+  [  4.33] boss_xa_bam        o=170 p=0.9 ra=0.0
+  [  4.48] boss_mang          xau=True lang=0.15 tre=0.043
+  [  5.57] boss_mang          xau=False lang=0.0 tre=0.041
+  [  6.33] boss_no            id=16 o=[4, 7] tu_space=None tu_kich=None
+  [  7.29] boss_khien_tat     lech=0.126
+  [  7.88] boss_mang          xau=True lang=0.15 tre=0.04
+  [  7.89] boss_bam           mon=shield buoc=None
+  [  7.89] boss_khien_cuu     gio=7.89
+  [  9.09] boss_khien         con=2.38 noi=False con_cu=0.0 tre=1.207
+  [  9.09] boss_dinh          lan=1 tu_no=2.757 don=0 o=[13, 5] mau=None
+  [  9.79] boss_no            id=32 o=[12, 3] tu_space=None tu_kich=None
+  [ 10.95] boss_khien_tat     lech=0.129
+  [ 11.12] boss_mang          xau=False lang=0.01 tre=0.168
+  [ 11.12] boss_khien         con=2.9 noi=False con_cu=0.0 tre=3.24
+  [ 13.37] boss_bam           mon=remote buoc=None
+  [ 13.37] boss_xa_bam        o=86 p=0.45 ra=0.33
+  [ 14.12] boss_khien_tat     lech=0.121
+  [ 15.13] boss_sam_het       dai=14.98
+  [ 17.62] boss_mang          xau=True lang=0.16 tre=0.089
+  [ 20.52] boss_no            id=47 o=[8, 5] tu_space=None tu_kich=None
+  [ 30.17] boss_bam           mon=tshield buoc=None
+  [ 30.17] boss_khien_cuu     gio=30.18
+  [ 30.53] boss_hut           mon=tshield
+  [ 30.53] boss_bam           mon=tshield buoc=None
+  [ 30.53] boss_khien_cuu     gio=30.53
+  [ 30.88] boss_hut           mon=tshield
+SỐ ĐO:
+  Sâm: bấm -> chỉ số tăng: trung vị 0.069, nhỏ nhất 0.069, lớn nhất 0.069 s (n 1)
+  khiên: bấm -> bộ nhớ báo lên (tre_mon): trung vị 1.207, nhỏ nhất 0.100, lớn nhất 3.240 s (n 3)
+  khiên tắt lệch so với ms đã đọc (bien_khien): trung vị 0.126, nhỏ nhất 0.121, lớn nhất 0.129 s (n 3)
+  Sâm kéo dài (sam_dai): trung vị 14.980, nhỏ nhất 14.980, lớn nhất 14.980 s (n 1)
+boss dính 1 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []

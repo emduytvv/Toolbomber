@@ -1,0 +1,4 @@
+
+=== ban_ghi/20261220_185008_xEmma.jsonl.gz: 0 sự kiện
+không có số đo nào
+boss dính 0 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []

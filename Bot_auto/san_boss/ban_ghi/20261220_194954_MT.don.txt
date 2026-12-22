@@ -1,0 +1,60 @@
+
+=== ban_ghi/20261220_194954_MT.jsonl.gz: 52 sự kiện
+  [  0.00] boss_ket           o=[8, 9] px=[340.0, 380.0] giu=3 doi=1 giay=0.2
+  [  0.00] boss_ket           o=[8, 9] px=[340.0, 380.0] giu=3 doi=1 giay=1.21
+  [  0.00] boss_ket           o=[8, 9] px=[340.0, 380.0] giu=3 doi=1 giay=2.22
+  [  0.12] boss_bam           mon=ginseng buoc=None
+  [  0.36] boss_sam           tre=0.231 chi_so=[6, 6, 10] gio=0.36
+  [  1.02] boss_pet           pet={'p9743686': '', 'p9744871': '', 'p9742706': ''}
+  [  3.24] boss_don           tu=None den=khien so=1 cho=0.0 o=144 p=0.68 dinh_san=False
+  [  3.24] boss_bam           mon=shield buoc=khien
+  [  3.33] boss_khien         con=2.84 noi=False con_cu=0.0 tre=0.086
+  [  3.33] boss_don           tu=khien den=canh so=1 cho=0.086 khien=2.84
+  [  3.33] boss_bam           mon=pin buoc=canh
+  [  3.33] boss_don           tu=canh den=dinh so=1 cho=0.0 p=0.89 khien=2.84
+  [  3.41] boss_don           tu=dinh den=bong so=1 cho=0.063
+  [  3.46] boss_dinh          lan=1 tu_no=None don=1 o=[9, 10] mau=None
+  [  3.47] boss_don           tu=bong den=None so=1 cho=0.067 no=0.067
+  [  3.51] boss_cham          px=[0, 37] sau=0.03 guc=False
+  [  3.76] boss_khien         con=4.85 noi=True con_cu=2.42 tre=0.505
+  [  3.91] boss_chieu         id=8 so=1 o=[9, 10]
+  [  4.55] boss_bam           mon=glue buoc=None
+  [  4.55] boss_keo           o=[10, 9] p=0.78 toc_boss=333
+  [  4.65] boss_dinh_keo      dinh=True toc=1 px_s=333 o=[10, 9]
+  [  4.75] boss_no            id=9 o=[9, 8] tu_space=None tu_kich=None
+  [  4.75] boss_no            id=11 o=[9, 7] tu_space=None tu_kich=None
+  [  6.14] boss_ket           o=[8, 10] px=[340.0, 420.6] giu=0 doi=3 giay=0.34
+  [  7.88] boss_no            id=12 o=[10, 9] tu_space=None tu_kich=None
+  [  8.58] boss_no            id=13 o=[7, 11] tu_space=None tu_kich=None
+  [  8.71] boss_dinh_keo      dinh=False toc=8 px_s=66 o=[12, 10]
+  [  8.71] boss_dinh          lan=2 tu_no=0.13 don=1 o=[12, 10] mau=None
+  [  8.74] boss_khien_tat     lech=0.128
+  [  8.74] boss_bam           mon=tshield buoc=None
+  [  8.74] boss_che_som       con=0.36
+  [  8.82] boss_khien         con=4.85 noi=False con_cu=0.0 tre=0.094
+  [  9.20] boss_no            id=14 o=[8, 10] tu_space=None tu_kich=None
+  [  9.20] boss_no            id=15 o=[12, 9] tu_space=None tu_kich=None
+  [  9.20] boss_no            id=16 o=[14, 11] tu_space=None tu_kich=None
+  [ 12.27] boss_no            id=18 o=[12, 6] tu_space=None tu_kich=None
+  [ 12.27] boss_no            id=19 o=[12, 8] tu_space=None tu_kich=None
+  [ 13.49] boss_no            id=21 o=[11, 11] tu_space=None tu_kich=None
+  [ 13.79] boss_khien_tat     lech=0.126
+  [ 14.09] boss_no            id=23 o=[14, 9] tu_space=None tu_kich=None
+  [ 14.25] boss_dinh          lan=3 tu_no=0.155 don=1 o=[14, 8] mau=None
+  [ 15.37] boss_no            id=25 o=[13, 8] tu_space=None tu_kich=None
+  [ 15.67] boss_chet          gio=15.68 bien_mat=False so_nhot=3
+  [ 15.67] boss_cham          px=[0, -32] sau=1.44 guc=True
+  [ 15.67] boss_tui_guc       moi=[[14, 2], [6, 4], [13, 4], [10, 8]] cu=[[13, 9]]
+  [ 15.67] boss_dinh_tk       dat=1 no_ngay=1 xit=0 ly_do=[] con_san=0
+  [ 15.71] boss_nhat          ma=31 o=[14, 9] vang=None mot_minh=True
+  [ 16.12] boss_ket           o=[14, 9] px=[580.0, 378.2] giu=0 doi=3 giay=0.32
+  [ 16.62] boss_no            id=26 o=[12, 5] tu_space=None tu_kich=None
+SỐ ĐO:
+  Sâm: bấm -> chỉ số tăng: trung vị 0.231, nhỏ nhất 0.231, lớn nhất 0.231 s (n 1)
+  khiên: bấm -> bộ nhớ báo lên (tre_mon): trung vị 0.094, nhỏ nhất 0.086, lớn nhất 0.505 s (n 3)
+  bóng trên Đinh: Space -> nổ (tre_dinh_no): trung vị 0.067, nhỏ nhất 0.067, lớn nhất 0.067 s (n 1)
+  khiên nối: còn lại của khiên cũ lúc khiên mới ăn: trung vị 2.420, nhỏ nhất 2.420, lớn nhất 2.420 s (n 1)
+  khiên tắt lệch so với ms đã đọc (bien_khien): trung vị 0.127, nhỏ nhất 0.126, lớn nhất 0.128 s (n 2)
+boss dính 3 lần; đòn 1 mở 1, thả bóng 1, bỏ vì []
+  tới gần lúc boss nhốt: lệch [0, 37] px, sau 0.03 s -> thoát
+  tới gần lúc boss nhốt: lệch [0, -32] px, sau 1.44 s -> GỤC

@@ -1,0 +1,32 @@
+
+=== ban_ghi/20261220_012401_xyztt.jsonl.gz: 31 sự kiện
+  [  1.00] boss_pet           pet={'p5785824': '', 'p4514879': ''}
+  [  3.16] boss_no            id=3 o=[13, 4] tu_space=None tu_kich=None
+  [  3.53] boss_no            id=4 o=[14, 5] tu_space=None tu_kich=None
+  [  6.06] boss_dinh          lan=1 tu_no=2.533 don=0 o=[6, 7] mau=None
+  [  6.23] boss_no            id=6 o=[14, 3] tu_space=None tu_kich=None
+  [  6.87] boss_no            id=9 o=[12, 2] tu_space=None tu_kich=None
+  [  9.27] boss_no            id=17 o=[9, 2] tu_space=None tu_kich=None
+  [ 10.05] boss_no            id=23 o=[5, 2] tu_space=None tu_kich=None
+  [ 10.07] boss_ket           o=[0, 3] px=[20.0, 144.0] giu=2 doi=3 giay=0.32
+  [ 12.44] boss_no            id=28 o=[1, 4] tu_space=None tu_kich=None
+  [ 13.10] boss_no            id=31 o=[0, 3] tu_space=None tu_kich=None
+  [ 13.11] boss_ket           o=[0, 9] px=[20.0, 376.0] giu=3 doi=2 giay=0.26
+  [ 14.56] boss_ket           o=[0, 7] px=[20.0, 301.2] giu=1 doi=3 giay=1.08
+  [ 15.10] boss_dinh_keo      dinh=True toc=1 px_s=339 o=[6, 6]
+  [ 15.47] boss_no            id=41 o=[1, 8] tu_space=None tu_kich=None
+  [ 16.13] boss_no            id=42 o=[0, 9] tu_space=None tu_kich=None
+  [ 19.48] boss_no            id=47 o=[2, 11] tu_space=None tu_kich=None
+  [ 24.08] boss_no            id=50 o=[13, 8] tu_space=None tu_kich=None
+  [ 24.31] boss_dinh_keo      dinh=False toc=8 px_s=67 o=[2, 10]
+  [ 24.31] boss_dinh          lan=2 tu_no=0.233 don=0 o=[2, 10] mau=None
+  [ 25.60] boss_no            id=53 o=[12, 1] tu_space=None tu_kich=None
+  [ 38.40] boss_dinh_keo      dinh=True toc=1 px_s=267 o=[8, 12]
+  [ 39.13] boss_dinh_keo      dinh=False toc=8 px_s=67 o=[7, 12]
+  [ 39.13] boss_dinh          lan=3 tu_no=13.526 don=0 o=[7, 12] mau=None
+  [ 59.75] boss_dinh_keo      dinh=True toc=1 px_s=171 o=[13, 0]
+  [ 71.76] boss_dinh_keo      dinh=False toc=8 px_s=66 o=[13, 0]
+  [ 76.76] boss_ket           o=[8, 5] px=[340.0, 220.0] giu=2 doi=1 giay=0.51
+  [111.13] boss_dinh          lan=4 tu_no=85.527 don=0 o=[12, 12] mau=None
+không có số đo nào
+boss dính 4 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []

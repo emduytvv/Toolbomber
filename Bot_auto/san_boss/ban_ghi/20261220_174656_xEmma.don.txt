@@ -1,0 +1,32 @@
+
+=== ban_ghi/20261220_174656_xEmma.jsonl.gz: 29 sự kiện
+  [  0.00] boss_ket           o=[0, 4] px=[20.0, 180.0] giu=0 doi=1 giay=0.18
+  [  0.00] boss_ket           o=[0, 4] px=[20.0, 180.0] giu=0 doi=1 giay=1.19
+  [  0.00] boss_ket           o=[0, 4] px=[20.0, 180.0] giu=0 doi=1 giay=2.22
+  [  1.02] boss_pet           pet={'p9743686': '', 'p9745913': '', 'p9744871': '', 'p9742706': ''}
+  [  6.32] boss_ket           o=[0, 8] px=[20.0, 339.0] giu=1 doi=3 giay=0.56
+  [  7.58] boss_dinh          lan=1 tu_no=None don=0 o=[11, 2] mau=None
+  [  8.00] boss_chieu         id=16 so=1 o=[11, 2]
+  [  8.74] boss_dinh_keo      dinh=True toc=1 px_s=328 o=[9, 5]
+  [  9.39] boss_bam           mon=tshield buoc=None
+  [  9.39] boss_che           con=1.09 khien_cu=0.0
+  [  9.47] boss_khien         con=4.85 noi=False con_cu=0.0 tre=0.099
+  [ 10.63] boss_dinh_keo      dinh=False toc=8 px_s=66 o=[6, 5]
+  [ 10.63] boss_dinh          lan=2 tu_no=None don=0 o=[6, 5] mau=None
+  [ 11.06] boss_chieu         id=25 so=2 o=[6, 5]
+  [ 13.62] boss_dinh          lan=3 tu_no=None don=0 o=[11, 11] mau=None
+  [ 14.42] boss_chieu         id=30 so=3 o=[11, 11]
+  [ 14.43] boss_khien_tat     lech=0.126
+  [ 15.79] boss_bam           mon=tshield buoc=None
+  [ 15.79] boss_che           con=1.09 khien_cu=0.0
+  [ 15.86] boss_khien         con=4.85 noi=False con_cu=0.0 tre=0.097
+  [ 17.16] boss_dinh          lan=4 tu_no=None don=0 o=[12, 6] mau=None
+  [ 17.65] boss_chet          gio=17.66 bien_mat=False so_nhot=4
+  [ 17.65] boss_tui_guc       moi=[[0, 3], [5, 3], [4, 7], [1, 8], [9, 10]] cu=[[12, 7]]
+  [ 17.68] boss_nhat          ma=32 o=[6, 5] vang=None mot_minh=True
+  [ 20.83] boss_khien_tat     lech=0.127
+  [ 22.83] boss_mang          xau=True lang=0.15 tre=0.042
+SỐ ĐO:
+  khiên: bấm -> bộ nhớ báo lên (tre_mon): trung vị 0.098, nhỏ nhất 0.097, lớn nhất 0.099 s (n 2)
+  khiên tắt lệch so với ms đã đọc (bien_khien): trung vị 0.127, nhỏ nhất 0.126, lớn nhất 0.127 s (n 2)
+boss dính 4 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []

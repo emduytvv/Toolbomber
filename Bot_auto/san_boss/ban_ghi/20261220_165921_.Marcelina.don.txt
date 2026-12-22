@@ -1,0 +1,32 @@
+
+=== ban_ghi/20261220_165921_.Marcelina.jsonl.gz: 28 sự kiện
+  [  0.00] boss_ket           o=[14, 7] px=[580.0, 300.0] giu=1 doi=0 giay=0.19
+  [  0.00] boss_ket           o=[14, 7] px=[580.0, 300.0] giu=1 doi=0 giay=1.19
+  [  0.00] boss_ket           o=[14, 7] px=[580.0, 300.0] giu=1 doi=0 giay=2.22
+  [  1.01] boss_pet           pet={'p9744871': '', 'p9745913': '', 'p9742706': '', 'p9743686': ''}
+  [  4.02] boss_ket           o=[12, 4] px=[502.9, 180.0] giu=3 doi=1 giay=0.71
+  [  5.26] boss_dinh          lan=1 tu_no=None don=0 o=[11, 4] mau=None
+  [  5.32] boss_cham          px=[-32, -12] sau=0.06 guc=False
+  [  5.32] boss_nhat          ma=35 o=[12, 4] vang=None mot_minh=False
+  [  5.72] boss_chieu         id=14 so=1 o=[11, 4]
+  [  7.08] boss_bam           mon=tshield buoc=None
+  [  7.08] boss_che           con=1.09 khien_cu=0.0
+  [  7.15] boss_khien         con=4.85 noi=False con_cu=0.0 tre=0.058
+  [ 12.11] boss_khien_tat     lech=0.127
+  [ 16.42] boss_dinh          lan=2 tu_no=None don=0 o=[11, 11] mau=None
+  [ 16.86] boss_chieu         id=37 so=2 o=[11, 11]
+  [ 16.89] boss_chieu         id=38 so=3 o=[11, 10]
+  [ 18.21] boss_bam           mon=tshield buoc=None
+  [ 18.21] boss_che           con=1.1 khien_cu=0.0
+  [ 18.26] boss_khien         con=4.84 noi=False con_cu=0.0 tre=0.049
+  [ 19.42] boss_dinh          lan=3 tu_no=None don=0 o=[9, 3] mau=None
+  [ 19.85] boss_chieu         id=48 so=4 o=[9, 3]
+  [ 22.41] boss_dinh          lan=4 tu_no=None don=0 o=[11, 2] mau=None
+  [ 23.22] boss_khien_tat     lech=0.123
+  [ 23.51] boss_chet          gio=23.53 bien_mat=False so_nhot=4
+  [ 23.51] boss_tui_guc       moi=[[13, 4], [2, 6], [3, 8], [1, 9], [8, 9]] cu=[[10, 3]]
+SỐ ĐO:
+  khiên: bấm -> bộ nhớ báo lên (tre_mon): trung vị 0.054, nhỏ nhất 0.049, lớn nhất 0.058 s (n 2)
+  khiên tắt lệch so với ms đã đọc (bien_khien): trung vị 0.125, nhỏ nhất 0.123, lớn nhất 0.127 s (n 2)
+boss dính 4 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []
+  tới gần lúc boss nhốt: lệch [-32, -12] px, sau 0.06 s -> thoát

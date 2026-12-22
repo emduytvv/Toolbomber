@@ -1,0 +1,33 @@
+
+=== ban_ghi/20261220_143137_xEmma.jsonl.gz: 30 sự kiện
+  [  0.00] boss_ket           o=[11, 10] px=[460.0, 420.0] giu=1 doi=0 giay=0.19
+  [  0.00] boss_ket           o=[11, 10] px=[460.0, 420.0] giu=1 doi=0 giay=1.22
+  [  0.00] boss_ket           o=[11, 10] px=[460.0, 420.0] giu=1 doi=0 giay=2.24
+  [  1.00] boss_pet           pet={'p9469596': '', 'p9470666': '', 'p9471851': '', 'p9468727': ''}
+  [  5.17] boss_ket           o=[8, 9] px=[340.0, 383.0] giu=3 doi=2 giay=0.55
+  [  7.31] boss_dinh_keo      dinh=True toc=1 px_s=330 o=[12, 3]
+  [  7.93] boss_dinh_keo      dinh=False toc=8 px_s=68 o=[11, 3]
+  [  7.93] boss_dinh          lan=1 tu_no=None don=0 o=[11, 3] mau=None
+  [  8.40] boss_chieu         id=13 so=1 o=[11, 3]
+  [  8.91] boss_bam           mon=tshield buoc=None
+  [  8.91] boss_che           con=1.1 khien_cu=0.0
+  [  9.00] boss_khien         con=4.85 noi=False con_cu=0.0 tre=0.098
+  [ 13.96] boss_khien_tat     lech=0.122
+  [ 17.37] boss_dinh          lan=2 tu_no=None don=0 o=[1, 2] mau=None
+  [ 17.89] boss_chieu         id=36 so=2 o=[1, 2]
+  [ 17.95] boss_ket           o=[4, 2] px=[180.0, 100.0] giu=2 doi=1 giay=1.14
+  [ 19.07] boss_bam           mon=shield buoc=None
+  [ 19.07] boss_che           con=1.1 khien_cu=0.0
+  [ 19.10] boss_khien         con=4.86 noi=False con_cu=0.0 tre=0.044
+  [ 20.46] boss_dinh          lan=3 tu_no=None don=0 o=[2, 3] mau=None
+  [ 24.08] boss_khien_tat     lech=0.126
+  [ 26.21] boss_dinh_keo      dinh=True toc=1 px_s=223 o=[14, 8]
+  [ 28.90] boss_dinh_keo      dinh=False toc=8 px_s=62 o=[13, 8]
+  [ 28.90] boss_dinh          lan=4 tu_no=None don=0 o=[13, 8] mau=None
+  [ 29.77] boss_chet          gio=29.78 bien_mat=False so_nhot=4
+  [ 29.77] boss_tui_guc       moi=[[1, 2], [10, 3], [4, 6], [7, 7], [0, 11]] cu=[[14, 7]]
+  [ 29.80] boss_nhat          ma=31 o=[6, 5] vang=None mot_minh=True
+SỐ ĐO:
+  khiên: bấm -> bộ nhớ báo lên (tre_mon): trung vị 0.071, nhỏ nhất 0.044, lớn nhất 0.098 s (n 2)
+  khiên tắt lệch so với ms đã đọc (bien_khien): trung vị 0.124, nhỏ nhất 0.122, lớn nhất 0.126 s (n 2)
+boss dính 4 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []

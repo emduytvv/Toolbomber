@@ -1,0 +1,19 @@
+
+=== ban_ghi/20261220_052144_.Marcelina.jsonl.gz: 20 sự kiện
+  [  1.00] boss_pet           pet={'p7472688': '', 'p7474823': '', 'p5785824': ''}
+  [  3.50] boss_no            id=3 o=[13, 8] tu_space=None tu_kich=None
+  [  6.04] boss_dinh          lan=1 tu_no=2.544 don=0 o=[6, 7] mau=None
+  [ 10.49] boss_dinh          lan=2 tu_no=6.994 don=0 o=[8, 6] mau=None
+  [ 11.19] boss_no            id=28 o=[10, 4] tu_space=None tu_kich=None
+  [ 17.39] boss_dinh          lan=3 tu_no=6.204 don=0 o=[14, 1] mau=None
+  [ 18.43] boss_thu           cuoi=owl
+  [ 45.50] boss_thu           cuoi=False
+  [ 55.94] boss_ket           o=[8, 7] px=[340.0, 300.0] giu=3 doi=1 giay=0.2
+  [ 61.60] boss_dinh          lan=4 tu_no=50.418 don=0 o=[9, 11] mau=None
+  [ 64.88] boss_dinh          lan=5 tu_no=53.693 don=0 o=[14, 7] mau=None
+  [ 65.37] boss_chet          gio=65.38 bien_mat=False so_nhot=5
+  [ 65.37] boss_tui_guc       moi=[[8, 6], [1, 7], [11, 10], [4, 12]] cu=[[14, 7]]
+  [ 65.41] boss_nhat          ma=31 o=[2, 10] vang=None mot_minh=True
+  [  0.00] boss_pet           pet={'p7472688': '', 'p7474823': '', 'p5785824': ''}
+không có số đo nào
+boss dính 5 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []

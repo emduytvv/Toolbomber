@@ -1,0 +1,36 @@
+
+=== ban_ghi/20261220_014035_xyztt.jsonl.gz: 34 sự kiện
+  [  1.01] boss_pet           pet={'p5785824': '', 'p4514879': ''}
+  [  3.22] boss_no            id=3 o=[1, 4] tu_space=None tu_kich=None
+  [  3.51] boss_no            id=4 o=[0, 5] tu_space=None tu_kich=None
+  [  5.46] boss_dinh          lan=1 tu_no=1.938 don=0 o=[7, 9] mau=None
+  [  6.32] boss_no            id=6 o=[0, 3] tu_space=None tu_kich=None
+  [  6.78] boss_dinh_keo      dinh=True toc=1 px_s=303 o=[7, 10]
+  [  6.86] boss_no            id=8 o=[2, 2] tu_space=None tu_kich=None
+  [  7.61] boss_dinh_keo      dinh=False toc=8 px_s=67 o=[7, 11]
+  [  7.61] boss_dinh          lan=2 tu_no=0.733 don=0 o=[7, 11] mau=None
+  [  9.94] boss_no            id=14 o=[1, 5] tu_space=None tu_kich=None
+  [ 10.89] boss_no            id=16 o=[3, 2] tu_space=None tu_kich=None
+  [ 12.98] boss_no            id=22 o=[4, 11] tu_space=None tu_kich=None
+  [ 13.94] boss_no            id=25 o=[3, 8] tu_space=None tu_kich=None
+  [ 13.95] boss_ket           o=[9, 2] px=[380.0, 100.0] giu=1 doi=0 giay=0.31
+  [ 16.01] boss_no            id=29 o=[7, 1] tu_space=None tu_kich=None
+  [ 16.97] boss_no            id=34 o=[9, 2] tu_space=None tu_kich=None
+  [ 19.64] boss_no            id=39 o=[1, 0] tu_space=None tu_kich=None
+  [ 22.22] boss_no            id=46 o=[7, 0] tu_space=None tu_kich=None
+  [ 22.23] boss_ket           o=[11, 0] px=[457.7, 20.0] giu=1 doi=0 giay=0.43
+  [ 22.84] boss_no            id=47 o=[5, 2] tu_space=None tu_kich=None
+  [ 25.07] boss_dinh          lan=3 tu_no=2.223 don=0 o=[9, 4] mau=None
+  [ 25.25] boss_no            id=48 o=[11, 0] tu_space=None tu_kich=None
+  [ 29.24] boss_khien         con=4.85 noi=False con_cu=0.0 tre=783.962
+  [ 29.45] boss_dinh          lan=4 tu_no=4.202 don=0 o=[8, 7] mau=None
+  [ 34.20] boss_khien_tat     lech=0.128
+  [ 41.37] boss_ket           o=[8, 7] px=[340.0, 300.0] giu=3 doi=1 giay=0.66
+  [ 47.02] boss_dinh          lan=5 tu_no=21.778 don=0 o=[8, 0] mau=None
+  [ 48.44] boss_chet          gio=48.45 bien_mat=False so_nhot=5
+  [ 48.44] boss_tui_guc       moi=[[6, 1], [10, 6], [0, 7]] cu=[[9, 0]]
+  [ 48.48] boss_nhat          ma=31 o=[7, 3] vang=None mot_minh=True
+SỐ ĐO:
+  khiên: bấm -> bộ nhớ báo lên (tre_mon): trung vị 783.962, nhỏ nhất 783.962, lớn nhất 783.962 s (n 1)
+  khiên tắt lệch so với ms đã đọc (bien_khien): trung vị 0.128, nhỏ nhất 0.128, lớn nhất 0.128 s (n 1)
+boss dính 5 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []

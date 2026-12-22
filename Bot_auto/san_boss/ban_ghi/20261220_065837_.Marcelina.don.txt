@@ -1,0 +1,32 @@
+
+=== ban_ghi/20261220_065837_.Marcelina.jsonl.gz: 28 sự kiện
+  [  0.00] boss_ket           o=[9, 2] px=[380.0, 100.0] giu=1 doi=0 giay=0.19
+  [  0.00] boss_ket           o=[9, 2] px=[380.0, 100.0] giu=1 doi=0 giay=1.22
+  [  0.00] boss_ket           o=[9, 2] px=[380.0, 100.0] giu=1 doi=0 giay=2.23
+  [  0.07] boss_bam           mon=ginseng buoc=None
+  [  0.17] boss_sam           tre=0.071 chi_so=[8, 7, 10] gio=0.17
+  [  1.00] boss_pet           pet={'p7472688': '', 'p7474823': '', 'p5785824': ''}
+  [  3.28] boss_ket           o=[4, 4] px=[180.0, 176.3] giu=2 doi=3 giay=1.52
+  [  3.59] boss_no            id=5 o=[9, 3] tu_space=None tu_kich=None
+  [  3.80] boss_dinh          lan=1 tu_no=0.201 don=0 o=[7, 9] mau=None
+  [  4.14] boss_chieu         id=20 so=1 o=[7, 8]
+  [  4.23] boss_chieu         id=22 so=2 o=[7, 9]
+  [  5.51] boss_bam           mon=tshield buoc=None
+  [  5.51] boss_che           con=1.1 khien_cu=0.0
+  [  5.59] boss_khien         con=4.84 noi=False con_cu=0.0 tre=0.089
+  [  6.74] boss_no            id=24 o=[4, 6] tu_space=None tu_kich=None
+  [  7.00] boss_dinh          lan=2 tu_no=0.259 don=0 o=[3, 8] mau=None
+  [  7.44] boss_chieu         id=35 so=3 o=[3, 8]
+  [ 10.09] boss_dinh          lan=3 tu_no=3.344 don=0 o=[1, 11] mau=None
+  [ 10.10] boss_ket           o=[14, 4] px=[580.0, 180.0] giu=2 doi=1 giay=0.43
+  [ 10.54] boss_khien_tat     lech=0.12
+  [ 11.61] boss_no            id=40 o=[14, 11] tu_space=None tu_kich=None
+  [ 12.54] boss_chet          gio=12.55 bien_mat=False so_nhot=3
+  [ 12.54] boss_tui_guc       moi=[[3, 6], [12, 6], [1, 9], [0, 11]] cu=[[2, 11]]
+  [ 12.57] boss_nhat          ma=32 o=[2, 11] vang=None mot_minh=False
+  [ 12.57] boss_nhat          ma=31 o=[1, 11] vang=None mot_minh=False
+SỐ ĐO:
+  Sâm: bấm -> chỉ số tăng: trung vị 0.071, nhỏ nhất 0.071, lớn nhất 0.071 s (n 1)
+  khiên: bấm -> bộ nhớ báo lên (tre_mon): trung vị 0.089, nhỏ nhất 0.089, lớn nhất 0.089 s (n 1)
+  khiên tắt lệch so với ms đã đọc (bien_khien): trung vị 0.120, nhỏ nhất 0.120, lớn nhất 0.120 s (n 1)
+boss dính 3 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []

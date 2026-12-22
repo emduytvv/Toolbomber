@@ -1,0 +1,12 @@
+
+=== ban_ghi/20261220_015856_MxD.jsonl.gz: 9 sự kiện
+  [  0.14] boss_bam           mon=ginseng buoc=None
+  [  0.43] boss_sam           tre=0.281 chi_so=[7, 7, 10] gio=0.43
+  [  1.01] boss_pet           pet={'p5785824': '', 'p7374701': '', 'p4514879': ''}
+  [  3.23] boss_no            id=2 o=[7, 10] tu_space=None tu_kich=None
+  [  5.48] boss_chet          gio=5.49 bien_mat=True so_nhot=0
+  [  5.48] boss_tui_guc       moi=[] cu=[]
+  [  7.24] boss_no            id=7 o=[7, 10] tu_space=None tu_kich=None
+SỐ ĐO:
+  Sâm: bấm -> chỉ số tăng: trung vị 0.281, nhỏ nhất 0.281, lớn nhất 0.281 s (n 1)
+boss dính 0 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []

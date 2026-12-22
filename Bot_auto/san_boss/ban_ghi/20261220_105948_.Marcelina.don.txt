@@ -1,0 +1,35 @@
+
+=== ban_ghi/20261220_105948_.Marcelina.jsonl.gz: 31 sự kiện
+  [  0.00] boss_ket           o=[13, 5] px=[540.0, 220.0] giu=1 doi=0 giay=0.19
+  [  0.00] boss_ket           o=[13, 5] px=[540.0, 220.0] giu=1 doi=0 giay=1.2
+  [  0.00] boss_ket           o=[13, 5] px=[540.0, 220.0] giu=1 doi=0 giay=2.2
+  [  1.03] boss_pet           pet={'p7474823': '', 'p8702416': '', 'p5785824': '', 'p7472688': ''}
+  [  2.50] boss_dinh          lan=1 tu_no=None don=0 o=[11, 9] mau=None
+  [  2.51] boss_bam           mon=tshield buoc=None
+  [  2.51] boss_che_som       con=0.5
+  [  2.57] boss_khien         con=4.84 noi=False con_cu=0.0 tre=0.063
+  [  2.94] boss_chieu         id=8 so=1 o=[11, 10]
+  [  3.08] boss_chieu         id=9 so=2 o=[11, 9]
+  [  7.53] boss_khien_tat     lech=0.125
+  [ 26.92] boss_dinh          lan=2 tu_no=None don=0 o=[14, 8] mau=None
+  [ 26.93] boss_bam           mon=shield buoc=None
+  [ 26.93] boss_che_som       con=0.29
+  [ 26.98] boss_khien         con=4.85 noi=False con_cu=0.0 tre=0.057
+  [ 27.78] boss_chieu         id=53 so=3 o=[14, 8]
+  [ 30.03] boss_dinh          lan=3 tu_no=None don=0 o=[9, 6] mau=None
+  [ 30.45] boss_chieu         id=59 so=4 o=[9, 7]
+  [ 31.95] boss_khien_tat     lech=0.124
+  [ 31.95] boss_bam           mon=shield buoc=None
+  [ 31.95] boss_che           con=0.96 khien_cu=0.0
+  [ 32.00] boss_khien         con=2.85 noi=False con_cu=0.0 tre=0.048
+  [ 32.03] boss_khien         con=4.85 noi=True con_cu=2.81 tre=0.085
+  [ 33.03] boss_dinh          lan=4 tu_no=None don=0 o=[13, 11] mau=None
+  [ 33.68] boss_chet          gio=33.69 bien_mat=False so_nhot=4
+  [ 33.68] boss_tui_guc       moi=[[13, 0], [10, 2], [12, 5], [0, 9], [12, 11]] cu=[[13, 11]]
+  [ 33.72] boss_nhat          ma=31 o=[8, 7] vang=None mot_minh=False
+  [ 37.00] boss_khien_tat     lech=0.121
+SỐ ĐO:
+  khiên: bấm -> bộ nhớ báo lên (tre_mon): trung vị 0.060, nhỏ nhất 0.048, lớn nhất 0.085 s (n 4)
+  khiên tắt lệch so với ms đã đọc (bien_khien): trung vị 0.124, nhỏ nhất 0.121, lớn nhất 0.125 s (n 3)
+  khiên nối: còn lại của khiên cũ lúc khiên mới ăn: trung vị 2.810, nhỏ nhất 2.810, lớn nhất 2.810 s (n 1)
+boss dính 4 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []

@@ -1,0 +1,27 @@
+
+=== ban_ghi/20261220_013252_xyztt.jsonl.gz: 23 sự kiện
+  [  1.01] boss_pet           pet={'p5785824': '', 'p4514879': ''}
+  [  3.19] boss_no            id=3 o=[13, 8] tu_space=None tu_kich=None
+  [  3.57] boss_no            id=4 o=[14, 9] tu_space=None tu_kich=None
+  [  6.98] boss_no            id=13 o=[13, 3] tu_space=None tu_kich=None
+  [  8.54] boss_no            id=22 o=[10, 2] tu_space=None tu_kich=None
+  [ 13.55] boss_no            id=32 o=[10, 1] tu_space=None tu_kich=None
+  [ 13.97] boss_no            id=33 o=[9, 0] tu_space=None tu_kich=None
+  [ 15.53] boss_no            id=37 o=[4, 1] tu_space=None tu_kich=None
+  [ 16.58] boss_no            id=42 o=[3, 4] tu_space=None tu_kich=None
+  [ 17.35] boss_no            id=45 o=[1, 2] tu_space=None tu_kich=None
+  [ 17.35] boss_no            id=51 o=[2, 2] tu_space=None tu_kich=None
+  [ 21.47] boss_no            id=57 o=[7, 0] tu_space=None tu_kich=None
+  [ 27.63] boss_dinh          lan=1 tu_no=6.178 don=0 o=[11, 6] mau=None
+  [ 31.17] boss_khien         con=4.86 noi=False con_cu=0.0 tre=323.485
+  [ 32.07] boss_dinh          lan=2 tu_no=10.6 don=0 o=[11, 10] mau=None
+  [ 36.15] boss_khien_tat     lech=0.131
+  [ 49.17] boss_thu           cuoi=turtle
+  [ 52.33] boss_dinh_keo      dinh=True toc=1 px_s=67 o=[5, 1]
+  [ 56.00] boss_thu           cuoi=False
+  [ 64.34] boss_dinh_keo      dinh=False toc=8 px_s=61 o=[14, 6]
+  [ 72.08] boss_dinh          lan=3 tu_no=50.599 don=0 o=[10, 10] mau=None
+SỐ ĐO:
+  khiên: bấm -> bộ nhớ báo lên (tre_mon): trung vị 323.485, nhỏ nhất 323.485, lớn nhất 323.485 s (n 1)
+  khiên tắt lệch so với ms đã đọc (bien_khien): trung vị 0.131, nhỏ nhất 0.131, lớn nhất 0.131 s (n 1)
+boss dính 3 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []

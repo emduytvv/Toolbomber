@@ -1,0 +1,32 @@
+
+=== ban_ghi/20261220_040724_.xHL.jsonl.gz: 28 sự kiện
+  [  0.00] boss_ket           o=[4, 11] px=[180.0, 460.0] giu=3 doi=1 giay=0.19
+  [  0.00] boss_ket           o=[4, 11] px=[180.0, 460.0] giu=3 doi=1 giay=1.19
+  [  0.00] boss_ket           o=[4, 11] px=[180.0, 460.0] giu=3 doi=1 giay=2.2
+  [  1.01] boss_pet           pet={'p7472688': '', 'p7474823': '', 'p5785824': ''}
+  [  3.58] boss_no            id=3 o=[4, 8] tu_space=None tu_kich=None
+  [  4.22] boss_dinh_keo      dinh=True toc=1 px_s=336 o=[7, 10]
+  [  4.45] boss_dinh_keo      dinh=False toc=8 px_s=65 o=[7, 10]
+  [  4.45] boss_dinh          lan=1 tu_no=0.858 don=0 o=[7, 10] mau=None
+  [  4.55] boss_ket           o=[0, 4] px=[20.0, 179.3] giu=1 doi=3 giay=0.46
+  [  4.66] boss_bam           mon=shield buoc=None
+  [  4.66] boss_che           con=0.24 khien_cu=0.0
+  [  4.72] boss_khien         con=2.85 noi=False con_cu=0.0 tre=0.057
+  [  4.75] boss_khien         con=4.85 noi=True con_cu=2.81 tre=0.092
+  [  4.89] boss_chieu         id=16 so=1 o=[7, 10]
+  [  9.72] boss_khien_tat     lech=0.126
+  [ 10.02] boss_dinh          lan=2 tu_no=6.428 don=0 o=[0, 3] mau=None
+  [ 10.47] boss_chieu         id=29 so=2 o=[0, 3]
+  [ 11.82] boss_bam           mon=shield buoc=None
+  [ 11.82] boss_che           con=1.09 khien_cu=0.0
+  [ 11.88] boss_khien         con=2.85 noi=False con_cu=0.0 tre=0.048
+  [ 11.91] boss_khien         con=4.85 noi=True con_cu=2.81 tre=0.086
+  [ 13.02] boss_dinh          lan=3 tu_no=9.427 don=0 o=[1, 5] mau=None
+  [ 13.53] boss_chet          gio=13.53 bien_mat=False so_nhot=3
+  [ 13.53] boss_tui_guc       moi=[[6, 4], [10, 4], [1, 10], [10, 11]] cu=[[1, 4]]
+  [ 16.87] boss_khien_tat     lech=0.121
+SỐ ĐO:
+  khiên: bấm -> bộ nhớ báo lên (tre_mon): trung vị 0.071, nhỏ nhất 0.048, lớn nhất 0.092 s (n 4)
+  khiên nối: còn lại của khiên cũ lúc khiên mới ăn: trung vị 2.810, nhỏ nhất 2.810, lớn nhất 2.810 s (n 2)
+  khiên tắt lệch so với ms đã đọc (bien_khien): trung vị 0.123, nhỏ nhất 0.121, lớn nhất 0.126 s (n 2)
+boss dính 3 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []

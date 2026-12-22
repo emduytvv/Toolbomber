@@ -1,0 +1,34 @@
+
+=== ban_ghi/20261220_183501_.Marcelina.jsonl.gz: 30 sự kiện
+  [  0.00] boss_ket           o=[13, 9] px=[540.0, 380.0] giu=3 doi=1 giay=0.18
+  [  0.00] boss_ket           o=[13, 9] px=[540.0, 380.0] giu=3 doi=1 giay=1.19
+  [  0.00] boss_ket           o=[13, 9] px=[540.0, 380.0] giu=3 doi=1 giay=2.21
+  [  1.01] boss_pet           pet={'p9744871': '', 'p9745913': '', 'p9742706': '', 'p9743686': ''}
+  [  4.06] boss_no            id=6 o=[11, 8] tu_space=None tu_kich=None
+  [  6.11] boss_dinh          lan=1 tu_no=2.079 don=0 o=[13, 3] mau=None
+  [  6.94] boss_chieu         id=16 so=1 o=[13, 3]
+  [  7.74] boss_bam           mon=tshield buoc=None
+  [  7.74] boss_che           con=1.09 khien_cu=0.0
+  [  7.83] boss_khien         con=4.84 noi=False con_cu=0.0 tre=0.087
+  [ 12.34] boss_dinh_keo      dinh=True toc=1 px_s=336 o=[14, 7]
+  [ 12.78] boss_khien_tat     lech=0.123
+  [ 24.35] boss_dinh_keo      dinh=False toc=8 px_s=69 o=[6, 1]
+  [ 25.94] boss_dinh          lan=2 tu_no=21.897 don=0 o=[6, 1] mau=None
+  [ 25.95] boss_cham          px=[14, 10] sau=0.02 guc=False
+  [ 26.37] boss_chieu         id=42 so=2 o=[6, 1]
+  [ 26.68] boss_ket           o=[6, 1] px=[260.0, 60.0] giu=3 doi=0 giay=1.28
+  [ 27.74] boss_bam           mon=tshield buoc=None
+  [ 27.74] boss_che           con=1.09 khien_cu=0.0
+  [ 27.83] boss_khien         con=4.85 noi=False con_cu=0.0 tre=0.089
+  [ 28.73] boss_dinh          lan=3 tu_no=24.699 don=0 o=[0, 7] mau=None
+  [ 32.78] boss_khien_tat     lech=0.122
+  [ 35.24] boss_dinh          lan=4 tu_no=31.211 don=0 o=[11, 4] mau=None
+  [ 35.74] boss_chet          gio=35.74 bien_mat=False so_nhot=4
+  [ 35.74] boss_cham          px=[43, 3] sau=0.47 guc=True
+  [ 35.74] boss_tui_guc       moi=[[9, 3], [4, 7], [4, 8], [2, 9], [0, 10]] cu=[[11, 4]]
+SỐ ĐO:
+  khiên: bấm -> bộ nhớ báo lên (tre_mon): trung vị 0.088, nhỏ nhất 0.087, lớn nhất 0.089 s (n 2)
+  khiên tắt lệch so với ms đã đọc (bien_khien): trung vị 0.122, nhỏ nhất 0.122, lớn nhất 0.123 s (n 2)
+boss dính 4 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []
+  tới gần lúc boss nhốt: lệch [14, 10] px, sau 0.02 s -> thoát
+  tới gần lúc boss nhốt: lệch [43, 3] px, sau 0.47 s -> GỤC

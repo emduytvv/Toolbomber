@@ -1,0 +1,29 @@
+
+=== ban_ghi/20261220_094759_xEmma.jsonl.gz: 26 sự kiện
+  [  0.00] boss_ket           o=[0, 7] px=[20.0, 300.0] giu=0 doi=1 giay=0.19
+  [  0.00] boss_ket           o=[0, 7] px=[20.0, 300.0] giu=0 doi=1 giay=1.2
+  [  0.00] boss_ket           o=[0, 7] px=[20.0, 300.0] giu=0 doi=1 giay=2.21
+  [  1.01] boss_pet           pet={'p7472688': '', 'p8702416': '', 'p7474823': '', 'p5785824': ''}
+  [  1.91] boss_dinh          lan=1 tu_no=None don=0 o=[11, 6] mau=None
+  [  2.16] boss_chieu         id=10 so=1 o=[11, 5]
+  [  2.34] boss_chieu         id=11 so=2 o=[11, 7]
+  [  3.52] boss_bam           mon=tshield buoc=None
+  [  3.52] boss_che           con=1.1 khien_cu=0.0
+  [  3.59] boss_khien         con=4.85 noi=False con_cu=0.0 tre=0.075
+  [  4.65] boss_no            id=9 o=[5, 6] tu_space=None tu_kich=None
+  [  4.91] boss_dinh          lan=2 tu_no=0.263 don=0 o=[14, 5] mau=None
+  [  5.36] boss_chieu         id=17 so=3 o=[14, 5]
+  [  7.96] boss_dinh          lan=3 tu_no=3.3 don=0 o=[8, 1] mau=None
+  [  8.55] boss_khien_tat     lech=0.124
+  [  8.91] boss_chieu         id=25 so=4 o=[8, 1]
+  [ 10.28] boss_bam           mon=tshield buoc=None
+  [ 10.28] boss_che           con=1.1 khien_cu=0.0
+  [ 10.37] boss_khien         con=4.83 noi=False con_cu=0.0 tre=0.091
+  [ 11.48] boss_dinh          lan=4 tu_no=6.834 don=0 o=[14, 4] mau=None
+  [ 11.97] boss_chet          gio=11.98 bien_mat=False so_nhot=4
+  [ 11.97] boss_tui_guc       moi=[[6, 4], [12, 6], [7, 7], [10, 8], [4, 11]] cu=[[13, 5]]
+  [ 15.32] boss_khien_tat     lech=0.123
+SỐ ĐO:
+  khiên: bấm -> bộ nhớ báo lên (tre_mon): trung vị 0.083, nhỏ nhất 0.075, lớn nhất 0.091 s (n 2)
+  khiên tắt lệch so với ms đã đọc (bien_khien): trung vị 0.123, nhỏ nhất 0.123, lớn nhất 0.124 s (n 2)
+boss dính 4 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []

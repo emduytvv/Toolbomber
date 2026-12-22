@@ -1,0 +1,30 @@
+
+=== ban_ghi/20261220_105545_.xHL.jsonl.gz: 27 sự kiện
+  [  0.00] boss_ket           o=[13, 4] px=[540.0, 180.0] giu=1 doi=0 giay=0.2
+  [  0.00] boss_ket           o=[13, 4] px=[540.0, 180.0] giu=1 doi=0 giay=1.22
+  [  0.00] boss_ket           o=[13, 4] px=[540.0, 180.0] giu=1 doi=0 giay=2.24
+  [  1.02] boss_pet           pet={'p7472688': '', 'p8702416': '', 'p7474823': '', 'p5785824': ''}
+  [  3.24] boss_no            id=2 o=[13, 5] tu_space=None tu_kich=None
+  [  3.59] boss_dinh          lan=1 tu_no=0.354 don=0 o=[7, 6] mau=None
+  [  4.03] boss_chieu         id=8 so=1 o=[7, 6]
+  [  5.39] boss_bam           mon=tshield buoc=None
+  [  5.39] boss_che           con=1.09 khien_cu=0.0
+  [  5.45] boss_khien         con=4.85 noi=False con_cu=0.0 tre=0.047
+  [  6.76] boss_dinh          lan=2 tu_no=3.521 don=0 o=[11, 9] mau=None
+  [  7.63] boss_chieu         id=19 so=2 o=[11, 9]
+  [  9.77] boss_no            id=17 o=[5, 11] tu_space=None tu_kich=None
+  [ 10.19] boss_dinh          lan=3 tu_no=0.427 don=0 o=[12, 11] mau=None
+  [ 10.20] boss_ket           o=[0, 5] px=[20.0, 220.0] giu=2 doi=1 giay=0.54
+  [ 10.40] boss_khien_tat     lech=0.122
+  [ 10.93] boss_chieu         id=21 so=3 o=[12, 11]
+  [ 12.28] boss_bam           mon=tshield buoc=None
+  [ 12.28] boss_che           con=1.1 khien_cu=0.0
+  [ 12.37] boss_khien         con=4.85 noi=False con_cu=0.0 tre=0.08
+  [ 13.49] boss_dinh          lan=4 tu_no=3.724 don=0 o=[14, 6] mau=None
+  [ 13.99] boss_chet          gio=14.0 bien_mat=False so_nhot=4
+  [ 13.99] boss_tui_guc       moi=[[10, 1], [8, 2], [7, 5], [3, 8], [12, 11]] cu=[[14, 5]]
+  [ 17.34] boss_khien_tat     lech=0.122
+SỐ ĐO:
+  khiên: bấm -> bộ nhớ báo lên (tre_mon): trung vị 0.064, nhỏ nhất 0.047, lớn nhất 0.080 s (n 2)
+  khiên tắt lệch so với ms đã đọc (bien_khien): trung vị 0.122, nhỏ nhất 0.122, lớn nhất 0.122 s (n 2)
+boss dính 4 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []

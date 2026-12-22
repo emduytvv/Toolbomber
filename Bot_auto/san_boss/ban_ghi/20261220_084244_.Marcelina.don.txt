@@ -1,0 +1,36 @@
+
+=== ban_ghi/20261220_084244_.Marcelina.jsonl.gz: 30 sự kiện
+  [  0.00] boss_ket           o=[1, 9] px=[60.0, 380.0] giu=3 doi=1 giay=0.22
+  [  0.00] boss_ket           o=[1, 9] px=[60.0, 380.0] giu=3 doi=1 giay=1.22
+  [  0.00] boss_ket           o=[1, 9] px=[60.0, 380.0] giu=3 doi=1 giay=2.24
+  [  0.10] boss_bam           mon=ginseng buoc=None
+  [  0.17] boss_sam           tre=0.071 chi_so=[8, 7, 10] gio=0.17
+  [  1.00] boss_pet           pet={'p7472688': '', 'p7474823': '', 'p5785824': ''}
+  [  3.10] boss_no            id=1 o=[1, 9] tu_space=None tu_kich=None
+  [  8.44] boss_no            id=22 o=[10, 8] tu_space=None tu_kich=None
+  [  8.93] boss_bam           mon=shield buoc=None
+  [  8.93] boss_khien_cuu     gio=8.93
+  [  9.04] minh_thoat         sau=0.076 nho=kim pet_da_cuu=0
+  [  9.85] boss_dinh          lan=1 tu_no=1.411 don=0 o=[1, 8] mau=None
+  [ 10.14] boss_ket           o=[10, 9] px=[420.0, 380.0] giu=2 doi=1 giay=0.82
+  [ 10.69] boss_chieu         id=31 so=1 o=[1, 8]
+  [ 11.69] boss_hut           mon=shield
+  [ 11.69] boss_bam           mon=tshield buoc=None
+  [ 11.69] boss_khien_cuu     gio=11.69
+  [ 11.74] boss_khien         con=4.85 noi=False con_cu=0.0 tre=0.062
+  [ 12.93] boss_no            id=41 o=[5, 7] tu_space=None tu_kich=None
+  [ 13.39] boss_dinh          lan=2 tu_no=0.46 don=0 o=[0, 7] mau=None
+  [ 14.43] boss_chieu         id=50 so=2 o=[0, 7]
+  [ 15.13] boss_sam_het       dai=14.98
+  [ 16.20] boss_dinh          lan=3 tu_no=3.27 don=0 o=[1, 9] mau=None
+  [ 16.49] boss_ket           o=[11, 5] px=[469.3, 220.0] giu=2 doi=1 giay=0.19
+  [ 16.70] boss_khien_tat     lech=0.128
+  [ 18.97] boss_chet          gio=18.98 bien_mat=False so_nhot=3
+  [ 18.97] boss_tui_guc       moi=[[14, 0], [8, 5], [7, 10], [1, 11]] cu=[]
+SỐ ĐO:
+  Sâm: bấm -> chỉ số tăng: trung vị 0.071, nhỏ nhất 0.071, lớn nhất 0.071 s (n 1)
+  mình thoát nhốt nhờ kim: trung vị 0.076, nhỏ nhất 0.076, lớn nhất 0.076 s (n 1)
+  khiên: bấm -> bộ nhớ báo lên (tre_mon): trung vị 0.062, nhỏ nhất 0.062, lớn nhất 0.062 s (n 1)
+  Sâm kéo dài (sam_dai): trung vị 14.980, nhỏ nhất 14.980, lớn nhất 14.980 s (n 1)
+  khiên tắt lệch so với ms đã đọc (bien_khien): trung vị 0.128, nhỏ nhất 0.128, lớn nhất 0.128 s (n 1)
+boss dính 3 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []

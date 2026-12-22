@@ -1,0 +1,21 @@
+
+=== ban_ghi/20261220_061426_.xHL.jsonl.gz: 20 sự kiện
+  [  1.00] boss_pet           pet={'p7472688': '', 'p7474823': '', 'p5785824': ''}
+  [  3.24] boss_no            id=3 o=[10, 1] tu_space=None tu_kich=None
+  [  7.82] boss_no            id=16 o=[8, 3] tu_space=None tu_kich=None
+  [ 10.96] boss_no            id=29 o=[4, 4] tu_space=None tu_kich=None
+  [ 13.24] boss_dinh          lan=1 tu_no=2.275 don=0 o=[1, 12] mau=None
+  [ 14.53] boss_dinh_keo      dinh=True toc=1 px_s=231 o=[2, 10]
+  [ 19.01] boss_dinh_keo      dinh=False toc=8 px_s=66 o=[1, 7]
+  [ 19.01] boss_dinh          lan=2 tu_no=8.072 don=0 o=[1, 7] mau=None
+  [ 24.90] boss_khien         con=4.85 noi=False con_cu=0.0 tre=1608.869
+  [ 25.17] boss_dinh          lan=3 tu_no=14.229 don=0 o=[14, 9] mau=None
+  [ 29.88] boss_khien_tat     lech=0.121
+  [ 32.94] boss_dinh          lan=4 tu_no=21.985 don=0 o=[6, 5] mau=None
+  [ 38.51] boss_dinh          lan=5 tu_no=27.554 don=0 o=[7, 9] mau=None
+  [ 39.00] boss_chet          gio=39.01 bien_mat=False so_nhot=5
+  [ 39.00] boss_tui_guc       moi=[[2, 0], [14, 0], [13, 7], [0, 8]] cu=[[6, 10]]
+SỐ ĐO:
+  khiên: bấm -> bộ nhớ báo lên (tre_mon): trung vị 1608.869, nhỏ nhất 1608.869, lớn nhất 1608.869 s (n 1)
+  khiên tắt lệch so với ms đã đọc (bien_khien): trung vị 0.121, nhỏ nhất 0.121, lớn nhất 0.121 s (n 1)
+boss dính 5 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []

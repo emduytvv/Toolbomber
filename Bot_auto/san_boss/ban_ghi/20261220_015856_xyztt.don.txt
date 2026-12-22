@@ -1,0 +1,12 @@
+
+=== ban_ghi/20261220_015856_xyztt.jsonl.gz: 10 sự kiện
+  [  1.01] boss_pet           pet={'p5785824': '', 'p7374701': '', 'p4514879': ''}
+  [  3.17] boss_no            id=1 o=[2, 6] tu_space=None tu_kich=None
+  [  3.52] boss_no            id=3 o=[1, 5] tu_space=None tu_kich=None
+  [  4.05] boss_ket           o=[1, 8] px=[60.0, 337.5] giu=3 doi=2 giay=0.33
+  [  5.47] boss_chet          gio=5.48 bien_mat=True so_nhot=0
+  [  5.47] boss_tui_guc       moi=[] cu=[]
+  [  6.40] boss_no            id=5 o=[2, 7] tu_space=None tu_kich=None
+  [  7.09] boss_no            id=6 o=[1, 8] tu_space=None tu_kich=None
+không có số đo nào
+boss dính 0 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []

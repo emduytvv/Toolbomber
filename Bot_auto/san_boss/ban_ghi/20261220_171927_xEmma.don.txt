@@ -1,0 +1,32 @@
+
+=== ban_ghi/20261220_171927_xEmma.jsonl.gz: 30 sự kiện
+  [  0.00] boss_ket           o=[1, 4] px=[60.0, 180.0] giu=0 doi=1 giay=0.21
+  [  0.00] boss_ket           o=[1, 4] px=[60.0, 180.0] giu=0 doi=1 giay=1.21
+  [  0.00] boss_ket           o=[1, 4] px=[60.0, 180.0] giu=0 doi=1 giay=2.26
+  [  1.02] boss_pet           pet={'p9744871': '', 'p9745913': '', 'p9742706': '', 'p9743686': ''}
+  [  3.18] boss_no            id=2 o=[2, 4] tu_space=None tu_kich=None
+  [  3.98] boss_ket           o=[0, 6] px=[20.0, 261.4] giu=0 doi=3 giay=0.19
+  [  4.12] boss_dinh          lan=1 tu_no=0.951 don=0 o=[9, 5] mau=None
+  [  5.08] boss_no            id=15 o=[9, 3] tu_space=None tu_kich=None
+  [  5.13] boss_chieu         id=19 so=1 o=[9, 5]
+  [  5.73] boss_bam           mon=tshield buoc=None
+  [  5.73] boss_che           con=1.09 khien_cu=0.0
+  [  5.82] boss_khien         con=4.85 noi=False con_cu=0.0 tre=0.068
+  [  6.18] boss_dinh_keo      dinh=True toc=1 px_s=197 o=[10, 3]
+  [  6.93] boss_dinh_keo      dinh=False toc=8 px_s=68 o=[9, 2]
+  [  6.93] boss_dinh          lan=2 tu_no=1.846 don=0 o=[9, 2] mau=None
+  [  7.37] boss_chieu         id=25 so=2 o=[9, 2]
+  [ 10.12] boss_dinh          lan=3 tu_no=5.053 don=0 o=[12, 8] mau=None
+  [ 10.78] boss_khien_tat     lech=0.125
+  [ 11.16] boss_chieu         id=28 so=3 o=[12, 8]
+  [ 12.52] boss_bam           mon=tshield buoc=None
+  [ 12.52] boss_che           con=1.1 khien_cu=0.0
+  [ 12.62] boss_khien         con=4.85 noi=False con_cu=0.0 tre=0.086
+  [ 13.77] boss_dinh          lan=4 tu_no=8.68 don=0 o=[10, 11] mau=None
+  [ 14.26] boss_chet          gio=14.27 bien_mat=False so_nhot=4
+  [ 14.26] boss_tui_guc       moi=[[8, 1], [4, 4], [12, 4], [14, 9], [5, 11]] cu=[[11, 10]]
+  [ 17.57] boss_khien_tat     lech=0.122
+SỐ ĐO:
+  khiên: bấm -> bộ nhớ báo lên (tre_mon): trung vị 0.077, nhỏ nhất 0.068, lớn nhất 0.086 s (n 2)
+  khiên tắt lệch so với ms đã đọc (bien_khien): trung vị 0.123, nhỏ nhất 0.122, lớn nhất 0.125 s (n 2)
+boss dính 4 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []

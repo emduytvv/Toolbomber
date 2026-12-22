@@ -1,0 +1,32 @@
+
+=== ban_ghi/20261220_054041_.xHL.jsonl.gz: 26 sự kiện
+  [  0.00] boss_ket           o=[13, 9] px=[540.0, 380.0] giu=3 doi=1 giay=0.19
+  [  0.00] boss_ket           o=[13, 9] px=[540.0, 380.0] giu=3 doi=1 giay=1.21
+  [  0.00] boss_ket           o=[13, 9] px=[540.0, 380.0] giu=3 doi=1 giay=2.22
+  [  1.00] boss_pet           pet={'p7472688': '', 'p7474823': '', 'p5785824': ''}
+  [  4.72] boss_dinh          lan=1 tu_no=None don=0 o=[4, 3] mau=None
+  [  5.06] boss_chieu         id=6 so=1 o=[3, 3]
+  [  5.16] boss_chieu         id=7 so=2 o=[4, 3]
+  [  5.32] boss_chieu         id=8 so=3 o=[4, 4]
+  [  5.72] boss_bam           mon=shield buoc=None
+  [  5.72] boss_khien_cuu     gio=5.72
+  [  5.81] boss_khien         con=2.85 noi=False con_cu=0.0 tre=0.093
+  [  6.49] boss_khien         con=4.85 noi=True con_cu=2.15 tre=0.779
+  [  7.87] boss_dinh          lan=2 tu_no=None don=0 o=[10, 7] mau=None
+  [  8.64] boss_chieu         id=16 so=4 o=[10, 7]
+  [ 11.28] boss_dinh          lan=3 tu_no=None don=0 o=[11, 9] mau=None
+  [ 11.46] boss_khien_tat     lech=0.126
+  [ 11.47] boss_bam           mon=shield buoc=None
+  [ 11.47] boss_khien_cuu     gio=11.47
+  [ 11.57] minh_thoat         sau=0.068 nho=kim pet_da_cuu=0
+  [ 12.27] boss_chet          gio=12.28 bien_mat=False so_nhot=3
+  [ 12.27] boss_cham          px=[29, -14] sau=0.98 guc=True
+  [ 12.27] boss_tui_guc       moi=[[4, 1], [1, 4], [2, 5], [10, 9]] cu=[[12, 10]]
+  [ 12.31] boss_nhat          ma=32 o=[11, 10] vang=None mot_minh=True
+SỐ ĐO:
+  khiên: bấm -> bộ nhớ báo lên (tre_mon): trung vị 0.436, nhỏ nhất 0.093, lớn nhất 0.779 s (n 2)
+  khiên nối: còn lại của khiên cũ lúc khiên mới ăn: trung vị 2.150, nhỏ nhất 2.150, lớn nhất 2.150 s (n 1)
+  khiên tắt lệch so với ms đã đọc (bien_khien): trung vị 0.126, nhỏ nhất 0.126, lớn nhất 0.126 s (n 1)
+  mình thoát nhốt nhờ kim: trung vị 0.068, nhỏ nhất 0.068, lớn nhất 0.068 s (n 1)
+boss dính 3 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []
+  tới gần lúc boss nhốt: lệch [29, -14] px, sau 0.98 s -> GỤC

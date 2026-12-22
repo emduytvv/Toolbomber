@@ -1,0 +1,33 @@
+
+=== ban_ghi/20261220_111635_xEmma.jsonl.gz: 29 sự kiện
+  [  0.00] boss_ket           o=[9, 10] px=[380.0, 420.0] giu=3 doi=1 giay=0.19
+  [  0.00] boss_ket           o=[9, 10] px=[380.0, 420.0] giu=3 doi=1 giay=1.2
+  [  0.00] boss_ket           o=[9, 10] px=[380.0, 420.0] giu=3 doi=1 giay=2.23
+  [  1.01] boss_pet           pet={'p7472688': '', 'p7474823': '', 'p8702416': '', 'p5785824': ''}
+  [  3.23] boss_no            id=3 o=[9, 9] tu_space=None tu_kich=None
+  [  8.31] boss_dinh          lan=1 tu_no=5.075 don=0 o=[8, 5] mau=None
+  [  8.34] boss_cham          px=[-35, 0] sau=0.05 guc=False
+  [  8.40] boss_ket           o=[9, 5] px=[383.2, 220.0] giu=2 doi=1 giay=0.35
+  [  8.75] boss_chieu         id=29 so=1 o=[8, 5]
+  [  9.92] boss_bam           mon=tshield buoc=None
+  [  9.92] boss_che           con=1.1 khien_cu=0.0
+  [  9.93] boss_dinh_keo      dinh=True toc=1 px_s=170 o=[6, 3]
+  [  9.99] boss_khien         con=4.85 noi=False con_cu=0.0 tre=0.076
+  [ 11.41] boss_dinh_keo      dinh=False toc=8 px_s=68 o=[6, 2]
+  [ 11.41] boss_dinh          lan=2 tu_no=8.188 don=0 o=[6, 2] mau=None
+  [ 11.84] boss_chieu         id=37 so=2 o=[6, 2]
+  [ 14.47] boss_dinh          lan=3 tu_no=11.251 don=0 o=[10, 8] mau=None
+  [ 14.96] boss_khien_tat     lech=0.124
+  [ 15.47] boss_chieu         id=41 so=3 o=[10, 8]
+  [ 16.84] boss_bam           mon=tshield buoc=None
+  [ 16.84] boss_che           con=1.09 khien_cu=0.0
+  [ 16.92] boss_khien         con=4.85 noi=False con_cu=0.0 tre=0.081
+  [ 18.07] boss_dinh          lan=4 tu_no=14.851 don=0 o=[14, 6] mau=None
+  [ 18.57] boss_chet          gio=18.58 bien_mat=False so_nhot=4
+  [ 18.57] boss_tui_guc       moi=[[10, 2], [7, 4], [8, 6], [1, 9], [1, 10]] cu=[[14, 6]]
+  [ 21.88] boss_khien_tat     lech=0.123
+SỐ ĐO:
+  khiên: bấm -> bộ nhớ báo lên (tre_mon): trung vị 0.079, nhỏ nhất 0.076, lớn nhất 0.081 s (n 2)
+  khiên tắt lệch so với ms đã đọc (bien_khien): trung vị 0.123, nhỏ nhất 0.123, lớn nhất 0.124 s (n 2)
+boss dính 4 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []
+  tới gần lúc boss nhốt: lệch [-35, 0] px, sau 0.05 s -> thoát
