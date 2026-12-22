@@ -1,0 +1,31 @@
+VÒNG 2 SỬA "đi nửa ô" (cùng phiên sửa vòng 1, bạn đã sửa #5 #6 #7 ở commit 445d98e). ~40 phút. Viết tiếng Việt có dấu, câu ngắn. Đường dẫn tính từ ~/BomberTool/Bot_auto.
+
+ĐỌC TRƯỚC: tai_lieu/phan_tich/20261222_diem_nua_o_soi2.md (đọc hết, nhất là "Phán quyết Claude chính" cuối file); báo cáo vòng 1 của bạn tai_lieu/phan_tich/20261222_diem_nua_o_sua1.md.
+BẢN ĐANG CÓ: commit 445d98e (HEAD). Bản để so: 94bdb85 (= tắt nua_o.diem_nua_o), 967476d (nửa ô vòng 1, cảnh 232433 sạch).
+
+VIỆC PHẢI SỬA (Claude chính đánh ĐÚNG):
+1. (soi2 #1 + #2, NẶNG) Thử "bom mới bịt ô tới / phím cũ còn trôi" (như lan_doc_diem, duong_nc.py:249–267) cho cả `diem_dung` (đứng chờ) và `lan_ngang_diem` (chạy ngang), kể cả khi đang giữ làn (`tren`). Kiểm lại hướng cuối sau cửa, cả hướng dự phòng nao_pro.py ~1145–1151: thấy trượt vào tia thì đổi sớm hoặc về tâm, không chỉ trả None. Thêm 2 ca bàn tay đúng 2 ca soi đã dựng (chờ 97 / đi 97→100; phải SAI trên 445d98e).
+2. (soi2 #4, VỪA) Đứng chờ việc "cho": cắt phím căn theo quãng trôi trước ranh ô, thiếu biên thì chờ giữa ô (21/42 ca vượt sang 96 phải về 0). Kiểm lại số vượt ranh.
+3. (bộ lọc 20261222_0706, NẶNG) Bàn cảnh 232433 giây 92,0: DÍNH giây 95,07 sau "HẾT ĐƯỜNG: tới điểm ít tia nhất". Dính từ cd53e51; 967476d và HEAD tắt diem_nua_o đều sạch. Chạy: `cd nao_pro/do && PY canh.py 232433 --buoc 3 --dai 5` (~6 phút; đổi công tắc bằng biến DOI='{"nua_o.dno.luon": false}'). Claude chính đã khoanh: HEAD + co_vong false → sạch; HEAD + luon false → vẫn dính; cả hai false → sạch. Tức lỗi nằm ở nhánh co_vong (đi nửa ô khi đang có vòng nối).
+   Lô 21 tắt co_vong nên không gặp, nhưng vẫn phải tìm gốc vì sẽ bật lại sau.
+   Tìm nguyên nhân (nhịp, ô, hướng, vì sao chọn), sửa ở phần được sửa. Cảnh này phải sạch sau sửa.
+4. (soi2 #5 #6, GỢI Ý) Bàn tay: thêm ca +17 px trước ô nối có đồng hồ chạy / trôi phím; tách ca 18; thêm ca farm lệch +17 px và ca mép trên. Chỉ THÊM ca.
+Lô 21 sẽ chạy với nua_o.dno.co_vong = false: ĐỔI giá trị đó trong thong_so_pro.json (khối nua_o.dno). Không làm cách giới hạn co_vong (#3 soi2).
+Mọi phát hiện khác: KHÔNG làm (tru giữ tắt; agent khác đang làm tru trong worktree riêng: KHÔNG đụng _lop_tru / _boc_tru / _them_tru / _huong_tru / _ghi_tru). Thấy lỗi mới ngoài danh sách: ghi vào báo cáo, không tự sửa.
+KHÔNG làm: đổi tìm đường theo ô, đích, cửa an toàn, nối bom, món, thông số khác.
+
+Được sửa: nao_pro/nao_pro.py (chỉ _huong_diem và hàm phụ của nó, hướng dự phòng ~1145–1151), nao_pro/duong_nc.py (chỉ lan_doc_diem, lan_ngang_diem, diem_dung, DNO và hàm phụ mới), nao_pro/thong_so_pro.json khối nua_o.dno, nao_pro/kiem_pro.py (chỉ THÊM ca, trong kiem_diem_nua_o).
+  Ngoài danh sách = KHÔNG đụng; buộc phải đụng thì dừng và báo.
+CẤM sửa (thước chấm, Claude chính giữ): Bot_auto/cham/, nao_pro/dat_lo.py, nao_pro/dem_*.py, nao_pro/mo_tran.py, nao_pro/do/, nao_pro/an_toan.py, truoc_tran.py, danh_lo.py, phong_lo.py,
+  phong_khoa.py, vong_pro.py, vong_noi.py, cua_pro.py, mon_danh.py, nua_o.py, bộ kiểm có sẵn, san_boss/, nao_boss_moi/, nao/, mon/, CLAUDE.md, CHOT.md, TIEN_DO.md, NOI_TIEP.md, tai_lieu/thiet_ke/.
+  Ca bàn tay cũ: không sửa, không xoá.
+
+SỐ PHẢI ĐẠT: KHÔNG có ngưỡng tuyệt đối.
+  Tự kiểm: bàn tay `do_dac/nang.sh PY nao_pro/kiem_pro.py --ban-tay` đạt hết (đang 244 / 0 khi máy rảnh) + ca mới (phải SAI trên 445d98e); cảnh 232433 dính 0 và hết đường 0; 2 cảnh 060749 giây 62,0 và 152,0 dính 0; tắt `nua_o.diem_nua_o` vẫn trùng mã băm quyết định với 94bdb85; trận giả (/private/tmp/claude-501/s/457364351353/scratchpad/agent_td/thu_dno.py, chưa thẩm định): trên đường / bom / vòng xong trước và sau sửa, với co_vong tắt.
+  Không tự chấm bàn cảnh đủ / diễn tập / trận thật.
+  Không đạt thì KHÔNG tự chỉnh cho đẹp: báo số thật.
+
+Kiểm dài: KHÔNG tự chạy kiem_nhanh. Không ngồi chờ bằng sleep / vòng lặp. Lệnh nặng qua do_dac/nang.sh, mỗi lệnh chạy xong là thoát. Script tạm ở thư mục con mới dưới /private/tmp, chạy python -I.
+Không chạy / mở game, không gửi phím / chuột, không commit git, không tạo .bak, không in mật khẩu. PY = ~/SacNuocAutoClick/.venv/bin/python.
+
+BÁO CÁO: tai_lieu/phan_tich/20261222_diem_nua_o_sua2.md. VIẾT SỚM rồi bổ sung. Gồm: diff theo file : hàm; từng việc; số tự kiểm (số thật + lệnh); điều còn lo. Dòng cuối cùng: <!-- DU -->
