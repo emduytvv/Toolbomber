@@ -7,6 +7,7 @@ CÂU HỎI (mỗi câu có số thật + file:dòng)
 2. Sửa #2 đổi hành vi ở mọi chế độ (không gắn ba công tắc): có làm mất cú Phi tiêu cứu được nào, có ca hết đường / dính mới không? Tắt cả ba công tắc còn y hệt 69a8198 không (ngoài sửa #2)?
 3. (câu 3 vòng 1) Nối bom: vong_mem + ca_duong có làm trễ giờ tới ô nối / ô thả, hỏng thả lệch / kích Bóng điều khiển không? Lô 22 thật: gốc nối 26,8 → 21,5 %, vòng 2 quả 30 → 17, bom 496 → 380 so lô 21 — cơ chế trong code là gì?
 4. (câu 4 vòng 1) Các ca bàn tay cũ đã đổi kỳ vọng / chạy tất định: ca nào bị nới mà che lỗi an toàn? Ca mới nào không chứng minh gì?
+5. Commit 6e999b3 (`git diff 42370f0 6e999b3 -- nao_pro`): công tắc dno.tren_nhe — nhịp nhẹ (_nhip_tha) gán lại cua.tren_duong của nhịp hoãn (cùng ô) để quả múa / farm hoãn bấm được trên đường cột (lô 22: 0 quả múa ở |lệch| ≥ 15). Có ca nào cờ cũ sai (thân đã rời đường / đổi tư thế trong ô, nhịp hoãn lâu) làm cửa đặt cho bom sai ô hoặc dính không? Chẩn đoán của agent: tai_lieu/ban_giao/buoc2_noi_luat_nua_o_ban_giao.md mục "VÒNG 2 (sau lô 22)".
 LUẬT SOI
 - Đề bài / thiết kế im lặng KHÔNG có nghĩa là được phép: chỗ không nói thì xét theo điều người chơi pro kỳ vọng. Xếp mức nặng theo tác động trong trận.
 - Mỗi phát hiện đánh số, ghi: file:dòng | mức NẶNG / VỪA / GỢI Ý | lý do + số thật | cách sửa đề xuất. KHÔNG tự sửa. Không có lỗi mới thì nói đã soi những gì.
@@ -17,4 +18,4 @@ LUẬT AN TOÀN
 - Lệnh nặng qua do_dac/nang.sh, MỖI LỆNH CHẠY XONG LÀ THOÁT. Agent khác đang chạy kiểm song song: tối đa 1 lệnh nặng của bạn cùng lúc. Muốn chạy code của 42370f0 thì xuất ra thư mục tạm bằng `git archive 42370f0 Bot_auto/nao_pro Bot_auto/nao Bot_auto/mon Bot_auto/cham` (cây làm việc đang bị sửa).
 - Script tạm ở thư mục con mới dưới /private/tmp, chạy python -I. PY = ~/SacNuocAutoClick/.venv/bin/python.
 BÁO CÁO: tai_lieu/phan_tich/20261222_noi_luat_nua_o_soi2.md (tối đa ~40 dòng). VIẾT FILE SỚM rồi bổ sung.
-Cuối: GẠT RA NGOÀI, rồi KẾT LUẬN: (A) 42370f0 đủ an toàn làm nền vòng sau / (B) còn lỗi phải sửa (liệt kê theo mức nặng) / (C) lùi. Dòng cuối cùng: <!-- DU -->
+Cuối: GẠT RA NGOÀI, rồi KẾT LUẬN: (A) 6e999b3 được đánh lô 23 / (B) còn lỗi phải sửa (liệt kê theo mức nặng) / (C) lùi. Dòng cuối cùng: <!-- DU -->
