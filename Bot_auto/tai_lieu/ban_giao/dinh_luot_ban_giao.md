@@ -65,3 +65,28 @@ Không sửa: nao_pro.py, duong_nc.py, nao/, cham/, do_dac/. `Dinh.bo` có thêm
 2. `cham/` bảng món: `pro_mon kieu=dinh` có `don=true` là Space dọn Đinh sót, nên tách khỏi "dùng / trúng / hụt" của Đinh.
 3. Dọn chỉ chạy khi thân tình cờ đứng trên ô Đinh sót (không có việc "đi tới dọn"); việc "đi tới" phải sửa nao_pro.py (ngoài phạm vi).
 4. `Dinh.bo` (mon/don_no.py) dùng chung với não boss: chỉ thêm ghi `sot`, não boss không đọc.
+
+## LƯỢT 2 · 22/12 ~15:30 · trả lời người dùng (CHOT.md mục 8 "ĐINH NẰM SÀN")
+### L2.1 Đo: bom trên Đinh (13 trận: 021722, lô 22–23, 012645 012959 013149, 085249 085603 085916; `bom_tren_dinh.py`)
+- 38 lần Đinh mất khỏi sàn: **0 khung nào thấy bom nằm cùng Đinh**; 37 lần tia hiện ở ô Đinh NGAY khung Đinh mất (trễ 0,000 s), 1 lần không thấy tia. 4 lần có bom ở ô đó SAU khi Đinh mất (quả mới thả sau).
+- Space lên Đinh → tia hiện: trung vị 0,059–0,071 s, p05 0,039, p95 0,118 (202 lần, mon_chung.md). → **Bom đặt lên Đinh nổ ngay, không đếm giờ; bộ nhớ không kịp cho thấy quả đó**. Nguy chỉ đến dưới dạng TIA THẬT (não đã né tia thật). Không thêm luật "bom trên Đinh" (không bao giờ thấy được để dùng).
+### L2.2 Sửa (3 công tắc mới khối `mon`, mặc định bật; tắt 6 công tắc = y như 2e1dd45)
+| Công tắc | File : hàm | Làm gì |
+|---|---|---|
+| `dinh_ke_bo` | `mon_danh.py : doc` | "Nổ mới coi là nguy hiểm": bỏ hẳn khoảng `dinh_ke` (đè lên `dinh_ke_may`). Tắt = thước `dinh_ke_may` / cũ. |
+| `dinh_loi_chac` + `dinh_chan_s` 0,4 | `mon_danh.py : canh_luot`, `_loi_chac` (mới); `duyet_luot` nhớ tình thế `_tt_l` | TRƯỚC khi bấm Đinh lướt: được bấm khi hướng kia cũng là lối sống (xet_luot + cửa) = lối dự phòng cho `dinh_doi_huong`; hoặc không máy nào kịp vào ô bên / ô chéo của hướng chạy trong 0,4 s (máy thả bom chắn). Không chắc thì chưa bấm (log `pro_luot_loi_chua_chac`; nao_pro bỏ đòn sau 0,25 s, chưa tốn Đinh). |
+| `dinh_radar` | `mon_danh.py : _doc_pw_may`, `tam_may` (mới); `_dinh_ke` dùng `tam_may` | Tầm máy = pw Radar quả gần nhất chắc chủ của máy đó + Nước nhặt sau quả đó; nhặt Ultra sau quả đó / chưa thấy quả nào thì như cũ (14 nếu hồ sơ không chắc). Chỉ dùng cho thước dinh_ke (đang tắt bởi `dinh_ke_bo`). |
+`dinh_doi_huong` (lượt 1) giữ; `dinh_don` giữ làm phương án phụ.
+### L2.3 Ca 125856 g56,68 với sửa mới (tình thế thật từ phát lại có hoãn, `hook.py`)
+- g56,625 (trước lúc bấm Đinh 56,68): hướng trái + hướng phải đều xet_luot được và cửa duyệt → `_loi_chac` = chắc (có lối dự phòng) → bấm Đinh như trận thật.
+- g56,850 và 56,901 (Đinh đã hiện 56,83, bom 113 ở (3,11)): cửa trái `duong_ra`, phải xet được + cửa duyệt → `duyet_luot` trả ĐƯỢC và đòn **đổi sang chạy phải** (h 1 → 0). Đòn hoàn thành được, không còn qua_lau sau 1,3 s.
+- (Từ 57,0 phát lại báo `het_dinh` vì phát lại không có `tho.bay` cho `theo_bay` + túi đã trừ Đinh: giới hạn của phát lại, trận thật có `tho.bay`.)
+### L2.4 Tự kiểm
+- Bàn tay: **298 ĐẠT, 0 SAI** (287 + 11 ca `kiem_dinh_sot`: A1–A3, B1, C1–C2, D1, F1, E1–E3). Trên mã 2e1dd45: A1 A2 B1 C1 C2 D1 F1 E1 **SAI**; A3, E2, E3 ĐẠT (ca chặn: không nới khi không biết tầm; có lối dự phòng / máy xa thì vẫn bấm).
+- Diễn tập 1004 / 1012 / 1018: dính 0, hết đường 0, văng 0.
+- Mã băm 012959 tắt 6 công tắc: `b405ffc834475de6` = gốc.
+- Phát lại có hoãn (bật hết): 125856 Space 125, hết đường **1 (146,28)** (gốc 3: 58,14 · 108,14 · 146,15); 125542 Space 147, hết đường 1 (116,32 máy khoá thật); 130210 Space 121, 0.
+  146,28 = đúng lúc trận thật DÍNH (thân theo quỹ đạo cố định đã đi vào tia thật hàng 12 do cứu nguy cũ); không còn hết đường do Đinh.
+- Cảnh khép kín (như lượt 1, 30 cảnh): **dính 0, hết đường 0** (tắt công tắc = gốc: dính 3, hết đường 8).
+### L2.5 Đề xuất cho Claude chính (file cấm)
+- Luật tầm máy chung vẫn 14 khi hồ sơ không chắc ở `nao/cua.py : _may_gan` (máy nhốt, `gio_bi_kich`) và vài chỗ nao_pro.py (`h.tam if h else 8`). Người dùng chốt Radar cả trận → nên dùng `MonDanh.tam_may(id)` (pw Radar) ở các chỗ đó. Tôi không sửa (ngoài phạm vi).
