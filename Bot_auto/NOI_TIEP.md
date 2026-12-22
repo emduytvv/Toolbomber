@@ -13,7 +13,8 @@
 - **~01:10 23/12 (mới nhất, đè các dòng trên):** gói 1 XONG nhưng TẮT cả 4 công tắc (giữ biên an toàn: nửa ô giả 29,8 → 36,1 %, vòng 2 quả tụt; bàn giao `tai_lieu/ban_giao/nua_o_goi1_ban_giao.md`). Tách được `nua_o.dno.cham_thoat` (BẬT). Commit: `48c6bee` = NỀN (não 201a5d6 + địa chỉ 3.0.2) · `99eba43` = não mới (cham_thoat + Đinh không khiên + khoá riêng Đinh), bàn tay 325/0, hạ tầng 104/0.
 - Đang chạy: `cham/kiem_nhanh.sh` → `do_dac/ban_ghi/kiem_nhanh/20261223_0110`; đo cham_thoat; agent Opus gói 2 (nối) `adcf345296014518c` trong worktree, đề `tai_lieu/de_bai/agent_nua_o_goi2.md`.
 - Lọc 0110 SẠCH (bàn tay 325/0, 187 cảnh 0/0); cham_thoat 123 ca: dính 9 → 1, bí 10 → 11. Codex soi trước lô: phiên `01a29ef7-fb5e-7ff2-aa05-252ff1f7a910`, báo cáo `tai_lieu/phan_tich/20261223_lo25_truoc_soi1.md`.
-- Kế: soi sạch → **lô 25 = `danh_lo.py --cu 48c6bee --moi 99eba43 --so 8 --ten lo25`** (xen kẽ 4 + 4, lấy luôn số nền máy mới) → chấm `bang_diem.py --lo` + `do_buoc2.py` + món → gói 2 xong thì soi → lô 26.
+- ~01:30 soi trước lô: không có NẶNG mới; ĐANG ĐÁNH lô 25 (log `do_dac/ban_ghi/lo25.log`).
+- Kế: **lô 25 = `danh_lo.py --cu 48c6bee --moi 99eba43 --so 8 --ten lo25`** (xen kẽ 4 + 4, lấy luôn số nền máy mới) → chấm `bang_diem.py --lo` + `do_buoc2.py` + món → gói 2 xong thì soi → lô 26.
 
 ## ★ ĐỔI MÁY 22/12/2026 ~16:45 — ĐỌC MỤC NÀY TRƯỚC (người dùng sang máy Mac kia)
 
