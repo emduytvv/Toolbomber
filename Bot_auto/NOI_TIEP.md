@@ -25,6 +25,29 @@
 | 24 · 3e840e1 | 28,6 % | **15,1 %** | **35 %** | **10** | 0 / 3 |
 → Mục 1 kẹt ~30 %; **nối tụt dần** (mục 2 hỏng).
 
+**Bảng đầy đủ lô 21 → lô 24** (`cham/bang_diem.py` + `cham/do_buoc2.py`, 3 trận mỗi lô):
+| Số | Lô 21 | Lô 22 | Lô 23 | Lô 24 |
+|---|---|---|---|---|
+| Đi nửa ô (dòng 0, pha đánh, lúc đi được) | 13,2 % | 32,7 % | 29,9 % | 28,6 % |
+| Bom đặt | 496 | 380 | 414 | 410 |
+| Bom bấm lúc thân trên đường | 6 % | 12 % | 23 % | 20 % |
+| Gốc múa đã nối | 26,8 % | 21,5 % | 22,7 % | 15,1 % |
+| Quả cuối ≤ 0,35 s | 53 % | 56 % | 40 % | 35 % |
+| Vòng 1 / 2 quả | 32 / 30 | 42 / 17 | 40 / 15 | 39 / 10 |
+| Phủ mới (mọi quả nối) | 40,7 % | 46,1 % | 53,7 % | 52,5 % |
+| Dính / hết đường | 0 / 0 | 0 / 0 | 1 / 4 | 0 / 3 |
+| Nhốt do bom mình / phút | 2,08 | 2,36 | 3,00 | 2,11 |
+| Nhốt → gục | 21,2 % | 14,0 % | — | 15,9 % |
+| Máy chết | 11 | 7 | 6 | 7 |
+| Thắng | 2/3 | 1/3 | 1/3 | 0/3 |
+| Giây đòn đầu ngoài farm | 35,9 | 30,7 | 26,7 | 23,7 |
+| Giây sân ≤ 14 thùng | 41,29,34 | 48,46,27 | 33,41,27 | 50,33,38 |
+| Đinh (dùng · trúng · khiên · hụt) | 9·7·1·1 | 9·9·0·0 | 9·7·0·1 | 9·8·0·1 |
+| Bóng điều khiển | 9·5·2·2 | 9·1·5·3 | 9·3·1·4 | 9·3·2·4 |
+| Phi tiêu | 1·0·0·1 | 1·1·0·0 | 1·1·0·0 | 0 |
+
+**Vì sao nối tụt (chẩn đoán, CHƯA chắc):** khâu tụt là VÒNG 2 QUẢ — bắt đầu 56 → 38 (`khong_muc_tieu` 82 → 126), đã bắt đầu xong 54 → 26 % (bỏ sau quả 1: `khong_co_o_tru` ô quả 2, `cua_khong_cho_qua_ke`, `rut`). ĐÃ LOẠI: thiếu gốc (239 → 218), trễ giờ (lo_gio 19 → 17), não kém hơn trong cùng tình huống (cảnh lô 21: não mới 119 quả nối vs cũ 102; tắt từng công tắc không đổi rõ). GIẢ THUYẾT: (a) cách đứng mới (trên làn / đứng chờ trên làn) đổi cả thế trận → máy ít đứng vào chỗ nối 2 quả (cảnh không kiểm được vì máy không phản ứng); (b) lô 23–24: thân lệch 19–20 px (mot_cot) ra ngoài dải tren_nhe → cửa bác quả 2 sat_ranh; (c) may rủi: lô 21 xong 9 / 11 / 10 vòng 2 mỗi trận, 8/9 trận về sau thấp hơn (2–10). → Kiểm bằng lô XEN KẼ ≥ 4 trận mỗi bên (việc kế 1).
+
 **Chẩn đoán nối tụt** (`tai_lieu/phan_tich/20261222_noi_tut_chan_doan.md`): khâu tụt = VÒNG 2 QUẢ (bắt đầu 56 → 38; đã bắt đầu xong 54 → 26 %, bỏ sau quả 1 46 → 74 %); gốc múa không ít, giờ tới ô không trễ. Chưa công tắc nào tách được là thủ phạm (3 trận / lô quá nhiễu). 3 hết đường lô 24 đều ngay sau vòng 2 bỏ dở (69a8198 cũng khai trên cùng quỹ đạo).
 **Phân tích thời gian ngoài đường** (`tai_lieu/phan_tich/20261222_noi_luat_thoi_gian_bo.md` + bàn giao mục VÒNG 3): lớn nhất là VÒNG NỐI (noi_giua + co_vong + đứng canh ô nối ≈ 32 %), "đang vào làn" 45 s, hai_tia 14 %, het_lan 11 %. Không gỡ vòng nối thì không tới 75 %.
 
