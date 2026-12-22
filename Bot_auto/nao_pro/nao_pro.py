@@ -1331,28 +1331,37 @@ class NaoPro(VongNoi, BoNao):
         (5) đứng chờ ở điểm nửa ô với các việc dno.dung_viec; (6) món cần nhặt: chỉ trục ngang về tâm (lệch xuống <= 12 px vẫn nhặt: SO_DO M). Mọi thước / quãng trôi / trượt / thoát dùng lại của _huong_nc."""
         c = self.dnc; dm = self.dno; san = self.san; now = self.now; viec, dich = self.dang; cua = self.cua; nl = cua.nl
         if viec in ("day", "khoan", "cham", "dinh", "ra_kip", "nhay", "nem", "da", None) or self.lech is not None: return self._dnc_ghi(None, False, i0, "")
-        if self.kh and (not dm["co_vong"] or self.kh.get("o") == i0 or self.kh.get("tha", MAI) - now < dm["ve_noi"]):      # canh bấm trong ô nối (_dat_vong), sắp tới giờ bấm (về đúng tư thế cũ), hoặc tắt co_vong: như cũ
+        vm = bool(dm.get("vong_mem")) and not dm["co_vong"]                   # ĐIỀU 2 (nới luật 22/12): có vòng vẫn nhắm nửa ô, mềm theo giờ bấm (_tra_vong)
+        cd = bool(dm.get("ca_duong"))                                        # ĐIỀU 1 (A, 22/12 ~10:35): chọn làn theo cả đường
+        if cd: self._do_chuyen(duong, i0, x, y)
+        if self.kh and (not (dm["co_vong"] or vm) or self.kh.get("o") == i0 or self.kh.get("tha", MAI) - now < dm["ve_noi"]):      # canh bấm trong ô nối (_dat_vong), sắp tới giờ bấm (về đúng tư thế cũ), hoặc tắt co_vong: như cũ
             return self._dnc_ghi(None, False, i0, "co_vong")
         farm = san.luoi.count("2") > c["farm_thung"]
         if farm and not c["farm"]: return self._dnc_ghi(None, False, i0, "")
         cho = {z[0] for z in cua.cho}; sach = san.sach_diem(x, y, now); cx, cy = tam_px(i0); ex, ey = x - cx, y - cy; tt = self._dnc_tt
         px, py = (x + VEC[giu][0] * v * c["tre"], y + VEC[giu][1] * v * c["tre"]) if giu is not None else (x, y)
-        if dm["luon"]: tra = dm["tra_luon"] if not farm and sach and (dm["luon_viec"] is None or viec in dm["luon_viec"]) else c["tra"]      # VÒNG 2 (người dùng: "gần như cả trận"): ngoài pha farm, đứng chỗ sạch thì luôn nhắm điểm nửa ô, chịu tốn px
+        if cd: tra = c["tra"] if farm else dm["tra_luon"] if sach else self._tra_ban(dich, v)      # ngoài farm: còn tốn vẫn đi (ô chưa sạch: trong phần dư của đường); farm: chỉ khi không tốn (điều 4)
+        elif dm["luon"]: tra = dm["tra_luon"] if not farm and sach and (dm["luon_viec"] is None or viec in dm["luon_viec"]) else c["tra"]      # VÒNG 2 (người dùng: "gần như cả trận"): ngoài pha farm, đứng chỗ sạch thì luôn nhắm điểm nửa ô, chịu tốn px
         else: tra = c["tra_thong_tha"] if viec in dm["thong_tha"] and not farm and sach else c["tra"]
+        mot = dm if dm.get("mot_cot") else None                               # ĐIỀU 3 (nới luật 22/12): tia chỉ ở cột mình thì giữ đường ở lệch mot_dx
+        tra_tu = tra                                                         # px được tốn khi không có vòng: để biết lần bỏ nào là vì giờ nối ("noi_giua")
+        if self.kh and vm: tra = self._tra_vong(duong, v, tra)
         def truot(h):
             if di_dung.truot(san, x, y, h, now) is not None: return True
             if giu is None or giu == h: return False
             a, b = di_dung.diem_truot(san, x, y, giu, v * c["tre_p95"], now)
             return di_dung.truot(san, a, b, h, now) is not None
-        on_cot = giu in (2, 3) and c["dx_giu"][0] <= abs(ex) <= c["dx_giu"][1]
+        on_cot = giu in (2, 3) and (c["dx_giu"][0] <= abs(ex) <= c["dx_giu"][1] or mot is not None and mot["mot_dx"] - mot["mot_tol"] <= abs(ex) < O_PX / 2)
         chan_vao = "toc_doi" if now - self._toc_cu[1] < c["toc_on"] else "may_ban" if self.dt_mau > c["nhip_dai"] else ""
         i, t, roi = duong[0]
         if i == i0 and (len(duong) == 1 or roi - t > 0.03):                    # ---- đứng chờ: luon chỉ áp khi đi
-            if not c["dung"] or viec not in dm["dung_viec"] or not sach: return self._dnc_ghi(None, False, i0, "")
+            dv = viec in dm["dung_viec"] or cd and not farm and viec not in dm["dung_khong"]      # ĐIỀU 1 (A): đứng sẵn trên làn với mọi việc ngoài pha farm (không về tâm giữa hai việc)
+            if not c["dung"] or not dv or not sach: return self._dnc_ghi(None, False, i0, "")
             if chan_vao and not on_cot: return self._dnc_ghi(None, False, i0, chan_vao)
-            X, s, ly = duong_nc.diem_dung(san, c, nl, x, y, i0, now, cho, tra, tt[1] if tt and tt[0] == "cot" else None, giu, thu_bit=True)
+            X, s, ly = duong_nc.diem_dung(san, c, nl, x, y, i0, now, cho, tra, tt[1] if tt and tt[0] == "cot" else None, giu, thu_bit=True, mot=mot, ca=cd)
             if X is None: return self._dnc_ghi(None, False, i0, ly)
-            tren = c["dx_giu"][0] <= ex * s <= c["dx_giu"][1]
+            tren = c["dx_giu"][0] <= ex * s <= c["dx_giu"][1] if ly != "mot_cot" else mot["mot_dx"] - mot["mot_tol"] <= ex * s < O_PX / 2
+            if ly == "mot_cot": self._ghi_mot(i0, s, viec, ex)
             if chan_vao and not tren: return self._dnc_ghi(None, False, i0, chan_vao)
             k = self._dnc_can(X - x, X - px, tren, VEC[giu][0] if giu is not None else 0, c["dx_vao"])
             # Nếu bấm tiếp tới mẫu sau, khi nhả vẫn còn trôi theo phím căn.
@@ -1406,11 +1415,17 @@ class NaoPro(VongNoi, BoNao):
                     self._dnc_dc = True
                     return ve
             return None
-        if len(o_day) < 3: tra = c["tra"]                                    # quãng chỉ 1 ô: không đáng tốn thêm px
+        if len(o_day) < 3 and not cd: tra = tra_tu = c["tra"]                 # quãng chỉ 1 ô: không đáng tốn thêm px (ĐIỀU 1 A: px tính trên cả đường nên bỏ luật này)
+        noi = "noi_giua" if self.kh and vm else "di_vong"                     # ĐIỀU 2: bỏ nửa ô vì giờ nối thì ghi riêng
+        def bo(ly): return self._dnc_ghi(None, False, i0, noi if ly == "di_vong" and noi != ly and tra < tra_tu - 1e-6 else ly)
+        px_f = None
+        if cd:                                                               # ĐIỀU 1 (A): px đi thêm của CẢ ĐƯỜNG so với đi giữa ô cả đường (duong_nc.px_ca_duong)
+            giua, f_px = duong_nc.bang_px(san, cho, c, duong, i0, x, y, c["dy"][:1])      # bảng làn dựng 1 lần / nhịp (nhịp dài thì não sang chế độ nhẹ: bỏ quét đòn, Phi tiêu)
+            px_f = lambda L: f_px(L) - giua
         def tre_re(k, lech, can, doc, h):
             # Khi đã có hẹn nối, đừng tiếp tục căn qua tâm nếu đến lúc rẽ.
             # them_px có thể bằng 0 nhờ bù ở cuối quãng, nhưng ô đầu vẫn tới trễ.
-            if not self.kh or not k or k * lech >= 0: return False
+            if not (self.kh or cd) or not k or k * lech >= 0: return False      # ca_duong: căn qua tâm làm trễ ô đầu thì cũng không (cảnh 232433 giây 94,94 hết đường)
             toi = duong[0 if i != i0 else 1][1]
             return (toi > now and abs(can) + abs(doc) > (toi - now) * v
                     and chon_huong(self.ts, v, x, y, o[1], giu) == h)
@@ -1418,7 +1433,7 @@ class NaoPro(VongNoi, BoNao):
             if any(k in self.do_can for k in o[1:]) or viec == "nhat" and dich in o: return self._dnc_ghi(None, False, i0, "lay_mon")      # lệch ngang 15-21 px mới 2 mẫu nhặt (SO_DO M): ô có món thì trục ngang về tâm
             hy = 2 if buoc > 0 else 3
             if chan_vao and not on_cot: return self._dnc_ghi(None, False, i0, chan_vao)
-            X, s, ly = duong_nc.lan_doc_diem(san, c, nl, x, y, v, o, sau, now, cho, tra, tt[1] if tt and tt[0] == "cot" else None, self.ts["lech_re"], giu, int(dm["nhin"]))
+            X, s, ly = duong_nc.lan_doc_diem(san, c, nl, x, y, v, o, sau, now, cho, tra, tt[1] if tt and tt[0] == "cot" else None, self.ts["lech_re"], giu, int(dm["nhin"]), mot=mot, px_f=px_f)
             if X is None:
                 s = (1 if ex > 0 else -1) if c["dx_giu"][0] <= abs(ex) <= c["dx_giu"][1] else 0
                 ben = [k + s for k in o[:3]] + [i0 + COT + s]
@@ -1427,33 +1442,82 @@ class NaoPro(VongNoi, BoNao):
                         and not duong_nc._tia(san, ben, now, now + 2 * O_PX / max(v, 60.0) + c["xa"])
                         and duong_nc.thoat_doc(san, c, nl, x, y, o, v, giu, hy, now)):
                     cua.tren_duong = True; self._dnc_ghi(("cot", s), True, i0, ""); return hy
-                return self._dnc_ghi(None, False, i0, ly)
-            tren = c["dx_giu"][0] <= ex * s <= c["dx_giu"][1]
+                return bo(ly)
+            mc = ly == "mot_cot"
+            tren = (c["dx_giu"][0] <= ex * s <= c["dx_giu"][1] or mot is not None and c["dx_giu"][1] < ex * s < O_PX / 2) if not mc else mot["mot_dx"] - mot["mot_tol"] <= ex * s < O_PX / 2      # ĐIỀU 3: đã nhích ra 19-20 px thì coi như trên đường, không căn ngược về 17 (về phía cột có tia)
             if chan_vao and not tren: return self._dnc_ghi(None, False, i0, chan_vao)
-            if giu is not None and VEC[giu][0] == s: X -= s * c["ra_bot"]
-            k = self._dnc_can(X - x, X - px, tren, VEC[giu][0] if giu is not None else 0, c["dx_vao"], (giu is None or dm["luon"]) and tra > c["tra"] or abs(X - x) <= c["sua"])      # luon: được bấm căn giữa quãng
-            if tre_re(k, ex, X - x, tam_px(o[1])[1] - y, hy): return self._dnc_ghi(None, False, i0, "di_vong")
+            if giu is not None and VEC[giu][0] == s and not mc: X -= s * c["ra_bot"]      # ĐIỀU 3: trôi RA ngoài chỉ bớt chồng với tia cột mình, không nhắm gần lại
+            k = self._dnc_can(X - x, X - px, tren, VEC[giu][0] if giu is not None else 0, c["dx_vao"], cd or (giu is None or dm["luon"]) and tra > c["tra"] or abs(X - x) <= c["sua"] or mc)      # luon: được bấm căn giữa quãng; ca_duong: luôn được (px đã tính trên cả đường, gồm phần căn)
+            if tre_re(k, ex, X - x, tam_px(o[1])[1] - y, hy): return self._dnc_ghi(None, False, i0, noi)
             if k is None: return self._dnc_ghi(None, False, i0, "dang_chay")
             h = hy if not k else 0 if k > 0 else 1
             if truot(h): return self._dnc_ghi(None, False, i0, "het_lan")
+            if mc: self._ghi_mot(i0, s, viec, ex)
+            if px_f is not None: self._ke_chuyen(px_f(X if mc else cx + s * c["dx"]))
             cua.tren_duong = tren; self._dnc_ghi(("cot", s), tren, i0, ""); self._dnc_dc = bool(k)
             return h
         # ---- chạy NGANG: lệch xuống (đường hàng)
         dy_cu = tt[1] if tt and tt[0] == "hang" else None
         if now - self._toc_cu[1] < c["toc_on"]: return self._dnc_ghi(None, False, i0, "toc_doi")
         if dy_cu is None and self.dt_mau > c["nhip_dai"]: return self._dnc_ghi(None, False, i0, "may_ban")
-        Y, d, ly, xa = duong_nc.lan_ngang_diem(san, c, dm, nl, x, y, v, o, sau, now, cho, tra, dy_cu, self.ts["lech_re"], giu)
-        if Y is None: return self._dnc_ghi(None, False, i0, ly)
+        Y, d, ly, xa = duong_nc.lan_ngang_diem(san, c, dm, nl, x, y, v, o, sau, now, cho, tra, dy_cu, self.ts["lech_re"], giu, px_f=px_f, mot=mot)
+        if Y is None: return bo(ly)
+        if ly == "mot_hang": self._ghi_mot(i0, 0, viec, ey)
         hx = 0 if buoc > 0 else 1
         tren = dm["dy_san_giu"][0] <= y - cy <= dm["dy_san_giu"][1] if xa else abs(y - Y) <= c["dy_giu"]
-        k = self._dnc_can(Y - y, Y - py, tren, VEC[giu][1] if giu is not None else 0, c["dy_vao"], (giu is None or dm["luon"]) and tra > c["tra"] or abs(Y - y) <= c["sua"])
-        if tre_re(k, ey, Y - y, tam_px(o[1])[0] - x, hx): return self._dnc_ghi(None, False, i0, "di_vong")
+        k = self._dnc_can(Y - y, Y - py, tren, VEC[giu][1] if giu is not None else 0, c["dy_vao"], cd or (giu is None or dm["luon"]) and tra > c["tra"] or abs(Y - y) <= c["sua"])
+        if tre_re(k, ey, Y - y, tam_px(o[1])[0] - x, hx): return self._dnc_ghi(None, False, i0, noi)
         if k is None: return self._dnc_ghi(None, False, i0, "dang_chay")
         if k > 0 and abs(ex) > 4.0 and not duong_nc.mo(san, cho, i0 + COT + (1 if ex > 0 else -1)): k = 0
         h = hx if not k else 2 if k > 0 else 3
         if truot(h): return self._dnc_ghi(None, False, i0, "het_lan")
+        if px_f is not None: self._ke_chuyen(px_f(Y))
         self._dnc_ghi(("hang", d), tren, i0, ""); self._dnc_dc = bool(k)
         return h
+
+    # ---- NỚI LUẬT NỬA Ô sau lô 21 (người dùng 22/12/2026 ~09:15 + ~10:35 (A), CHOT mục 4; số: duong_nc.DNO ca_duong / vong_mem / mot_cot) ----
+    _mot_ghi = None; _chuyen = None
+    def _tra_ban(self, dich, v):
+        """ĐIỀU 1, ô đang đứng CHƯA sạch: px được đi thêm = phần dư của đường tới đích (kq.du) trừ px_du giây, đổi ra px theo tốc; trong [dnc.tra, tra_luon]"""
+        c, dm, kq = self.dnc, self.dno, self.kq
+        if kq is None or dich is None or dich not in kq.sach: return c["tra"]
+        return max(c["tra"], min(dm["tra_luon"], (kq.du(dich) - dm["px_du"]) * v))
+
+    def _tra_vong(self, duong, v, tra):
+        """ĐIỀU 2, đang có vòng nối: px được đi thêm sao cho vẫn tới ô nối trước giờ bấm (kh.tha) noi_du giây. Giờ tới ô nối = giờ trên đường theo ô;
+        ô nối không nằm trên đường (việc xen giữa) thì cộng số bước sẵn có của vòng (như _diem_gio_tha); không biết thì như cũ (dnc.tra = không tốn thêm)"""
+        kh, c = self.kh, self.dnc; o = kh.get("o")
+        t = next((t for j, t, _ in duong if j == o), None)
+        if t is None:
+            b = kh.get("buoc", {}).get(duong[-1][0]); t = duong[-1][1] + b * O_PX / max(v, 60.0) if b is not None else None
+        if t is None: return c["tra"]
+        return max(c["tra"], min(tra, (kh.get("tha", MAI) - max(t, self.now) - self.dno["noi_du"]) * v))
+
+    def _ghi_mot(self, i0, s, viec, ex):
+        """ĐIỀU 3: ghi pro_duong_mot_cot (giữ đường cột ở lệch mot_dx cho tia cột mình qua), mỗi ô tối đa 1 lần / dnc.ghi_cach giây"""
+        if self._mot_ghi is None: self._mot_ghi = {}
+        now = self.now
+        if 0.0 <= now - self._mot_ghi.get(i0, -9.0) < self.dnc["ghi_cach"]: return      # giờ lùi (trận mới; xoa() không xoá dict này) thì ghi lại
+        if len(self._mot_ghi) > 64: self._mot_ghi = {a: b for a, b in self._mot_ghi.items() if 0.0 <= now - b < self.dnc["ghi_cach"]}
+        self._mot_ghi[i0] = now; self.sk("pro_duong_mot_cot", gio=round(self.ban.mau.gio, 2), o=i0, phia=s, viec=viec, px=round(ex, 1))
+
+    def _do_chuyen(self, duong, i0, x, y):
+        """ĐIỀU 1 (A), ĐO: mỗi CHUYẾN (cùng việc + đích) ghi pro_duong_px lúc tới đích: giua = px đi giữa ô cả đường tính từ chỗ lúc bắt đầu chuyến,
+        di = px thân THẬT đã đi (cộng |dx| + |dy| giữa các nhịp não gọi), them = di - giua, ke = px đi thêm não tính lúc chọn làn đầu tiên của chuyến (None = chưa chọn làn).
+        Chuyến bỏ dở (đổi việc / đích trước khi tới) không ghi."""
+        k = self.dang; z = self._chuyen; now = self.now
+        if z is not None and (z["k"] != k or now < z["t"]): z = None
+        if z is None:
+            giua = duong_nc.px_ca_duong(self.san, {q[0] for q in self.cua.cho}, self.dnc, duong, i0, x, y, None, self.dnc["dy"][:1])[1]
+            self._chuyen = z = {"k": k, "t": now, "giua": giua, "di": 0.0, "p": (x, y), "ke": None}
+        z["di"] += abs(x - z["p"][0]) + abs(y - z["p"][1]); z["p"] = (x, y); z["t"] = now
+        if i0 == k[1] and z["giua"] > 0:
+            self.sk("pro_duong_px", gio=round(self.ban.mau.gio, 2), viec=k[0], o=k[1], giua=round(z["giua"], 1), di=round(z["di"], 1), them=round(z["di"] - z["giua"], 1), ke=z["ke"])
+            z["giua"] = 0.0                                                   # đã ghi; còn đứng ở đích thì không ghi lại
+
+    def _ke_chuyen(self, px):
+        z = self._chuyen
+        if z is not None and z["ke"] is None and z["k"] == self.dang: z["ke"] = round(px, 1)
 
     # ---- CHỖ TRÚ NỬA Ô (người dùng 22/12/2026 ~06:20: "nó sẽ né bom khác hơn 1 tý vì giờ ô an toàn sẽ nhiều hơn nếu move nửa ô"; công tắc nua_o.dno.tru) ----
     # VÒNG SỬA 22/12 (soi 20261222_diem_nua_o_soi1.md #9, #10): (1) chỉ SÂN CHÍNH có chỗ trú (sân thử thả / thử bịt / cửa đặt không: không nâng dư cửa thả);
