@@ -1,0 +1,19 @@
+Bạn là PHIÊN CODEX SOI não HLM36. Việc: soi lại bản sửa vòng 1 "đi nửa ô" (VÒNG 2), TRƯỚC khi đánh lô 21. CHỈ ĐỌC. ~15 phút. Viết tiếng Việt có dấu, câu ngắn. Đường dẫn tính từ ~/BomberTool/Bot_auto.
+ĐỌC TRƯỚC: tai_lieu/phan_tich/20261222_diem_nua_o_soi1.md (báo cáo vòng 1 của bạn + "Phán quyết Claude chính" cuối file); tai_lieu/de_bai/codex_sua_diem_nua_o.txt; tai_lieu/phan_tich/20261222_diem_nua_o_sua1.md; tai_lieu/ban_giao/buoc2_diem_nua_o_ban_giao.md mục Vòng 2 (dno.luon, co_vong bật, ve_noi 0,4 s).
+PHẠM VI: `git diff 967476d HEAD -- nao_pro/nao_pro.py nao_pro/duong_nc.py nao_pro/thong_so_pro.json nao_pro/kiem_pro.py` (gồm vòng 2 của agent cd53e51 và bản sửa của Codex). KHÔNG báo lại phát hiện đã bị bác / hoãn (tru để sau: đang có agent khác sửa); nói rõ #5, #6, #7, #11 đã hết THẬT chưa bằng số.
+CÂU HỎI (mỗi câu có số thật + file:dòng)
+1. Còn ca nào đi nửa ô có thể dính / hết đường không (vào làn, căn, phanh, trượt, bom mới bịt, tốc đổi, nhịp nhẹ)?
+2. `co_vong` bật + `ve_noi` 0,4 s + `luon` cho chờ / nhặt: trận giả của người sửa có vòng xong 12 → 7 (chưa thẩm định). Chỉ ra cơ chế trong code (vì sao vòng bỏ: lý do pro_vong trên phát lại lô 20 / trận giả). Có sửa nhỏ nào giữ được vòng không? Nên đánh lô 21 với co_vong bật hay tắt?
+3. Đứng chờ việc "cho" vẫn vượt ranh 21 / 42 ca: có hại không (nhặt nhầm, đổi ô bom, cửa bác)?
+4. Ca bàn tay mới (6 ca của sửa vòng 1 + 16 ca vòng 2 agent): ca nào không chứng minh gì?
+LUẬT SOI
+- Đề bài / thiết kế im lặng KHÔNG có nghĩa là được phép: chỗ không nói thì xét theo điều người chơi pro kỳ vọng. Xếp mức nặng theo tác động trong trận.
+- Mỗi phát hiện đánh số, ghi: file:dòng | mức NẶNG / VỪA / GỢI Ý | lý do + số thật | cách sửa đề xuất. KHÔNG tự sửa. Không có lỗi mới thì nói đã soi những gì.
+- Trước KẾT LUẬN, mục "GẠT RA NGOÀI": mọi thứ không soi / không kiểm được, mỗi thứ một dòng kèm lý do.
+LUẬT AN TOÀN
+- CHỈ ĐỌC code và bản ghi. Không sửa file nào ngoài báo cáo. Không commit git.
+- KHÔNG chạy gì đụng game, không gửi phím / chuột, không mở socket /tmp/sacnuoc_*, không chạy danh_lo.py / phong_lo.py / truoc_tran.py / vong_pro.py --choi.
+- Lệnh nặng qua do_dac/nang.sh, MỖI LỆNH CHẠY XONG LÀ THOÁT. Bộ lọc phòng giả chạy song song ~7 phút đầu và một agent khác đang chạy kiểm trong worktree riêng: đừng chạy bàn tay lúc máy bận.
+- Script tạm ở thư mục con mới dưới /private/tmp, chạy python -I. PY = ~/SacNuocAutoClick/.venv/bin/python.
+BÁO CÁO: tai_lieu/phan_tich/20261222_diem_nua_o_soi2.md (tối đa ~35 dòng). VIẾT FILE SỚM rồi bổ sung.
+Cuối: GẠT RA NGOÀI, rồi KẾT LUẬN: (A) được đánh lô 21 / (B) phải sửa thêm TRƯỚC khi đánh (liệt kê theo mức nặng) / (C) lùi. Một dòng riêng: co_vong bật hay tắt cho lô 21, vì sao. Dòng cuối cùng: <!-- DU -->
