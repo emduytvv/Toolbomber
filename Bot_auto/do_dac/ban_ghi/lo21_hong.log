@@ -1,0 +1,74 @@
+08:47:49 [lô] PID 4339 là game duy nhất dùng command3.txt
+08:47:49 [lô] bản CŨ 4d2e32cdc3 ở /Users/mai.ngx/BomberTool/Bot_auto/do_dac/ban_ghi/ban_lo/4d2e32cdc3; bản MỚI 4d2e32cdc3 ở /Users/mai.ngx/BomberTool/Bot_auto/do_dac/ban_ghi/ban_lo/4d2e32cdc3
+ĐẠT  | tải máy: tải 1 phút 6.9, 5 phút 9.8 (máy 10 nhân, ngưỡng < 18)
+ĐẠT  | game khác (League of Legends / Riot): không có
+LƯU Ý | ứng dụng khác ăn CPU (cộng theo tên): AssetCache 45 %
+LƯU Ý | game Sặc Nước đang mở: tổng 47 % CPU (nick cày vàng cũng tính vào đây)
+ĐẠT  | game HLM36 (PID 4339): đúng nick xHyo, kênh Kênh 6 (free6), đang ở sảnh
+ĐẠT  | cờ nhường quyền (người dùng cầm game): không
+LƯU Ý | trễ mạng game tự đo (chỉ xem, không chặn): 38 ms. Ở sảnh số này đứng yên từ trận trước; chặn bằng ping
+LƯU Ý | ô đồ 1-8 (chỉ xem): spring, tshield, shield, glue, remote, pin, dart, ginseng
+ĐẠT  | mạng (ping máy chủ game): 103.154.63.143:9760: 10/10 gói về, trung vị 28 ms, p95 28 ms (ngưỡng < 100 ms, mất tối đa 0 gói)
+ĐẠT  | việc nặng / bàn kiểm đang chạy: không có
+ĐẠT  | khoá 'đang đánh' (lô khác / việc nặng): không ai giữ
+LƯU Ý | code não có sửa dở chưa commit (chỉ xem): không
+KẾT LUẬN: NÊN ĐÁNH
+[ WARN:0@0.029] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.029] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.051] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.051] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.051] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.053] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+08:47:53 [lô] ô mật khẩu: mực trước 0.077 sau 0.312 (cần tăng >= 0.04)
+08:47:54 [lô] ô nhập mật khẩu: điểm tối trước 0 sau 44 (cần tăng >= 36)
+08:47:54 [lô] nhận phòng vừa tạo R519
+08:47:55 [lô] đã tạo phòng Đấu trường CÓ KHOÁ (bộ nhớ: locked = true)
+08:48:02 phòng đo: 4 máy cuc_kho
+08:48:02 [lô] PHÒNG CỦA LÔ: phòng R519 khoá, mình + 4 máy, Cực khó, Thuyền Chiến 15
+08:48:02 [lô] trận bản cu: choi_lo.py --goc Bot_auto/do_dac/ban_ghi/ban_lo/4d2e32cdc3
+    [ WARN:0@0.028] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/Bot_auto/do_dac/ban_ghi/ban_lo/4d2e32cdc3/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+    [ WARN:0@0.028] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/Bot_auto/do_dac/ban_ghi/ban_lo/4d2e32cdc3/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+    [ WARN:0@0.043] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/Bot_auto/do_dac/ban_ghi/ban_lo/4d2e32cdc3/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+    [ WARN:0@0.043] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/Bot_auto/do_dac/ban_ghi/ban_lo/4d2e32cdc3/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+    [ WARN:0@0.043] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/Bot_auto/do_dac/ban_ghi/ban_lo/4d2e32cdc3/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+    [ WARN:0@0.044] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/Bot_auto/do_dac/ban_ghi/ban_lo/4d2e32cdc3/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+    08:48:03 xác minh trước trận: phòng R519 khoá, mình + 4 máy, Cực khó, Thuyền Chiến 15
+    08:48:03 trận: bản code 929b9a69, bản ghi 20261222_084803_pro.jsonl.gz
+    08:48:04 vào trận, bản ghi 20261222_084803_pro.jsonl.gz; ô đồ 1-8 ['spring', 'tshield', 'shield', 'glue', 'remote', 'pin', 'dart', 'ginseng'], Radar 6, Kính 1
+    Traceback (most recent call last):
+      File "/Users/mai.ngx/BomberTool/Bot_auto/nao_pro/choi_lo.py", line 209, in <module>
+        sys.exit(main())
+      File "/Users/mai.ngx/BomberTool/Bot_auto/nao_pro/choi_lo.py", line 193, in main
+        ma, kq = mot(vp, choi, ph, cong, lop, a.ma_phong, log)
+      File "/Users/mai.ngx/BomberTool/Bot_auto/nao_pro/choi_lo.py", line 135, in mot
+        v = choi.mot_tran(cong.pid, ph, None, f, None)
+      File "/Users/mai.ngx/BomberTool/Bot_auto/do_dac/ban_ghi/ban_lo/4d2e32cdc3/Bot_auto/nao_pro/../nao/choi.py", line 207, in mot_tran
+        if not v.xu_ly(s, g.kieu_bong, g.doc_o): break
+      File "/Users/mai.ngx/BomberTool/Bot_auto/do_dac/ban_ghi/ban_lo/4d2e32cdc3/Bot_auto/nao_pro/../mon/bang_v.py", line 148, in xu_ly
+        return xl0(s, *a, **k)
+      File "/Users/mai.ngx/BomberTool/Bot_auto/nao_pro/choi_lo.py", line 72, in xu_ly
+        return super().xu_ly(st, *a, **k)
+      File "/Users/mai.ngx/BomberTool/Bot_auto/do_dac/ban_ghi/ban_lo/4d2e32cdc3/Bot_auto/nao_pro/vong_pro.py", line 344, in xu_ly
+        s, mau = self._mot_kieu(s, kieu_bong, mau); self.nao.dat_do(o_do, s.get("tui") or {}); self.nao.ctrl = s.get("ctrl"); self.nao.mo_bang = self.bm.ban; self.o_do = list(o_do); tiep = super().xu_ly(s, kieu_bong, o_do, mau); n = bool(self.ban.minh and self.ban.minh.nhot); self.so_nhot += n and not self.nhot_cu; self.nhot_cu = n
+      File "/Users/mai.ngx/BomberTool/Bot_auto/do_dac/ban_ghi/ban_lo/4d2e32cdc3/Bot_auto/nao_pro/../nao/choi.py", line 108, in xu_ly
+        sks = ban.cap_nhat(mau); self.tam.cap_nhat(ban, sks); q = self.q = nao.quyet(ban, self.tam, s, sks, dk.giu); now = s["t"]
+      File "/Users/mai.ngx/BomberTool/Bot_auto/do_dac/ban_ghi/ban_lo/4d2e32cdc3/Bot_auto/nao_pro/nao_pro.py", line 221, in quyet
+        try: q = super().quyet(ban, tam, s, sks, giu)
+      File "/Users/mai.ngx/BomberTool/Bot_auto/do_dac/ban_ghi/ban_lo/4d2e32cdc3/Bot_auto/nao/viec.py", line 204, in quyet
+        else: h = self._huong(duong, i0, x, y, v, giu)
+      File "/Users/mai.ngx/BomberTool/Bot_auto/do_dac/ban_ghi/ban_lo/4d2e32cdc3/Bot_auto/nao_pro/nao_pro.py", line 1165, in _huong
+        h = self._huong0(duong, i0, x, y, v, giu)
+      File "/Users/mai.ngx/BomberTool/Bot_auto/do_dac/ban_ghi/ban_lo/4d2e32cdc3/Bot_auto/nao_pro/nao_pro.py", line 1159, in _huong0
+        return self._diem_chot_huong(duong, i0, x, y, v, giu, h)
+      File "/Users/mai.ngx/BomberTool/Bot_auto/do_dac/ban_ghi/ban_lo/4d2e32cdc3/Bot_auto/nao_pro/nao_pro.py", line 1310, in _diem_chot_huong
+        g = truot(h)
+      File "/Users/mai.ngx/BomberTool/Bot_auto/do_dac/ban_ghi/ban_lo/4d2e32cdc3/Bot_auto/nao_pro/nao_pro.py", line 1305, in truot
+        g = duong_nc.truot_vao_tia(san, c, nl, x, y, v, huong, self.now, doi=doi)
+      File "/Users/mai.ngx/BomberTool/Bot_auto/do_dac/ban_ghi/ban_lo/4d2e32cdc3/Bot_auto/nao_pro/duong_nc.py", line 278, in truot_vao_tia
+        from duong import BEN, o_cua
+    ModuleNotFoundError: No module named 'duong'
+08:48:09 [lô] con trả mã 1: DỪNG LÔ
+08:48:09 [lô] đang trong trận: chờ hết trận rồi mới dọn (không bấm)
+08:49:22 [lô] ĐÃ VỀ SẢNH (bộ nhớ: sảnh, không hộp thoại)
+08:49:22 [lô] HẾT LÔ: 1 trận đã đánh, sạch 0 (cũ 0, mới 0); dọn: ok, mã 3. Chấm: /Users/mai.ngx/SacNuocAutoClick/.venv/bin/python cham/bang_diem.py --lo do_dac/ban_ghi/lo_lo21.json
+XONG_LO21 ma 3
