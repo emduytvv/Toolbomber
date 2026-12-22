@@ -391,6 +391,26 @@ def mot_lan(san, c, nl, mc, x, y, v, giu, doc, s, i0, dai, now, den, muc):
     return T
 
 
+def quet_phim(san, c, nl, mc, x, y, v, giu, h, now, nhip):
+    """ĐIỀU 3, SỬA SAU SOI 1 (#1 NẶNG, 22/12/2026): quét lại PHÍM CUỐI não sắp trả khi đang giữ đường kiểu một cột / một hàng (mot_cot, mot_hang),
+    sau phanh, sau mọi lần đổi hướng. Vết thân: phím cũ `giu` còn trôi v x tre_p95 nếu đổi phím, rồi phím h giữ tới hết nhịp (nhip = max(dt_mau, nhip_dai))
+    cộng quãng trôi khi nhả (v x tre_p95); có vật cản thì trượt như game (di_dung.diem_truot). Mọi tia trên các ô thân có thể chạm trong cửa sổ [now, hết vết]
+    (không bỏ tia cột / hàng khác). Ở từng mốc 1 px dọc vết, xê thêm mot_e px mọi phía: chồng < dt_dinh (316, KHÔNG hạ). -> (an toàn, px² lớn nhất).
+    Gốc: chờ ở ô 97 nhận dải lắc cũ (diem_dung), phanh cắt căn ngang rồi giữ XUỐNG thêm 25 ms + trôi 28,5 ms -> thân chồng 353 px² ở ô 112 có tia (soi1 #1)."""
+    di_dung, = nap_mon("di_dung")
+    troi = v * c["tre_p95"]; e1 = mc["mot_e"]
+    goc = [(x, y)]
+    if giu is not None and giu != h:
+        goc += [di_dung.diem_truot(san, x, y, giu, troi * k / 10.0, now) for k in range(1, 11)]
+    a, b = goc[-1]; L = v * nhip + troi; n = max(1, int(L) + 1)
+    vet = goc + [di_dung.diem_truot(san, a, b, h, L * k / n, now) for k in range(1, n + 1)]
+    xs = [p[0] for p in vet]; ys = [p[1] for p in vet]
+    tia = _tia(san, _o_quet(min(xs), max(xs), min(ys), max(ys), e1), now, now + c["tre_p95"] * 2 + nhip)
+    if not tia: return True, 0.0
+    lon = max(nua_o.chong(px + dx, py + dy, tia) for px, py in vet for dx in (-e1, 0.0, e1) for dy in (-e1, 0.0, e1))
+    return lon < nl["dt_dinh"], lon
+
+
 def truot_vao_tia(san, c, nl, x, y, v, h, now, tia=None, doi=False):
     """Hướng bị trượt nếu ô phía trước bị bịt và phím h còn trôi vào tia.
     Thử ngay và khi tới ngang tâm trong nhịp tới. Không thêm bom vào sân thật."""

@@ -1659,6 +1659,40 @@ def kiem_noi_luat_nua_o():
     n0, sk0, vet0 = mot([ô(6, 2), ô(7, 2), ô(8, 2)], bat=-0.01, lech=(0, 8.5), o=H5, giu=0, dno={"mot_cot": False}); ey0 = [z[2] for z in vet0 if z[3] in (0, 1) and not z[5]]
     xem("ĐIỀU 3 · đường HÀNG (+8,5), chỉ hàng mình đang có tia: đi ngang tiếp trên đường, không lên phía tia (lệch xuống >= 8,4, nhích về 11,5), ghi pro_duong_mot_cot; tắt: không nhích xuống",
         ey and min(ey) >= 8.4 and max(ey) >= 11 and any(k == "pro_duong_mot_cot" for k, _ in sk) and ey0 and max(ey0) < 11, [round(z, 1) for z in ey[:6]], [round(z, 1) for z in ey0[:6]])
+    # ---- SỬA SAU SOI 1 #1 (tai_lieu/phan_tich/20261222_noi_luat_nua_o_soi1.md): chờ ở 97 nhận dải lắc cũ, phanh cắt căn ngang rồi giữ XUỐNG hết nhịp + trôi vào tia ô 112
+    import nao_pro as _np, vong_noi as _vn
+    from types import SimpleNamespace
+    from duong import MAI
+    dh = SimpleNamespace(perf_counter=lambda: 100.0)
+    LICH = {ô(7, 7): [(-0.1, 0.4)], ô(7, 5): [(0.02, 0.52)], ô(6, 6): [(0.02, 0.52)], ô(8, 6): [(1.09, 1.59)]}
+    def sau_phanh(nhip, dno=None):
+        """dựng qua quyet như kiem_tru_nua_o (không ép đích): sân trống, máy (14, 12), hết bom, tốc 10; nhịp +nhip tại (307, 255) đang XUỐNG -> (hướng, px² lớn nhất khi
+        phím đó giữ hết nhịp + trôi 28,5 ms ở tốc thật 333,8; đổi phím thì phím cũ trôi 28,5 ms trước)"""
+        tsp = doc_tsp()
+        for k, v in (dno or {}).items(): tsp["nua_o"].setdefault("dno", {})[k] = v
+        with im(), patch(__name__ + ".doc_tsp", lambda: tsp), patch.object(_np, "time", dh), patch.object(_vn, "time", dh):
+            n, ban_, tam, q, s, sk = ban_tay(ban(7, 6), suc=8, so_bong=0, toc=10, may=[(14, 12)], lech=(7, -5), xem=False)
+        t0 = n.now; goc_moi = n.cua.moi_nhip
+        def moi(b, t, now):
+            san = goc_moi(b, t, now)
+            for i, ks in LICH.items():
+                kk = [[t0 + a, t0 + c] for a, c in ks if t0 + c > now]; san.khoang[i] = kk; san.sach_tu[i] = kk[-1][1] if kk else -MAI
+            return san
+        n.cua.moi_nhip = moi; s = dict(s)
+        def buoc(dt, giu, xy=None):
+            nonlocal s
+            t = s["t"] + dt; ng = [dict(z) for z in s["nguoi"]]; minh = {} if xy is None else {"x": xy[0], "y": xy[1], "x2": xy[0], "y2": xy[1]}; ng[0].update(minh); s = {**s, "t": t, "gio": s["gio"] + dt, "nguoi": ng}; cu = ban_.mau
+            m = cu._replace(t=t, gio=s["gio"], nguoi=tuple(z._replace(**{k: v for k, v in minh.items() if k in z._fields}) if z.minh else z for z in cu.nguoi))
+            sks = ban_.cap_nhat(m); tam.cap_nhat(ban_, sks); return n.quyet(ban_, tam, s, sks, giu)
+        with im(), patch.object(_np, "time", dh), patch.object(_vn, "time", dh):
+            buoc(0.0001, None); h = buoc(nhip, 2, (307.0, 255.0)).huong
+        x, y, v = 307.0, 255.0, 333.8; vet = [(x, y)]
+        if h != 2: vet += [(x, y + v * 0.0285 * k / 20) for k in range(1, 21)]; x, y = vet[-1]
+        if h is not None: vet += [(x + VEC[h][0] * v * (nhip + 0.0285) * k / 40, y + VEC[h][1] * v * (nhip + 0.0285) * k / 40) for k in range(1, 41)]
+        return h, round(max(nua_o.chong(a, b, [ô(7, 7)]) for a, b in vet), 2)
+    kq = {ms: sau_phanh(ms / 1000) for ms in (12.5, 20, 22, 25.1)}; kq0 = sau_phanh(0.0251, {"mot_cot": False})
+    xem("ĐIỀU 3 · sửa sau soi 1 #1: chờ ở 97, tia ô 112 đang cháy, nhịp 12,5 / 20 / 22 / 25,1 ms tại (307, 255) đang xuống: phím cuối giữ hết nhịp + trôi không vào tia (chồng < 316 mọi nhịp; 7b79daa: 25,1 ms ra 345)",
+        all(z[1] < 316 for z in kq.values()) and kq0[1] < 316, kq, "tắt mot_cot", kq0)
     return ok
 
 

@@ -230,6 +230,7 @@ class NaoPro(VongNoi, BoNao):
         if s["t"] < gm[0] and q.huong != gm[1] and q.viec not in ("ngoai", "nhot", "cuu_nguy"):      # vừa bấm Phi tiêu: quay mặt sớm thì tiêu bay sai hướng
             if self.cua.duyet_di(ban.minh.x, ban.minh.y, gm[1], self.san, True)[0]: q = q._replace(huong=gm[1], bac="giu_mat_nem")
             elif self._giu_mat_chac(ban, gm, s["t"]): q = q._replace(huong=gm[1], space=False, bac="giu_mat_chac")      # cứu nguy (hết đường thật) thì _cuu_nguy đã xoá giu_mat: không ép giữ
+            elif self.tsp["mon"].get("giu_mat_bo", True): self.giu_mat = (-9.0, None)      # SỬA SAU SOI 1 #2 (diễn tập hạt 1012, 22/12): cửa không cho giữ nên đã quay mặt (tiêu đã lệch); nhịp sau KHÔNG ép quay lại (đảo xuống / phải từng nhịp mất dư thoát -> hết đường). false = như cũ
         if self.lech and self.lech["t_bam"] is None and (q.space or self.lech["thay"] != self.now):
             self._bo_lech("dat_thuong" if q.space else "doi_viec")
         if q.space and self.mon.t_kich != self.now: self._ghi_o_bom(ban, q)
@@ -1361,7 +1362,6 @@ class NaoPro(VongNoi, BoNao):
             X, s, ly = duong_nc.diem_dung(san, c, nl, x, y, i0, now, cho, tra, tt[1] if tt and tt[0] == "cot" else None, giu, thu_bit=True, mot=mot, ca=cd)
             if X is None: return self._dnc_ghi(None, False, i0, ly)
             tren = c["dx_giu"][0] <= ex * s <= c["dx_giu"][1] if ly != "mot_cot" else mot["mot_dx"] - mot["mot_tol"] <= ex * s < O_PX / 2
-            if ly == "mot_cot": self._ghi_mot(i0, s, viec, ex)
             if chan_vao and not tren: return self._dnc_ghi(None, False, i0, chan_vao)
             k = self._dnc_can(X - x, X - px, tren, VEC[giu][0] if giu is not None else 0, c["dx_vao"])
             # Nếu bấm tiếp tới mẫu sau, khi nhả vẫn còn trôi theo phím căn.
@@ -1375,6 +1375,7 @@ class NaoPro(VongNoi, BoNao):
                     # Tính đủ đến khi thân thật về trong một quãng trôi quanh tâm.
                     phanh = abs(ey) > v * c["tre"]
                 else:
+                    if ly == "mot_cot" and not self._mot_quet(x, y, v, giu, 1 if ex > 0 else 0): return self._dnc_ghi(None, False, i0, "mot_quet")      # sửa sau soi 1 #1: quét phím cuối
                     self._dnc_ghi(None, False, i0, "sat_ranh")
                     self._dnc_dc = True
                     return 1 if ex > 0 else 0
@@ -1386,6 +1387,9 @@ class NaoPro(VongNoi, BoNao):
             if not k and abs(ey) + den_phanh >= O_PX / 2:
                 h = 2 if ey < 0 else 3
             if truot(h): return self._dnc_ghi(None, False, i0, "het_lan")
+            if ly == "mot_cot":
+                if not self._mot_quet(x, y, v, giu, h): return self._dnc_ghi(None, False, i0, "mot_quet")      # sửa sau soi 1 #1: dải lắc cũ không gồm quãng sau phanh; phím cuối giữ hết nhịp + trôi phải dưới 316, không thì như tắt mot_cot
+                self._ghi_mot(i0, s, viec, ex)
             cua.tren_duong = tren; self._dnc_ghi(("cot", s), tren, i0, ""); self._dnc_dc = bool(k) or phanh
             return h
         q = duong_nc.chay(duong, i0)
@@ -1452,6 +1456,7 @@ class NaoPro(VongNoi, BoNao):
             if k is None: return self._dnc_ghi(None, False, i0, "dang_chay")
             h = hy if not k else 0 if k > 0 else 1
             if truot(h): return self._dnc_ghi(None, False, i0, "het_lan")
+            if mc and not self._mot_quet(x, y, v, giu, h): return bo("mot_quet")      # sửa sau soi 1 #1: phím cuối giữ hết nhịp + trôi
             if mc: self._ghi_mot(i0, s, viec, ex)
             if px_f is not None: self._ke_chuyen(px_f(X if mc else cx + s * c["dx"]))
             cua.tren_duong = tren; self._dnc_ghi(("cot", s), tren, i0, ""); self._dnc_dc = bool(k)
@@ -1462,7 +1467,6 @@ class NaoPro(VongNoi, BoNao):
         if dy_cu is None and self.dt_mau > c["nhip_dai"]: return self._dnc_ghi(None, False, i0, "may_ban")
         Y, d, ly, xa = duong_nc.lan_ngang_diem(san, c, dm, nl, x, y, v, o, sau, now, cho, tra, dy_cu, self.ts["lech_re"], giu, px_f=px_f, mot=mot)
         if Y is None: return bo(ly)
-        if ly == "mot_hang": self._ghi_mot(i0, 0, viec, ey)
         hx = 0 if buoc > 0 else 1
         tren = dm["dy_san_giu"][0] <= y - cy <= dm["dy_san_giu"][1] if xa else abs(y - Y) <= c["dy_giu"]
         k = self._dnc_can(Y - y, Y - py, tren, VEC[giu][1] if giu is not None else 0, c["dy_vao"], cd or (giu is None or dm["luon"]) and tra > c["tra"] or abs(Y - y) <= c["sua"])
@@ -1471,6 +1475,9 @@ class NaoPro(VongNoi, BoNao):
         if k > 0 and abs(ex) > 4.0 and not duong_nc.mo(san, cho, i0 + COT + (1 if ex > 0 else -1)): k = 0
         h = hx if not k else 2 if k > 0 else 3
         if truot(h): return self._dnc_ghi(None, False, i0, "het_lan")
+        if ly == "mot_hang":
+            if not self._mot_quet(x, y, v, giu, h): return bo("mot_quet")      # sửa sau soi 1 #1: phím cuối giữ hết nhịp + trôi
+            self._ghi_mot(i0, 0, viec, ey)
         if px_f is not None: self._ke_chuyen(px_f(Y))
         self._dnc_ghi(("hang", d), tren, i0, ""); self._dnc_dc = bool(k)
         return h
@@ -1492,6 +1499,12 @@ class NaoPro(VongNoi, BoNao):
             b = kh.get("buoc", {}).get(duong[-1][0]); t = duong[-1][1] + b * O_PX / max(v, 60.0) if b is not None else None
         if t is None: return c["tra"]
         return max(c["tra"], min(tra, (kh.get("tha", MAI) - max(t, self.now) - self.dno["noi_du"]) * v))
+
+    def _mot_quet(self, x, y, v, giu, h):
+        """ĐIỀU 3, sửa sau soi 1 #1 (22/12): phím cuối h khi giữ đường một cột / một hàng: giữ tới hết nhịp (dài nhất của dt_mau, dnc.nhip_dai) + trôi tre_p95,
+        kể cả lúc phanh đổi hướng, chồng tia < 316 (duong_nc.quet_phim) -> True. False: nhịp này như tắt mot_cot (ghi pro_duong_khong vi=mot_quet)"""
+        c = self.dnc
+        return duong_nc.quet_phim(self.san, c, self.cua.nl, self.dno, x, y, v, giu, h, self.now, max(self.dt_mau, c["nhip_dai"]))[0]
 
     def _ghi_mot(self, i0, s, viec, ex):
         """ĐIỀU 3: ghi pro_duong_mot_cot (giữ đường cột ở lệch mot_dx cho tia cột mình qua), mỗi ô tối đa 1 lần / dnc.ghi_cach giây"""

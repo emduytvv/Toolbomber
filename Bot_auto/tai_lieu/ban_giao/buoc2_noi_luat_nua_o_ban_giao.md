@@ -168,3 +168,40 @@ Không cập nhật: "phanh tại 36" (sửa code, xem trên), "1a / 1e ngang" v
 ### Còn lo / việc dở lượt 3
 1. Cảnh 060749 g62 pt1: chờ Claude chính quyết thước (sức bom máy không biết = 8 trong canh; não ước theo máy). 2. Bóng điều khiển kiểu lệch: chờ quyết (1) hay (2) ở mục b.
 3. Tỉ lệ đi nửa ô vẫn dưới lượt 1 (31 / 36 / 28 % so 36 / 41 / 35 %). 4. (vẫn dở, ngoài lượt này) chỗ trú lệch khi ô chưa sạch.
+
+## SỬA SAU SOI 1 (22/12 ~12:05–12:40, agent Opus thay Codex hết lượt; báo cáo soi `tai_lieu/phan_tich/20261222_noi_luat_nua_o_soi1.md`; script `/private/tmp/claude-501/s/457364351353/scratchpad/agent_sua_nl/`)
+### Diff theo file : hàm
+- `nao_pro/duong_nc.py` : MỚI `quet_phim` (quét phím cuối bằng thước dính).
+- `nao_pro/nao_pro.py` : `_huong_diem` (3 nhánh mot: đứng chờ, chạy dọc, chạy ngang) gọi MỚI `_mot_quet`; `_ghi_mot` dời xuống sau lúc quét đạt (chỉ ghi khi thật sự giữ đường).
+  `quyet` (dòng ~233, giữ mặt sau ném): thêm 1 nhánh `elif`, công tắc `mon.giu_mat_bo` (mặc định BẬT trong code, KHÔNG thêm vào JSON vì khối `mon` ngoài danh sách được sửa).
+  **Ngoài danh sách hàm của đề `agent_noi_luat_nua_o.md`**: `quyet` không thuộc danh sách; sửa theo chỉ dẫn #2 của Claude chính (soi chỉ nao_pro.py ~229–232). Claude chính duyệt lại.
+- `nao_pro/kiem_pro.py` : `kiem_noi_luat_nua_o` thêm 1 ca (ca cũ không sửa).
+### #1 (NẶNG) mot_cot sau phanh
+- Gốc: `diem_dung` chỉ thử mot_cot trên dải lắc cũ [cy − 13 − trôi, cy − 2 + trôi]. Phanh cắt căn ngang (k = 0) rồi dòng `h = 2 if ey < 0 else 3` giữ XUỐNG (về tâm). Phím đó giữ hết nhịp
+  (25 ms) + trôi 28,5 ms ra ngoài dải, thân x lệch +7 (29 px trên cột 7) xuống 12 px vào ô 112 đang cháy. Cửa nao/cua.py chỉ nhìn 30 ms nên không chặn.
+- Sửa: `duong_nc.quet_phim`: vết thân = phím cũ trôi v × tre_p95 (nếu đổi phím) rồi phím h giữ v × (max(dt_mau, nhip_dai) + tre_p95), trượt theo vật cản (diem_truot).
+  Mọi tia (mọi cột / hàng) trên ô quét được trong [now, now + 2 × tre_p95 + nhịp]. Mỗi mốc 1 px, xê mot_e (1 px) cả 9 phía: chồng < dt_dinh 316 (không hạ).
+  Gọi sau khi chốt h ở cả 3 nhánh mot (cả nhánh `sat_ranh` đảo ngang, cả khi phanh đổi hướng). Không đạt → nhịp đó như tắt mot_cot (`_dnc_ghi None`, ghi `pro_duong_khong vi=mot_quet`).
+- Ca soi (`ca1.py`): trước sửa nhịp 20 / 22 / 25,1 ms → giữ XUỐNG, chồng 295,5 / 314,9 / 344,9 (mô hình của tôi; soi đo 353,3). Sau sửa: LÊN, 101,9 ở mọi nhịp (= tắt mot_cot).
+- Ca bàn tay mới "ĐIỀU 3 · sửa sau soi 1 #1 …" (nhịp 12,5 / 20 / 22 / 25,1 ms): cây làm việc ĐẠT; 7b79daa SAI ({12,5: 222,9, 20: 295,5, 22: 314,9, 25,1: 344,9}, đều h = xuống).
+### #2 (VỪA) diễn tập hạt 1012
+- Nhịp quyết định (`vet1012.py`): +5,395 ném Phi tiêu từ ô 51 (+13,4, −5,5), giữ mặt PHẢI 50 ms. +5,403: `duyet_di(phải)` bác `het_duong_lui`, `_giu_mat_chac` False → não đi XUỐNG
+  (đã quay mặt). +5,412 và +5,420: `duyet_di(phải)` lại cho (thân xuống 2,7 px) → ép quay lại PHẢI (`giu_mat_nem`) vào ô 52 → +5,428 trú nửa ô "hết lối khác", +5,445 `pro_het_duong`.
+  Đảo xuống / phải mất dư thoát. Lỗi cũ (soi: tắt cả ba từ +4,70 vẫn bí); ca_duong + vong_mem chỉ đổi quỹ đạo dẫn tới tình huống này.
+- Sửa: nhịp giữ mặt mà cửa không cho giữ (cả `duyet_di` lẫn `_giu_mat_chac` bác) thì não đã quay mặt (tiêu đã lệch như ca #128): xoá `giu_mat`, nhịp sau không ép quay lại.
+  Sau sửa: +5,412 sang trái căn rồi xuống ô 66 → 67, không hết đường. Mã băm tắt ba công tắc vẫn `a4e275d66e667464` (trận 012959 không có ca này).
+### Ca "C sửa 1 · Máy áp sát lúc chờ 120 ms, bỏ góc ngay"
+- Chạy riêng `kiem_goi_c` 3 lần lúc rảnh (tải ~2,6; 1 việc nặng khác chạy song song): ĐẠT 3 / 3. Bàn tay đủ bên dưới cũng ĐẠT. → Chỉ SAI khi máy bận.
+  Đoán (CHƯA xác minh): ca `cho_98` dựng não bằng `ban_tay` theo đồng hồ thật; máy bận thì `_nhip_dai` (dt_tinh) bật → `_lech_vi` ra "dk:nhip_dai", lý do bỏ khác "cho:may_tha". Không sửa ca.
+### Số tự kiểm trên bản cuối (`kiem_cuoi.sh`, `bam.sh` của agent_noi)
+- Bàn tay `do_dac/nang.sh PY -u nao_pro/kiem_pro.py --ban-tay` (tải 2,98): **282 ĐẠT, 0 SAI, "ĐẠT HẾT", mã 0** (281 + 1 ca mới).
+- Diễn tập `cd nao_pro/do && PY dien_tap_dinh.py 1004 1005`, `1018 1019`, `1012 1013`: dính 0, hết đường 0, văng 0 cả ba (1012 trước sửa #2: hết đường 1).
+- Cảnh (`agent_noi/canh_noi.py`): 232433 từ 92 phim_tre 1–3: 0 / 0; 060749 từ 152 phim_tre 1–3: 0 / 0; 060749 từ 62 phim_tre 2, 3: 0 / 0;
+  060749 từ 62 phim_tre 1: dính 65,921 (ô (12, 2), "rình gốc sắp nổ") = ca biết trước, không thêm ca dính mới.
+- Mã băm (012959, 7.746 nhịp): tắt cả ba `a4e275d66e667464`; tắt diem_nua_o `7803fbdc1cfb2a72`. Đều trùng.
+- Phát lại lô 21 (`dem_noi.py sua 085249 085603 085916`): nhịp muốn đi nửa ô **31,2 / 35,9 / 28,3 %** (= lượt 3); vòng xong 11 / 10 / 10; hết đường 0 / 0 / 0;
+  `mot_quet` 0 lần (quét chưa bác nhịp nào trên quỹ đạo cũ); pro_duong_mot_cot 36 / 28 / 28.
+### Còn lo
+1. `quet_phim` chỉ chạy khi não đã chọn giữ đường kiểu một cột / hàng; bác thì giao về đường cũ nhịp đó (cùng mức an toàn bản trước mot_cot), không tự chọn hướng khác.
+2. Quét bảo thủ (tia trong cửa sổ coi như cháy suốt vết; nhịp ≥ 30 ms): có thể bác thừa. Phát lại lô 21 chưa thấy bác lần nào; trận thật chưa đo.
+3. Sửa #2 nằm trong `quyet` (ngoài danh sách hàm), đổi hành vi ở mọi chế độ (không gắn ba công tắc). Tắt: `tsp["mon"]["giu_mat_bo"] = false`. Mất khả năng "quay lại cứu cú tiêu" nếu game lấy hướng muộn hơn 8 ms (chưa đo).
