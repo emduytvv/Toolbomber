@@ -1871,6 +1871,61 @@ def kiem_sua_loc1430():
     return ok
 
 
+def kiem_vong3():
+    """VÒNG 3 nới luật nửa ô (22/12/2026, đề tai_lieu/de_bai/agent_noi_luat_vong3.md). Chỉ THÊM ca. Phép kiểm tự viết, CHƯA THẨM ĐỊNH.
+    Ô (5, 2), việc múa, đường dọc cột 5 xuống (5, 6); hỏi _huong_diem một nhịp (đồng hồ não đứng yên).
+    1. tia_that: thân đang trên làn trái (-17); cột mình (5, 5) cháy NGAY 0-0,15 s (thân chưa tới được hàng 5), cột bên (4, 3) cháy 0,9-1,2 s (một cột bên riêng: 195 px²):
+       không có lúc nào hai cột cùng cháy ở chỗ thân có thể ở -> vào làn (trả hướng). Tắt tia_that (= 3e840e1): luật cửa sổ bác hai_tia -> None.
+    2. an toàn: hàng 4 cháy ngang cột 4-6 lúc 0,2-0,6 s (thân tới hàng 4 trong lúc đó): bật hay tắt đều KHÔNG vào làn.
+    3. het_gan (mặc định TẮT, ca bật trong ca): thùng ở (4, 4) và (6, 4) (làn bên bị chặn ở ô thứ 3 của quãng): bật -> vào làn (đi nửa ô tới ô trước chỗ hẹp); tắt (nhìn 3) -> het_lan, None.
+       Chạy hết quãng (thân theo hướng não, không va chạm): ở ô (5, 4) thân lệch <= 8,5 px (về giữa như cách cũ chon_huong trước chỗ hẹp; phần còn lại game trượt)."""
+    import contextlib, io
+    from unittest.mock import patch
+    from duong import tam_px
+    ok = True; im = lambda: contextlib.redirect_stdout(io.StringIO()); ô = lambda c, r: r * COT + c
+    def xem(ten, dung, *ct): nonlocal ok; ok &= bool(dung); print("ĐẠT " if dung else "SAI ", "vòng 3 ·", ten, *(() if dung else ct))
+    def ban(mx, my, them=()):
+        H = [["."] * COT for _ in range(13)]; H[my][mx] = "M"
+        for c, r, k in them: H[r][c] = k
+        return ["".join(r) for r in H]
+    def nao(H, dno=None, lech=(0, 0)):
+        tsp = doc_tsp()
+        for k, v in (dno or {}).items(): tsp["nua_o"].setdefault("dno", {})[k] = v
+        with im(), patch.object(NaoPro, "_dat", lambda self, *a: (0, False, "dung")), patch(__name__ + ".doc_tsp", lambda: tsp):
+            n, ban_, tam, q, s, sk = ban_tay(H, suc=8, so_bong=9, toc=10, may=[(14, 12)], lech=lech, xem=False)
+        return n
+    O = [ô(5, 2), ô(5, 3), ô(5, 4), ô(5, 5), ô(5, 6)]
+    def mot(n, tia):
+        now = n.now; v = n.san.v; m = n.ban.minh
+        for j, a, b in tia: n.san.khoang[j] = [(now + a, now + b)]; n.san.sach_tu[j] = now + b
+        n.dang = ("mua", O[-1]); n.kh = None; n.dt_mau = 0.0083
+        d = [(j, now + (k + 1) * 40.0 / v, now + (k + 1) * 40.0 / v) for k, j in enumerate(O[1:])]
+        with im(): return n._huong_diem(d, O[0], m.x, m.y, v, None)
+    T1 = [(ô(5, 5), -0.05, 0.15), (ô(4, 3), 0.9, 1.2)]
+    a = mot(nao(ban(5, 2), lech=(-17, 0)), T1); b = mot(nao(ban(5, 2), {"tia_that": False}, lech=(-17, 0)), T1)
+    xem("#3 tia_that · cột mình cháy ngay ở chỗ thân chưa tới, cột bên cháy sau (không cùng lúc): bật vào làn, tắt (3e840e1) đi giữa", a is not None and b is None, a, b)
+    T2 = [(ô(4, 4), 0.2, 0.6), (ô(5, 4), 0.2, 0.6), (ô(6, 4), 0.2, 0.6)]
+    a = mot(nao(ban(5, 2)), T2); b = mot(nao(ban(5, 2), {"tia_that": False}), T2)
+    xem("#3 tia_that · an toàn: hàng 4 cháy ngang 3 cột đúng lúc thân tới: bật hay tắt đều không vào làn", a is None and b is None, a, b)
+    TH = [(4, 4, "x"), (6, 4, "x")]
+    n = nao(ban(5, 2, TH), {"het_gan": True}); a = mot(n, []); b = mot(nao(ban(5, 2, TH), {"het_gan": False}), [])
+    vet = []; m = n.ban.minh; x, y = m.x, m.y; v = n.san.v; giu = None
+    for _ in range(200):
+        if giu is not None: x += VEC[giu][0] * v * 0.0083; y += VEC[giu][1] * v * 0.0083
+        i0 = o_cua(x, y)
+        if i0 not in O: break
+        con = O[O.index(i0) + 1:]
+        if not con: break
+        d = [(j, n.now + (k + 1) * 40.0 / v, n.now + (k + 1) * 40.0 / v) for k, j in enumerate(con)]
+        n.dang = ("mua", O[-1]); n.kh = None
+        with im(): h = n._huong(d, i0, x, y, v, giu)
+        vet.append((i0, round(x - tam_px(i0)[0], 1), round(y - tam_px(i0)[1], 1), h)); giu = h
+    o4 = [z for z in vet if z[0] == ô(5, 4)]; tren = [z for z in vet if z[0] in (ô(5, 2), ô(5, 3)) and abs(z[1]) >= 15]
+    xem("#4 het_gan · làn bên bị thùng chặn ở ô thứ 3: bật vào làn, có nhịp trên đường ở ô 2-3, về giữa trước ô chặn (ô (5, 4): |lệch| <= 8,5 như cách cũ); tắt (nhìn 3) đi giữa",
+        a is not None and b is None and tren and o4 and all(abs(z[1]) <= 8.5 for z in o4), a, b, tren[:2], o4[:3])
+    return ok
+
+
 def nua_o_dinh(n, x, y):
     """thước nua_o: đứng yên ở (x, y) có dính với MỌI đợt tia sẽ tới trong 1 s trên các ô thân chạm không (dùng cho kiem_duong_nc)"""
     import nua_o
@@ -2836,6 +2891,7 @@ if __name__ == "__main__":
         ok &= kiem_noi_luat_nua_o()
         ok &= kiem_sua_soi2()
         ok &= kiem_sua_loc1430()
+        ok &= kiem_vong3()
         ok &= kiem_kip()
         ok &= kiem_kich_ra_bom()
         ok &= kiem_o_cu()

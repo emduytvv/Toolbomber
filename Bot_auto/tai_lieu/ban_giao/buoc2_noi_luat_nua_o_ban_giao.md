@@ -323,3 +323,85 @@ Script: `/private/tmp/claude-501/s/457364351353/scratchpad/agent_l23/` (`xem.py`
 ### 6. Còn lo
 1. Lô 24 vẫn có thể gặp lại cùng cơ chế (Đinh lướt bỏ dở → Đinh nằm sàn). Lô 22: Đinh lướt xịt 13 / 17 lần (nhiều lần nhip_tho, dich_di_mat); lô 23: 6 / 8 (1 lần qua_lau sau khi Đinh đã nằm sàn). Cần Claude chính quyết mục 3.1–3.3.
 2. Phát lại quỹ đạo cố định không trả lời được "gói mới có đưa thân tới chỗ đó không"; cảnh khép kín trả lời được cho 4 lần này (bản cũ cũng tới), nhưng mỗi cảnh chỉ 6 s.
+
+## VÒNG 3 (22/12 ~15:26–16:40, agent Opus, đề `tai_lieu/de_bai/agent_noi_luat_vong3.md`; bản gốc 3e840e1; CHƯA commit)
+Script: `/private/tmp/claude-501/s/457364351353/scratchpad/agent_v3/` (`do_ly.py` = phát lại có hoãn `TRAN_DAT=-1`, quỹ đạo cố định, gắn NHÃN lý do cho từng nhịp rồi cộng GIÂY theo
+đúng mẫu thước `cham/do_buoc2.py` dòng 0 (pha đánh, đi nửa ô được); `kiem.sh` tự kiểm; `k*.sh` các lượt chạy). Giữa chừng Claude chính báo lô 24 nối tụt: việc 5 BỎ, mọi sửa phải đo vòng xong / lo_gio không tụt.
+
+### Việc 1 · tên lối thoát im lặng + bảng giây theo lý do
+- Code: `_dnc_ghi(..., lang="")` ghi sự kiện MỚI `pro_duong_lang vi=<tên>` (thưa: mỗi tên mỗi ô 1 lần / ghi_cach); `pro_duong_khong` / `pro_duong_roi` giữ y hệt (ca bàn tay đếm chúng).
+  Tên trong `_huong_diem`: `viec_loai`, `lech`, `farm_tat`, `dung_tat`, `dung_viec`, `dung_ban` (đứng chờ ở ô CHƯA sạch), `khong_quang`, `truc_tat`, `dang_chay_doc` / `dang_chay_ngang`.
+- Nhãn trong phát lại (`do_ly.py`): lý do cuối cùng của `_huong_diem`; `muon:<làn>_<vao|tren>:<can|chay>` = não TRẢ hướng (muốn nửa ô) mà thân (quỹ đạo cũ) chưa trên đường thước;
+  `chot:<ly>` = `_diem_chot_huong` đổi hướng; `ngoai:<việc>` = nhịp `_huong_diem` không được gọi (`_huong0` rẽ nhánh trước: canh trong ô nối, chạm...); nhịp nhẹ mang nhãn nhịp trước.
+- **Lô 23 (125542 125856 130210), 3e840e1 + tên** (= tắt 2 công tắc mới; mẫu 385,7 s, trên đường 115,2 s = 29,9 %, ngoài 270,5 s; não muốn nửa ô 31,9 % thời gian mẫu):
+
+| Nhãn (ngoài đường) | giây | % ngoài |
+|---|---|---|
+| muon (não muốn, thân chưa lên) | 55,6 | 20,6 |
+| · trong đó vào làn: cot_vao:can 19,5 · hang_vao:can 11,5 · cot_vao:chay 8,3 · hang_vao:chay 5,8 | 45,1 | 16,7 |
+| · não coi đang trên làn mà thước không tính (cot_tren 7,2 · hang_tren 4,2: cắt ngang / lệch quỹ đạo cũ) | 11,4 | 4,2 |
+| noi_giua | 47,1 | 17,4 |
+| hai_tia | 38,4 | 14,2 |
+| het_lan | 30,1 | 11,1 |
+| co_vong | 28,6 | 10,6 |
+| lich_no | 20,3 | 7,5 |
+| di_vong | 17,1 | 6,3 |
+| ngoai:noi (đứng canh trong ô nối, `_huong0`) | 10,3 | 3,8 |
+| viec_loai 7,2 · dung_ban 3,6 · lay_mon 3,3 · cho_hep 1,6 · dung_viec 1,6 · ngoai:cham 1,5 · lech 1,2 · khác < 1 | ~20 | ~7 |
+
+  Lô 22 (122046 122353 122709) gần y hệt: muon 57,6 · noi_giua 40,5 · hai_tia 37,2 · co_vong 26,9 · het_lan 26,4 · lich_no 19,1 · di_vong 15,7 · ngoai:noi 9,9 (ngoài 255,4 s).
+  → Nhóm "không lý do" 76 s của bản phân tích = ~45 s ĐANG VÀO LÀN + ~11 s não đã coi trên làn + ~20 s lối im lặng (viec_loai, ngoai:noi, dung_ban...). `dang_chay` ~0 (ca_duong bật thì luôn được căn).
+  → Vòng nối (noi_giua + co_vong + ngoai:noi) = 86 s = 32 % phần ngoài: LỚN NHẤT, nhưng việc 5 đã bỏ (nối tụt ở lô 24). Không gỡ vòng nối thì trần > 75 % không với tới bằng các việc 2–4.
+
+### Việc 2 · góc khi rẽ: KHÔNG sửa code (đã có sẵn)
+- Chạy bàn tay (`vet_goc.py`: dọc cột 5 trên làn +17 rồi rẽ phải): vào ô rẽ ở (+15,9; −19), `lan_ngang_diem` nhận làn hàng 8,5 → thân đi xuống tới (+18,6; +4,7) rồi sang phải ở lệch xuống 7,4 = đúng GÓC, cả đoạn ngang trên đường hàng.
+  Ngang → dọc cũng vậy (vào ô rẽ ở mép −20 là đã ở làn trái). Góc hỏng chỉ khi làn hàng bị bác (hai_tia / het_lan / lich_no) hoặc `tre_re` (múa / nối hẹn giờ, đi xuống 8,5 làm trễ ô đầu) — lần rẽ trong bàn tay có 1 nhịp `di_vong` vì `tre_re`.
+- "Đứng ở góc": dải lắc [6,6 .. 12] chỉ rộng ~5 px, trôi 9 px là sang hàng dưới (ô bom đổi ở +16): KHÔNG làm (rủi ro, thước đứng hiện đã tính đứng lắc trên làn cột là trên đường).
+
+### Việc 3 · tia theo giờ (`dno.tia_that`, BẬT) + `dno.tia_gan` (TẮT)
+- `duong_nc._vet_gio` (MỚI): như `_vet_lan` nhưng cắt cửa sổ [now, den] theo giờ bắt đầu / tắt của từng đợt tia; mỗi khúc chỉ cộng chồng các tia CÓ MẶT trong khúc, ở chỗ thân có thể ở
+  (trục chạy: từ chỗ đứng tới tối đa tốc cao × thời gian + trôi, không quá cuối quãng; trục lệch: cả căn + trôi + phanh như cũ). Thước `nua_o.dinh` (256 / 316) KHÔNG đổi.
+  `duong_nc._cung_luc` (MỚI): luật cửa sổ "cột mình + cột bên cùng có tia trong dung_xa" (hai_tia) chỉ bác khi hai khoảng giờ CHỒNG NHAU.
+  Dùng ở `lan_doc_diem`, `lan_ngang_diem`, `diem_dung` (`tg`), `_huong_diem` truyền `tg`.
+- `tia_gan` (TẮT): bỏ chỗ thân CHẮC đã qua (gần nhất = 0,9 v × (t − tre_p95 − nhip_dai − giờ căn)). Lượt đầu tôi để BẬT → bàn tay SAI 3 ca cũ: "Làn · Hai hàng kề nổ lệch 220 ms" (98 / 113 có lúc
+  cùng cháy, ca đòi bỏ làn), "Làn · Chạy phải về phía 98 sắp nổ thì bỏ căn", "ĐIỀU 3 mot_cot ô 64 / 79 nhích ra 19–20" (bàn tay đồng hồ đứng yên: ca đòi bác theo cả cửa sổ). Bỏ luật cửa sổ hẳn
+  thì SAI thêm "thoát: cột bên (4) cũng sắp nổ" (hai cột cùng cháy từ 0,86 s) → thay bằng `_cung_luc`. Thu hẹp trục lệch sau lúc căn xong cũng làm SAI "hai hàng kề" → bỏ.
+  Ca cũ không sửa (đề bài) nên `tia_gan` để TẮT; muốn bật thì Claude chính duyệt đổi 3 ca trên (luật: hai đợt không cùng lúc / thân đã qua thì không cộng).
+### Việc 4 · `dno.het_gan` (TẮT)
+- Làn bên / hàng dưới chỉ đòi trống ở ô đang đứng + ô kế (nhìn 2 thay `nhin` 3); nơi gọi truyền `nhin` (`lan_doc_diem`, `lan_ngang_diem` thêm tham số `nhin`).
+  Bật thì SAI 3 ca cũ vốn đòi về giữa TRƯỚC 1 ô: "đường nâng cao 1c", "Làn · Đang thoát có ô chéo thứ ba bị bịt thì về tâm", "điểm nửa ô · thùng chặn hai làn bên ở hàng 7". → TẮT, chờ duyệt.
+  Bàn tay mới: khi bật, thân về tới lệch ≤ 8,5 px trước ô chặn (như `chon_huong` cũ, phần còn lại game trượt), không lấn vào ô chặn.
+### Việc 5 · BỎ (Claude chính, nối tụt lô 24).
+
+### Diff theo file : hàm
+- `nao_pro/nao_pro.py` : `_dnc_ghi` (tham số `lang`, sự kiện `pro_duong_lang`; thuộc tính lớp `_dnc_lang`); `_huong_diem` (tên lối im lặng; `tg`, `nhin` truyền xuống `diem_dung` / `lan_doc_diem` / `lan_ngang_diem`).
+- `nao_pro/duong_nc.py` : `DNO` + `tia_that` (True), `tia_gan` (False), `het_gan` (False); MỚI `_cung_luc`, `_vet_gio`; `lan_doc_diem` (`tg`), `lan_ngang_diem` (`nhin`, `tg`), `diem_dung` (`tg`).
+- `nao_pro/kiem_pro.py` : MỚI `kiem_vong3` (3 ca) + 1 dòng gọi trong `--ban-tay`. Ca cũ không đổi. `thong_so_pro.json`: không đổi (khoá mới có mặc định trong DNO).
+
+### Số tự kiểm (bản cuối)
+- Bàn tay `do_dac/nang.sh PY -u nao_pro/kiem_pro.py --ban-tay`: **292 ĐẠT / 0 SAI** (289 cũ + 3 ca `kiem_vong3`). Ca mới khi tắt công tắc (= 3e840e1): ca #3 tia_that và #4 het_gan ra kết quả cũ (b = None) đúng như ca đòi.
+- Diễn tập `cd nao_pro/do && PY dien_tap_dinh.py` 1004 1005 / 1012 1013 / 1018 1019: dính 0, hết đường 0, văng 0 cả ba.
+- Cảnh (`agent_l23/canh_head.py`): 232433 g92, 060749 g62 / g152, phim_tre 1–3: 9 / 9 sạch.
+- `canh.py 060434 --buoc 3 --dai 5` (51 cảnh): dính 0, hết đường 0. `tre.py tran 060434 --khong-tre --giay 30`: dính 0, hết đường 0 (quả 39).
+- Mã băm 012959 (`agent_sua2/dem_noi.py`, CHI_BAM): tắt `tia_that` + `het_gan` = **9fad370e7a640e38** = 3e840e1 (đo trên git 3e840e1 trước khi sửa); tắt diem_nua_o = **7803fbdc1cfb2a72**. Đều trùng.
+- Phát lại có hoãn (`do_ly.py`, `TRAN_DAT=-1`, quỹ đạo cũ; "muốn nửa ô" = % giây mẫu thước dòng 0 mà `_huong_diem` trả hướng):
+
+| | lô 23: muốn nửa ô | vòng xong | lo_gio | Space | hết đường | lô 22: muốn nửa ô | vòng xong | lo_gio | Space | hết đường |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 3e840e1 (tắt mới) | 31,9 % | 11/6/4 = 21 | 35 | 394 | 1/3/0 | 34,4 % | 10/8/10 = 28 | 39 | 430 | 0 |
+| bản cuối (mặc định) | 32,4 % | 21 | 35 | 394 | 1/3/0 (cùng giây) | 34,8 % | 28 | 39 | 430 | 0 |
+| + tia_gan + het_gan (CHƯA bật, 6 ca cũ SAI) | 34,2 % | 22 | 34 | 393 | 1/3/0 | 37,0 % | 27 | 36 | 429 | 0 |
+
+  Bản cuối: hai_tia 38,4 → 38,0 s, lich_no 20,3 → 19,9 (lô 23). Bật cả hai: hai_tia 33,3, het_lan 28,0, lich_no 19,3.
+  Lượt đầu (bỏ hẳn luật cửa sổ + tia_gan + het_gan bật): lô 23 35,7 %, lô 22 37,8 %, NHƯNG bàn tay SAI 7 ca cũ, cảnh **060749 g152 phim_tre 2 DÍNH 156,288** (chạm Ghost nhốt, như lỗi cũ lượt 1)
+  và **060434 hết đường 1** → đã lùi về bản cuối. Bật lại phải chạy lại cảnh.
+  "Thời gian trên đường" thật KHÔNG đo được bằng phát lại (quỹ đạo cố định: 29,9 % / 32,7 % ở mọi bản). Quả cuối ≤ 0,35 s: chưa đo (do_ly không đếm).
+
+### Điều còn lo / kết luận cho Claude chính
+1. **Việc 3–4 trong giới hạn "ca cũ không sửa" chỉ thêm ~0,5 điểm % (phát lại).** Phần lợi thật (bỏ chỗ thân đã qua, nhìn 2 ô) trái 6 ca bàn tay cũ viết theo luật cửa sổ / về giữa trước 1 ô.
+   Bật cả hai: +2,3 / +2,6 điểm trên phát lại, vòng xong 21 → 22 / 28 → 27, lo_gio 35 → 34 / 39 → 36 (không tụt rõ). Cần quyết: đổi 6 ca (danh sách ở Việc 3, 4) rồi bật, hay giữ.
+2. **Trần**: vòng nối (noi_giua + co_vong + canh ô nối) 86 s = 32 % phần ngoài; vào làn 45 s = 17 %. Không gỡ vòng nối thì > 75 % không tới được; gỡ vòng nối thì đụng luật "nối không tụt".
+3. `_vet_gio` với `tia_gan` tắt vẫn bảo thủ bằng `_vet_lan` ở trục chạy (thân có thể còn ở chỗ đứng); chỉ bỏ phần cộng chồng hai đợt KHÔNG cùng lúc. Chưa có trận thật.
+### Việc dở (thứ tự)
+1. Claude chính quyết đổi 6 ca cũ để bật `tia_gan` + `het_gan` (rồi chạy lại cảnh 060749 g152 pt2, 060434, phát lại vòng / quả cuối).
+2. Đo quả cuối ≤ 0,35 s trên phát lại (thêm vào `do_ly.py`). 3. "Vào làn" 45 s: xem vì sao thân đi nhiều quãng ngắn từ tâm (run < 25 px) — có thể giữ làn qua các việc (không về tâm giữa hai việc). 4. Đứng ở góc: chưa làm (dải lắc hẹp).
