@@ -1,0 +1,11 @@
+Đã ghi [báo cáo soi vòng 2](./Bot_auto/tai_lieu/phan_tich/20261222_noi_luat_nua_o_soi2.md), đủ 40 dòng.
+
+**Kết luận B — cần sửa thêm trước lô tiếp.**
+
+- **Nặng:** Quét sau phanh còn lọt ca chồng 343,89 px², vượt ngưỡng 316.
+- **Nặng:** Trận 125856, hướng cứu nguy đảo xuống khiến thân chồng tia 320 px².
+- **Vừa:** `tren_nhe` có ích nhưng cần kiểm lại tư thế và tuổi mẫu. Cả 63 quả sát ranh đều đúng ô. Chưa có bằng chứng công tắc này gây dính.
+
+Hai ca gốc vòng 1 đã hết. Tôi đính chính số cũ 353,32 thành 343,89 px² vì đã tính cả ô chưa cháy.
+
+Không sửa code, bản ghi hay chạy game.
