@@ -1,36 +1,41 @@
-# NỐI TIẾP · não chuyên nghiệp HLM36 · viết lại 21/12/2026 ~20:05 để chuyển agent
+# NỐI TIẾP · não chuyên nghiệp HLM36 · viết lại 22/12/2026 ~07:10 để compact
 
-Đọc file này trước, rồi [CLAUDE.md](../CLAUDE.md) và [CHOT.md](CHOT.md) (mục 3, mục 8 và các dòng ghi ngày 21/12). Bản dài trước đó (từng mốc giờ trong ngày): `git show 6813401:Bot_auto/NOI_TIEP.md`.
+Đọc file này trước, rồi [CLAUDE.md](../CLAUDE.md) và [CHOT.md](CHOT.md) (mục 3; mục 4 các dòng 21–22/12 về nửa ô). Bản trước: `git show 40bbca6:Bot_auto/NOI_TIEP.md` (từng mốc giờ đêm 21 → sáng 22/12).
 
-## 1. Đang ở đâu (cập nhật 21/12 ~22:00)
-- **Mục tiêu:** bot HLM36 tự chơi bằng dữ liệu bộ nhớ game (chỉ đọc), đích là đánh như pro. Kế hoạch 7 bước: [ke_hoach_pro_v2.md](tai_lieu/thiet_ke/ke_hoach_pro_v2.md).
-- **Bản não đang dùng: `e6ca429`** (nhánh `bot-auto`, chưa đẩy lên mạng). Đầu nhánh `c09abc6` (não y hệt, thêm thước `cham/do_buoc2.py` + đề bài).
-- **ĐANG LÀM: bước 2 mở lại = ĐƯỜNG MOVE NÂNG CAO** (người dùng bàn + duyệt 21/12 ~21:30–21:57, CHOT.md mục 4 khối "BÀN LẠI BƯỚC 2"). Đề bài + SỐ NỀN: [de_bai_buoc2_duong_nang_cao.md](tai_lieu/thiet_ke/de_bai_buoc2_duong_nang_cao.md).
-- **Người dùng ~22:10: agent từ nay là FABLE 5.2 high.** Agent Opus `a902e2002d1bbdf79` đã dừng, bàn giao ở `tai_lieu/ban_giao/buoc2_viec0_ban_giao.md` (bản sửa việc 0 nằm trong cây làm việc, CHƯA commit: `nao_pro/nao_pro.py` + `nao_pro/kiem_pro.py`, +103 / −5; ca riêng 3/3, chưa chạy bàn tay đầy đủ).
-- **Việc 0** xong (`7525d45`). **Việc 1** = đường nâng cao, commit `4f72369` (lớp chọn làn `nao_pro/duong_nc.py`, công tắc `nua_o.duong_nang_cao`, `dnc.co_vong` FALSE). Agent Fable `a303b4da56e3d3233` hết lượt lúc 23:2x, CHƯA sửa gì cho vòng sửa 1; không gọi dậy. Từ 22/12 ~00:45 agent là Opus high.
-- **Vòng 1 (22/12):** lọc phòng giả mã 1 (2 cảnh 060749 dính: giây 62,0 và 152,0) + Codex soi (B). Claude chính quy trách nhiệm bằng bàn cảnh: tắt đường nâng cao 0 dính, bật 2, bật + `sat_tia` false 0 → lỗi ở nhánh đứng sát cột sắp nổ (khớp phát hiện 5 / 16). 3 ca bàn tay ném lệch SAI trong bộ lọc = do máy bận (máy rảnh 0 / 9 lượt sai).
-- **Codex SỬA vòng 1 XONG 01:09** (phiên `01a294ae-…`, báo cáo `tai_lieu/phan_tich/20261222_buoc2_duong_nc_sua1.md`), commit `7423c3f`: 2 cảnh 060749 hết dính, bàn tay 213 / 0 lúc máy rảnh, trận giả đi trên đường 24,0 → 25,3 %.
-- **Lọc `20261222_0113` SẠCH** (mã 0: 187 cảnh dính 0, hết đường 0; bàn tay 213 / 0). **Codex soi vòng 2 (B):** còn #4 (trượt phím cũ khi bom vừa bịt ô trước, cột bên đang cháy); Claude chính hạ xuống VỪA, cho đánh lô tập, sửa ở vòng kế (trước khi đi rank PHẢI sửa). Báo cáo `20261222_buoc2_duong_nc_soi2.md`.
-- **LÔ 20 XONG 01:35** (não `7423c3f`, trận 012645 / 012959 / 013149, 3/3 sạch, HLM36 đã về sảnh). Lô 19 → 20: dính 0 → 0; hết đường 3 → 1; **đi theo đường 5,9 → 12,4 %** (dọc 0,6 → 10,8 %, quãng dọc >= 1 ô 0 → 31, trôi giữa 0 px); bom bấm trên đường 34/34 đúng ô; quả cuối sát 30/58 → 29/50; sân còn <= 14 thùng giây 37, 42, 41 → 34, 40, 31; nhốt / phút 2,11 → 3,03; máy chết 4 → 8; thắng 0/3 → 1/3 (giây 95,7). Kém đi: gốc nối 75/244 → 38/182 (lô 17d + 18 cũng 21,2 %); Đinh 7 / 0 / 2 → 5 / 0 / 3 (1 chưa rõ); Bóng điều khiển 3 / 6 / 0 → 0 / 5 / 3 (1 chưa rõ).
-- **ĐÁNH GIÁ:** an toàn thì ổn, giữ bản này; CHƯA đạt ý "gần như cả trận". Lý do không đi: `lich_no` 490, `het_lan` 487, `di_vong` 423, `co_vong` 305, `lay_mon` 111, `hai_tia` 101.
-- **Codex soi lô 20 XONG 01:49 (B, giữ)**, có phán quyết: `tai_lieu/phan_tich/20261222_pro_lo20.md`. Hết đường 013149 do Space kích lại ra bom thường tự chặn lối, không do đường nâng cao. **Nhích 20 px và cho đi vòng thêm chỉ +0,01 điểm %**: hai đề xuất đó của Claude chính (01:45) đã rút lại. Lớn nhất là lúc có vòng nối (103 s) + tới ô nối (26 s) trên 356 s không đi đường.
-- **Người dùng chọn 02:00: LÀM LẠI CÁCH TÌM ĐƯỜNG, CHỈ PHẦN DI CHUYỂN** (chưa gộp nối bom / món; CHOT mục 4). Đang làm song song (02:0x):
-  - **06:10 người dùng chốt cách đơn giản** (CHOT mục 4): tìm đường theo ô giữ nguyên, chỉ đổi điểm nhắm trong ô sang điểm nửa ô; né cũng tính điểm nửa ô là chỗ an toàn. Bản tư duy mạng / Dijkstra KHÔNG dùng.
-  - **Agent Opus `a4a961b74efaf0846` XONG 06:40, commit `967476d`** (bàn giao `tai_lieu/ban_giao/buoc2_diem_nua_o_ban_giao.md`): công tắc `nua_o.diem_nua_o` BẬT; `nua_o.dno.co_vong` (đi nửa ô tới ô nối) và `nua_o.dno.tru` (chỗ trú nửa ô) có nhưng TẮT vì trận giả / phát lại thấy vòng nối xong ít đi (16 → 7). Bàn tay 236 / 0.
-  - **Space kích ra bom thường: Codex sửa vòng 2 XONG, commit `94bdb85`** (17 / 18 kíp kích đúng nhịp, 0 bỏ; ca lô 20 được cứu bằng phần nhận bom).
-  - **06:45 đang chạy:** lọc `kiem_nhanh/20261222_0645` + Codex soi cả hai (`01a2913b-…`, đề bài `codex_soi_diem_nua_o.txt`, báo cáo `20261222_diem_nua_o_soi1.md`). **Đổi 06:55 theo người dùng (muốn > 90 %):** agent `a4a961b74efaf0846` sửa vòng 2: bỏ luật 2 px ngoài farm, bật `co_vong` + tính giờ nối theo đi nửa ô, xem `tru` sau báo cáo soi. Lô 21 đánh bản sửa này (không đánh bản mặc định).
-  - **Agent vòng 2 XONG, commit `cd53e51`** (dno.luon cho chờ + nhặt, co_vong BẬT, về tư thế cũ khi còn < 0,4 s; trận giả trên đường 40–47 %, vòng xong 12 so với 10). Codex soi bản 967476d (B): sửa #5 (trượt khi bom bịt ô giữa bước), #6 (dải giữ / phanh đường hàng), #7 (chỉ đứng chờ nửa ô với việc cho); KHÔNG bật tru. **06:52 Codex SỬA bị HẾT LƯỢT giữa chừng** ("workspace is out of credits"; phiên `01a294ae-6598-7ce2-822b-4b264f3eb3d2`, đề bài `codex_sua_diem_nua_o.txt`). Cây làm việc có phần sửa DỞ chưa commit (duong_nc.py, nao_pro.py, kiem_pro.py, thong_so_pro.json, +76 / −11; cú pháp chạy được), báo cáo `20261222_diem_nua_o_sua1.md` mới viết phần đầu. Người dùng đổi tài khoản ~06:58; **06:59 đã NỐI phiên** (đề bài `codex_sua_diem_nua_o_tiep.txt`, log `codex_log/sua_diem_nua_o_tiep.log`). Xong → bàn tay + lọc + soi vòng 2 → lô 21.
-  - **SONG SONG từ ~07:03: agent Opus `ada4f469728b0d265` trong GIT WORKTREE** sửa chỗ trú nửa ô (`dno.tru`, soi #9 #10) để bật được mà không hại nối; bàn giao `tai_lieu/ban_giao/buoc2_tru_nua_o_ban_giao.md` trong worktree. Xong thì Claude chính GỘP vào nhánh bot-auto (sau khi Codex sửa xong), rồi lọc + soi.
-  - Claude chính đã sửa thước `bang_diem.py` (soi lô 20 #8): Bóng điều khiển lô 20 = 0 trúng / 5 gặp khiên / 4 hụt.
-- **Nợ cho vòng kế:** Space kích ra bom thường; #4 soi vòng 2 (trượt phím cũ, PHẢI sửa trước rank); đường hàng bỏ cả quãng vì hàng dưới còn lịch xa; Đinh (<= 12 px) và kíp (<= 15 px) không bấm được ở lệch 17 px; `bang_diem.py` ghép kíp quá 900 ms.
-- **Máy (22:00):** game HLM36 PID 4339 (3.0.1) còn mở. Không lô, không Codex đang chạy. Game đã có bản 3.0.2: HLM36 cập nhật thì mở bằng `dylib/mo_game.sh 1` và kiểm lại ô nhớ.
+## 0. Luật làm việc mới (22/12, đã ghi CLAUDE.md + CHOT)
+- **Agent = Opus high** (`model: "opus"`, `effort: "high"`). Không gọi dậy agent Fable cũ.
+- **Được chạy song song 2–3 việc** (agent Claude + phiên Codex cộng lại tối đa 3). Không sửa chung file; cần thì agent làm trong **git worktree** (`isolation: "worktree"`) rồi Claude chính gộp.
+- **Sau mỗi vòng (code → lọc → soi → lô) phải BÀN với người dùng** về hiệu quả rồi mới mở vòng kế.
+- Sửa sau soi = phiên Codex khác (`01a294ae-6598-7ce2-822b-4b264f3eb3d2`); soi = `01a2913b-6e8d-72e0-869d-0ef6acf7de26`. Gọi skill `codex-soi` trước mỗi lần `codex exec`. Codex hết lượt → báo người dùng, đợi, rồi nối đúng phiên.
+- Bàn tay trong `kiem_nhanh` lúc máy bận hay SAI giả 3–4 ca "ném lệch" (máy rảnh 0 sai): kiểm lại riêng lúc máy rảnh trước khi kết luận.
 
-## 2. VIỆC KẾ TIẾP (người dùng chốt 21/12 ~21:57)
-1. Việc 0 xong → `git diff --stat` kiểm file cấm → commit → giao việc 1.
-2. Việc 1 xong → `cham/kiem_nhanh.sh` → Codex soi diff (gọi skill `codex-soi` trước) → `truoc_tran.py` → lô 20 (3 trận, chỉ bản mới) → `bang_diem.py` + `do_buoc2.py --cu 191851 192205 192520 --moi …` → báo người dùng 2 bảng (chung + từng món; từng dòng). **Rồi THẢO LUẬN với người dùng về hiệu quả (ổn / không ổn, vì sao) trước khi mở vòng kế** (luật mới 21/12 ~22:05, CLAUDE.md + CHOT.md mục 3).
-3. **Sau đường nâng cao: GỘP bước 2 + bước 3 làm chung** (người dùng): Bóng điều khiển "đặt → sang ô kề → nổ", nối sát từ đường, Phi tiêu (kiểm phòng giả, trận thật ghi "chưa đủ mẫu"), rồi "kéo 2–3 quả rồi mới Đinh / tiêu / kích" (`cum.keo_kich`). Trước đó sửa `cham/do_buoc3.py` (mục 5).
-4. Đủ các dòng của bước 2 + 3 mới xin người dùng sang bước 4.
-- Người dùng đã trả lời: đi nửa ô GẦN NHƯ CẢ TRẬN; chỗ hẹp đứng giữa bình thường; đầu trận farm là chính; dải hẹp của đường hàng Claude tự tìm cách. Nói chuyện ô với người dùng bằng H1–H13 / C1–C15.
+## 1. Đang ở đâu (22/12 ~07:10)
+- **Đang làm: bước 2 = ĐI NỬA Ô (đường move nâng cao).** Người dùng chốt CÁCH ĐƠN GIẢN (CHOT mục 4, 06:10): tìm đường theo ô GIỮ NGUYÊN, chỉ đổi ĐIỂM NHẮM trong ô từ tâm sang điểm nửa ô (lệch ngang ~17 px, lệch xuống ~8,5 px); chỗ hẹp về tâm; né cũng tính điểm nửa ô là chỗ an toàn. Người dùng muốn **> 90 % thời gian đi nửa ô**, kể cả lúc tới ô nối, nối vẫn phải bình thường. Đánh máy có thể không thấy lợi; giữ nếu đi nửa ô tăng rõ và KHÔNG hại (dính, hết đường, farm, nối sát).
+- **Bản mới nhất = `445d98e`** (đầu nhánh `bot-auto`, chưa đẩy lên mạng). Gồm:
+  - Sửa "thả chen mất lối" (`7525d45`).
+  - Space kích Bóng điều khiển ra bom thường (lô 20 hết đường): cửa kích đòi lối RIÊNG cho từng khả năng + nhận bom mới ngay (`94bdb85`; 17 / 18 kíp kích đúng nhịp, 0 bỏ).
+  - Đi nửa ô: `nao_pro/nao_pro.py` `_huong_diem` + `nao_pro/duong_nc.py` (`DNO`, `lan_doc_diem`, `lan_ngang_diem`); công tắc `nua_o.diem_nua_o` BẬT; `nua_o.dno`: `luon` (luôn nhắm nửa ô khi chờ / nhặt ngoài farm) BẬT, `co_vong` (đi nửa ô tới ô nối, về tư thế cũ khi còn < 0,4 s = `ve_noi`) BẬT, `dung_viec` = ["cho"], `tru` (chỗ trú nửa ô) TẮT. Bàn giao: `tai_lieu/ban_giao/buoc2_diem_nua_o_ban_giao.md`. Sửa vòng 1 của Codex (#5 #6 #7): `tai_lieu/phan_tich/20261222_diem_nua_o_sua1.md`; bàn tay 244 / 0.
+  - Lớp chọn làn cũ (`_huong_nc`, `nua_o.duong_nang_cao`) vẫn còn, dùng khi tắt `diem_nua_o`.
+- **ĐANG CHẠY lúc compact (~07:06–07:30):**
+  1. Lọc phòng giả `do_dac/ban_ghi/kiem_nhanh/20261222_0706` (log `do_dac/ban_ghi/kiem_nhanh_20261222_0706.log`).
+  2. Codex SOI vòng 2 nửa ô (phiên soi, đề bài `tai_lieu/de_bai/codex_soi_diem_nua_o2.txt`, log `do_dac/ban_ghi/codex_log/soi_diem_nua_o2.log`, báo cáo `tai_lieu/phan_tich/20261222_diem_nua_o_soi2.md`). Hỏi thêm: `co_vong` bật hay tắt cho lô 21 (trận giả vòng nối xong 12 → 7 sau sửa vòng 1, chưa thẩm định).
+  3. Agent Opus `ada4f469728b0d265` trong **GIT WORKTREE** (xem `git worktree list`): sửa chỗ trú nửa ô (`dno.tru`, soi1 #9 #10: trú không được nâng dư cửa thả / nối; gắn điểm vào đúng nút; tính trôi / phanh tới hết tia). Bàn giao `tai_lieu/ban_giao/buoc2_tru_nua_o_ban_giao.md` TRONG worktree. Đứt thì SendMessage mã này.
+- **Việc kế (theo thứ tự):**
+  1. Đọc lọc + soi vòng 2 → phán quyết (ghi cuối báo cáo soi) → nếu (A): `truoc_tran.py` rồi **lô 21** = `danh_lo.py --cu <HEAD> --moi <HEAD> --so 3 --ten lo21` (chạy rời, xem mục 8) → chấm: `cham/bang_diem.py --cu 012645 012959 013149 --moi <3 trận>` + `cham/do_buoc2.py` cùng tham số (viết script bash, zsh không tách chữ) → **báo 2 bảng + BÀN với người dùng**. Nếu (B): giao phiên Codex sửa (vòng 2, trần 3 vòng).
+  2. Agent chỗ trú xong → gộp từ worktree vào `bot-auto` (kiểm file cấm, bàn tay lúc máy rảnh) → lọc + soi → lô sau.
+- **Lô 20 (não `7423c3f`, lớp chọn làn cũ, 3/3 sạch: 012645 012959 013149) = SỐ NỀN cho lô 21.** So lô 19: dính 0 → 0; hết đường 3 → 1 (do Space kích ra bom, đã sửa); **đi theo đường 5,9 → 12,4 %** (dọc 0,6 → 10,8 %); bom bấm trên đường 34 / 34 đúng ô; quả cuối ≤ 0,35 s 30/58 → 29/50; sân còn ≤ 14 thùng giây 37, 42, 41 → 34, 40, 31; nhốt / phút 2,11 → 3,03; máy chết 4 → 8; thắng 0/3 → 1/3; gốc nối 75/244 → 38/182; Đinh trúng / khiên / hụt 7/0/2 → 5/0/3 (1 chưa rõ); Bóng điều khiển 3/6/0 → **0/5/4**. Soi: `tai_lieu/phan_tich/20261222_pro_lo20.md`.
+- **Nợ (đã ghi, chưa làm):**
+  - Trượt phím cũ khi bom mới bịt ô trước lúc đi lệch sát cột đang cháy: đã thêm thử trượt (sửa #5) nhưng chỉ p95; **PHẢI kiểm kỹ trước khi đi rank.**
+  - Đinh (≤ 12 px) và kíp (≤ 15 px) không bấm được ở lệch 17 px → việc đầu của gói gộp bước 2 + 3.
+  - "Vòng đã chết theo cửa mà bot vẫn đuổi" (~3 vòng / trận, đề xuất: thôi đuổi khi cửa báo chết 2–3 nhịp liền vì bom thật).
+  - Space kích: #2 soi (giữ hướng thoát chung tới khi rõ kết quả), p99 nhịp có kíp ~11 ms (nền 7,8).
+  - Ở lệch 17 px bot né được cột BÊN, chưa né được cột MÌNH (285 px², thước bác từ 256).
+- **Máy:** game HLM36 PID 4339 (bản 3.0.1) ở sảnh. Game có bản 3.0.2: HLM36 cập nhật thì mở bằng `dylib/mo_game.sh 1` và kiểm lại ô nhớ.
+
+## 2. Sau bước 2
+- **Gộp bước 2 + bước 3** (người dùng): bấm Space / món từ đường nửa ô (Đinh, Bóng điều khiển "đặt → sang ô kề → nổ", Phi tiêu: kiểm phòng giả, trận thật ghi "chưa đủ mẫu"), nối sát từ đường, "kéo 2–3 quả rồi mới Đinh / tiêu / kích" (`cum.keo_kich`). Trước đó sửa `cham/do_buoc3.py` (mục 5).
+- Đủ các dòng của bước 2 + 3 mới xin người dùng sang bước 4.
+- Nói chuyện ô với người dùng bằng H1–H13 (hàng, trên xuống) / C1–C15 (cột, trái sang phải). Ảnh: `tai_lieu/duong_move_nang_cao.png`, `nua_o_cot_c2.png`, `nua_o_hang_h5.png`, `luoi_o_trong.png`.
 
 ## 2b. BẢNG THEO DÕI cạnh game (bước 1 hiện ra cho người dùng xem, xong 21/12 ~20:05)
 - `nao_pro/bang_theo_doi.py`: **hai cửa sổ** "Theo dõi ĐỊCH" và "Theo dõi MÌNH" (bảng di chuyển), icon cắt từ game ở `nao_pro/mau/icon/`. Ảnh: [đánh máy](tai_lieu/bang_theo_doi_danh_may.jpg), [rank 1 đấu 1](tai_lieu/bang_theo_doi_rank.jpg) (rank là giả lập, chưa có trận thật).
