@@ -1,0 +1,32 @@
+07:13:32 bản code 1ca2566c334c
+07:13:33   [xyztt] {'tin': 'san_sang', 'pid': 54943, 'ten': 'xyztt', 'wall': 1797639213.384011}
+07:13:33   [MxD] {'tin': 'san_sang', 'pid': 26282, 'ten': 'MxD', 'wall': 1797639213.399622}
+07:13:34 vòng 1: BOSS -> Ở LẠI CHƠI. có người lạ trong danh sách: ['Dark Hero']; tên map / chế độ: ffa dark hero darkknight01 | {'ok': True, 'ban': 'boss', 'ly_do': "có người lạ trong danh sách: ['Dark Hero']; tên map / chế độ: ffa dark hero darkknight01", 'chu': {'mode': 'FFA', 'nhan_map': 'Dark Hero', 'nhac': 'boss', 'ma_map': 'DarkKnight01', 'ma_phong': ''}, 'nguoi': [['MxD', 'C28', 2, 2, 6], ['xyztt', 'C26', 0, 0, 6], ['Dark Hero', 'N07', 0, 0, 8]], 'gio': 0.0, 'so': 6} | {'ok': True, 'ban': 'boss', 'ly_do': "có người lạ trong danh sách: ['Dark Hero']; tên map / chế độ: ffa dark hero darkknight01", 'chu': {'mode': 'FFA', 'nhan_map': 'Dark Hero', 'nhac': 'boss', 'ma_map': 'DarkKnight01', 'ma_phong': ''}, 'nguoi': [['MxD', 'C28', 0, 0, 6], ['xyztt', 'C26', 2, 1, 6], ['Dark Hero', 'N07', 0, 0, 8]], 'gio': 0.0, 'so': 6}
+07:13:34   [xyztt] {'tin': 'vao', 'o_do': ['drill', 'needleplus', 'needle', 'shieldplus', 'shield', 'spring', '', ''], 'chi_so': [2, 1, 6], 'wall': 1797639214.596704}
+07:13:34   [MxD] {'tin': 'vao', 'o_do': ['radar', 'glue', 'pin', 'needle', 'ginseng', 'remote', 'tshield', 'shield'], 'chi_so': [2, 2, 6], 'wall': 1797639214.614125}
+07:14:21   [MxD] {'tin': 'guc', 'gio': 44.1, 'wall': 1797639261.436357}
+07:15:37   [MxD] {'tin': 'xong', 'gio': 120.0, 'wall': 1797639337.388582}
+07:15:37   [xyztt] {'tin': 'xong', 'gio': 120.0, 'wall': 1797639337.397883}
+07:15:45 kết quả {'ok': True, 'ly_do': 'hết trận', 'dinh': 3, 'guc': 44.1, 'gio': 120.0, 'nhip': 5566, 'p99_ms': 5.9, 'so_nhot': {'p3933843': 1, 'p3932348': 3, 'p3933844': 4}, 'thuong': None, 'nuot': 0, 'boss_chet': False, 'boss_so_nhot': 3, 'pet': {'MxD': ['PET:Pet051@3'], 'xyztt': ['PET:Pet023@3']}, 'so': 8} {'ok': True, 'ly_do': 'hết trận', 'dinh': 1, 'guc': None, 'gio': 120.0, 'nhip': 13492, 'p99_ms': 4.6, 'so_nhot': {'p3933843': 1, 'p3932348': 3, 'p3933844': 4}, 'thuong': None, 'nuot': 0, 'boss_chet': False, 'boss_so_nhot': 4, 'pet': {'MxD': ['PET:Pet051@3'], 'xyztt': ['PET:Pet023@3']}, 'so': 8}
+07:15:46 BOSS 1/2: DarkKnight01 | vòng liền không hỏng 1
+07:15:48 vòng 2: thường 1711 ms (nhịp 133625) | {'mo_ghi': 27, 've_sanh': 110, 'tao_phong + mở hộp mã': 381, 'khách vào phòng': 237, 'sẵn sàng': 48, 'F5 → vào trận': 209, 'nhận bàn': 108, 'thoát': 593} thoát [[4, 589], [0, 591]]
+07:15:51 vòng 3: thường 3029 ms (nhịp 1716) | {'mo_ghi': 10, 've_sanh': 0, 'tao_phong + mở hộp mã': 1329, 'khách vào phòng': 720, 'sẵn sàng': 77, 'F5 → vào trận': 235, 'nhận bàn': 117, 'thoát': 539} thoát [[0, 529], [10, 529]]
+07:15:52 vòng 4: thường 1556 ms (nhịp 3035) | {'mo_ghi': 28, 've_sanh': 0, 'tao_phong + mở hộp mã': 333, 'khách vào phòng': 237, 'sẵn sàng': 37, 'F5 → vào trận': 212, 'nhận bàn': 102, 'thoát': 606} thoát [[12, 594], [20, 582]]
+07:15:54 vòng 5: thường 1645 ms (nhịp 1569) | {'mo_ghi': 28, 've_sanh': 0, 'tao_phong + mở hộp mã': 367, 'khách vào phòng': 263, 'sẵn sàng': 59, 'F5 → vào trận': 235, 'nhận bàn': 99, 'thoát': 595} thoát [[0, 595], [0, 525]]
+07:15:56 vòng 6: thường 1677 ms (nhịp 1659) | {'mo_ghi': 25, 've_sanh': 0, 'tao_phong + mở hộp mã': 404, 'khách vào phòng': 271, 'sẵn sàng': 62, 'F5 → vào trận': 222, 'nhận bàn': 102, 'thoát': 592} thoát [[5, 587], [0, 590]]
+07:15:57 vòng 7: BOSS -> Ở LẠI CHƠI. có người lạ trong danh sách: ['Dark Hero']; tên map / chế độ: ffa dark hero darkknight01 | {'ok': True, 'ban': 'boss', 'ly_do': "có người lạ trong danh sách: ['Dark Hero']; tên map / chế độ: ffa dark hero darkknight01", 'chu': {'mode': 'FFA', 'nhan_map': 'Dark Hero', 'nhac': 'boss', 'ma_map': 'DarkKnight01', 'ma_phong': ''}, 'nguoi': [['MxD', 'C28', 2, 2, 6], ['xyztt', 'C26', 0, 0, 6], ['Dark Hero', 'N07', 0, 0, 8]], 'gio': 0.0, 'so': 57} | {'ok': True, 'ban': 'boss', 'ly_do': "có người lạ trong danh sách: ['Dark Hero']; tên map / chế độ: ffa dark hero darkknight01", 'chu': {'mode': 'FFA', 'nhan_map': 'Dark Hero', 'nhac': 'boss', 'ma_map': 'DarkKnight01', 'ma_phong': ''}, 'nguoi': [['MxD', 'C28', 0, 0, 6], ['xyztt', 'C26', 2, 1, 6], ['Dark Hero', 'N07', 0, 0, 8]], 'gio': 0.0, 'so': 57}
+07:15:57   [MxD] {'tin': 'vao', 'o_do': ['radar', 'glue', 'pin', 'needle', 'ginseng', 'remote', 'tshield', 'shield'], 'chi_so': [2, 2, 6], 'wall': 1797639357.2590451}
+07:15:57   [xyztt] {'tin': 'vao', 'o_do': ['drill', 'needleplus', 'needle', 'shieldplus', 'shield', 'spring', '', ''], 'chi_so': [2, 1, 6], 'wall': 1797639357.2591228}
+07:16:18   [MxD] {'tin': 'do_roi', 'gio': 18.77, 'ma': {'31': 1, '32': 0, '33': 0, '34': 1, '35': 3}, 'tui_do': [[10, 7], [14, 8], [5, 3]], 'wall': 1797639378.893929}
+07:16:18   [xyztt] {'tin': 'do_roi', 'gio': 18.78, 'ma': {'31': 1, '32': 0, '33': 0, '34': 1, '35': 3}, 'tui_do': [[10, 7], [14, 8], [5, 3]], 'wall': 1797639378.897793}
+07:16:43   [MxD] {'tin': 'xong', 'gio': 43.6, 'wall': 1797639403.6865978}
+07:16:43   [xyztt] {'tin': 'xong', 'gio': 43.6, 'wall': 1797639403.688776}
+07:16:49   [xyztt] {'tin': 'tran_noi', 'chu': {'mode': 'FFA', 'nhan_map': 'Dark Hero', 'nhac': 'boss', 'ma_map': 'DarkKnight01', 'ma_phong': ''}, 'wall': 1797639409.9091241}
+07:16:49   [MxD] {'tin': 'tran_noi', 'chu': {'mode': 'FFA', 'nhan_map': 'Dark Hero', 'nhac': 'boss', 'ma_map': 'DarkKnight01', 'ma_phong': ''}, 'wall': 1797639409.915312}
+07:16:52   [xyztt] {'tin': 'map_thuong', 'mon': 288, 'wall': 1797639412.9265668}
+07:16:52   [MxD] {'tin': 'map_thuong', 'mon': 288, 'wall': 1797639412.9410949}
+07:18:06   [MxD] {'tin': 'xong', 'gio': 74.0, 'wall': 1797639486.928751}
+07:18:06   [xyztt] {'tin': 'xong', 'gio': 74.0, 'wall': 1797639486.9320982}
+07:18:15 kết quả {'ok': True, 'ly_do': 'hết trận', 'dinh': 1, 'guc': None, 'gio': 43.6, 'nhip': 5504, 'p99_ms': 6.8, 'so_nhot': {'p3933843': 1, 'p3932348': 1, 'p3933844': 5}, 'thuong': {'mon_dau': 288, 'mon_con': 1}, 'nuot': 0, 'boss_chet': True, 'boss_so_nhot': 5, 'pet': {'MxD': ['PET:Pet051@3'], 'xyztt': ['PET:Pet023@3']}, 'so': 59} {'ok': True, 'ly_do': 'hết trận', 'dinh': 1, 'guc': None, 'gio': 43.6, 'nhip': 5050, 'p99_ms': 6.1, 'so_nhot': {'p3933843': 1, 'p3932348': 1, 'p3933844': 5}, 'thuong': {'mon_dau': 288, 'mon_con': 1}, 'nuot': 0, 'boss_chet': True, 'boss_so_nhot': 5, 'pet': {'MxD': ['PET:Pet051@3'], 'xyztt': ['PET:Pet023@3']}, 'so': 59}
+07:18:16 BOSS 2/2: DarkKnight01 | vòng liền không hỏng 7
+07:18:16 DỪNG: đủ 2 trận ở lại (boss / chưa rõ). Đã vào 7 lần, ở lại 2. Vòng liền không hỏng dài nhất 7

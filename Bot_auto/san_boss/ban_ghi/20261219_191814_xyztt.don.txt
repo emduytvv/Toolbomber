@@ -1,0 +1,30 @@
+
+=== ban_ghi/20261219_191814_xyztt.jsonl.gz: 27 sự kiện
+  [  1.03] boss_pet           pet={'p5785824': '', 'p4514879': ''}
+  [  3.23] boss_no            id=2 o=[1, 4] tu_space=None tu_kich=None
+  [  3.55] boss_no            id=4 o=[0, 5] tu_space=None tu_kich=None
+  [  4.51] boss_dinh          lan=1 tu_no=0.948 don=0 o=[7, 7] mau=None
+  [  7.88] boss_no            id=10 o=[2, 4] tu_space=None tu_kich=None
+  [  7.90] boss_ket           o=[9, 2] px=[380.0, 100.0] giu=2 doi=1 giay=0.33
+  [  7.94] boss_no            id=14 o=[4, 3] tu_space=None tu_kich=None
+  [  8.57] boss_dinh          lan=2 tu_no=0.633 don=0 o=[10, 4] mau=None
+  [ 10.91] boss_no            id=18 o=[9, 2] tu_space=None tu_kich=None
+  [ 11.47] boss_dinh          lan=3 tu_no=0.564 don=0 o=[7, 10] mau=None
+  [ 12.32] boss_no            id=21 o=[11, 0] tu_space=None tu_kich=None
+  [ 12.76] boss_dinh          lan=4 tu_no=0.439 don=0 o=[5, 10] mau=None
+  [ 14.28] boss_no            id=33 o=[7, 0] tu_space=None tu_kich=None
+  [ 17.06] boss_khien         con=4.85 noi=False con_cu=0.0 tre=78.79
+  [ 17.07] boss_ket           o=[14, 11] px=[580.0, 461.0] giu=3 doi=2 giay=0.55
+  [ 17.18] boss_no            id=41 o=[13, 4] tu_space=None tu_kich=None
+  [ 19.16] boss_no            id=44 o=[13, 12] tu_space=None tu_kich=None
+  [ 19.41] boss_dinh          lan=5 tu_no=0.258 don=0 o=[13, 9] mau=None
+  [ 19.90] boss_chet          gio=19.93 bien_mat=False so_nhot=5
+  [ 19.90] boss_cham          px=[1, 4] sau=0.51 guc=True
+  [ 19.90] boss_tui_guc       moi=[[10, 3], [8, 5], [5, 8]] cu=[]
+  [ 22.01] boss_khien_tat     lech=0.124
+  [  0.00] boss_pet           pet={'p5785824': '', 'p4514879': ''}
+SỐ ĐO:
+  khiên: bấm -> bộ nhớ báo lên (tre_mon): trung vị 78.790, nhỏ nhất 78.790, lớn nhất 78.790 s (n 1)
+  khiên tắt lệch so với ms đã đọc (bien_khien): trung vị 0.124, nhỏ nhất 0.124, lớn nhất 0.124 s (n 1)
+boss dính 5 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []
+  tới gần lúc boss nhốt: lệch [1, 4] px, sau 0.51 s -> GỤC

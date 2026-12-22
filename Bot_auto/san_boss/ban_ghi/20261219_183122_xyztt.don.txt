@@ -1,0 +1,32 @@
+
+=== ban_ghi/20261219_183122_xyztt.jsonl.gz: 30 sự kiện
+  [  1.02] boss_pet           pet={'p5785824': '', 'p4514879': ''}
+  [  3.18] boss_no            id=2 o=[13, 8] tu_space=None tu_kich=None
+  [  3.48] boss_no            id=3 o=[14, 9] tu_space=None tu_kich=None
+  [  4.22] boss_ket           o=[14, 7] px=[580.0, 302.0] giu=2 doi=3 giay=3.44
+  [  8.23] boss_no            id=11 o=[12, 10] tu_space=None tu_kich=None
+  [  9.20] boss_no            id=14 o=[13, 12] tu_space=None tu_kich=None
+  [ 12.08] boss_no            id=23 o=[11, 5] tu_space=None tu_kich=None
+  [ 12.70] boss_no            id=24 o=[11, 7] tu_space=None tu_kich=None
+  [ 15.24] boss_no            id=32 o=[2, 6] tu_space=None tu_kich=None
+  [ 16.03] boss_no            id=34 o=[2, 9] tu_space=None tu_kich=None
+  [ 18.88] boss_no            id=37 o=[10, 1] tu_space=None tu_kich=None
+  [ 19.22] boss_no            id=39 o=[11, 0] tu_space=None tu_kich=None
+  [ 23.36] boss_dinh          lan=1 tu_no=4.152 don=0 o=[14, 9] mau=None
+  [ 27.62] boss_dinh          lan=2 tu_no=8.425 don=0 o=[8, 10] mau=None
+  [ 29.95] boss_khien         con=4.83 noi=False con_cu=0.0 tre=154.693
+  [ 30.09] boss_dinh          lan=3 tu_no=10.887 don=0 o=[11, 7] mau=None
+  [ 34.88] boss_khien_tat     lech=0.121
+  [ 43.77] boss_ket           o=[8, 3] px=[343.2, 140.0] giu=1 doi=0 giay=0.45
+  [ 46.97] boss_thu           cuoi=turtle
+  [ 57.58] boss_dinh_keo      dinh=True toc=1 px_s=68 o=[9, 10]
+  [ 60.63] boss_thu           cuoi=False
+  [ 69.58] boss_dinh_keo      dinh=False toc=8 px_s=69 o=[14, 11]
+  [109.76] boss_dinh          lan=4 tu_no=90.543 don=0 o=[11, 10] mau=None
+  [114.44] boss_dinh          lan=5 tu_no=95.226 don=0 o=[2, 10] mau=None
+  [115.26] boss_chet          gio=115.27 bien_mat=False so_nhot=5
+  [115.26] boss_tui_guc       moi=[[13, 4], [6, 7], [5, 12]] cu=[[3, 10]]
+SỐ ĐO:
+  khiên: bấm -> bộ nhớ báo lên (tre_mon): trung vị 154.693, nhỏ nhất 154.693, lớn nhất 154.693 s (n 1)
+  khiên tắt lệch so với ms đã đọc (bien_khien): trung vị 0.121, nhỏ nhất 0.121, lớn nhất 0.121 s (n 1)
+boss dính 5 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []

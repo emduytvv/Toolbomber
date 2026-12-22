@@ -1,0 +1,37 @@
+
+=== ban_ghi/20261219_171517_xyztt.jsonl.gz: 37 sự kiện
+  [  0.98] boss_pet           pet={'p5785824': '', 'p4514879': ''}
+  [  3.19] boss_no            id=2 o=[10, 11] tu_space=None tu_kich=None
+  [  3.49] boss_no            id=4 o=[11, 12] tu_space=None tu_kich=None
+  [  4.25] boss_ket           o=[9, 12] px=[383.4, 500.0] giu=0 doi=1 giay=3.48
+  [  6.68] boss_no            id=16 o=[10, 9] tu_space=None tu_kich=None
+  [  7.43] boss_ket           o=[11, 7] px=[460.0, 302.2] giu=0 doi=3 giay=1.26
+  [  7.88] boss_no            id=14 o=[11, 11] tu_space=None tu_kich=None
+  [ 10.47] boss_dinh          lan=1 tu_no=2.613 don=0 o=[12, 10] mau=None
+  [ 11.51] boss_no            id=22 o=[13, 2] tu_space=None tu_kich=None
+  [ 14.17] boss_dinh          lan=2 tu_no=2.676 don=0 o=[13, 12] mau=None
+  [ 16.21] boss_no            id=32 o=[6, 2] tu_space=None tu_kich=None
+  [ 16.23] boss_ket           o=[2, 6] px=[103.8, 260.0] giu=0 doi=1 giay=0.29
+  [ 16.76] boss_no            id=34 o=[4, 1] tu_space=None tu_kich=None
+  [ 19.27] boss_no            id=39 o=[2, 6] tu_space=None tu_kich=None
+  [ 19.27] boss_ket           o=[1, 2] px=[63.6, 100.0] giu=0 doi=1 giay=0.19
+  [ 19.88] boss_no            id=41 o=[3, 4] tu_space=None tu_kich=None
+  [ 19.93] boss_dinh          lan=3 tu_no=0.042 don=0 o=[12, 3] mau=None
+  [ 20.70] boss_ket           o=[4, 2] px=[171.8, 112.8] giu=2 doi=0 giay=0.18
+  [ 22.38] boss_no            id=45 o=[1, 2] tu_space=None tu_kich=None
+  [ 22.38] boss_ket           o=[0, 5] px=[20.0, 218.2] giu=2 doi=3 giay=0.37
+  [ 22.93] boss_no            id=46 o=[2, 1] tu_space=None tu_kich=None
+  [ 23.48] boss_no            id=49 o=[3, 3] tu_space=None tu_kich=None
+  [ 23.78] boss_dinh          lan=4 tu_no=0.299 don=0 o=[3, 8] mau=None
+  [ 25.45] boss_no            id=51 o=[0, 5] tu_space=None tu_kich=None
+  [ 26.16] boss_no            id=53 o=[2, 7] tu_space=None tu_kich=None
+  [ 29.04] boss_ket           o=[1, 12] px=[59.2, 500.0] giu=0 doi=1 giay=1.01
+  [ 37.04] boss_ket           o=[0, 5] px=[20.0, 223.5] giu=1 doi=3 giay=0.44
+  [ 62.16] boss_dinh          lan=5 tu_no=35.997 don=0 o=[8, 1] mau=None
+  [ 63.24] boss_chet          gio=63.25 bien_mat=False so_nhot=5
+  [ 63.24] boss_cham          px=[-8, -29] sau=1.09 guc=True
+  [ 63.24] boss_tui_guc       moi=[[12, 0], [12, 9], [2, 12]] cu=[[9, 0]]
+  [ 63.27] boss_nhat          ma=31 o=[8, 2] vang=None mot_minh=False
+không có số đo nào
+boss dính 5 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []
+  tới gần lúc boss nhốt: lệch [-8, -29] px, sau 1.09 s -> GỤC

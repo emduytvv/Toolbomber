@@ -1,0 +1,31 @@
+
+=== ban_ghi/20261219_201255_xyztt.jsonl.gz: 27 sự kiện
+  [  1.02] boss_pet           pet={'p5785824': '', 'p4514879': ''}
+  [  3.23] boss_no            id=2 o=[13, 8] tu_space=None tu_kich=None
+  [  3.56] boss_no            id=3 o=[14, 9] tu_space=None tu_kich=None
+  [  7.38] boss_no            id=6 o=[14, 7] tu_space=None tu_kich=None
+  [  8.31] boss_no            id=11 o=[12, 10] tu_space=None tu_kich=None
+  [ 10.42] boss_no            id=17 o=[13, 12] tu_space=None tu_kich=None
+  [ 11.44] boss_thu           cuoi=ufo
+  [ 12.40] boss_no            id=21 o=[13, 4] tu_space=None tu_kich=None
+  [ 12.42] boss_ket           o=[11, 0] px=[456.5, 20.0] giu=1 doi=0 giay=0.2
+  [ 13.45] boss_no            id=25 o=[12, 6] tu_space=None tu_kich=None
+  [ 15.53] boss_no            id=31 o=[11, 0] tu_space=None tu_kich=None
+  [ 15.56] boss_ket           o=[1, 2] px=[63.4, 100.0] giu=0 doi=1 giay=0.52
+  [ 15.83] boss_thu           cuoi=False
+  [ 16.46] boss_no            id=35 o=[9, 2] tu_space=None tu_kich=None
+  [ 18.63] boss_no            id=40 o=[1, 2] tu_space=None tu_kich=None
+  [ 20.18] boss_no            id=43 o=[7, 0] tu_space=None tu_kich=None
+  [ 23.09] boss_no            id=49 o=[0, 5] tu_space=None tu_kich=None
+  [ 28.82] boss_dinh_keo      dinh=True toc=1 px_s=336 o=[10, 8]
+  [ 29.43] boss_khien         con=4.85 noi=False con_cu=0.0 tre=828.728
+  [ 29.59] boss_dinh_keo      dinh=False toc=8 px_s=66 o=[11, 7]
+  [ 29.59] boss_dinh          lan=1 tu_no=6.499 don=0 o=[11, 7] mau=None
+  [ 34.38] boss_khien_tat     lech=0.121
+  [ 67.63] boss_dinh          lan=2 tu_no=44.542 don=0 o=[4, 10] mau=None
+  [ 81.56] boss_dinh          lan=3 tu_no=58.466 don=0 o=[14, 10] mau=None
+  [105.99] boss_dinh          lan=4 tu_no=82.903 don=0 o=[12, 12] mau=None
+SỐ ĐO:
+  khiên: bấm -> bộ nhớ báo lên (tre_mon): trung vị 828.728, nhỏ nhất 828.728, lớn nhất 828.728 s (n 1)
+  khiên tắt lệch so với ms đã đọc (bien_khien): trung vị 0.121, nhỏ nhất 0.121, lớn nhất 0.121 s (n 1)
+boss dính 4 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []

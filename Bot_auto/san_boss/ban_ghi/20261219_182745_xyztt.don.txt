@@ -1,0 +1,33 @@
+
+=== ban_ghi/20261219_182745_xyztt.jsonl.gz: 31 sự kiện
+  [  0.99] boss_pet           pet={'p5785824': '', 'p4514879': ''}
+  [  3.20] boss_no            id=2 o=[10, 11] tu_space=None tu_kich=None
+  [  3.24] boss_ket           o=[9, 12] px=[382.8, 500.0] giu=3 doi=1 giay=2.4
+  [  3.52] boss_no            id=4 o=[11, 12] tu_space=None tu_kich=None
+  [  6.26] boss_no            id=5 o=[9, 12] tu_space=None tu_kich=None
+  [  7.42] boss_no            id=12 o=[5, 10] tu_space=None tu_kich=None
+  [  9.29] boss_no            id=17 o=[3, 8] tu_space=None tu_kich=None
+  [ 10.88] boss_no            id=23 o=[1, 6] tu_space=None tu_kich=None
+  [ 11.51] boss_dinh          lan=1 tu_no=0.634 don=0 o=[12, 11] mau=None
+  [ 12.53] boss_no            id=25 o=[3, 9] tu_space=None tu_kich=None
+  [ 13.95] boss_no            id=27 o=[3, 7] tu_space=None tu_kich=None
+  [ 15.62] boss_no            id=32 o=[4, 1] tu_space=None tu_kich=None
+  [ 17.23] boss_no            id=40 o=[2, 6] tu_space=None tu_kich=None
+  [ 19.06] boss_no            id=41 o=[0, 9] tu_space=None tu_kich=None
+  [ 20.35] boss_no            id=45 o=[0, 3] tu_space=None tu_kich=None
+  [ 22.17] boss_no            id=49 o=[3, 0] tu_space=None tu_kich=None
+  [ 23.02] boss_no            id=48 o=[6, 1] tu_space=None tu_kich=None
+  [ 27.52] boss_khien         con=4.84 noi=False con_cu=0.0 tre=696.472
+  [ 28.13] boss_dinh          lan=2 tu_no=5.114 don=0 o=[11, 6] mau=None
+  [ 32.48] boss_khien_tat     lech=0.126
+  [ 45.07] boss_dinh          lan=3 tu_no=22.047 don=0 o=[7, 7] mau=None
+  [ 46.08] boss_dinh          lan=4 tu_no=23.058 don=0 o=[4, 6] mau=None
+  [ 62.55] boss_dinh          lan=5 tu_no=39.526 don=0 o=[14, 6] mau=None
+  [ 66.41] boss_chet          gio=66.42 bien_mat=False so_nhot=5
+  [ 66.41] boss_tui_guc       moi=[[5, 0], [11, 2], [11, 7]] cu=[[14, 5]]
+  [ 66.44] boss_nhat          ma=31 o=[14, 5] vang=None mot_minh=True
+  [ 66.55] boss_nhat          ma=99 o=[14, 6] vang=None mot_minh=False
+SỐ ĐO:
+  khiên: bấm -> bộ nhớ báo lên (tre_mon): trung vị 696.472, nhỏ nhất 696.472, lớn nhất 696.472 s (n 1)
+  khiên tắt lệch so với ms đã đọc (bien_khien): trung vị 0.126, nhỏ nhất 0.126, lớn nhất 0.126 s (n 1)
+boss dính 5 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []

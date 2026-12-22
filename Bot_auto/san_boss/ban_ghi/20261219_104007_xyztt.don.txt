@@ -1,0 +1,35 @@
+
+=== ban_ghi/20261219_104007_xyztt.jsonl.gz: 29 sự kiện
+  [  1.01] boss_pet           pet={'p3932348': '', 'p4514879': ''}
+  [  3.81] boss_no            id=4 o=[3, 6] tu_space=None tu_kich=None
+  [  4.28] boss_no            id=7 o=[4, 8] tu_space=None tu_kich=None
+  [ 15.86] boss_dinh          lan=1 tu_no=11.58 don=0 o=[6, 2] mau=None
+  [ 15.90] boss_cham          px=[-36, 48] sau=0.03 guc=False
+  [ 15.91] boss_bam           mon=shield buoc=None
+  [ 15.91] boss_khien_cuu     gio=15.91
+  [ 15.99] boss_khien         con=2.85 noi=False con_cu=0.0 tre=0.09
+  [ 16.29] boss_chieu         id=37 so=1 o=[6, 2]
+  [ 18.90] boss_dinh          lan=2 tu_no=14.624 don=0 o=[12, 4] mau=None
+  [ 18.97] boss_khien_tat     lech=0.097
+  [ 18.97] boss_bam           mon=shield buoc=None
+  [ 18.97] boss_khien_cuu     gio=18.97
+  [ 19.05] minh_thoat         sau=0.076 nho=kim pet_da_cuu=0
+  [ 19.32] boss_hut           mon=shield
+  [ 19.32] boss_bam           mon=shield buoc=None
+  [ 19.32] boss_khien_cuu     gio=19.33
+  [ 19.39] boss_khien         con=2.85 noi=False con_cu=0.0 tre=0.074
+  [ 19.92] boss_chieu         id=39 so=2 o=[12, 4]
+  [ 20.75] boss_khien         con=4.85 noi=True con_cu=1.52 tre=1.426
+  [ 22.52] boss_dinh          lan=3 tu_no=18.268 don=0 o=[11, 8] mau=None
+  [ 25.73] boss_khien_tat     lech=0.112
+  [ 26.33] boss_chet          gio=26.33 bien_mat=False so_nhot=3
+  [ 26.33] boss_cham          px=[14, 32] sau=3.78 guc=True
+  [ 26.33] boss_tui_guc       moi=[[11, 2], [3, 8], [6, 11]] cu=[[11, 8]]
+SỐ ĐO:
+  khiên: bấm -> bộ nhớ báo lên (tre_mon): trung vị 0.090, nhỏ nhất 0.074, lớn nhất 1.426 s (n 3)
+  khiên tắt lệch so với ms đã đọc (bien_khien): trung vị 0.105, nhỏ nhất 0.097, lớn nhất 0.112 s (n 2)
+  mình thoát nhốt nhờ kim: trung vị 0.076, nhỏ nhất 0.076, lớn nhất 0.076 s (n 1)
+  khiên nối: còn lại của khiên cũ lúc khiên mới ăn: trung vị 1.520, nhỏ nhất 1.520, lớn nhất 1.520 s (n 1)
+boss dính 3 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []
+  tới gần lúc boss nhốt: lệch [-36, 48] px, sau 0.03 s -> thoát
+  tới gần lúc boss nhốt: lệch [14, 32] px, sau 3.78 s -> GỤC

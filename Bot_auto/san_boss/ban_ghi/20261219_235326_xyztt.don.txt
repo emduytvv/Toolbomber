@@ -1,0 +1,32 @@
+
+=== ban_ghi/20261219_235326_xyztt.jsonl.gz: 28 sự kiện
+  [  0.00] boss_ket           o=[5, 2] px=[220.0, 100.0] giu=0 doi=1 giay=0.19
+  [  0.00] boss_ket           o=[5, 2] px=[220.0, 100.0] giu=0 doi=1 giay=1.2
+  [  0.00] boss_ket           o=[5, 2] px=[220.0, 100.0] giu=0 doi=1 giay=2.23
+  [  1.01] boss_pet           pet={'p5785824': '', 'p4514879': ''}
+  [  3.31] boss_no            id=2 o=[6, 2] tu_space=None tu_kich=None
+  [  3.31] boss_ket           o=[4, 4] px=[180.0, 177.9] giu=3 doi=2 giay=0.34
+  [  3.62] boss_no            id=5 o=[7, 3] tu_space=None tu_kich=None
+  [  3.83] boss_dinh          lan=1 tu_no=0.202 don=0 o=[7, 7] mau=None
+  [  4.80] boss_chieu         id=16 so=1 o=[7, 7]
+  [  5.42] boss_bam           mon=shield buoc=None
+  [  5.42] boss_che           con=1.09 khien_cu=0.0
+  [  5.50] boss_khien         con=2.84 noi=False con_cu=0.0 tre=0.091
+  [  5.61] boss_dinh          lan=2 tu_no=2.001 don=0 o=[5, 6] mau=None
+  [  6.05] boss_chieu         id=20 so=2 o=[5, 6]
+  [  6.25] boss_chieu         id=21 so=3 o=[5, 5]
+  [  6.34] boss_no            id=12 o=[4, 4] tu_space=None tu_kich=None
+  [  6.34] boss_no            id=18 o=[4, 3] tu_space=None tu_kich=None
+  [  8.48] boss_khien_tat     lech=0.124
+  [ 11.20] boss_ket           o=[5, 1] px=[218.7, 60.0] giu=1 doi=0 giay=1.08
+  [ 16.13] boss_dinh          lan=3 tu_no=9.806 don=0 o=[7, 11] mau=None
+  [ 16.74] boss_chet          gio=16.74 bien_mat=False so_nhot=3
+  [ 16.74] boss_cham          px=[22, 26] sau=0.59 guc=True
+  [ 16.74] boss_tui_guc       moi=[[10, 3], [8, 10], [13, 10]] cu=[[6, 11]]
+  [ 16.76] boss_nhat          ma=32 o=[6, 11] vang=None mot_minh=False
+  [ 16.76] boss_nhat          ma=31 o=[6, 10] vang=None mot_minh=False
+SỐ ĐO:
+  khiên: bấm -> bộ nhớ báo lên (tre_mon): trung vị 0.091, nhỏ nhất 0.091, lớn nhất 0.091 s (n 1)
+  khiên tắt lệch so với ms đã đọc (bien_khien): trung vị 0.124, nhỏ nhất 0.124, lớn nhất 0.124 s (n 1)
+boss dính 3 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []
+  tới gần lúc boss nhốt: lệch [22, 26] px, sau 0.59 s -> GỤC

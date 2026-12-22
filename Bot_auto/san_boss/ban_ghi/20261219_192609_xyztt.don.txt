@@ -1,0 +1,34 @@
+
+=== ban_ghi/20261219_192609_xyztt.jsonl.gz: 35 sự kiện
+  [  0.99] boss_pet           pet={'p5785824': '', 'p4514879': ''}
+  [  3.23] boss_no            id=3 o=[13, 8] tu_space=None tu_kich=None
+  [  3.52] boss_no            id=4 o=[14, 9] tu_space=None tu_kich=None
+  [  5.83] boss_dinh          lan=1 tu_no=2.309 don=0 o=[8, 10] mau=None
+  [  7.58] boss_thu           cuoi=turtle
+  [  7.91] boss_no            id=13 o=[12, 8] tu_space=None tu_kich=None
+  [  8.18] boss_thu           cuoi=False
+  [  8.74] boss_no            id=15 o=[12, 11] tu_space=None tu_kich=None
+  [ 12.22] boss_no            id=26 o=[14, 5] tu_space=None tu_kich=None
+  [ 12.89] boss_ket           o=[14, 3] px=[580.0, 144.0] giu=3 doi=2 giay=2.71
+  [ 12.89] boss_no            id=32 o=[13, 4] tu_space=None tu_kich=None
+  [ 19.34] boss_no            id=43 o=[2, 6] tu_space=None tu_kich=None
+  [ 20.68] boss_no            id=46 o=[0, 7] tu_space=None tu_kich=None
+  [ 22.40] boss_no            id=50 o=[3, 5] tu_space=None tu_kich=None
+  [ 23.72] boss_no            id=53 o=[2, 1] tu_space=None tu_kich=None
+  [ 24.32] boss_ket           o=[0, 5] px=[20.0, 216.6] giu=2 doi=3 giay=0.24
+  [ 31.57] boss_ket           o=[8, 7] px=[340.0, 300.0] giu=0 doi=3 giay=0.86
+  [ 33.42] boss_dinh          lan=2 tu_no=9.7 don=0 o=[14, 10] mau=None
+  [ 33.65] boss_dinh_keo      dinh=True toc=1 px_s=258 o=[14, 11]
+  [ 45.68] boss_dinh_keo      dinh=False toc=8 px_s=66 o=[10, 5]
+  [ 76.48] boss_dinh          lan=3 tu_no=52.77 don=0 o=[11, 6] mau=None
+  [ 79.72] boss_ket           o=[5, 4] px=[220.0, 180.0] giu=0 doi=3 giay=0.21
+  [ 91.89] boss_dinh          lan=4 tu_no=68.177 don=0 o=[14, 11] mau=None
+  [ 99.28] boss_thu           cuoi=turtle
+  [108.83] boss_thu           cuoi=False
+  [110.34] boss_dinh          lan=5 tu_no=86.626 don=0 o=[2, 1] mau=None
+  [111.53] boss_chet          gio=111.54 bien_mat=False so_nhot=5
+  [111.53] boss_tui_guc       moi=[[6, 3], [12, 5], [12, 11]] cu=[[3, 0]]
+  [111.56] boss_nhat          ma=31 o=[7, 4] vang=None mot_minh=True
+  [  0.00] boss_pet           pet={'p5785824': '', 'p4514879': ''}
+không có số đo nào
+boss dính 5 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []

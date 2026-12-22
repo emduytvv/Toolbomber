@@ -1,0 +1,5 @@
+
+=== ban_ghi/20261219_100102_xyztt.jsonl.gz: 1 sự kiện
+  [  0.99] boss_pet           pet={'p3932348': '', 'p3933843': ''}
+không có số đo nào
+boss dính 0 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []

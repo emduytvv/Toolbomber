@@ -1,0 +1,44 @@
+
+=== ban_ghi/20261219_230652_xyztt.jsonl.gz: 38 sự kiện
+  [  1.00] boss_pet           pet={'p5785824': '', 'p4514879': ''}
+  [  3.25] boss_no            id=2 o=[13, 8] tu_space=None tu_kich=None
+  [  3.27] boss_ket           o=[14, 7] px=[580.0, 303.2] giu=1 doi=3 giay=2.51
+  [  3.49] boss_no            id=4 o=[14, 9] tu_space=None tu_kich=None
+  [  4.68] boss_dinh          lan=1 tu_no=1.187 don=0 o=[7, 9] mau=None
+  [  6.69] boss_no            id=6 o=[13, 6] tu_space=None tu_kich=None
+  [  7.26] boss_no            id=11 o=[12, 8] tu_space=None tu_kich=None
+  [ 10.03] boss_dinh          lan=2 tu_no=2.77 don=0 o=[13, 12] mau=None
+  [ 10.82] boss_bam           mon=shield buoc=None
+  [ 10.82] boss_khien_cuu     gio=10.83
+  [ 10.89] boss_khien         con=2.84 noi=False con_cu=0.0 tre=0.078
+  [ 11.12] boss_no            id=25 o=[12, 10] tu_space=None tu_kich=None
+  [ 13.57] boss_khien         con=4.85 noi=True con_cu=0.16 tre=2.748
+  [ 13.93] boss_dinh          lan=3 tu_no=2.821 don=0 o=[7, 12] mau=None
+  [ 15.28] boss_no            id=34 o=[11, 2] tu_space=None tu_kich=None
+  [ 16.07] boss_no            id=38 o=[9, 0] tu_space=None tu_kich=None
+  [ 18.27] boss_no            id=42 o=[1, 2] tu_space=None tu_kich=None
+  [ 18.27] boss_no            id=44 o=[2, 2] tu_space=None tu_kich=None
+  [ 18.53] boss_khien_tat     lech=0.131
+  [ 19.15] boss_no            id=45 o=[3, 4] tu_space=None tu_kich=None
+  [ 21.47] boss_no            id=48 o=[11, 0] tu_space=None tu_kich=None
+  [ 23.91] boss_no            id=51 o=[2, 4] tu_space=None tu_kich=None
+  [ 24.68] boss_no            id=53 o=[3, 7] tu_space=None tu_kich=None
+  [ 26.99] boss_thu           cuoi=owl
+  [ 66.44] boss_mang          xau=True lang=0.17 tre=0.054
+  [ 67.44] boss_mang          xau=False lang=0.01 tre=0.05
+  [ 73.42] boss_mang          xau=True lang=0.15 tre=0.071
+  [ 74.44] boss_mang          xau=False lang=0.03 tre=0.064
+  [ 74.81] boss_mang          xau=True lang=0.15 tre=0.064
+  [ 75.90] boss_mang          xau=False lang=0.01 tre=0.1
+  [ 93.28] boss_mang          xau=True lang=0.16 tre=0.061
+  [ 94.34] boss_mang          xau=False lang=0.01 tre=0.064
+  [ 94.66] boss_mang          xau=True lang=0.15 tre=0.064
+  [ 97.92] boss_mang          xau=False lang=0.01 tre=0.171
+  [ 98.34] boss_mang          xau=True lang=0.16 tre=0.179
+  [108.03] boss_mang          xau=False lang=0.0 tre=0.157
+  [116.67] boss_mang          xau=True lang=0.15 tre=0.066
+SỐ ĐO:
+  khiên: bấm -> bộ nhớ báo lên (tre_mon): trung vị 1.413, nhỏ nhất 0.078, lớn nhất 2.748 s (n 2)
+  khiên nối: còn lại của khiên cũ lúc khiên mới ăn: trung vị 0.160, nhỏ nhất 0.160, lớn nhất 0.160 s (n 1)
+  khiên tắt lệch so với ms đã đọc (bien_khien): trung vị 0.131, nhỏ nhất 0.131, lớn nhất 0.131 s (n 1)
+boss dính 3 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []

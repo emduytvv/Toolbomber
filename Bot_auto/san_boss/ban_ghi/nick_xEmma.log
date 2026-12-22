@@ -1,0 +1,1177 @@
+[ WARN:0@0.047] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.047] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.064] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.064] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.064] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.065] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.103] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_radar__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.103] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_khien__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.104] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_dinh__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.104] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_bong_dk__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.104] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.104] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.105] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_7.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.105] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_8.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.105] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_9.png'): can't open/read file: check file path/integrity
+09:51:01 [ 13.8] DÍNH #1: bị nhốt ở (2, 4)
+09:52:17 [ 16.5] DÍNH #1: bị nhốt ở (10, 1)
+[ WARN:0@0.060] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.060] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.087] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.087] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.087] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.089] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.135] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_radar__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.136] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_khien__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.137] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_dinh__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.137] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_bong_dk__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.137] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.137] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.139] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_7.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.139] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_8.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.139] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_9.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.057] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.057] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.084] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.085] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.085] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.087] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.134] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_radar__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.135] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_khien__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.136] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_dinh__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.136] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_bong_dk__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.136] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.136] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.138] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_7.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.138] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_8.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.138] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_9.png'): can't open/read file: check file path/integrity
+10:23:24 [ 13.8] DÍNH #1: bị nhốt ở (1, 5)
+10:24:41 [ 13.5] DÍNH #1: bị nhốt ở (9, 9)
+10:27:08 [  3.4] DÍNH #1: bị nhốt ở (12, 5)
+10:29:11 [  3.1] DÍNH #1: bị nhốt ở (5, 9)
+[ WARN:0@0.043] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.043] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.059] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.059] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.059] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.060] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.097] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_radar__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.097] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_khien__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.098] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_dinh__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.098] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_bong_dk__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.098] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.098] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.098] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_7.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.098] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_8.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.098] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_9.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.045] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.045] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.063] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.063] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.063] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.064] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.101] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_radar__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.101] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_khien__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.101] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_dinh__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.102] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_bong_dk__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.102] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.102] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.102] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_7.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.102] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_8.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.102] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_9.png'): can't open/read file: check file path/integrity
+10:47:14 [ 14.0] DÍNH #1: bị nhốt ở (8, 11)
+10:54:10 KHÔNG ĐƯỢC: san_sang sau 6 lần; màn, hộp: 3 0
+10:54:34 KHÔNG ĐƯỢC: hop_32 sau 1 lần; màn, hộp: 2 0
+10:56:01 [ 10.5] DÍNH #1: bị nhốt ở (4, 1)
+[ WARN:0@0.050] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.050] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.068] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.068] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.068] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.069] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.106] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_radar__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.106] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_khien__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.107] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_dinh__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.107] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_bong_dk__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.107] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.107] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.109] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_7.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.109] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_8.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.109] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_9.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.058] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.058] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.088] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.088] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.088] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.090] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.139] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_radar__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.140] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_khien__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.140] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_dinh__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.140] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_bong_dk__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.140] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.140] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.143] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_7.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.143] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_8.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.143] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_9.png'): can't open/read file: check file path/integrity
+11:22:48 [ 17.4] DÍNH #1: bị nhốt ở (4, 2)
+11:26:33 [  5.4] DÍNH #1: bị nhốt ở (9, 5)
+11:26:44 [ 16.3] DÍNH #2: bị nhốt ở (2, 5)
+[ WARN:0@0.058] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.058] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.085] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.085] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.085] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.087] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.133] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_radar__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.134] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_khien__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.135] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_dinh__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.135] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_bong_dk__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.135] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.135] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.137] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_7.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.137] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_8.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.137] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_9.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.074] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.074] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.096] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.096] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.096] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.098] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.139] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_radar__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.139] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_khien__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.139] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_dinh__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.140] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_bong_dk__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.140] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.140] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.140] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_7.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.140] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_8.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.140] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_9.png'): can't open/read file: check file path/integrity
+11:45:51 [ 10.5] DÍNH #1: bị nhốt ở (10, 11)
+11:57:55 vào nhầm R028, cần S28: ra
+11:57:57 vào nhầm R028, cần S28: ra
+11:57:59 vào nhầm R028, cần S28: ra
+12:03:02 [ 10.3] DÍNH #1: bị nhốt ở (4, 4)
+[ WARN:0@0.057] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.057] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.086] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.086] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.086] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.088] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.135] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_radar__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.136] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_khien__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.137] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_dinh__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.137] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_bong_dk__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.137] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.137] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.138] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_7.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.138] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_8.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.139] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_9.png'): can't open/read file: check file path/integrity
+12:08:42 [ 13.9] DÍNH #1: bị nhốt ở (9, 4)
+12:09:42 [ 13.2] DÍNH #1: bị nhốt ở (3, 2)
+12:14:53 vào nhầm R030, cần S30: ra
+12:15:52 vào nhầm R028, cần S28: ra
+12:15:54 vào nhầm R028, cần S28: ra
+[ WARN:0@0.056] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.056] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.082] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.082] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.082] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.084] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.131] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_radar__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.132] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_khien__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.132] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_dinh__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.133] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_bong_dk__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.133] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.133] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.135] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_7.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.135] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_8.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.135] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_9.png'): can't open/read file: check file path/integrity
+12:19:48 vào nhầm R028, cần S28: ra
+12:19:50 vào nhầm R028, cần S28: ra
+12:19:53 vào nhầm R028, cần S28: ra
+12:32:24 vào nhầm R044, cần S44: ra
+12:32:26 vào nhầm R044, cần S44: ra
+12:33:53 vào nhầm R044, cần S44: ra
+12:35:38 KHÔNG ĐƯỢC: hop_32 sau 0 lần; màn, hộp: 3 11
+12:35:41 KHÔNG ĐƯỢC: esc sau 0 lần; màn, hộp: 3 11
+12:36:36 KHÔNG ĐƯỢC: hop_32 sau 0 lần; màn, hộp: 3 11
+12:36:39 KHÔNG ĐƯỢC: esc sau 0 lần; màn, hộp: 3 11
+12:37:58 KHÔNG ĐƯỢC: hop_32 sau 0 lần; màn, hộp: 3 11
+12:38:01 KHÔNG ĐƯỢC: esc sau 0 lần; màn, hộp: 3 11
+12:41:26 [  3.4] DÍNH #1: bị nhốt ở (12, 5)
+[ WARN:0@0.056] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.056] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.086] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.086] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.086] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.089] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.138] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_radar__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.139] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_khien__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.140] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_dinh__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.140] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_bong_dk__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.140] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.140] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.142] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_7.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.142] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_8.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.142] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_9.png'): can't open/read file: check file path/integrity
+12:44:52 vào nhầm R035, cần S35: ra
+12:44:54 vào nhầm R035, cần S35: ra
+12:44:56 vào nhầm R035, cần S35: ra
+12:46:19 KHÔNG ĐƯỢC: hop_32 sau 0 lần; màn, hộp: 3 0
+12:49:41 KHÔNG ĐƯỢC: hop_32 sau 0 lần; màn, hộp: 3 11
+12:49:44 KHÔNG ĐƯỢC: esc sau 0 lần; màn, hộp: 3 11
+12:50:37 KHÔNG ĐƯỢC: hop_32 sau 0 lần; màn, hộp: 3 0
+12:55:08 KHÔNG ĐƯỢC: hop_32 sau 0 lần; màn, hộp: 3 0
+12:55:33 vào nhầm R045, cần S45: ra
+[ WARN:0@0.048] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.048] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.063] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.063] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.063] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.064] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.102] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_radar__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.103] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_khien__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.103] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_dinh__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.103] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_bong_dk__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.104] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.104] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.104] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_7.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.104] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_8.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.104] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_9.png'): can't open/read file: check file path/integrity
+13:02:23 [ 23.8] DÍNH #1: bị nhốt ở (8, 11)
+13:04:48 KHÔNG ĐƯỢC: hop_32 sau 0 lần; màn, hộp: 3 11
+13:04:51 KHÔNG ĐƯỢC: esc sau 0 lần; màn, hộp: 3 11
+13:13:23 vào nhầm R020, cần S20: ra
+13:13:25 vào nhầm R020, cần S20: ra
+13:13:27 vào nhầm R020, cần S20: ra
+13:13:50 KHÔNG ĐƯỢC: esc sau 11 lần; màn, hộp: 2 8
+13:13:53 KHÔNG ĐƯỢC: hop_32 sau 0 lần; màn, hộp: 3 0
+[ WARN:0@0.057] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.057] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.076] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.076] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.076] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.076] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.118] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_radar__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.118] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_khien__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.119] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_dinh__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.119] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_bong_dk__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.119] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.119] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.120] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_7.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.120] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_8.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.120] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_9.png'): can't open/read file: check file path/integrity
+13:15:59 vào nhầm R047, cần S47: ra
+13:16:27 KHÔNG ĐƯỢC: hop_32 sau 0 lần; màn, hộp: 3 11
+13:16:30 KHÔNG ĐƯỢC: esc sau 0 lần; màn, hộp: 3 11
+13:18:30 KHÔNG ĐƯỢC: hop_32 sau 0 lần; màn, hộp: 3 11
+13:18:33 KHÔNG ĐƯỢC: esc sau 0 lần; màn, hộp: 3 11
+13:32:31 vào nhầm R036, cần S36: ra
+13:37:12 vào nhầm R021, cần S21: ra
+[ WARN:0@0.062] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.062] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.092] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.092] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.092] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.094] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.145] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_radar__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.146] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_khien__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.147] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_dinh__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.148] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_bong_dk__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.148] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.148] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.149] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_7.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.149] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_8.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.149] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_9.png'): can't open/read file: check file path/integrity
+13:39:41 vào nhầm R016, cần S16: ra
+13:39:43 vào nhầm R016, cần S16: ra
+13:39:45 vào nhầm R016, cần S16: ra
+13:50:40 [ 11.0] DÍNH #1: bị nhốt ở (5, 5)
+13:52:00 KHÔNG ĐƯỢC: hop_32 sau 1 lần; màn, hộp: 2 0
+13:52:41 [ 19.6] DÍNH #1: bị nhốt ở (4, 1)
+13:54:24 [ 21.7] DÍNH #1: bị nhốt ở (8, 2)
+[ WARN:0@0.050] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.051] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.068] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.068] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.068] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.069] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.116] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_radar__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.116] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_khien__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.117] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_dinh__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.117] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_bong_dk__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.117] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.117] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.119] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_7.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.119] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_8.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.119] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_9.png'): can't open/read file: check file path/integrity
+13:56:18 [  3.4] DÍNH #1: bị nhốt ở (12, 5)
+14:07:17 vào nhầm R047, cần S47: ra
+14:11:38 vào nhầm R048, cần S48: ra
+14:11:52 vào nhầm R031, cần S31: ra
+14:16:44 KHÔNG ĐƯỢC: hop_32 sau 1 lần; màn, hộp: 2 0
+14:17:05 KHÔNG ĐƯỢC: hop_11 sau 1 lần; màn, hộp: 2 7
+[ WARN:0@0.069] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.069] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.089] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.089] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.089] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.090] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.143] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_radar__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.145] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_khien__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.146] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_dinh__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.146] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_bong_dk__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.146] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.146] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.148] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_7.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.148] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_8.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.148] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_9.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.071] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.071] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.093] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.093] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.093] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.094] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.151] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_radar__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.151] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_khien__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.152] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_dinh__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.152] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_bong_dk__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.152] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.152] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.152] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_7.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.152] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_8.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.152] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_9.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.071] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.071] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.089] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.089] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.089] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.090] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.138] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_radar__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.138] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_khien__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.138] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_dinh__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.138] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_bong_dk__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.138] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.138] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.140] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_7.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.140] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_8.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.140] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_9.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.060] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.060] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.089] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.089] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.089] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.091] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.139] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_radar__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.140] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_khien__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.141] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_dinh__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.141] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_bong_dk__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.141] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.141] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.143] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_7.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.143] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_8.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.143] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_9.png'): can't open/read file: check file path/integrity
+14:33:42 [  3.5] DÍNH #1: bị nhốt ở (12, 5)
+[ WARN:0@0.061] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.061] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.086] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.086] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.086] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.089] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.142] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_radar__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.143] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_khien__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.144] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_dinh__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.144] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_bong_dk__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.144] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.144] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.146] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_7.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.146] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_8.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.146] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_9.png'): can't open/read file: check file path/integrity
+14:48:45 KHÔNG ĐƯỢC: hop_32 sau 1 lần; màn, hộp: 2 0
+14:53:52 [ 20.1] DÍNH #1: bị nhốt ở (12, 9)
+[ WARN:0@0.052] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.052] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.079] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.079] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.079] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.081] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.126] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_radar__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.127] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_khien__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.128] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_dinh__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.128] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_bong_dk__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.128] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.128] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.129] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_7.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.129] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_8.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.129] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_9.png'): can't open/read file: check file path/integrity
+15:04:43 [ 18.8] DÍNH #1: bị nhốt ở (3, 3)
+[ WARN:0@0.043] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.043] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.061] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.061] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.061] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.062] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.096] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_radar__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.097] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_khien__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.097] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_dinh__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.097] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_bong_dk__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.097] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.097] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.098] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_7.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.098] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_8.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.098] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_9.png'): can't open/read file: check file path/integrity
+15:20:48 [ 10.0] DÍNH #1: bị nhốt ở (5, 8)
+[ WARN:0@0.042] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.042] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.059] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.059] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.059] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.060] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.096] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_radar__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.096] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_khien__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.097] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_dinh__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.097] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_bong_dk__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.097] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.097] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.098] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_7.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.098] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_8.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.098] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_9.png'): can't open/read file: check file path/integrity
+15:24:32 [  1.5] DÍNH #1: bị nhốt ở (5, 10)
+15:24:44 [ 13.3] DÍNH #2: bị nhốt ở (4, 1)
+15:31:20 [ 21.0] DÍNH #1: bị nhốt ở (9, 6)
+[ WARN:0@0.041] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.041] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.056] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.056] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.056] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.057] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.093] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_radar__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.093] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_khien__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.093] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_dinh__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.094] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_bong_dk__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.094] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.094] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.094] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_7.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.094] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_8.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.094] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_9.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.062] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.062] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.085] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.085] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.085] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.086] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.130] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_radar__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.131] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_khien__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.131] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_dinh__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.131] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_bong_dk__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.131] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.131] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.132] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_7.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.133] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_8.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.133] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_9.png'): can't open/read file: check file path/integrity
+15:58:06 [  2.0] DÍNH #1: bị nhốt ở (4, 8)
+[ WARN:0@0.042] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.042] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.060] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.060] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.060] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.061] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.096] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_radar__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.097] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_khien__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.097] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_dinh__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.097] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_bong_dk__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.097] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.097] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.098] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_7.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.098] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_8.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.098] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_9.png'): can't open/read file: check file path/integrity
+16:10:04 [ 12.5] DÍNH #1: bị nhốt ở (7, 3)
+[ WARN:0@0.042] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.042] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.056] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.056] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.056] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.056] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.092] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_radar__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.093] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_khien__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.093] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_dinh__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.093] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_bong_dk__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.093] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.093] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.094] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_7.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.094] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_8.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.094] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_9.png'): can't open/read file: check file path/integrity
+16:22:58 [ 12.3] DÍNH #1: bị nhốt ở (9, 4)
+[ WARN:0@0.045] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.045] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.061] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.061] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.061] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.061] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.097] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_radar__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.097] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_khien__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.097] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_dinh__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.098] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_bong_dk__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.098] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.098] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.098] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_7.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.098] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_8.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.098] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_9.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.052] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.052] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.078] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.078] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.078] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.080] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.125] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_radar__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.126] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_khien__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.126] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_dinh__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.127] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_bong_dk__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.127] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.127] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.128] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_7.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.128] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_8.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.128] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_9.png'): can't open/read file: check file path/integrity
+16:56:17 [ 31.6] DÍNH #1: bị nhốt ở (10, 2)
+17:03:24 [ 20.2] DÍNH #1: bị nhốt ở (4, 2)
+[ WARN:0@0.042] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.042] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.058] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.058] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.058] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.059] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.096] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_radar__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.096] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_khien__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.097] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_dinh__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.097] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_bong_dk__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.097] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.097] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.098] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_7.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.098] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_8.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.098] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_9.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.045] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.045] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.063] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.063] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.063] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.065] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.100] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_radar__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.100] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_khien__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.101] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_dinh__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.101] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_bong_dk__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.101] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.101] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.102] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_7.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.102] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_8.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.102] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_9.png'): can't open/read file: check file path/integrity
+17:21:48 [  6.7] DÍNH #1: bị nhốt ở (6, 6)
+17:25:51 [ 10.8] DÍNH #1: bị nhốt ở (3, 9)
+[ WARN:0@0.045] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.045] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.062] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.062] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.062] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.064] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.100] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_radar__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.101] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_khien__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.101] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_dinh__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.101] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_bong_dk__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.101] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.101] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.102] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_7.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.102] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_8.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.102] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_9.png'): can't open/read file: check file path/integrity
+17:42:47 [  3.6] DÍNH #1: bị nhốt ở (2, 5)
+[ WARN:0@0.042] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.042] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.060] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.060] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.060] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.061] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.096] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_radar__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.097] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_khien__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.097] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_dinh__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.097] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_bong_dk__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.097] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.097] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.098] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_7.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.098] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_8.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.098] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_9.png'): can't open/read file: check file path/integrity
+17:58:32 [ 11.3] DÍNH #1: bị nhốt ở (1, 8)
+[ WARN:0@0.045] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.045] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.061] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.061] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.061] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.062] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.098] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_radar__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.098] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_khien__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.099] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_dinh__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.099] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_bong_dk__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.099] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.099] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.100] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_7.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.100] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_8.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.100] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_9.png'): can't open/read file: check file path/integrity
+18:12:18 [ 13.8] DÍNH #1: bị nhốt ở (10, 3)
+[ WARN:0@0.044] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.044] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.061] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.061] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.061] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.062] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.097] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_radar__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.098] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_khien__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.098] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_dinh__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.098] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_bong_dk__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.098] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.098] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.099] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_7.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.099] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_8.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.099] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_9.png'): can't open/read file: check file path/integrity
+18:14:55 [ 27.7] DÍNH #1: bị nhốt ở (1, 3)
+18:24:15 [ 24.8] DÍNH #1: bị nhốt ở (2, 4)
+[ WARN:0@0.045] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.045] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.060] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.060] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.060] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.061] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.098] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_radar__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.098] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_khien__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.099] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_dinh__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.099] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_bong_dk__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.099] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.099] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.100] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_7.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.100] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_8.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.100] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_9.png'): can't open/read file: check file path/integrity
+18:28:00 [  4.0] DÍNH #1: bị nhốt ở (3, 10)
+18:32:25 [ 18.8] DÍNH #1: bị nhốt ở (1, 11)
+[ WARN:0@0.042] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.042] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.058] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.058] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.058] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.059] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.094] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_radar__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.095] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_khien__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.095] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_dinh__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.095] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_bong_dk__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.095] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.095] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.096] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_7.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.096] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_8.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.097] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_9.png'): can't open/read file: check file path/integrity
+18:44:00 [ 22.7] DÍNH #1: bị nhốt ở (1, 5)
+18:44:43 [  9.9] DÍNH #1: bị nhốt ở (10, 1)
+[ WARN:0@0.040] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.040] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.056] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.056] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.056] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.057] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.092] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_radar__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.092] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_khien__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.093] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_dinh__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.093] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_bong_dk__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.093] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.093] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.093] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_7.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.093] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_8.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.093] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_9.png'): can't open/read file: check file path/integrity
+18:52:53 về sảnh đường chậm
+18:52:54 [phòng] [xEmma] về sảnh: màn dang_nhap
+18:52:54 [phòng] [xEmma] ở màn ĐĂNG NHẬP -> tự đăng nhập (lần 1/3, ảnh /tmp/sacnuoc_cap_man_dang_nhap_3012_185254.png)
+18:52:54 [phòng] [xEmma]   dang_nhap.py: 18:52:54 không thấy nick này trong tai_khoan.json
+18:52:54 [phòng] [xEmma] đăng nhập tự động hỏng (mã 1)
+18:52:56 về sảnh đường chậm
+18:52:56 [phòng] [xEmma] về sảnh: màn dang_nhap
+18:52:56 [phòng] [xEmma] ở màn ĐĂNG NHẬP -> tự đăng nhập (lần 2/3, ảnh /tmp/sacnuoc_cap_man_dang_nhap_3012_185256.png)
+18:52:57 [phòng] [xEmma]   dang_nhap.py: 18:52:57 không thấy nick này trong tai_khoan.json
+18:52:57 [phòng] [xEmma] đăng nhập tự động hỏng (mã 1)
+18:52:59 về sảnh đường chậm
+18:52:59 [phòng] [xEmma] về sảnh: màn dang_nhap
+18:52:59 [phòng] [xEmma] ở màn ĐĂNG NHẬP -> tự đăng nhập (lần 3/3, ảnh /tmp/sacnuoc_cap_man_dang_nhap_3012_185259.png)
+18:52:59 [phòng] [xEmma]   dang_nhap.py: 18:52:59 không thấy nick này trong tai_khoan.json
+18:52:59 [phòng] [xEmma] đăng nhập tự động hỏng (mã 1)
+[ WARN:0@0.041] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.041] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.053] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.053] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.053] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.054] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.087] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_radar__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.087] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_khien__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.087] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_dinh__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.088] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_bong_dk__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.088] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.088] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.088] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_7.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.088] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_8.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.088] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_9.png'): can't open/read file: check file path/integrity
+18:58:06 về sảnh đường chậm
+18:58:06 [phòng] [xEmma] về sảnh: màn dang_nhap
+18:58:06 [phòng] [xEmma] ở màn ĐĂNG NHẬP -> tự đăng nhập (lần 1/3, ảnh /tmp/sacnuoc_cap_man_dang_nhap_3012_185806.png)
+18:58:06 [phòng] [xEmma]   dang_nhap.py: 18:58:06 không thấy nick này trong tai_khoan.json
+18:58:06 [phòng] [xEmma] đăng nhập tự động hỏng (mã 1)
+18:58:08 về sảnh đường chậm
+18:58:09 [phòng] [xEmma] về sảnh: màn dang_nhap
+18:58:09 [phòng] [xEmma] ở màn ĐĂNG NHẬP -> tự đăng nhập (lần 2/3, ảnh /tmp/sacnuoc_cap_man_dang_nhap_3012_185809.png)
+18:58:09 [phòng] [xEmma]   dang_nhap.py: 18:58:09 không thấy nick này trong tai_khoan.json
+18:58:09 [phòng] [xEmma] đăng nhập tự động hỏng (mã 1)
+18:58:11 về sảnh đường chậm
+18:58:11 [phòng] [xEmma] về sảnh: màn dang_nhap
+18:58:11 [phòng] [xEmma] ở màn ĐĂNG NHẬP -> tự đăng nhập (lần 3/3, ảnh /tmp/sacnuoc_cap_man_dang_nhap_3012_185811.png)
+18:58:12 [phòng] [xEmma]   dang_nhap.py: 18:58:12 không thấy nick này trong tai_khoan.json
+18:58:12 [phòng] [xEmma] đăng nhập tự động hỏng (mã 1)
+[ WARN:0@0.041] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.041] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.058] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.058] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.058] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.060] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.095] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_radar__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.096] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_khien__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.096] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_dinh__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.096] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_bong_dk__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.096] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.096] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.097] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_7.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.097] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_8.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.097] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_9.png'): can't open/read file: check file path/integrity
+19:02:32 về sảnh đường chậm
+19:02:32 [phòng] [xEmma] về sảnh: màn dang_nhap
+19:02:32 [phòng] [xEmma] ở màn ĐĂNG NHẬP -> tự đăng nhập (lần 1/3, ảnh /tmp/sacnuoc_cap_man_dang_nhap_3012_190232.png)
+19:02:32 [phòng] [xEmma]   dang_nhap.py: 19:02:32 không thấy nick này trong tai_khoan.json
+19:02:32 [phòng] [xEmma] đăng nhập tự động hỏng (mã 1)
+19:02:35 về sảnh đường chậm
+19:02:35 [phòng] [xEmma] về sảnh: màn dang_nhap
+19:02:35 [phòng] [xEmma] ở màn ĐĂNG NHẬP -> tự đăng nhập (lần 2/3, ảnh /tmp/sacnuoc_cap_man_dang_nhap_3012_190235.png)
+19:02:35 [phòng] [xEmma]   dang_nhap.py: 19:02:35 không thấy nick này trong tai_khoan.json
+19:02:35 [phòng] [xEmma] đăng nhập tự động hỏng (mã 1)
+19:02:37 về sảnh đường chậm
+19:02:37 [phòng] [xEmma] về sảnh: màn dang_nhap
+19:02:37 [phòng] [xEmma] ở màn ĐĂNG NHẬP -> tự đăng nhập (lần 3/3, ảnh /tmp/sacnuoc_cap_man_dang_nhap_3012_190237.png)
+19:02:38 [phòng] [xEmma]   dang_nhap.py: 19:02:38 không thấy nick này trong tai_khoan.json
+19:02:38 [phòng] [xEmma] đăng nhập tự động hỏng (mã 1)
+[ WARN:0@0.039] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.039] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.053] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.053] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.053] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.053] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.087] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_radar__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.087] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_khien__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.087] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_dinh__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.087] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_bong_dk__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.087] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.087] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.088] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_7.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.088] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_8.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.088] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_9.png'): can't open/read file: check file path/integrity
+19:08:08 về sảnh đường chậm
+19:08:08 [phòng] [xEmma] về sảnh: màn dang_nhap
+19:08:08 [phòng] [xEmma] ở màn ĐĂNG NHẬP -> tự đăng nhập (lần 1/3, ảnh /tmp/sacnuoc_cap_man_dang_nhap_3012_190808.png)
+19:08:08 [phòng] [xEmma]   dang_nhap.py: 19:08:08 không thấy nick này trong tai_khoan.json
+19:08:08 [phòng] [xEmma] đăng nhập tự động hỏng (mã 1)
+19:08:11 về sảnh đường chậm
+19:08:11 [phòng] [xEmma] về sảnh: màn dang_nhap
+19:08:11 [phòng] [xEmma] ở màn ĐĂNG NHẬP -> tự đăng nhập (lần 2/3, ảnh /tmp/sacnuoc_cap_man_dang_nhap_3012_190811.png)
+19:08:11 [phòng] [xEmma]   dang_nhap.py: 19:08:11 không thấy nick này trong tai_khoan.json
+19:08:11 [phòng] [xEmma] đăng nhập tự động hỏng (mã 1)
+19:08:13 về sảnh đường chậm
+19:08:13 [phòng] [xEmma] về sảnh: màn dang_nhap
+19:08:13 [phòng] [xEmma] ở màn ĐĂNG NHẬP -> tự đăng nhập (lần 3/3, ảnh /tmp/sacnuoc_cap_man_dang_nhap_3012_190813.png)
+19:08:14 [phòng] [xEmma]   dang_nhap.py: 19:08:14 không thấy nick này trong tai_khoan.json
+19:08:14 [phòng] [xEmma] đăng nhập tự động hỏng (mã 1)
+[ WARN:0@0.038] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.038] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.050] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.050] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.050] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.051] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.084] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_radar__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.084] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_khien__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.084] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_dinh__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.085] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_bong_dk__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.085] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.085] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.085] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_7.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.085] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_8.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.085] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_9.png'): can't open/read file: check file path/integrity
+19:13:16 về sảnh đường chậm
+19:13:16 [phòng] [xEmma] về sảnh: màn dang_nhap
+19:13:16 [phòng] [xEmma] ở màn ĐĂNG NHẬP -> tự đăng nhập (lần 1/3, ảnh /tmp/sacnuoc_cap_man_dang_nhap_3012_191316.png)
+19:13:16 [phòng] [xEmma]   dang_nhap.py: 19:13:16 không thấy nick này trong tai_khoan.json
+19:13:16 [phòng] [xEmma] đăng nhập tự động hỏng (mã 1)
+19:13:18 về sảnh đường chậm
+19:13:18 [phòng] [xEmma] về sảnh: màn dang_nhap
+19:13:18 [phòng] [xEmma] ở màn ĐĂNG NHẬP -> tự đăng nhập (lần 2/3, ảnh /tmp/sacnuoc_cap_man_dang_nhap_3012_191318.png)
+19:13:19 [phòng] [xEmma]   dang_nhap.py: 19:13:19 không thấy nick này trong tai_khoan.json
+19:13:19 [phòng] [xEmma] đăng nhập tự động hỏng (mã 1)
+19:13:21 về sảnh đường chậm
+19:13:21 [phòng] [xEmma] về sảnh: màn dang_nhap
+19:13:21 [phòng] [xEmma] ở màn ĐĂNG NHẬP -> tự đăng nhập (lần 3/3, ảnh /tmp/sacnuoc_cap_man_dang_nhap_3012_191321.png)
+19:13:22 [phòng] [xEmma]   dang_nhap.py: 19:13:22 không thấy nick này trong tai_khoan.json
+19:13:22 [phòng] [xEmma] đăng nhập tự động hỏng (mã 1)
+[ WARN:0@0.042] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.042] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.058] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.058] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.058] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.059] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.093] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_radar__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.094] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_khien__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.094] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_dinh__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.094] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_bong_dk__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.094] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.094] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.095] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_7.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.095] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_8.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.095] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_9.png'): can't open/read file: check file path/integrity
+19:15:09 về sảnh đường chậm
+19:15:09 [phòng] [xEmma] về sảnh: màn dang_nhap
+19:15:09 [phòng] [xEmma] ở màn ĐĂNG NHẬP -> tự đăng nhập (lần 1/3, ảnh /tmp/sacnuoc_cap_man_dang_nhap_3012_191509.png)
+19:15:10 [phòng] [xEmma]   dang_nhap.py: 19:15:10 không thấy nick này trong tai_khoan.json
+19:15:10 [phòng] [xEmma] đăng nhập tự động hỏng (mã 1)
+19:15:12 về sảnh đường chậm
+19:15:12 [phòng] [xEmma] về sảnh: màn dang_nhap
+19:15:12 [phòng] [xEmma] ở màn ĐĂNG NHẬP -> tự đăng nhập (lần 2/3, ảnh /tmp/sacnuoc_cap_man_dang_nhap_3012_191512.png)
+19:15:12 [phòng] [xEmma]   dang_nhap.py: 19:15:12 không thấy nick này trong tai_khoan.json
+19:15:12 [phòng] [xEmma] đăng nhập tự động hỏng (mã 1)
+19:15:15 về sảnh đường chậm
+19:15:15 [phòng] [xEmma] về sảnh: màn dang_nhap
+19:15:15 [phòng] [xEmma] ở màn ĐĂNG NHẬP -> tự đăng nhập (lần 3/3, ảnh /tmp/sacnuoc_cap_man_dang_nhap_3012_191515.png)
+19:15:15 [phòng] [xEmma]   dang_nhap.py: 19:15:15 không thấy nick này trong tai_khoan.json
+19:15:15 [phòng] [xEmma] đăng nhập tự động hỏng (mã 1)
+[ WARN:0@0.041] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.041] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.053] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.053] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.053] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.054] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.087] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_radar__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.088] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_khien__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.088] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_dinh__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.088] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_bong_dk__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.088] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.088] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.088] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_7.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.088] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_8.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.088] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_9.png'): can't open/read file: check file path/integrity
+19:20:39 về sảnh đường chậm
+19:20:39 [phòng] [xEmma] về sảnh: màn dang_nhap
+19:20:39 [phòng] [xEmma] ở màn ĐĂNG NHẬP -> tự đăng nhập (lần 1/3, ảnh /tmp/sacnuoc_cap_man_dang_nhap_3012_192039.png)
+19:20:40 [phòng] [xEmma]   dang_nhap.py: 19:20:40 không thấy nick này trong tai_khoan.json
+19:20:40 [phòng] [xEmma] đăng nhập tự động hỏng (mã 1)
+19:20:42 về sảnh đường chậm
+19:20:42 [phòng] [xEmma] về sảnh: màn dang_nhap
+19:20:42 [phòng] [xEmma] ở màn ĐĂNG NHẬP -> tự đăng nhập (lần 2/3, ảnh /tmp/sacnuoc_cap_man_dang_nhap_3012_192042.png)
+19:20:42 [phòng] [xEmma]   dang_nhap.py: 19:20:42 không thấy nick này trong tai_khoan.json
+19:20:42 [phòng] [xEmma] đăng nhập tự động hỏng (mã 1)
+19:20:45 về sảnh đường chậm
+19:20:45 [phòng] [xEmma] về sảnh: màn dang_nhap
+19:20:45 [phòng] [xEmma] ở màn ĐĂNG NHẬP -> tự đăng nhập (lần 3/3, ảnh /tmp/sacnuoc_cap_man_dang_nhap_3012_192045.png)
+19:20:45 [phòng] [xEmma]   dang_nhap.py: 19:20:45 không thấy nick này trong tai_khoan.json
+19:20:45 [phòng] [xEmma] đăng nhập tự động hỏng (mã 1)
+[ WARN:0@0.039] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.039] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.052] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.052] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.052] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.053] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.086] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_radar__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.087] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_khien__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.087] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_dinh__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.087] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_bong_dk__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.087] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.087] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.087] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_7.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.087] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_8.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.087] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_9.png'): can't open/read file: check file path/integrity
+19:25:47 về sảnh đường chậm
+19:25:47 [phòng] [xEmma] về sảnh: màn dang_nhap
+19:25:47 [phòng] [xEmma] ở màn ĐĂNG NHẬP -> tự đăng nhập (lần 1/3, ảnh /tmp/sacnuoc_cap_man_dang_nhap_3012_192547.png)
+19:25:48 [phòng] [xEmma]   dang_nhap.py: 19:25:48 không thấy nick này trong tai_khoan.json
+19:25:48 [phòng] [xEmma] đăng nhập tự động hỏng (mã 1)
+19:25:50 về sảnh đường chậm
+19:25:50 [phòng] [xEmma] về sảnh: màn dang_nhap
+19:25:50 [phòng] [xEmma] ở màn ĐĂNG NHẬP -> tự đăng nhập (lần 2/3, ảnh /tmp/sacnuoc_cap_man_dang_nhap_3012_192550.png)
+19:25:50 [phòng] [xEmma]   dang_nhap.py: 19:25:50 không thấy nick này trong tai_khoan.json
+19:25:50 [phòng] [xEmma] đăng nhập tự động hỏng (mã 1)
+19:25:53 về sảnh đường chậm
+19:25:53 [phòng] [xEmma] về sảnh: màn dang_nhap
+19:25:53 [phòng] [xEmma] ở màn ĐĂNG NHẬP -> tự đăng nhập (lần 3/3, ảnh /tmp/sacnuoc_cap_man_dang_nhap_3012_192553.png)
+19:25:53 [phòng] [xEmma]   dang_nhap.py: 19:25:53 không thấy nick này trong tai_khoan.json
+19:25:53 [phòng] [xEmma] đăng nhập tự động hỏng (mã 1)
+[ WARN:0@0.043] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.043] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.060] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.060] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.060] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.061] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.099] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_radar__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.100] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_khien__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.100] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_dinh__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.100] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_bong_dk__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.100] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.100] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.101] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_7.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.101] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_8.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.101] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_9.png'): can't open/read file: check file path/integrity
+19:27:10 về sảnh đường chậm
+19:27:10 [phòng] [xEmma] về sảnh: màn dang_nhap
+19:27:10 [phòng] [xEmma] ở màn ĐĂNG NHẬP -> tự đăng nhập (lần 1/3, ảnh /tmp/sacnuoc_cap_man_dang_nhap_3012_192710.png)
+19:27:10 [phòng] [xEmma]   dang_nhap.py: 19:27:10 không thấy nick này trong tai_khoan.json
+19:27:10 [phòng] [xEmma] đăng nhập tự động hỏng (mã 1)
+19:27:12 về sảnh đường chậm
+19:27:13 [phòng] [xEmma] về sảnh: màn dang_nhap
+19:27:13 [phòng] [xEmma] ở màn ĐĂNG NHẬP -> tự đăng nhập (lần 2/3, ảnh /tmp/sacnuoc_cap_man_dang_nhap_3012_192713.png)
+19:27:13 [phòng] [xEmma]   dang_nhap.py: 19:27:13 không thấy nick này trong tai_khoan.json
+19:27:13 [phòng] [xEmma] đăng nhập tự động hỏng (mã 1)
+19:27:15 về sảnh đường chậm
+19:27:15 [phòng] [xEmma] về sảnh: màn dang_nhap
+19:27:15 [phòng] [xEmma] ở màn ĐĂNG NHẬP -> tự đăng nhập (lần 3/3, ảnh /tmp/sacnuoc_cap_man_dang_nhap_3012_192715.png)
+19:27:16 [phòng] [xEmma]   dang_nhap.py: 19:27:16 không thấy nick này trong tai_khoan.json
+19:27:16 [phòng] [xEmma] đăng nhập tự động hỏng (mã 1)
+[ WARN:0@0.040] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.040] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.053] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.053] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.053] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.053] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.087] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_radar__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.087] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_khien__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.087] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_dinh__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.087] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_bong_dk__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.087] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.087] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.088] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_7.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.088] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_8.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.088] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_9.png'): can't open/read file: check file path/integrity
+19:32:29 về sảnh đường chậm
+19:32:29 [phòng] [xEmma] về sảnh: màn dang_nhap
+19:32:29 [phòng] [xEmma] ở màn ĐĂNG NHẬP -> tự đăng nhập (lần 1/3, ảnh /tmp/sacnuoc_cap_man_dang_nhap_3012_193229.png)
+19:32:29 [phòng] [xEmma]   dang_nhap.py: 19:32:29 không thấy nick này trong tai_khoan.json
+19:32:29 [phòng] [xEmma] đăng nhập tự động hỏng (mã 1)
+19:32:32 về sảnh đường chậm
+19:32:32 [phòng] [xEmma] về sảnh: màn dang_nhap
+19:32:32 [phòng] [xEmma] ở màn ĐĂNG NHẬP -> tự đăng nhập (lần 2/3, ảnh /tmp/sacnuoc_cap_man_dang_nhap_3012_193232.png)
+19:32:32 [phòng] [xEmma]   dang_nhap.py: 19:32:32 không thấy nick này trong tai_khoan.json
+19:32:32 [phòng] [xEmma] đăng nhập tự động hỏng (mã 1)
+19:32:34 về sảnh đường chậm
+19:32:34 [phòng] [xEmma] về sảnh: màn dang_nhap
+19:32:35 [phòng] [xEmma] ở màn ĐĂNG NHẬP -> tự đăng nhập (lần 3/3, ảnh /tmp/sacnuoc_cap_man_dang_nhap_3012_193235.png)
+19:32:35 [phòng] [xEmma]   dang_nhap.py: 19:32:35 không thấy nick này trong tai_khoan.json
+19:32:35 [phòng] [xEmma] đăng nhập tự động hỏng (mã 1)
+[ WARN:0@0.041] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.041] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.058] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.058] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.058] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.059] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.095] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_radar__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.096] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_khien__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.096] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_dinh__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.096] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_bong_dk__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.096] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.096] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.097] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_7.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.097] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_8.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.097] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_9.png'): can't open/read file: check file path/integrity
+19:37:10 về sảnh đường chậm
+19:37:11 [phòng] [xEmma] về sảnh: màn dang_nhap
+19:37:11 [phòng] [xEmma] ở màn ĐĂNG NHẬP -> tự đăng nhập (lần 1/3, ảnh /tmp/sacnuoc_cap_man_dang_nhap_3012_193711.png)
+19:37:11 [phòng] [xEmma]   dang_nhap.py: 19:37:11 không thấy nick này trong tai_khoan.json
+19:37:11 [phòng] [xEmma] đăng nhập tự động hỏng (mã 1)
+19:37:13 về sảnh đường chậm
+19:37:13 [phòng] [xEmma] về sảnh: màn dang_nhap
+19:37:13 [phòng] [xEmma] ở màn ĐĂNG NHẬP -> tự đăng nhập (lần 2/3, ảnh /tmp/sacnuoc_cap_man_dang_nhap_3012_193713.png)
+19:37:14 [phòng] [xEmma]   dang_nhap.py: 19:37:14 không thấy nick này trong tai_khoan.json
+19:37:14 [phòng] [xEmma] đăng nhập tự động hỏng (mã 1)
+19:37:16 về sảnh đường chậm
+19:37:16 [phòng] [xEmma] về sảnh: màn dang_nhap
+19:37:16 [phòng] [xEmma] ở màn ĐĂNG NHẬP -> tự đăng nhập (lần 3/3, ảnh /tmp/sacnuoc_cap_man_dang_nhap_3012_193716.png)
+19:37:16 [phòng] [xEmma]   dang_nhap.py: 19:37:16 không thấy nick này trong tai_khoan.json
+19:37:16 [phòng] [xEmma] đăng nhập tự động hỏng (mã 1)
+[ WARN:0@0.040] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.040] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.052] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.052] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.052] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.053] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.087] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_radar__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.087] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_khien__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.087] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_dinh__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.087] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_bong_dk__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.087] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.087] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.088] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_7.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.088] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_8.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.088] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_9.png'): can't open/read file: check file path/integrity
+19:42:29 về sảnh đường chậm
+19:42:29 [phòng] [xEmma] về sảnh: màn dang_nhap
+19:42:29 [phòng] [xEmma] ở màn ĐĂNG NHẬP -> tự đăng nhập (lần 1/3, ảnh /tmp/sacnuoc_cap_man_dang_nhap_3012_194229.png)
+19:42:30 [phòng] [xEmma]   dang_nhap.py: 19:42:30 không thấy nick này trong tai_khoan.json
+19:42:30 [phòng] [xEmma] đăng nhập tự động hỏng (mã 1)
+19:42:32 về sảnh đường chậm
+19:42:32 [phòng] [xEmma] về sảnh: màn dang_nhap
+19:42:32 [phòng] [xEmma] ở màn ĐĂNG NHẬP -> tự đăng nhập (lần 2/3, ảnh /tmp/sacnuoc_cap_man_dang_nhap_3012_194232.png)
+19:42:32 [phòng] [xEmma]   dang_nhap.py: 19:42:32 không thấy nick này trong tai_khoan.json
+19:42:32 [phòng] [xEmma] đăng nhập tự động hỏng (mã 1)
+19:42:35 về sảnh đường chậm
+19:42:35 [phòng] [xEmma] về sảnh: màn dang_nhap
+19:42:35 [phòng] [xEmma] ở màn ĐĂNG NHẬP -> tự đăng nhập (lần 3/3, ảnh /tmp/sacnuoc_cap_man_dang_nhap_3012_194235.png)
+19:42:35 [phòng] [xEmma]   dang_nhap.py: 19:42:35 không thấy nick này trong tai_khoan.json
+19:42:35 [phòng] [xEmma] đăng nhập tự động hỏng (mã 1)
+[ WARN:0@0.040] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.040] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.051] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.051] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.051] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.052] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.086] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_radar__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.086] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_khien__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.087] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_dinh__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.087] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_bong_dk__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.087] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.087] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.087] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_7.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.087] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_8.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.087] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_9.png'): can't open/read file: check file path/integrity
+19:47:36 về sảnh đường chậm
+19:47:36 [phòng] [xEmma] về sảnh: màn dang_nhap
+19:47:36 [phòng] [xEmma] ở màn ĐĂNG NHẬP -> tự đăng nhập (lần 1/3, ảnh /tmp/sacnuoc_cap_man_dang_nhap_3012_194736.png)
+19:47:37 [phòng] [xEmma]   dang_nhap.py: 19:47:37 không thấy nick này trong tai_khoan.json
+19:47:37 [phòng] [xEmma] đăng nhập tự động hỏng (mã 1)
+19:47:39 về sảnh đường chậm
+19:47:39 [phòng] [xEmma] về sảnh: màn dang_nhap
+19:47:39 [phòng] [xEmma] ở màn ĐĂNG NHẬP -> tự đăng nhập (lần 2/3, ảnh /tmp/sacnuoc_cap_man_dang_nhap_3012_194739.png)
+19:47:39 [phòng] [xEmma]   dang_nhap.py: 19:47:39 không thấy nick này trong tai_khoan.json
+19:47:39 [phòng] [xEmma] đăng nhập tự động hỏng (mã 1)
+19:47:42 về sảnh đường chậm
+19:47:42 [phòng] [xEmma] về sảnh: màn dang_nhap
+19:47:42 [phòng] [xEmma] ở màn ĐĂNG NHẬP -> tự đăng nhập (lần 3/3, ảnh /tmp/sacnuoc_cap_man_dang_nhap_3012_194742.png)
+19:47:42 [phòng] [xEmma]   dang_nhap.py: 19:47:42 không thấy nick này trong tai_khoan.json
+19:47:42 [phòng] [xEmma] đăng nhập tự động hỏng (mã 1)
+[ WARN:0@0.044] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.044] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.061] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.061] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.061] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.062] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.097] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_radar__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.097] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_khien__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.098] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_dinh__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.098] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_bong_dk__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.098] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.098] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.099] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_7.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.099] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_8.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.099] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_9.png'): can't open/read file: check file path/integrity
+19:53:40 về sảnh đường chậm
+19:53:40 [phòng] [xEmma] về sảnh: màn dang_nhap
+19:53:40 [phòng] [xEmma] ở màn ĐĂNG NHẬP -> tự đăng nhập (lần 1/3, ảnh /tmp/sacnuoc_cap_man_dang_nhap_3012_195340.png)
+19:53:41 [phòng] [xEmma]   dang_nhap.py: 19:53:41 không thấy nick này trong tai_khoan.json
+19:53:41 [phòng] [xEmma] đăng nhập tự động hỏng (mã 1)
+19:53:43 về sảnh đường chậm
+19:53:43 [phòng] [xEmma] về sảnh: màn dang_nhap
+19:53:43 [phòng] [xEmma] ở màn ĐĂNG NHẬP -> tự đăng nhập (lần 2/3, ảnh /tmp/sacnuoc_cap_man_dang_nhap_3012_195343.png)
+19:53:43 [phòng] [xEmma]   dang_nhap.py: 19:53:43 không thấy nick này trong tai_khoan.json
+19:53:43 [phòng] [xEmma] đăng nhập tự động hỏng (mã 1)
+19:53:46 về sảnh đường chậm
+19:53:46 [phòng] [xEmma] về sảnh: màn dang_nhap
+19:53:46 [phòng] [xEmma] ở màn ĐĂNG NHẬP -> tự đăng nhập (lần 3/3, ảnh /tmp/sacnuoc_cap_man_dang_nhap_3012_195346.png)
+19:53:46 [phòng] [xEmma]   dang_nhap.py: 19:53:46 không thấy nick này trong tai_khoan.json
+19:53:46 [phòng] [xEmma] đăng nhập tự động hỏng (mã 1)
+[ WARN:0@0.041] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.041] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.053] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.053] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.053] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.053] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.087] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_radar__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.087] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_khien__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.088] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_dinh__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.088] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_bong_dk__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.088] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.088] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.088] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_7.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.088] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_8.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.088] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_9.png'): can't open/read file: check file path/integrity
+19:58:48 về sảnh đường chậm
+19:58:48 [phòng] [xEmma] về sảnh: màn dang_nhap
+19:58:48 [phòng] [xEmma] ở màn ĐĂNG NHẬP -> tự đăng nhập (lần 1/3, ảnh /tmp/sacnuoc_cap_man_dang_nhap_3012_195848.png)
+19:58:48 [phòng] [xEmma]   dang_nhap.py: 19:58:48 không thấy nick này trong tai_khoan.json
+19:58:48 [phòng] [xEmma] đăng nhập tự động hỏng (mã 1)
+19:58:50 về sảnh đường chậm
+19:58:51 [phòng] [xEmma] về sảnh: màn dang_nhap
+19:58:51 [phòng] [xEmma] ở màn ĐĂNG NHẬP -> tự đăng nhập (lần 2/3, ảnh /tmp/sacnuoc_cap_man_dang_nhap_3012_195851.png)
+19:58:51 [phòng] [xEmma]   dang_nhap.py: 19:58:51 không thấy nick này trong tai_khoan.json
+19:58:51 [phòng] [xEmma] đăng nhập tự động hỏng (mã 1)
+19:58:53 về sảnh đường chậm
+19:58:53 [phòng] [xEmma] về sảnh: màn dang_nhap
+19:58:53 [phòng] [xEmma] ở màn ĐĂNG NHẬP -> tự đăng nhập (lần 3/3, ảnh /tmp/sacnuoc_cap_man_dang_nhap_3012_195853.png)
+19:58:54 [phòng] [xEmma]   dang_nhap.py: 19:58:54 không thấy nick này trong tai_khoan.json
+19:58:54 [phòng] [xEmma] đăng nhập tự động hỏng (mã 1)
+[ WARN:0@0.040] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.041] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.053] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.053] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.053] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.054] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.087] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_radar__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.087] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_khien__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.088] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_dinh__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.088] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_bong_dk__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.088] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.088] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.088] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_7.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.088] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_8.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.088] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_9.png'): can't open/read file: check file path/integrity
+20:04:06 về sảnh đường chậm
+20:04:06 [phòng] [xEmma] về sảnh: màn dang_nhap
+20:04:06 [phòng] [xEmma] ở màn ĐĂNG NHẬP -> tự đăng nhập (lần 1/3, ảnh /tmp/sacnuoc_cap_man_dang_nhap_3012_200406.png)
+20:04:06 [phòng] [xEmma]   dang_nhap.py: 20:04:06 không thấy nick này trong tai_khoan.json
+20:04:06 [phòng] [xEmma] đăng nhập tự động hỏng (mã 1)
+20:04:09 về sảnh đường chậm
+20:04:09 [phòng] [xEmma] về sảnh: màn dang_nhap
+20:04:09 [phòng] [xEmma] ở màn ĐĂNG NHẬP -> tự đăng nhập (lần 2/3, ảnh /tmp/sacnuoc_cap_man_dang_nhap_3012_200409.png)
+20:04:09 [phòng] [xEmma]   dang_nhap.py: 20:04:09 không thấy nick này trong tai_khoan.json
+20:04:09 [phòng] [xEmma] đăng nhập tự động hỏng (mã 1)
+20:04:11 về sảnh đường chậm
+20:04:11 [phòng] [xEmma] về sảnh: màn dang_nhap
+20:04:11 [phòng] [xEmma] ở màn ĐĂNG NHẬP -> tự đăng nhập (lần 3/3, ảnh /tmp/sacnuoc_cap_man_dang_nhap_3012_200411.png)
+20:04:12 [phòng] [xEmma]   dang_nhap.py: 20:04:12 không thấy nick này trong tai_khoan.json
+20:04:12 [phòng] [xEmma] đăng nhập tự động hỏng (mã 1)
+[ WARN:0@0.041] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.041] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.058] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.058] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.058] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.059] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.095] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_radar__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.095] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_khien__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.095] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_dinh__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.095] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_bong_dk__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.095] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.095] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/vp_kinh_soi__xam.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.096] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_7.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.096] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_8.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.096] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/so_9.png'): can't open/read file: check file path/integrity
+20:10:07 về sảnh đường chậm
+20:10:07 [phòng] [xEmma] về sảnh: màn dang_nhap
+20:10:07 [phòng] [xEmma] ở màn ĐĂNG NHẬP -> tự đăng nhập (lần 1/3, ảnh /tmp/sacnuoc_cap_man_dang_nhap_3012_201007.png)
+20:10:07 [phòng] [xEmma]   dang_nhap.py: 20:10:07 không thấy nick này trong tai_khoan.json
+20:10:07 [phòng] [xEmma] đăng nhập tự động hỏng (mã 1)
+20:10:10 về sảnh đường chậm
+20:10:10 [phòng] [xEmma] về sảnh: màn dang_nhap
+20:10:10 [phòng] [xEmma] ở màn ĐĂNG NHẬP -> tự đăng nhập (lần 2/3, ảnh /tmp/sacnuoc_cap_man_dang_nhap_3012_201010.png)
+20:10:10 [phòng] [xEmma]   dang_nhap.py: 20:10:10 không thấy nick này trong tai_khoan.json
+20:10:10 [phòng] [xEmma] đăng nhập tự động hỏng (mã 1)
+20:10:12 về sảnh đường chậm
+20:10:12 [phòng] [xEmma] về sảnh: màn dang_nhap
+20:10:12 [phòng] [xEmma] ở màn ĐĂNG NHẬP -> tự đăng nhập (lần 3/3, ảnh /tmp/sacnuoc_cap_man_dang_nhap_3012_201012.png)
+20:10:13 [phòng] [xEmma]   dang_nhap.py: 20:10:13 không thấy nick này trong tai_khoan.json
+20:10:13 [phòng] [xEmma] đăng nhập tự động hỏng (mã 1)

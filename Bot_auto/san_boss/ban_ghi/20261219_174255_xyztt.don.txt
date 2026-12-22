@@ -1,0 +1,25 @@
+
+=== ban_ghi/20261219_174255_xyztt.jsonl.gz: 25 sự kiện
+  [  1.01] boss_pet           pet={'p5785824': '', 'p4514879': ''}
+  [  3.23] boss_no            id=3 o=[4, 11] tu_space=None tu_kich=None
+  [  3.23] boss_dinh          lan=1 tu_no=0.0 don=0 o=[11, 6] mau=None
+  [  3.56] boss_no            id=4 o=[5, 12] tu_space=None tu_kich=None
+  [  6.66] boss_no            id=10 o=[2, 11] tu_space=None tu_kich=None
+  [  7.26] boss_no            id=13 o=[5, 11] tu_space=None tu_kich=None
+  [  7.97] boss_dinh          lan=2 tu_no=0.723 don=0 o=[13, 12] mau=None
+  [ 10.18] boss_no            id=17 o=[3, 7] tu_space=None tu_kich=None
+  [ 10.85] boss_no            id=18 o=[3, 4] tu_space=None tu_kich=None
+  [ 12.76] boss_dinh          lan=3 tu_no=1.91 don=0 o=[1, 10] mau=None
+  [ 13.23] boss_no            id=26 o=[7, 0] tu_space=None tu_kich=None
+  [ 13.98] boss_no            id=30 o=[5, 2] tu_space=None tu_kich=None
+  [ 16.29] boss_no            id=31 o=[0, 5] tu_space=None tu_kich=None
+  [ 16.46] boss_dinh          lan=4 tu_no=0.166 don=0 o=[0, 8] mau=None
+  [ 17.54] boss_no            id=34 o=[2, 4] tu_space=None tu_kich=None
+  [ 19.33] boss_no            id=40 o=[2, 7] tu_space=None tu_kich=None
+  [ 20.52] boss_no            id=43 o=[0, 3] tu_space=None tu_kich=None
+  [ 42.83] boss_dinh          lan=5 tu_no=22.308 don=0 o=[11, 7] mau=None
+  [ 43.94] boss_chet          gio=43.95 bien_mat=False so_nhot=5
+  [ 43.94] boss_tui_guc       moi=[[13, 7], [3, 9], [9, 11]] cu=[[12, 8]]
+  [ 43.98] boss_nhat          ma=31 o=[6, 9] vang=None mot_minh=True
+không có số đo nào
+boss dính 5 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []

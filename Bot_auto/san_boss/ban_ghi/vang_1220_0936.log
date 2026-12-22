@@ -1,0 +1,1 @@
+SyntaxError: Non-UTF-8 code starting with '\xe1' in file /Users/mai.ngx/BomberTool/Bot_auto/san_boss/tim_boss.py on line 238, but no encoding declared; see http://python.org/dev/peps/pep-0263/ for details

@@ -1,0 +1,40 @@
+
+=== ban_ghi/20261219_203211_MxD.jsonl.gz: 34 sự kiện
+  [  0.00] boss_ket           o=[8, 9] px=[340.0, 380.0] giu=3 doi=1 giay=0.19
+  [  0.00] boss_ket           o=[8, 9] px=[340.0, 380.0] giu=3 doi=1 giay=1.21
+  [  0.00] boss_ket           o=[8, 9] px=[340.0, 380.0] giu=3 doi=1 giay=2.22
+  [  0.14] boss_bam           mon=ginseng buoc=None
+  [  0.45] boss_sam           tre=0.31 chi_so=[7, 7, 10] gio=0.46
+  [  1.02] boss_pet           pet={'p5785824': '', 'p4514879': ''}
+  [  2.02] boss_bam           mon=glue buoc=None
+  [  2.02] boss_keo           o=[10, 10] p=0.57 toc_boss=331
+  [  3.20] boss_no            id=1 o=[8, 8] tu_space=None tu_kich=None
+  [  4.42] boss_no            id=4 o=[10, 7] tu_space=None tu_kich=None
+  [  4.51] boss_dinh          lan=1 tu_no=0.099 don=0 o=[10, 10] mau=None
+  [  4.55] boss_cham          px=[-33, 8] sau=0.03 guc=False
+  [  4.58] boss_ket           o=[11, 10] px=[457.4, 420.0] giu=0 doi=1 giay=2.42
+  [  4.94] boss_no            id=6 o=[9, 11] tu_space=None tu_kich=None
+  [  4.95] boss_chieu         id=7 so=1 o=[10, 10]
+  [  6.32] boss_bam           mon=tshield buoc=None
+  [  6.32] boss_che           con=1.09 khien_cu=0.0
+  [  6.41] boss_khien         con=4.87 noi=False con_cu=0.0 tre=0.081
+  [  7.58] boss_no            id=8 o=[11, 10] tu_space=None tu_kich=None
+  [  7.58] boss_no            id=9 o=[11, 5] tu_space=None tu_kich=None
+  [  7.58] boss_no            id=10 o=[9, 7] tu_space=None tu_kich=None
+  [  7.58] boss_dinh          lan=2 tu_no=0.0 don=0 o=[2, 2] mau=None
+  [  8.28] boss_chieu         id=12 so=2 o=[2, 2]
+  [ 10.60] boss_ket           o=[14, 4] px=[580.0, 182.0] giu=2 doi=3 giay=0.22
+  [ 10.88] boss_no            id=14 o=[11, 5] tu_space=None tu_kich=None
+  [ 10.93] boss_dinh          lan=3 tu_no=0.032 don=0 o=[10, 10] mau=None
+  [ 11.38] boss_khien_tat     lech=0.124
+  [ 12.03] boss_chet          gio=12.04 bien_mat=False so_nhot=3
+  [ 12.03] boss_cham          px=[-40, 0] sau=1.11 guc=True
+  [ 12.03] boss_tui_guc       moi=[[1, 1], [13, 5], [2, 8]] cu=[[3, 2]]
+  [ 13.98] boss_no            id=15 o=[14, 4] tu_space=None tu_kich=None
+SỐ ĐO:
+  Sâm: bấm -> chỉ số tăng: trung vị 0.310, nhỏ nhất 0.310, lớn nhất 0.310 s (n 1)
+  khiên: bấm -> bộ nhớ báo lên (tre_mon): trung vị 0.081, nhỏ nhất 0.081, lớn nhất 0.081 s (n 1)
+  khiên tắt lệch so với ms đã đọc (bien_khien): trung vị 0.124, nhỏ nhất 0.124, lớn nhất 0.124 s (n 1)
+boss dính 3 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []
+  tới gần lúc boss nhốt: lệch [-33, 8] px, sau 0.03 s -> thoát
+  tới gần lúc boss nhốt: lệch [-40, 0] px, sau 1.11 s -> GỤC

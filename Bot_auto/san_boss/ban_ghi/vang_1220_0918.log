@@ -1,0 +1,17 @@
+09:18:25 nick: (26282, 'MxD') (43297, '.xHL') (43484, '.Marcelina')
+09:18:25 não boss: san_boss/ban_ghi/dong_bang_1ceffab7/moi_1ceffab7
+09:18:25 bản code ef307c7b9efa
+09:18:25 nhóm: MxD .xHL .Marcelina
+09:18:26   [MxD] {'tin': 'san_sang', 'pid': 26282, 'ten': 'MxD', 'wall': 1797733106.2042089}
+09:18:26   [.xHL] {'tin': 'san_sang', 'pid': 43297, 'ten': '.xHL', 'wall': 1797733106.2201111}
+09:18:26   [.Marcelina] {'tin': 'san_sang', 'pid': 43484, 'ten': '.Marcelina', 'wall': 1797733106.237103}
+09:18:28 vòng 1: thường 2899 ms (nhịp None) | {'mo_ghi': 626, 've_sanh': 493, 'tao_phong + mở hộp mã': 389, 'khách vào phòng': 300, 'màu đội': 170, 'sẵn sàng': 66, 'F5 → vào trận': 231, 'nhận bàn': 100, 'thoát': 524} đội [(1, True, 0), (0, True, 1), (2, True, 1)] thoát [[0, 521], [0, 516], [0, 524]]
+09:18:30 vòng 2: thường 1902 ms (nhịp 2906) | {'mo_ghi': 16, 've_sanh': 0, 'tao_phong + mở hộp mã': 391, 'khách vào phòng': 300, 'màu đội': 145, 'sẵn sàng': 106, 'F5 → vào trận': 222, 'nhận bàn': 104, 'thoát': 617} đội [(1, True, 0), (0, True, 1), (2, True, 1)] thoát [[0, 524], [20, 597], [13, 585]]
+09:18:32 vòng 3: thường 1782 ms (nhịp 1910) | {'mo_ghi': 20, 've_sanh': 0, 'tao_phong + mở hộp mã': 324, 'khách vào phòng': 328, 'màu đội': 132, 'sẵn sàng': 62, 'F5 → vào trận': 222, 'nhận bàn': 102, 'thoát': 591} đội [(1, True, 0), (0, True, 1), (2, True, 1)] thoát [[0, 526], [4, 587], [4, 581]]
+09:18:34 vòng 4: thường 1895 ms (nhịp 1796) | {'mo_ghi': 30, 've_sanh': 0, 'tao_phong + mở hộp mã': 369, 'khách vào phòng': 336, 'màu đội': 170, 'sẵn sàng': 74, 'F5 → vào trận': 225, 'nhận bàn': 95, 'thoát': 595} đội [(1, True, 0), (0, True, 1), (2, True, 1)] thoát [[0, 591], [0, 594], [0, 592]]
+09:18:36 vòng 5: BỎ DARK HERO 1942 ms (nhịp 1900) | {'mo_ghi': 22, 've_sanh': 0, 'tao_phong + mở hộp mã': 327, 'khách vào phòng': 353, 'màu đội': 135, 'sẵn sàng': 164, 'F5 → vào trận': 248, 'nhận bàn': 10, 'thoát': 683} đội [(1, True, 0), (0, True, 1), (2, True, 0)] thoát [[83, 599], [89, 592], [82, 583]]
+09:18:38 vòng 6: thường 1922 ms (nhịp 1969) | {'mo_ghi': 19, 've_sanh': 0, 'tao_phong + mở hộp mã': 364, 'khách vào phòng': 361, 'màu đội': 147, 'sẵn sàng': 73, 'F5 → vào trận': 250, 'nhận bàn': 93, 'thoát': 615} đội [(1, True, 0), (0, True, 1), (2, True, 1)] thoát [[25, 586], [21, 589], [26, 589]]
+09:18:39 vòng 7: thường 1947 ms (nhịp 1931) | {'mo_ghi': 13, 've_sanh': 0, 'tao_phong + mở hộp mã': 386, 'khách vào phòng': 368, 'màu đội': 119, 'sẵn sàng': 81, 'F5 → vào trận': 275, 'nhận bàn': 116, 'thoát': 588} đội [(1, True, 0), (0, True, 1), (2, True, 0)] thoát [[0, 522], [0, 588], [0, 524]]
+09:18:41 vòng 8: thường 1839 ms (nhịp 1952) | {'mo_ghi': 28, 've_sanh': 1, 'tao_phong + mở hộp mã': 368, 'khách vào phòng': 297, 'màu đội': 155, 'sẵn sàng': 61, 'F5 → vào trận': 236, 'nhận bàn': 96, 'thoát': 597} đội [(1, True, 0), (0, True, 1), (2, True, 0)] thoát [[9, 520], [9, 584], [15, 581]]
+09:18:43 vòng 9: thường 1836 ms (nhịp 1852) | {'mo_ghi': 19, 've_sanh': 0, 'tao_phong + mở hộp mã': 327, 'khách vào phòng': 340, 'màu đội': 157, 'sẵn sàng': 66, 'F5 → vào trận': 231, 'nhận bàn': 98, 'thoát': 597} đội [(1, True, 0), (0, True, 1), (2, True, 0)] thoát [[10, 587], [11, 525], [11, 583]]
+09:18:43 DỪNG: có file DUNG. Đã vào 9 lần, ở lại 0. Vòng liền không hỏng dài nhất 9

@@ -1,0 +1,36 @@
+
+=== ban_ghi/20261219_124955_xyztt.jsonl.gz: 30 sự kiện
+  [  1.01] boss_pet           pet={'p3932348': '', 'p4514879': ''}
+  [  3.87] boss_no            id=9 o=[5, 5] tu_space=None tu_kich=None
+  [  3.96] boss_dinh_keo      dinh=True toc=1 px_s=339 o=[11, 10]
+  [  4.82] boss_dinh_keo      dinh=False toc=8 px_s=65 o=[11, 10]
+  [  4.82] boss_no            id=10 o=[6, 6] tu_space=None tu_kich=None
+  [  4.82] boss_dinh          lan=1 tu_no=0.0 don=0 o=[11, 10] mau=None
+  [  4.86] boss_bam           mon=shield buoc=None
+  [  4.86] boss_khien_cuu     gio=4.86
+  [  4.98] minh_thoat         sau=0.069 nho=kim pet_da_cuu=0
+  [  5.40] boss_chieu         id=15 so=1 o=[11, 9]
+  [  6.75] boss_hut           mon=shield
+  [  6.75] boss_bam           mon=shield buoc=None
+  [  6.75] boss_che           con=1.1 khien_cu=0.0
+  [  6.84] boss_khien         con=2.85 noi=False con_cu=0.0 tre=0.082
+  [  9.79] boss_khien_tat     lech=0.127
+  [ 19.57] boss_dinh          lan=2 tu_no=14.752 don=0 o=[8, 7] mau=None
+  [ 20.00] boss_chieu         id=39 so=2 o=[8, 7]
+  [ 20.86] boss_bam           mon=shield buoc=None
+  [ 20.86] boss_khien_cuu     gio=20.86
+  [ 20.91] boss_khien         con=2.85 noi=False con_cu=0.0 tre=0.067
+  [ 22.01] boss_khien         con=4.85 noi=True con_cu=1.75 tre=1.158
+  [ 22.58] boss_dinh          lan=3 tu_no=17.753 don=0 o=[0, 10] mau=None
+  [ 24.05] boss_chet          gio=24.06 bien_mat=False so_nhot=3
+  [ 24.05] boss_cham          px=[-29, 4] sau=1.48 guc=True
+  [ 24.05] boss_tui_guc       moi=[[8, 5], [8, 10], [9, 10]] cu=[[0, 11]]
+  [ 24.09] boss_nhat          ma=32 o=[0, 10] vang=None mot_minh=True
+  [ 26.97] boss_khien_tat     lech=0.127
+SỐ ĐO:
+  mình thoát nhốt nhờ kim: trung vị 0.069, nhỏ nhất 0.069, lớn nhất 0.069 s (n 1)
+  khiên: bấm -> bộ nhớ báo lên (tre_mon): trung vị 0.082, nhỏ nhất 0.067, lớn nhất 1.158 s (n 3)
+  khiên tắt lệch so với ms đã đọc (bien_khien): trung vị 0.127, nhỏ nhất 0.127, lớn nhất 0.127 s (n 2)
+  khiên nối: còn lại của khiên cũ lúc khiên mới ăn: trung vị 1.750, nhỏ nhất 1.750, lớn nhất 1.750 s (n 1)
+boss dính 3 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []
+  tới gần lúc boss nhốt: lệch [-29, 4] px, sau 1.48 s -> GỤC

@@ -1,0 +1,31 @@
+
+=== ban_ghi/20261219_205840_xyztt.jsonl.gz: 29 sự kiện
+  [  0.99] boss_pet           pet={'p5785824': '', 'p4514879': ''}
+  [  3.23] boss_no            id=2 o=[10, 1] tu_space=None tu_kich=None
+  [  3.55] boss_no            id=4 o=[11, 0] tu_space=None tu_kich=None
+  [  6.35] boss_no            id=5 o=[9, 0] tu_space=None tu_kich=None
+  [  6.37] boss_ket           o=[11, 4] px=[456.6, 180.0] giu=1 doi=0 giay=0.38
+  [  7.50] boss_no            id=10 o=[5, 2] tu_space=None tu_kich=None
+  [  8.40] boss_dinh          lan=1 tu_no=0.899 don=0 o=[8, 7] mau=None
+  [  8.96] boss_no            id=15 o=[11, 4] tu_space=None tu_kich=None
+  [ 10.62] boss_no            id=18 o=[9, 1] tu_space=None tu_kich=None
+  [ 13.08] boss_no            id=25 o=[3, 4] tu_space=None tu_kich=None
+  [ 13.12] boss_no            id=26 o=[2, 6] tu_space=None tu_kich=None
+  [ 16.35] boss_no            id=34 o=[6, 2] tu_space=None tu_kich=None
+  [ 17.54] boss_dinh          lan=2 tu_no=1.191 don=0 o=[12, 12] mau=None
+  [ 20.87] boss_no            id=42 o=[7, 0] tu_space=None tu_kich=None
+  [ 22.75] boss_no            id=46 o=[3, 0] tu_space=None tu_kich=None
+  [ 23.93] boss_no            id=49 o=[1, 2] tu_space=None tu_kich=None
+  [ 24.63] boss_no            id=51 o=[2, 5] tu_space=None tu_kich=None
+  [ 25.82] boss_no            id=53 o=[1, 8] tu_space=None tu_kich=None
+  [ 26.45] boss_dinh          lan=3 tu_no=0.627 don=0 o=[12, 9] mau=None
+  [ 31.40] boss_khien         con=4.85 noi=False con_cu=0.0 tre=401.715
+  [ 31.77] boss_dinh          lan=4 tu_no=5.933 don=0 o=[8, 7] mau=None
+  [ 32.90] boss_dinh          lan=5 tu_no=7.085 don=0 o=[8, 3] mau=None
+  [ 33.42] boss_chet          gio=33.42 bien_mat=False so_nhot=5
+  [ 33.42] boss_tui_guc       moi=[[14, 0], [4, 2], [10, 10]] cu=[]
+  [ 36.35] boss_khien_tat     lech=0.12
+SỐ ĐO:
+  khiên: bấm -> bộ nhớ báo lên (tre_mon): trung vị 401.715, nhỏ nhất 401.715, lớn nhất 401.715 s (n 1)
+  khiên tắt lệch so với ms đã đọc (bien_khien): trung vị 0.120, nhỏ nhất 0.120, lớn nhất 0.120 s (n 1)
+boss dính 5 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []

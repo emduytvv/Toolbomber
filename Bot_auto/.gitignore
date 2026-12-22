@@ -6,6 +6,7 @@ san_boss/ban_ghi/*_anh/
 do_dac/ban_ghi/ban_lo/
 do_dac/ban_ghi/nao_dong_bang/
 san_boss/ban_ghi/dong_bang_*/
+san_boss/ban_ghi/nao_dong_bang/
 san_boss/*.khoa
 san_boss/DUNG
 bo_nho/do/*.npz

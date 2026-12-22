@@ -1,0 +1,22 @@
+
+=== ban_ghi/20261219_234723_xyztt.jsonl.gz: 19 sự kiện
+  [  0.00] boss_ket           o=[11, 1] px=[460.0, 60.0] giu=1 doi=0 giay=0.18
+  [  0.00] boss_ket           o=[11, 1] px=[460.0, 60.0] giu=1 doi=0 giay=1.19
+  [  0.00] boss_ket           o=[11, 1] px=[460.0, 60.0] giu=1 doi=0 giay=2.21
+  [  1.00] boss_pet           pet={'p5785824': '', 'p4514879': ''}
+  [  4.16] boss_dinh          lan=1 tu_no=None don=0 o=[14, 9] mau=None
+  [  4.60] boss_chieu         id=9 so=1 o=[14, 9]
+  [  5.96] boss_bam           mon=shield buoc=None
+  [  5.96] boss_che           con=1.09 khien_cu=0.0
+  [  6.03] boss_khien         con=4.85 noi=False con_cu=0.0 tre=0.069
+  [  7.32] boss_dinh          lan=2 tu_no=None don=0 o=[11, 11] mau=None
+  [  8.10] boss_chieu         id=16 so=2 o=[11, 11]
+  [ 10.67] boss_dinh          lan=3 tu_no=None don=0 o=[14, 8] mau=None
+  [ 11.00] boss_khien_tat     lech=0.122
+  [ 13.09] boss_chet          gio=13.11 bien_mat=False so_nhot=3
+  [ 13.09] boss_tui_guc       moi=[[14, 2], [3, 6], [8, 6]] cu=[[14, 9]]
+  [ 13.13] boss_nhat          ma=33 o=[9, 7] vang=None mot_minh=True
+SỐ ĐO:
+  khiên: bấm -> bộ nhớ báo lên (tre_mon): trung vị 0.069, nhỏ nhất 0.069, lớn nhất 0.069 s (n 1)
+  khiên tắt lệch so với ms đã đọc (bien_khien): trung vị 0.122, nhỏ nhất 0.122, lớn nhất 0.122 s (n 1)
+boss dính 3 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []

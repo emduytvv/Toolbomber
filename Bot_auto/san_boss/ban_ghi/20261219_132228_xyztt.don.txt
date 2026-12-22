@@ -1,0 +1,33 @@
+
+=== ban_ghi/20261219_132228_xyztt.jsonl.gz: 31 sự kiện
+  [  1.02] boss_pet           pet={'p3932348': '', 'p4514879': ''}
+  [  3.17] boss_no            id=2 o=[10, 1] tu_space=None tu_kich=None
+  [  3.28] boss_dinh          lan=1 tu_no=0.119 don=0 o=[3, 6] mau=None
+  [  3.48] boss_no            id=4 o=[11, 0] tu_space=None tu_kich=None
+  [  5.98] boss_no            id=14 o=[10, 2] tu_space=None tu_kich=None
+  [  6.04] boss_dinh          lan=2 tu_no=0.057 don=0 o=[8, 10] mau=None
+  [  9.25] boss_no            id=18 o=[5, 2] tu_space=None tu_kich=None
+  [  9.28] boss_ket           o=[13, 2] px=[537.0, 100.0] giu=1 doi=0 giay=0.23
+  [  9.47] boss_no            id=19 o=[4, 3] tu_space=None tu_kich=None
+  [ 11.28] boss_dinh          lan=3 tu_no=1.797 don=0 o=[13, 8] mau=None
+  [ 12.42] boss_no            id=29 o=[13, 2] tu_space=None tu_kich=None
+  [ 12.42] boss_no            id=31 o=[12, 2] tu_space=None tu_kich=None
+  [ 12.43] boss_ket           o=[5, 0] px=[219.0, 20.0] giu=2 doi=0 giay=0.44
+  [ 13.63] boss_ket           o=[5, 4] px=[220.0, 180.0] giu=1 doi=0 giay=0.4
+  [ 15.54] boss_no            id=38 o=[5, 0] tu_space=None tu_kich=None
+  [ 15.54] boss_no            id=39 o=[5, 1] tu_space=None tu_kich=None
+  [ 16.84] boss_ket           o=[0, 5] px=[20.0, 216.4] giu=2 doi=3 giay=0.27
+  [ 18.87] boss_no            id=47 o=[1, 4] tu_space=None tu_kich=None
+  [ 19.23] boss_no            id=49 o=[0, 3] tu_space=None tu_kich=None
+  [ 19.25] boss_khien         con=4.85 noi=False con_cu=0.0 tre=34.705
+  [ 19.62] boss_dinh          lan=4 tu_no=0.404 don=0 o=[3, 4] mau=None
+  [ 20.38] boss_no            id=54 o=[2, 1] tu_space=None tu_kich=None
+  [ 24.23] boss_khien_tat     lech=0.131
+  [ 30.15] boss_dinh          lan=5 tu_no=9.763 don=0 o=[12, 7] mau=None
+  [ 30.16] boss_ket           o=[13, 0] px=[541.6, 20.0] giu=2 doi=1 giay=1.5
+  [ 31.02] boss_chet          gio=31.03 bien_mat=False so_nhot=5
+  [ 31.02] boss_tui_guc       moi=[[4, 0], [3, 6], [9, 8]] cu=[[12, 7]]
+SỐ ĐO:
+  khiên: bấm -> bộ nhớ báo lên (tre_mon): trung vị 34.705, nhỏ nhất 34.705, lớn nhất 34.705 s (n 1)
+  khiên tắt lệch so với ms đã đọc (bien_khien): trung vị 0.131, nhỏ nhất 0.131, lớn nhất 0.131 s (n 1)
+boss dính 5 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []

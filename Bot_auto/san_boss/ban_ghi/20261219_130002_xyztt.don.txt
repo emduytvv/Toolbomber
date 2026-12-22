@@ -1,0 +1,22 @@
+
+=== ban_ghi/20261219_130002_xyztt.jsonl.gz: 18 sự kiện
+  [  1.03] boss_pet           pet={'p3932348': '', 'p4514879': ''}
+  [  4.02] boss_no            id=4 o=[6, 5] tu_space=None tu_kich=None
+  [  4.17] boss_dinh          lan=1 tu_no=0.136 don=0 o=[2, 8] mau=None
+  [  4.19] boss_cham          px=[50, 3] sau=0.02 guc=False
+  [  4.39] boss_no            id=6 o=[7, 4] tu_space=None tu_kich=None
+  [  4.59] boss_chieu         id=13 so=1 o=[2, 8]
+  [  5.95] boss_bam           mon=shield buoc=None
+  [  5.95] boss_che           con=1.09 khien_cu=0.0
+  [  6.04] boss_khien         con=4.84 noi=False con_cu=0.0 tre=0.085
+  [  7.25] boss_dinh          lan=2 tu_no=2.872 don=0 o=[11, 9] mau=None
+  [  7.70] boss_chieu         id=22 so=2 o=[11, 9]
+  [ 10.12] boss_dinh          lan=3 tu_no=5.741 don=0 o=[12, 8] mau=None
+  [ 11.00] boss_khien_tat     lech=0.122
+  [ 12.57] boss_chet          gio=12.58 bien_mat=False so_nhot=3
+  [ 12.57] boss_tui_guc       moi=[[14, 0], [7, 4], [7, 5]] cu=[[13, 8]]
+SỐ ĐO:
+  khiên: bấm -> bộ nhớ báo lên (tre_mon): trung vị 0.085, nhỏ nhất 0.085, lớn nhất 0.085 s (n 1)
+  khiên tắt lệch so với ms đã đọc (bien_khien): trung vị 0.122, nhỏ nhất 0.122, lớn nhất 0.122 s (n 1)
+boss dính 3 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []
+  tới gần lúc boss nhốt: lệch [50, 3] px, sau 0.02 s -> thoát

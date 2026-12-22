@@ -1,0 +1,30 @@
+
+=== ban_ghi/20261219_202007_xyztt.jsonl.gz: 27 sự kiện
+  [  1.02] boss_pet           pet={'p5785824': '', 'p4514879': ''}
+  [  3.23] boss_no            id=2 o=[13, 8] tu_space=None tu_kich=None
+  [  3.55] boss_no            id=4 o=[14, 9] tu_space=None tu_kich=None
+  [  3.63] boss_ket           o=[14, 7] px=[580.0, 303.4] giu=1 doi=3 giay=2.78
+  [  5.23] boss_dinh          lan=1 tu_no=1.684 don=0 o=[7, 11] mau=None
+  [  6.82] boss_no            id=7 o=[13, 7] tu_space=None tu_kich=None
+  [  8.17] boss_no            id=13 o=[12, 10] tu_space=None tu_kich=None
+  [  9.10] boss_no            id=16 o=[13, 12] tu_space=None tu_kich=None
+  [  9.30] boss_ket           o=[14, 11] px=[580.0, 463.2] giu=0 doi=3 giay=2.92
+  [ 10.34] boss_dinh          lan=2 tu_no=1.254 don=0 o=[8, 10] mau=None
+  [ 12.36] boss_dinh          lan=3 tu_no=3.265 don=0 o=[7, 5] mau=None
+  [ 15.15] boss_no            id=31 o=[10, 1] tu_space=None tu_kich=None
+  [ 15.89] boss_no            id=35 o=[9, 0] tu_space=None tu_kich=None
+  [ 17.26] boss_khien         con=4.83 noi=False con_cu=0.0 tre=307.355
+  [ 22.20] boss_khien_tat     lech=0.121
+  [ 22.92] boss_no            id=52 o=[3, 0] tu_space=None tu_kich=None
+  [ 23.42] boss_dinh          lan=4 tu_no=0.495 don=0 o=[12, 12] mau=None
+  [ 25.82] boss_no            id=56 o=[1, 4] tu_space=None tu_kich=None
+  [ 26.17] boss_no            id=57 o=[0, 3] tu_space=None tu_kich=None
+  [ 36.51] boss_dinh          lan=5 tu_no=10.336 don=0 o=[4, 8] mau=None
+  [ 37.87] boss_chet          gio=37.88 bien_mat=False so_nhot=5
+  [ 37.87] boss_cham          px=[-1, 54] sau=1.35 guc=True
+  [ 37.87] boss_tui_guc       moi=[[10, 2], [1, 8], [4, 11]] cu=[[3, 7]]
+SỐ ĐO:
+  khiên: bấm -> bộ nhớ báo lên (tre_mon): trung vị 307.355, nhỏ nhất 307.355, lớn nhất 307.355 s (n 1)
+  khiên tắt lệch so với ms đã đọc (bien_khien): trung vị 0.121, nhỏ nhất 0.121, lớn nhất 0.121 s (n 1)
+boss dính 5 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []
+  tới gần lúc boss nhốt: lệch [-1, 54] px, sau 1.35 s -> GỤC

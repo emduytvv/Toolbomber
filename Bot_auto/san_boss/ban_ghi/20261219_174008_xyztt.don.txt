@@ -1,0 +1,20 @@
+
+=== ban_ghi/20261219_174008_xyztt.jsonl.gz: 21 sự kiện
+  [  1.00] boss_pet           pet={'p5785824': '', 'p4514879': ''}
+  [  3.16] boss_no            id=2 o=[13, 4] tu_space=None tu_kich=None
+  [  3.52] boss_no            id=3 o=[14, 5] tu_space=None tu_kich=None
+  [  6.98] boss_dinh          lan=1 tu_no=3.464 don=0 o=[7, 10] mau=None
+  [  7.84] boss_no            id=15 o=[12, 4] tu_space=None tu_kich=None
+  [ 10.88] boss_no            id=21 o=[13, 5] tu_space=None tu_kich=None
+  [ 14.24] boss_dinh          lan=2 tu_no=3.358 don=0 o=[9, 8] mau=None
+  [ 14.85] boss_no            id=28 o=[13, 6] tu_space=None tu_kich=None
+  [ 16.85] boss_no            id=35 o=[11, 0] tu_space=None tu_kich=None
+  [ 19.17] boss_no            id=40 o=[2, 3] tu_space=None tu_kich=None
+  [ 23.88] boss_dinh          lan=3 tu_no=4.716 don=0 o=[12, 12] mau=None
+  [ 25.05] boss_dinh          lan=4 tu_no=5.883 don=0 o=[14, 10] mau=None
+  [ 29.98] boss_dinh          lan=5 tu_no=10.816 don=0 o=[11, 12] mau=None
+  [ 31.26] boss_chet          gio=31.26 bien_mat=False so_nhot=5
+  [ 31.26] boss_tui_guc       moi=[[12, 9], [12, 10], [4, 11]] cu=[]
+  [ 31.27] boss_nhat          ma=31 o=[8, 3] vang=None mot_minh=True
+không có số đo nào
+boss dính 5 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []

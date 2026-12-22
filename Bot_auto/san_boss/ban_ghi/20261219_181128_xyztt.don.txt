@@ -1,0 +1,31 @@
+
+=== ban_ghi/20261219_181128_xyztt.jsonl.gz: 27 sự kiện
+  [  1.02] boss_pet           pet={'p5785824': '', 'p4514879': ''}
+  [  3.23] boss_no            id=3 o=[1, 8] tu_space=None tu_kich=None
+  [  3.52] boss_no            id=4 o=[0, 9] tu_space=None tu_kich=None
+  [  3.76] boss_dinh_keo      dinh=True toc=1 px_s=325 o=[6, 2]
+  [  3.92] boss_dinh_keo      dinh=False toc=8 px_s=65 o=[6, 2]
+  [  3.92] boss_dinh          lan=1 tu_no=0.376 don=0 o=[6, 2] mau=None
+  [  8.60] boss_no            id=24 o=[2, 6] tu_space=None tu_kich=None
+  [  9.43] boss_no            id=22 o=[2, 8] tu_space=None tu_kich=None
+  [ 12.72] boss_no            id=35 o=[9, 10] tu_space=None tu_kich=None
+  [ 12.77] boss_ket           o=[12, 11] px=[500.0, 458.3] giu=1 doi=2 giay=1.23
+  [ 13.18] boss_no            id=33 o=[7, 11] tu_space=None tu_kich=None
+  [ 13.25] boss_dinh          lan=2 tu_no=0.07 don=0 o=[12, 2] mau=None
+  [ 14.45] boss_dinh          lan=3 tu_no=1.256 don=0 o=[14, 3] mau=None
+  [ 15.81] boss_no            id=41 o=[12, 11] tu_space=None tu_kich=None
+  [ 18.43] boss_no            id=49 o=[8, 11] tu_space=None tu_kich=None
+  [ 20.06] boss_thu           cuoi=redturtle
+  [ 40.69] boss_dinh_keo      dinh=True toc=8 px_s=301 o=[12, 7]
+  [ 48.37] boss_khien         con=4.86 noi=False con_cu=0.0 tre=590.364
+  [ 52.56] boss_thu           cuoi=False
+  [ 52.73] boss_dinh_keo      dinh=False toc=8 px_s=65 o=[14, 8]
+  [ 53.34] boss_khien_tat     lech=0.12
+  [ 85.77] boss_mang          xau=True lang=0.15 tre=0.066
+  [ 88.17] boss_mang          xau=False lang=0.0 tre=0.104
+  [ 91.89] boss_ket           o=[8, 7] px=[340.0, 300.0] giu=0 doi=3 giay=0.54
+  [115.72] boss_dinh          lan=4 tu_no=97.276 don=0 o=[9, 1] mau=None
+SỐ ĐO:
+  khiên: bấm -> bộ nhớ báo lên (tre_mon): trung vị 590.364, nhỏ nhất 590.364, lớn nhất 590.364 s (n 1)
+  khiên tắt lệch so với ms đã đọc (bien_khien): trung vị 0.120, nhỏ nhất 0.120, lớn nhất 0.120 s (n 1)
+boss dính 4 lần; đòn 1 mở 0, thả bóng 0, bỏ vì []
