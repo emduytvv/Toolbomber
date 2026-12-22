@@ -3049,6 +3049,43 @@ def kiem_luot_doi_nhip():
     return ok
 
 
+def kiem_luot_khoa_rieng():
+    """Đòn lướt bỏ dở mà CHƯA bấm Đinh thì chỉ khoá Đinh 0,6 s (22/12/2026, công tắc mon.luot_khoa_rieng). Chỉ THÊM ca"""
+    import contextlib, io, traceback
+    ok = True; im = lambda: contextlib.redirect_stdout(io.StringIO()); o = 6 * COT + 7
+    def xem(ten, ham):
+        nonlocal ok
+        try: dung, *ct = ham()
+        except Exception as e: dung, ct = False, [repr(e), traceback.format_exc(limit=-2)]
+        ok &= bool(dung); print("ĐẠT " if dung else "SAI ", "Lướt khoá riêng ·", ten, *(() if dung else ct))
+    def ca(bat, da_bam=False):
+        B = [list("...............") for _ in range(13)]; B[6][7] = "M"
+        with im(): n, ban, tam, q, s, sk = ban_tay(["".join(x) for x in B], suc=8, so_bong=9, toc=10, may=[(7, 2)], xem=False)
+        m = n.mon; m.xoa(); n.tsp["mon"]["luot_khoa_rieng"] = bat; m._hoi = lambda *a, **k: True; n.o_do = ["spring", "tshield", "shield", "glue", "remote", "pin", "dart", "ginseng"]; n.tui = {**n.tui, "pin": 3, "remote": 3, "dart": 0, "shield": 2}
+        m.dl.mo_luot(m._tt_luot(8), 1); m.dl.t_pin = n.now if da_bam else None; m.duyet_luot = lambda *a: (False, "duong_ra")      # cửa bác lối chạy
+        with im():
+            if da_bam: m.dl.bo("duong_ra")
+            r = n._nhip_luot(ban, tam, s, (), None)
+        n.bam.clear(); n._sat_noi = lambda: False; n.cua.khien_con = lambda: 0.0; ds = []; t0 = n.now
+        def mo(loai, dt):
+            n.now = t0 + dt; m.luot = loai - 1; m.t_thu_luot = -9.0; m._dd = None
+            with im(): return m.nhip(n.ban.minh.x, n.ban.minh.y, None, o, 9, 0)
+        return n, m, r, mo
+    def r1():
+        n, m, r, mo = ca(True); a = mo(2, 0.1); b = mo(0, 0.1); return r is None and a is None and not m.dl.dang and b == (False, "bam_kip") and "remote" in n.bam, r, a, b, n.bam
+    xem("R1 · bỏ dở khi chưa bấm Đinh, 0,1 s sau: Đinh còn khoá, Bóng điều khiển bấm được ngay", r1)
+    def r2():
+        n, m, r, mo = ca(True); x = m.con("pin"); n.now += 0.61; y = m.con("pin"); return x == 0 and y == 3, x, y
+    xem("R2 · hết 0,6 s: Đinh dùng lại được đủ số", r2)
+    def r3():
+        n, m, r, mo = ca(False); b = mo(0, 0.1); return b is None and m.con("pin") == 3 and "remote" not in n.bam, b, n.bam
+    xem("R3 · tắt công tắc: khoá mọi món 0,6 s như cũ", r3)
+    def r4():
+        n, m, r, mo = ca(True, da_bam=True); b = mo(0, 0.1); return m.khoa_dinh < 0 and b is None and "remote" not in n.bam, m.khoa_dinh, b, n.bam
+    xem("R4 · ĐÃ bấm Đinh rồi mới bỏ: vẫn khoá mọi món như cũ (Đinh có thể đang nằm dưới chân)", r4)
+    return ok
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--trung", action="store_true", help="chỉ các ca phép tính trúng (bước 3 gói A)"); ap.add_argument("--ban-tay", action="store_true"); ap.add_argument("--giong", nargs="*"); ap.add_argument("--ban-ghi", nargs="*"); ap.add_argument("--cu", action="store_true", help="chỉ các ca dữ liệu cũ / review lô 6"); ap.add_argument("--nua-o", action="store_true", help="chỉ các ca nửa ô (bước 2 gói B)"); ap.add_argument("--goi-c", action="store_true", help="chỉ các ca món từ tư thế lệch (bước 2 gói C)"); a = ap.parse_args(); ok = True
     if not a.ban_tay and not a.giong and not a.ban_ghi and not a.cu and not a.nua_o and not a.goi_c and not a.trung: ap.error("cần --ban-tay, --giong FILE hoặc --ban-ghi FILE (không có gì để kiểm)")
@@ -3077,6 +3114,7 @@ if __name__ == "__main__":
         ok &= kiem_dinh_sot()
         ok &= kiem_dinh_khong_khien()
         ok &= kiem_luot_doi_nhip()
+        ok &= kiem_luot_khoa_rieng()
         import kiem_canh; hong_c = []; kiem_canh.kiem(lambda ten, dung, *ct: (print("ĐẠT " if dung else "SAI ", ten, *(() if dung else ct)), dung or hong_c.append(ten))); ok &= not hong_c      # để CUỐI: bàn cảnh thay đồng hồ của não
         from vong_pro import VongPro
         s = {"nguoi": [{"id": "toi", "minh": True}, {"id": "m1", "minh": False}], "bong": [(1, 2, 3, 0, 0, 5, "A"), (2, 4, 3, 0, 0, 5, "B"), (3, 5, 3, 0, 0, 5, "")]}; s1, _ = VongPro._mot_kieu(None, s, {"toi": "A", "m1": ""}, None); VongPro.kieu_minh = set()

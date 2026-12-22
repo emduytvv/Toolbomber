@@ -102,7 +102,7 @@ class MonDanh:
         self.xet_pin = None
         self.tia_cho = {}
         self.tia_da_doc = None
-        self.dl = _dn.Dinh(); self.dl.doi_nhip = tuple(self.ts["luot_doi_nhip_han"]) if self.ts.get("luot_doi_nhip") else None; self.t_thu_luot = -9.0; self.vi_luot = ""; self.t_mon = {}; self.hut = {}; self.so = {"remote": 3, "dart": 3, "pin": 3, "khien": 3}; self.kip = None; self.t_kich = -9.0; self.buoc = None; self.t = 0.0; self.o = None; self.t_danh = -9.0; self.cho_nem = None; self.dinh_cu = set(); self.khien_tay = -9.0; self.luot = 0; self.kieu_cu = ""; self.da_dung = {}; self.t_bay = -9.0; self.cho_bay = None; self.o_bay = {}; self.het_tang = -9.0; self.hb = 0; self.dinh_bay = {}; self.t_mo_xong = -9.0; self.n_o_bay = True; self.nem_bo = None
+        self.khoa_dinh = -9.0; self.dl = _dn.Dinh(); self.dl.doi_nhip = tuple(self.ts["luot_doi_nhip_han"]) if self.ts.get("luot_doi_nhip") else None; self.t_thu_luot = -9.0; self.vi_luot = ""; self.t_mon = {}; self.hut = {}; self.so = {"remote": 3, "dart": 3, "pin": 3, "khien": 3}; self.kip = None; self.t_kich = -9.0; self.buoc = None; self.t = 0.0; self.o = None; self.t_danh = -9.0; self.cho_nem = None; self.dinh_cu = set(); self.khien_tay = -9.0; self.luot = 0; self.kieu_cu = ""; self.da_dung = {}; self.t_bay = -9.0; self.cho_bay = None; self.o_bay = {}; self.het_tang = -9.0; self.hb = 0; self.dinh_bay = {}; self.t_mo_xong = -9.0; self.n_o_bay = True; self.nem_bo = None
         self.t_nem_bo = {}; self.nho_nem = {}; self._nem_uv = {}; self.t_tim_nem = -9.0
         self.nl = self.kl = self.dung = None; self.t_nl_bo = {}; self.nl_khong = None; self.theo = []      # gói C: đòn ném lệch / kích lệch đang làm, đang đứng lệch chờ nổ, các cú đang theo dõi kết quả
         self.dinh_sot = {}; self.don_o = None; self.don_t = -9.0; self.vi_don = ""; self.pw_may = {}; self._n_tb = 0; self.vi_loi = ""      # Đinh MÌNH đã bấm mà đòn bỏ dở, còn nằm sàn {ô: [giờ, đã thấy trên sàn]}; ô / giờ mở lướt dọn (công tắc mon.dinh_don)
@@ -317,6 +317,7 @@ class MonDanh:
     # ---- đồ ----
     def con(self, mon):
         if mon == "khien": return sum(self.con(m) for m in KHIEN)
+        if mon == "pin" and self.nao.now < self.khoa_dinh: return 0           # đòn lướt vừa bỏ dở khi chưa bấm Đinh (mon.luot_khoa_rieng): coi như chưa có Đinh để dùng, cả bộ chọn món (lap_don) cũng vậy
         return 0 if self.hut.get(mon, 0) >= 3 else self.nao.con(mon, True)
 
     def _bam_khien(self, now, dai=False):
