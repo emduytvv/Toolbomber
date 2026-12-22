@@ -189,8 +189,10 @@ class Dinh(Mon):
             tot = h; break
         return Xet(False, "khong_co_loi") if tot is None else _xet(tt, c["no"], luc - c["no"], luc, v, theo, kieu="L")._replace(h=tot)
 
-    def mo_luot(self, tt, h): self.dang = "luot_vao"; self.o = tt.o; self.h = h; self.t = self.t0 = tt.now; self.t_pin = self.t_no = None; self.cu = (tt.x, tt.y); self.t_x = self.t_y = -9.0; self.t_nh = tt.now; self.dt = 0.0
+    def mo_luot(self, tt, h): self.dang = "luot_vao"; self.o = tt.o; self.h = h; self.t = self.t0 = tt.now; self.t_pin = self.t_no = None; self.cu = (tt.x, tt.y); self.t_x = self.t_y = -9.0; self.t_nh = tt.now; self.dt = 0.0; self.n_tho = 0; self.t_tho = None
     h = None; t_pin = t_no = None; cu = (0.0, 0.0); t_x = t_y = t_nh = -9.0; dt = 0.0               # cu = chỗ nhịp trước; t_x, t_y = lần cuối thấy mình nhúc nhích theo chiều chạy / chiều dọc
+
+    doi_nhip = None; n_tho = 0; t_tho = None                                                       # doi_nhip = (số nhịp, giây) được ĐỢI khi nhịp vừa rồi thô, trước khi bấm Đinh; None = bỏ đòn ngay (mặc định, não boss). Não pro đặt theo công tắc mon.luot_doi_nhip
 
     def doi_huong(self, h):
         """đòn lướt đang dở (chưa Space) đổi sang chạy hướng h: hướng cũ bị chặn sau khi đã bấm Đinh. Giữ nguyên giờ bấm Đinh (qua_lau vẫn đếm từ đó); quên mốc 'đang nhúc nhích theo chiều chạy' của hướng cũ"""
@@ -225,7 +227,10 @@ class Dinh(Mon):
                 if tt.o != self.o: return self.bo("roi_o")                  # chưa tốn Đinh
                 a, b = dy_du(tt.v)
                 if chot and abs(dx) <= L["dx_vao"] + 2 and a <= dy <= b and tt.now - self.t_y >= L["yen"]:      # ĐỨNG ĐÚNG CHỖ RỒI MỚI TIÊU ĐINH (68 / 1.080 ca nhịp thô: bấm Đinh trước, canh không nổi, phí)
-                    if dx_max(tt.v) - nguong_luot(tt.v, dy) < tt.v * self.dt * 0.9: return self.bo("nhip_tho")      # mỗi nhịp đi xa hơn cửa sổ bấm: dễ lỡ, thôi
+                    if dx_max(tt.v) - nguong_luot(tt.v, dy) < tt.v * self.dt * 0.9:      # mỗi nhịp đi xa hơn cửa sổ bấm: dễ lỡ, thôi
+                        if self.doi_nhip is None: return self.bo("nhip_tho")
+                        self.t_tho = self.t_tho or tt.now; self.n_tho += 1      # n_tho = nhịp thứ mấy đang thô; chưa bấm gì, điều kiện bấm giữ nguyên, nhịp sau não vẫn duyệt lại từ đầu (chot)
+                        return self.bo("nhip_tho") if self.n_tho > self.doi_nhip[0] or tt.now - self.t_tho > self.doi_nhip[1] else Lenh(luot=True, h=ve)
                     self.t_pin = tt.now; return Lenh("pin", luot=True, h=None)
                 return Lenh(luot=True, h=ve)
             if tt.now - self.t_pin > L["cho_dinh"]: self.hut_o = {**self.hut_o, self.o: tt.now}; return self.bo("dinh_khong_len")

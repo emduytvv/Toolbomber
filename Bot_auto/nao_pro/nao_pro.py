@@ -269,7 +269,9 @@ class NaoPro(VongNoi, BoNao):
             if not chot and (d.t_pin is None and (vi != "dich_di_mat" or now - d.t0 > 0.25) or any(a < now + 0.45 and b > now for a, b in san.khoang[o_cua(m.x, m.y)])): d.bo(vi)
         dang = d.dang; l = d.nhip(t, chot) if dang else None
         if l is None or l.xong:
-            kq = d.kq[-1][1] if d.kq else "?"; self.mon.t_danh = now if l and l.xong == "an" else now - self.tsp["mon"]["cach_don"] + 0.6
+            kq = d.kq[-1][1] if d.kq else "?"
+            if d.t_pin is None and not (l and l.xong == "an") and self.tsp["mon"].get("luot_khoa_rieng"): self.mon.khoa_dinh = now + 0.6      # bỏ dở mà CHƯA bấm Đinh: chỉ khoá Đinh, món khác dùng được ngay
+            else: self.mon.t_danh = now if l and l.xong == "an" else now - self.tsp["mon"]["cach_don"] + 0.6
             self.sk("pro_luot_xong", kq=kq, vi=vi, gio=round(ban.mau.gio, 2), khien=bool(m.khien), px=(round(m.x - tam_px(o)[0], 1), round(m.y - tam_px(o)[1], 1)), sau_no=round(now - d.t_no, 3) if d.t_no else None); return None
         if l.bam and not self.mon._bam(l.bam, now): d.t_pin = None
         if l.space:

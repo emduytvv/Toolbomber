@@ -3044,6 +3044,132 @@ def kiem_dinh_sot():
     return ok
 
 
+def kiem_dinh_khong_khien():
+    """KHÔNG BẬT KHIÊN ĐỂ ĐỨNG CHỊU TIA ĐINH (người dùng 22/12/2026, CHOT.md mục 8; công tắc mon.dinh_khong_khien). Chỉ THÊM ca. P trúng coi như đạt (m._hoi): ca chỉ xét kiểu đánh"""
+    import contextlib, io, traceback
+    ok = True; im = lambda: contextlib.redirect_stdout(io.StringIO()); o = 6 * COT + 7
+    def xem(ten, ham):
+        nonlocal ok
+        try: dung, *ct = ham()
+        except Exception as e: dung, ct = False, [repr(e), traceback.format_exc(limit=-2)]
+        ok &= bool(dung); print("ĐẠT " if dung else "SAI ", "Đinh không khiên ·", ten, *(() if dung else ct))
+    def ca(bat, khien=0.0, tuong=True, loai=2, sat=False):
+        """thân đứng giữa ô (7,6); tuong: hai bên là tường = không có lối lướt; khien: giây khiên đang bật sẵn -> (não, món, kết quả nhip, các món đã bấm)"""
+        B = [list("...............") for _ in range(13)]; B[6][7] = "M"
+        if tuong: B[6][6] = B[6][8] = "#"
+        with im(): n, ban, tam, q, s, sk = ban_tay(["".join(x) for x in B], suc=8, so_bong=9, toc=10, may=[(7, 2)], xem=False)
+        m = n.mon; m.xoa(); n.tsp["mon"]["dinh_khong_khien"] = bat; m._hoi = lambda *a, **k: True; n.bam.clear(); n.tt.ngung_noi = False
+        n.o_do = ["spring", "tshield", "shield", "glue", "remote", "pin", "dart", "ginseng"]; n.tui = {**n.tui, "tshield": 1, "shield": 2, "pin": 3, "remote": 3, "dart": 0}
+        n.cua.khien_con = lambda: khien; n._sat_noi = lambda: sat; m.luot = loai - 1; x, y = n.ban.minh.x, n.ban.minh.y      # nhip tự cộng 1 -> lượt xoay đúng món `loai`
+        with im(): r = m.nhip(x, y, None, o, 9, 0)
+        return n, m, r, [k for k in n.bam if k in ("shield", "tshield", "shieldplus")]
+    def k1():
+        n, m, r, kh = ca(True); n2, m2, r2, kh2 = ca(False); ds = []; m.ung_vien(None, {}, ds)
+        return not kh and m.buoc is None and not m.dl.dang and r != (False, "mo_don_dinh") and not ds and r2 == (False, "mo_don_dinh") and len(kh2) == 1, "bật:", r, kh, m.buoc, ds, "tắt:", r2, kh2
+    xem("K1 · địch trong tia, hai bên tường (không lối lướt), không khiên: KHÔNG bấm khiên, không mở đòn, không giữ việc `dinh`; tắt công tắc thì bấm khiên + mở đòn như cũ", k1)
+    def k2():
+        n, m, r, kh = ca(True, khien=4.0); return r == (False, "mo_don_dinh") and m.buoc == "khien" and not kh, r, m.buoc, kh
+    xem("K2 · cùng bàn nhưng khiên ĐANG bật sẵn còn 4 s: vẫn mở đòn Đinh, không bấm thêm khiên", k2)
+    def k3():
+        n, m, r, kh = ca(True, khien=1.0); return r != (False, "mo_don_dinh") and m.buoc is None and not kh, r, m.buoc, kh
+    xem("K3 · khiên sẵn chỉ còn 1,0 s (không đủ che tia): không mở, không bấm khiên nối", k3)
+    def k4():
+        n, m, r, kh = ca(True, tuong=False); return r == (False, "mo_dinh_luot") and m.dl.dang == "luot_vao" and not kh, r, m.dl.dang, m.vi_luot, kh
+    xem("K4 · hai bên trống: Đinh LƯỚT vẫn mở như thường, không khiên", k4)
+    def k5():
+        n, m, r, kh = ca(True, tuong=False, loai=0); return m.kip is not None and "remote" in n.bam and not kh, r, n.bam
+    xem("K5 · còn đủ 3 Đinh chưa dùng: tới lượt Bóng điều khiển thì món đó vẫn được bấm (Đinh không giữ chỗ)", k5)
+    def k6():
+        a = []
+        for bat in (True, False):
+            n, m, r, kh = ca(bat, sat=True, loai=1); m.xoa(); x, y = n.ban.minh.x, n.ban.minh.y; m.ld.a = (x, y, None, o, 9, 0.0, True); m.khien_tay = -99.0; a.append(m.ld._p_nhe("pin"))
+        return a[0] is None and a[1] is not None, a
+    xem("K6 · bộ chọn món theo P (lap_don): Đinh chỉ còn đường bấm khiên thì KHÔNG được đem ra tranh chỗ món khác; tắt công tắc thì như cũ", k6)
+    return ok
+
+
+def kiem_luot_doi_nhip():
+    """ĐINH LƯỚT GẶP NHỊP THÔ THÌ ĐỢI (22/12/2026; mon/don_no.Dinh.doi_nhip, công tắc mon.luot_doi_nhip). Chạy trên bàn vật lý của kiem_luot với nhịp KHÔNG ĐỀU như bản ghi (xen ~5 và ~20-26 ms). Chỉ THÊM ca"""
+    import traceback, kiem_luot as kl
+    ok = True; D_ = kl.don_no.Dinh; han = tuple(doc_tsp()["mon"]["luot_doi_nhip_han"])
+    class Nhip:                                                              # dt thay đổi theo mẫu; mỗi lần cộng vào đồng hồ là sang nhịp kế
+        def __init__(self, mau): self.mau = mau; self.i = -1
+        def __radd__(self, t): self.i += 1; return t + self.mau[self.i % len(self.mau)]
+        def __rmul__(self, v): return v * self.mau[self.i % len(self.mau)]
+    def xem(ten, ham):
+        nonlocal ok
+        try: dung, *ct = ham()
+        except Exception as e: dung, ct = False, [repr(e), traceback.format_exc(limit=-2)]
+        finally: D_.doi_nhip = None
+        ok &= bool(dung); print("ĐẠT " if dung else "SAI ", "Lướt đợi nhịp ·", ten, *(() if dung else ct))
+    def ca(doi, mau, toc=9.6, h=0, dx=0.0, dy=0.0, tre=0.065, chot=lambda t: True):
+        D_.doi_nhip = doi; tt = kl.tt_(dx=dx, dy=dy, v=33.3 * toc); P = tt.o; r = kl.choi(tt, h, tre, 1, dt=Nhip(mau), chot=chot); D_.doi_nhip = None
+        return r, tt.tui["pin"], "dinh" if r[1] else "an" if r[0] == "an" and r[2] == P else "hao" if tt.tui["pin"] < 2 else "bo"
+    LAC = [0.005, 0.024, 0.006, 0.005, 0.021]
+    def quet(doi):
+        c = {}
+        for toc in (6, 7.7, 8.6, 9.6, 10):
+            for h in (0, 1):
+                for dx, dy in ((0, 0), (8, 0), (-12, 0), (0, -12), (0, 9), (14, 0)):
+                    for tre in (0.039, 0.065, 0.12):
+                        for k in range(len(LAC)):
+                            z = ca(doi, LAC[k:] + LAC[:k], toc, h, dx, dy, tre)[2]; c[z] = c.get(z, 0) + 1
+        return c
+    def l1():
+        a, b = quet(None), quet(han); print("   bỏ ngay:", a, "đợi:", b); return not b.get("dinh") and b.get("hao", 0) <= a.get("hao", 0) and b["an"] > a["an"], "bỏ ngay:", a, "đợi:", b
+    xem("L1 · 900 ca nhịp lắc 5-24 ms, mọi tốc / hướng / chỗ đứng / trễ nổ: đợi thì nổ đúng nhiều hơn, KHÔNG dính, không hao Đinh thêm", l1)
+    def l2():
+        m = D_(); m.doi_nhip = han; tt = kl.tt_(dy=13.5); m.mo_luot(tt, 0); ra = []; t0 = tt.now
+        while m.dang and len(ra) < 20: tt.now += 0.026; m.t_y = -9.0; ra.append(m.nhip(tt, True))
+        return ra[-1].xong == "xit:nhip_tho" and 2 <= len(ra) <= han[0] + 1 and not any(z.bam or z.space for z in ra), len(ra), round(tt.now - t0, 3), ra
+    xem("L2 · nhịp thô LIÊN TỤC 26 ms: đợi hết hạn thì vẫn bỏ, chưa tốn Đinh (không nới điều kiện nhịp)", l2)
+    def l3():
+        m = D_(); m.doi_nhip = han; tt = kl.tt_(dy=13.5); m.mo_luot(tt, 0); tt.now += 0.03; m.t_y = -9.0; a = m.nhip(tt, True); tt.now += 0.005; b = m.nhip(tt, False); tt.now += 0.005; c = m.nhip(tt, True)
+        return a.bam is None and a.xong is None and b.bam is None and c.bam == "pin", a, b, c
+    xem("L3 · đang đợi mà não bác (cửa đường / địch đi mất): KHÔNG bấm Đinh; não cho lại + nhịp hết thô mới bấm", l3)
+    def l4():
+        m = D_(); tt = kl.tt_(dy=13.5); m.mo_luot(tt, 0); tt.now += 0.03; return m.doi_nhip is None and m.nhip(tt, True).xong == "xit:nhip_tho", m.doi_nhip
+    xem("L4 · mặc định (não boss, không đặt doi_nhip): bỏ ngay như cũ", l4)
+    return ok
+
+
+def kiem_luot_khoa_rieng():
+    """Đòn lướt bỏ dở mà CHƯA bấm Đinh thì chỉ khoá Đinh 0,6 s (22/12/2026, công tắc mon.luot_khoa_rieng). Chỉ THÊM ca"""
+    import contextlib, io, traceback
+    ok = True; im = lambda: contextlib.redirect_stdout(io.StringIO()); o = 6 * COT + 7
+    def xem(ten, ham):
+        nonlocal ok
+        try: dung, *ct = ham()
+        except Exception as e: dung, ct = False, [repr(e), traceback.format_exc(limit=-2)]
+        ok &= bool(dung); print("ĐẠT " if dung else "SAI ", "Lướt khoá riêng ·", ten, *(() if dung else ct))
+    def ca(bat, da_bam=False):
+        B = [list("...............") for _ in range(13)]; B[6][7] = "M"
+        with im(): n, ban, tam, q, s, sk = ban_tay(["".join(x) for x in B], suc=8, so_bong=9, toc=10, may=[(7, 2)], xem=False)
+        m = n.mon; m.xoa(); n.tsp["mon"]["luot_khoa_rieng"] = bat; m._hoi = lambda *a, **k: True; n.o_do = ["spring", "tshield", "shield", "glue", "remote", "pin", "dart", "ginseng"]; n.tui = {**n.tui, "pin": 3, "remote": 3, "dart": 0, "shield": 2}
+        m.dl.mo_luot(m._tt_luot(8), 1); m.dl.t_pin = n.now if da_bam else None; m.duyet_luot = lambda *a: (False, "duong_ra")      # cửa bác lối chạy
+        with im():
+            if da_bam: m.dl.bo("duong_ra")
+            r = n._nhip_luot(ban, tam, s, (), None)
+        n.bam.clear(); n._sat_noi = lambda: False; n.cua.khien_con = lambda: 0.0; ds = []; t0 = n.now
+        def mo(loai, dt):
+            n.now = t0 + dt; m.luot = loai - 1; m.t_thu_luot = -9.0; m._dd = None
+            with im(): return m.nhip(n.ban.minh.x, n.ban.minh.y, None, o, 9, 0)
+        return n, m, r, mo
+    def r1():
+        n, m, r, mo = ca(True); a = mo(2, 0.1); b = mo(0, 0.1); return r is None and a is None and not m.dl.dang and b == (False, "bam_kip") and "remote" in n.bam, r, a, b, n.bam
+    xem("R1 · bỏ dở khi chưa bấm Đinh, 0,1 s sau: Đinh còn khoá, Bóng điều khiển bấm được ngay", r1)
+    def r2():
+        n, m, r, mo = ca(True); x = m.con("pin"); n.now += 0.61; y = m.con("pin"); return x == 0 and y == 3, x, y
+    xem("R2 · hết 0,6 s: Đinh dùng lại được đủ số", r2)
+    def r3():
+        n, m, r, mo = ca(False); b = mo(0, 0.1); return b is None and m.con("pin") == 3 and "remote" not in n.bam, b, n.bam
+    xem("R3 · tắt công tắc: khoá mọi món 0,6 s như cũ", r3)
+    def r4():
+        n, m, r, mo = ca(True, da_bam=True); b = mo(0, 0.1); return m.khoa_dinh < 0 and b is None and "remote" not in n.bam, m.khoa_dinh, b, n.bam
+    xem("R4 · ĐÃ bấm Đinh rồi mới bỏ: vẫn khoá mọi món như cũ (Đinh có thể đang nằm dưới chân)", r4)
+    return ok
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--trung", action="store_true", help="chỉ các ca phép tính trúng (bước 3 gói A)"); ap.add_argument("--ban-tay", action="store_true"); ap.add_argument("--giong", nargs="*"); ap.add_argument("--ban-ghi", nargs="*"); ap.add_argument("--cu", action="store_true", help="chỉ các ca dữ liệu cũ / review lô 6"); ap.add_argument("--nua-o", action="store_true", help="chỉ các ca nửa ô (bước 2 gói B)"); ap.add_argument("--goi-c", action="store_true", help="chỉ các ca món từ tư thế lệch (bước 2 gói C)"); a = ap.parse_args(); ok = True
     if not a.ban_tay and not a.giong and not a.ban_ghi and not a.cu and not a.nua_o and not a.goi_c and not a.trung: ap.error("cần --ban-tay, --giong FILE hoặc --ban-ghi FILE (không có gì để kiểm)")
@@ -3071,6 +3197,9 @@ if __name__ == "__main__":
         ok &= kiem_goc()
         ok &= kiem_dinh_khien()
         ok &= kiem_dinh_sot()
+        ok &= kiem_dinh_khong_khien()
+        ok &= kiem_luot_doi_nhip()
+        ok &= kiem_luot_khoa_rieng()
         import kiem_canh; hong_c = []; kiem_canh.kiem(lambda ten, dung, *ct: (print("ĐẠT " if dung else "SAI ", ten, *(() if dung else ct)), dung or hong_c.append(ten))); ok &= not hong_c      # để CUỐI: bàn cảnh thay đồng hồ của não
         from vong_pro import VongPro
         s = {"nguoi": [{"id": "toi", "minh": True}, {"id": "m1", "minh": False}], "bong": [(1, 2, 3, 0, 0, 5, "A"), (2, 4, 3, 0, 0, 5, "B"), (3, 5, 3, 0, 0, 5, "")]}; s1, _ = VongPro._mot_kieu(None, s, {"toi": "A", "m1": ""}, None); VongPro.kieu_minh = set()
