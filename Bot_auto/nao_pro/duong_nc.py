@@ -13,7 +13,7 @@ Luật chọn (một cách chung cho mọi việc, không cấm lẻ từng ca):
      (tổng quãng ngang không đổi); đang thong thả (việc "cho", sân thoáng, đứng chỗ sạch) thì cho tốn tới `tra_thong_tha` px.
 Mọi cửa an toàn cũ (duyet_di, duyet_dat, tìm đường theo px thật) vẫn chạy sau đó trên hướng trả về; hàm ở đây chỉ chọn LÀN, không cho phép gì thêm.
 Số đo nền: tai_lieu/phan_tich/20261221_so_nua_o_tu_ban_ghi.md, do_dac/SO_DO.md mục 7 và L, pro_nen_tang.md A1-A3, A6. Chạy song song với ranh thì game giữ nguyên độ lệch (161 quãng ngang: trôi giữa 0 px)."""
-from duong import tam_px, VEC
+from duong import tam_px, VEC, BEN, o_cua      # nạp ĐẦU file: khi chơi thật choi.nap_phong gỡ nao/ khỏi sys.path, nạp trong hàm sẽ hỏng (lô 21 22/12 trận 1)
 from kieu import COT, HANG
 import nua_o
 
@@ -275,7 +275,6 @@ def truot_vao_tia(san, c, nl, x, y, v, h, now, tia=None, doi=False):
     """Hướng bị trượt nếu ô phía trước bị bịt và phím h còn trôi vào tia.
     Thử ngay và khi tới ngang tâm trong nhịp tới. Không thêm bom vào sân thật."""
     if h is None: return None
-    from duong import BEN, o_cua
     i = o_cua(x, y)
     if tia is None:
         # Lúc rẽ còn thời gian chờ phím cũ nhả, rồi mới tới bước có thể

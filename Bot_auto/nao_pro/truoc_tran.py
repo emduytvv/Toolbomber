@@ -123,12 +123,29 @@ def kiem_code():
     dong("code não có sửa dở chưa commit (chỉ xem)", None, "không" if not r else f"{len(r)} file: " + ", ".join(x[3:] for x in r[:8]) + (" …" if len(r) > 8 else ""))
 
 
+NAP_TRE_DUOC = {"vong_pro.py", "dieu_phong.py"}                             # vong_pro nạp choi / doc / giu_phim trong hàm TRƯỚC nap_phong; dieu_phong.tao_ph chạy ở tiến trình cha (hạ tầng). Đều đã chạy qua nhiều lô
+
+
+def kiem_nap_tre():
+    """lô 21 (22/12/2026): khi chơi thật choi.nap_phong gỡ nao/ khỏi sys.path + sys.modules; não nạp module của nao/ BÊN TRONG hàm sẽ ModuleNotFoundError giữa trận.
+    Bàn kiểm không gỡ nên không bắt. Soát tĩnh: dòng thụt lề `from X import` / `import X` với X là module của nao/, trong nao_pro/*.py (trừ bộ kiểm / đo) -> KHÔNG."""
+    ba = os.path.join(D, ".."); ten = {f[:-3] for f in os.listdir(os.path.join(ba, "nao")) if f.endswith(".py")}
+    mau = re.compile(r"^\s+(?:from\s+(\w+)\s+import|import\s+(\w+))")
+    sai = []
+    for f in sorted(os.listdir(D)):
+        if not f.endswith(".py") or f in NAP_TRE_DUOC or f.startswith(("kiem_", "dem_", "do_")) or f in ("truoc_tran.py", "dien_tap.py", "dat_lo.py"): continue
+        for i, l in enumerate(open(os.path.join(D, f), encoding="utf-8"), 1):
+            m = mau.match(l)
+            if m and (m.group(1) or m.group(2)) in ten: sai.append(f"{f}:{i}")
+    dong("não nạp module nao/ trong hàm (hỏng khi chơi thật)", not sai, "không" if not sai else "có ở " + ", ".join(sai[:6]) + ": chuyển lệnh nạp lên đầu file")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); ap.add_argument("--pid", type=int); ap.add_argument("--nhanh", action="store_true"); a = ap.parse_args()
     with open(os.path.join(D, "..", "cham", "quy_tac.json"), encoding="utf-8") as f: c = json.load(f)["truoc_tran"]
     kiem_may(c); pid_ok = kiem_game(c, a.pid)
     if pid_ok and not a.nhanh: kiem_ping(c, pid_ok)
-    kiem_viec(); kiem_code()
+    kiem_viec(); kiem_nap_tre(); kiem_code()
     xau = sum(x is False for x in KQ)
     print(f"KẾT LUẬN: {'NÊN ĐÁNH' if not xau else f'KHÔNG NÊN ĐÁNH ({xau} dòng KHÔNG): báo người dùng tắt bớt / sửa rồi kiểm lại'}", flush=True)
     return 1 if xau else 0
