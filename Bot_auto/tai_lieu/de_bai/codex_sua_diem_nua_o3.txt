@@ -1,0 +1,29 @@
+VÒNG 3 SỬA "đi nửa ô" + chỗ trú (cùng phiên sửa vòng 1–2; đây là VÒNG SỬA CUỐI, trần 3 vòng). ~45 phút. Viết tiếng Việt có dấu, câu ngắn. Đường dẫn tính từ ~/BomberTool/Bot_auto.
+
+ĐỌC TRƯỚC: tai_lieu/phan_tich/20261222_diem_nua_o_soi3.md (đọc hết, nhất là "Phán quyết Claude chính" cuối file); tai_lieu/ban_giao/buoc2_tru_nua_o_ban_giao.md (chỗ trú, agent Opus viết, nay đã gộp); báo cáo vòng 2 của bạn tai_lieu/phan_tich/20261222_diem_nua_o_sua2.md.
+BẢN ĐANG CÓ: HEAD (gồm 78aba09 = sửa vòng 2 của bạn + 8f45dde chỗ trú, gộp ở dc6d06b). Cấu hình lô 21 trong JSON: diem_nua_o true, dno.luon true, dno.co_vong FALSE, dno.tru TRUE. Bản để so: 94bdb85 (= tắt nua_o.diem_nua_o).
+
+VIỆC PHẢI SỬA (Claude chính đánh ĐÚNG), theo thứ tự:
+1. (soi3 #1, NẶNG) Thước trượt khi bom mới bịt ô tới: xét cả phần nhịp còn lại sau lúc bịt cộng trôi (v × (nhip_dai + tre_p95) − quãng đã qua tâm), không chỉ 28,5 ms sau tâm. Giữ quãng nhả phím cũ nếu đang rẽ. Ca bàn tay đúng ca soi dựng (ô 97 (310,260) giữ xuống, bịt 112 sau 2 ms; phải SAI trên HEAD).
+   Soi nói hướng dự phòng khi TẮT diem_nua_o cũng lọt: KHÔNG sửa nhánh tắt (đó là bản nền lô 20); chỉ ghi số vào báo cáo. Tắt diem_nua_o phải vẫn trùng mã băm 94bdb85.
+2. (Claude chính đo + soi3 #5, VỪA → làm trước lô) Bàn diễn tập `cd nao_pro/do && PY dien_tap_dinh.py 1004 1005` và `1018 1019` (mỗi hạt ~1 phút; đổi bản bằng NAO_CU=<thư mục có nao_pro + mon>): HEAD bí 1/1 mỗi hạt, ngay 0,06–0,13 s sau khi vòng thả, việc "cho".
+   Khoanh: bật co_vong (78aba09) → 0; tắt diem_nua_o → 0; HEAD tắt tru → vẫn bí; 445d98e tắt co_vong → 1004 sạch, 1018 bí. Tức lỗi ở chỗ nửa ô khi co_vong tắt: đi tới ô nối kiểu cũ, thả xong việc "cho" nhắm nửa ô / chốt / phanh làm mất đường lui. Tìm nhịp quyết định, sửa. Hai hạt phải sạch.
+3. (soi3 #3, VỪA) Chỗ trú: đọc vị trí máy của MẪU HIỆN TẠI trước ngưỡng tru_may 120 px (máy 116 px vẫn cho trú 1 nhịp).
+4. (soi3 #4, VỪA) Chốt hướng + phanh làm tụt trên đường 30,6 → 25,7 %, vòng xong 12 → 9 (trận giả). Giữ chốt an toàn; khi chốt bẻ hướng thì tính lại giờ tới ô thả; phanh không được ăn mất nhịp Space (hạt 7 trống 4,490 s ô 36). Báo số trước / sau.
+5. (soi3 #6 #7) Ca bàn tay: thêm giờ đến thật cho ca 33/34 và ca #1; ca trú (a)/(e) phải có mẫu thật ở điểm trú lúc tia cháy; thêm ca ép giữ trú qua tia, khoá, đổi đích, ca soi3 #2. Chỉ THÊM ca; ca cũ không sửa / xoá.
+Mọi phát hiện khác: KHÔNG làm. Thấy lỗi mới ngoài danh sách: ghi vào báo cáo, không tự sửa.
+KHÔNG làm: đổi tìm đường theo ô, đích, cửa an toàn, nối bom, món, thông số khác, giá trị co_vong / tru.
+
+Được sửa: nao_pro/nao_pro.py (chỉ _huong_diem, _diem_chot_huong, các hàm chỗ trú _tim_tru / _dat_tru / _cat_tru / _tot_tru / _chi_tru / _chon_tru / _la_tru / _duyet_di_tru / _sau_tru / _them_tru / _huong_tru / _ghi_tru, và hàm phụ mới của chúng), nao_pro/duong_nc.py (lan_doc_diem, lan_ngang_diem, diem_dung, truot_vao_tia, DNO và hàm phụ mới), nao_pro/thong_so_pro.json khối nua_o.dno (chỉ thêm khoá mới nếu cần), nao_pro/kiem_pro.py (chỉ THÊM ca, trong kiem_diem_nua_o / kiem_tru_nua_o).
+  Ngoài danh sách = KHÔNG đụng; buộc phải đụng thì dừng và báo.
+CẤM sửa (thước chấm, Claude chính giữ): Bot_auto/cham/, nao_pro/dat_lo.py, nao_pro/dem_*.py, nao_pro/mo_tran.py, nao_pro/do/, nao_pro/an_toan.py, truoc_tran.py, danh_lo.py, phong_lo.py,
+  phong_khoa.py, vong_pro.py, vong_noi.py, cua_pro.py, mon_danh.py, nua_o.py, bộ kiểm có sẵn, san_boss/, nao_boss_moi/, nao/, mon/, CLAUDE.md, CHOT.md, TIEN_DO.md, NOI_TIEP.md, tai_lieu/thiet_ke/.
+
+SỐ PHẢI ĐẠT: KHÔNG có ngưỡng tuyệt đối.
+  Tự kiểm: bàn tay `do_dac/nang.sh PY nao_pro/kiem_pro.py --ban-tay` đạt hết (đang 262 / 0) + ca mới (phải SAI trên HEAD); diễn tập hạt 1004 và 1018 sạch; cảnh 232433 (từ 92,0) và 060749 (từ 62,0 và 152,0) dính 0 hết đường 0; tắt diem_nua_o trùng mã băm 94bdb85; trận giả thu_dno.py (co_vong tắt, tru bật) trên đường / bom / vòng xong trước và sau.
+  Không tự chấm bàn cảnh đủ / trận thật. Không đạt thì KHÔNG tự chỉnh cho đẹp: báo số thật.
+
+Kiểm dài: KHÔNG tự chạy kiem_nhanh. Không ngồi chờ bằng sleep / vòng lặp. Lệnh nặng qua do_dac/nang.sh, mỗi lệnh chạy xong là thoát. Script tạm ở thư mục con mới dưới /private/tmp, chạy python -I.
+Không chạy / mở game, không gửi phím / chuột, không commit git, không tạo .bak, không in mật khẩu. PY = ~/SacNuocAutoClick/.venv/bin/python.
+
+BÁO CÁO: tai_lieu/phan_tich/20261222_diem_nua_o_sua3.md. VIẾT SỚM rồi bổ sung. Gồm: diff theo file : hàm; từng việc; số tự kiểm (số thật + lệnh); điều còn lo. Dòng cuối cùng: <!-- DU -->
