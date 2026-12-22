@@ -205,3 +205,71 @@ Không cập nhật: "phanh tại 36" (sửa code, xem trên), "1a / 1e ngang" v
 1. `quet_phim` chỉ chạy khi não đã chọn giữ đường kiểu một cột / hàng; bác thì giao về đường cũ nhịp đó (cùng mức an toàn bản trước mot_cot), không tự chọn hướng khác.
 2. Quét bảo thủ (tia trong cửa sổ coi như cháy suốt vết; nhịp ≥ 30 ms): có thể bác thừa. Phát lại lô 21 chưa thấy bác lần nào; trận thật chưa đo.
 3. Sửa #2 nằm trong `quyet` (ngoài danh sách hàm), đổi hành vi ở mọi chế độ (không gắn ba công tắc). Tắt: `tsp["mon"]["giu_mat_bo"] = false`. Mất khả năng "quay lại cứu cú tiêu" nếu game lấy hướng muộn hơn 8 ms (chưa đo).
+
+## VÒNG 2 (sau lô 22) · 22/12 ~12:45– · agent Opus · đề `tai_lieu/de_bai/agent_noi_luat_vong2.md`
+Script: `/private/tmp/claude-501/s/457364351353/scratchpad/agent_v2/` (chan.py, mua_tren.py, o_lau.py, dung.py, truoc_bom.py đọc bản ghi; dem2.py / soi_mua.py phát lại).
+**CÂY LÀM VIỆC KHÔNG ĐỔI MÃ NÃO.** Sửa tìm được nằm ngoài danh sách hàm được sửa (`quyet` dòng đầu + `_nhip_tha`) → theo đề: KHÔNG tự áp, để bản vá
+`tai_lieu/ban_giao/vong2_tren_nhe.patch` (`git apply --check` sạch) cho Claude chính duyệt. Số tự kiểm bên dưới chạy trên bản sao đã vá (`agent_v2/cay/`).
+
+### 1. Chẩn đoán (bản ghi thật; lô 21 = 085249 085603 085916, lô 22 = 122046 122353 122709)
+| | lô 21 | lô 22 |
+|---|---|---|
+| pha farm (> 14 thùng): giây / bom / bom mỗi phút | 44, 32, 37 s · 59, 36, 48 · 80, 68, 78 | 51, 49, 30 s · 44, 33, 35 · 52, 40, 70 |
+| pha đánh: bom / bom mỗi phút | 114, 108, 122 · 49, 44, 57 | 85, 82, 92 · 41, 37, 36 |
+| quả múa cả trận (pro_don) | 82, 72, 87 | 64, 63, 54 (−25 %) |
+| giây việc MÚA (pha đánh) thân ở đường CỘT (\|lệch ngang\| ≥ 15) / quả múa bấm lúc đó | 35,5 s / **0** | 63,9 s / **0** |
+| giây việc múa ngoài đường cột / quả múa | 140,8 s / 235 (1,67 quả/s) | 122,7 s / 176 (1,43) |
+| bấm ở \|lệch ngang\| ≥ 12 (mọi quả) | (chỉ 085249) múa 0, farm 0, vòng 3 | (3 trận) múa 3, farm 2, vòng 4 |
+| ở trong ô trước khi bấm (giữa, múa / farm / vòng) | 0,04–0,07 / 0,05–0,07 / 0,08–0,10 s | 0,04–0,07 / 0,04–0,07 / 0,07–0,14 s |
+| px đi thật mỗi chuyến so đi giữa ô (`pro_duong_px` them, múa) | — | −19 / −23 / −18 px (đường KHÔNG dài ra) |
+| vòng lên kế hoạch 2 quả (k = 1, K = 2) / xong 2 quả | 18, 20, 18 / 9, 11, 10 | 12, 9, 22 / 4, 3, 10 |
+| vòng 2 quả bỏ sau quả 1 (dung_keo + rut) | 8, 9, 8 | 8, 6, 12 (tỉ lệ như cũ) |
+| đứng yên: pha farm / pha đánh (s) | 11,3 11,0 11,8 / 8,3 7,5 6,7 | 10,2 13,5 9,2 / 6,3 7,8 10,3 |
+**Gốc (lỗi, không phải luật):** trận thật nhịp đủ ~3,5–4,2 ms > `tran_dat` 2,4 ms → quả múa và farm (có thùng) gần như LUÔN bị hoãn (`hoan_nhip_sau`) sang NHỊP NHẸ
+`_nhip_tha`. Đầu `quyet` (nao_pro.py:183) đặt `cua.tren_duong = False`; nhịp nhẹ không gọi `_huong_diem` nên cờ vẫn False → `cua_pro.duyet_dat` bác `sat_ranh`
+bằng hộp 15 px (lệch 17 > 15) mà KHÔNG được hỏi thước `bom_chac` → nhịp đủ kế lại hoãn → … Trên đường cột quả múa / farm KHÔNG BAO GIỜ bấm được (trừ kẹt 0,5 s
+`ket_ranh`). Lô 21 ít ở đường cột nên khó thấy; lô 22 gấp đôi giây múa trên đường cột → mất ~25 % quả múa → ít gốc → ít vòng 2 quả (vòng xây trên gốc), gốc nối tụt.
+Đường hàng (lệch xuống 8,5 < 15) không dính lỗi này: quả múa trên đường hàng 39 → 40.
+Farm chậm: farm cũng qua nhịp nhẹ nên dính cùng lỗi khi trên đường cột (ít: farm chỉ đi đường khi không tốn); phần lớn chênh là trận (122709 farm nhanh nhất cả 6 trận, 30 s;
+122046 / 122353 dài 51 / 49 s nhưng đứng yên pha farm không khác). Chưa tách được thêm.
+**Phát lại (quỹ đạo lô 22, đồng hồ cố định = KHÔNG hoãn):** công tắc không đổi số quyết định bấm: Space mặc định 166 / 156 / 158; tắt ca_duong 167 / 155 / 159; tắt vong_mem
+166 / 149 / 151; tắt mot_cot 165 / 156 / 158; tắt cả ba 166 / 147 / 148. → Không công tắc nào tự làm ít bom; phát lại đồng hồ cố định không tái hiện lỗi (không có nhịp nhẹ).
+**Phát lại như trận thật** (`TRAN_DAT=-1`: quả nào cũng hoãn sang nhịp nhẹ; `soi_mua.py`, 122353 / 122046):
+| | trước vá | sau vá (tren_nhe) |
+|---|---|---|
+| quả múa bấm trên đường cột | **0 / 0** (khớp trận thật) | 28 / 14 |
+| quả múa / farm | 67 / 62 · 33 / 37 | 84 / 73 · 38 / 40 |
+| Space cả trận | 122 / 124 | 145 / 138 (+19 / +11 %; không hoãn: 156 / 166) |
+| hết đường | 0 / 0 | 0 / 0 |
+Còn lại trên đường cột: bác `sat_ranh` khi `bom_chac` sai (đang chạy dọc sát ranh hàng: bom có thể rơi hàng kế, đúng vật lý) hoặc thân lệch ≥ 15 mà não không ở trạng thái đường.
+
+### 2. Bản vá đề xuất (CHƯA áp): `tai_lieu/ban_giao/vong2_tren_nhe.patch`
+- `nao_pro.py : quyet` dòng 183: lưu `self._tren_cu = self.cua.tren_duong` trước khi xoá.
+- `nao_pro.py : _nhip_tha`: có quả hoãn (`tha`, cùng ô với nhịp hoãn: đã có sẵn điều kiện `i0 == tha[0]`) và `dno.tren_nhe` → `cua.tren_duong = self._tren_cu`.
+- `duong_nc.py : DNO` thêm `"tren_nhe": True` (công tắc; false = như cũ). Không đổi JSON.
+An toàn: chỉ cho cửa đặt dùng `bom_chac` (bom CHẮC rơi ô đang đứng, có tính phím đang giữ + trôi) như nhịp đủ đã làm; cửa sống còn (`_duyet_sau`, `thu_loi`, `_chen_duoc`) không đổi.
+Mã băm tắt ba công tắc không đổi theo cách dựng (đồng hồ cố định không có nhịp nhẹ có `tha`); đã chạy lại, xem mục 3.
+Đáng lo: trận thật CHƯA từng bấm quả múa / farm từ đường cột (thân lấn 13 px sang cột bên lúc bấm); diễn tập dùng đồng hồ tăng dần (có nhịp hoãn) nhưng CHƯA đếm số lần nhánh mới thật sự chạy trong diễn tập.
+
+### 3. Số tự kiểm (bản sao đã vá `agent_v2/cay/` = nao_pro + nao + mon chép từ HEAD, cham / do_dac là link; `chay_kiem.sh`, `chay_kiem2.sh`)
+- Bàn tay `cay/nao_pro/kiem_pro.py --ban-tay` (qua nang.sh): **282 ĐẠT, 0 SAI, "ĐẠT HẾT"**.
+- Diễn tập `NAO_CU=cay dien_tap_dinh.py` 1004 1005 / 1012 1013 / 1018 1019: dính 0, hết đường 0, văng 0 cả ba.
+- Cảnh (`canh_cay.py`, 5 s): 232433 từ 92 phim_tre 1–3: 0 / 0; 060749 từ 152 phim_tre 1–3: 0 / 0; 060749 từ 62 phim_tre 2, 3: 0 / 0;
+  060749 từ 62 phim_tre 1: dính 65,921 ô (12, 2) "rình gốc sắp nổ" = ca biết trước (lượt 3 mục a), không thêm ca mới.
+- Mã băm (012959, 7.746 nhịp): tắt ba công tắc `a4e275d66e667464`; tắt diem_nua_o `7803fbdc1cfb2a72`. Đều trùng.
+- Phát lại 3 trận lô 21 + 3 trận lô 22 (bản HEAD, đồng hồ cố định; `t_l21_mac.txt`, `t_mac_dinh.txt`): nhịp muốn đi nửa ô 31,2 / 35,9 / 28,3 % và 32,8 / 35,8 / 34,2 %;
+  vòng xong 11 / 10 / 10 và 8 / 7 / 10; Space 190 / 167 / 180 và 166 / 156 / 158; hết đường 0 cả 6. Bản vá không đổi các số này (đồng hồ cố định không có nhịp nhẹ có quả hoãn);
+  số của bản vá là bảng "phát lại như trận thật" ở mục 1.
+
+### 4. Việc 3 (tăng thời gian đi nửa ô): CHƯA làm (hết ngân sách sau chẩn đoán + bản vá). Số để làm tiếp
+- Nhịp não muốn đi nửa ô (phát lại quỹ đạo lô 22): 32,8 / 35,8 / 34,2 %; tắt ca_duong 25,0 / 25,0 / 25,5; tắt vong_mem 22,0 / 24,7 / 20,5; tắt mot_cot 31,9 / 34,4 / 33,1;
+  tắt cả ba 16,3 / 16,5 / 14,5. Quỹ đạo lô 21 (bản hiện tại): 31,2 / 35,9 / 28,3.
+- Lý do không đi tính theo NHỊP (không theo lần ghi; 122046 mặc định): het_lan 1900, di_vong 1210, hai_tia 1146, lich_no 911, co_vong 806, noi_giua 472, lay_mon 343, cho_hep 328.
+  Lô 21 quỹ đạo: het_lan 1863 / 2313 / 2230, hai_tia 1466 / 1109 / 1391, di_vong 1101 / 871 / 761, noi_giua 919 / 800 / 620.
+- Gợi ý (chưa thử): het_lan = 3 ô nhìn trước (`nhin` 3) phải trống làn bên → thử "đi trên đường tới ô trước chỗ bị chặn rồi mới về" (nhin 2 + về giữa ở ô cuối);
+  hai_tia: cửa `dung_xa` 1 s của sửa lượt 2 (cột mình + cột bên cùng có tia trong quãng + 1 s) có thể rộng; noi_giua: `noi_du` 0,1 s.
+  Nên làm SAU khi lô 23 (có bản vá) cho số bom thật: bản vá đổi quỹ đạo, lý do sẽ đổi theo.
+
+### 5. Còn lo / việc dở (thứ tự ưu tiên)
+1. Claude chính duyệt + áp `vong2_tren_nhe.patch` (ngoài danh sách hàm), cho Codex soi, đánh lô 23: đo quả múa trên đường cột, bom / phút pha farm và đánh, gốc nối, vòng 2 quả.
+2. Việc 3 (mục 4). 3. Farm chậm: tách thêm sau lô 23 (nếu còn chậm khi đã bấm được trên đường cột).

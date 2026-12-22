@@ -1,0 +1,31 @@
+--- a/Bot_auto/nao_pro/nao_pro.py
++++ b/Bot_auto/nao_pro/nao_pro.py
+@@ -180,7 +180,7 @@
+
+     # ---- 1 nhịp ----
+     def quyet(self, ban, tam, s, sks, giu):
+-        self.cua.tren_duong = False; self._tru_o = {}; self._tru_chon = None
++        self._tren_cu = self.cua.tren_duong; self.cua.tren_duong = False; self._tru_o = {}; self._tru_chon = None      # _tren_cu: nhịp nhẹ (_nhip_tha) dùng lại (vòng 2 nới luật, dno.tren_nhe)
+         if not self.danh: return super().quyet(ban, tam, s, sks, giu)
+         self.t_dau_nhip = time.perf_counter(); self.nhe, self.hoan = self.hoan, False; self.luot += 1; self.so_tinh = 0; self.bam = []; self.s_tho = s; self.sks = sks; self.cua.ranh_thuoc = False; self.cua.giu = giu
+         if self.lech or self.do_bom:
+@@ -323,6 +323,7 @@
+         if any(n.nhot and not n.guc and (self.dich_tt.get(n.id) or {}).get("nhot") is None for n in ban.may): return None      # địch vừa bị nhốt: cơ hội lao tới chạm, phải tính đủ lại ngay
+         if tha and i0 != tha[0] or any(k.loai in ("bong_moi", "thung_vo", "thung_day", "khoang_mat") for k in sks): return None      # thế trận vừa đổi: quyết định cũ không còn đáng tin
+         if self.mon.cho_nem and self.mon.cho_nem.get("vung"): return None      # vừa ném Phi tiêu, quả chưa nổ: nhịp nào cũng tính đủ để đi theo lối thoát (không giữ hướng cũ)
++        if tha and self.dno and self.dno.get("tren_nhe"): self.cua.tren_duong = self._tren_cu      # VÒNG 2 nới luật (lô 22): quả hoãn được duyệt ở nhịp nhẹ, cùng ô với nhịp hoãn -> giữ cờ "đang trên đường" của nhịp đó (đầu quyet xoá nó), không thì trên đường cột (|lệch| 17 > hộp 15) cửa bác sat_ranh mãi: lô 22 có 0 quả múa / farm bấm ở |lệch ngang| >= 15
+         self.ban, self.tam, self.now = ban, tam, s["t"]; tt = self.tt; tt.cap_nhat(s, ban, sks, tam)
+         self._ghi_mang()
+         if tt.ngung_noi: return None      # Bỏ hướng và lệnh hoãn, tính đủ để chạy ra khỏi tia.
+--- a/Bot_auto/nao_pro/duong_nc.py
++++ b/Bot_auto/nao_pro/duong_nc.py
+@@ -229,6 +229,9 @@
+                                       # nên chỉ xê mot_e px về phía tia rồi so chuẩn dính 316 (không 256 ở điểm, không sai số 3-4 px theo tốc). 17 px: 285 + 15 = 300 < 316; đi ngang sát hơn 16 px là bác
+     "tre_viec": ["mua", "noi"],       # (lượt 3) ca_duong, KHÔNG có vòng nối: chỉ các việc có hẹn giờ này mới chặn căn qua tâm làm trễ ô đầu (tre_re; có vòng: mọi việc như cũ).
+                                       # Lượt 2 chặn mọi việc: phát lại lô 21 tụt nhịp muốn đi nửa ô 35-41 % -> 26-33 %. Cảnh 232433 giây 94,94 (hết đường) là việc múa: vẫn chặn
++    # ---- VÒNG 2 (sau lô 22)
++    "tren_nhe": True,                 # nhịp NHẸ duyệt quả hoãn (hoan_nhip_sau) giữ cờ cua.tren_duong của nhịp hoãn (cùng ô): cửa đặt dùng thước bom_chac như nhịp đủ.
++                                      # false = như cũ: trận thật (nhịp đủ > tran_dat 2,4 ms nên quả múa / farm gần như luôn qua nhịp nhẹ) không bao giờ bấm được trên đường cột
+ }
+
+

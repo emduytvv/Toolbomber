@@ -229,6 +229,9 @@ DNO = {
                                       # nên chỉ xê mot_e px về phía tia rồi so chuẩn dính 316 (không 256 ở điểm, không sai số 3-4 px theo tốc). 17 px: 285 + 15 = 300 < 316; đi ngang sát hơn 16 px là bác
     "tre_viec": ["mua", "noi"],       # (lượt 3) ca_duong, KHÔNG có vòng nối: chỉ các việc có hẹn giờ này mới chặn căn qua tâm làm trễ ô đầu (tre_re; có vòng: mọi việc như cũ).
                                       # Lượt 2 chặn mọi việc: phát lại lô 21 tụt nhịp muốn đi nửa ô 35-41 % -> 26-33 %. Cảnh 232433 giây 94,94 (hết đường) là việc múa: vẫn chặn
+    # ---- VÒNG 2 (sau lô 22)
+    "tren_nhe": True,                 # nhịp NHẸ duyệt quả hoãn (hoan_nhip_sau) giữ cờ cua.tren_duong của nhịp hoãn (cùng ô): cửa đặt dùng thước bom_chac như nhịp đủ.
+                                      # false = như cũ: trận thật (nhịp đủ > tran_dat 2,4 ms nên quả múa / farm gần như luôn qua nhịp nhẹ) không bao giờ bấm được trên đường cột
 }
 
 
