@@ -1,0 +1,14 @@
+Đã hoàn tất 5 việc vòng 3. Không đổi thông số, không sửa bản ghi, không commit.
+
+| Phép kiểm | Kết quả |
+|---|---|
+| Bàn tay | 269 đạt, 0 sai |
+| 7 ca mới trên a24d414 | Cả 7 đều sai như yêu cầu |
+| Hạt 1004 và 1018 | 0 dính, 0 bí, 0 văng |
+| Ba cảnh yêu cầu | 0 dính, 0 bí |
+| Tắt điểm nửa ô | Trùng mã băm 7.746 quyết định với 94bdb85 |
+| Ca bịt ô 112 | 336,95 → 217,07 px² |
+
+**Còn lo:** Trận giả tăng thời gian trên đường từ 25,71% lên 26,37%. Số bom giảm từ 118 xuống 110. Vòng xong giảm từ 9 xuống 6. Ca dựng soi #2 vẫn dính ở cả hai chế độ trú.
+
+Đã ghi đủ [báo cáo vòng 3](Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua3.md), kết thúc bằng `<!-- DU -->`.

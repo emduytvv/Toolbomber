@@ -1,0 +1,1977 @@
+OpenAI Codex v0.177.4
+--------
+workdir: /Users/mai.ngx/BomberTool
+model: gpt-6.3-astra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a294ae-6598-7ce2-822b-4b264f3eb3d2
+--------
+user
+LÀM TIẾP (phiên này vừa bị ngắt vì tài khoản hết lượt, nay đã có lượt lại). KHÔNG làm lại từ đầu.
+Đề bài gốc vẫn là tai_lieu/de_bai/codex_sua_diem_nua_o3.txt (đọc lại nếu cần). Cây làm việc đang có phần sửa DỞ của chính bạn (git diff HEAD -- Bot_auto/nao_pro: duong_nc.py, nao_pro.py, kiem_pro.py, khoảng +194 / −9). Báo cáo tai_lieu/phan_tich/20261222_diem_nua_o_sua3.md mới có phần đầu "Đang kiểm".
+Lưu ý: HEAD đã đổi (Claude chính thêm commit đẩy GitHub: .gitignore, bản ghi trận, file phiên khác). Mã não nao_pro / nao / mon KHÔNG đổi so với a24d414. Bản ghi trong do_dac/ban_ghi nay được git theo dõi: đừng sửa / xoá bản ghi.
+Việc: kiểm phần đã sửa, làm nốt việc 1–5 theo đề bài, chạy đủ phần tự kiểm trong đề bài (bàn tay qua do_dac/nang.sh, ca mới SAI trên a24d414, diễn tập hạt 1004 và 1018, cảnh 232433 và 060749, tắt diem_nua_o trùng mã băm 94bdb85, trận giả trước / sau), rồi viết đủ báo cáo, dòng cuối <!-- DU -->. Mọi luật an toàn và danh sách file được / cấm sửa như đề bài gốc. Không commit.
+
+warning: clamping SessionEnd hook timeout to 3s in /Users/mai.ngx/.codex/plugins/cache/openai-codex/codex/1.0.6/hooks/hooks.json
+codex
+Mình sẽ nối từ phần sửa đang có, kiểm lại diff với a24d414 và dùng lại các phép đo đã chạy trên đúng mã đó. Mình sẽ không sửa bản ghi trận.
+exec
+/bin/zsh -lc 'cd Bot_auto && git rev-parse --short HEAD && git diff --stat a24d414 HEAD -- nao_pro nao mon; git diff --stat HEAD -- nao_pro; ls /private/tmp/hlm21v3.3GNtQpiO; cat tai_lieu/phan_tich/20261222_diem_nua_o_sua3.md; git diff HEAD -- nao_pro/nao_pro.py nao_pro/duong_nc.py' in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+ec85a02
+ Bot_auto/nao_pro/duong_nc.py |   9 ++-
+ Bot_auto/nao_pro/kiem_pro.py | 131 +++++++++++++++++++++++++++++++++++++++++++
+ Bot_auto/nao_pro/nao_pro.py  |  63 +++++++++++++++++++--
+ 3 files changed, 194 insertions(+), 9 deletions(-)
+a24d41411.txt
+a24d4147.txt
+bamv3.py
+canhv3.py
+dau3.py
+dta24d4141004
+dta24d4141018
+dtghim1004
+dtghim1018
+dtsua1004
+dtsua1018
+dtthu10040.606
+dtthu10040.999
+dtthu10180.656
+dtthu10180.999
+hat1004
+hat1018
+napv3.py
+ranhv3.py
+sua11.txt
+sua7.txt
+truv3.py
+tta24d4141004
+tta24d4141018
+ttghim1004
+ttghim1018
+ttsua1004
+ttsua1018
+ttthu10040.606
+ttthu10040.999
+ttthu10180.656
+ttthu10180.999
+vea24d41411
+vea24d4147
+vephanh
+vesua7
+# Đi nửa ô và chỗ trú · vòng sửa 3
+
+Mốc nhận việc a24d414. Cấu hình lô 21 bật điểm, lượn và trú. Tắt co_vong. Đối chứng tắt điểm với 94bdb85.
+
+## Đang kiểm
+- Trượt khi bịt 112, đường lui hạt 1004 và 1018, khoảng cách máy tới chỗ trú, giờ tới ô thả.
+- Sẽ bổ sung kết quả bàn tay, cảnh, phát lại và trận giả.
+diff --git a/Bot_auto/nao_pro/duong_nc.py b/Bot_auto/nao_pro/duong_nc.py
+index 0206958..e775ccc 100644
+--- a/Bot_auto/nao_pro/duong_nc.py
++++ b/Bot_auto/nao_pro/duong_nc.py
+@@ -261,8 +261,9 @@ def lan_doc_diem(san, c, nl, x, y, v, o, sau, now, cho=(), tra=None, s_cu=None,
+                 bit = SimpleNamespace(luoi=san.luoi, khoang=san.khoang, bong=san.bong | {o[1]})
+                 hy = 2 if y1 > y else 3
+                 dr = VEC[hy][1]
+-                py = y + dr * min(v * c["nhip_dai"], max(0, dr * (cy - y)))
+-                p = di_dung.diem_truot(bit, x if tren else cx + s * D, py, hy, troi, now)
++                q = min(v * c["nhip_dai"], max(0, dr * (cy - y)))
++                p = di_dung.diem_truot(bit, x if tren else cx + s * D, y + dr * q,
++                                       hy, v * c["nhip_dai"] - q + troi, now)
+                 if nua_o.dinh(*p, tia_truot, v, nl):
+                     ly = "het_lan"; continue
+         ung.append((s != s_cu, tia_ben, abs(ex - s * D), s))
+@@ -294,7 +295,9 @@ def truot_vao_tia(san, c, nl, x, y, v, h, now, tia=None, doi=False):
+     dx, dy = VEC[h]
+     q = min(v * c["nhip_dai"], max(0, (cx - x) * dx + (cy - y) * dy))
+     a, b = x + dx * q, y + dy * q
+-    p = di_dung.diem_truot(bit, a, b, h, v * c["tre_p95"], now)
++    # Bịt ngay sau mẫu: phím còn ép đến hết nhịp rồi mới trôi khi nhả.
++    # q đã dùng để tới tâm. Khi rẽ, chốt hướng thử riêng cả vị trí sau nhả phím cũ.
++    p = di_dung.diem_truot(bit, a, b, h, v * (c["nhip_dai"] + c["tre_p95"]) - q, now)
+     if p[g // 2] != (a, b)[g // 2] and nua_o.chong(*p, tia) > nua_o.chong(a, b, tia) and nua_o.dinh(*p, tia, v, nl):
+         return g
+     return None
+diff --git a/Bot_auto/nao_pro/nao_pro.py b/Bot_auto/nao_pro/nao_pro.py
+index 5d7a6e5..6a362cd 100644
+--- a/Bot_auto/nao_pro/nao_pro.py
++++ b/Bot_auto/nao_pro/nao_pro.py
+@@ -1270,6 +1270,30 @@ class NaoPro(VongNoi, BoNao):
+ 
+     # ---- ĐIỂM NỬA Ô (người dùng 22/12/2026 ~06:10: "đi nửa ô chỉ khác điểm đứng của ô thôi mà vẫn ở ô đó, vẫn move kiểu bình thường"; số + luật: duong_nc.DNO, lan_ngang_diem) ----
+     dno = None
++    def _diem_gio_tha(self, duong, i0, x, y, v, giu, h):
++        """Giờ sớm tới vùng bấm sau một nhịp bẻ hướng, theo đúng đường đang đi."""
++        dt = self.dt_mau
++        if giu is not None and giu != h:
++            x, y = di_dung.diem_truot(self.san, x, y, giu, v * self.dnc["tre_p95"], self.now)
++            dt += self.dnc["tre_p95"]
++        x, y = di_dung.diem_truot(self.san, x, y, h, v * self.dt_mau, self.now)
++        t = self.now + dt
++        o = self.kh["o"]
++        for j, den, roi in duong:
++            if j == i0 and j != o:
++                t = max(t, roi)
++                continue
++            a, b = tam_px(j)
++            if j == o:
++                bien = O_PX / 2 - self.tsp["bien_space"]
++                return t + (max(0, abs(x - a) - bien) + max(0, abs(y - b) - bien)) / v
++            t += (abs(x - a) + abs(y - b)) / v
++            if roi < MAI: t = max(t, roi)
++            x, y = a, b
++        # Đang làm việc xen giữa. Dùng số bước đã có của vòng, không tìm đường mới.
++        buoc = self.kh.get("buoc", {}).get(duong[-1][0])
++        return t + buoc * O_PX / v if buoc is not None else MAI
++
+     def _diem_chot_huong(self, duong, i0, x, y, v, giu, h):
+         """Kiểm cả hướng dự phòng. Cửa đi vẫn duyệt trên sân thật như cũ."""
+         if self.dang[0] in ("day", "khoan", "cham", "dinh", "ra_kip", "nhay", "nem", "da", None) or self.lech is not None:
+@@ -1286,7 +1310,12 @@ class NaoPro(VongNoi, BoNao):
+         if g is None: return h
+         qua = len(duong) > 1 or duong[0][0] != i0
+         # Về tâm ngược chiều trượt trước, lùi dọc theo làn nếu hướng ấy bị bác.
+-        for ve in (di_dung.NGUOC[g], di_dung.NGUOC[h], g):
++        lui = (di_dung.NGUOC[g], di_dung.NGUOC[h])
++        if self.kh:
++            # Chỉ đổi ưu tiên giữa hai hướng tránh. Không chạy về phía trượt để kịp giờ.
++            han = self.kh["tha"] + self.tsp["vong"]["tre_nhat"]
++            lui = sorted(lui, key=lambda u: max(0, self._diem_gio_tha(duong, i0, x, y, v, giu, u) - han))
++        for ve in (*lui, g):
+             if truot(ve) is None and self.cua.duyet_di(x, y, ve, san, qua)[0]:
+                 self.cua.tren_duong = False
+                 self._dnc_ghi(None, False, i0, "lich_no")
+@@ -1327,10 +1356,18 @@ class NaoPro(VongNoi, BoNao):
+             k = self._dnc_can(X - x, X - px, tren, VEC[giu][0] if giu is not None else 0, c["dx_vao"])
+             # Nếu bấm tiếp tới mẫu sau, khi nhả vẫn còn trôi theo phím căn.
+             den_phanh = v * (self.dt_mau + c["tre_p95"])
++            phanh = False
+             if k and k * ex >= 0 and k * ex + den_phanh >= O_PX / 2:
+-                self._dnc_ghi(None, False, i0, "sat_ranh")
+-                self._dnc_dc = True
+-                return 1 if ex > 0 else 0
++                # Cắt ngay phím ngang. Nếu còn trong hộp đặt và trôi hết vẫn
++                # cùng ô thì lắc dọc luôn, tránh đảo ngang rồi phải căn lại.
++                if abs(ex) + max(v * c["tre_p95"], self.ts["bien_space"]) < O_PX / 2:
++                    k = 0
++                    # Tính đủ đến khi thân thật về trong một quãng trôi quanh tâm.
++                    phanh = abs(ey) > v * c["tre"]
++                else:
++                    self._dnc_ghi(None, False, i0, "sat_ranh")
++                    self._dnc_dc = True
++                    return 1 if ex > 0 else 0
+             a, b = c["dung_y"]; e = py - cy
+             if k: h = 0 if k > 0 else 1
+             elif giu == 3: h = 2 if e < a else 3
+@@ -1339,11 +1376,24 @@ class NaoPro(VongNoi, BoNao):
+             if not k and abs(ey) + den_phanh >= O_PX / 2:
+                 h = 2 if ey < 0 else 3
+             if truot(h): return self._dnc_ghi(None, False, i0, "het_lan")
+-            cua.tren_duong = tren; self._dnc_ghi(("cot", s), tren, i0, ""); self._dnc_dc = bool(k)
++            cua.tren_duong = tren; self._dnc_ghi(("cot", s), tren, i0, ""); self._dnc_dc = bool(k) or phanh
+             return h
+         q = duong_nc.chay(duong, i0)
+         if q is None: return self._dnc_ghi(None, False, i0, "")
+         truc, buoc, o, sau = q; o_day = o                                    # làn bên / dưới chỉ đòi trống ở dno.nhin ô đầu (lan_doc_diem / lan_ngang_diem); lịch nổ quét cả quãng
++        if (not dm["co_vong"] and viec == "cho" and i0 in cho and not sach
++                and len(o) == 2 and sau is not None and dich in self.kq.sach):
++            # Vừa thả, phải rẽ ngay ở ô kế. San tính bước sau từ tâm ô rẽ,
++            # nhưng bước đầu có thể giữ lệch tới lech_re về phía NGƯỢC lối ra.
++            # Nếu quãng thiếu đó ăn hết dư, căn về tâm khi cửa còn cho phép.
++            re = next((h for h, j in BEN[o[1]] if j == sau), None)
++            if re is not None and re // 2 != truc:
++                thieu = -ex * VEC[re][0] - ey * VEC[re][1]
++                if (thieu > v * c["tre"] and min(thieu, self.ts["lech_re"]) > v * self.kq.du(dich)
++                        and not truot(re) and cua.duyet_di(x, y, re, san, True)[0]):
++                    self._dnc_ghi(None, False, i0, "di_vong")
++                    self._dnc_dc = True
++                    return re
+         if not c["doc" if truc else "ngang"]: return self._dnc_ghi(None, False, i0, "")
+         if not duong_nc.mo(san, cho, o[1]):                                  # bom vừa bịt ô tới: như _huong_nc
+             self._dnc_ghi(None, False, i0, "het_lan")
+@@ -1432,7 +1482,8 @@ class NaoPro(VongNoi, BoNao):
+           - không máy nào cách P dưới tru_may px (máy thả 1 quả ở hàng dưới là hết chỗ trú)"""
+         c = {**_TRU, **self.dno}; nl = self.cua.nl; v = san.v; i0 = o_cua(x, y); tp = self.dnc["tre_p95"]; troi = v * tp; e = nua_o.sai_so(v, nl); gan = 1.5
+         D0 = self.cua.diem_toi(x, y, giu, tp) if giu is not None else (x, y); dau = [(x, y)] + ([D0] if abs(D0[0] - x) + abs(D0[1] - y) > 0.01 else [])
+-        dich = [(z["x"], z["y"]) for z in self.td.dich]; ra = []
++        # tim2 chạy trước _nhin_dich. Đọc đúng mẫu đang dùng để dựng sân.
++        dich = [(m.x2, m.y2) for m in self.ban.may if m.song and not m.guc and not m.nhot]; ra = []
+         for i in [i0] + [j for _, j in BEN[i0]]:
+             d = i + COT
+             if d >= N or not san.khoang[i] or not san.di[i] or (i in san.bong and i != i0) or san.khoang[i][0][0] - now > c["tru_xa"]: continue
+
+exec
+/bin/zsh -lc 'cd Bot_auto && P=$HOME/SacNuocAutoClick/.venv/bin/python; D=/private/tmp/hlm21v3.3GNtQpiO; A=/private/tmp/claude-501/s/457364351353/scratchpad/agent_td; export PYTHONDONTWRITEBYTECODE=1; cat tai_lieu/de_bai/codex_sua_diem_nua_o3.txt; git diff --check -- nao_pro; cat $D/hat*|tail -3; cat $D/napv3.py; git status --short -- nao_pro do_dac/ban_ghi |head -4' in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+VÒNG 3 SỬA "đi nửa ô" + chỗ trú (cùng phiên sửa vòng 1–2; đây là VÒNG SỬA CUỐI, trần 3 vòng). ~45 phút. Viết tiếng Việt có dấu, câu ngắn. Đường dẫn tính từ ~/BomberTool/Bot_auto.
+
+ĐỌC TRƯỚC: tai_lieu/phan_tich/20261222_diem_nua_o_soi3.md (đọc hết, nhất là "Phán quyết Claude chính" cuối file); tai_lieu/ban_giao/buoc2_tru_nua_o_ban_giao.md (chỗ trú, agent Opus viết, nay đã gộp); báo cáo vòng 2 của bạn tai_lieu/phan_tich/20261222_diem_nua_o_sua2.md.
+BẢN ĐANG CÓ: HEAD (gồm 78aba09 = sửa vòng 2 của bạn + 8f45dde chỗ trú, gộp ở dc6d06b). Cấu hình lô 21 trong JSON: diem_nua_o true, dno.luon true, dno.co_vong FALSE, dno.tru TRUE. Bản để so: 94bdb85 (= tắt nua_o.diem_nua_o).
+
+VIỆC PHẢI SỬA (Claude chính đánh ĐÚNG), theo thứ tự:
+1. (soi3 #1, NẶNG) Thước trượt khi bom mới bịt ô tới: xét cả phần nhịp còn lại sau lúc bịt cộng trôi (v × (nhip_dai + tre_p95) − quãng đã qua tâm), không chỉ 28,5 ms sau tâm. Giữ quãng nhả phím cũ nếu đang rẽ. Ca bàn tay đúng ca soi dựng (ô 97 (310,260) giữ xuống, bịt 112 sau 2 ms; phải SAI trên HEAD).
+   Soi nói hướng dự phòng khi TẮT diem_nua_o cũng lọt: KHÔNG sửa nhánh tắt (đó là bản nền lô 20); chỉ ghi số vào báo cáo. Tắt diem_nua_o phải vẫn trùng mã băm 94bdb85.
+2. (Claude chính đo + soi3 #5, VỪA → làm trước lô) Bàn diễn tập `cd nao_pro/do && PY dien_tap_dinh.py 1004 1005` và `1018 1019` (mỗi hạt ~1 phút; đổi bản bằng NAO_CU=<thư mục có nao_pro + mon>): HEAD bí 1/1 mỗi hạt, ngay 0,06–0,13 s sau khi vòng thả, việc "cho".
+   Khoanh: bật co_vong (78aba09) → 0; tắt diem_nua_o → 0; HEAD tắt tru → vẫn bí; 445d98e tắt co_vong → 1004 sạch, 1018 bí. Tức lỗi ở chỗ nửa ô khi co_vong tắt: đi tới ô nối kiểu cũ, thả xong việc "cho" nhắm nửa ô / chốt / phanh làm mất đường lui. Tìm nhịp quyết định, sửa. Hai hạt phải sạch.
+3. (soi3 #3, VỪA) Chỗ trú: đọc vị trí máy của MẪU HIỆN TẠI trước ngưỡng tru_may 120 px (máy 116 px vẫn cho trú 1 nhịp).
+4. (soi3 #4, VỪA) Chốt hướng + phanh làm tụt trên đường 30,6 → 25,7 %, vòng xong 12 → 9 (trận giả). Giữ chốt an toàn; khi chốt bẻ hướng thì tính lại giờ tới ô thả; phanh không được ăn mất nhịp Space (hạt 7 trống 4,490 s ô 36). Báo số trước / sau.
+5. (soi3 #6 #7) Ca bàn tay: thêm giờ đến thật cho ca 33/34 và ca #1; ca trú (a)/(e) phải có mẫu thật ở điểm trú lúc tia cháy; thêm ca ép giữ trú qua tia, khoá, đổi đích, ca soi3 #2. Chỉ THÊM ca; ca cũ không sửa / xoá.
+Mọi phát hiện khác: KHÔNG làm. Thấy lỗi mới ngoài danh sách: ghi vào báo cáo, không tự sửa.
+KHÔNG làm: đổi tìm đường theo ô, đích, cửa an toàn, nối bom, món, thông số khác, giá trị co_vong / tru.
+
+Được sửa: nao_pro/nao_pro.py (chỉ _huong_diem, _diem_chot_huong, các hàm chỗ trú _tim_tru / _dat_tru / _cat_tru / _tot_tru / _chi_tru / _chon_tru / _la_tru / _duyet_di_tru / _sau_tru / _them_tru / _huong_tru / _ghi_tru, và hàm phụ mới của chúng), nao_pro/duong_nc.py (lan_doc_diem, lan_ngang_diem, diem_dung, truot_vao_tia, DNO và hàm phụ mới), nao_pro/thong_so_pro.json khối nua_o.dno (chỉ thêm khoá mới nếu cần), nao_pro/kiem_pro.py (chỉ THÊM ca, trong kiem_diem_nua_o / kiem_tru_nua_o).
+  Ngoài danh sách = KHÔNG đụng; buộc phải đụng thì dừng và báo.
+CẤM sửa (thước chấm, Claude chính giữ): Bot_auto/cham/, nao_pro/dat_lo.py, nao_pro/dem_*.py, nao_pro/mo_tran.py, nao_pro/do/, nao_pro/an_toan.py, truoc_tran.py, danh_lo.py, phong_lo.py,
+  phong_khoa.py, vong_pro.py, vong_noi.py, cua_pro.py, mon_danh.py, nua_o.py, bộ kiểm có sẵn, san_boss/, nao_boss_moi/, nao/, mon/, CLAUDE.md, CHOT.md, TIEN_DO.md, NOI_TIEP.md, tai_lieu/thiet_ke/.
+
+SỐ PHẢI ĐẠT: KHÔNG có ngưỡng tuyệt đối.
+  Tự kiểm: bàn tay `do_dac/nang.sh PY nao_pro/kiem_pro.py --ban-tay` đạt hết (đang 262 / 0) + ca mới (phải SAI trên HEAD); diễn tập hạt 1004 và 1018 sạch; cảnh 232433 (từ 92,0) và 060749 (từ 62,0 và 152,0) dính 0 hết đường 0; tắt diem_nua_o trùng mã băm 94bdb85; trận giả thu_dno.py (co_vong tắt, tru bật) trên đường / bom / vòng xong trước và sau.
+  Không tự chấm bàn cảnh đủ / trận thật. Không đạt thì KHÔNG tự chỉnh cho đẹp: báo số thật.
+
+Kiểm dài: KHÔNG tự chạy kiem_nhanh. Không ngồi chờ bằng sleep / vòng lặp. Lệnh nặng qua do_dac/nang.sh, mỗi lệnh chạy xong là thoát. Script tạm ở thư mục con mới dưới /private/tmp, chạy python -I.
+Không chạy / mở game, không gửi phím / chuột, không commit git, không tạo .bak, không in mật khẩu. PY = ~/SacNuocAutoClick/.venv/bin/python.
+
+BÁO CÁO: tai_lieu/phan_tich/20261222_diem_nua_o_sua3.md. VIẾT SỚM rồi bổ sung. Gồm: diff theo file : hàm; từng việc; số tự kiểm (số thật + lệnh); điều còn lo. Dòng cuối cùng: <!-- DU -->
+XONG 1004 1005 dinh 0 het duong 0 vang 0
+XONG 1018 1019 dinh 0 het duong 0 vang 0
+import sys,os,json,importlib.abc,importlib.util,subprocess,runpy
+def nguon(f):return subprocess.check_output(['git','show',rev+':Bot_auto/nao_pro/'+f])
+class Nen(importlib.abc.MetaPathFinder,importlib.abc.Loader):
+ def find_spec(self,name,path,target=None):
+  if rev!='sua' and name in ('nao_pro','duong_nc'):return importlib.util.spec_from_loader(name,self)
+ def exec_module(self,mod):
+  mod.__file__=os.path.abspath('nao_pro/'+mod.__name__+'.py')
+  exec(compile(nguon(mod.__name__+'.py'),mod.__file__,'exec'),mod.__dict__)
+def main():
+ global rev
+ rev=sys.argv.pop(1)
+ sys.meta_path.insert(0,Nen())
+ sys.path[:0]=[os.path.abspath(p) for p in ('nao_pro','nao','do_dac')]
+ import kiem_pro as kp
+ if rev!='sua':
+  ts=nguon('thong_so_pro.json')
+  kp.doc_tsp=lambda:json.loads(ts)
+ if 'VONG' in os.environ:
+  ts=kp.doc_tsp()
+  ts['nua_o']['dno']['co_vong']=bool(int(os.environ['VONG']))
+  kp.doc_tsp=lambda:json.loads(json.dumps(ts))
+ import vong_pro
+ vong_pro.doc_tsp=kp.doc_tsp
+ if sys.argv[1]=='tay':
+  if os.getenv("DO"):
+   import inspect
+   src=inspect.getsource(kp.kiem_diem_nua_o).replace("return h, duyet, *", "print('do', h, duyet, *(round(nua_o.chong(*z, [tia]), 2) for z in (troi(tre), p, q))); return h, duyet, *").replace("moc = mac_dinh,", "print('ms',dat); moc = mac_dinh,")
+   src=src.replace('cu, moi = bit_som(True), bit_som(False)','cu, moi = bit_som(True), bit_som(False);print("so",a,b,cu,moi)').replace('h = n._huong(s.tim2(310, 260).duong(157), 97, 310, 260, v, 2)','print("so", cu, v, n._huong_diem(s.tim2(310,260).duong(157),97,310,260,v,2) if not cu else None);h = n._huong(s.tim2(310, 260).duong(157), 97, 310, 260, v, 2)')
+   exec(src,vars(kp))
+  print(kp.kiem_diem_nua_o(),kp.kiem_tru_nua_o());return
+ script=sys.argv.pop(1)
+ sys.path.insert(0,os.path.dirname(script))
+ runpy.run_path(script,run_name='__main__')
+if __name__=="__main__":main()
+ M nao_pro/duong_nc.py
+ M nao_pro/kiem_pro.py
+ M nao_pro/nao_pro.py
+?? do_dac/ban_ghi/codex_log/sua_diem_nua_o3b.log
+
+exec
+/bin/zsh -lc 'cd Bot_auto && P=$HOME/SacNuocAutoClick/.venv/bin/python; D=/private/tmp/hlm21v3.3GNtQpiO; A=/private/tmp/claude-501/s/457364351353/scratchpad/agent_td; export PYTHONDONTWRITEBYTECODE=1; cat $D/dau3.py | head -55; git diff HEAD -- nao_pro/kiem_pro.py|tail -142; rg -n '"'buoc\"|tre_nhat' nao_pro/vong_noi.py|cut -c1-180; cat "'$D/sua7.txt|cut -c1-240' in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+import os,sys,runpy,collections
+def main():
+ from nao_pro import NaoPro
+ from duong import o_cua
+ Q,H,C,L=NaoPro.quyet,NaoPro._huong_diem,NaoPro._diem_chot_huong,NaoPro._cuu_nguy
+ if os.getenv("PHANH"):
+  import inspect,textwrap
+  z=dict(H.__globals__)
+  exec(textwrap.dedent(inspect.getsource(H)).replace('if k and k * ex >= 0','if False and k and k * ex >= 0').replace('if not k and abs(ey)','if False and not k and abs(ey)'),z)
+  H=z["_huong_diem"]
+ if os.getenv("GHIM"):
+  import ast,textwrap
+  txt=open('nao_pro/nao_pro.py').read()
+  for node in ast.walk(ast.parse(txt)):
+   if isinstance(node,ast.FunctionDef) and node.name=="_huong_diem":
+    scope=dict(H.__globals__);exec(textwrap.dedent(ast.get_source_segment(txt,node)),scope);sua=scope[node.name]
+ buf=collections.deque(maxlen=26)
+ def hd(self,d,*args):
+  h=H(self,d,*args)
+  if os.getenv("GHIM") and 0<=self.now-float(os.environ["GHIM"])<0.008:
+   cu=h; h=sua(self,d,*args); print("TD",self.now,cu,h,file=sys.stderr)
+  self.hd=(h,[(a,round((b-self.now)*1000)) for a,b,c in d[:3]])
+  return h
+ def chot(self,d,i,x,y,v,g,h):
+  h2=C(self,d,i,x,y,v,g,h)
+  if os.getenv('THU') and ((1039.606<self.now<1039.66 and i==69) or (1004.655<self.now<1004.78 and i in (56,41))):
+   ds=[(round(a,1),[hh for hh in range(4) if self.cua.duyet_di(x+a,y,hh,self.san,True)[0]]) for a in (0,2.76,5.52)]
+   print("CO",round(self.now,4),x,y,ds, self.cua.cho,self.kq.du(self.dang[1]) if self.dang[1] in self.kq.sach else "-",self.san.gap_bien, file=sys.stderr)
+   if float(os.getenv("THU"))<=self.now%1<float(os.getenv("THU"))+float(os.getenv("DAI",".008")) and 0 in ds[0][1]:h2=0
+  self.chot=(h,h2)
+  return h2
+ def lui(self,*args):
+  self.bi=True
+  return L(self,*args)
+ def quyet(self,ban,tam,s,sks,giu):
+  self.bi=False;self.chot=self.hd=None
+  if not hasattr(self,'moc3'):self.moc3=ban.mau.t
+  t=ban.mau.t-self.moc3
+  q=Q(self,ban,tam,s,sks,giu)
+  if ban.minh and q:
+   x,y=ban.minh.x,ban.minh.y
+   i=o_cua(x,y)
+   k=self.kh or {}
+   a=(round(t,4),i,round(x,2),round(y,2),giu,q.huong,q.viec,q.dich,"*" if q.space else "-",k.get('o'), round(k.get("tha",self.now)-self.now,3),self.hd,self.chot,getattr(q,"bac",""),self._dnc_tt and self._dnc_tt[:2])
+   if ((39.51<t<39.67 or 4.60<t<4.79) and not os.getenv("TI")):
+    print("DO",round(t,4),i,round(x,2),round(y,2),q.huong,self.t_space-self.now,self.san is self.cua.san,[self.cua.duyet_di(x,y,hh,self.san,True)[0] for hh in range(4)],sorted(self.san.bong),file=sys.stderr)
+   buf.append((*a,self.bac_dat,round(self.t_space-self.now,3),getattr(q,'ly_do','')[:24]))
+   if self.bi or (os.getenv('TI') and float(os.getenv('TI'))<t<float(os.getenv('TI'))+.15):
+    if self.bi: print("BI",self.now,[(j,round(b[0][0]-self.now,3)) for j,b in enumerate(self.san.khoang) if b and abs(j-i)<=31],file=sys.stderr)
+    for z in buf:print(*z,file=sys.stderr)
+    buf.clear()
+  return q
+ NaoPro.quyet=quyet;NaoPro._huong_diem=hd;NaoPro._diem_chot_huong=chot;NaoPro._cuu_nguy=lui
+ f=sys.argv.pop(1)
+ runpy.run_path(f,run_name="__main__")
+     xem("188 → 173 rồi rẽ trái: đi lên ngay, căn qua tâm sẽ trễ bước đầu 110 ms", h == 3, h)
++
++    # Đồng hồ cho 33/34. Phím trái cũ còn chạy một nhịp. Đo lúc thân
++    # thực sự sang ô đầu, không dùng giờ dự báo của San.
++    def do_re(i, x, y, ds, viec, noi, han):
++        cx, cy = tam_px(i)
++        n, _ = nao(ban(i % COT, i // COT), lech=(x - cx, y - cy), dno={"co_vong": True})
++        s = n.san; t0 = n.now; v = s.v; dt = 0.0125
++        n.dang = (viec, ds[-1]); n.kh = {"tao": t0, "o": noi, "tha": t0 + 1.4}
++        d = [(j, t0 + han + k * 40 / v, t0 + han + k * 40 / v) for k, j in enumerate(ds)]
++        giu = 1; vao = None
++        for k in range(1, 16):
++            n.dt_mau = dt; n.cua.giu = giu
++            h = n._huong(d, i, x, y, v, giu)
++            x, y = di_dung.diem_truot(s, x, y, giu, v * dt, n.now)
++            giu = h; n.now = s.now = n.cua.now = t0 + k * dt
++            if o_cua(x, y) == ds[0]:
++                vao = k * dt
++                break
++        return vao
++    a = do_re(144, 386.26, 374.33, (159, 158, 157, 156, 171), "cho", 160, 0.144)
++    b = do_re(188, 346.05, 494.98, (173, 172, 171, 170), "mua", 156, 0.110)
++
++    # Bịt 112 sau 2 ms. Mẫu kế ở 25 ms, lệnh ăn sau 28,5 ms.
++    # Cùng thước cho cả cột cháy. Đo tới lúc thân vào ô vòng tránh 96.
++    def bit_som(cu):
++        n, _ = nao(ban(7, 6), lech=(10, 0), cu=cu)
++        n.dang = ("cho", 157); n.dt_mau = 0.025; n.cua.giu = 2
++        # Đang có hẹn, co_vong tắt. Hướng xuống đến từ nhánh dự phòng.
++        n.kh = {"tao": n.now, "o": 157, "tha": n.now + 0.9}
++        s = n.san; v = s.v; t0 = n.now; tia = (83, 98, 113)
++        for j in tia:
++            s.khoang[j] = [(t0 - 0.01, t0 + 0.49)]; s.sach_tu[j] = t0 + 0.49
++        h = n._huong(s.tim2(310, 260).duong(157), 97, 310, 260, v, 2)
++        duyet = n.cua.duyet_di(310, 260, h, s, True)[0]
++        x, y = di_dung.diem_truot(s, 310, 260, 2, v * 0.002, t0)
++        s.bong.add(112)
++        x, y = di_dung.diem_truot(s, x, y, 2, v * 0.023, t0 + 0.002)
++        dt1 = nua_o.chong(x, y, tia)
++        # Sau bịt, tính lại đường tới cùng đích. Phím có hiệu lực sau 1 mẫu + 3,5 ms.
++        den = None; dinh = dt1; giu = h
++        p = di_dung.diem_truot(s, x, y, 2, v * 0.0035, t0 + 0.025)
++        for k in range(1, 13):
++            n.now = s.now = n.cua.now = t0 + k * 0.025
++            n.cua.giu = giu
++            n.ban.minh = n.ban.minh._replace(x=x, y=y, x2=x, y2=y)
++            duong = s.tim2(x, y).duong(157)
++            if not duong: break
++            moi = n._huong(duong, o_cua(x, y), x, y, v, giu)
++            # Tính từ cùng điểm bắt đầu giữ phím tới mẫu và tới lúc đổi.
++            x, y = di_dung.diem_truot(s, *p, giu, v * 0.0215, n.now + 0.0035)
++            q = di_dung.diem_truot(s, *p, giu, v * 0.025, n.now + 0.0035)
++            dinh = max(dinh, nua_o.chong(*p, tia), nua_o.chong(x, y, tia), nua_o.chong(*q, tia))
++            p, giu = q, moi
++            if o_cua(x, y) == 96:
++                den = (k + 1) * 0.025
++                break
++        return h, duyet, round(dt1, 2), round(dinh, 2), den
++    cu, moi = bit_som(True), bit_som(False)
++    xem("97 → 157 bịt 112 sau 2 ms, mẫu 25 ms: bẻ trái ngay, tổng chồng dưới 316, tới 96 trước bản tắt",
++        cu[3] >= 316 and moi[0] == 1 and moi[1] and max(moi[2:4]) < 316 and moi[4] and (cu[4] is None or moi[4] < cu[4]), cu, moi)
++    xem("đo giờ vào 159 / 173 với phím cũ và giờ vòng tránh qua 96 sau khi bịt 112",
++        a and a <= 0.144 and b and b <= 0.110 and moi[4] and moi[4] <= 0.175, a, b, moi)
+     return ok
+ 
+ 
+@@ -1406,6 +1468,75 @@ def kiem_tru_nua_o():
+         round(xau, 1), [(z[0], z[3], z[4], z[5], z[6], z[7]) for z in vet[:14]])
+     # tắt: y hệt (không đổi lớp sân, không bọc cửa)
+     n, *_ = tao(False); xem("tắt (dno.tru = false): sân chính lớp như cũ, cửa duyet_di / moi_nhip không bị bọc", "Tru" not in type(n.san).__name__ and "duyet_di" not in vars(n.cua) and "moi_nhip" not in vars(n.cua), type(n.san).__name__)
++
++    # Ép thân tại P để mọi nhịp đang cháy đều phải duyệt lại nút trú.
++    # Đưa máy tới sát P bằng mẫu mới, không sửa danh sách máy của não.
++    def mau_may(b, s, r):
++        m = dict(x=220 + r, x2=220 + r, y=272, y2=272)
++        b.mau = b.mau._replace(nguoi=(b.mau.nguoi[0], b.mau.nguoi[1]._replace(**m)))
++        s["nguoi"][1].update(m)
++
++    def ep_tru(bat):
++        lich = {j: [(bat, bat + 0.7)] for j in range(91, 100)}
++        n, b, tam, s, _, t0 = tao(True, lech=(0, 0 if bat > 0 else 12), lich=lich)
++        dem = 0; giu = True; lai = False; khoa = i * 16 + 15
++        with im(), patch.object(nao_pro, "time", dong_ho), patch.object(vong_noi, "time", dong_ho):
++            while s["t"] - t0 < bat + 0.7 - 0.025:
++                mau_may(b, s, 121)
++                q, s = buoc(n, b, tam, s, 0.0125, 2, (220, 272))
++                if n.now < t0 + bat: continue
++                dem += 1
++                if dem == 1 and n._tru_chon:
++                    bac = (False, "het_duong_lui")
++                    lai = (n._duyet_di_tru(220, 272, 3, n.san, bac) == bac
++                           and n._duyet_di_tru(220, 272, 2, n.san, bac)[0])
++                giu &= (q.dich == n._tru_dang == i and q.huong == 2 and n.kq.khoa_sach.get(i) == khoa
++                        and n._la_tru(n.kq.duong(i)) and nua_o.chong(b.minh.x, b.minh.y, lich) < 316)
++            # Rút nút trước lúc chọn việc. Đường thường tới cùng ô phải tách được.
++            n._cat_tru(n.kq)
++            thuong = n.kq.duong(i)
++            rut = khoa not in n.kq.nut and n.kq.khoa_sach.get(i) != khoa and (not thuong or not n._la_tru(thuong))
++            mau_may(b, s, 116)
++            q, s = buoc(n, b, tam, s, 0.0125, 2, (220, 272))
++            doi = q.dich != i and n._tru_dang is None and i not in n._tru_o and khoa not in n.kq.nut
++        return dem, giu, rut, lai, doi
++    for ten, bat in (("a", 0.25), ("e", -0.05)):
++        k = ep_tru(bat)
++        xem(f"({ten}) ép giữ trú suốt tia, rút đúng khoá, duyệt lại hướng, máy 121 → 116 px đổi đích ngay",
++            k[0] >= 48 and all(k[1:]), k)
++
++    # Soi 3 #2. Cùng lịch trên hai sân, kể cả khi phải chuyển sang sân gấp.
++    # Đo tới 20 ms sau lúc cháy. Tách thêm máy vừa vào ngưỡng ở đúng nhịp xét trú.
++    def gap_tru(tru, ap):
++        n, b, tam, s, _, t0 = tao(tru, lech=(7, -8))
++        goc = n.cua.moi_nhip
++        def moi(ban_, tam_, now):
++            san = goc(ban_, tam_, now)
++            for u in (san, n.cua.san_gap):
++                for j in range(91, 100):
++                    u.khoang[j] = [(t0 + 0.085, t0 + 0.785)]; u.sach_tu[j] = t0 + 0.785
++            return san
++        n.cua.moi_nhip = moi
++        x, y = 227, 252; dang = giu = 0; cho = []; t = 0; dinh = 0; vet = []
++        with im(), patch.object(nao_pro, "time", dong_ho), patch.object(vong_noi, "time", dong_ho):
++            for k in range(10):
++                den = min(0.105, 0.0002 + 0.0125 * k)
++                while cho and cho[0][0] < den:
++                    tt, h = cho.pop(0)
++                    x += VEC[dang][0] * 333.8 * (tt - t); y += VEC[dang][1] * 333.8 * (tt - t)
++                    t, dang = tt, h
++                x += VEC[dang][0] * 333.8 * (den - t); y += VEC[dang][1] * 333.8 * (den - t)
++                t = den
++                if ap: mau_may(b, s, 121 if k < 2 else 116)
++                q, s = buoc(n, b, tam, s, t0 + t - s["t"], giu, (x, y))
++                if q.huong != giu:
++                    giu = q.huong; cho.append((t + 0.0285, giu))
++                vet.append((n._tru_dang, n.san.gap_bien))
++                if t >= 0.085: dinh = max(dinh, nua_o.chong(x, y, range(91, 100)))
++        return vet, round(dinh, 2)
++    vet, bat = gap_tru(True, False); _, tat = gap_tru(False, False); gan, _ = gap_tru(True, True)
++    xem("95 (+7, −8), tia 91–99 sau 85 ms: mất trú chuyển sân gấp, không tăng chồng so với tắt, máy vừa áp thì loại 95",
++        vet[2][0] == 95 and vet[4] == (None, True) and bat <= tat and gan[2][0] != 95, vet, bat, tat, gan)
+     return ok
+ 
+ 
+86:            self.kh = {"no": v.no, "day": v.day, "gio": v.gio, "k": 0, "ra": v.ra, "o": v.day[0], "tha": v.gio[0] - (c["som_1"] if len(v.day) == 1 else 0.0), "cho": v.cho, "moi"
+92:        if kh and now > kh["tha"] + c["tre_nhat"]: self._bo_vong("lo_qua_sau" if kh["k"] else "lo_gio"); kh = None      # quả đầu cũng vậy: rút đổi đường mà giữ vòng (lô 6) thì 
+185:        c = self.tsp["vong"]; now = self.now; tn = c["tre_nhat"]
+196:                b = kh["buoc"].get(z[2], 12); tre = kq.sach[z[2]] + b * T * 1.15 - kh["tha"]
+224:        if not kh or i0 != kh["o"] or not kh["tha"] - (c["som_cuoi"] if kh["k"] == len(kh["day"]) - 1 else c["som"]) <= now <= kh["tha"] + c["tre_nhat"]: return None
+256:                han = c["tre_cuoi"] if kh["k"] else c["tre_nhat"]
+ban TRONG, may (8,6) (10,3) | moi (30 s, hat 7): bom 25, DINH 0, het duong 0, doi phim 799/3615; TREN DUONG 980/3615 (27 %): doc 254/1686, ngang 724/1926; viec cho 539/1895 tren duong; nhip co vong 1832; viec {'mua': 982, 'cho': 1895, 'noi'
+ban 5 khoi cung nhu Thuyen Chien, may (11,8) (4,9) (9,2) | moi (30 s, hat 7): bom 26, DINH 0, het duong 0, doi phim 706/3615; TREN DUONG 943/3615 (26 %): doc 371/1941, ngang 572/1673; viec cho 370/1538 tren duong; nhip co vong 1974; viec {'
+
+apply patch
+patch: completed
+/private/tmp/hlm21v3.3GNtQpiO/hen3.py
+diff --git a//private/tmp/hlm21v3.3GNtQpiO/hen3.py b//private/tmp/hlm21v3.3GNtQpiO/hen3.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..f6aec319fb5eeeca1df88c55e5a86d2bb510f1fb
+--- /dev/null
++++ b//private/tmp/hlm21v3.3GNtQpiO/hen3.py
+@@ -0,0 +1,21 @@
++import os,sys,runpy,collections
++def main():
++ from nao_pro import NaoPro
++ from duong import o_cua
++ C=NaoPro._diem_chot_huong
++ H=NaoPro._huong_diem
++ ds=collections.Counter()
++ def chot(self,d,i,x,y,v,g,h):
++  h2=C(self,d,i,x,y,v,g,h)
++  if h2!=h:
++   k=self.kh
++   ds[self.dang[0],bool(k)]+=1
++   if k:
++    t=round(self.now-103.2,3)
++    print(t,i,round(x,1),round(y,1),g,h,h2,*self.dang,k['o'],round((k['tha']-self.now)*1000),[j[0] for j in d[:4]],"eta",*[round(1000*(self._diem_gio_tha(d,i,x,y,v,g,u)-self.now)) for u in range(4)],file=sys.stderr)
++  return h2
++ NaoPro._diem_chot_huong=chot
++ f=sys.argv.pop(1)
++ runpy.run_path(f,run_name="__main__")
++ print(ds,file=sys.stderr)
++if __name__=="__main__":main()
+
+exec
+/bin/zsh -lc 'cd Bot_auto && P=$HOME/SacNuocAutoClick/.venv/bin/python; D=/private/tmp/hlm21v3.3GNtQpiO; A=/private/tmp/claude-501/s/457364351353/scratchpad/agent_td; export PYTHONDONTWRITEBYTECODE=1; do_dac/nang.sh "$P" -I "$D/napv3.py" sua "$D/hen3.py" "$A/thu_dno.py" 30 7 moi > "$D/nhip7" 2>"$D/hen7"; head -6 "$D/hen7"; tail -1 "$D/hen7"' in /Users/mai.ngx/BomberTool
+exec
+/bin/zsh -lc 'cd Bot_auto && P=$HOME/SacNuocAutoClick/.venv/bin/python; D=/private/tmp/hlm21v3.3GNtQpiO; A=/private/tmp/claude-501/s/457364351353/scratchpad/agent_td; export PYTHONDONTWRITEBYTECODE=1; cat $D/hat1004 $D/hat1018; grep -E '"'TD ' "'$D/dtghim*; cat $D/canhv3.py; sed -n '"'84,91p' nao_pro/vong_noi.py; cat "'$D/sua7.txt |cut -c310-530' in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+XONG 1004 1005 dinh 0 het duong 0 vang 0
+XONG 1018 1019 dinh 0 het duong 0 vang 0
+/private/tmp/hlm21v3.3GNtQpiO/dtghim1004:TD 1039.607599999823 None 0
+/private/tmp/hlm21v3.3GNtQpiO/dtghim1018:TD 1004.6562999999792 None 0
+import os,sys
+def main():
+ sys.path.insert(0,os.path.abspath("nao_pro/do"))
+ import canh
+ c=canh.Canh(os.path.abspath("do_dac/ban_ghi/20261220_060749_pro.jsonl.gz"))
+ r=canh.Canh(os.path.abspath("do_dac/ban_ghi/20261219_232433_pro.jsonl.gz")).chay(92.,dai=5,phim_tre=1)
+ print(92,r.dinh,r.het_duong,flush=True)
+ for g in (62.,152.):
+  r=c.chay(g,dai=5,phim_tre=1)
+  print(g, r.dinh, r.het_duong, flush=True)
+if __name__=="__main__":main()
+                else: lich = self._lich_da_duyet(v)                       # vòng cũ chọn lại, bàn chưa đổi: giữ nguyên lịch đã duyệt
+                if lich is not None: v = v._replace(gio=tuple(lich) + tuple(v.gio[2:]))
+            self.kh = {"no": v.no, "day": v.day, "gio": v.gio, "k": 0, "ra": v.ra, "o": v.day[0], "tha": v.gio[0] - (c["som_1"] if len(v.day) == 1 else 0.0), "cho": v.cho, "moi": v.moi, "cuoi": v.cuoi, "v": v, "buoc": buoc_tu(self.san, [v.day[0]], 10), "p": p, "x": x, "goc": v.goc, "tao": kh["tao"] if kh and abs(kh["no"] - v.no) < 0.09 else now}
+
+    def _ke_hoach(self, kq, suat):
+        """chia 2 nhịp cho nhẹ: nhịp này tìm mọi vòng + xếp theo điểm rẻ, nhịp sau mới tính xác suất của vài vòng đầu rồi chọn"""
+        c = self.tsp["vong"]; now = self.now; kh = self.kh
+        if kh and (now > kh["no"] - 0.12 or not any(abs(b[3] - kh["no"]) < 0.09 for b in self.td.bong)): self._bo_vong("het_gio" if now > kh["no"] - 0.12 else "goc_mat"); kh = None
+: 3, 'cua_dong': 2, 'dung_keo': 1, 'chen': 2}; chen 10; khong {'di_vong': 56, 'co_vong': 21, 'het_lan': 14, 'hai_tia': 14, 'lich_no': 25}
+ 'khong_muc_tieu': 3, 'cua_dong': 1, 'dung_keo': 2, 'lo_gio': 1, 'het_vong': 2, 'xong': 1}; chen 10; khong {'di_vong': 44, 'co_vong': 17, 'lich_no': 15, 'het_lan': 22, 'hai_tia': 11, 'cho_hep': 1, 'sat_ranh': 1}
+
+exec
+/bin/zsh -lc 'cd Bot_auto && P=$HOME/SacNuocAutoClick/.venv/bin/python; D=/private/tmp/hlm21v3.3GNtQpiO; A=/private/tmp/claude-501/s/457364351353/scratchpad/agent_td; export PYTHONDONTWRITEBYTECODE=1; head -20 $D/hen7; tail -4 $D/hen7; git status --short -- tai_lieu/phan_tich/20261222_diem_nua_o_sua3.md; sed -n '"'68,88p' nao_pro/duong_nc.py; cat "'$D/ttghim*|tail -3' in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+nice: setpriority: Operation not permitted
+nice: setpriority: Operation not permitted
+    k = 1
+    while k < len(o) and o[k] - o[k - 1] == d and (abs(d) != 1 or o[k] // COT == o[0] // COT): k += 1
+    return (1 if abs(d) == COT else 0), d, o[:k], (o[k] if k < len(o) else None)
+
+
+def mo(san, cho, j):
+    """ô j cho thân vắt sang được: trong bàn, sàn trống, không bom (kể cả lệnh Space chưa hiện), không món hại"""
+    return 0 <= j < N and san.di[j] and san.luoi[j] == "0" and j not in san.bong and j not in cho
+
+
+def _tia(san, cac_o, now, den):
+    return [q for q in cac_o if 0 <= q < N and any(b > now and a < den for a, b in san.khoang[q])]
+
+
+def them_px(e, dich, re, lech):
+    """px lệch ngang phải đi THÊM nếu chạy quãng này ở lệch `dich` (so với tâm làn) thay vì về giữa làn (±lech) như cũ. e = lệch hiện tại; re = -1 / +1: sau quãng rẽ về phía đó, 0: quãng kết thúc ở đích"""
+    b = max(-lech, min(lech, e)); cu = abs(e - b) + (abs(re * 40.0 - b) if re else 0.0)
+    return abs(e - dich) + (abs(re * 40.0 - dich) if re else 0.0) - cu
+
+
+def _moc(a, b, mep, e):
+XONG 1004 1005 dinh 0 het duong 0 vang 0
+XONG 1018 1019 dinh 0 het duong 0 vang 0
+
+exec
+/bin/zsh -lc 'cd Bot_auto && P=$HOME/SacNuocAutoClick/.venv/bin/python; D=/private/tmp/hlm21v3.3GNtQpiO; A=/private/tmp/claude-501/s/457364351353/scratchpad/agent_td; export PYTHONDONTWRITEBYTECODE=1; head -12 "$D/hen7"; git ls-files -- tai_lieu/phan_tich/20261222_diem_nua_o_sua3.md; git check-ignore -v tai_lieu/phan_tich/20261222_diem_nua_o_sua3.md; ls -l "$D/hen7"; rg '"'def _dnc_can|def _dnc_ghi' nao_pro/nao_pro.py" in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+nice: setpriority: Operation not permitted
+17.264 41 468.9 106.8 1 3 1 cho 21 53 1476 [26, 25, 24, 23] eta 1265 1257 1269 1257
+17.289 41 466.1 101.3 3 3 1 cho 21 53 1452 [26, 25, 24, 23] eta 1240 1231 1240 1231
+20.144 35 228.4 95.8 2 2 1 cho 50 68 895 [50] eta 655 639 639 655
+20.161 35 225.7 98.5 2 2 1 cho 50 68 879 [50] eta 639 622 622 639
+tai_lieu/phan_tich/20261222_diem_nua_o_sua3.md
+-rw-r--r--@ 1 mai.ngx  wheel  343 Dec 22 08:28 /private/tmp/hlm21v3.3GNtQpiO/hen7
+    def _dnc_can(e, e_doan, tren, dang, vao, tu_do=True):
+    def _dnc_ghi(self, moi, tren, i0, ly):
+
+exec
+/bin/zsh -lc 'cd Bot_auto && P=$HOME/SacNuocAutoClick/.venv/bin/python; D=/private/tmp/hlm21v3.3GNtQpiO; A=/private/tmp/claude-501/s/457364351353/scratchpad/agent_td; export PYTHONDONTWRITEBYTECODE=1; cat "$D/hen7" | head -30; tail -1 "$D/hen7"; cat "$D/hat1004"; sed -n '"'124,146p' nao_pro/vong_noi.py|cut -c1-175; git status --short -- nao_pro" in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+nice: setpriority: Operation not permitted
+17.264 41 468.9 106.8 1 3 1 cho 21 53 1476 [26, 25, 24, 23] eta 1265 1257 1269 1257
+17.289 41 466.1 101.3 3 3 1 cho 21 53 1452 [26, 25, 24, 23] eta 1240 1231 1240 1231
+20.144 35 228.4 95.8 2 2 1 cho 50 68 895 [50] eta 655 639 639 655
+20.161 35 225.7 98.5 2 2 1 cho 50 68 879 [50] eta 639 622 622 639
+20.161 35 225.7 98.5 2 2 1 cho 50 68 879 [50] eta 639 622 622 639
+XONG 1004 1005 dinh 0 het duong 0 vang 0
+                if tot is None or x > tot[0]: tot = (x, v, p)
+            cu_ = bool(tot and kh and kh["day"] == tot[1].day and abs(kh["no"] - tot[1].no) < 0.09)
+            if cu_ and not kh["k"] and len(tot[1].day) > 1 and self._lich_da_duyet(tot[1]) is None: cu_ = False      # dãy 2 quả đã duyệt mà BÀN ĐỔI (bóng mới, lệnh đang chờ, 
+            if tot and not cu_ and self.cua.khien_con() < tot[1].no - now + 0.9: self._cho_duyet = (now, tot, None); return      # vòng MỚI: nhịp sau hỏi cửa an toàn rồi mới n
+            self._nhan_vong(tot)
+            return
+        if self.luot % 3 != 1 or now - self.t_ke < c["nghi"] or not any(T_TRUOC[0] < b[3] - now < T_TRUOC[1] for b in self.td.bong): return
+        self.t_ke = now; tt = self._tt_chung(suat); toi = self._toi(kq, now + 2.0); mep = 14 / self.san.v; da = {round(k, 1) for k, n in self.noi_dem.items() if n >= c["toi_da
+        con = self._con_tran(); ds = [v for v in vong.tim(tt, toi_da=c["keo_toi_da"], khien_sat=c["khien_sat"]) if v.no - now < con and round(v.no, 1) not in da and not (now <
+        if not ds: self._bo_vong("het_vong") if kh else None; return
+        self._toi_ds = (toi, mep); d = self._doan_dich(suat); self._cho_cham = (now, sorted(((d.so_bo(v) + (c["giu"] if kh and v.day == kh["day"] and abs(v.no - kh["no"]) < 0.
+
+    _toi_ds = ({}, 0.0); som_hai = {}
+    def _lich_hai(self, v, st):
+        """dãy 2 quả: hỏi cửa cho CẢ HAI giờ trước khi bấm quả đầu (lô 5: 23 / 27 dãy đứt vì cửa không cho quả hai, 15 ca chỉ thiếu 3-21 ms so với biên 0,04 s).
+        Không qua thì thử bấm cả dãy sớm hơn 10-30 ms (cách 2 lệnh >= nghi_space, quả đầu vẫn tới kịp); vẫn không qua -> None (vòng 1 quả khác sẽ được chọn). KHÔNG hạ biên 0,0
+        Mỗi lần gọi hỏi cửa ĐÚNG 1 lần: st = (thứ tự lần dời, 0 hỏi quả đầu / 1 hỏi quả hai, giờ quả đầu đã qua) -> (vòng, None) xong | (None, None) hỏng | (None, st) nhịp sau
+        du = self.tsp["du_don"]; ns = self.ts["nghi_space"]; toi, mep = self._toi_ds; c = self.tsp["vong"]; k, pha, g_ok = st; som = c["som_hai"]
+        s = som[k]; g1 = v.gio[1] - s; g0 = min(v.gio[0] - s, g1 - ns)      # dời CẢ dãy: giữ khoảng cách 2 lệnh của vòng (đủ giờ cho thân tới ô quả hai), không dưới nghi_spac
+        if g0 < self.now + 0.02 or toi.get(v.day[0], MAI) - mep > g0 - c["du_toi"]: return None, None
+        if pha == 0 and g_ok != g0:
+            if self.cua.duyet_tai(v.day[0], g0, v.day[1], self._may_tai_cho(*tam_px(v.day[0]), 130)) < du: return None, ((k + 1, 0, g_ok) if k + 1 < len(som) else None)
+            return None, (k, 1, g0)
+ M nao_pro/duong_nc.py
+ M nao_pro/kiem_pro.py
+ M nao_pro/nao_pro.py
+
+ succeeded in 24665ms:
+nice: setpriority: Operation not permitted
+17.264 41 468.9 106.8 1 3 1 cho 21 53 1476 [26, 25, 24, 23] eta 1265 1257 1269 1257
+17.289 41 466.1 101.3 3 3 1 cho 21 53 1452 [26, 25, 24, 23] eta 1240 1231 1240 1231
+20.144 35 228.4 95.8 2 2 1 cho 50 68 895 [50] eta 655 639 639 655
+20.161 35 225.7 98.5 2 2 1 cho 50 68 879 [50] eta 639 622 622 639
+5.287 133 557.3 347.3 1 1 3 mua 101 130 1468 [118, 103, 102, 101] eta 931 915 931 915
+Counter({('mua', False): 18, ('cho', False): 17, ('cho', True): 4, ('mua', True): 3, ('don', False): 1})
+
+exec
+/bin/zsh -lc 'cd Bot_auto && P=$HOME/SacNuocAutoClick/.venv/bin/python; D=/private/tmp/hlm21v3.3GNtQpiO; A=/private/tmp/claude-501/s/457364351353/scratchpad/agent_td; export PYTHONDONTWRITEBYTECODE=1; rg '"'"'^.*eta'"' "'$D/hen7|tail -6; rg '"'class KetQua|def duong_khoa|MAI =' nao/duong.py; git diff HEAD --numstat -- nao_pro" in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+17.289 41 466.1 101.3 3 3 1 cho 21 53 1452 [26, 25, 24, 23] eta 1240 1231 1240 1231
+20.144 35 228.4 95.8 2 2 1 cho 50 68 895 [50] eta 655 639 639 655
+20.161 35 225.7 98.5 2 2 1 cho 50 68 879 [50] eta 639 622 622 639
+5.287 133 557.3 347.3 1 1 3 mua 101 130 1468 [118, 103, 102, 101] eta 931 915 931 915
+5.304 133 554.6 344.5 1 1 3 mua 101 130 1452 [118, 103, 102, 101] eta 915 898 915 898
+5.32 133 551.8 341.8 1 1 3 mua 101 130 1435 [118, 103, 102, 101] eta 898 882 898 882
+MAI = 1e18
+class KetQua:
+    def duong_khoa(self, k, nut=None):
+6	3	Bot_auto/nao_pro/duong_nc.py
+131	0	Bot_auto/nao_pro/kiem_pro.py
+57	6	Bot_auto/nao_pro/nao_pro.py
+
+exec
+/bin/zsh -lc 'cd Bot_auto && P=$HOME/SacNuocAutoClick/.venv/bin/python; D=/private/tmp/hlm21v3.3GNtQpiO; A=/private/tmp/claude-501/s/457364351353/scratchpad/agent_td; export PYTHONDONTWRITEBYTECODE=1; sed -n '"'99,113p' nao_pro/duong_nc.py; rg -n 'self.cho|def .*cho' nao_pro/cua_pro.py |head -12; rg 'def __init__|def _duyet' nao_pro/nao_pro.py |head -8; git diff --name-only a24d414 HEAD -- nao/ nao_pro/ mon/; head -6 "'$D/hat1018' in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+
+
+def _o_quet(x0, x1, y0, y1, e):
+    """Ô mà thân có thể chạm trong hình chữ nhật quét từ chỗ thật, kể cả sai số."""
+    cot = range(max(0, int((x0 - 16 - e) // 40)), min(COT, int((x1 + 16 + e) // 40) + 1))
+    hang = range(max(0, int((y0 + 4 - e) // 40)), min(HANG, int((y1 + 19 + e) // 40) + 1))
+    return (r * COT + j for r in hang for j in cot)
+
+
+def _vet_lan(san, c, nl, x, y, v, giu, doc, dich, dau, cuoi, tren, now, den):
+    """Bao cả quãng căn và chạy dọc làn, kể cả khi phím mới ăn sớm hoặc muộn.
+    Giữ cách gom tia cũ (có thể bác dư khi hai đợt cách nhau). Trả tập tia và cờ bác."""
+    dc, dr = VEC[giu] if giu is not None else (0, 0)
+    troi = v * c["tre_p95"]
+    a, b = (x, y) if doc else (y, x)
+68:        self.cho = [c for c in self.cho if c[0] not in self.dinh or c[0] in dinh]      # Đinh vừa mất = quả trên đó đã nổ
+110:                    if self.san.luoi[j] != "0" or j in self.san.bong or any(z[0] == j for z in self.cho):
+157:        if self.cho:
+158:            dung = {z[0] for z in self.cho}
+164:                for k, (j, t, _) in enumerate(self.cho):
+167:        for k, z in enumerate(self.cho):
+177:        self.cho = giu
+236:        for n, (i, t, s) in enumerate(self.cho + list(them)): gia[-10 - n] = bong_gia(-10 - n, i, now - NGAY if i in self.dinh else t); tb[-10 - n] = TamBong(-10 - n, (), s, "minh", True, s, None, True)
+324:        khoa = (self.now, self.xa, frozenset(lich.items()), tuple(self.cho), them,
+449:    def duyet_luot(self, x, y, i, h, vao, ngang, cuoi, nguong, cho):
+455:        try: bt, l = self._lich([(i, now, self.tt.minh["suc"])], {-10 - len(self.cho): (tsp + L["no_som"] + bu, tsp + L["no_muon"] + bu)})
+    def __init__(self, so, ts, tsp, su_kien=None, xem=False):
+    def _duyet_di_tru(self, x, y, h, san, r):
+    def _duyet_sau(self, i0, x, y, no, can, sau=0, nhanh="don"):
+    def _duyet_mot_o(self, i0, x, y, no, can, sau, nhanh):
+XONG 1018 1019 dinh 0 het duong 0 vang 0
+
+codex
+HEAD mới là `ec85a02`. Mã trong `nao_pro`, `nao` và `mon` vẫn trùng `a24d414`. Mình thấy một trường hợp tính giờ còn thiếu khi đường hiện tại kết thúc ngay ở ô đang đứng. Mình sẽ sửa trong hàm ước giờ rồi chạy lại các phép kiểm trên bản chốt.
+apply patch
+patch: completed
+/Users/mai.ngx/BomberTool/Bot_auto/nao_pro/nao_pro.py
+diff --git a//private/tmp/hlm21v3.3GNtQpiO/hen3.py b//private/tmp/hlm21v3.3GNtQpiO/hen3.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..f6aec319fb5eeeca1df88c55e5a86d2bb510f1fb
+--- /dev/null
++++ b//private/tmp/hlm21v3.3GNtQpiO/hen3.py
+@@ -0,0 +1,21 @@
++import os,sys,runpy,collections
++def main():
++ from nao_pro import NaoPro
++ from duong import o_cua
++ C=NaoPro._diem_chot_huong
++ H=NaoPro._huong_diem
++ ds=collections.Counter()
++ def chot(self,d,i,x,y,v,g,h):
++  h2=C(self,d,i,x,y,v,g,h)
++  if h2!=h:
++   k=self.kh
++   ds[self.dang[0],bool(k)]+=1
++   if k:
++    t=round(self.now-103.2,3)
++    print(t,i,round(x,1),round(y,1),g,h,h2,*self.dang,k['o'],round((k['tha']-self.now)*1000),[j[0] for j in d[:4]],"eta",*[round(1000*(self._diem_gio_tha(d,i,x,y,v,g,u)-self.now)) for u in range(4)],file=sys.stderr)
++  return h2
++ NaoPro._diem_chot_huong=chot
++ f=sys.argv.pop(1)
++ runpy.run_path(f,run_name="__main__")
++ print(ds,file=sys.stderr)
++if __name__=="__main__":main()
+diff --git a/Bot_auto/nao_pro/nao_pro.py b/Bot_auto/nao_pro/nao_pro.py
+index 6a362cd732d1ee4469b37db265a71fd9c5f1235f..c19fdd68f310bd96d22c06277b29bdc1861f8df7
+--- a/Bot_auto/nao_pro/nao_pro.py
++++ b/Bot_auto/nao_pro/nao_pro.py
+@@ -1279,8 +1279,9 @@
+         x, y = di_dung.diem_truot(self.san, x, y, h, v * self.dt_mau, self.now)
+         t = self.now + dt
+         o = self.kh["o"]
+-        for j, den, roi in duong:
+-            if j == i0 and j != o:
++        for j, _, roi in duong:
++            # MAI đánh dấu điểm cuối, không phải giờ phải chờ ở ô này.
++            if j == i0 and j != o and roi < MAI:
+                 t = max(t, roi)
+                 continue
+             a, b = tam_px(j)
+@@ -1309,7 +1310,7 @@
+         g = truot(h)
+         if g is None: return h
+         qua = len(duong) > 1 or duong[0][0] != i0
+-        # Về tâm ngược chiều trượt trước, lùi dọc theo làn nếu hướng ấy bị bác.
++        # Ưu tiên về tâm ngược chiều trượt nếu còn kịp hẹn.
+         lui = (di_dung.NGUOC[g], di_dung.NGUOC[h])
+         if self.kh:
+             # Chỉ đổi ưu tiên giữa hai hướng tránh. Không chạy về phía trượt để kịp giờ.
+
+exec
+/bin/zsh -lc 'cd Bot_auto && P=$HOME/SacNuocAutoClick/.venv/bin/python; D=/private/tmp/hlm21v3.3GNtQpiO; A=/private/tmp/claude-501/s/457364351353/scratchpad/agent_td; export PYTHONDONTWRITEBYTECODE=1; sed -n '"'1309,1321p' nao_pro/nao_pro.py; git diff --check -- nao_pro; ls -l "'$A/thu_dno.py; sed -n '"'22,38p' "'$D/napv3.py' in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+            return g
+        g = truot(h)
+        if g is None: return h
+        qua = len(duong) > 1 or duong[0][0] != i0
+        # Ưu tiên về tâm ngược chiều trượt nếu còn kịp hẹn.
+        lui = (di_dung.NGUOC[g], di_dung.NGUOC[h])
+        if self.kh:
+            # Chỉ đổi ưu tiên giữa hai hướng tránh. Không chạy về phía trượt để kịp giờ.
+            han = self.kh["tha"] + self.tsp["vong"]["tre_nhat"]
+            lui = sorted(lui, key=lambda u: max(0, self._diem_gio_tha(duong, i0, x, y, v, giu, u) - han))
+        for ve in (*lui, g):
+            if truot(ve) is None and self.cua.duyet_di(x, y, ve, san, qua)[0]:
+                self.cua.tren_duong = False
+-rw-r--r--@ 1 mai.ngx  wheel  6528 Dec 22 06:37 /private/tmp/claude-501/s/457364351353/scratchpad/agent_td/thu_dno.py
+ import vong_pro
+ vong_pro.doc_tsp=kp.doc_tsp
+ if sys.argv[1]=='tay':
+  if os.getenv("DO"):
+   import inspect
+   src=inspect.getsource(kp.kiem_diem_nua_o).replace("return h, duyet, *", "print('do', h, duyet, *(round(nua_o.chong(*z, [tia]), 2) for z in (troi(tre), p, q))); return h, duyet, *").replace("moc = mac_dinh,", "print('ms',dat); moc = mac_dinh,")
+   src=src.replace('cu, moi = bit_som(True), bit_som(False)','cu, moi = bit_som(True), bit_som(False);print("so",a,b,cu,moi)').replace('h = n._huong(s.tim2(310, 260).duong(157), 97, 310, 260, v, 2)','print("so", cu, v, n._huong_diem(s.tim2(310,260).duong(157),97,310,260,v,2) if not cu else None);h = n._huong(s.tim2(310, 260).duong(157), 97, 310, 260, v, 2)')
+   exec(src,vars(kp))
+  print(kp.kiem_diem_nua_o(),kp.kiem_tru_nua_o());return
+ script=sys.argv.pop(1)
+ sys.path.insert(0,os.path.dirname(script))
+ runpy.run_path(script,run_name='__main__')
+if __name__=="__main__":main()
+
+exec
+/bin/zsh -lc 'cd Bot_auto && P=$HOME/SacNuocAutoClick/.venv/bin/python; D=/private/tmp/hlm21v3.3GNtQpiO; A=/private/tmp/claude-501/s/457364351353/scratchpad/agent_td; export PYTHONDONTWRITEBYTECODE=1; cd nao_pro/do && ../../do_dac/nang.sh "$P" dien_tap_dinh.py 1004 1005 >"$D/cuoi1004" && tail -1 "$D/cuoi1004"' in /Users/mai.ngx/BomberTool
+exec
+/bin/zsh -lc 'cd Bot_auto && P=$HOME/SacNuocAutoClick/.venv/bin/python; D=/private/tmp/hlm21v3.3GNtQpiO; A=/private/tmp/claude-501/s/457364351353/scratchpad/agent_td; export PYTHONDONTWRITEBYTECODE=1; cd nao_pro/do && ../../do_dac/nang.sh "$P" dien_tap_dinh.py 1018 1019 >"$D/cuoi1018" && tail -1 "$D/cuoi1018"' in /Users/mai.ngx/BomberTool
+exec
+/bin/zsh -lc 'cd Bot_auto && P=$HOME/SacNuocAutoClick/.venv/bin/python; D=/private/tmp/hlm21v3.3GNtQpiO; A=/private/tmp/claude-501/s/457364351353/scratchpad/agent_td; export PYTHONDONTWRITEBYTECODE=1; VONG=0 do_dac/nang.sh "$P" -I "$D/napv3.py" sua "$A/thu_dno.py" 30 7 moi > "$D/chotsua7.txt" && sed -E "s/; viec cho .*; pro_vong /; /;s/; chen .*//" "$D/chotsua7.txt" && VONG=0 do_dac/nang.sh "$P" -I "$D/napv3.py" sua "$A/thu_dno.py" 30 11 moi > "$D/chotsua11.txt" && sed -E "s/; viec cho .*; pro_vong /; /;s/; chen .*//" "$D/chotsua11.txt"' in /Users/mai.ngx/BomberTool
+exec
+/bin/zsh -lc 'cd Bot_auto && P=$HOME/SacNuocAutoClick/.venv/bin/python; D=/private/tmp/hlm21v3.3GNtQpiO; A=/private/tmp/claude-501/s/457364351353/scratchpad/agent_td; export PYTHONDONTWRITEBYTECODE=1; rg '"'def sach_diem' -A5 nao/duong.py; rg 'def (duyet_di|duyet_dat)' -A8 nao_pro/cua_pro.py |head -12; sed -n '1327,1354p' nao_pro/nao_pro.py; git diff --stat -- nao_pro" in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+    def sach_diem(self, x, y, t):
+        """ô đang đứng và ô có tia chạm thân đều sạch từ giờ t"""
+        i = self.o_trung(x, y); return self.sach_tu[o_cua(x, y)] < t and (i is None or self.sach_tu[i] < t)
+
+    # ---- tìm ----
+    def tim2(self, x, y, cho=None):
+    def duyet_dat(self, x, y, h, suat, lech=False):
+        """Giữ hộp cũ, trừ khi kẹt thật hoặc duyệt riêng tư thế lệch đã đứng chắc."""
+        self.thu_ke = ()
+        self.ranh_thuoc = False
+        if self.tre_bo: return False, "mang_tre_het_duong", None
+        r = super().duyet_dat(x, y, h, suat)
+        if r[0]:
+            i = o_cua(x, y)
+            doan, chac = self.do_bom(x, y, h)
+--
+    def duyet_dinh(self, x, y, i, sap_dat=False):
+        """thả bóng lên ô Đinh mình đang đứng: nổ dưới chân sau 58-73 ms. Chỉ khi khiên ĐÃ XÁC NHẬN còn đủ lâu và hết khiên vẫn có đường"""
+    def _huong_diem(self, duong, i0, x, y, v, giu):
+        """Thay _huong_nc khi bật nua_o.diem_nua_o. Đường theo ô, việc, đích, cửa: như cũ; chỉ đổi ĐIỂM NHẮM trong ô (trả None = trục đó về tâm như cũ, _huong0 đi tiếp cách cũ).
+        Khác _huong_nc: (1) mọi việc đi bình thường, kể cả đi TỚI ô nối khi đang có vòng (dno.co_vong); (2) xét dno.nhin ô trước mặt, riêng cột bên có tia phải trống cả quãng;
+        (3) đường hàng không bỏ chỉ vì hàng dưới còn đợt tia ở xa (lan_ngang_diem); (4) px được đi thêm như _huong_nc (2 px; việc dno.thong_tha lúc sạch, ngoài farm: dnc.tra_thong_tha), tức đường không dài ra;
+        (5) đứng chờ ở điểm nửa ô với các việc dno.dung_viec; (6) món cần nhặt: chỉ trục ngang về tâm (lệch xuống <= 12 px vẫn nhặt: SO_DO M). Mọi thước / quãng trôi / trượt / thoát dùng lại của _huong_nc."""
+        c = self.dnc; dm = self.dno; san = self.san; now = self.now; viec, dich = self.dang; cua = self.cua; nl = cua.nl
+        if viec in ("day", "khoan", "cham", "dinh", "ra_kip", "nhay", "nem", "da", None) or self.lech is not None: return self._dnc_ghi(None, False, i0, "")
+        if self.kh and (not dm["co_vong"] or self.kh.get("o") == i0 or self.kh.get("tha", MAI) - now < dm["ve_noi"]):      # canh bấm trong ô nối (_dat_vong), sắp tới giờ bấm (về đúng tư thế cũ), hoặc tắt co_vong: như cũ
+            return self._dnc_ghi(None, False, i0, "co_vong")
+        farm = san.luoi.count("2") > c["farm_thung"]
+        if farm and not c["farm"]: return self._dnc_ghi(None, False, i0, "")
+        cho = {z[0] for z in cua.cho}; sach = san.sach_diem(x, y, now); cx, cy = tam_px(i0); ex, ey = x - cx, y - cy; tt = self._dnc_tt
+        px, py = (x + VEC[giu][0] * v * c["tre"], y + VEC[giu][1] * v * c["tre"]) if giu is not None else (x, y)
+        if dm["luon"]: tra = dm["tra_luon"] if not farm and sach and (dm["luon_viec"] is None or viec in dm["luon_viec"]) else c["tra"]      # VÒNG 2 (người dùng: "gần như cả trận"): ngoài pha farm, đứng chỗ sạch thì luôn nhắm điểm nửa ô, chịu tốn px
+        else: tra = c["tra_thong_tha"] if viec in dm["thong_tha"] and not farm and sach else c["tra"]
+        def truot(h):
+            if di_dung.truot(san, x, y, h, now) is not None: return True
+            if giu is None or giu == h: return False
+            a, b = di_dung.diem_truot(san, x, y, giu, v * c["tre_p95"], now)
+            return di_dung.truot(san, a, b, h, now) is not None
+        on_cot = giu in (2, 3) and c["dx_giu"][0] <= abs(ex) <= c["dx_giu"][1]
+        chan_vao = "toc_doi" if now - self._toc_cu[1] < c["toc_on"] else "may_ban" if self.dt_mau > c["nhip_dai"] else ""
+        i, t, roi = duong[0]
+        if i == i0 and (len(duong) == 1 or roi - t > 0.03):                    # ---- đứng chờ: luon chỉ áp khi đi
+            if not c["dung"] or viec not in dm["dung_viec"] or not sach: return self._dnc_ghi(None, False, i0, "")
+            if chan_vao and not on_cot: return self._dnc_ghi(None, False, i0, chan_vao)
+            X, s, ly = duong_nc.diem_dung(san, c, nl, x, y, i0, now, cho, tra, tt[1] if tt and tt[0] == "cot" else None, giu, thu_bit=True)
+            if X is None: return self._dnc_ghi(None, False, i0, ly)
+ Bot_auto/nao_pro/duong_nc.py |   9 ++-
+ Bot_auto/nao_pro/kiem_pro.py | 131 +++++++++++++++++++++++++++++++++++++++++++
+ Bot_auto/nao_pro/nao_pro.py  |  66 +++++++++++++++++++---
+ 3 files changed, 196 insertions(+), 10 deletions(-)
+
+apply patch
+patch: completed
+/Users/mai.ngx/BomberTool/Bot_auto/nao_pro/kiem_pro.py
+diff --git a//private/tmp/hlm21v3.3GNtQpiO/hen3.py b//private/tmp/hlm21v3.3GNtQpiO/hen3.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..f6aec319fb5eeeca1df88c55e5a86d2bb510f1fb
+--- /dev/null
++++ b//private/tmp/hlm21v3.3GNtQpiO/hen3.py
+@@ -0,0 +1,21 @@
++import os,sys,runpy,collections
++def main():
++ from nao_pro import NaoPro
++ from duong import o_cua
++ C=NaoPro._diem_chot_huong
++ H=NaoPro._huong_diem
++ ds=collections.Counter()
++ def chot(self,d,i,x,y,v,g,h):
++  h2=C(self,d,i,x,y,v,g,h)
++  if h2!=h:
++   k=self.kh
++   ds[self.dang[0],bool(k)]+=1
++   if k:
++    t=round(self.now-103.2,3)
++    print(t,i,round(x,1),round(y,1),g,h,h2,*self.dang,k['o'],round((k['tha']-self.now)*1000),[j[0] for j in d[:4]],"eta",*[round(1000*(self._diem_gio_tha(d,i,x,y,v,g,u)-self.now)) for u in range(4)],file=sys.stderr)
++  return h2
++ NaoPro._diem_chot_huong=chot
++ f=sys.argv.pop(1)
++ runpy.run_path(f,run_name="__main__")
++ print(ds,file=sys.stderr)
++if __name__=="__main__":main()
+diff --git a/Bot_auto/nao_pro/kiem_pro.py b/Bot_auto/nao_pro/kiem_pro.py
+index 8132ee4cc81d37032c077a03e070cab663a886cd..961700eb246dd6f03a99b4122c886876ca74f0b2
+--- a/Bot_auto/nao_pro/kiem_pro.py
++++ b/Bot_auto/nao_pro/kiem_pro.py
+@@ -1387,6 +1387,27 @@
+         cu[3] >= 316 and moi[0] == 1 and moi[1] and max(moi[2:4]) < 316 and moi[4] and (cu[4] is None or moi[4] < cu[4]), cu, moi)
+     xem("đo giờ vào 159 / 173 với phím cũ và giờ vòng tránh qua 96 sau khi bịt 112",
+         a and a <= 0.144 and b and b <= 0.110 and moi[4] and moi[4] <= 0.175, a, b, moi)
++
++    # Ghim riêng hình học hai lối lui. Dư lấy từ nút trên vết diễn tập.
++    def rua(i, x, y, giu, du):
++        cx, cy = tam_px(i)
++        n, _ = nao(ban(i % COT, i // COT), lech=(x - cx, y - cy))
++        s = n.san; dich = i - COT + 1; n.dang = ("cho", dich)
++        n.cua.cho = [(i, n.now - 0.0083, 8)]; n.cua.giu = giu
++        s.bong.add(i); s.khoang[i] = [(n.now + 0.22, n.now + 0.97)]
++        s.sach_tu[i] = n.now + 0.97
++        n.kq = s.tim2(x, y)
++        d = [(i - COT, n.now + 0.15, n.now + 0.15), (dich, n.now + 0.275, n.now + 9)]
++        with patch.object(n.kq, "du", return_value=du):
++            return n._huong(d, i, x, y, s.v, giu)
++    lui = rua(69, 374.93, 187.83, 3, 0.005), rua(56, 455.08, 148.29, 0, 0.01186)
++    xem("vừa thả ở 69 / 56, lên rồi phải, dư ít hơn quãng lệch trái: căn phải trước", lui == (0, 0), lui)
++
++    n, _ = nao(ban(6, 2), lech=(-9.44, 6.83))
++    n.dang = ("cho", 36); n.dt_mau = 0.0083; n.cua.giu = 1
++    h = n._huong([(36, n.now, n.now + 9)], 36, 250.56, 106.83, n.san.v, 1)
++    xem("phanh tại 36 khi còn trong hộp đặt: căn lên, không đảo ngang và cửa đặt còn mở",
++        h == 3 and n._dnc_dc and n.cua.duyet_dat(250.56, 106.83, h, 5)[0], h)
+     return ok
+ 
+ 
+diff --git a/Bot_auto/nao_pro/nao_pro.py b/Bot_auto/nao_pro/nao_pro.py
+index 6a362cd732d1ee4469b37db265a71fd9c5f1235f..c19fdd68f310bd96d22c06277b29bdc1861f8df7
+--- a/Bot_auto/nao_pro/nao_pro.py
++++ b/Bot_auto/nao_pro/nao_pro.py
+@@ -1279,8 +1279,9 @@
+         x, y = di_dung.diem_truot(self.san, x, y, h, v * self.dt_mau, self.now)
+         t = self.now + dt
+         o = self.kh["o"]
+-        for j, den, roi in duong:
+-            if j == i0 and j != o:
++        for j, _, roi in duong:
++            # MAI đánh dấu điểm cuối, không phải giờ phải chờ ở ô này.
++            if j == i0 and j != o and roi < MAI:
+                 t = max(t, roi)
+                 continue
+             a, b = tam_px(j)
+@@ -1309,7 +1310,7 @@
+         g = truot(h)
+         if g is None: return h
+         qua = len(duong) > 1 or duong[0][0] != i0
+-        # Về tâm ngược chiều trượt trước, lùi dọc theo làn nếu hướng ấy bị bác.
++        # Ưu tiên về tâm ngược chiều trượt nếu còn kịp hẹn.
+         lui = (di_dung.NGUOC[g], di_dung.NGUOC[h])
+         if self.kh:
+             # Chỉ đổi ưu tiên giữa hai hướng tránh. Không chạy về phía trượt để kịp giờ.
+
+exec
+/bin/zsh -lc 'cd Bot_auto && P=$HOME/SacNuocAutoClick/.venv/bin/python; D=/private/tmp/hlm21v3.3GNtQpiO; A=/private/tmp/claude-501/s/457364351353/scratchpad/agent_td; export PYTHONDONTWRITEBYTECODE=1; tail -1 $D/cuoi1004; tail -1 $D/cuoi1018; wc -l $D/chot*' in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+       1 /private/tmp/hlm21v3.3GNtQpiO/chotsua7.txt
+
+ succeeded in 28314ms:
+nice: setpriority: Operation not permitted
+XONG 1018 1019 dinh 0 het duong 0 vang 0
+
+ succeeded in 28759ms:
+nice: setpriority: Operation not permitted
+XONG 1004 1005 dinh 0 het duong 0 vang 0
+
+apply patch
+patch: completed
+/Users/mai.ngx/BomberTool/Bot_auto/nao_pro/kiem_pro.py
+diff --git a//private/tmp/hlm21v3.3GNtQpiO/hen3.py b//private/tmp/hlm21v3.3GNtQpiO/hen3.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..f6aec319fb5eeeca1df88c55e5a86d2bb510f1fb
+--- /dev/null
++++ b//private/tmp/hlm21v3.3GNtQpiO/hen3.py
+@@ -0,0 +1,21 @@
++import os,sys,runpy,collections
++def main():
++ from nao_pro import NaoPro
++ from duong import o_cua
++ C=NaoPro._diem_chot_huong
++ H=NaoPro._huong_diem
++ ds=collections.Counter()
++ def chot(self,d,i,x,y,v,g,h):
++  h2=C(self,d,i,x,y,v,g,h)
++  if h2!=h:
++   k=self.kh
++   ds[self.dang[0],bool(k)]+=1
++   if k:
++    t=round(self.now-103.2,3)
++    print(t,i,round(x,1),round(y,1),g,h,h2,*self.dang,k['o'],round((k['tha']-self.now)*1000),[j[0] for j in d[:4]],"eta",*[round(1000*(self._diem_gio_tha(d,i,x,y,v,g,u)-self.now)) for u in range(4)],file=sys.stderr)
++  return h2
++ NaoPro._diem_chot_huong=chot
++ f=sys.argv.pop(1)
++ runpy.run_path(f,run_name="__main__")
++ print(ds,file=sys.stderr)
++if __name__=="__main__":main()
+diff --git a/Bot_auto/nao_pro/kiem_pro.py b/Bot_auto/nao_pro/kiem_pro.py
+index 8132ee4cc81d37032c077a03e070cab663a886cd..fcb07f9c301538b1b04e44a057d7f2941e1f636f
+--- a/Bot_auto/nao_pro/kiem_pro.py
++++ b/Bot_auto/nao_pro/kiem_pro.py
+@@ -1387,6 +1387,27 @@
+         cu[3] >= 316 and moi[0] == 1 and moi[1] and max(moi[2:4]) < 316 and moi[4] and (cu[4] is None or moi[4] < cu[4]), cu, moi)
+     xem("đo giờ vào 159 / 173 với phím cũ và giờ vòng tránh qua 96 sau khi bịt 112",
+         a and a <= 0.144 and b and b <= 0.110 and moi[4] and moi[4] <= 0.175, a, b, moi)
++
++    # Ghim riêng hình học hai lối lui. Dư lấy từ nút trên vết diễn tập.
++    def loi_lui(i, x, y, giu, du):
++        cx, cy = tam_px(i)
++        n, _ = nao(ban(i % COT, i // COT), lech=(x - cx, y - cy))
++        s = n.san; dich = i - COT + 1; n.dang = ("cho", dich)
++        n.cua.cho = [(i, n.now - 0.0083, 8)]; n.cua.giu = giu
++        s.bong.add(i); s.khoang[i] = [(n.now + 0.22, n.now + 0.97)]
++        s.sach_tu[i] = n.now + 0.97
++        n.kq = s.tim2(x, y)
++        d = [(i - COT, n.now + 0.15, n.now + 0.15), (dich, n.now + 0.275, n.now + 9)]
++        with patch.object(n.kq, "du", return_value=du):
++            return n._huong(d, i, x, y, s.v, giu)
++    lui = loi_lui(69, 374.93, 187.83, 3, 0.005), loi_lui(56, 455.08, 148.29, 0, 0.01186)
++    xem("vừa thả ở 69 / 56, lên rồi phải, dư ít hơn quãng lệch trái: căn phải trước", lui == (0, 0), lui)
++
++    n, _ = nao(ban(6, 2), lech=(-9.44, 6.83))
++    n.dang = ("cho", 36); n.dt_mau = 0.0083; n.cua.giu = 1
++    h = n._huong([(36, n.now, n.now + 9)], 36, 250.56, 106.83, n.san.v, 1)
++    xem("phanh tại 36 khi còn trong hộp đặt: căn lên, không đảo ngang và cửa đặt còn mở",
++        h == 3 and n._dnc_dc and n.cua.duyet_dat(250.56, 106.83, h, 5)[0], h)
+     return ok
+ 
+ 
+diff --git a/Bot_auto/nao_pro/nao_pro.py b/Bot_auto/nao_pro/nao_pro.py
+index 6a362cd732d1ee4469b37db265a71fd9c5f1235f..c19fdd68f310bd96d22c06277b29bdc1861f8df7
+--- a/Bot_auto/nao_pro/nao_pro.py
++++ b/Bot_auto/nao_pro/nao_pro.py
+@@ -1279,8 +1279,9 @@
+         x, y = di_dung.diem_truot(self.san, x, y, h, v * self.dt_mau, self.now)
+         t = self.now + dt
+         o = self.kh["o"]
+-        for j, den, roi in duong:
+-            if j == i0 and j != o:
++        for j, _, roi in duong:
++            # MAI đánh dấu điểm cuối, không phải giờ phải chờ ở ô này.
++            if j == i0 and j != o and roi < MAI:
+                 t = max(t, roi)
+                 continue
+             a, b = tam_px(j)
+@@ -1309,7 +1310,7 @@
+         g = truot(h)
+         if g is None: return h
+         qua = len(duong) > 1 or duong[0][0] != i0
+-        # Về tâm ngược chiều trượt trước, lùi dọc theo làn nếu hướng ấy bị bác.
++        # Ưu tiên về tâm ngược chiều trượt nếu còn kịp hẹn.
+         lui = (di_dung.NGUOC[g], di_dung.NGUOC[h])
+         if self.kh:
+             # Chỉ đổi ưu tiên giữa hai hướng tránh. Không chạy về phía trượt để kịp giờ.
+
+exec
+/bin/zsh -lc 'cd Bot_auto && P=$HOME/SacNuocAutoClick/.venv/bin/python; D=/private/tmp/hlm21v3.3GNtQpiO; A=/private/tmp/claude-501/s/457364351353/scratchpad/agent_td; export PYTHONDONTWRITEBYTECODE=1; wc -l $D/cuoi*; git diff --check -- nao_pro; cat $D/chotsua7.txt | cut -c1-165; cat $D/tta24d414* |grep -E '"'XONG|pro_het_duong'|cut -c1-90" in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+       1 /private/tmp/hlm21v3.3GNtQpiO/cuoi1004
+       1 /private/tmp/hlm21v3.3GNtQpiO/cuoi1018
+       2 total
+ban TRONG, may (8,6) (10,3) | moi (30 s, hat 7): bom 25, DINH 0, het duong 0, doi phim 799/3615; TREN DUONG 980/3615 (27 %): doc 254/1686, ngang 724/1926; viec cho 5
+ban 5 khoi cung nhu Thuyen Chien, may (11,8) (4,9) (9,2) | moi (30 s, hat 7): bom 26, DINH 0, het duong 0, doi phim 706/3615; TREN DUONG 943/3615 (26 %): doc 371/194
+   39.67 pro_het_duong {'gio': 44.67}
+XONG 1004 1005 dinh 0 het duong 1 vang 0
+   4.78 pro_het_duong {'gio': 9.78}
+XONG 1018 1019 dinh 0 het duong 1 vang 0
+
+exec
+/bin/zsh -lc 'cd Bot_auto && P=$HOME/SacNuocAutoClick/.venv/bin/python; D=/private/tmp/hlm21v3.3GNtQpiO; A=/private/tmp/claude-501/s/457364351353/scratchpad/agent_td; export PYTHONDONTWRITEBYTECODE=1;  do_dac/nang.sh "$P" -I "$D/napv3.py" sua tay > "$D/testsua" && grep -c "''^ĐẠT" "$D/testsua" && grep -E "''^SAI|''^(True|False)" "$D/testsua"; do_dac/nang.sh "$P" -I "$D/napv3.py" a24d414 tay > "$D/testa24d414" && grep -c "''^ĐẠT" "$D/testa24d414" && grep -E "''^SAI|''^(True|False)" "$D/testa24d414"' in /Users/mai.ngx/BomberTool
+ succeeded in 4386ms:
+nice: setpriority: Operation not permitted
+47
+True True
+nice: setpriority: Operation not permitted
+40
+SAI  điểm nửa ô · 97 → 157 bịt 112 sau 2 ms, mẫu 25 ms: bẻ trái ngay, tổng chồng dưới 316, tới 96 trước bản tắt (2, True, 200.29, 336.95, None) (2, True, 200.29, 336.95, None)
+SAI  điểm nửa ô · đo giờ vào 159 / 173 với phím cũ và giờ vòng tránh qua 96 sau khi bịt 112 0.1 0.0625 (2, True, 200.29, 336.95, None)
+SAI  điểm nửa ô · vừa thả ở 69 / 56, lên rồi phải, dư ít hơn quãng lệch trái: căn phải trước (3, 3)
+SAI  điểm nửa ô · phanh tại 36 khi còn trong hộp đặt: căn lên, không đảo ngang và cửa đặt còn mở 0
+SAI  chỗ trú nửa ô · (a) ép giữ trú suốt tia, rút đúng khoá, duyệt lại hướng, máy 121 → 116 px đổi đích ngay (55, True, True, True, False)
+SAI  chỗ trú nửa ô · (e) ép giữ trú suốt tia, rút đúng khoá, duyệt lại hướng, máy 121 → 116 px đổi đích ngay (50, True, True, True, False)
+SAI  chỗ trú nửa ô · 95 (+7, −8), tia 91–99 sau 85 ms: mất trú chuyển sân gấp, không tăng chồng so với tắt, máy vừa áp thì loại 95 [(None, False), (None, False), (95, False), (95, False), (None, True), (None, True), (None, True), (None, True), (None, True), (None, False)] 367.44 480.0 [(None, False), (None, False), (95, False), (95, False), (None, True), (None, True), (None, True), (None, True), (None, True), (None, False)]
+False False
+
+exec
+/bin/zsh -lc 'cd Bot_auto && P=$HOME/SacNuocAutoClick/.venv/bin/python; D=/private/tmp/hlm21v3.3GNtQpiO; A=/private/tmp/claude-501/s/457364351353/scratchpad/agent_td; export PYTHONDONTWRITEBYTECODE=1; do_dac/nang.sh "$P" -I "$D/canhv3.py" &&  do_dac/nang.sh "$P" -I "$D/napv3.py" sua "$D/ranhv3.py"' in /Users/mai.ngx/BomberTool
+exec
+/bin/zsh -lc 'cd Bot_auto && P=$HOME/SacNuocAutoClick/.venv/bin/python; D=/private/tmp/hlm21v3.3GNtQpiO; A=/private/tmp/claude-501/s/457364351353/scratchpad/agent_td; export PYTHONDONTWRITEBYTECODE=1; MODE21=tat do_dac/nang.sh "$P" -I "$D/napv3.py" sua "$D/bamv3.py"' in /Users/mai.ngx/BomberTool
+exec
+/bin/zsh -lc 'cd Bot_auto && P=$HOME/SacNuocAutoClick/.venv/bin/python; D=/private/tmp/hlm21v3.3GNtQpiO; A=/private/tmp/claude-501/s/457364351353/scratchpad/agent_td; export PYTHONDONTWRITEBYTECODE=1; git diff --stat HEAD -- nao_pro; cat $D/chotsua7.txt |cut -c240-350; rg -n '"'dien_tap|ghi|ban.tay' nao_pro/kiem_pro.py | tail -12 |cut -c1-136; ls -l "'$D/chot*' in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+ Bot_auto/nao_pro/duong_nc.py |   9 ++-
+ Bot_auto/nao_pro/kiem_pro.py | 152 +++++++++++++++++++++++++++++++++++++++++++
+ Bot_auto/nao_pro/nao_pro.py  |  66 +++++++++++++++++--
+ 3 files changed, 217 insertions(+), 10 deletions(-)
+': 473, 'don': 265}; pro_vong {'lo_gio': 7, 'rut': 7, 'khong_muc_tieu': 3, 'cua_dong': 2, 'dung_keo': 1, 'chen'
+'mua': 1452, 'cho': 1538, 'noi': 515, 'don': 110}; pro_vong {'rut': 4, 'khong_muc_tieu': 3, 'cua_dong': 1, 'dun
+2471:        n, b, tam, _, s, sk = ban_tay(hang, suc=4, so_bong=6, toc=9)
+2503:                     ("Space kích · Bỏ qua bom máy, nhận bom mình ngay, kíp còn nằm, ghi đúng một lần", nhan_bom)):
+2511:    ap = argparse.ArgumentParser(); ap.add_argument("--trung", action="store_true", help="chỉ các ca phép tính trúng (bước 3 gói A)
+2512:    if not a.ban_tay and not a.giong and not a.ban_ghi and not a.cu and not a.nua_o and not a.goi_c and not a.trung: ap.error("cần 
+2513:    if a.ban_tay: ok &= kiem_tay()
+2514:    if a.cu or a.ban_tay: ok &= kiem_cu()
+2515:    if a.nua_o or a.ban_tay: ok &= kiem_nua_o()
+2516:    if a.goi_c or a.ban_tay: ok &= kiem_goi_c()
+2517:    if a.trung or a.ban_tay: ok &= kiem_trung()
+2518:    if a.ban_tay: ok &= kiem_cum()
+2519:    if a.ban_tay:
+2538:    if a.ban_ghi: ok &= not cham(a.ban_ghi)      # có SAI_THAT là bài kiểm THẤT BẠI
+-rw-r--r--@ 1 mai.ngx  wheel  433 Dec 22 08:29 /private/tmp/hlm21v3.3GNtQpiO/chotsua11.txt
+-rw-r--r--@ 1 mai.ngx  wheel  968 Dec 22 08:29 /private/tmp/hlm21v3.3GNtQpiO/chotsua7.txt
+
+ succeeded in 51117ms:
+nice: setpriority: Operation not permitted
+ban TRONG, may (8,6) (10,3) | moi (30 s, hat 7): bom 25, DINH 0, het duong 0, doi phim 799/3615; TREN DUONG 980/3615 (27 %): doc 254/1686, ngang 724/1926; {'lo_gio': 7, 'rut': 7, 'khong_muc_tieu': 3, 'cua_dong': 2, 'dung_keo': 1, 'chen': 2}
+ban 5 khoi cung nhu Thuyen Chien, may (11,8) (4,9) (9,2) | moi (30 s, hat 7): bom 26, DINH 0, het duong 0, doi phim 706/3615; TREN DUONG 943/3615 (26 %): doc 371/1941, ngang 572/1673; {'rut': 4, 'khong_muc_tieu': 3, 'cua_dong': 1, 'dung_keo': 2, 'lo_gio': 1, 'het_vong': 2, 'xong': 1}
+nice: setpriority: Operation not permitted
+ban TRONG, may (8,6) (10,3) | moi (30 s, hat 11): bom 31, DINH 0, het duong 0, doi phim 744/3615; TREN DUONG 1021/3615 (28 %): doc 398/1766, ngang 603/1828; {'lo_gio': 2, 'rut': 8, 'xong': 3, 'dung_keo': 4, 'khong_muc_tieu': 1}
+ban 5 khoi cung nhu Thuyen Chien, may (11,8) (4,9) (9,2) | moi (30 s, hat 11): bom 28, DINH 0, het duong 0, doi phim 503/3615; TREN DUONG 869/3615 (24 %): doc 212/1514, ngang 635/2078; {'rut': 4, 'khong_muc_tieu': 3, 'chen': 3, 'dung_keo': 1, 'xong': 2, 'lo_gio': 2}
+
+codex
+Cả 7 ca mới đều sai trên `a24d414` và đạt trên bản sửa. Hai ca trú có 55 và 50 mẫu lúc tia cháy. Ca dựng soi #2 vẫn vượt ngưỡng dính ở cả hai chế độ. Mình sẽ ghi riêng số này để phân biệt với kết quả bàn cảnh.
+ succeeded in 13282ms:
+nice: setpriority: Operation not permitted
+92 None []
+62.0 None []
+152.0 None []
+nice: setpriority: Operation not permitted
+cho False 8.33 0 [] []
+cho False 12.5 0 [] []
+cho False 16.67 0 [] []
+farm False 8.33 0 [] []
+farm False 12.5 0 [] []
+farm False 16.67 0 [] []
+nhat False 8.33 0 [] []
+nhat False 12.5 0 [] []
+nhat False 16.67 0 [] []
+
+ succeeded in 28741ms:
+nice: setpriority: Operation not permitted
+tat 4000 01ee4b9531
+012959 tat (7746, '7803fbdc1cfb2a72f86faaed9a40e3b4d0c8cbfecd4822d01b081281114aa39e', '407de34c0bd8c87d50dbde0a48db98b762f6e2fc9fb615ebf8f6c851ace68c47', Counter({'khong_muc_tieu': 33, 'rut': 11, 'chen': 7, 'lo_gio': 6, 'xong': 6, 'het_vong': 2, 'dung_keo': 1}), Counter({'space': 114, 'dung_cho': 7}))
+
+apply patch
+patch: completed
+/Users/mai.ngx/BomberTool/Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua3.md
+diff --git a//private/tmp/hlm21v3.3GNtQpiO/hen3.py b//private/tmp/hlm21v3.3GNtQpiO/hen3.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..f6aec319fb5eeeca1df88c55e5a86d2bb510f1fb
+--- /dev/null
++++ b//private/tmp/hlm21v3.3GNtQpiO/hen3.py
+@@ -0,0 +1,21 @@
++import os,sys,runpy,collections
++def main():
++ from nao_pro import NaoPro
++ from duong import o_cua
++ C=NaoPro._diem_chot_huong
++ H=NaoPro._huong_diem
++ ds=collections.Counter()
++ def chot(self,d,i,x,y,v,g,h):
++  h2=C(self,d,i,x,y,v,g,h)
++  if h2!=h:
++   k=self.kh
++   ds[self.dang[0],bool(k)]+=1
++   if k:
++    t=round(self.now-103.2,3)
++    print(t,i,round(x,1),round(y,1),g,h,h2,*self.dang,k['o'],round((k['tha']-self.now)*1000),[j[0] for j in d[:4]],"eta",*[round(1000*(self._diem_gio_tha(d,i,x,y,v,g,u)-self.now)) for u in range(4)],file=sys.stderr)
++  return h2
++ NaoPro._diem_chot_huong=chot
++ f=sys.argv.pop(1)
++ runpy.run_path(f,run_name="__main__")
++ print(ds,file=sys.stderr)
++if __name__=="__main__":main()
+diff --git a/Bot_auto/nao_pro/kiem_pro.py b/Bot_auto/nao_pro/kiem_pro.py
+index 8132ee4cc81d37032c077a03e070cab663a886cd..fcb07f9c301538b1b04e44a057d7f2941e1f636f
+--- a/Bot_auto/nao_pro/kiem_pro.py
++++ b/Bot_auto/nao_pro/kiem_pro.py
+@@ -1387,6 +1387,27 @@
+         cu[3] >= 316 and moi[0] == 1 and moi[1] and max(moi[2:4]) < 316 and moi[4] and (cu[4] is None or moi[4] < cu[4]), cu, moi)
+     xem("đo giờ vào 159 / 173 với phím cũ và giờ vòng tránh qua 96 sau khi bịt 112",
+         a and a <= 0.144 and b and b <= 0.110 and moi[4] and moi[4] <= 0.175, a, b, moi)
++
++    # Ghim riêng hình học hai lối lui. Dư lấy từ nút trên vết diễn tập.
++    def loi_lui(i, x, y, giu, du):
++        cx, cy = tam_px(i)
++        n, _ = nao(ban(i % COT, i // COT), lech=(x - cx, y - cy))
++        s = n.san; dich = i - COT + 1; n.dang = ("cho", dich)
++        n.cua.cho = [(i, n.now - 0.0083, 8)]; n.cua.giu = giu
++        s.bong.add(i); s.khoang[i] = [(n.now + 0.22, n.now + 0.97)]
++        s.sach_tu[i] = n.now + 0.97
++        n.kq = s.tim2(x, y)
++        d = [(i - COT, n.now + 0.15, n.now + 0.15), (dich, n.now + 0.275, n.now + 9)]
++        with patch.object(n.kq, "du", return_value=du):
++            return n._huong(d, i, x, y, s.v, giu)
++    lui = loi_lui(69, 374.93, 187.83, 3, 0.005), loi_lui(56, 455.08, 148.29, 0, 0.01186)
++    xem("vừa thả ở 69 / 56, lên rồi phải, dư ít hơn quãng lệch trái: căn phải trước", lui == (0, 0), lui)
++
++    n, _ = nao(ban(6, 2), lech=(-9.44, 6.83))
++    n.dang = ("cho", 36); n.dt_mau = 0.0083; n.cua.giu = 1
++    h = n._huong([(36, n.now, n.now + 9)], 36, 250.56, 106.83, n.san.v, 1)
++    xem("phanh tại 36 khi còn trong hộp đặt: căn lên, không đảo ngang và cửa đặt còn mở",
++        h == 3 and n._dnc_dc and n.cua.duyet_dat(250.56, 106.83, h, 5)[0], h)
+     return ok
+ 
+ 
+diff --git a/Bot_auto/nao_pro/nao_pro.py b/Bot_auto/nao_pro/nao_pro.py
+index 6a362cd732d1ee4469b37db265a71fd9c5f1235f..c19fdd68f310bd96d22c06277b29bdc1861f8df7
+--- a/Bot_auto/nao_pro/nao_pro.py
++++ b/Bot_auto/nao_pro/nao_pro.py
+@@ -1279,8 +1279,9 @@
+         x, y = di_dung.diem_truot(self.san, x, y, h, v * self.dt_mau, self.now)
+         t = self.now + dt
+         o = self.kh["o"]
+-        for j, den, roi in duong:
+-            if j == i0 and j != o:
++        for j, _, roi in duong:
++            # MAI đánh dấu điểm cuối, không phải giờ phải chờ ở ô này.
++            if j == i0 and j != o and roi < MAI:
+                 t = max(t, roi)
+                 continue
+             a, b = tam_px(j)
+@@ -1309,7 +1310,7 @@
+         g = truot(h)
+         if g is None: return h
+         qua = len(duong) > 1 or duong[0][0] != i0
+-        # Về tâm ngược chiều trượt trước, lùi dọc theo làn nếu hướng ấy bị bác.
++        # Ưu tiên về tâm ngược chiều trượt nếu còn kịp hẹn.
+         lui = (di_dung.NGUOC[g], di_dung.NGUOC[h])
+         if self.kh:
+             # Chỉ đổi ưu tiên giữa hai hướng tránh. Không chạy về phía trượt để kịp giờ.
+diff --git a/Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua3.md b/Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua3.md
+index ddfa90eb4113fe95a2fe0f9f5be21b74434096d2..367ac0c39af279311b65f6216ad78900ba0fefd4
+--- a/Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua3.md
++++ b/Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua3.md
+@@ -2,6 +2,23 @@
+ 
+ Mốc nhận việc a24d414. Cấu hình lô 21 bật điểm, lượn và trú. Tắt co_vong. Đối chứng tắt điểm với 94bdb85.
+ 
+-## Đang kiểm
+-- Trượt khi bịt 112, đường lui hạt 1004 và 1018, khoảng cách máy tới chỗ trú, giờ tới ô thả.
+-- Sẽ bổ sung kết quả bàn tay, cảnh, phát lại và trận giả.
++HEAD khi nối phiên là ec85a02. `git diff a24d414 HEAD -- nao_pro nao mon` trống. Không sửa thông số, cửa, đường theo ô, đích, cách nối hay món. Không đổi ngoài đề.
++
++## Mã sửa và nguyên nhân
++1. `nao_pro/duong_nc.py` · `lan_doc_diem`, `truot_vao_tia`. Sau khi tới tâm, thử quãng trượt còn lại bằng v × (30 + 28,5 ms) trừ quãng đã đi. Khi rẽ vẫn thử thêm vị trí sau nhả phím cũ. Giữ nguyên nhánh tắt.
++2. `nao_pro/nao_pro.py` · `_huong_diem`. Cả hai lần bí đều đi lên rồi rẽ phải. Lớp chọn làn trả None, chốt giữ hướng dự phòng. San tính bước sau từ tâm ô rẽ. Thân còn lệch trái gần 5 px. Lúc sang ô kế, dư không đủ bù quãng này.
++   - Hạt 1004 đặt ở 69 lúc 44,5993 s. Lúc 44,6076 s thân (374,93 / 187,83), qua 54 rồi 55. Thiếu 5,07 px ≈ 15,9 ms, dư 5,0 ms. Lúc 44,6657 s cửa đi bác hết hướng.
++   - Hạt 1018 đặt ở 56 lúc 9,6480 s. Lúc 9,6563 s thân (455,08 / 148,29), qua 41 rồi 42. Thiếu 4,92 px ≈ 15,4 ms, dư 11,9 ms. Lúc 9,7808 s hết lối.
++   - Khi tắt co_vong, việc cho đang rời ô chưa sạch có lệnh chờ hiện, phải rẽ tại ô kế và quãng lệch ngược ăn hết dư, căn về tâm theo hướng rẽ nếu qua cửa. Ghim riêng đúng một nhịp trên mỗi vết cũ, cả hai chuyển lên → phải và hết bí trong đoạn thử. Sửa trượt cũng làm đường đổi từ trước nên kiểm riêng như vậy.
++3. `_tim_tru` dùng x2, y2 từ ban.may của mẫu hiện tại. Lọc máy sống, chưa gục, chưa nhốt như khi lập danh sách địch. Máy cách điểm trú 121 → 116 px thì rút nút và đổi đích ngay dưới ngưỡng 120 px.
++4. `_diem_chot_huong`, `_diem_gio_tha` tính lại giờ tới hộp đặt sau trôi phím cũ và một nhịp bẻ, theo đường đã có. Với việc xen giữa, ước tiếp theo số bước có sẵn của vòng. Ưu tiên hướng tránh ít trễ hẹn hơn. Vẫn thử trượt và duyệt đi.
++   - `_huong_diem` cắt phím ngang ở ranh. Nếu còn trong hộp đặt và đủ biên trôi, căn dọc ngay và tính đủ khi còn lệch dọc. Hạt 7 trống, ô 36 (250,56 / 106,83) lúc 4,4903 s đổi trái → lên thay cho đảo phải. Space lúc 4,5401 s đã trở lại. Không ép cửa đặt.
++5. `nao_pro/kiem_pro.py` chỉ thêm 7 ca vào `kiem_diem_nua_o` và `kiem_tru_nua_o`. Có đồng hồ, hai đường lui, phanh, ép giữ trú, rút khoá 1535, duyệt lại hướng, đổi đích và cùng lịch tia trên sân chính lẫn sân gấp.
++
++## Tự kiểm
++Từ Bot_auto, `P=~/SacNuocAutoClick/.venv/bin/python`, `D=/private/tmp/hlm21v3.3GNtQpiO`, `A=/private/tmp/claude-501/s/457364351353/scratchpad/agent_td`. R là mã bản cũ hoặc sua cho cây làm việc. napv3 nạp nao_pro, duong_nc và JSON theo R, giữ ca kiểm mới.
++- `do_dac/nang.sh "$P" -I "$D/napv3.py" "$R" tay` · riêng hai hàm, a24d414 đạt 40, sai cả 7 ca thêm → sửa đạt 47, sai 0.
++- Ô 97 (310 / 260) giữ xuống, bịt 112 sau 2 ms. Lúc 25 ms chồng 200,29 px². Tối đa ở các mốc đo 336,95 → 217,07 px², đổi trái ngay và vào 96 sau 150 ms. Tắt điểm vẫn 336,95, chưa tới 96 thì hết đường. Ca 33/34 trôi trái 12,5 ms, vào 159 / 173 sau 100 / 62,5 ms ở cả hai bản.
++- Ép mẫu ở (220 / 272) qua tia hàng 6. Ca (a) có 55 mẫu và (e) có 50 mẫu đang cháy, giữ đúng khoá. Bản cũ không đổi đích ngay khi máy áp.
++- `cd nao_pro/do && ../../do_dac/nang.sh "$P" dien_tap_dinh.py 1004 1005`, rồi `1018 1019`. Mỗi hạt 60 s, dính / bí / văng đều 0/1/0 → 0/0/0.
++- Ghim nhịp từ Bot_auto bằng `GHIM=1039.606 do_dac/nang.sh "$P" -I "$D/napv3.py" a24d414 "$D/dau3.py" nao_pro/do/dien_tap_dinh.py 1004 1005 40`. Hạt kia dùng GHIM=1004.655 và 1018 1019 5. Đo nền bỏ GHIM, bỏ giới hạn giây.
+
+exec
+/bin/zsh -lc 'cd Bot_auto && P=$HOME/SacNuocAutoClick/.venv/bin/python; D=/private/tmp/hlm21v3.3GNtQpiO; A=/private/tmp/claude-501/s/457364351353/scratchpad/agent_td; export PYTHONDONTWRITEBYTECODE=1; do_dac/nang.sh "$P" -u nao_pro/kiem_pro.py --ban-tay > "$D/ban-tay3.txt"; ret=$?; grep -c '"'"'^ĐẠT'"' \""'$D/ban-tay3.txt"; grep -c '"'"'^SAI'"' \""'$D/ban-tay3.txt"; grep '"'"'^SAI'"' \""'$D/ban-tay3.txt" | cut -c1-160; exit $ret' in /Users/mai.ngx/BomberTool
+exec
+/bin/zsh -lc 'cd Bot_auto && P=$HOME/SacNuocAutoClick/.venv/bin/python; D=/private/tmp/hlm21v3.3GNtQpiO; A=/private/tmp/claude-501/s/457364351353/scratchpad/agent_td; export PYTHONDONTWRITEBYTECODE=1; git diff --check HEAD -- nao_pro; git diff --stat HEAD -- nao_pro; git status --short -- nao_pro tai_lieu/phan_tich/20261222_diem_nua_o_sua3.md; git diff --name-only -- do_dac/ban_ghi |wc -l; grep -n '"'"'^SAI'"' \""'$D/ban-tay3.txt"|cut -c1-140; grep -c '"'"'^ĐẠT'"' \""'$D/ban-tay3.txt"; grep '"'7.7401 36' "'$D/vea24d4147 $D/vesua7|cut -c1-146; rg '"'def _duyet_di_tru|def _diem_gio_tha' nao_pro/nao_pro.py" in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+ Bot_auto/nao_pro/duong_nc.py |   9 ++-
+ Bot_auto/nao_pro/kiem_pro.py | 152 +++++++++++++++++++++++++++++++++++++++++++
+ Bot_auto/nao_pro/nao_pro.py  |  66 +++++++++++++++++--
+ 3 files changed, 217 insertions(+), 10 deletions(-)
+ M nao_pro/duong_nc.py
+ M nao_pro/kiem_pro.py
+ M nao_pro/nao_pro.py
+ M tai_lieu/phan_tich/20261222_diem_nua_o_sua3.md
+       0
+49
+/private/tmp/hlm21v3.3GNtQpiO/vea24d4147:7.7401 36 256.08 106.83 2 1 cho 137 - None 0.0 (1, [(35, 115), (34, 241), (33, 366)]) (1, 1)  ('hang', 8.
+/private/tmp/hlm21v3.3GNtQpiO/vesua7:7.7401 36 253.32 98.54 2 1 mua 35 * None 0.0 (None, [(35, 104)]) (1, 1)  None (36, 107.60730000000294, 'sat_r
+    def _diem_gio_tha(self, duong, i0, x, y, v, giu, h):
+    def _duyet_di_tru(self, x, y, h, san, r):
+
+apply patch
+patch: completed
+/Users/mai.ngx/BomberTool/Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua3.md
+diff --git a//private/tmp/hlm21v3.3GNtQpiO/hen3.py b//private/tmp/hlm21v3.3GNtQpiO/hen3.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..f6aec319fb5eeeca1df88c55e5a86d2bb510f1fb
+--- /dev/null
++++ b//private/tmp/hlm21v3.3GNtQpiO/hen3.py
+@@ -0,0 +1,21 @@
++import os,sys,runpy,collections
++def main():
++ from nao_pro import NaoPro
++ from duong import o_cua
++ C=NaoPro._diem_chot_huong
++ H=NaoPro._huong_diem
++ ds=collections.Counter()
++ def chot(self,d,i,x,y,v,g,h):
++  h2=C(self,d,i,x,y,v,g,h)
++  if h2!=h:
++   k=self.kh
++   ds[self.dang[0],bool(k)]+=1
++   if k:
++    t=round(self.now-103.2,3)
++    print(t,i,round(x,1),round(y,1),g,h,h2,*self.dang,k['o'],round((k['tha']-self.now)*1000),[j[0] for j in d[:4]],"eta",*[round(1000*(self._diem_gio_tha(d,i,x,y,v,g,u)-self.now)) for u in range(4)],file=sys.stderr)
++  return h2
++ NaoPro._diem_chot_huong=chot
++ f=sys.argv.pop(1)
++ runpy.run_path(f,run_name="__main__")
++ print(ds,file=sys.stderr)
++if __name__=="__main__":main()
+diff --git a/Bot_auto/nao_pro/kiem_pro.py b/Bot_auto/nao_pro/kiem_pro.py
+index 8132ee4cc81d37032c077a03e070cab663a886cd..fcb07f9c301538b1b04e44a057d7f2941e1f636f
+--- a/Bot_auto/nao_pro/kiem_pro.py
++++ b/Bot_auto/nao_pro/kiem_pro.py
+@@ -1387,6 +1387,27 @@
+         cu[3] >= 316 and moi[0] == 1 and moi[1] and max(moi[2:4]) < 316 and moi[4] and (cu[4] is None or moi[4] < cu[4]), cu, moi)
+     xem("đo giờ vào 159 / 173 với phím cũ và giờ vòng tránh qua 96 sau khi bịt 112",
+         a and a <= 0.144 and b and b <= 0.110 and moi[4] and moi[4] <= 0.175, a, b, moi)
++
++    # Ghim riêng hình học hai lối lui. Dư lấy từ nút trên vết diễn tập.
++    def loi_lui(i, x, y, giu, du):
++        cx, cy = tam_px(i)
++        n, _ = nao(ban(i % COT, i // COT), lech=(x - cx, y - cy))
++        s = n.san; dich = i - COT + 1; n.dang = ("cho", dich)
++        n.cua.cho = [(i, n.now - 0.0083, 8)]; n.cua.giu = giu
++        s.bong.add(i); s.khoang[i] = [(n.now + 0.22, n.now + 0.97)]
++        s.sach_tu[i] = n.now + 0.97
++        n.kq = s.tim2(x, y)
++        d = [(i - COT, n.now + 0.15, n.now + 0.15), (dich, n.now + 0.275, n.now + 9)]
++        with patch.object(n.kq, "du", return_value=du):
++            return n._huong(d, i, x, y, s.v, giu)
++    lui = loi_lui(69, 374.93, 187.83, 3, 0.005), loi_lui(56, 455.08, 148.29, 0, 0.01186)
++    xem("vừa thả ở 69 / 56, lên rồi phải, dư ít hơn quãng lệch trái: căn phải trước", lui == (0, 0), lui)
++
++    n, _ = nao(ban(6, 2), lech=(-9.44, 6.83))
++    n.dang = ("cho", 36); n.dt_mau = 0.0083; n.cua.giu = 1
++    h = n._huong([(36, n.now, n.now + 9)], 36, 250.56, 106.83, n.san.v, 1)
++    xem("phanh tại 36 khi còn trong hộp đặt: căn lên, không đảo ngang và cửa đặt còn mở",
++        h == 3 and n._dnc_dc and n.cua.duyet_dat(250.56, 106.83, h, 5)[0], h)
+     return ok
+ 
+ 
+diff --git a/Bot_auto/nao_pro/nao_pro.py b/Bot_auto/nao_pro/nao_pro.py
+index 6a362cd732d1ee4469b37db265a71fd9c5f1235f..c19fdd68f310bd96d22c06277b29bdc1861f8df7
+--- a/Bot_auto/nao_pro/nao_pro.py
++++ b/Bot_auto/nao_pro/nao_pro.py
+@@ -1279,8 +1279,9 @@
+         x, y = di_dung.diem_truot(self.san, x, y, h, v * self.dt_mau, self.now)
+         t = self.now + dt
+         o = self.kh["o"]
+-        for j, den, roi in duong:
+-            if j == i0 and j != o:
++        for j, _, roi in duong:
++            # MAI đánh dấu điểm cuối, không phải giờ phải chờ ở ô này.
++            if j == i0 and j != o and roi < MAI:
+                 t = max(t, roi)
+                 continue
+             a, b = tam_px(j)
+@@ -1309,7 +1310,7 @@
+         g = truot(h)
+         if g is None: return h
+         qua = len(duong) > 1 or duong[0][0] != i0
+-        # Về tâm ngược chiều trượt trước, lùi dọc theo làn nếu hướng ấy bị bác.
++        # Ưu tiên về tâm ngược chiều trượt nếu còn kịp hẹn.
+         lui = (di_dung.NGUOC[g], di_dung.NGUOC[h])
+         if self.kh:
+             # Chỉ đổi ưu tiên giữa hai hướng tránh. Không chạy về phía trượt để kịp giờ.
+diff --git a/Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua3.md b/Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua3.md
+index ddfa90eb4113fe95a2fe0f9f5be21b74434096d2..45a96a7df7cfeaa136ebd78ef37b16de189cd95e
+--- a/Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua3.md
++++ b/Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua3.md
+@@ -2,6 +2,40 @@
+ 
+ Mốc nhận việc a24d414. Cấu hình lô 21 bật điểm, lượn và trú. Tắt co_vong. Đối chứng tắt điểm với 94bdb85.
+ 
+-## Đang kiểm
+-- Trượt khi bịt 112, đường lui hạt 1004 và 1018, khoảng cách máy tới chỗ trú, giờ tới ô thả.
+-- Sẽ bổ sung kết quả bàn tay, cảnh, phát lại và trận giả.
++HEAD khi nối phiên là ec85a02. `git diff a24d414 HEAD -- nao_pro nao mon` trống. Không sửa thông số, cửa, đường theo ô, đích, cách nối hay món. Không đổi ngoài đề.
++
++## Mã sửa và nguyên nhân
++1. `nao_pro/duong_nc.py` · `lan_doc_diem`, `truot_vao_tia`. Sau khi tới tâm, thử quãng trượt còn lại bằng v × (30 + 28,5 ms) trừ quãng đã đi. Khi rẽ vẫn thử thêm vị trí sau nhả phím cũ. Giữ nguyên nhánh tắt.
++2. `nao_pro/nao_pro.py` · `_huong_diem`. Cả hai lần bí đều đi lên rồi rẽ phải. Lớp chọn làn trả None, chốt giữ hướng dự phòng. San tính bước sau từ tâm ô rẽ. Thân còn lệch trái gần 5 px. Lúc sang ô kế, dư không đủ bù quãng này.
++   - Hạt 1004 đặt ở 69 lúc 44,5993 s. Lúc 44,6076 s thân (374,93 / 187,83), qua 54 rồi 55. Thiếu 5,07 px ≈ 15,9 ms, dư 5,0 ms. Lúc 44,6657 s cửa đi bác hết hướng.
++   - Hạt 1018 đặt ở 56 lúc 9,6480 s. Lúc 9,6563 s thân (455,08 / 148,29), qua 41 rồi 42. Thiếu 4,92 px ≈ 15,4 ms, dư 11,9 ms. Lúc 9,7808 s hết lối.
++   - Khi tắt co_vong, việc cho đang rời ô chưa sạch có lệnh chờ hiện, phải rẽ tại ô kế và quãng lệch ngược ăn hết dư, căn về tâm theo hướng rẽ nếu qua cửa. Ghim riêng đúng một nhịp trên mỗi vết cũ, cả hai chuyển lên → phải và hết bí trong đoạn thử. Sửa trượt cũng làm đường đổi từ trước nên kiểm riêng như vậy.
++3. `_tim_tru` dùng x2, y2 từ ban.may của mẫu hiện tại. Lọc máy sống, chưa gục, chưa nhốt như khi lập danh sách địch. Máy cách điểm trú 121 → 116 px thì rút nút và đổi đích ngay dưới ngưỡng 120 px.
++4. `_diem_chot_huong`, `_diem_gio_tha` tính lại giờ tới hộp đặt sau trôi phím cũ và một nhịp bẻ, theo đường đã có. Với việc xen giữa, ước tiếp theo số bước có sẵn của vòng. Ưu tiên hướng tránh ít trễ hẹn hơn. Vẫn thử trượt và duyệt đi.
++   - `_huong_diem` cắt phím ngang ở ranh. Nếu còn trong hộp đặt và đủ biên trôi, căn dọc ngay và tính đủ khi còn lệch dọc. Hạt 7 trống, ô 36 (250,56 / 106,83) lúc 4,4903 s đổi trái → lên thay cho đảo phải. Space lúc 4,5401 s đã trở lại. Không ép cửa đặt.
++5. `nao_pro/kiem_pro.py` chỉ thêm 7 ca vào `kiem_diem_nua_o` và `kiem_tru_nua_o`. Có đồng hồ, hai đường lui, phanh, ép giữ trú, rút khoá 1535, duyệt lại hướng, đổi đích và cùng lịch tia trên sân chính lẫn sân gấp.
++
++## Tự kiểm
++Từ Bot_auto, `P=~/SacNuocAutoClick/.venv/bin/python`, `D=/private/tmp/hlm21v3.3GNtQpiO`, `A=/private/tmp/claude-501/s/457364351353/scratchpad/agent_td`. R là mã bản cũ hoặc sua cho cây làm việc. napv3 nạp nao_pro, duong_nc và JSON theo R, giữ ca kiểm mới.
++- `do_dac/nang.sh "$P" -I "$D/napv3.py" "$R" tay` · riêng hai hàm, a24d414 đạt 40, sai cả 7 ca thêm → sửa đạt 47, sai 0.
++- Ô 97 (310 / 260) giữ xuống, bịt 112 sau 2 ms. Lúc 25 ms chồng 200,29 px². Tối đa ở các mốc đo 336,95 → 217,07 px², đổi trái ngay và vào 96 sau 150 ms. Tắt điểm vẫn 336,95, chưa tới 96 thì hết đường. Ca 33/34 trôi trái 12,5 ms, vào 159 / 173 sau 100 / 62,5 ms ở cả hai bản.
++- Ép mẫu ở (220 / 272) qua tia hàng 6. Ca (a) có 55 mẫu và (e) có 50 mẫu đang cháy, giữ đúng khoá. Bản cũ không đổi đích ngay khi máy áp.
++- `cd nao_pro/do && ../../do_dac/nang.sh "$P" dien_tap_dinh.py 1004 1005`, rồi `1018 1019`. Mỗi hạt 60 s, dính / bí / văng đều 0/1/0 → 0/0/0.
++- Ghim nhịp từ Bot_auto bằng `GHIM=1039.606 do_dac/nang.sh "$P" -I "$D/napv3.py" a24d414 "$D/dau3.py" nao_pro/do/dien_tap_dinh.py 1004 1005 40`. Hạt kia dùng GHIM=1004.655 và 1018 1019 5. Đo nền bỏ GHIM, bỏ giới hạn giây.
++- `do_dac/nang.sh "$P" -I "$D/canhv3.py"` · Canh.chay, dài 5 s, trễ 1 nhịp. 232433 từ 92 s và 060749 từ 62 / 152 s. Cả ba dính 0, hết đường 0.
++- `do_dac/nang.sh "$P" -I "$D/napv3.py" sua "$D/ranhv3.py"` · chờ, nhặt, farm từ tâm 97 trong 1 s, 3 chu kỳ × 14 độ trễ. Mỗi việc vượt ranh 0/42.
++- `MODE21=tat do_dac/nang.sh "$P" -I "$D/napv3.py" "$R" "$D/bamv3.py"` · 012959, hạt 20261222, đồng hồ 100. Tắt điểm trùng 94bdb85 cả 7.746 quyết định kèm món, 114 Space, 6 vòng xong. SHA-256 `7803fbdc1cfb2a72f86faaed9a40e3b4d0c8cbfecd4822d01b081281114aa39e`.
++
++## Trận giả và điều còn lo
++`VONG=0 do_dac/nang.sh "$P" -I "$D/napv3.py" "$R" "$A/thu_dno.py" 30 "$H" moi` · R là a24d414 → sua, H là 7 hoặc 11. Cả hai tắt co_vong, bật trú. Mỗi lượt 3.615 nhịp. Xem đoạn phanh bằng `TI=7.64 do_dac/nang.sh "$P" -I "$D/napv3.py" "$R" "$D/dau3.py" "$A/thu_dno.py" 7.84 7 moi` (trừ 3,2 s dựng bàn).
++
++| Hạt và bàn | Nhịp trên đường | Bom | Vòng xong |
++|---|---:|---:|---:|
++| 7 trống | 1.032 → 980 | 27 → 25 | 1 → 0 |
++| 7 có khối | 770 → 943 | 29 → 26 | 2 → 1 |
++| 11 trống | 1.219 → 1.021 | 26 → 31 | 1 → 3 |
++| 11 có khối | 696 → 869 | 36 → 28 | 5 → 2 |
++| Tổng 14.460 nhịp | 25,71% → 26,37% | 118 → 110 | 9 → 6 |
++
++- Dính 0, bí 0 cả hai bản. Thêm 96 nhịp trên đường, giảm 8 bom và 3 vòng xong. Hạt 7 trống có 2 → 7 lần lỡ giờ. Chưa lấy lại mức trước vòng 2. Chốt an toàn vẫn ưu tiên. Trận giả chưa thẩm định, máy đứng yên, không va chạm, không trễ phím.
++- Soi #2 vẫn dính trên bàn bơm tia không biên. Ô 95 lệch (+7, −8), nhịp 12,5 ms, trễ 28,5 ms, tia 91–99 tới 85 ms. Bật trú chồng tối đa theo mẫu 367,44 px², tắt 480. Dựng lại chọn trú 95 ở 25,2 ms (soi ghi 94), chuyển sân gấp lúc 50,2 ms. Ca kiểm so sánh hai chế độ và thử máy áp. Theo phán quyết chỉ thêm kiểm, giữ cách xử lý khi mất trú.
+
+exec
+/bin/zsh -lc 'cd Bot_auto && P=$HOME/SacNuocAutoClick/.venv/bin/python; D=/private/tmp/hlm21v3.3GNtQpiO; A=/private/tmp/claude-501/s/457364351353/scratchpad/agent_td; export PYTHONDONTWRITEBYTECODE=1; grep -c '"'"'^ĐẠT'"' \""'$D/ban-tay3.txt"; grep '"'"'^SAI'"' \""'$D/ban-tay3.txt" |cut -c1-128; tail -2 "$D/ban-tay3.txt" | cut -c1-106; git diff --check HEAD -- nao_pro tai_lieu/phan_tich/20261222_diem_nua_o_sua3.md; git diff --name-only HEAD -- nao_pro/ nao/ mon/ do_dac/ban_ghi/|head -12' in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+256
+ĐẠT  gốc: ô đang nằm trong vùng quả nổ trước thì không thả (sẽ bị kéo nổ sớm, mất lượt nối)
+ĐẠT  Đinh kiểu khiên: canh tới giây 0,76 mới bấm thì vẫn đợi Đinh hiện rồi nổ, không hao
+Bot_auto/nao_pro/duong_nc.py
+Bot_auto/nao_pro/kiem_pro.py
+Bot_auto/nao_pro/nao_pro.py
+
+codex
+Ba cảnh yêu cầu đều 0 dính, 0 bí. Khi tắt điểm, mã băm của 7.746 quyết định trùng `94bdb85`. Trận giả tăng từ 25,71% lên 26,37% thời gian trên đường, nhưng số bom giảm từ 118 xuống 110 và vòng xong giảm từ 9 xuống 6. Mình đã ghi rõ phần giảm này vào báo cáo.
+exec
+/bin/zsh -lc 'cd Bot_auto && P=$HOME/SacNuocAutoClick/.venv/bin/python; D=/private/tmp/hlm21v3.3GNtQpiO; A=/private/tmp/claude-501/s/457364351353/scratchpad/agent_td; export PYTHONDONTWRITEBYTECODE=1; tail -3 "$D/ban-tay3.txt" |cut -c1-100; sed -n '"'2518,2542p' nao_pro/kiem_pro.py; git diff --stat HEAD -- nao_pro tai_lieu/phan_tich/20261222_diem_nua_o_sua3.md; git status --short -- nao_pro" in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+ĐẠT  gốc: ô đang nằm trong vùng quả nổ trước thì không thả (sẽ bị kéo nổ sớm, mất lượt nối)
+ĐẠT  Đinh kiểu khiên: canh tới giây 0,76 mới bấm thì vẫn đợi Đinh hiện rồi nổ, không hao
+ĐẠT  A 232433 giây 165,13: máy thả #308 khoá sau lưng: 25 lượt, tắt đồ cứu, dính 0, hết đường 0
+    if a.ban_tay: ok &= kiem_cum()
+    if a.ban_tay:
+        ok &= kiem_v2()
+        ok &= kiem_v3()
+        ok &= kiem_chen()
+        ok &= kiem_duong_nc()
+        ok &= kiem_diem_nua_o()
+        ok &= kiem_tru_nua_o()
+        ok &= kiem_kip()
+        ok &= kiem_kich_ra_bom()
+        ok &= kiem_o_cu()
+        ok &= kiem_goc()
+        ok &= kiem_dinh_khien()
+        import kiem_canh; hong_c = []; kiem_canh.kiem(lambda ten, dung, *ct: (print("ĐẠT " if dung else "SAI ", ten, *(() if dung else ct)), dung or hong_c.append(ten))); ok &= not hong_c      # để CUỐI: bàn cảnh thay đồng hồ của não
+        from vong_pro import VongPro
+        s = {"nguoi": [{"id": "toi", "minh": True}, {"id": "m1", "minh": False}], "bong": [(1, 2, 3, 0, 0, 5, "A"), (2, 4, 3, 0, 0, 5, "B"), (3, 5, 3, 0, 0, 5, "")]}; s1, _ = VongPro._mot_kieu(None, s, {"toi": "A", "m1": ""}, None); VongPro.kieu_minh = set()
+        s2, _ = VongPro._mot_kieu(None, s, {"toi": "A", "m1": "B"}, None); VongPro.kieu_minh = set(); dung = [b[6] for b in s1["bong"]] == ["A", "A", ""] and [b[6] for b in s2["bong"]] == ["A", "B", ""]
+        print("ĐẠT " if dung else "SAI ", "skin bóng 2 kiểu: bóng kiểu thứ hai vẫn là của mình, bóng máy và bóng người khác thì không"); ok &= dung
+        import kiem_luot; hong = []; kiem_luot.kiem(lambda ten, dung, *ct: (print("ĐẠT " if dung else "SAI ", ten, *(() if dung else ct)), dung or hong.append(ten))); ok &= not hong
+    if a.giong: ok &= giong(a.giong)
+    if a.ban_ghi: ok &= not cham(a.ban_ghi)      # có SAI_THAT là bài kiểm THẤT BẠI
+    sys.exit(0 if ok else 1)
+ Bot_auto/nao_pro/duong_nc.py                       |   9 +-
+ Bot_auto/nao_pro/kiem_pro.py                       | 152 +++++++++++++++++++++
+ Bot_auto/nao_pro/nao_pro.py                        |  66 ++++++++-
+ .../tai_lieu/phan_tich/20261222_diem_nua_o_sua3.md |  40 +++++-
+ 4 files changed, 254 insertions(+), 13 deletions(-)
+ M nao_pro/duong_nc.py
+ M nao_pro/kiem_pro.py
+ M nao_pro/nao_pro.py
+
+apply patch
+patch: completed
+/private/tmp/hlm21v3.3GNtQpiO/sonhip3.py
+diff --git a//private/tmp/hlm21v3.3GNtQpiO/hen3.py b//private/tmp/hlm21v3.3GNtQpiO/hen3.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..f6aec319fb5eeeca1df88c55e5a86d2bb510f1fb
+--- /dev/null
++++ b//private/tmp/hlm21v3.3GNtQpiO/hen3.py
+@@ -0,0 +1,21 @@
++import os,sys,runpy,collections
++def main():
++ from nao_pro import NaoPro
++ from duong import o_cua
++ C=NaoPro._diem_chot_huong
++ H=NaoPro._huong_diem
++ ds=collections.Counter()
++ def chot(self,d,i,x,y,v,g,h):
++  h2=C(self,d,i,x,y,v,g,h)
++  if h2!=h:
++   k=self.kh
++   ds[self.dang[0],bool(k)]+=1
++   if k:
++    t=round(self.now-103.2,3)
++    print(t,i,round(x,1),round(y,1),g,h,h2,*self.dang,k['o'],round((k['tha']-self.now)*1000),[j[0] for j in d[:4]],"eta",*[round(1000*(self._diem_gio_tha(d,i,x,y,v,g,u)-self.now)) for u in range(4)],file=sys.stderr)
++  return h2
++ NaoPro._diem_chot_huong=chot
++ f=sys.argv.pop(1)
++ runpy.run_path(f,run_name="__main__")
++ print(ds,file=sys.stderr)
++if __name__=="__main__":main()
+diff --git a//private/tmp/hlm21v3.3GNtQpiO/sonhip3.py b//private/tmp/hlm21v3.3GNtQpiO/sonhip3.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..58bce9114db4a444a90c0f06231eb9b2a4d059a8
+--- /dev/null
++++ b//private/tmp/hlm21v3.3GNtQpiO/sonhip3.py
+@@ -0,0 +1,11 @@
++import inspect,kiem_pro as kp
++def main():
++ env=dict(vars(kp))
++ for name in ("kiem_diem_nua_o","kiem_tru_nua_o"):
++  s=inspect.getsource(getattr(kp,name))
++  s=s.replace("cu, moi = bit_som(True), bit_som(False)","cu, moi = bit_som(True), bit_som(False);print('do3',a,b,cu,moi)")
++  s=s.replace("k = ep_tru(bat)","k = ep_tru(bat);print('do3',ten,k)")
++  s=s.replace("gan, _ = gap_tru(True, True)","gan, _ = gap_tru(True, True);print('do3',bat,tat,vet[2],vet[4],gan[2])")
++  exec(s,env)
++  env[name]()
++if __name__=="__main__":main()
+diff --git a/Bot_auto/nao_pro/kiem_pro.py b/Bot_auto/nao_pro/kiem_pro.py
+index 8132ee4cc81d37032c077a03e070cab663a886cd..fcb07f9c301538b1b04e44a057d7f2941e1f636f
+--- a/Bot_auto/nao_pro/kiem_pro.py
++++ b/Bot_auto/nao_pro/kiem_pro.py
+@@ -1387,6 +1387,27 @@
+         cu[3] >= 316 and moi[0] == 1 and moi[1] and max(moi[2:4]) < 316 and moi[4] and (cu[4] is None or moi[4] < cu[4]), cu, moi)
+     xem("đo giờ vào 159 / 173 với phím cũ và giờ vòng tránh qua 96 sau khi bịt 112",
+         a and a <= 0.144 and b and b <= 0.110 and moi[4] and moi[4] <= 0.175, a, b, moi)
++
++    # Ghim riêng hình học hai lối lui. Dư lấy từ nút trên vết diễn tập.
++    def loi_lui(i, x, y, giu, du):
++        cx, cy = tam_px(i)
++        n, _ = nao(ban(i % COT, i // COT), lech=(x - cx, y - cy))
++        s = n.san; dich = i - COT + 1; n.dang = ("cho", dich)
++        n.cua.cho = [(i, n.now - 0.0083, 8)]; n.cua.giu = giu
++        s.bong.add(i); s.khoang[i] = [(n.now + 0.22, n.now + 0.97)]
++        s.sach_tu[i] = n.now + 0.97
++        n.kq = s.tim2(x, y)
++        d = [(i - COT, n.now + 0.15, n.now + 0.15), (dich, n.now + 0.275, n.now + 9)]
++        with patch.object(n.kq, "du", return_value=du):
++            return n._huong(d, i, x, y, s.v, giu)
++    lui = loi_lui(69, 374.93, 187.83, 3, 0.005), loi_lui(56, 455.08, 148.29, 0, 0.01186)
++    xem("vừa thả ở 69 / 56, lên rồi phải, dư ít hơn quãng lệch trái: căn phải trước", lui == (0, 0), lui)
++
++    n, _ = nao(ban(6, 2), lech=(-9.44, 6.83))
++    n.dang = ("cho", 36); n.dt_mau = 0.0083; n.cua.giu = 1
++    h = n._huong([(36, n.now, n.now + 9)], 36, 250.56, 106.83, n.san.v, 1)
++    xem("phanh tại 36 khi còn trong hộp đặt: căn lên, không đảo ngang và cửa đặt còn mở",
++        h == 3 and n._dnc_dc and n.cua.duyet_dat(250.56, 106.83, h, 5)[0], h)
+     return ok
+ 
+ 
+diff --git a/Bot_auto/nao_pro/nao_pro.py b/Bot_auto/nao_pro/nao_pro.py
+index 6a362cd732d1ee4469b37db265a71fd9c5f1235f..c19fdd68f310bd96d22c06277b29bdc1861f8df7
+--- a/Bot_auto/nao_pro/nao_pro.py
++++ b/Bot_auto/nao_pro/nao_pro.py
+@@ -1279,8 +1279,9 @@
+         x, y = di_dung.diem_truot(self.san, x, y, h, v * self.dt_mau, self.now)
+         t = self.now + dt
+         o = self.kh["o"]
+-        for j, den, roi in duong:
+-            if j == i0 and j != o:
++        for j, _, roi in duong:
++            # MAI đánh dấu điểm cuối, không phải giờ phải chờ ở ô này.
++            if j == i0 and j != o and roi < MAI:
+                 t = max(t, roi)
+                 continue
+             a, b = tam_px(j)
+@@ -1309,7 +1310,7 @@
+         g = truot(h)
+         if g is None: return h
+         qua = len(duong) > 1 or duong[0][0] != i0
+-        # Về tâm ngược chiều trượt trước, lùi dọc theo làn nếu hướng ấy bị bác.
++        # Ưu tiên về tâm ngược chiều trượt nếu còn kịp hẹn.
+         lui = (di_dung.NGUOC[g], di_dung.NGUOC[h])
+         if self.kh:
+             # Chỉ đổi ưu tiên giữa hai hướng tránh. Không chạy về phía trượt để kịp giờ.
+diff --git a/Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua3.md b/Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua3.md
+index ddfa90eb4113fe95a2fe0f9f5be21b74434096d2..45a96a7df7cfeaa136ebd78ef37b16de189cd95e
+--- a/Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua3.md
++++ b/Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua3.md
+@@ -2,6 +2,40 @@
+ 
+ Mốc nhận việc a24d414. Cấu hình lô 21 bật điểm, lượn và trú. Tắt co_vong. Đối chứng tắt điểm với 94bdb85.
+ 
+-## Đang kiểm
+-- Trượt khi bịt 112, đường lui hạt 1004 và 1018, khoảng cách máy tới chỗ trú, giờ tới ô thả.
+-- Sẽ bổ sung kết quả bàn tay, cảnh, phát lại và trận giả.
++HEAD khi nối phiên là ec85a02. `git diff a24d414 HEAD -- nao_pro nao mon` trống. Không sửa thông số, cửa, đường theo ô, đích, cách nối hay món. Không đổi ngoài đề.
++
++## Mã sửa và nguyên nhân
++1. `nao_pro/duong_nc.py` · `lan_doc_diem`, `truot_vao_tia`. Sau khi tới tâm, thử quãng trượt còn lại bằng v × (30 + 28,5 ms) trừ quãng đã đi. Khi rẽ vẫn thử thêm vị trí sau nhả phím cũ. Giữ nguyên nhánh tắt.
++2. `nao_pro/nao_pro.py` · `_huong_diem`. Cả hai lần bí đều đi lên rồi rẽ phải. Lớp chọn làn trả None, chốt giữ hướng dự phòng. San tính bước sau từ tâm ô rẽ. Thân còn lệch trái gần 5 px. Lúc sang ô kế, dư không đủ bù quãng này.
++   - Hạt 1004 đặt ở 69 lúc 44,5993 s. Lúc 44,6076 s thân (374,93 / 187,83), qua 54 rồi 55. Thiếu 5,07 px ≈ 15,9 ms, dư 5,0 ms. Lúc 44,6657 s cửa đi bác hết hướng.
++   - Hạt 1018 đặt ở 56 lúc 9,6480 s. Lúc 9,6563 s thân (455,08 / 148,29), qua 41 rồi 42. Thiếu 4,92 px ≈ 15,4 ms, dư 11,9 ms. Lúc 9,7808 s hết lối.
++   - Khi tắt co_vong, việc cho đang rời ô chưa sạch có lệnh chờ hiện, phải rẽ tại ô kế và quãng lệch ngược ăn hết dư, căn về tâm theo hướng rẽ nếu qua cửa. Ghim riêng đúng một nhịp trên mỗi vết cũ, cả hai chuyển lên → phải và hết bí trong đoạn thử. Sửa trượt cũng làm đường đổi từ trước nên kiểm riêng như vậy.
++3. `_tim_tru` dùng x2, y2 từ ban.may của mẫu hiện tại. Lọc máy sống, chưa gục, chưa nhốt như khi lập danh sách địch. Máy cách điểm trú 121 → 116 px thì rút nút và đổi đích ngay dưới ngưỡng 120 px.
++4. `_diem_chot_huong`, `_diem_gio_tha` tính lại giờ tới hộp đặt sau trôi phím cũ và một nhịp bẻ, theo đường đã có. Với việc xen giữa, ước tiếp theo số bước có sẵn của vòng. Ưu tiên hướng tránh ít trễ hẹn hơn. Vẫn thử trượt và duyệt đi.
++   - `_huong_diem` cắt phím ngang ở ranh. Nếu còn trong hộp đặt và đủ biên trôi, căn dọc ngay và tính đủ khi còn lệch dọc. Hạt 7 trống, ô 36 (250,56 / 106,83) lúc 4,4903 s đổi trái → lên thay cho đảo phải. Space lúc 4,5401 s đã trở lại. Không ép cửa đặt.
++5. `nao_pro/kiem_pro.py` chỉ thêm 7 ca vào `kiem_diem_nua_o` và `kiem_tru_nua_o`. Có đồng hồ, hai đường lui, phanh, ép giữ trú, rút khoá 1535, duyệt lại hướng, đổi đích và cùng lịch tia trên sân chính lẫn sân gấp.
++
++## Tự kiểm
++Từ Bot_auto, `P=~/SacNuocAutoClick/.venv/bin/python`, `D=/private/tmp/hlm21v3.3GNtQpiO`, `A=/private/tmp/claude-501/s/457364351353/scratchpad/agent_td`. R là mã bản cũ hoặc sua cho cây làm việc. napv3 nạp nao_pro, duong_nc và JSON theo R, giữ ca kiểm mới.
++- `do_dac/nang.sh "$P" -I "$D/napv3.py" "$R" tay` · riêng hai hàm, a24d414 đạt 40, sai cả 7 ca thêm → sửa đạt 47, sai 0.
++- Ô 97 (310 / 260) giữ xuống, bịt 112 sau 2 ms. Lúc 25 ms chồng 200,29 px². Tối đa ở các mốc đo 336,95 → 217,07 px², đổi trái ngay và vào 96 sau 150 ms. Tắt điểm vẫn 336,95, chưa tới 96 thì hết đường. Ca 33/34 trôi trái 12,5 ms, vào 159 / 173 sau 100 / 62,5 ms ở cả hai bản.
++- Ép mẫu ở (220 / 272) qua tia hàng 6. Ca (a) có 55 mẫu và (e) có 50 mẫu đang cháy, giữ đúng khoá. Bản cũ không đổi đích ngay khi máy áp.
++- `cd nao_pro/do && ../../do_dac/nang.sh "$P" dien_tap_dinh.py 1004 1005`, rồi `1018 1019`. Mỗi hạt 60 s, dính / bí / văng đều 0/1/0 → 0/0/0.
++- Ghim nhịp từ Bot_auto bằng `GHIM=1039.606 do_dac/nang.sh "$P" -I "$D/napv3.py" a24d414 "$D/dau3.py" nao_pro/do/dien_tap_dinh.py 1004 1005 40`. Hạt kia dùng GHIM=1004.655 và 1018 1019 5. Đo nền bỏ GHIM, bỏ giới hạn giây.
++- `do_dac/nang.sh "$P" -I "$D/canhv3.py"` · Canh.chay, dài 5 s, trễ 1 nhịp. 232433 từ 92 s và 060749 từ 62 / 152 s. Cả ba dính 0, hết đường 0.
++- `do_dac/nang.sh "$P" -I "$D/napv3.py" sua "$D/ranhv3.py"` · chờ, nhặt, farm từ tâm 97 trong 1 s, 3 chu kỳ × 14 độ trễ. Mỗi việc vượt ranh 0/42.
++- `MODE21=tat do_dac/nang.sh "$P" -I "$D/napv3.py" "$R" "$D/bamv3.py"` · 012959, hạt 20261222, đồng hồ 100. Tắt điểm trùng 94bdb85 cả 7.746 quyết định kèm món, 114 Space, 6 vòng xong. SHA-256 `7803fbdc1cfb2a72f86faaed9a40e3b4d0c8cbfecd4822d01b081281114aa39e`.
++
++## Trận giả và điều còn lo
++`VONG=0 do_dac/nang.sh "$P" -I "$D/napv3.py" "$R" "$A/thu_dno.py" 30 "$H" moi` · R là a24d414 → sua, H là 7 hoặc 11. Cả hai tắt co_vong, bật trú. Mỗi lượt 3.615 nhịp. Xem đoạn phanh bằng `TI=7.64 do_dac/nang.sh "$P" -I "$D/napv3.py" "$R" "$D/dau3.py" "$A/thu_dno.py" 7.84 7 moi` (trừ 3,2 s dựng bàn).
++
++| Hạt và bàn | Nhịp trên đường | Bom | Vòng xong |
++|---|---:|---:|---:|
++| 7 trống | 1.032 → 980 | 27 → 25 | 1 → 0 |
++| 7 có khối | 770 → 943 | 29 → 26 | 2 → 1 |
++| 11 trống | 1.219 → 1.021 | 26 → 31 | 1 → 3 |
++| 11 có khối | 696 → 869 | 36 → 28 | 5 → 2 |
++| Tổng 14.460 nhịp | 25,71% → 26,37% | 118 → 110 | 9 → 6 |
++
++- Dính 0, bí 0 cả hai bản. Thêm 96 nhịp trên đường, giảm 8 bom và 3 vòng xong. Hạt 7 trống có 2 → 7 lần lỡ giờ. Chưa lấy lại mức trước vòng 2. Chốt an toàn vẫn ưu tiên. Trận giả chưa thẩm định, máy đứng yên, không va chạm, không trễ phím.
++- Soi #2 vẫn dính trên bàn bơm tia không biên. Ô 95 lệch (+7, −8), nhịp 12,5 ms, trễ 28,5 ms, tia 91–99 tới 85 ms. Bật trú chồng tối đa theo mẫu 367,44 px², tắt 480. Dựng lại chọn trú 95 ở 25,2 ms (soi ghi 94), chuyển sân gấp lúc 50,2 ms. Ca kiểm so sánh hai chế độ và thử máy áp. Theo phán quyết chỉ thêm kiểm, giữ cách xử lý khi mất trú.
+
+exec
+/bin/zsh -lc 'cd Bot_auto && P=$HOME/SacNuocAutoClick/.venv/bin/python; D=/private/tmp/hlm21v3.3GNtQpiO; A=/private/tmp/claude-501/s/457364351353/scratchpad/agent_td; export PYTHONDONTWRITEBYTECODE=1; do_dac/nang.sh "$P" -I "$D/napv3.py" sua "$D/sonhip3.py" | grep '"'"'^do3'"';do_dac/nang.sh \""'$P" -I "$D/napv3.py" a24d414 "$D/sonhip3.py" | grep '"'"'^do3'"'" in /Users/mai.ngx/BomberTool
+ succeeded in 83394ms:
+nice: setpriority: Operation not permitted
+269
+0
+
+ succeeded in 4798ms:
+nice: setpriority: Operation not permitted
+do3 0.1 0.0625 (2, True, 200.29, 336.95, None) (1, True, 200.29, 217.07, 0.15000000000000002)
+do3 a (55, True, True, True, True)
+do3 e (50, True, True, True, True)
+do3 367.44 480.0 (95, False) (None, True) (94, False)
+nice: setpriority: Operation not permitted
+do3 0.1 0.0625 (2, True, 200.29, 336.95, None) (2, True, 200.29, 336.95, None)
+do3 a (55, True, True, True, False)
+do3 e (50, True, True, True, False)
+do3 367.44 480.0 (95, False) (None, True) (95, False)
+
+apply patch
+patch: completed
+/private/tmp/hlm21v3.3GNtQpiO/sonhip3.py
+diff --git a//private/tmp/hlm21v3.3GNtQpiO/hen3.py b//private/tmp/hlm21v3.3GNtQpiO/hen3.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..f6aec319fb5eeeca1df88c55e5a86d2bb510f1fb
+--- /dev/null
++++ b//private/tmp/hlm21v3.3GNtQpiO/hen3.py
+@@ -0,0 +1,21 @@
++import os,sys,runpy,collections
++def main():
++ from nao_pro import NaoPro
++ from duong import o_cua
++ C=NaoPro._diem_chot_huong
++ H=NaoPro._huong_diem
++ ds=collections.Counter()
++ def chot(self,d,i,x,y,v,g,h):
++  h2=C(self,d,i,x,y,v,g,h)
++  if h2!=h:
++   k=self.kh
++   ds[self.dang[0],bool(k)]+=1
++   if k:
++    t=round(self.now-103.2,3)
++    print(t,i,round(x,1),round(y,1),g,h,h2,*self.dang,k['o'],round((k['tha']-self.now)*1000),[j[0] for j in d[:4]],"eta",*[round(1000*(self._diem_gio_tha(d,i,x,y,v,g,u)-self.now)) for u in range(4)],file=sys.stderr)
++  return h2
++ NaoPro._diem_chot_huong=chot
++ f=sys.argv.pop(1)
++ runpy.run_path(f,run_name="__main__")
++ print(ds,file=sys.stderr)
++if __name__=="__main__":main()
+diff --git a//private/tmp/hlm21v3.3GNtQpiO/sonhip3.py b//private/tmp/hlm21v3.3GNtQpiO/sonhip3.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..9b323b20fa9358c5b08c73bad96cebcede5f8a63
+--- /dev/null
++++ b//private/tmp/hlm21v3.3GNtQpiO/sonhip3.py
+@@ -0,0 +1,11 @@
++import inspect,kiem_pro as kp
++def main():
++ env=dict(vars(kp))
++ for name in ("kiem_diem_nua_o","kiem_tru_nua_o"):
++  s=inspect.getsource(getattr(kp,name))
++  s=s.replace("cu, moi = bit_som(True), bit_som(False)","cu, moi = bit_som(True), bit_som(False);print('do3',a,b,cu,moi)")
++  s=s.replace("k = ep_tru(bat)","k = ep_tru(bat);print('do3',ten,k)")
++  s=s.replace("gan, _ = gap_tru(True, True)","gan, gan_dt = gap_tru(True, True);print('do3',bat,tat,vet[2],vet[4],gan[2],gan[4],gan_dt,gap_tru(False,True)[1])")
++  exec(s,env)
++  env[name]()
++if __name__=="__main__":main()
+diff --git a/Bot_auto/nao_pro/kiem_pro.py b/Bot_auto/nao_pro/kiem_pro.py
+index 8132ee4cc81d37032c077a03e070cab663a886cd..fcb07f9c301538b1b04e44a057d7f2941e1f636f
+--- a/Bot_auto/nao_pro/kiem_pro.py
++++ b/Bot_auto/nao_pro/kiem_pro.py
+@@ -1387,6 +1387,27 @@
+         cu[3] >= 316 and moi[0] == 1 and moi[1] and max(moi[2:4]) < 316 and moi[4] and (cu[4] is None or moi[4] < cu[4]), cu, moi)
+     xem("đo giờ vào 159 / 173 với phím cũ và giờ vòng tránh qua 96 sau khi bịt 112",
+         a and a <= 0.144 and b and b <= 0.110 and moi[4] and moi[4] <= 0.175, a, b, moi)
++
++    # Ghim riêng hình học hai lối lui. Dư lấy từ nút trên vết diễn tập.
++    def loi_lui(i, x, y, giu, du):
++        cx, cy = tam_px(i)
++        n, _ = nao(ban(i % COT, i // COT), lech=(x - cx, y - cy))
++        s = n.san; dich = i - COT + 1; n.dang = ("cho", dich)
++        n.cua.cho = [(i, n.now - 0.0083, 8)]; n.cua.giu = giu
++        s.bong.add(i); s.khoang[i] = [(n.now + 0.22, n.now + 0.97)]
++        s.sach_tu[i] = n.now + 0.97
++        n.kq = s.tim2(x, y)
++        d = [(i - COT, n.now + 0.15, n.now + 0.15), (dich, n.now + 0.275, n.now + 9)]
++        with patch.object(n.kq, "du", return_value=du):
++            return n._huong(d, i, x, y, s.v, giu)
++    lui = loi_lui(69, 374.93, 187.83, 3, 0.005), loi_lui(56, 455.08, 148.29, 0, 0.01186)
++    xem("vừa thả ở 69 / 56, lên rồi phải, dư ít hơn quãng lệch trái: căn phải trước", lui == (0, 0), lui)
++
++    n, _ = nao(ban(6, 2), lech=(-9.44, 6.83))
++    n.dang = ("cho", 36); n.dt_mau = 0.0083; n.cua.giu = 1
++    h = n._huong([(36, n.now, n.now + 9)], 36, 250.56, 106.83, n.san.v, 1)
++    xem("phanh tại 36 khi còn trong hộp đặt: căn lên, không đảo ngang và cửa đặt còn mở",
++        h == 3 and n._dnc_dc and n.cua.duyet_dat(250.56, 106.83, h, 5)[0], h)
+     return ok
+ 
+ 
+diff --git a/Bot_auto/nao_pro/nao_pro.py b/Bot_auto/nao_pro/nao_pro.py
+index 6a362cd732d1ee4469b37db265a71fd9c5f1235f..c19fdd68f310bd96d22c06277b29bdc1861f8df7
+--- a/Bot_auto/nao_pro/nao_pro.py
++++ b/Bot_auto/nao_pro/nao_pro.py
+@@ -1279,8 +1279,9 @@
+         x, y = di_dung.diem_truot(self.san, x, y, h, v * self.dt_mau, self.now)
+         t = self.now + dt
+         o = self.kh["o"]
+-        for j, den, roi in duong:
+-            if j == i0 and j != o:
++        for j, _, roi in duong:
++            # MAI đánh dấu điểm cuối, không phải giờ phải chờ ở ô này.
++            if j == i0 and j != o and roi < MAI:
+                 t = max(t, roi)
+                 continue
+             a, b = tam_px(j)
+@@ -1309,7 +1310,7 @@
+         g = truot(h)
+         if g is None: return h
+         qua = len(duong) > 1 or duong[0][0] != i0
+-        # Về tâm ngược chiều trượt trước, lùi dọc theo làn nếu hướng ấy bị bác.
++        # Ưu tiên về tâm ngược chiều trượt nếu còn kịp hẹn.
+         lui = (di_dung.NGUOC[g], di_dung.NGUOC[h])
+         if self.kh:
+             # Chỉ đổi ưu tiên giữa hai hướng tránh. Không chạy về phía trượt để kịp giờ.
+diff --git a/Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua3.md b/Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua3.md
+index ddfa90eb4113fe95a2fe0f9f5be21b74434096d2..45a96a7df7cfeaa136ebd78ef37b16de189cd95e
+--- a/Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua3.md
++++ b/Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua3.md
+@@ -2,6 +2,40 @@
+ 
+ Mốc nhận việc a24d414. Cấu hình lô 21 bật điểm, lượn và trú. Tắt co_vong. Đối chứng tắt điểm với 94bdb85.
+ 
+-## Đang kiểm
+-- Trượt khi bịt 112, đường lui hạt 1004 và 1018, khoảng cách máy tới chỗ trú, giờ tới ô thả.
+-- Sẽ bổ sung kết quả bàn tay, cảnh, phát lại và trận giả.
++HEAD khi nối phiên là ec85a02. `git diff a24d414 HEAD -- nao_pro nao mon` trống. Không sửa thông số, cửa, đường theo ô, đích, cách nối hay món. Không đổi ngoài đề.
++
++## Mã sửa và nguyên nhân
++1. `nao_pro/duong_nc.py` · `lan_doc_diem`, `truot_vao_tia`. Sau khi tới tâm, thử quãng trượt còn lại bằng v × (30 + 28,5 ms) trừ quãng đã đi. Khi rẽ vẫn thử thêm vị trí sau nhả phím cũ. Giữ nguyên nhánh tắt.
++2. `nao_pro/nao_pro.py` · `_huong_diem`. Cả hai lần bí đều đi lên rồi rẽ phải. Lớp chọn làn trả None, chốt giữ hướng dự phòng. San tính bước sau từ tâm ô rẽ. Thân còn lệch trái gần 5 px. Lúc sang ô kế, dư không đủ bù quãng này.
++   - Hạt 1004 đặt ở 69 lúc 44,5993 s. Lúc 44,6076 s thân (374,93 / 187,83), qua 54 rồi 55. Thiếu 5,07 px ≈ 15,9 ms, dư 5,0 ms. Lúc 44,6657 s cửa đi bác hết hướng.
++   - Hạt 1018 đặt ở 56 lúc 9,6480 s. Lúc 9,6563 s thân (455,08 / 148,29), qua 41 rồi 42. Thiếu 4,92 px ≈ 15,4 ms, dư 11,9 ms. Lúc 9,7808 s hết lối.
++   - Khi tắt co_vong, việc cho đang rời ô chưa sạch có lệnh chờ hiện, phải rẽ tại ô kế và quãng lệch ngược ăn hết dư, căn về tâm theo hướng rẽ nếu qua cửa. Ghim riêng đúng một nhịp trên mỗi vết cũ, cả hai chuyển lên → phải và hết bí trong đoạn thử. Sửa trượt cũng làm đường đổi từ trước nên kiểm riêng như vậy.
++3. `_tim_tru` dùng x2, y2 từ ban.may của mẫu hiện tại. Lọc máy sống, chưa gục, chưa nhốt như khi lập danh sách địch. Máy cách điểm trú 121 → 116 px thì rút nút và đổi đích ngay dưới ngưỡng 120 px.
++4. `_diem_chot_huong`, `_diem_gio_tha` tính lại giờ tới hộp đặt sau trôi phím cũ và một nhịp bẻ, theo đường đã có. Với việc xen giữa, ước tiếp theo số bước có sẵn của vòng. Ưu tiên hướng tránh ít trễ hẹn hơn. Vẫn thử trượt và duyệt đi.
++   - `_huong_diem` cắt phím ngang ở ranh. Nếu còn trong hộp đặt và đủ biên trôi, căn dọc ngay và tính đủ khi còn lệch dọc. Hạt 7 trống, ô 36 (250,56 / 106,83) lúc 4,4903 s đổi trái → lên thay cho đảo phải. Space lúc 4,5401 s đã trở lại. Không ép cửa đặt.
++5. `nao_pro/kiem_pro.py` chỉ thêm 7 ca vào `kiem_diem_nua_o` và `kiem_tru_nua_o`. Có đồng hồ, hai đường lui, phanh, ép giữ trú, rút khoá 1535, duyệt lại hướng, đổi đích và cùng lịch tia trên sân chính lẫn sân gấp.
++
++## Tự kiểm
++Từ Bot_auto, `P=~/SacNuocAutoClick/.venv/bin/python`, `D=/private/tmp/hlm21v3.3GNtQpiO`, `A=/private/tmp/claude-501/s/457364351353/scratchpad/agent_td`. R là mã bản cũ hoặc sua cho cây làm việc. napv3 nạp nao_pro, duong_nc và JSON theo R, giữ ca kiểm mới.
++- `do_dac/nang.sh "$P" -I "$D/napv3.py" "$R" tay` · riêng hai hàm, a24d414 đạt 40, sai cả 7 ca thêm → sửa đạt 47, sai 0.
++- Ô 97 (310 / 260) giữ xuống, bịt 112 sau 2 ms. Lúc 25 ms chồng 200,29 px². Tối đa ở các mốc đo 336,95 → 217,07 px², đổi trái ngay và vào 96 sau 150 ms. Tắt điểm vẫn 336,95, chưa tới 96 thì hết đường. Ca 33/34 trôi trái 12,5 ms, vào 159 / 173 sau 100 / 62,5 ms ở cả hai bản.
++- Ép mẫu ở (220 / 272) qua tia hàng 6. Ca (a) có 55 mẫu và (e) có 50 mẫu đang cháy, giữ đúng khoá. Bản cũ không đổi đích ngay khi máy áp.
++- `cd nao_pro/do && ../../do_dac/nang.sh "$P" dien_tap_dinh.py 1004 1005`, rồi `1018 1019`. Mỗi hạt 60 s, dính / bí / văng đều 0/1/0 → 0/0/0.
++- Ghim nhịp từ Bot_auto bằng `GHIM=1039.606 do_dac/nang.sh "$P" -I "$D/napv3.py" a24d414 "$D/dau3.py" nao_pro/do/dien_tap_dinh.py 1004 1005 40`. Hạt kia dùng GHIM=1004.655 và 1018 1019 5. Đo nền bỏ GHIM, bỏ giới hạn giây.
++- `do_dac/nang.sh "$P" -I "$D/canhv3.py"` · Canh.chay, dài 5 s, trễ 1 nhịp. 232433 từ 92 s và 060749 từ 62 / 152 s. Cả ba dính 0, hết đường 0.
++- `do_dac/nang.sh "$P" -I "$D/napv3.py" sua "$D/ranhv3.py"` · chờ, nhặt, farm từ tâm 97 trong 1 s, 3 chu kỳ × 14 độ trễ. Mỗi việc vượt ranh 0/42.
++- `MODE21=tat do_dac/nang.sh "$P" -I "$D/napv3.py" "$R" "$D/bamv3.py"` · 012959, hạt 20261222, đồng hồ 100. Tắt điểm trùng 94bdb85 cả 7.746 quyết định kèm món, 114 Space, 6 vòng xong. SHA-256 `7803fbdc1cfb2a72f86faaed9a40e3b4d0c8cbfecd4822d01b081281114aa39e`.
++
++## Trận giả và điều còn lo
++`VONG=0 do_dac/nang.sh "$P" -I "$D/napv3.py" "$R" "$A/thu_dno.py" 30 "$H" moi` · R là a24d414 → sua, H là 7 hoặc 11. Cả hai tắt co_vong, bật trú. Mỗi lượt 3.615 nhịp. Xem đoạn phanh bằng `TI=7.64 do_dac/nang.sh "$P" -I "$D/napv3.py" "$R" "$D/dau3.py" "$A/thu_dno.py" 7.84 7 moi` (trừ 3,2 s dựng bàn).
++
++| Hạt và bàn | Nhịp trên đường | Bom | Vòng xong |
++|---|---:|---:|---:|
++| 7 trống | 1.032 → 980 | 27 → 25 | 1 → 0 |
++| 7 có khối | 770 → 943 | 29 → 26 | 2 → 1 |
++| 11 trống | 1.219 → 1.021 | 26 → 31 | 1 → 3 |
++| 11 có khối | 696 → 869 | 36 → 28 | 5 → 2 |
++| Tổng 14.460 nhịp | 25,71% → 26,37% | 118 → 110 | 9 → 6 |
++
++- Dính 0, bí 0 cả hai bản. Thêm 96 nhịp trên đường, giảm 8 bom và 3 vòng xong. Hạt 7 trống có 2 → 7 lần lỡ giờ. Chưa lấy lại mức trước vòng 2. Chốt an toàn vẫn ưu tiên. Trận giả chưa thẩm định, máy đứng yên, không va chạm, không trễ phím.
++- Soi #2 vẫn dính trên bàn bơm tia không biên. Ô 95 lệch (+7, −8), nhịp 12,5 ms, trễ 28,5 ms, tia 91–99 tới 85 ms. Bật trú chồng tối đa theo mẫu 367,44 px², tắt 480. Dựng lại chọn trú 95 ở 25,2 ms (soi ghi 94), chuyển sân gấp lúc 50,2 ms. Ca kiểm so sánh hai chế độ và thử máy áp. Theo phán quyết chỉ thêm kiểm, giữ cách xử lý khi mất trú.
+
+exec
+/bin/zsh -lc 'cd Bot_auto && P=$HOME/SacNuocAutoClick/.venv/bin/python; D=/private/tmp/hlm21v3.3GNtQpiO; A=/private/tmp/claude-501/s/457364351353/scratchpad/agent_td; export PYTHONDONTWRITEBYTECODE=1; do_dac/nang.sh "$P" -I "$D/napv3.py" sua "$D/sonhip3.py" | grep '"'"'^do3'"';do_dac/nang.sh \""'$P" -I "$D/napv3.py" a24d414 "$D/sonhip3.py" | grep '"'"'^do3'"'" in /Users/mai.ngx/BomberTool
+ succeeded in 4746ms:
+nice: setpriority: Operation not permitted
+do3 0.1 0.0625 (2, True, 200.29, 336.95, None) (1, True, 200.29, 217.07, 0.15000000000000002)
+do3 a (55, True, True, True, True)
+do3 e (50, True, True, True, True)
+do3 367.44 480.0 (95, False) (None, True) (94, False) (None, True) 367.44 480.0
+nice: setpriority: Operation not permitted
+do3 0.1 0.0625 (2, True, 200.29, 336.95, None) (2, True, 200.29, 336.95, None)
+do3 a (55, True, True, True, False)
+do3 e (50, True, True, True, False)
+do3 367.44 480.0 (95, False) (None, True) (95, False) (None, True) 367.44 480.0
+
+apply patch
+patch: completed
+/Users/mai.ngx/BomberTool/Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua3.md
+diff --git a//private/tmp/hlm21v3.3GNtQpiO/hen3.py b//private/tmp/hlm21v3.3GNtQpiO/hen3.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..f6aec319fb5eeeca1df88c55e5a86d2bb510f1fb
+--- /dev/null
++++ b//private/tmp/hlm21v3.3GNtQpiO/hen3.py
+@@ -0,0 +1,21 @@
++import os,sys,runpy,collections
++def main():
++ from nao_pro import NaoPro
++ from duong import o_cua
++ C=NaoPro._diem_chot_huong
++ H=NaoPro._huong_diem
++ ds=collections.Counter()
++ def chot(self,d,i,x,y,v,g,h):
++  h2=C(self,d,i,x,y,v,g,h)
++  if h2!=h:
++   k=self.kh
++   ds[self.dang[0],bool(k)]+=1
++   if k:
++    t=round(self.now-103.2,3)
++    print(t,i,round(x,1),round(y,1),g,h,h2,*self.dang,k['o'],round((k['tha']-self.now)*1000),[j[0] for j in d[:4]],"eta",*[round(1000*(self._diem_gio_tha(d,i,x,y,v,g,u)-self.now)) for u in range(4)],file=sys.stderr)
++  return h2
++ NaoPro._diem_chot_huong=chot
++ f=sys.argv.pop(1)
++ runpy.run_path(f,run_name="__main__")
++ print(ds,file=sys.stderr)
++if __name__=="__main__":main()
+diff --git a//private/tmp/hlm21v3.3GNtQpiO/sonhip3.py b//private/tmp/hlm21v3.3GNtQpiO/sonhip3.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..9b323b20fa9358c5b08c73bad96cebcede5f8a63
+--- /dev/null
++++ b//private/tmp/hlm21v3.3GNtQpiO/sonhip3.py
+@@ -0,0 +1,11 @@
++import inspect,kiem_pro as kp
++def main():
++ env=dict(vars(kp))
++ for name in ("kiem_diem_nua_o","kiem_tru_nua_o"):
++  s=inspect.getsource(getattr(kp,name))
++  s=s.replace("cu, moi = bit_som(True), bit_som(False)","cu, moi = bit_som(True), bit_som(False);print('do3',a,b,cu,moi)")
++  s=s.replace("k = ep_tru(bat)","k = ep_tru(bat);print('do3',ten,k)")
++  s=s.replace("gan, _ = gap_tru(True, True)","gan, gan_dt = gap_tru(True, True);print('do3',bat,tat,vet[2],vet[4],gan[2],gan[4],gan_dt,gap_tru(False,True)[1])")
++  exec(s,env)
++  env[name]()
++if __name__=="__main__":main()
+diff --git a/Bot_auto/nao_pro/kiem_pro.py b/Bot_auto/nao_pro/kiem_pro.py
+index 8132ee4cc81d37032c077a03e070cab663a886cd..fcb07f9c301538b1b04e44a057d7f2941e1f636f
+--- a/Bot_auto/nao_pro/kiem_pro.py
++++ b/Bot_auto/nao_pro/kiem_pro.py
+@@ -1387,6 +1387,27 @@
+         cu[3] >= 316 and moi[0] == 1 and moi[1] and max(moi[2:4]) < 316 and moi[4] and (cu[4] is None or moi[4] < cu[4]), cu, moi)
+     xem("đo giờ vào 159 / 173 với phím cũ và giờ vòng tránh qua 96 sau khi bịt 112",
+         a and a <= 0.144 and b and b <= 0.110 and moi[4] and moi[4] <= 0.175, a, b, moi)
++
++    # Ghim riêng hình học hai lối lui. Dư lấy từ nút trên vết diễn tập.
++    def loi_lui(i, x, y, giu, du):
++        cx, cy = tam_px(i)
++        n, _ = nao(ban(i % COT, i // COT), lech=(x - cx, y - cy))
++        s = n.san; dich = i - COT + 1; n.dang = ("cho", dich)
++        n.cua.cho = [(i, n.now - 0.0083, 8)]; n.cua.giu = giu
++        s.bong.add(i); s.khoang[i] = [(n.now + 0.22, n.now + 0.97)]
++        s.sach_tu[i] = n.now + 0.97
++        n.kq = s.tim2(x, y)
++        d = [(i - COT, n.now + 0.15, n.now + 0.15), (dich, n.now + 0.275, n.now + 9)]
++        with patch.object(n.kq, "du", return_value=du):
++            return n._huong(d, i, x, y, s.v, giu)
++    lui = loi_lui(69, 374.93, 187.83, 3, 0.005), loi_lui(56, 455.08, 148.29, 0, 0.01186)
++    xem("vừa thả ở 69 / 56, lên rồi phải, dư ít hơn quãng lệch trái: căn phải trước", lui == (0, 0), lui)
++
++    n, _ = nao(ban(6, 2), lech=(-9.44, 6.83))
++    n.dang = ("cho", 36); n.dt_mau = 0.0083; n.cua.giu = 1
++    h = n._huong([(36, n.now, n.now + 9)], 36, 250.56, 106.83, n.san.v, 1)
++    xem("phanh tại 36 khi còn trong hộp đặt: căn lên, không đảo ngang và cửa đặt còn mở",
++        h == 3 and n._dnc_dc and n.cua.duyet_dat(250.56, 106.83, h, 5)[0], h)
+     return ok
+ 
+ 
+diff --git a/Bot_auto/nao_pro/nao_pro.py b/Bot_auto/nao_pro/nao_pro.py
+index 6a362cd732d1ee4469b37db265a71fd9c5f1235f..c19fdd68f310bd96d22c06277b29bdc1861f8df7
+--- a/Bot_auto/nao_pro/nao_pro.py
++++ b/Bot_auto/nao_pro/nao_pro.py
+@@ -1279,8 +1279,9 @@
+         x, y = di_dung.diem_truot(self.san, x, y, h, v * self.dt_mau, self.now)
+         t = self.now + dt
+         o = self.kh["o"]
+-        for j, den, roi in duong:
+-            if j == i0 and j != o:
++        for j, _, roi in duong:
++            # MAI đánh dấu điểm cuối, không phải giờ phải chờ ở ô này.
++            if j == i0 and j != o and roi < MAI:
+                 t = max(t, roi)
+                 continue
+             a, b = tam_px(j)
+@@ -1309,7 +1310,7 @@
+         g = truot(h)
+         if g is None: return h
+         qua = len(duong) > 1 or duong[0][0] != i0
+-        # Về tâm ngược chiều trượt trước, lùi dọc theo làn nếu hướng ấy bị bác.
++        # Ưu tiên về tâm ngược chiều trượt nếu còn kịp hẹn.
+         lui = (di_dung.NGUOC[g], di_dung.NGUOC[h])
+         if self.kh:
+             # Chỉ đổi ưu tiên giữa hai hướng tránh. Không chạy về phía trượt để kịp giờ.
+diff --git a/Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua3.md b/Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua3.md
+index ddfa90eb4113fe95a2fe0f9f5be21b74434096d2..ae0d583ffbf04697b4572ecece304ab6768fae2d
+--- a/Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua3.md
++++ b/Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua3.md
+@@ -2,6 +2,43 @@
+ 
+ Mốc nhận việc a24d414. Cấu hình lô 21 bật điểm, lượn và trú. Tắt co_vong. Đối chứng tắt điểm với 94bdb85.
+ 
+-## Đang kiểm
+-- Trượt khi bịt 112, đường lui hạt 1004 và 1018, khoảng cách máy tới chỗ trú, giờ tới ô thả.
+-- Sẽ bổ sung kết quả bàn tay, cảnh, phát lại và trận giả.
++HEAD khi nối phiên là ec85a02. `git diff a24d414 HEAD -- nao_pro nao mon` trống. Không sửa thông số, cửa, đường theo ô, đích, cách nối hay món. Không đổi ngoài đề.
++
++## Mã sửa và nguyên nhân
++1. `nao_pro/duong_nc.py` · `lan_doc_diem`, `truot_vao_tia`. Sau khi tới tâm, thử quãng trượt còn lại bằng v × (30 + 28,5 ms) trừ quãng đã đi. Khi rẽ vẫn thử thêm vị trí sau nhả phím cũ. Giữ nguyên nhánh tắt.
++2. `nao_pro/nao_pro.py` · `_huong_diem`. Cả hai lần bí đều đi lên rồi rẽ phải. Lớp chọn làn trả None, chốt giữ hướng dự phòng. San tính bước sau từ tâm ô rẽ. Thân còn lệch trái gần 5 px. Lúc sang ô kế, dư không đủ bù quãng này.
++   - Hạt 1004 đặt ở 69 lúc 44,5993 s. Lúc 44,6076 s thân (374,93 / 187,83), qua 54 rồi 55. Thiếu 5,07 px ≈ 15,9 ms, dư 5,0 ms. Lúc 44,6657 s cửa đi bác hết hướng.
++   - Hạt 1018 đặt ở 56 lúc 9,6480 s. Lúc 9,6563 s thân (455,08 / 148,29), qua 41 rồi 42. Thiếu 4,92 px ≈ 15,4 ms, dư 11,9 ms. Lúc 9,7808 s hết lối.
++   - Khi tắt co_vong, việc cho đang rời ô chưa sạch có lệnh chờ hiện, phải rẽ tại ô kế và quãng lệch ngược ăn hết dư, căn về tâm theo hướng rẽ nếu qua cửa. Ghim riêng đúng một nhịp trên mỗi vết cũ, cả hai chuyển lên → phải và hết bí trong đoạn thử. Sửa trượt cũng làm đường đổi từ trước nên kiểm riêng như vậy.
++3. `_tim_tru` dùng x2, y2 từ ban.may của mẫu hiện tại. Lọc máy sống, chưa gục, chưa nhốt như khi lập danh sách địch. Máy cách điểm trú 121 → 116 px thì rút nút và đổi đích ngay dưới ngưỡng 120 px.
++4. `_diem_chot_huong`, `_diem_gio_tha` tính lại giờ tới hộp đặt sau trôi phím cũ và một nhịp bẻ, theo đường đã có. Với việc xen giữa, ước tiếp theo số bước có sẵn của vòng. Ưu tiên hướng tránh ít trễ hẹn hơn. Vẫn thử trượt và duyệt đi.
++   - `_huong_diem` cắt phím ngang ở ranh. Nếu còn trong hộp đặt và đủ biên trôi, căn dọc ngay và tính đủ khi còn lệch dọc. Hạt 7 trống, ô 36 (250,56 / 106,83) lúc 4,4903 s đổi trái → lên thay cho đảo phải. Space lúc 4,5401 s đã trở lại. Không ép cửa đặt.
++5. `nao_pro/kiem_pro.py` chỉ thêm 7 ca vào `kiem_diem_nua_o` và `kiem_tru_nua_o`. Có đồng hồ, hai đường lui, phanh, ép giữ trú, rút khoá 1535, duyệt lại hướng, đổi đích và cùng lịch tia trên sân chính lẫn sân gấp.
++
++## Tự kiểm
++Từ Bot_auto, `P=~/SacNuocAutoClick/.venv/bin/python`, `D=/private/tmp/hlm21v3.3GNtQpiO`, `A=/private/tmp/claude-501/s/457364351353/scratchpad/agent_td`. R là mã bản cũ hoặc sua cho cây làm việc. napv3 nạp nao_pro, duong_nc và JSON theo R, giữ ca kiểm mới.
++- `do_dac/nang.sh "$P" -u nao_pro/kiem_pro.py --ban-tay` · mã 0, **269 đạt, 0 sai** gồm 262 ca cũ và 7 ca mới.
++- `do_dac/nang.sh "$P" -I "$D/napv3.py" "$R" tay` · riêng hai hàm, a24d414 đạt 40, sai cả 7 ca thêm → sửa đạt 47, sai 0. Để in số của ca dựng, thay `tay` bằng `"$D/sonhip3.py"`.
++- Ô 97 (310 / 260) giữ xuống, bịt 112 sau 2 ms. Lúc 25 ms chồng 200,29 px². Tối đa ở các mốc đo 336,95 → 217,07 px², đổi trái ngay và vào 96 sau 150 ms. Tắt điểm vẫn 336,95, chưa tới 96 thì hết đường. Ca 33/34 trôi trái 12,5 ms, vào 159 / 173 sau 100 / 62,5 ms ở cả hai bản.
++- Ép mẫu ở (220 / 272) qua tia hàng 6. Ca (a) có 55 mẫu và (e) có 50 mẫu đang cháy, giữ đúng khoá. Bản cũ không đổi đích ngay khi máy áp.
++- `cd nao_pro/do && ../../do_dac/nang.sh "$P" dien_tap_dinh.py 1004 1005`, rồi `1018 1019`. Mỗi hạt 60 s, dính / bí / văng đều 0/1/0 → 0/0/0.
++- Ghim nhịp từ Bot_auto bằng `GHIM=1039.606 do_dac/nang.sh "$P" -I "$D/napv3.py" a24d414 "$D/dau3.py" nao_pro/do/dien_tap_dinh.py 1004 1005 40`. Hạt kia dùng GHIM=1004.655 và 1018 1019 5. Đo nền bỏ GHIM, bỏ giới hạn giây.
++- `do_dac/nang.sh "$P" -I "$D/canhv3.py"` · Canh.chay, dài 5 s, trễ 1 nhịp. 232433 từ 92 s và 060749 từ 62 / 152 s. Cả ba dính 0, hết đường 0.
++- `do_dac/nang.sh "$P" -I "$D/napv3.py" sua "$D/ranhv3.py"` · chờ, nhặt, farm từ tâm 97 trong 1 s, 3 chu kỳ × 14 độ trễ. Mỗi việc vượt ranh 0/42.
++- `MODE21=tat do_dac/nang.sh "$P" -I "$D/napv3.py" "$R" "$D/bamv3.py"` · 012959, hạt 20261222, đồng hồ 100. Tắt điểm trùng 94bdb85 cả 7.746 quyết định kèm món, 114 Space, 6 vòng xong. SHA-256 `7803fbdc1cfb2a72f86faaed9a40e3b4d0c8cbfecd4822d01b081281114aa39e`.
++
++## Trận giả và điều còn lo
++`VONG=0 do_dac/nang.sh "$P" -I "$D/napv3.py" "$R" "$A/thu_dno.py" 30 "$H" moi` · R là a24d414 → sua, H là 7 hoặc 11. Cả hai tắt co_vong, bật trú. Mỗi lượt 3.615 nhịp. Xem đoạn phanh bằng `TI=7.64 do_dac/nang.sh "$P" -I "$D/napv3.py" "$R" "$D/dau3.py" "$A/thu_dno.py" 7.84 7 moi` (trừ 3,2 s dựng bàn).
++
++| Hạt và bàn | Nhịp trên đường | Bom | Vòng xong |
++|---|---:|---:|---:|
++| 7 trống | 1.032 → 980 | 27 → 25 | 1 → 0 |
++| 7 có khối | 770 → 943 | 29 → 26 | 2 → 1 |
++| 11 trống | 1.219 → 1.021 | 26 → 31 | 1 → 3 |
++| 11 có khối | 696 → 869 | 36 → 28 | 5 → 2 |
++| Tổng 14.460 nhịp | 25,71% → 26,37% | 118 → 110 | 9 → 6 |
++
++- Dính 0, bí 0 cả hai bản. Thêm 96 nhịp trên đường, giảm 8 bom và 3 vòng xong. Hạt 7 trống có 2 → 7 lần lỡ giờ. Chưa lấy lại mức trước vòng 2. Chốt an toàn vẫn ưu tiên. Trận giả chưa thẩm định, máy đứng yên, không va chạm, không trễ phím.
++- **Soi #2 vẫn dính** trên bàn bơm tia không biên. Ô 95 lệch (+7, −8), nhịp 12,5 ms, trễ 28,5 ms, tia 91–99 tới 85 ms. Khi máy áp, bản sửa chọn trú 94 ở 25,2 ms, chuyển sân gấp lúc 50,2 ms. Máy xa thì chọn 95. Cả hai trường hợp chồng tối đa theo mẫu 367,44 px² khi bật trú và 480 khi tắt, đều vượt 316. Ca kiểm so sánh hai chế độ và thử máy áp. Theo phán quyết chỉ thêm kiểm, giữ cách xử lý khi mất trú.
++- Hoàn tất 5 việc. `git diff --check` sạch trong phạm vi sửa. Không chạy kiểm dài, trận thật hay sửa bản ghi. Không commit.
++<!-- DU -->
+
+exec
+/bin/zsh -lc 'cd Bot_auto && P=$HOME/SacNuocAutoClick/.venv/bin/python; D=/private/tmp/hlm21v3.3GNtQpiO; A=/private/tmp/claude-501/s/457364351353/scratchpad/agent_td; export PYTHONDONTWRITEBYTECODE=1; git diff --check HEAD -- nao_pro tai_lieu/phan_tich/20261222_diem_nua_o_sua3.md && tail -1 tai_lieu/phan_tich/20261222_diem_nua_o_sua3.md && git diff --name-only HEAD -- nao_pro do_dac/ban_ghi; git diff HEAD -- nao_pro/kiem_pro.py | grep "''^@@"' in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+<!-- DU -->
+Bot_auto/nao_pro/duong_nc.py
+Bot_auto/nao_pro/kiem_pro.py
+Bot_auto/nao_pro/nao_pro.py
+@@ -1325,6 +1325,89 @@ def kiem_diem_nua_o():
+@@ -1406,6 +1489,75 @@ def kiem_tru_nua_o():
+
+codex
+Đã hoàn tất 5 việc vòng 3. Không đổi thông số, không sửa bản ghi, không commit.
+
+| Phép kiểm | Kết quả |
+|---|---|
+| Bàn tay | 269 đạt, 0 sai |
+| 7 ca mới trên a24d414 | Cả 7 đều sai như yêu cầu |
+| Hạt 1004 và 1018 | 0 dính, 0 bí, 0 văng |
+| Ba cảnh yêu cầu | 0 dính, 0 bí |
+| Tắt điểm nửa ô | Trùng mã băm 7.746 quyết định với 94bdb85 |
+| Ca bịt ô 112 | 336,95 → 217,07 px² |
+
+**Còn lo:** Trận giả tăng thời gian trên đường từ 25,71% lên 26,37%. Số bom giảm từ 118 xuống 110. Vòng xong giảm từ 9 xuống 6. Ca dựng soi #2 vẫn dính ở cả hai chế độ trú.
+
+Đã ghi đủ [báo cáo vòng 3](Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua3.md), kết thúc bằng `<!-- DU -->`.
+tokens used
+3,838,162
+Đã hoàn tất 5 việc vòng 3. Không đổi thông số, không sửa bản ghi, không commit.
+
+| Phép kiểm | Kết quả |
+|---|---|
+| Bàn tay | 269 đạt, 0 sai |
+| 7 ca mới trên a24d414 | Cả 7 đều sai như yêu cầu |
+| Hạt 1004 và 1018 | 0 dính, 0 bí, 0 văng |
+| Ba cảnh yêu cầu | 0 dính, 0 bí |
+| Tắt điểm nửa ô | Trùng mã băm 7.746 quyết định với 94bdb85 |
+| Ca bịt ô 112 | 336,95 → 217,07 px² |
+
+**Còn lo:** Trận giả tăng thời gian trên đường từ 25,71% lên 26,37%. Số bom giảm từ 118 xuống 110. Vòng xong giảm từ 9 xuống 6. Ca dựng soi #2 vẫn dính ở cả hai chế độ trú.
+
+Đã ghi đủ [báo cáo vòng 3](Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua3.md), kết thúc bằng `<!-- DU -->`.
+XONG_SUA3B ma 0

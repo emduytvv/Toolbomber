@@ -1325,6 +1325,89 @@ def kiem_diem_nua_o():
              for k, j in enumerate((173, 172, 171, 170))]
     h = n._huong(duong, 188, 346.05, 494.98, n.san.v, 1)
     xem("188 → 173 rồi rẽ trái: đi lên ngay, căn qua tâm sẽ trễ bước đầu 110 ms", h == 3, h)
+
+    # Đồng hồ cho 33/34. Phím trái cũ còn chạy một nhịp. Đo lúc thân
+    # thực sự sang ô đầu, không dùng giờ dự báo của San.
+    def do_re(i, x, y, ds, viec, noi, han):
+        cx, cy = tam_px(i)
+        n, _ = nao(ban(i % COT, i // COT), lech=(x - cx, y - cy), dno={"co_vong": True})
+        s = n.san; t0 = n.now; v = s.v; dt = 0.0125
+        n.dang = (viec, ds[-1]); n.kh = {"tao": t0, "o": noi, "tha": t0 + 1.4}
+        d = [(j, t0 + han + k * 40 / v, t0 + han + k * 40 / v) for k, j in enumerate(ds)]
+        giu = 1; vao = None
+        for k in range(1, 16):
+            n.dt_mau = dt; n.cua.giu = giu
+            h = n._huong(d, i, x, y, v, giu)
+            x, y = di_dung.diem_truot(s, x, y, giu, v * dt, n.now)
+            giu = h; n.now = s.now = n.cua.now = t0 + k * dt
+            if o_cua(x, y) == ds[0]:
+                vao = k * dt
+                break
+        return vao
+    a = do_re(144, 386.26, 374.33, (159, 158, 157, 156, 171), "cho", 160, 0.144)
+    b = do_re(188, 346.05, 494.98, (173, 172, 171, 170), "mua", 156, 0.110)
+
+    # Bịt 112 sau 2 ms. Mẫu kế ở 25 ms, lệnh ăn sau 28,5 ms.
+    # Cùng thước cho cả cột cháy. Đo tới lúc thân vào ô vòng tránh 96.
+    def bit_som(cu):
+        n, _ = nao(ban(7, 6), lech=(10, 0), cu=cu)
+        n.dang = ("cho", 157); n.dt_mau = 0.025; n.cua.giu = 2
+        # Đang có hẹn, co_vong tắt. Hướng xuống đến từ nhánh dự phòng.
+        n.kh = {"tao": n.now, "o": 157, "tha": n.now + 0.9}
+        s = n.san; v = s.v; t0 = n.now; tia = (83, 98, 113)
+        for j in tia:
+            s.khoang[j] = [(t0 - 0.01, t0 + 0.49)]; s.sach_tu[j] = t0 + 0.49
+        h = n._huong(s.tim2(310, 260).duong(157), 97, 310, 260, v, 2)
+        duyet = n.cua.duyet_di(310, 260, h, s, True)[0]
+        x, y = di_dung.diem_truot(s, 310, 260, 2, v * 0.002, t0)
+        s.bong.add(112)
+        x, y = di_dung.diem_truot(s, x, y, 2, v * 0.023, t0 + 0.002)
+        dt1 = nua_o.chong(x, y, tia)
+        # Sau bịt, tính lại đường tới cùng đích. Phím có hiệu lực sau 1 mẫu + 3,5 ms.
+        den = None; dinh = dt1; giu = h
+        p = di_dung.diem_truot(s, x, y, 2, v * 0.0035, t0 + 0.025)
+        for k in range(1, 13):
+            n.now = s.now = n.cua.now = t0 + k * 0.025
+            n.cua.giu = giu
+            n.ban.minh = n.ban.minh._replace(x=x, y=y, x2=x, y2=y)
+            duong = s.tim2(x, y).duong(157)
+            if not duong: break
+            moi = n._huong(duong, o_cua(x, y), x, y, v, giu)
+            # Tính từ cùng điểm bắt đầu giữ phím tới mẫu và tới lúc đổi.
+            x, y = di_dung.diem_truot(s, *p, giu, v * 0.0215, n.now + 0.0035)
+            q = di_dung.diem_truot(s, *p, giu, v * 0.025, n.now + 0.0035)
+            dinh = max(dinh, nua_o.chong(*p, tia), nua_o.chong(x, y, tia), nua_o.chong(*q, tia))
+            p, giu = q, moi
+            if o_cua(x, y) == 96:
+                den = (k + 1) * 0.025
+                break
+        return h, duyet, round(dt1, 2), round(dinh, 2), den
+    cu, moi = bit_som(True), bit_som(False)
+    xem("97 → 157 bịt 112 sau 2 ms, mẫu 25 ms: bẻ trái ngay, tổng chồng dưới 316, tới 96 trước bản tắt",
+        cu[3] >= 316 and moi[0] == 1 and moi[1] and max(moi[2:4]) < 316 and moi[4] and (cu[4] is None or moi[4] < cu[4]), cu, moi)
+    xem("đo giờ vào 159 / 173 với phím cũ và giờ vòng tránh qua 96 sau khi bịt 112",
+        a and a <= 0.144 and b and b <= 0.110 and moi[4] and moi[4] <= 0.175, a, b, moi)
+
+    # Ghim riêng hình học hai lối lui. Dư lấy từ nút trên vết diễn tập.
+    def loi_lui(i, x, y, giu, du):
+        cx, cy = tam_px(i)
+        n, _ = nao(ban(i % COT, i // COT), lech=(x - cx, y - cy))
+        s = n.san; dich = i - COT + 1; n.dang = ("cho", dich)
+        n.cua.cho = [(i, n.now - 0.0083, 8)]; n.cua.giu = giu
+        s.bong.add(i); s.khoang[i] = [(n.now + 0.22, n.now + 0.97)]
+        s.sach_tu[i] = n.now + 0.97
+        n.kq = s.tim2(x, y)
+        d = [(i - COT, n.now + 0.15, n.now + 0.15), (dich, n.now + 0.275, n.now + 9)]
+        with patch.object(n.kq, "du", return_value=du):
+            return n._huong(d, i, x, y, s.v, giu)
+    lui = loi_lui(69, 374.93, 187.83, 3, 0.005), loi_lui(56, 455.08, 148.29, 0, 0.01186)
+    xem("vừa thả ở 69 / 56, lên rồi phải, dư ít hơn quãng lệch trái: căn phải trước", lui == (0, 0), lui)
+
+    n, _ = nao(ban(6, 2), lech=(-9.44, 6.83))
+    n.dang = ("cho", 36); n.dt_mau = 0.0083; n.cua.giu = 1
+    h = n._huong([(36, n.now, n.now + 9)], 36, 250.56, 106.83, n.san.v, 1)
+    xem("phanh tại 36 khi còn trong hộp đặt: căn lên, không đảo ngang và cửa đặt còn mở",
+        h == 3 and n._dnc_dc and n.cua.duyet_dat(250.56, 106.83, h, 5)[0], h)
     return ok
 
 
@@ -1406,6 +1489,75 @@ def kiem_tru_nua_o():
         round(xau, 1), [(z[0], z[3], z[4], z[5], z[6], z[7]) for z in vet[:14]])
     # tắt: y hệt (không đổi lớp sân, không bọc cửa)
     n, *_ = tao(False); xem("tắt (dno.tru = false): sân chính lớp như cũ, cửa duyet_di / moi_nhip không bị bọc", "Tru" not in type(n.san).__name__ and "duyet_di" not in vars(n.cua) and "moi_nhip" not in vars(n.cua), type(n.san).__name__)
+
+    # Ép thân tại P để mọi nhịp đang cháy đều phải duyệt lại nút trú.
+    # Đưa máy tới sát P bằng mẫu mới, không sửa danh sách máy của não.
+    def mau_may(b, s, r):
+        m = dict(x=220 + r, x2=220 + r, y=272, y2=272)
+        b.mau = b.mau._replace(nguoi=(b.mau.nguoi[0], b.mau.nguoi[1]._replace(**m)))
+        s["nguoi"][1].update(m)
+
+    def ep_tru(bat):
+        lich = {j: [(bat, bat + 0.7)] for j in range(91, 100)}
+        n, b, tam, s, _, t0 = tao(True, lech=(0, 0 if bat > 0 else 12), lich=lich)
+        dem = 0; giu = True; lai = False; khoa = i * 16 + 15
+        with im(), patch.object(nao_pro, "time", dong_ho), patch.object(vong_noi, "time", dong_ho):
+            while s["t"] - t0 < bat + 0.7 - 0.025:
+                mau_may(b, s, 121)
+                q, s = buoc(n, b, tam, s, 0.0125, 2, (220, 272))
+                if n.now < t0 + bat: continue
+                dem += 1
+                if dem == 1 and n._tru_chon:
+                    bac = (False, "het_duong_lui")
+                    lai = (n._duyet_di_tru(220, 272, 3, n.san, bac) == bac
+                           and n._duyet_di_tru(220, 272, 2, n.san, bac)[0])
+                giu &= (q.dich == n._tru_dang == i and q.huong == 2 and n.kq.khoa_sach.get(i) == khoa
+                        and n._la_tru(n.kq.duong(i)) and nua_o.chong(b.minh.x, b.minh.y, lich) < 316)
+            # Rút nút trước lúc chọn việc. Đường thường tới cùng ô phải tách được.
+            n._cat_tru(n.kq)
+            thuong = n.kq.duong(i)
+            rut = khoa not in n.kq.nut and n.kq.khoa_sach.get(i) != khoa and (not thuong or not n._la_tru(thuong))
+            mau_may(b, s, 116)
+            q, s = buoc(n, b, tam, s, 0.0125, 2, (220, 272))
+            doi = q.dich != i and n._tru_dang is None and i not in n._tru_o and khoa not in n.kq.nut
+        return dem, giu, rut, lai, doi
+    for ten, bat in (("a", 0.25), ("e", -0.05)):
+        k = ep_tru(bat)
+        xem(f"({ten}) ép giữ trú suốt tia, rút đúng khoá, duyệt lại hướng, máy 121 → 116 px đổi đích ngay",
+            k[0] >= 48 and all(k[1:]), k)
+
+    # Soi 3 #2. Cùng lịch trên hai sân, kể cả khi phải chuyển sang sân gấp.
+    # Đo tới 20 ms sau lúc cháy. Tách thêm máy vừa vào ngưỡng ở đúng nhịp xét trú.
+    def gap_tru(tru, ap):
+        n, b, tam, s, _, t0 = tao(tru, lech=(7, -8))
+        goc = n.cua.moi_nhip
+        def moi(ban_, tam_, now):
+            san = goc(ban_, tam_, now)
+            for u in (san, n.cua.san_gap):
+                for j in range(91, 100):
+                    u.khoang[j] = [(t0 + 0.085, t0 + 0.785)]; u.sach_tu[j] = t0 + 0.785
+            return san
+        n.cua.moi_nhip = moi
+        x, y = 227, 252; dang = giu = 0; cho = []; t = 0; dinh = 0; vet = []
+        with im(), patch.object(nao_pro, "time", dong_ho), patch.object(vong_noi, "time", dong_ho):
+            for k in range(10):
+                den = min(0.105, 0.0002 + 0.0125 * k)
+                while cho and cho[0][0] < den:
+                    tt, h = cho.pop(0)
+                    x += VEC[dang][0] * 333.8 * (tt - t); y += VEC[dang][1] * 333.8 * (tt - t)
+                    t, dang = tt, h
+                x += VEC[dang][0] * 333.8 * (den - t); y += VEC[dang][1] * 333.8 * (den - t)
+                t = den
+                if ap: mau_may(b, s, 121 if k < 2 else 116)
+                q, s = buoc(n, b, tam, s, t0 + t - s["t"], giu, (x, y))
+                if q.huong != giu:
+                    giu = q.huong; cho.append((t + 0.0285, giu))
+                vet.append((n._tru_dang, n.san.gap_bien))
+                if t >= 0.085: dinh = max(dinh, nua_o.chong(x, y, range(91, 100)))
+        return vet, round(dinh, 2)
+    vet, bat = gap_tru(True, False); _, tat = gap_tru(False, False); gan, _ = gap_tru(True, True)
+    xem("95 (+7, −8), tia 91–99 sau 85 ms: mất trú chuyển sân gấp, không tăng chồng so với tắt, máy vừa áp thì loại 95",
+        vet[2][0] == 95 and vet[4] == (None, True) and bat <= tat and gan[2][0] != 95, vet, bat, tat, gan)
     return ok
 
 

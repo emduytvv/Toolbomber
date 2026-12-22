@@ -261,8 +261,9 @@ def lan_doc_diem(san, c, nl, x, y, v, o, sau, now, cho=(), tra=None, s_cu=None, 
                 bit = SimpleNamespace(luoi=san.luoi, khoang=san.khoang, bong=san.bong | {o[1]})
                 hy = 2 if y1 > y else 3
                 dr = VEC[hy][1]
-                py = y + dr * min(v * c["nhip_dai"], max(0, dr * (cy - y)))
-                p = di_dung.diem_truot(bit, x if tren else cx + s * D, py, hy, troi, now)
+                q = min(v * c["nhip_dai"], max(0, dr * (cy - y)))
+                p = di_dung.diem_truot(bit, x if tren else cx + s * D, y + dr * q,
+                                       hy, v * c["nhip_dai"] - q + troi, now)
                 if nua_o.dinh(*p, tia_truot, v, nl):
                     ly = "het_lan"; continue
         ung.append((s != s_cu, tia_ben, abs(ex - s * D), s))
@@ -294,7 +295,9 @@ def truot_vao_tia(san, c, nl, x, y, v, h, now, tia=None, doi=False):
     dx, dy = VEC[h]
     q = min(v * c["nhip_dai"], max(0, (cx - x) * dx + (cy - y) * dy))
     a, b = x + dx * q, y + dy * q
-    p = di_dung.diem_truot(bit, a, b, h, v * c["tre_p95"], now)
+    # Bịt ngay sau mẫu: phím còn ép đến hết nhịp rồi mới trôi khi nhả.
+    # q đã dùng để tới tâm. Khi rẽ, chốt hướng thử riêng cả vị trí sau nhả phím cũ.
+    p = di_dung.diem_truot(bit, a, b, h, v * (c["nhip_dai"] + c["tre_p95"]) - q, now)
     if p[g // 2] != (a, b)[g // 2] and nua_o.chong(*p, tia) > nua_o.chong(a, b, tia) and nua_o.dinh(*p, tia, v, nl):
         return g
     return None
