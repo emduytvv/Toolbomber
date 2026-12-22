@@ -97,7 +97,7 @@
 - **Luật đo:** mỗi bước đo số nền trước khi code, đo từng dòng, báo 2 bảng sau mỗi lô (chung + từng món; từng dòng). Dòng chưa đạt thì không xin sang bước kế.
 - **1 lô = 3 trận chỉ bản mới**, so với số đã có của bản trước.
 - **Chủ động hỏi** khi vướng, thấy cần đổi, hoặc thắc mắc. Lỗi kỹ thuật nhỏ tự sửa.
-- **Agent Claude = Opus, effort high** (người dùng chốt 22/12 ~00:45). Không gọi dậy agent Fable cũ. Mỗi lúc 1 agent + 1 phiên Codex.
+- **Agent Claude = Opus, effort high** (người dùng chốt 22/12 ~00:45). Không gọi dậy agent Fable cũ. **Được chạy song song 2–3 agent / phiên Codex (người dùng 22/12 ~07:00), không sửa chung file.**
 - **Gọi skill thật** (công cụ Skill), không chỉ đọc file. Chưa gọi `codex-soi` thì `codex exec` bị chốt `.claude/hooks/chan_codex.py` chặn; dấu dùng được 2 giờ.
 - Dựng và đánh trận TẬP phòng khoá thì chủ động làm, không hỏi. Chỉ tập trên HLM36 (và xyztt).
 
