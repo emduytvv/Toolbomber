@@ -1,0 +1,9 @@
+**Kết luận A — Được đánh lô 21 với bản `21d5252`.**
+
+- #1, #3, #5 đã hết trên các ca kiểm cũ.
+- #4 sửa được cú thả ở ô 36, nhưng chưa khôi phục hiệu quả nối. Trên 12 bàn giả, vòng xong giảm 33 → 21.
+- Chưa phát hiện lỗi NẶNG mới. Giữ `tru=true`, `co_vong=false`.
+
+Cần theo dõi vượt ranh khi chờ và số vòng nối hoàn tất trong trận thật.
+
+[Báo cáo đầy đủ 30 dòng](Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_soi4.md). Không sửa code, không đụng game.
