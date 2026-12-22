@@ -1365,9 +1365,11 @@ class NaoPro(VongNoi, BoNao):
         g = truot(h)
         if g is None and (not self.dno.get("quet_chung", True) or self._mot_quet(x, y, v, giu, h)): return h            # SỬA SAU SOI 2 #1 (22/12): phím cuối gần tia, MỌI làn (không chỉ mot_cot): nhả phím cũ ở mọi mốc + giữ hết nhịp + trôi < 316
         qua = len(duong) > 1 or duong[0][0] != i0
-        if g is None:                                                        # (lấy ý patch Codex) không trượt mà quét vẫn chạm tia: đảo lại, đứng, rồi trục kia
+        if g is None:                                                        # (lấy ý patch Codex) không trượt mà quét vẫn chạm tia: ĐỨNG, đảo lại, rồi trục kia
+            # SỬA BỘ LỌC 1430 (22/12): đứng TRƯỚC đảo. Đảo trước thì đẩy qua lại: 060434 giây 23,9-25,1 (ô 162, nhặt / farm) đảo trái / phải mỗi 70 ms suốt 1,1 s,
+            # 060434 giây 150,99 đảo lên thay vì đứng chờ tia ô dưới tắt; quỹ đạo lệch -> hết đường về sau (bộ lọc 1430). Đứng cũng phải qua trượt + quét + duyet_di như cũ.
             dau = di_dung.NGUOC[h] if h is not None else di_dung.NGUOC[giu] if giu is not None else None
-            lui = [dau] + [k for k in (None, 0, 1, 2, 3) if k != h and k != dau]
+            lui = ([None] if h is not None else []) + [dau] + [k for k in (0, 1, 2, 3) if k != h and k != dau]
         else:
             lui = [di_dung.NGUOC[g], di_dung.NGUOC[h]]                       # ưu tiên về tâm ngược chiều trượt nếu còn kịp hẹn
         if self.kh:
@@ -1563,7 +1565,11 @@ class NaoPro(VongNoi, BoNao):
             if b is None: return None
             t = duong[-1][1] + b * O_PX / v; dd = duong; them = 1
         qs = duong_nc.quang_duong(dd, i0)
-        re = max(0, len(qs) - 1) + them + (1 if qs and giu is not None and (giu < 2) != (qs[0][0] == 0) else 0) + self.dno.get("re_lan", 2)
+        rl = self.dno.get("re_lan", 2)
+        if rl and qs:                                                        # SỬA BỘ LỌC 1430: thân ĐÃ ở trên làn của quãng đầu (dọc: lệch ngang >= dx_giu[0]; ngang: lệch xuống >= dy_san_giu[0]) thì không tính lần "vào làn"
+            cx, cy = tam_px(i0)                                              # (cảnh 232433 giây 92,69: đang ở +19 vẫn bị tính vào làn -> noi_giua, rẽ về tâm; quỹ đạo lệch -> hết đường 94,94)
+            if (abs(x - cx) >= c["dx_giu"][0] if qs[0][0] == 1 else y - cy >= self.dno["dy_san_giu"][0]): rl -= 1
+        re = max(0, len(qs) - 1) + them + (1 if qs and giu is not None and (giu < 2) != (qs[0][0] == 0) else 0) + rl
         toi = max(self.now, t - (O_PX / 2 - self.tsp["bien_space"]) / v) + re * 2 * c["tre_p95"]
         du = kh.get("tha", MAI) - toi - self.dno["noi_du"]
         return min(tra, du * v) if du > 0 else None

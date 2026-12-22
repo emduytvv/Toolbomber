@@ -1828,6 +1828,49 @@ def kiem_sua_soi2():
     return ok
 
 
+def kiem_sua_loc1430():
+    """SỬA HẾT ĐƯỜNG BỘ LỌC 1430 (22/12/2026, tai_lieu/phan_tich/20261222_noi_luat_nua_o_sua1.md). Chỉ THÊM ca. Hai ca SAI trên 2e1dd45.
+    1. _diem_chot_huong: quét phím cuối chạm tia thì ĐỨNG trước, không đảo (060434 giây 23,9-25,1 đảo trái / phải mỗi 70 ms suốt 1,1 s; giây 150,99 đảo lên).
+    2. _tra_vong: thân ĐÃ ở trên làn của quãng đầu thì không tính lần vào làn (232433 giây 92,69: ở +19 vẫn bị tính -> noi_giua)."""
+    import contextlib, io
+    from unittest.mock import patch
+    from types import SimpleNamespace
+    from duong import tam_px, MAI
+    from kieu import O_PX
+    import nua_o, nao_pro as _np, vong_noi as _vn
+    ok = True; im = lambda: contextlib.redirect_stdout(io.StringIO())
+    def xem(ten, dung, *ct): nonlocal ok; ok &= bool(dung); print("ĐẠT " if dung else "SAI ", "sửa lọc 1430 ·", ten, *(() if dung else ct))
+    dh = SimpleNamespace(perf_counter=lambda: 100.0)
+    def ban(mx, my):
+        H = [["."] * COT for _ in range(13)]; H[my][mx] = "M"; return ["".join(r) for r in H]
+    def nao(lech):
+        with im(), patch.object(_np, "time", dh), patch.object(_vn, "time", dh):
+            n, ban_, tam, q, s, sk = ban_tay(ban(7, 6), suc=8, so_bong=0, toc=10, may=[(14, 12)], lech=lech, xem=False)
+        return n
+    # ---- 1: chạy PHẢI ở +6 / +8 trong ô 97, ô 98 đang cháy 0,4 s, đường đi tiếp sang 98 -> 99: phím phải chạm tia (quét) -> đứng (None), không đảo trái
+    kq = {}
+    for dx, giu in ((6, 0), (8, 0), (6, None)):
+        n = nao((dx, 0)); now = n.now; v = n.san.v; m = n.ban.minh
+        n.san.khoang[98] = [(now - 0.1, now + 0.4)]; n.san.sach_tu[98] = now + 0.4; n.dang = ("nhat", 99); n.kh = None; n.dt_mau = 0.0083
+        d = [(98, now + 0.45, now + 0.45), (99, now + 0.6, now + 0.6)]
+        with im(): h = n._diem_chot_huong(d, 97, m.x, m.y, v, giu, 0)
+        L = v * (max(n.dt_mau, n.dnc["nhip_dai"]) + n.dnc["tre_p95"]); tr = v * n.dnc["tre_p95"] if giu is not None else 0.0
+        kq[(dx, giu)] = (h, round(nua_o.chong(m.x + tr, m.y, [98]), 1), round(nua_o.chong(m.x + tr + L, m.y, [98]), 1))
+    xem("#1 · chạy phải ở +6 / +8 (và đứng ở +6), ô bên phải đang cháy, đường sang phải: quét chạm thì ĐỨNG (None), không đảo trái (2e1dd45: đảo trái -> đẩy qua lại)",
+        all(z[0] is None and z[1] < 316 for z in kq.values()), kq)
+    # ---- 2: _tra_vong, vòng nối ô 127 (dọc) / 99 (ngang), hẹn sát: đã trên làn -> được px; chưa trên làn (giữa ô) -> None như cũ
+    kq = {}
+    for ten, lech, d_o, o_noi in (("doc_tren", (19, 0), (112, 127), 127), ("doc_giua", (0, 0), (112, 127), 127), ("ngang_tren", (0, 8.5), (98, 99), 99), ("ngang_giua", (0, 0), (98, 99), 99)):
+        n = nao(lech); now = n.now; v = max(n.san.v, 60.0); m = n.ban.minh; c = n.dnc
+        d = [(j, now + (k + 1) * O_PX / v, now + (k + 1) * O_PX / v) for k, j in enumerate(d_o)]
+        toi1 = max(now, d[-1][1] - (O_PX / 2 - n.tsp["bien_space"]) / v) + 1 * 2 * c["tre_p95"]      # 1 lần đổi trục (ra làn)
+        n.kh = {"tao": 1.0, "o": o_noi, "tha": toi1 + n.dno["noi_du"] + 0.03}; n.dang = ("mua", o_noi)
+        kq[ten] = n._tra_vong(d, 97, m.x, m.y, n.san.v, 40.0, None)
+    xem("#3 · _tra_vong hẹn sát (dư 30 ms sau 1 lần đổi trục): thân đã trên làn (dọc +19 / ngang +8,5) -> được px; giữa ô -> None (2e1dd45: trên làn cũng None)",
+        kq["doc_tren"] is not None and kq["ngang_tren"] is not None and kq["doc_giua"] is None and kq["ngang_giua"] is None, kq)
+    return ok
+
+
 def nua_o_dinh(n, x, y):
     """thước nua_o: đứng yên ở (x, y) có dính với MỌI đợt tia sẽ tới trong 1 s trên các ô thân chạm không (dùng cho kiem_duong_nc)"""
     import nua_o
@@ -2792,6 +2835,7 @@ if __name__ == "__main__":
         ok &= kiem_tru_nua_o()
         ok &= kiem_noi_luat_nua_o()
         ok &= kiem_sua_soi2()
+        ok &= kiem_sua_loc1430()
         ok &= kiem_kip()
         ok &= kiem_kich_ra_bom()
         ok &= kiem_o_cu()

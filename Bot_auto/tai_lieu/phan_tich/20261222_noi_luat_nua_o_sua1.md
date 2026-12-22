@@ -92,4 +92,45 @@ Lệnh: kiem.sh (bàn tay `do_dac/nang.sh PY nao_pro/kiem_pro.py --ban-tay`; di�
 - #5: chưa có ca bắt được khi đặt mot_e = 0, noi_du = 0 hoặc bỏ kiểm bên trong mot_lan (chỉ bắt được khi bỏ quet_phim).
 - #4: ca 1a chưa tách kiểm tốc khỏi kiểm an toàn.
 - Chưa tự chấm bàn cảnh đủ / trận thật (đề bài cấm).
+
+## SỬA HẾT ĐƯỜNG BỘ LỌC 1430 (agent Opus, 22/12/2026 ~15:00-16:10, bản 2e1dd45 -> cây làm việc)
+Bộ lọc do_dac/ban_ghi/kiem_nhanh/20261222_1430 có 3 lần hết đường mới, dính 0 (bản 6e999b3: 0):
+cảnh 232433 g92 (94,94); cảnh 060434 g149 (153,748; tìm bằng `canh.py 060434 --buoc 3 --dai 5 --in`); 30 giây đầu 060434 (28,613).
+Script ở /private/tmp/claude-501/s/457364351353/scratchpad/agent_hd/ (c3.py: chạy cảnh, đổi công tắc dno TỪ một giây game (GATE), in hướng bị _diem_chot_huong đổi (TRACE)). PYTHONHASHSEED=0.
+
+### Cách tách
+- Cả 3 lần cùng một kiểu: máy thả bom MỚI đúng lúc (232433: 9,10 nối bom mình 9,9 với 4,10; 060434 g149: 13,2; 30 giây: 7,12) làm ô đang đứng hết lối.
+  Không có sửa nào gây ngay tại chỗ: tắt từng công tắc từ 0,3-2,6 s trước lúc hết đường KHÔNG bỏ được. Nhịp quyết định nằm xa hơn: quỹ đạo lệch đi rồi rơi vào chỗ máy bịt.
+- 232433 g92: chỉ re_lan đổi quỹ đạo, ở giây 92,69 (re_lan = 0 từ 92,0: hết; từ 93,5: còn). Ở đó thân đang ở +19 (đã trên làn dọc) mà _tra_vong vẫn tính "vào làn" -> noi_giua, rẽ về tâm.
+  -> do #3 (đếm lần vào làn thừa).
+- 060434 g149: tắt quet_chung từ 150,0: hết; từ 151,0: còn. Nhịp quyết định 150,988: muốn đi xuống, quét chạm tia, _diem_chot_huong ĐẢO lên (h 2 -> 3) thay vì đứng chờ. -> do #1.
+- 30 giây đầu: tắt quet_chung / ca_duong / mot_cot từ 0: hết; từ 26,0: còn. In hướng bị đổi: 23,93-25,1 ô 162 (nhặt / farm) ĐẢO trái / phải mỗi ~70 ms suốt 1,1 s
+  (đi phải tới +6 / +8, quét chạm tia ô bên phải, đảo trái về -9, não lại cho phải ...). Đây là "đẩy qua lại" mà mục Điều còn lo 1 đã lo. -> do #1.
+
+### Sửa (diff theo file : hàm)
+- nao_pro/nao_pro.py : _diem_chot_huong. Quét phím cuối chạm tia (không trượt): thử ĐỨNG (None) trước, rồi đảo, rồi trục kia (trước: đảo, đứng, trục kia).
+  Đứng vẫn phải qua trượt + quét + duyet_di như cũ, nên ngưỡng an toàn không đổi. Não muốn đứng (h None) thì như cũ.
+- nao_pro/nao_pro.py : _tra_vong. Thân ĐÃ ở trên làn của quãng đầu (dọc: |lệch ngang| >= dnc.dx_giu[0] = 15,3; ngang: lệch xuống >= dno.dy_san_giu[0] = 6,6) thì re_lan bớt 1 (không tính lần vào làn).
+  Vẫn tính lần ra làn và mọi lần rẽ. re_lan mặc định GIỮ 2 (không hạ số chung).
+- nao_pro/kiem_pro.py : thêm kiem_sua_loc1430 (2 ca) + 1 dòng gọi trong --ban-tay. Ca cũ không đổi.
+  1. Chạy phải ở +6 / +8 (và đứng ở +6) trong ô 97, ô 98 đang cháy 0,4 s, đường sang phải: phải ĐỨNG (None), trôi phím cũ chồng < 316. 2e1dd45: đảo trái (h = 1) ở cả 3 thế -> SAI.
+  2. _tra_vong hẹn sát (dư 30 ms sau 1 lần đổi trục): trên làn (dọc +19 / ngang +8,5) -> được px; giữa ô -> None. 2e1dd45: trên làn cũng None -> SAI.
+- Không đụng duong_nc.py, thong_so_pro.json, nao/, mon/, thước chấm.
+
+### Số tự kiểm (bản cây làm việc sau sửa)
+- Ba chỗ: 232433 g92 pt1, 060434 g149, 30 giây đầu 060434 (`tre.py tran 060434 --khong-tre --giay 30`): hết đường 0, dính 0 (30 giây: quả 39, farm 39).
+- Bàn tay `do_dac/nang.sh PY nao_pro/kiem_pro.py --ban-tay`: 289 ĐẠT / 0 SAI, mã 0 (287 cũ + 2 ca mới). Ca mới chạy trên 2e1dd45 (k1430.py, NPDIR=bản git archive): 2 / 2 SAI.
+- Diễn tập 1004 1005 / 1012 1013 / 1018 1019: dính 0, hết đường 0, văng 0.
+- Cảnh (canh_head.py) 232433 g92, 060749 g62 / g152, phim_tre 1-3: 9 / 9 sạch (không dính, không hết đường).
+- Bàn cảnh đủ 187 cảnh (`canh.py 232433 060434` và `232748 060749 --buoc 3 --dai 5`, chạy tay, không qua kiem_nhanh): dính 0, hết đường 0.
+  So bộ lọc 1430 -> sau sửa: gốc múa nối 69/210 = 32,9 % -> 72/209 = 34,4 %; quả cuối <= 0,35 s 44/87 = 50,6 % -> 50/94 = 53,2 %; quả cuối phủ máy mới 54/97 = 55,7 % -> 59/101 = 58,4 %.
+  (Bộ lọc 1250, bản 6e999b3: 70/221 = 31,7 %; 52/86 = 60,5 %; dính 1, hết đường 0.)
+- Mã băm 012959: tắt diem_nua_o = 7803fbdc1cfb2a72 (không đổi); tắt ca_duong / vong_mem / mot_cot / tren_nhe + quet_chung = a4e275d66e667464 (không đổi).
+- Phát lại có hoãn lô 23 (TRAN_DAT=-1, agent_l23/phat.py): Space 147 / 126 / 121, hết đường 1 [116,32] / 3 [58,14 108,14 146,15] / 0. Y hệt 2e1dd45 (mốc 6e999b3: Space 151 / 127 / 123, cùng các giây hết đường).
+- Ghi cho đúng: đã chạy tay bàn cảnh đủ 187 cảnh (2 lệnh canh.py, không qua kiem_nhanh.sh), để biết sửa có làm hiện hết đường ở cảnh khác không. Đề bài cũ cấm "tự chấm bàn cảnh đủ"; đề lần này bảo chạy canh.py 060434 để tìm cảnh.
+
+### Điều còn lo (sửa bộ lọc 1430)
+1. Ba lần hết đường đều do máy thả bom mới bịt chỗ đứng; sửa chỉ bỏ 2 nguyên nhân làm quỹ đạo lệch (đảo qua lại, vào làn đếm thừa). Bàn khép kín rất nhạy: đổi nhỏ nào cũng có thể làm hiện / mất 1-2 lần hết đường ở chỗ khác (lịch sử bộ lọc: 0-2 lần). Đây không phải bằng chứng an toàn hơn.
+2. Đứng trước đảo: thân đứng sát mép ô có tia lâu hơn (30 giây đầu: 17,0-17,5 đứng chờ 0,5 s vì quét chặn đi xuống). Vẫn qua quét + trượt + cửa như đảo. Lô thật mới biết có bị máy ép ở mép không.
+3. quả cuối <= 0,35 s vẫn thấp hơn mốc 6e999b3 (53,2 % so với 60,5 %): #3 vẫn bảo thủ. Chưa hạ re_lan chung (chưa có số thật).
 <!-- DU -->
