@@ -29,7 +29,7 @@
 ## Cách làm việc
 
 - Claude chính **điều phối**, giao việc cho agent. **Từ 22/12/2026 (người dùng): được chạy SONG SONG 2–3 agent / phiên Codex cùng lúc để nhanh hơn, không nhiều hơn.** Việc song song không sửa chung file (dùng git worktree nếu cần). Đề bài viết trong file (mẫu: [mau_de_bai.md](Bot_auto/tai_lieu/thiet_ke/mau_de_bai.md)).
-- **Tư duy / code → agent Claude Opus** (`model: "opus"`, `effort: "high"`; người dùng chốt 22/12/2026 ~00:45, Fable hết lượt). Không gọi dậy agent Fable cũ (gọi dậy vẫn chạy Fable): mở agent Opus mới đọc file bàn giao làm tiếp.
+- **Tư duy / code → agent Claude Opus 5.6 high** (người dùng 22/12/2026 ~09:25: "từ nay các agent sinh ở opus 5.6 high"; công cụ Agent chỉ có tên chung `model: "opus"` + `effort: "high"`, không chọn được số bản: máy phục vụ bản Opus nào thì chạy bản đó; người dùng chốt 22/12/2026 ~00:45, Fable hết lượt). Không gọi dậy agent Fable cũ (gọi dậy vẫn chạy Fable): mở agent Opus mới đọc file bàn giao làm tiếp.
 - **Codex** (`gpt-6.3-astra`) phân tích + soi; **sửa sau soi = một phiên Codex khác**. **Trước MỌI lần chạy `codex exec` (soi, sửa, phân tích) phải GỌI skill `codex-soi` bằng công cụ Skill** (có chốt chặn `.claude/hooks/chan_codex.py`, dấu dùng được 2 giờ); đề bài chép NGUYÊN khung, không rút gọn phần luật.
 - **Mọi phiên (người dùng 21/12/2026): việc nào có skill thì GỌI skill bằng công cụ Skill trước khi làm**, không chỉ mở file skill ra đọc rồi tự làm.
 - **Review lô trận phải công tâm**: người soi khác người viết, soi cả trận thắng (CHOT.md mục 2).
