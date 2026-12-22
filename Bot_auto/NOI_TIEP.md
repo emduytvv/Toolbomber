@@ -4,6 +4,7 @@
 
 ## ★ ĐỔI MÁY 22/12/2026 ~16:45 — ĐỌC MỤC NÀY TRƯỚC (người dùng sang máy Mac kia)
 
+**Máy mới (người dùng ~17:15 báo máy mới thiếu ~/SacNuocAutoClick):** dự án clone vào **`~/BomberTool`** (nhiều script ghi cứng đường này; clone chỗ khác thì `ln -s <chỗ clone> ~/BomberTool`). `bash ~/BomberTool/dong_bo_icloud.sh keo` nay kéo cả **`~/SacNuocAutoClick`** (key, file lệnh, tao_phong_mau.npz, mau_map, chon_map.py, spawn_log — không có .venv). Rồi dựng Python: `python3 -m venv ~/SacNuocAutoClick/.venv && ~/SacNuocAutoClick/.venv/bin/pip install numpy==2.0.2 opencv-python==5.1.0.95 pyobjc-framework-Quartz==11.1 pyobjc-framework-Cocoa==11.1 pyobjc-framework-ApplicationServices==11.1 pyobjc-framework-CoreText==11.1` (máy cũ: Python 3.9.6). `key` lỗi thì `swiftc ~/SacNuocAutoClick/key.swift -o ~/SacNuocAutoClick/key`. Game phải là **3.0.1** (bản khác: đọc bộ nhớ sai), cửa sổ 1200×932 (màn hình chọn "Nhiều không gian hơn"), cấp quyền Ghi màn hình + Trợ năng + Theo dõi đầu vào cho VS Code, gỡ cờ cách ly game (SETUP.md 2.3), mở game bằng `dylib/mo_game.sh N`.
 **Máy mới làm gì đầu tiên:** `cd ~/BomberTool && git pull` (nhánh `bot-auto`, remote PRIVATE `https://github.com/emduytvv/Toolbomber.git`), rồi `bash dong_bo_icloud.sh keo` (dữ liệu nặng: video pro, ảnh slide, bot2000, BOT800). Xong việc: commit + push + `bash dong_bo_icloud.sh day`. **Chỉ push khi người dùng báo dừng.**
 
 **Luật mới hôm nay (đã ghi CLAUDE.md / CHOT.md):**
