@@ -33,7 +33,8 @@
   | Phi tiêu | 0 | 2·0 |
   | Khiên bấm tay (Khiên + Khiên đội) | 9 | 5 |
   **Cả 4 lần dính đều là ĐINH LƯỚT:** mạng máy mới nhanh, Space → nổ sớm nhất 21 ms (máy cũ 40), code giả định 35. **Nhiễu:** code NỐI hai bên giống hệt mà quả cuối 21 % so 45 %: 4 trận mỗi bên KHÔNG đủ kết luận về nối.
-- ~02:05: agent Đinh `a099c8f3639f616ab` sửa lướt theo mạng thật (đề `tai_lieu/de_bai/agent_dinh_mang_nhanh.md`); gói 2 vẫn chạy. Kế: hai cái xong → gộp → lọc → soi → lô 26. CHƯA có bản sửa Đinh thì không đánh lô.
+- ~02:35: ĐINH GÓC xong (nhánh `dinh-mang-nhanh` 93c9510: đứng yên ở góc ô rồi mới bấm, không phụ thuộc mạng; lưới máy mới dính 100 → 0 / 1.500; bàn tay 334/0); Codex soi: `tai_lieu/phan_tich/20261223_dinh_goc_soi1.md` (nối phiên 01a29e98…).
+- (cũ) ~02:05: agent Đinh `a099c8f3639f616ab` sửa lướt theo mạng thật (đề `tai_lieu/de_bai/agent_dinh_mang_nhanh.md`); gói 2 vẫn chạy. Kế: hai cái xong → gộp → lọc → soi → lô 26. CHƯA có bản sửa Đinh thì không đánh lô.
 
 ## ★ ĐỔI MÁY 22/12/2026 ~16:45 — ĐỌC MỤC NÀY TRƯỚC (người dùng sang máy Mac kia)
 
