@@ -46,6 +46,7 @@
 
 - macOS 26, Apple Silicon. Game **3.0.1**. Máy này để cửa sổ 1200×932; toạ độ đo ở 800 rồi ×1,5 ([GAME.md](GAME.md)).
 - Python: `~/SacNuocAutoClick/.venv/bin/python` (không có Pillow).
+- **2 máy Mac, chung iCloud (người dùng 22/12/2026).** Code + ghi chú + bản ghi trận: git `origin` = `https://github.com/emduytvv/Toolbomber.git` (PRIVATE, có mật khẩu nick: không bao giờ để public). Dữ liệu nặng KHÔNG vào git (video / ảnh pro, ảnh slide, bot2000, BOT 800...): iCloud Drive `~/Library/Mobile Documents/com~apple~CloudDocs/BomberTool_du_lieu/`, đồng bộ bằng `bash dong_bo_icloud.sh day|keo|xem` (danh sách trong script; thêm dữ liệu cần giữ thì thêm vào đó). Đổi máy: `git pull` rồi `keo`; xong việc: commit + push rồi `day`.
 - **Mở game bằng `dylib/mo_game.sh N`** (1 = HLM36, 2 = BLUEE). Mở cách khác (kể cả game tự mở lại sau cập nhật) thì tool không bấm / đọc được.
 - Tắt Stage Manager; chạy tool từ shell VS Code ([LOI_HAY_GAP.md](LOI_HAY_GAP.md), [QUYEN_MACOS.md](QUYEN_MACOS.md)).
 - Nick: **BLUEE** (Siêu Lucy), **HLM36** (Siêu Thiên Sứ), **xyztt** (Lucy).
