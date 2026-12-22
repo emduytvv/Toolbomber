@@ -270,6 +270,36 @@ def lan_doc_diem(san, c, nl, x, y, v, o, sau, now, cho=(), tra=None, s_cu=None, 
     s = min(ung)[3]; return cx + s * D, s, ""
 
 
+def truot_vao_tia(san, c, nl, x, y, v, h, now, tia=None, doi=False):
+    """Hướng bị trượt nếu ô phía trước bị bịt và phím h còn trôi vào tia.
+    Thử ngay và khi tới ngang tâm trong nhịp tới. Không thêm bom vào sân thật."""
+    if h is None: return None
+    from duong import BEN, o_cua
+    i = o_cua(x, y)
+    if tia is None:
+        # Lúc rẽ còn thời gian chờ phím cũ nhả, rồi mới tới bước có thể
+        # bị bịt và quãng trôi khi nhả phím mới. Xét sớm để khỏi đảo lại.
+        dt = c["nhip_dai"] + c["tre_p95"] * (2 if doi else 1)
+        tia = _tia(san, _o_quet(x, x, y, y, v * dt + nua_o.sai_so(v, nl)), now, now + dt)
+    if not tia: return None
+    j = dict(BEN[i]).get(h)
+    if j is None: return None
+    from types import SimpleNamespace
+    from nap_mon import nap_mon
+    di_dung, = nap_mon("di_dung")
+    bit = SimpleNamespace(luoi=san.luoi, khoang=san.khoang, bong=san.bong | {j})
+    g = di_dung.truot(bit, x, y, h, now)
+    if g is None: return None
+    cx, cy = tam_px(i)
+    dx, dy = VEC[h]
+    q = min(v * c["nhip_dai"], max(0, (cx - x) * dx + (cy - y) * dy))
+    a, b = x + dx * q, y + dy * q
+    p = di_dung.diem_truot(bit, a, b, h, v * c["tre_p95"], now)
+    if p[g // 2] != (a, b)[g // 2] and nua_o.chong(*p, tia) > nua_o.chong(a, b, tia) and nua_o.dinh(*p, tia, v, nl):
+        return g
+    return None
+
+
 def lan_ngang_diem(san, c, dm, nl, x, y, v, o, sau, now, cho=(), tra=None, dy_cu=None, lech=6.0, giu=None):
     """như lan_ngang, KHÁC hai điểm: (1) hàng dưới còn đợt tia ở xa (ngoài cửa sổ giờ thân chạy) thì KHÔNG bỏ cả quãng (lô 20: 251 / 285 lần bỏ vì vậy) mà chỉ cho lệch tới dy_san
     (San.o_trung còn coi thân ở ô mình, cửa không bác); đợt tia trong cửa sổ thì thước _vet_lan quyết như cũ; (2) làn dưới chỉ phải trống ở dno.nhin ô đầu (như lan_doc_diem).
@@ -292,11 +322,17 @@ def lan_ngang_diem(san, c, dm, nl, x, y, v, o, sau, now, cho=(), tra=None, dy_cu
         tia, bac = _vet_lan(san, c, nl, x, y, v, giu, False, cy + d, x, x1, tren, now, den)
         if bac:
             ly = "hai_tia" if any(q // COT == hang for q in tia) and any(q // COT != hang for q in tia) else "lich_no"; continue
+        # Loại làn đang cháy ngay khi giữ ngang. Tia sắp đến được thử theo
+        # hướng thực sự chọn sau khi căn hoặc về tâm, ở _diem_chot_huong.
+        if tren and giu in (0, 1) and tia:
+            chay = [j for j in tia if any(a <= now < b for a, b in san.khoang[j])]
+            if truot_vao_tia(san, c, nl, x, y, v, giu, now, chay) is not None:
+                return None, 0, "lich_no", xa
         return cy + d, d, "", xa
     return None, 0, ly, xa
 
 
-def diem_dung(san, c, nl, x, y, i0, now, cho=(), tra=None, s_cu=None, giu=None):
+def diem_dung(san, c, nl, x, y, i0, now, cho=(), tra=None, s_cu=None, giu=None, thu_bit=False):
     """ĐỨNG chờ ở ô i0 trên đường CỘT -> (x mục tiêu, phía s, "") | (None, 0, lý do). Thử cả dải lắc và quãng phanh trong dung_xa giây.
     Thứ tự chọn phía như lan_doc"""
     cx, cy = tam_px(i0); ex, ey = x - cx, y - cy; cot = i0 % COT; D = c["dx"]; tra = c["tra"] if tra is None else tra; ly = "cho_hep"; ung = []
@@ -310,6 +346,8 @@ def diem_dung(san, c, nl, x, y, i0, now, cho=(), tra=None, s_cu=None, giu=None):
         tren = c["dx_giu"][0] <= ex * s <= c["dx_giu"][1]
         tia, bac = _vet_lan(san, c, nl, x, y, v, giu, True, cx + s * D, cy + a - troi, cy + b + troi, tren, now, now + c["dung_xa"])
         if bac: ly = "hai_tia" if len({q % COT for q in tia}) > 1 else "lich_no"; continue
+        if thu_bit and tren and giu in (2, 3) and tia and truot_vao_tia(san, c, nl, x, y, v, giu, now) is not None:
+            ly = "lich_no"; continue
         ung.append((s != s_cu, any(q % COT == cot + s for q in tia), abs(ex - s * D), s))
     if not ung: return None, 0, ly
     s = min(ung)[3]; return cx + s * D, s, ""

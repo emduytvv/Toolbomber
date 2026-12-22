@@ -1218,6 +1218,113 @@ def kiem_diem_nua_o():
     di = n._huong_diem([(j, 0, 0) for j in (112, 127, 142, 143)], 97, 300, 260, n.san.v, 2)
     xem("luon bật: chỉ chờ đứng lệch, nhặt vẫn đi lệch trên đường tới chỗ rẽ",
         cho is not None and nhat is None and farm is None and di in (0, 1), cho, nhat, farm, di)
+
+    # Thử hướng trả về thật, kể cả khi lớp chọn làn trả None. Tách bom mới
+    # bịt bước tới khỏi vật cản xa ở ô 143 của ca dọc.
+    def bit_buoc(x, y, dich, giu, bom, tia, dt, tre, doi_toc=False, dai=False, du_phong=False):
+        n, _ = nao(ban(7, 6, [(6, 6, "x")]), lech=(x - 300, y - 260))
+        san = n.san; v = san.v
+        n.dang = ("cho", dich); n.cua.giu = giu
+        n.dt_mau = 0.036 if dai else dt
+        if doi_toc: n._toc_cu = (v, n.now - 0.010)
+        if du_phong: n.kh = {"tao": n.now, "o": 52, "tha": n.now + 0.25}
+        san.khoang[tia] = [(n.now - 0.01, n.now + 0.49)]
+        san.sach_tu[tia] = n.now + 0.49
+        d = san.tim2(x, y).duong(dich)
+        h = n._huong(d, 97, x, y, v, giu)
+        qua = len(d) > 1 or dich != 97
+        duyet = all(n.cua.duyet_di(x, y, g, san, qua)[0] for g in (giu, h))
+        a, b = di_dung.diem_truot(san, x, y, giu, v * dt, n.now)
+        san.bong.add(bom)
+        def troi(t):
+            return di_dung.diem_truot(san, a, b, giu, v * t, n.now + dt)
+        # Đổi từ nhịp trước: lúc bom hiện chỉ còn trôi p95 - dt.
+        p = troi(n.dnc["tre_p95"] - dt)
+        q = di_dung.diem_truot(san, *p, h, v * dt, n.now + n.dnc["tre_p95"])
+        return h, duyet, *(round(nua_o.chong(*z, [tia]), 2) for z in (troi(tre), p, q))
+    for toc, dai in ((False, False), (True, False), (False, True)):
+        r = bit_buoc(317, 260, 97, 3, 82, 98, 0.0125, 0.0285, toc, dai)
+        xem(f"chờ 97, bom bịt 82 sau 12,5 ms, tia 98: đổi trái sớm (đổi tốc={toc}, mẫu dài={dai})",
+            r[:3] == (1, True, 331.66) and max(r[3:]) < 316, r)
+    for dp in (False, True):
+        r = bit_buoc(311.5, 268, 100, 0, 98, 112, 0.00833, 0.025, du_phong=dp)
+        xem(f"97 → 100, bom bịt 98 sau 8,33 ms, tia 112: đổi lên sớm (dự phòng={dp})",
+            r[:3] == (3, True, 327.38) and max(r[3:]) < 316, r)
+
+    # Tách ca 18 cũ. Cùng hướng xuống và tia 98, chỉ còn bom mới ở 112,
+    # không có chặn xa và không có quãng dọc để lan_doc_diem bác thay.
+    r = bit_buoc(317, 254, 97, 2, 112, 98, 1 / 60, 0.0285)
+    xem("lắc xuống tại 97, chỉ bịt 112, không chặn 143: phanh trước khi trượt vào 98",
+        r[0] == 1 and r[1] and r[2] >= 316 and max(r[3:]) < 316, r)
+
+    # Đang ở mép trên của dải giữ. Khi tia còn xa phải phân biệt 8,8 và 9,1.
+    # Khi tia tới trong lúc phím còn trôi, ngay cả ở 8,8 cũng phải đổi lên.
+    n, _ = nao(ban(7, 6), lech=(14, 8.8))
+    n.dang = ("cho", 100); n.cua.giu = 0
+    def mep(dy, bat):
+        n.san.khoang[112] = [(n.now + bat, n.now + bat + 0.5)]
+        n.san.sach_tu[112] = n.now + bat + 0.5
+        return n._huong([(j, 0, 0) for j in (98, 99, 100)], 97, 314, 260 + dy, n.san.v, 0)
+    tren = mep(8.8, 1.5), mep(9.1, 1.5), mep(8.8, 0.020)
+    xem("mép trên dải 8,9 px: giữ 8,8, căn lại 9,1, phanh sớm khi tia 112 tới sau 20 ms", tren == (0, 3, 3), tren)
+
+    n, _ = nao(ban(7, 6))
+    n.dt_mau = 0.0125
+    def cho_lech(viec, dx, dy, giu):
+        n.dang = (viec, 97); n.cua.giu = giu
+        return n._huong([(97, n.now, n.now + 1)], 97, 300 + dx, 260 + dy, n.san.v, giu)
+    dung_lech = cho_lech("cho", 12, 0, 0), cho_lech("farm", 17, 0, 3)
+    xem("cắt phím căn phải khi không đủ biên, đổi sang farm ở +17 px vẫn đi về tâm", dung_lech == (1, 1), dung_lech)
+    xem("chờ lệch +17 px, đang lên gần ranh trên: đảo xuống trước quãng trôi", cho_lech("cho", 17, -10, 3) == 2)
+
+    # Một vòng có giờ hẹn. Tách mốc 0,4 s khỏi chốt đã ở ô nối.
+    n, _ = nao(ban(5, 2), lech=(17, 0))
+    s = n.san; t0 = n.now; hen = t0 + 0.401
+    n.kh = {"tao": t0, "o": 65, "tha": hen, "k": 0, "day": [65, 66]}
+    n.dang = ("noi", 65)
+    def vao_lan():
+        return n._huong_diem([(50, 0, 0), (65, 0, 0)], 35, 237, 100, s.v, 2)
+    mac_dinh = vao_lan()
+    n.dno["co_vong"] = True
+    con_401 = vao_lan()
+    n.kh["o"] = 35
+    tai_o = vao_lan()
+    n.kh["o"] = 65
+    n.now = s.now = n.cua.now = t0 + 0.002
+    con_399 = vao_lan()
+    x, y = 237, 100 + s.v * 0.002
+    # Trễ hai nhịp 12,5 ms. Duyệt đặt ở nhịp đầu tiên tới hẹn hoặc sau đó.
+    phim = [2, 2]; giu = 2; dat = None
+    for _ in range(42):
+        i = o_cua(x, y)
+        n.dt_mau = 0.0125; n.cua.giu = giu
+        n.ban.minh = n.ban.minh._replace(x=x, y=y, x2=x, y2=y)
+        h = n._huong(s.tim2(x, y).duong(65), i, x, y, s.v, giu)
+        if n.now >= hen and i == 65 and n.cua.duyet_dat(x, y, h, 5)[0]:
+            dat = n.now - hen
+            break
+        phim.append(h); giu = h
+        x, y = di_dung.diem_truot(s, x, y, phim.pop(0), s.v * n.dt_mau, n.now)
+        n.now = s.now = n.cua.now = n.now + n.dt_mau
+    moc = mac_dinh, con_401, tai_o, con_399
+    xem("35 → 65 lệch +17, mặc định tắt, bật thì phân biệt 401 / 399 ms và chính ô nối, trôi 25 ms vẫn kịp cửa đặt",
+        moc == (None, 2, None, None) and dat is not None and dat <= n.tsp["vong"]["tre_nhat"], moc, dat)
+
+    # Căn sang trái có thể không tốn thêm px cho cả đường, nhưng trễ ngay ô đầu.
+    n, _ = nao(ban(9, 9), lech=(6.26, -5.67), dno={"co_vong": True})
+    n.kh = {"tao": n.now, "o": 160, "tha": n.now + 1.413}
+    n.dang = ("cho", 171)
+    duong = [(j, n.now + 0.144 + k * 40 / n.san.v, n.now + 0.144 + k * 40 / n.san.v)
+             for k, j in enumerate((159, 158, 157, 156, 171))]
+    h = n._huong(duong, 144, 386.26, 374.33, n.san.v, 1)
+    xem("đang có vòng, rẽ xuống 159 ngay khi đủ lệch để kịp mốc 144 ms", h == 2, h)
+    n, _ = nao(ban(8, 12), lech=(6.05, -5.02), dno={"co_vong": True})
+    n.kh = {"tao": n.now, "o": 156, "tha": n.now + 1.609}
+    n.dang = ("mua", 170)
+    duong = [(j, n.now + 0.110 + k * 40 / n.san.v, n.now + 0.110 + k * 40 / n.san.v)
+             for k, j in enumerate((173, 172, 171, 170))]
+    h = n._huong(duong, 188, 346.05, 494.98, n.san.v, 1)
+    xem("188 → 173 rồi rẽ trái: đi lên ngay, căn qua tâm sẽ trễ bước đầu 110 ms", h == 3, h)
     return ok
 
 

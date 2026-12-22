@@ -1142,13 +1142,17 @@ class NaoPro(VongNoi, BoNao):
             z = self.diem_cho_tha(i0)
             if z: return toi_diem(v, self.ts, x, y, *z, giu)
         if self._tru_o and self.dang[1] in self._tru_o and duong[-1][0] == self.dang[1]: return self._huong_tru(i0, x, y, v, giu)      # đích là chỗ trú nửa ô (dno.tru)
+        h = None
         if self.dnc:
             h = self._huong_diem(duong, i0, x, y, v, giu) if self.dno else self._huong_nc(duong, i0, x, y, v, giu)
-            if h is not None: return h
         i, t, roi = duong[0]
-        if i != i0: return chon_huong(self.ts, v, x, y, i, giu)
-        if len(duong) == 1 or roi - t > 0.03: return huong_dung(self.ts, self.san, v, x, y, giu, self.da_bong)
-        return chon_huong(self.ts, v, x, y, duong[1][0], giu)
+        if h is None:
+            if i == i0 and (len(duong) == 1 or roi - t > 0.03):
+                h = huong_dung(self.ts, self.san, v, x, y, giu, self.da_bong)
+            else:
+                h = chon_huong(self.ts, v, x, y, i if i != i0 else duong[1][0], giu)
+        if not self.dno: return h
+        return self._diem_chot_huong(duong, i0, x, y, v, giu, h)
 
     def _giu_tam(self, x, y, v, i, giu): return di_dung.giu_tam(self.san, x, y, v, i, giu, self.da_bong)
 
@@ -1262,6 +1266,30 @@ class NaoPro(VongNoi, BoNao):
 
     # ---- ĐIỂM NỬA Ô (người dùng 22/12/2026 ~06:10: "đi nửa ô chỉ khác điểm đứng của ô thôi mà vẫn ở ô đó, vẫn move kiểu bình thường"; số + luật: duong_nc.DNO, lan_ngang_diem) ----
     dno = None
+    def _diem_chot_huong(self, duong, i0, x, y, v, giu, h):
+        """Kiểm cả hướng dự phòng. Cửa đi vẫn duyệt trên sân thật như cũ."""
+        if self.dang[0] in ("day", "khoan", "cham", "dinh", "ra_kip", "nhay", "nem", "da", None) or self.lech is not None:
+            return h
+        san, c, nl = self.san, self.dnc, self.cua.nl
+        def truot(huong):
+            doi = giu is not None and giu != huong
+            g = duong_nc.truot_vao_tia(san, c, nl, x, y, v, huong, self.now, doi=doi)
+            if g is None and doi:
+                a, b = di_dung.diem_truot(san, x, y, giu, v * c["tre_p95"], self.now)
+                g = duong_nc.truot_vao_tia(san, c, nl, a, b, v, huong, self.now, doi=True)
+            return g
+        g = truot(h)
+        if g is None: return h
+        qua = len(duong) > 1 or duong[0][0] != i0
+        # Về tâm ngược chiều trượt trước, lùi dọc theo làn nếu hướng ấy bị bác.
+        for ve in (di_dung.NGUOC[g], di_dung.NGUOC[h], g):
+            if truot(ve) is None and self.cua.duyet_di(x, y, ve, san, qua)[0]:
+                self.cua.tren_duong = False
+                self._dnc_ghi(None, False, i0, "lich_no")
+                self._dnc_dc = True
+                return ve
+        return h
+
     def _huong_diem(self, duong, i0, x, y, v, giu):
         """Thay _huong_nc khi bật nua_o.diem_nua_o. Đường theo ô, việc, đích, cửa: như cũ; chỉ đổi ĐIỂM NHẮM trong ô (trả None = trục đó về tâm như cũ, _huong0 đi tiếp cách cũ).
         Khác _huong_nc: (1) mọi việc đi bình thường, kể cả đi TỚI ô nối khi đang có vòng (dno.co_vong); (2) xét dno.nhin ô trước mặt, riêng cột bên có tia phải trống cả quãng;
@@ -1288,16 +1316,24 @@ class NaoPro(VongNoi, BoNao):
         if i == i0 and (len(duong) == 1 or roi - t > 0.03):                    # ---- đứng chờ: luon chỉ áp khi đi
             if not c["dung"] or viec not in dm["dung_viec"] or not sach: return self._dnc_ghi(None, False, i0, "")
             if chan_vao and not on_cot: return self._dnc_ghi(None, False, i0, chan_vao)
-            X, s, ly = duong_nc.diem_dung(san, c, nl, x, y, i0, now, cho, tra, tt[1] if tt and tt[0] == "cot" else None, giu)
+            X, s, ly = duong_nc.diem_dung(san, c, nl, x, y, i0, now, cho, tra, tt[1] if tt and tt[0] == "cot" else None, giu, thu_bit=True)
             if X is None: return self._dnc_ghi(None, False, i0, ly)
             tren = c["dx_giu"][0] <= ex * s <= c["dx_giu"][1]
             if chan_vao and not tren: return self._dnc_ghi(None, False, i0, chan_vao)
             k = self._dnc_can(X - x, X - px, tren, VEC[giu][0] if giu is not None else 0, c["dx_vao"])
+            # Nếu bấm tiếp tới mẫu sau, khi nhả vẫn còn trôi theo phím căn.
+            den_phanh = v * (self.dt_mau + c["tre_p95"])
+            if k and k * ex >= 0 and k * ex + den_phanh >= O_PX / 2:
+                self._dnc_ghi(None, False, i0, "sat_ranh")
+                self._dnc_dc = True
+                return 1 if ex > 0 else 0
             a, b = c["dung_y"]; e = py - cy
             if k: h = 0 if k > 0 else 1
             elif giu == 3: h = 2 if e < a else 3
             elif giu == 2: h = 3 if e > b else 2
             else: h = 3 if e > (a + b) / 2 else 2
+            if not k and abs(ey) + den_phanh >= O_PX / 2:
+                h = 2 if ey < 0 else 3
             if truot(h): return self._dnc_ghi(None, False, i0, "het_lan")
             cua.tren_duong = tren; self._dnc_ghi(("cot", s), tren, i0, ""); self._dnc_dc = bool(k)
             return h
@@ -1316,6 +1352,13 @@ class NaoPro(VongNoi, BoNao):
                     return ve
             return None
         if len(o_day) < 3: tra = c["tra"]                                    # quãng chỉ 1 ô: không đáng tốn thêm px
+        def tre_re(k, lech, can, doc, h):
+            # Khi đã có hẹn nối, đừng tiếp tục căn qua tâm nếu đến lúc rẽ.
+            # them_px có thể bằng 0 nhờ bù ở cuối quãng, nhưng ô đầu vẫn tới trễ.
+            if not self.kh or not k or k * lech >= 0: return False
+            toi = duong[0 if i != i0 else 1][1]
+            return (toi > now and abs(can) + abs(doc) > (toi - now) * v
+                    and chon_huong(self.ts, v, x, y, o[1], giu) == h)
         if truc:                                                             # ---- chạy DỌC: lệch ngang (đường cột)
             if any(k in self.do_can for k in o[1:]) or viec == "nhat" and dich in o: return self._dnc_ghi(None, False, i0, "lay_mon")      # lệch ngang 15-21 px mới 2 mẫu nhặt (SO_DO M): ô có món thì trục ngang về tâm
             hy = 2 if buoc > 0 else 3
@@ -1334,6 +1377,7 @@ class NaoPro(VongNoi, BoNao):
             if chan_vao and not tren: return self._dnc_ghi(None, False, i0, chan_vao)
             if giu is not None and VEC[giu][0] == s: X -= s * c["ra_bot"]
             k = self._dnc_can(X - x, X - px, tren, VEC[giu][0] if giu is not None else 0, c["dx_vao"], (giu is None or dm["luon"]) and tra > c["tra"] or abs(X - x) <= c["sua"])      # luon: được bấm căn giữa quãng
+            if tre_re(k, ex, X - x, tam_px(o[1])[1] - y, hy): return self._dnc_ghi(None, False, i0, "di_vong")
             if k is None: return self._dnc_ghi(None, False, i0, "dang_chay")
             h = hy if not k else 0 if k > 0 else 1
             if truot(h): return self._dnc_ghi(None, False, i0, "het_lan")
@@ -1348,6 +1392,7 @@ class NaoPro(VongNoi, BoNao):
         hx = 0 if buoc > 0 else 1
         tren = dm["dy_san_giu"][0] <= y - cy <= dm["dy_san_giu"][1] if xa else abs(y - Y) <= c["dy_giu"]
         k = self._dnc_can(Y - y, Y - py, tren, VEC[giu][1] if giu is not None else 0, c["dy_vao"], (giu is None or dm["luon"]) and tra > c["tra"] or abs(Y - y) <= c["sua"])
+        if tre_re(k, ey, Y - y, tam_px(o[1])[0] - x, hx): return self._dnc_ghi(None, False, i0, "di_vong")
         if k is None: return self._dnc_ghi(None, False, i0, "dang_chay")
         if k > 0 and abs(ex) > 4.0 and not duong_nc.mo(san, cho, i0 + COT + (1 if ex > 0 else -1)): k = 0
         h = hx if not k else 2 if k > 0 else 3
