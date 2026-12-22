@@ -230,6 +230,10 @@ DNO = {
     "tre_viec": ["mua", "noi"],       # (lượt 3) ca_duong, KHÔNG có vòng nối: chỉ các việc có hẹn giờ này mới chặn căn qua tâm làm trễ ô đầu (tre_re; có vòng: mọi việc như cũ).
                                       # Lượt 2 chặn mọi việc: phát lại lô 21 tụt nhịp muốn đi nửa ô 35-41 % -> 26-33 %. Cảnh 232433 giây 94,94 (hết đường) là việc múa: vẫn chặn
     # ---- VÒNG 2 (sau lô 22)
+    "quet_chung": True,               # SỬA SAU SOI 2 #1: quét phím cuối gần tia ở MỌI làn (NaoPro._diem_chot_huong + nhịp nhẹ); false = chỉ mot_cot / mot_hang như trước
+    "giu_diem_cuu": True,             # SỬA SAU SOI 2 #7: cứu nguy tới điểm rồi thì giữ, duyệt trôi trước khi đảo (NaoPro._giu_diem_cuu); đọc cả khi tắt diem_nua_o (nua_o.dno của thong_so_pro.json)
+    "re_lan": 2,                      # SỬA SAU SOI 2 #3 (vong_mem): số lần đổi trục tính thêm cho vào + ra làn khi ước giờ tới hộp bấm (mỗi lần 2 x tre_p95). Số ước, chưa đo
+    "toc_quet": 333.8,                # px/s (SỬA SAU SOI 2 #1): tốc cao nhất đo được ở tốc 10 (sân dùng 319,68); chỉ để quét phím cuối gần tia (quet_phim), không đổi tốc đi
     "tren_nhe": True,                 # nhịp NHẸ duyệt quả hoãn (hoan_nhip_sau) giữ cờ cua.tren_duong của nhịp hoãn (cùng ô): cửa đặt dùng thước bom_chac như nhịp đủ.
                                       # false = như cũ: trận thật (nhịp đủ > tran_dat 2,4 ms nên quả múa / farm gần như luôn qua nhịp nhẹ) không bao giờ bấm được trên đường cột
 }
@@ -394,23 +398,75 @@ def mot_lan(san, c, nl, mc, x, y, v, giu, doc, s, i0, dai, now, den, muc):
     return T
 
 
-def quet_phim(san, c, nl, mc, x, y, v, giu, h, now, nhip):
-    """ĐIỀU 3, SỬA SAU SOI 1 (#1 NẶNG, 22/12/2026): quét lại PHÍM CUỐI não sắp trả khi đang giữ đường kiểu một cột / một hàng (mot_cot, mot_hang),
-    sau phanh, sau mọi lần đổi hướng. Vết thân: phím cũ `giu` còn trôi v x tre_p95 nếu đổi phím, rồi phím h giữ tới hết nhịp (nhip = max(dt_mau, nhip_dai))
-    cộng quãng trôi khi nhả (v x tre_p95); có vật cản thì trượt như game (di_dung.diem_truot). Mọi tia trên các ô thân có thể chạm trong cửa sổ [now, hết vết]
-    (không bỏ tia cột / hàng khác). Ở từng mốc 1 px dọc vết, xê thêm mot_e px mọi phía: chồng < dt_dinh (316, KHÔNG hạ). -> (an toàn, px² lớn nhất).
-    Gốc: chờ ở ô 97 nhận dải lắc cũ (diem_dung), phanh cắt căn ngang rồi giữ XUỐNG thêm 25 ms + trôi 28,5 ms -> thân chồng 353 px² ở ô 112 có tia (soi1 #1)."""
-    di_dung, = nap_mon("di_dung")
-    troi = v * c["tre_p95"]; e1 = mc["mot_e"]
-    goc = [(x, y)]
-    if giu is not None and giu != h:
-        goc += [di_dung.diem_truot(san, x, y, giu, troi * k / 10.0, now) for k in range(1, 11)]
-    a, b = goc[-1]; L = v * nhip + troi; n = max(1, int(L) + 1)
-    vet = goc + [di_dung.diem_truot(san, a, b, h, L * k / n, now) for k in range(1, n + 1)]
-    xs = [p[0] for p in vet]; ys = [p[1] for p in vet]
-    tia = _tia(san, _o_quet(min(xs), max(xs), min(ys), max(ys), e1), now, now + c["tre_p95"] * 2 + nhip)
-    if not tia: return True, 0.0
-    lon = max(nua_o.chong(px + dx, py + dy, tia) for px, py in vet for dx in (-e1, 0.0, e1) for dy in (-e1, 0.0, e1))
+def _moc_nha(di, san, x, y, giu, troi, now):
+    """(lấy lại từ patch dở của Codex, 22/12) Các điểm NHẢ phím cũ dọc quãng trôi của nó (0 -> troi px, có trượt): hai đầu, mọi ranh ô, tâm ô, ngưỡng trượt
+    (hai phía mỗi mốc). Giữa hai mốc liền nhau, điểm cuối vết phím mới tuyến tính theo điểm nhả -> bao các mốc là bao cả họ vết."""
+    yield x, y
+    if giu is None or troi <= 0: return
+    a, b = di.diem_truot(san, x, y, giu, troi, now)
+    goc = (a, y) if giu < 2 else (x, b)
+    nguong = di.T["truot"]
+    for u, w in (goc, (a, b)):
+        if (x, y) == (u, w): continue
+        ngang = x != u
+        lo, hi = sorted((x, u) if ngang else (y, w))
+        lech = (-nguong["doc"], nguong["doc"]) if ngang else (-nguong["ngang_len"], nguong["ngang_xuong"])      # phím mới có thể bị chặn / đổi hướng trượt ngay ở ngưỡng
+        for i in range(int(lo // O_PX), int(hi // O_PX) + 1):
+            for e in (-O_PX / 2, 0, *lech):
+                m = (i + 0.5) * O_PX + e
+                for p in (m - 1e-7, m, m + 1e-7):
+                    if lo <= p <= hi: yield (p, y) if ngang else (x, p)
+        yield u, w
+        x, y = u, w
+
+
+def _doan_h(di, san, a, b, h, p0, p1, now):
+    """các điểm bao đoạn phím h đi từ p0 tới p1 px tính từ (a, b), có trượt (di_dung.diem_truot gãy khúc 1 lần ở chỗ hết đường thẳng)"""
+    if h is None: return [(a, b)]
+    i = o_cua(a, b); cx, cy = tam_px(i); dc, dr = VEC[h]; k = max(0.0, -((a - cx) * dc + (b - cy) * dr))
+    return [di.diem_truot(san, a, b, h, p, now) for p in {p0, p1} | ({k} if p0 < k < p1 else set())]
+
+
+def quet_phim(san, c, nl, mc, x, y, v, giu, h, now, nhip, tia=None):
+    """PHÍM CUỐI gần tia (SỬA SAU SOI 2 #1 NẶNG, 22/12/2026; trước: chỉ mot_cot / mot_hang, chỉ nối hướng mới từ CUỐI quãng trôi phím cũ).
+    Phím cũ `giu` (khác h) được nhả ở BẤT KỲ lúc nào 0 -> tre_p95 (trôi 0 -> v x tre_p95, có trượt), phím h ăn sau đó (chậm tối đa tre_p95), giữ tới hết nhịp
+    (nhip = max(dt_mau, nhip_dai) do nơi gọi) rồi trôi thêm tối đa tre_p95 khi nhả. Tốc lấy tốc cao nhất (mc.toc_quet 333,8 px/s, soi 2) cho quãng xa nhất,
+    tốc não cho quãng gần nhất. Cắt cửa sổ [now, now + nhip + trôi] theo giờ bắt đầu / tắt của từng đợt tia: mỗi khúc chỉ xét chỗ thân có thể ở TRONG khúc đó
+    (bao chữ nhật, xê thêm mot_e px mọi phía) với các tia có mặt trong khúc. Chồng lấy max ở các mốc đổi dốc (_moc): đúng max trên cả chữ nhật.
+    tia = [ô] cho sẵn (cứu nguy) thì coi như có mặt suốt cửa sổ. -> (an toàn: chồng < dt_dinh 316, KHÔNG hạ; px² lớn nhất)."""
+    tre = c["tre_p95"]; vh = max(v, mc.get("toc_quet", v)); vl = max(0.0, v)
+    nhip = max(nhip, c["nhip_dai"])
+    doi = giu is not None and giu != h
+    dt = nhip + tre * (2 if doi else 1)
+    e = mc["mot_e"]
+    if tia is None:
+        o = [q for q in _o_quet(x, x, y, y, vh * dt + e) if 0 <= q < N]
+        khuc = {}
+        for q in o:
+            for a, b in san.khoang[q]:
+                if b > now and a < now + dt: khuc.setdefault((max(a, now), min(b, now + dt)), []).append(q)
+        if not khuc: return True, 0.0
+        moc = sorted({now, now + dt} | {t for ab in khuc for t in ab})
+        doan = []
+        for t0, t1 in zip(moc, moc[1:]):
+            s = sorted({q for (a, b), qs in khuc.items() if a < t1 and b > t0 for q in qs})
+            if s: doan.append((t0 - now, t1 - now, s))
+    else:
+        if not tia: return True, 0.0
+        doan = [(0.0, dt, list(tia))]
+    di, = nap_mon("di_dung")
+    lon = 0.0
+    for t0, t1, s in doan:
+        g1 = vh * min(t1, tre) if doi else 0.0                              # phím cũ còn trôi tới đâu trong khúc này
+        p0 = vl * max(0.0, min(t0, nhip) - tre)                              # phím mới chắc đã đi ít nhất ngần này (ăn chậm tối đa tre_p95)
+        p1 = vh * min(t1, nhip + tre)                                        # và không quá ngần này (giữ hết nhịp + trôi khi nhả)
+        pts = [(x, y)] if p0 <= 0 or h is None else []                     # p0 > 0: phím mới chắc đã đi, bỏ chỗ xuất phát / quãng trôi phím cũ khỏi bao
+        for a, b in _moc_nha(di, san, x, y, giu if doi else None, g1, now):
+            pts += _doan_h(di, san, a, b, h, p0, p1, now) + ([(a, b)] if p0 <= 0 else [])
+        x0, x1 = min(z[0] for z in pts), max(z[0] for z in pts); y0, y1 = min(z[1] for z in pts), max(z[1] for z in pts)
+        xs = _moc(x0 - e, x1 + e, (-16, 16), 0)
+        ys = _moc(y0 - e, y1 + e, (4, 19), 0)
+        lon = max(lon, max(nua_o.chong(a, b, s) for a in xs for b in ys))
     return lon < nl["dt_dinh"], lon
 
 
