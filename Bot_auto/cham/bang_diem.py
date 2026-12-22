@@ -567,8 +567,9 @@ def kich(r):
         k = u["mon"]
         u.update(kich=e["gio"], o=e["o"], trung=[])
         uv = []
+        han = 3.0 if k == "remote" else .9      # 22/12 (soi lô 20 #8): kíp bấm lại nổ sau lần kích đầu tới ~1 s (013149 #87: 998 ms); chỉ nhận đúng ID kíp của mình trong cụm lệnh nên nới cửa không ghép nhầm
         for a in san.tam:
-            if not -.03 <= a["t"] - e["t"] <= .9:
+            if not -.03 <= a["t"] - e["t"] <= han:
                 continue
             if k == "pin":
                 ok = a["o"] == e["o"] and a["kieu"]
