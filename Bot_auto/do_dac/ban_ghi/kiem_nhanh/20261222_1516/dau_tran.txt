@@ -1,0 +1,2 @@
+060434 từ giây 0.6, không trễ [bản đang sửa]: dính 0 [], hết đường 0 [], quả 39 (farm 39, múa 0, nối theo vòng 0, đòn lẻ 0), nhịp não coi là dữ liệu cũ 0.0 %, NỐI / ĐÒN lúc dữ liệu cũ hoặc trễ >= 0,2 s: 0 [], sự kiện pro_mang 0, bóng hiện trễ 0, bật vị trí 0
+MA 0 GIAY 160
