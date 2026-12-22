@@ -156,6 +156,10 @@ ngoặc), chỉ giữ TƯ DUY + LUẬT GAME, bỏ phần riêng của bot nhìn 
 - Quỷ đỏ (PC): bước vào bóng có thể đá bóng đi: não phải biết (49).
 
 ## 8. Vật phẩm chủ động
+- **ĐINH NẰM SÀN (người dùng 22/12/2026 ~15:20, trả lời sau lô 23, nguyên văn):**
+  - "chắc là máy thả đinh, tôi không rõ vì không ở nhà, nhưng sao lại coi là nguy hiểm kỳ vậy, nổ mới coi là nguy hiểm chứ" → Đinh nằm sàn KHÔNG phải vùng nguy; chỉ khi có bom đặt lên (sắp nổ) mới nguy như bom thường. Bỏ thước `dinh_ke` coi trước hàng + cột (agent đo: tia đi qua không làm Đinh nổ, chỉ bom đặt lên mới nổ).
+  - "phải tìm cách fix chứ sao lại hụt để sót đinh" → không được để sót Đinh: sửa Đinh lướt cho chắc sau khi đã bấm Đinh (đổi hướng, chọn lối ra trước khi bấm); dọn Đinh sót chỉ là phương án phụ.
+  - "mình dùng rada là full trận được rồi mà" → có Radar cả trận: tầm bom máy lấy theo sức thật (Radar), không mặc định 14 khi "không chắc".
 - **Sân test né: KHÔNG khiên tay** (người dùng 18/12/2026); khiên tự động / pet / Kim cứu vẫn tính là 1 lần dính dame.
 - **LUÔN NHỚ MÌNH CÓ PET THỦY LONG, phải biết TẬN DỤNG** (người dùng 19/12/2026; [PETS.md](../PETS.md)): bị nhốt thì pet cứu 60 % mỗi lần, tối
   đa 2 lần / trận; cứu xong 60 % bật Superman (đo: 12 s, chỉ số 9 / 8 / 10). Áp cho CẢ 2 NÃO:
