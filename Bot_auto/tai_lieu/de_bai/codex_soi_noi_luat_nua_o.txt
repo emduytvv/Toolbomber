@@ -1,0 +1,21 @@
+Bạn là PHIÊN CODEX SOI não HLM36. Việc: soi gói "NỚI LUẬT ĐI NỬA Ô" TRƯỚC khi đánh lô 22. CHỈ ĐỌC. ~20 phút. Viết tiếng Việt có dấu, câu ngắn. Đường dẫn tính từ ~/BomberTool/Bot_auto.
+ĐỌC TRƯỚC: CHOT.md mục 4 (khối "NỚI LUẬT NỬA Ô sau lô 21", "Bàn tiếp về luật 2 px", điều 3 đã sửa: một cột có tia vẫn được đi dọc trên đường); tai_lieu/de_bai/agent_noi_luat_nua_o.md (cả các mục bổ sung cuối); tai_lieu/ban_giao/buoc2_noi_luat_nua_o_ban_giao.md (lượt 1, 2, 3); báo cáo soi trước của bạn tai_lieu/phan_tich/20261222_diem_nua_o_soi4.md.
+PHẠM VI: `git diff 69a8198 b54e207 -- nao_pro/nao_pro.py nao_pro/duong_nc.py nao_pro/thong_so_pro.json nao_pro/kiem_pro.py`. Commit giữa hai mốc ngoài nao_pro: ghi chú / bản ghi, bỏ qua.
+CẤU HÌNH LÔ 22: như thong_so_pro.json ở b54e207 (diem_nua_o, luon, tru, ca_duong, vong_mem, mot_cot bật; co_vong theo file).
+Claude chính đã quyết (không báo lại trừ khi có số mới): giữ cửa nao/duong.py (ngưỡng 266) và dùng lệch 19,5 px khi một cột có tia; giữ noi_du 0,1 s chờ lô 22 đo; cảnh 060749 g62 phim_tre 1 dính 65,921 nhận là ca biết trước (bom máy 131 sức 0, bàn cảnh coi 8, não ước 2; bản 69a8198 cũng dính hạt khác).
+CÂU HỎI (mỗi câu có số thật + file:dòng)
+1. Còn ca nào đi nửa ô có thể dính / hết đường mới không: ca_duong (vào làn tại chỗ rẽ, bảng px cả đường), vong_mem, mot_cot (đi dọc trên đường khi một cột có tia, nhích ra 19,5 px, mot_e 1 px nới biên thước), tre_re chỉ việc có hẹn giờ? Tắt cả ba công tắc có còn y hệt 69a8198 không?
+2. mot_e 1 px: có đẩy thân vượt 316 px² khi tính trôi phím / phanh / đổi tốc không? Số thật.
+3. Nối bom: vong_mem + ca_duong có làm trễ giờ tới ô nối / ô thả (noi_giua ~130–170 lần / trận trên phát lại) hay làm hỏng thả lệch / kích Bóng điều khiển không?
+4. 12 ca bàn tay cũ đã đổi kỳ vọng (bảng trong bàn giao lượt 2) + 3 ca chạy tất định + ca kip_lech "cách cũ": có ca nào bị nới mà che lỗi an toàn không? Ca mới nào không chứng minh gì?
+LUẬT SOI
+- Đề bài / thiết kế im lặng KHÔNG có nghĩa là được phép: chỗ không nói thì xét theo điều người chơi pro kỳ vọng. Xếp mức nặng theo tác động trong trận.
+- Mỗi phát hiện đánh số, ghi: file:dòng | mức NẶNG / VỪA / GỢI Ý | lý do + số thật | cách sửa đề xuất. KHÔNG tự sửa. Không có lỗi mới thì nói đã soi những gì.
+- Trước KẾT LUẬN, mục "GẠT RA NGOÀI": mọi thứ không soi / không kiểm được, mỗi thứ một dòng kèm lý do.
+LUẬT AN TOÀN
+- CHỈ ĐỌC code và bản ghi. Không sửa file nào ngoài báo cáo. Không commit git. Không sửa / xoá bản ghi trong do_dac/ban_ghi (git theo dõi).
+- KHÔNG chạy gì đụng game, không gửi phím / chuột, không mở socket /tmp/sacnuoc_*, không chạy danh_lo.py / phong_lo.py / truoc_tran.py / vong_pro.py --choi.
+- Lệnh nặng qua do_dac/nang.sh, MỖI LỆNH CHẠY XONG LÀ THOÁT. Bộ lọc phòng giả chạy song song ~8 phút đầu: đừng chạy bàn tay lúc máy bận.
+- Script tạm ở thư mục con mới dưới /private/tmp, chạy python -I. PY = ~/SacNuocAutoClick/.venv/bin/python.
+BÁO CÁO: tai_lieu/phan_tich/20261222_noi_luat_nua_o_soi1.md (tối đa ~40 dòng). VIẾT FILE SỚM rồi bổ sung.
+Cuối: GẠT RA NGOÀI, rồi KẾT LUẬN: (A) được đánh lô 22 / (B) phải sửa thêm TRƯỚC khi đánh (liệt kê theo mức nặng) / (C) lùi. Dòng cuối cùng: <!-- DU -->
