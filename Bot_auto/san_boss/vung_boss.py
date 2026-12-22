@@ -45,8 +45,8 @@ def _json(g, b, sau):
 
 
 def doc_phong(g):
-    """phòng đang ở (0x7bca58) -> {"room": {...}, "players": [...]} hoặc None"""
-    try: p = doc_json(g, g.goc + 0x7bca58)
+    """phòng đang ở (0x7bca60) -> {"room": {...}, "players": [...]} hoặc None"""
+    try: p = doc_json(g, g.goc + 0x7bca60)
     except (struct.error, TypeError, UnicodeDecodeError): return None
     r = (p or {}).get("room"); n = (p or {}).get("players")            # đọc trúng lúc game đang thay gói phòng -> thiếu khoá: bỏ
     du = isinstance(r, dict) and all(isinstance(r.get(k), str) for k in ("code", "mode", "state")) and isinstance(n, list) and all(isinstance(x, dict) and isinstance(x.get("name"), str) and "ready" in x and "team" in x and "cid" in x for x in n)

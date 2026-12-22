@@ -57,7 +57,7 @@ class NguonSan(NguonMauBoss):
         def doc():
             s = truoc()
             if s is None: return None
-            b = g.doc.doc_nhieu([(g.doc.goc + HOP, 4), (g.doc.goc + 0x7bca58, 16)]); s["hop"] = struct.unpack("<i", b[0])[0]
+            b = g.doc.doc_nhieu([(g.doc.goc + HOP, 4), (g.doc.goc + 0x7bca60, 16)]); s["hop"] = struct.unpack("<i", b[0])[0]
             if s["man"] != 4 or s["xong"]: self.goi_cu = None
             elif self.goi_cu is None or s["goi"] != self.goi_cu[0]:
                 if self.goi_cu and s["t"] - self.goi_cu[1] > 0.25: self.ho.append((round(s["gio"], 1), round(s["t"] - self.goi_cu[1], 2)))
