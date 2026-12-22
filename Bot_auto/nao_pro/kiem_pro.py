@@ -1170,6 +1170,87 @@ def kiem_diem_nua_o():
     return ok
 
 
+def kiem_tru_nua_o():
+    """CHỖ TRÚ NỬA Ô, vòng sửa 22/12 theo soi 20261222_diem_nua_o_soi1.md #9, #10 (não: NaoPro._tim_tru / _them_tru / _chon_tru / _huong_tru). Phép kiểm tự viết, CHƯA THẨM ĐỊNH.
+    Trận dựng: bàn trống, lịch tia BƠM thẳng vào sân chính mỗi nhịp (giờ đúng, không biên), _dat tắt; thân đi theo phím não trả với TRỄ PHÍM tre (mặc định 28,5 ms = dnc.tre_p95: phím mới ăn sau ngần ấy,
+    trong lúc đó thân đi theo phím cũ), tốc 10 thật (333,8 px/s), nhịp 8,3 ms; DÍNH = luật game: tổng chồng >= 316 px² trên các ô đang có tia.
+    Mỗi ca (a)-(e) SAI trên bản trước vòng sửa (HEAD b868251 bật tru), ĐẠT trên bản này."""
+    import contextlib, io
+    from unittest.mock import patch
+    from duong import tam_px, MAI
+    import nua_o
+    ok = True; im = lambda: contextlib.redirect_stdout(io.StringIO()); ô = lambda c, r: r * COT + c
+    def xem(ten, dung, *ct): nonlocal ok; ok &= bool(dung); print("ĐẠT " if dung else "SAI ", "chỗ trú nửa ô ·", ten, *(() if dung else ct))
+    def ban(mx, my): H = [["."] * COT for _ in range(13)]; H[my][mx] = "M"; return ["".join(r) for r in H]
+    import nao_pro, vong_noi
+    from types import SimpleNamespace
+    dong_ho = SimpleNamespace(perf_counter=lambda: 100.0)                     # đồng hồ máy cố định (như kiem_v3): ngân sách giờ của não không cắt theo tải máy -> kết quả lặp lại được
+    def tao(tru, mx=5, my=6, lech=(0, 0), lich=None, may=((14, 12),)):
+        tsp = doc_tsp(); tsp["nua_o"].setdefault("dno", {})["tru"] = tru
+        with im(), patch(__name__ + ".doc_tsp", lambda: tsp), patch.object(nao_pro, "time", dong_ho), patch.object(vong_noi, "time", dong_ho):
+            n, ban_, tam, q, s, sk = ban_tay(ban(mx, my), suc=8, so_bong=0, toc=10, may=list(may), lech=lech, xem=False)      # không còn bom trong tay: việc chỉ là NÉ
+        sk.clear(); t0 = n.now
+        if lich is not None:                                                  # {ô: [(a, b)]} giây tương đối so với t0: bơm vào sân CHÍNH mỗi nhịp (sân dựng khác thì không)
+            goc_moi = n.cua.moi_nhip
+            def moi(b, t, now):
+                san = goc_moi(b, t, now)
+                for i, ks in lich.items():
+                    kk = [[t0 + a, t0 + c] for a, c in ks if t0 + c > now]; san.khoang[i] = kk; san.sach_tu[i] = kk[-1][1] if kk else -MAI
+                return san
+            n.cua.moi_nhip = moi
+            with im(), patch.object(nao_pro, "time", dong_ho), patch.object(vong_noi, "time", dong_ho): q, s = buoc(n, ban_, tam, s, 0.0001, None)
+        return n, ban_, tam, s, sk, t0
+    def buoc(n, ban_, tam, s, dt, giu, xy=None):
+        t = s["t"] + dt; ng = [dict(z) for z in s["nguoi"]]; minh = {} if xy is None else {"x": xy[0], "y": xy[1], "x2": xy[0], "y2": xy[1]}; ng[0].update(minh); s = {**s, "t": t, "gio": s["gio"] + dt, "nguoi": ng}; cu = ban_.mau
+        m = cu._replace(t=t, gio=s["gio"], nguoi=tuple(z._replace(**{k: v for k, v in minh.items() if k in z._fields}) if z.minh else z for z in cu.nguoi))
+        sks = ban_.cap_nhat(m); tam.cap_nhat(ban_, sks); return n.quyet(ban_, tam, s, sks, giu), s
+    def chay(n, ban_, tam, s, t0, lich, giay, giu=None, tre=0.0285, dt=0.0083):
+        """-> vết [(t tương đối, ô, lệch x, lệch y, hướng não, việc, đích, px² chồng tia lúc đó)]"""
+        x, y = n.ban.minh.x, n.ban.minh.y; v = 333.8; dang = giu; cho = []; vet = []; h = giu
+        with patch.object(NaoPro, "_dat", lambda self, *a: (0, False, "dung")), im(), patch.object(nao_pro, "time", dong_ho), patch.object(vong_noi, "time", dong_ho):
+            while s["t"] - t0 < giay:
+                if dang is not None:
+                    nx, ny = x + VEC[dang][0] * v * dt, y + VEC[dang][1] * v * dt
+                    if 16 <= nx <= COT * 40 - 16 and 0 <= ny <= 13 * 40 - 20: x, y = nx, ny
+                q, s = buoc(n, ban_, tam, s, dt, h, (x, y)); t = s["t"] - t0
+                if q.huong != h: cho.append((s["t"] + tre, q.huong)); h = q.huong
+                while cho and cho[0][0] <= s["t"] + 1e-9: dang = cho.pop(0)[1]
+                song = [i for i, ks in lich.items() if any(a <= t <= c for a, c in ks)]; i0 = o_cua(x, y); cx, cy = tam_px(i0)
+                vet.append((round(t, 3), i0, round(x - cx, 1), round(y - cy, 1), q.huong, q.viec, q.dich, round(nua_o.chong(x, y, song), 1)))
+        return vet
+    i = ô(5, 6); d = ô(5, 7); HANG6 = {ô(c, 6): [(0.25, 0.95)] for c in range(1, 10)}
+    # (a) tia NGANG hàng 6 tới sau 0,25 s, cháy 0,7 s; ô dưới (5,7) sạch; thân giữa (5,6)
+    n, b, tam, s, sk, t0 = tao(True, lich=HANG6); vet = chay(n, b, tam, s, t0, HANG6, 1.1)
+    tru = [z for k, z in sk if k == "pro_tru"]; trong = [z for z in vet if 0.25 <= z[0] <= 0.95]
+    xau = max(z[7] for z in vet); h6 = [z for z in trong if z[1] // COT == 6]
+    xem("(a) tia ngang hàng mình, ô dưới sạch: chọn chỗ trú ô (5,6) lệch xuống 12 px, không dính (chồng < 316 mọi nhịp); lúc tia cháy, còn ở hàng 6 thì chỉ ở (5,6) và lệch xuống >= 10 px",
+        tru and tru[0]["o"] == i and xau < 316 and all(z[1] == i and z[3] >= 10 for z in h6), len(tru), round(xau, 1), [z for z in vet if z[7] >= 316][:3], [z for z in h6 if z[1] != i or z[3] < 10][:3])
+    # (b) như (a) + ô CHÉO dưới-trái (4,7) cũng có tia cùng lúc: vùng đứng (trôi + sai số) chạm nó -> không trú ở (5,6)
+    L = {**HANG6, ô(4, 7): [(0.25, 0.95)]}; n, b, tam, s, sk, t0 = tao(True, lich=L); m = n.ban.minh; kq = n.san.tim2(m.x, m.y)
+    xem("(b) hàng dưới cũng sắp có tia (ô chéo (4,7)): không có chỗ trú ở (5,6)", kq.khoa_sach.get(i) != i * 16 + 15 and i not in n._tru_o, kq.khoa_sach.get(i))
+    # (c) thân ĐANG ở lệch xuống 12 px, tia hàng 6 đang cháy, phím đang giữ LÊN: còn trôi lên ~9 px -> chồng 448 px² -> không coi là chỗ trú
+    L = {ô(c, 6): [(-0.05, 0.65)] for c in range(1, 10)}; n, b, tam, s, sk, t0 = tao(True, lech=(0, 12), lich=L); m = n.ban.minh
+    n.cua.giu = 3; k3 = n.san.tim2(m.x, m.y).khoa_sach.get(i); tim = getattr(n, "_tim_tru", None); k2 = tim and [r["o"] for r in tim(n.san, m.x, m.y, n.now, 2)]
+    xem("(c) đứng ở lệch xuống 12 px giữa lúc tia hàng mình cháy: đang giữ LÊN (trôi vào tia) thì không chọn chỗ trú; đang giữ XUỐNG thì (5,6) vẫn là chỗ trú hợp lệ", k3 != i * 16 + 15 and k2 and i in k2, k3, k2)
+    # (d) cửa thả không đổi: bom (8,6) còn ~0,4 s, thả ở (5,6) sẽ nổ lây cùng lúc; duyet_dat / duyet_don với tru bật phải y hệt tắt
+    def cua(tru):
+        tsp = doc_tsp(); tsp["nua_o"].setdefault("dno", {})["tru"] = tru
+        with im(), patch(__name__ + ".doc_tsp", lambda: tsp):
+            n, *_ = ban_tay(ban(5, 6), bong=[(8, 6, 2.6, 4)], suc=8, so_bong=9, toc=10, may=[(14, 12)], xem=False)
+        m = n.ban.minh; a = n.cua.duyet_dat(m.x, m.y, None, 2); c = n.cua.duyet_don(m.x, m.y, None, 2)
+        return a[:2], (c[0], c[1], round(c[2], 4)), [k for k in n.cua._san(*n.cua._lich([(i, n.now, 8)])).tim2(m.x, m.y).khoa_sach.values() if k % 16 == 15]
+    c1, c0 = cua(True), cua(False)
+    xem("(d) có quả nối định thả ở ô đang đứng (bom (8,6) còn ~0,4 s): tru bật không đổi duyet_dat / duyet_don (dư) so với tắt, sân thử thả không có nút trú", c1 == c0 and not c1[2], c1, c0)
+    # (e) thân đã ở điểm trú (lệch xuống 12 px, đang giữ XUỐNG), tia hàng 6 ĐANG cháy (tới 0,65 s): mọi nhịp thân còn ở (5,6) đều giữ đích chỗ trú (không đổi qua lại, không lắc lên vào tia), không dính
+    L = {ô(c, 6): [(-0.05, 0.65)] for c in range(1, 10)}; n, b, tam, s, sk, t0 = tao(True, lech=(0, 12), lich=L); vet = chay(n, b, tam, s, t0, L, 0.8, giu=2)
+    o_i = [z for z in vet if z[1] == i]; xau = max(z[7] for z in vet)
+    xem("(e) đứng ở điểm trú lúc tia hàng mình đang cháy: mọi nhịp thân còn ở (5,6) đích là chỗ trú (5,6), không dính", o_i and all(z[5] == "cho" and z[6] == i for z in o_i) and xau < 316,
+        round(xau, 1), [(z[0], z[3], z[4], z[5], z[6], z[7]) for z in vet[:14]])
+    # tắt: y hệt (không đổi lớp sân, không bọc cửa)
+    n, *_ = tao(False); xem("tắt (dno.tru = false): sân chính lớp như cũ, cửa duyet_di / moi_nhip không bị bọc", "Tru" not in type(n.san).__name__ and "duyet_di" not in vars(n.cua) and "moi_nhip" not in vars(n.cua), type(n.san).__name__)
+    return ok
+
+
 def nua_o_dinh(n, x, y):
     """thước nua_o: đứng yên ở (x, y) có dính với MỌI đợt tia sẽ tới trong 1 s trên các ô thân chạm không (dùng cho kiem_duong_nc)"""
     import nua_o
@@ -2131,6 +2212,7 @@ if __name__ == "__main__":
         ok &= kiem_chen()
         ok &= kiem_duong_nc()
         ok &= kiem_diem_nua_o()
+        ok &= kiem_tru_nua_o()
         ok &= kiem_kip()
         ok &= kiem_kich_ra_bom()
         ok &= kiem_o_cu()
