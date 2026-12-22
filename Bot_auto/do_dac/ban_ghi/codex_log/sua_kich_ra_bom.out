@@ -1,0 +1,17 @@
+Đã sửa xong phát hiện 1. **Ca 013149 không còn bấm Space gây tự chặn lối.**
+
+- Đọc 76/78 bản ghi. Có 10/237 lần kích sinh bom thường.
+- Cửa mới kiểm cả hai khả năng trước khi kích. Khi bom thường hiện, não nhận ngay vào lịch và xét lại đường.
+- Sự kiện `pro_kich_ra_bom` nhận đúng 10/10 ca, không ghi nhầm 227 ca còn lại.
+- Giữ nguyên mốc 120 ms. Chưa đủ bằng chứng để thêm thời gian chờ.
+
+| Tự kiểm | Kết quả |
+|---|---|
+| Bàn tay | 216 đạt, 0 sai |
+| Ba ca mới | 0/3 → 3/3 |
+| Phát lại 013149 | Không văng |
+| p99 | 6,23 → 5,84 ms |
+
+[Báo cáo đầy đủ](Bot_auto/tai_lieu/phan_tich/20261222_kich_ra_bom_sua1.md).
+
+Không đổi thông số. Không chạy game, bộ lọc chung hoặc commit git.

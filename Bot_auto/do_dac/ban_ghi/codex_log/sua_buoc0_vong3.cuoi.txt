@@ -1,0 +1,19 @@
+**Đã sửa xong cả 3 mục.** Giữ `mon.du_nem = 0,0`.
+
+- **P0:** Trễ 160 ms không còn Space hay `pro_vong_tha`. Trễ 500 ms ghi đúng nhịp ở cả hai mức ngân sách.
+- **Phi tiêu:** Kiểm lại đường thoát sau mỗi lần đổi đích. Hết đường thì cứu nguy. Tỷ lệ duyệt giữ nguyên 17/26.
+- **Nhớ khoá:** Giữ đủ 15/15 vòng gốc 124. Gốc 164 chỉ huỷ một lần. Cả 8 ca vòng 2 vẫn đạt.
+
+| Phép kiểm | Kết quả |
+|---|---:|
+| Bàn tay lần 1 | 91/91 |
+| Bàn tay lần 2 | 91/91 |
+| Bàn tay lần 3 | 91/91 |
+| Phát lại | 6/6, không văng |
+| p99 toàn bộ 84.525 nhịp | 6,875 → 6,858 ms |
+
+**Còn lo:** Hai mẫu 56,913 vẫn được duyệt với dư 15,66 và 22,71 ms. Khi giả lập rẽ muộn thêm 16,6 ms, cả hai bị bác. Riêng 400 nhịp cuối trận 161135 có p99 tăng 21%, nhưng p99 toàn trận giảm.
+
+[Báo cáo đầy đủ](tai_lieu/phan_tich/20261221_buoc0_vong3_sua.md) đã ghi số liệu, lệnh kiểm và dòng cuối `<!-- DU -->`.
+
+Không chạy game, không sửa hạ tầng, không commit.

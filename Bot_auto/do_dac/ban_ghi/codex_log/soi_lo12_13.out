@@ -1,0 +1,10 @@
+**Kết luận B — Giữ 4759c22 nhưng tạm tắt `mon.kip_lech`.**
+
+- Dựng lại được lỗi cửa kích lệch. Máy thả bom có thể khiến mình chồng tia đủ 480 px².
+- Nhốt giảm 21%, hạ máy đầu muộn 52 giây. Chưa đủ bằng chứng quy nguyên nhân cho gói C.
+- Thả lệch đạt 5/5 đúng ô, nổ cùng gốc. Trung vị 232 ms, so với 333 ms của quả thường cùng loại.
+- Phát hiện hai lần phím thực hụt ngưỡng 120 ms và 50 ms.
+
+Cần thêm hai lô đảo thứ tự sau khi sửa. Tôi chưa thay đổi code hay công tắc.
+
+[Báo cáo đầy đủ — 42 dòng](Bot_auto/tai_lieu/phan_tich/20261221_pro_lo12_13.md)

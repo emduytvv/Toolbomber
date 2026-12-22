@@ -1,0 +1,140 @@
+[ WARN:0@0.014] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.014] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.026] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.026] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.026] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.027] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+15:35:33 ô mật khẩu: mực trước 0.077 sau 0.306 (cần tăng >= 0.04)
+15:35:35 ô nhập mật khẩu: điểm tối trước 0 sau 44 (cần tăng >= 36)
+15:35:36 đã tạo phòng Đấu trường CÓ KHOÁ (bộ nhớ: locked = true)
+15:35:56 phòng đo: 4 máy cuc_kho
+15:35:56 PHÒNG CỦA LÔ: phòng R1079 khoá, mình + 4 máy, Cực khó, Thuyền Chiến 15
+15:35:56 xác minh trước trận: phòng R1079 khoá, mình + 4 máy, Cực khó, Thuyền Chiến 15
+15:35:56 trận: bản code bee6fff4, bản ghi 20261220_153556_pro.jsonl.gz
+15:35:57 vào trận, bản ghi 20261220_153556_pro.jsonl.gz; ô đồ 1-8 ['spring', 'tshield', 'shield', 'glue', 'remote', 'pin', 'dart', 'ginseng'], Radar 6, Kính 1
+15:38:56 hết trận giờ 176.3: dính 0, nuốt phím 0, 13339 nhịp, mẫu→phím p50 4.1 p99 9.4 lớn nhất 27 ms, tính p50 3.9 ms
+15:39:05 về phòng: True
+15:39:05 Khiên tự động mất 0 (= dính thật), bị nhốt 0
+15:39:05 MẠNG (cham/sach_mang.py): SẠCH: trễ p50 / p95 39 / 44 ms, lệch p95 30 px, im gói lâu nhất 0.10 s, máy chủ sửa vị trí 0 lần, đứt mẫu > 60 ms 0 lần (lâu nhất 0 ms)
+15:39:06 ĐÃ VỀ SẢNH (bộ nhớ: sảnh, không hộp thoại)
+
+=== 20261220_153556_pro.jsonl.gz · 176.3 s · hết: xong
+  MÌNH dính 0: []
+  Khiên tự động bị trừ lúc giây: []
+  QUẢ NỐI THEO VÒNG: 23, phủ máy ở ô sạch 23 (100 %), p = 0: 0; giữ Keo: tự giẫm 0 lần
+  ĐINH: đặt 3, có bom nổ 3, XỊT 0; bỏ đòn: []
+  MÁY dính (khiên + nhốt) theo nguồn {'minh': 12, 'chung': 1, 'moi': 1, 'may': 8, 'khong_ro': 4}; trong đó nhốt {'minh': 8, 'chung': 0, 'moi': 1, 'may': 7, 'khong_ro': 4}; từng máy {'Zom Kang': 5, 'Go Ril': 4, 'Kong Kong': 9, 'Ghost': 8}
+  máy chết [(37.3, 'Zom Kang'), (38.6, 'Go Ril'), (140.0, 'Ghost'), (176.3, 'Kong Kong')]; bóng mình 149; báo trước các lần dính có phần mình [0.29, 0.33, 0.36, 0.36, 0.36, 0.38, 0.39, 0.39, 0.41, 0.41, 0.41, 2.97, 2.97, 2.98]
+  ĐÒN: kiểu | ra | nổ | trúng máy nhắm | trúng máy bất kỳ | báo trước dự tính → thật (trung vị) | dư của mình (nhỏ nhất)
+    farm       |  38 |  38 |   0 |   2 | 2.98 → 2.94 | 0.0
+    mua        |  83 |  82 |   0 |   8 | 2.97 → 2.97 | 0.0
+    noi_1      |   1 |   1 |   0 |   0 | 0.67 → 0.69 | 0.414
+    noi_nhieu  |   1 |   1 |   0 |   0 | 0.45 → 0.47 | 0.19
+    vong1      |   1 |   1 |   0 |   1 | 0.33 → 0.38 | 0.069
+    vong2      |  22 |  21 |   0 |  12 | 0.4 → 0.37 | 0.044
+  múa cách máy <= 4 ô sau pha farm: 39/83; đòn từ chỗ đứng sẵn 18/25; khiên máy mất do mình 5, theo máy (có phần mình?) {('Ghost', True): 3, ('Kong Kong', False): 1, ('Kong Kong', True): 2}
+  MÓN dinh: 3 đòn, trúng 3 (khiên 2, nhốt 6) [(23.82, 2.34, 1.28, 1, 0.07, [('Zom Kang', 'nhot'), ('Go Ril', 'nhot'), ('Kong Kong', 'nhot')]), (34.36, 2.8, 1.82, 2, 0.09, [('Ghost', 'nhot'), ('Ghost', 'khien'), ('Zom Kang', 'nhot'), ('Go Ril', 'nhot')]), (54.69, 0.0, 1.08, 1, 0.09, [('Kong Kong', 'khien')])]
+  MÓN kip: 3 đòn, trúng 0 (khiên 0, nhốt 0) [(26.3, 0.68, 0.81, 2, 0.2, []), (42.08, 0.0, 0.63, 2, 0.18, []), (117.57, 0.8, 0.83, 3, 0.12, [])]
+  MÓN nem: 2 đòn, trúng 1 (khiên 0, nhốt 1) [(108.17, 0.72, 0.3, 1, 0.22, []), (138.82, 0.65, 0.58, 1, 0.2, [('Ghost', 'nhot')])]
+  bấm món {'ginseng': 1, 'drill': 3, 'radar': 7, 'tshield': 1, 'pin': 3, 'remote': 3, 'shield': 2, 'dart': 2, 'glue': 3}; theo kế hoạch nối 23/25
+  chạm: nhắm 7, chết 4
+  mình cách mép vùng nổ lúc đòn nổ (px, 24 đòn): [9, 9, 10, 10, 11, 11, 17, 17, 17, 17, 18, 18, 19, 20, 20, 20, 20, 20, 20, 20, 32, 32, 32, 32]
+  [  0.6] pro_khoan {'o': [7, 0], 'sau': 0.37, 'gio': 0.65}
+  [  1.2] pro_khoan_hut {'o': [7, 2]}
+  [ 18.0] pro_rut_chac {'gio': 18.05, 'tu': 49, 'toi': 4, 'bo': ['nhat', 62], 'cu': [49, 48, 47, 62], 'huy': 'p9685667', 'goc': 45, 'may': ['p9685667', 'p9686286']}
+  [ 18.6] pro_luot_mo {'o': 48, 'h': 1, 'gio': 18.56, 'p': 0.8, 'toc': 192, 'lech': [0.0, 16.6]}
+  [ 18.6] pro_luot_xong {'kq': 'xit:roi_o', 'vi': '', 'gio': 18.58, 'khien': False, 'px': [0.0, 21.4], 'sau_no': None}
+  [ 19.0] pro_bong_tre {'id': 48, 'o': 62, 'tre': 0.153, 'gio': 19.03}
+  [ 26.2] pro_kip_bam {'o': 160, 'p': 0.29, 'v': 0.8, 'cum': 1, 'ra': 0.27}
+  [ 26.3] pro_kip_hien {'tre': 0.107}
+  [ 26.5] pro_kip_xong {'co_hien': True, 'sau_kich': 0.207, 'tong': 0.313}
+  [ 30.7] pro_luot_khong {'vi': 'khong_co_loi', 'o': 18, 'gio': 30.67, 'p': 1.98}
+  [ 32.0] pro_luot_mo {'o': 17, 'h': 0, 'gio': 32.02, 'p': 1.47, 'toc': 288, 'lech': [0.0, -1.7]}
+  [ 32.5] pro_luot_xong {'kq': 'xit:nhip_tho', 'vi': '', 'gio': 32.47, 'khien': False, 'px': [0.0, 15.4], 'sau_no': None}
+  [ 33.1] pro_luot_mo {'o': 35, 'h': 0, 'gio': 33.08, 'p': 1.53, 'toc': 288, 'lech': [10.6, -2.4]}
+  [ 33.1] pro_luot_xong {'kq': 'xit:roi_o', 'vi': '', 'gio': 33.11, 'khien': False, 'px': [20.5, -2.4], 'sau_no': None}
+  [ 33.6] pro_rut_chac {'gio': 33.62, 'tu': 52, 'toi': 51, 'bo': ['nhat', 112], 'cu': [51, 50, 65, 80, 95, 110], 'huy': None, 'goc': None, 'may': ['p9686286']}
+  [ 33.8] pro_luot_khong {'vi': 'duong_ra', 'o': 51, 'gio': 33.75, 'p': 2.21}
+  [ 34.2] pro_luot_khong {'vi': 'khong_co_loi', 'o': 66, 'gio': 34.16, 'p': 1.81}
+  [ 34.5] pro_cham {'ai': 'Ghost', 'chet': False, 'nhot_s': 0.01, 'dau_px': 77, 'gan_px': [37, 40], 'luc': 0.0, 'nham': True, 'da_cuu': 1, 'da_khien': 1}
+  [ 37.1] pro_khien_lao {'ai': 'Zom Kang', 'can': 0.53, 'cho': 3.34, 'gio': 37.12}
+  [ 37.3] pro_cham {'ai': 'Zom Kang', 'chet': True, 'nhot_s': 2.7, 'dau_px': 230, 'gan_px': [34, 5], 'luc': 2.66, 'nham': True, 'da_cuu': 3, 'da_khien': 0}
+  [ 38.6] pro_cham {'ai': 'Go Ril', 'chet': True, 'nhot_s': 3.92, 'dau_px': 268, 'gan_px': [11, 8], 'luc': 3.91, 'nham': True, 'da_cuu': 3, 'da_khien': 0}
+  [ 40.0] pro_rut_chac {'gio': 40.03, 'tu': 74, 'toi': 87, 'bo': ['nhat', 192], 'cu': [73, 88, 87, 102, 117, 132], 'huy': None, 'goc': None, 'may': ['p9686074']}
+  [ 40.6] pro_rut_chac {'gio': 40.59, 'tu': 119, 'toi': 102, 'bo': ['nhat', 192], 'cu': [134, 133, 132, 147, 162, 177], 'huy': None, 'goc': None, 'may': ['p9686074']}
+  [ 40.7] pro_rut_chac {'gio': 40.74, 'tu': 119, 'toi': 102, 'bo': ['cho', 132], 'cu': [134, 133, 132], 'huy': 'p9686074', 'goc': 118, 'may': ['p9686074']}
+  [ 41.0] pro_rut_chac {'gio': 40.96, 'tu': 119, 'toi': 102, 'bo': ['noi', 133], 'cu': [134, 133], 'huy': 'p9686074', 'goc': 118, 'may': ['p9686074']}
+  [ 41.7] pro_kip_bam {'o': 149, 'p': 0.54, 'v': 0.82, 'cum': 1, 'ra': 0.37}
+  [ 41.7] pro_kip_hien {'tre': 0.051}
+  [ 42.2] pro_kip_xong {'co_hien': True, 'sau_kich': 0.182, 'tong': 0.582}
+  [ 49.8] pro_luot_mo {'o': 79, 'h': 0, 'gio': 49.84, 'p': 1.57, 'toc': 320, 'lech': [-3.6, -9.4]}
+  [ 49.9] pro_luot_xong {'kq': 'xit:nhip_tho', 'vi': '', 'gio': 49.94, 'khien': False, 'px': [-3.6, 13.3], 'sau_no': None}
+  [ 54.4] pro_luot_mo {'o': 41, 'h': 0, 'gio': 54.38, 'p': 1.51, 'toc': 320, 'lech': [-3.5, 4.2]}
+  [ 54.8] pro_luot_xong {'kq': 'an', 'vi': '', 'gio': 54.83, 'khien': False, 'px': [35.6, 37.4], 'sau_no': 0.044}
+  [ 66.4] pro_rut_chac {'gio': 66.44, 'tu': 168, 'toi': 183, 'bo': ['cho', 156], 'cu': [153, 154, 155, 156], 'huy': None, 'goc': None, 'may': ['p9686074', 'p9686286']}
+  [ 67.9] pro_rut_chac {'gio': 67.89, 'tu': 145, 'toi': 179, 'bo': ['cho', 179], 'cu': [160, 161, 162, 163, 164, 179], 'huy': None, 'goc': None, 'may': ['p9686074']}
+  [ 87.9] pro_rut_chac {'gio': 87.94, 'tu': 145, 'toi': 129, 'bo': ['mua', 159], 'cu': [144, 159], 'huy': None, 'goc': None, 'may': ['p9686286']}
+  [ 88.0] pro_rut_chac {'gio': 87.98, 'tu': 145, 'toi': 129, 'bo': ['mua', 159], 'cu': [144, 159], 'huy': 're:p9686286', 'goc': 116, 'may': ['p9686286']}
+  [ 92.3] pro_rut_chac {'gio': 92.32, 'tu': 160, 'toi': 147, 'bo': ['cho', 169], 'cu': [159, 158, 157, 156, 155, 154], 'huy': None, 'goc': None, 'may': ['p9686286']}
+  [ 94.0] pro_rut_chac {'gio': 94.01, 'tu': 157, 'toi': 127, 'bo': ['cho', 169], 'cu': [156, 155, 154, 169], 'huy': None, 'goc': 161, 'may': ['p9686286']}
+  [108.4] pro_nem_no {'sau': 0.223, 'd': 3, 'som': 2.75}
+  [108.5] pro_bay {'mon': 'glue', 'o': 148, 'gio': 108.53}
+  [108.6] pro_bay_len {'mon': 'glue', 'o': 148, 'sau': 0.09}
+  [110.7] pro_rut_chac {'gio': 110.67, 'tu': 157, 'toi': 184, 'bo': ['cho', 186], 'cu': [172, 171, 186], 'huy': None, 'goc': None, 'may': ['p9686286']}
+  [112.2] pro_rut_chac {'gio': 112.22, 'tu': 38, 'toi': 52, 'bo': ['cho', 25], 'cu': [23, 24, 25], 'huy': None, 'goc': 39, 'may': ['p9686074']}
+  [112.3] pro_rut_chac {'gio': 112.32, 'tu': 38, 'toi': 52, 'bo': ['noi', 24], 'cu': [23, 24], 'huy': 'p9686074', 'goc': 39, 'may': ['p9686074']}
+  [115.8] pro_bay {'mon': 'glue', 'o': 138, 'gio': 115.86}
+  [115.9] pro_bay_len {'mon': 'glue', 'o': 138, 'sau': 0.07}
+  [117.5] pro_kip_bam {'o': 50, 'p': 0.32, 'v': 1.03, 'cum': 2, 'ra': 0.24}
+  [117.5] pro_kip_hien {'tre': 0.086}
+  [117.7] pro_kip_xong {'co_hien': True, 'sau_kich': 0.128, 'tong': 0.242}
+  [125.2] pro_rut_chac {'gio': 125.17, 'tu': 99, 'toi': 112, 'bo': ['mua', 148], 'cu': [114, 115, 116, 117, 118, 133], 'huy': None, 'goc': None, 'may': ['p9686074']}
+  [127.9] pro_rut_chac {'gio': 127.88, 'tu': 137, 'toi': 106, 'bo': ['mua', 171], 'cu': [152, 153, 154, 155, 156, 171], 'huy': None, 'goc': 123, 'may': ['p9686286']}
+  [129.3] pro_rut_chac {'gio': 129.28, 'tu': 182, 'toi': 180, 'bo': ['mua', 141], 'cu': [167, 152, 153, 138, 139, 140], 'huy': None, 'goc': None, 'may': ['p9686286']}
+  [131.1] pro_rut_chac {'gio': 131.06, 'tu': 140, 'toi': 124, 'bo': ['mua', 127], 'cu': [125, 126, 127], 'huy': 're:p9686286', 'goc': 171, 'may': ['p9686286']}
+  [132.5] pro_rut_chac {'gio': 132.55, 'tu': 111, 'toi': 110, 'bo': ['noi', 143], 'cu': [112, 113, 128, 143], 'huy': 're:p9686286', 'goc': 158, 'may': ['p9686286']}
+  [137.7] pro_cham {'ai': 'Ghost', 'chet': False, 'nhot_s': 0.57, 'dau_px': 247, 'gan_px': [129, 127], 'luc': 0.48, 'nham': True, 'da_cuu': 4, 'da_khien': 3}
+  [139.0] pro_nem_no {'sau': 0.203, 'd': 3, 'som': 2.76}
+  [140.0] pro_cham {'ai': 'Ghost', 'chet': True, 'nhot_s': 1.01, 'dau_px': 162, 'gan_px': [13, 12], 'luc': 1.0, 'nham': True, 'da_cuu': 4, 'da_khien': 3}
+  [153.4] pro_bay {'mon': 'glue', 'o': 191, 'gio': 153.39}
+  [153.5] pro_bay_len {'mon': 'glue', 'o': 191, 'sau': 0.08}
+  [155.0] pro_rut_chac {'gio': 154.99, 'tu': 147, 'toi': 162, 'bo': ['noi', 149], 'cu': [148, 149], 'huy': 're:p9686074', 'goc': 144, 'may': ['p9686074']}
+  [156.6] pro_rut_chac {'gio': 156.6, 'tu': 161, 'toi': 145, 'bo': ['mua', 147], 'cu': [162, 147], 'huy': 'p9686074', 'goc': 176, 'may': ['p9686074']}
+  [157.2] pro_rut_chac {'gio': 157.19, 'tu': 161, 'toi': 117, 'bo': ['mua', 145], 'cu': [146, 145], 'huy': None, 'goc': None, 'may': ['p9686074']}
+  [157.3] pro_rut_chac {'gio': 157.31, 'tu': 146, 'toi': 132, 'bo': ['noi', 160], 'cu': [147, 146, 145, 160], 'huy': 'p9686074', 'goc': 163, 'may': ['p9686074']}
+  [161.0] pro_cham {'ai': 'Kong Kong', 'chet': False, 'nhot_s': 0.55, 'dau_px': 284, 'gan_px': [134, 130], 'luc': 0.17, 'nham': True, 'da_cuu': 4, 'da_khien': 2}
+  [173.5] pro_rut_chac {'gio': 173.48, 'tu': 110, 'toi': 111, 'bo': ['mua', 94], 'cu': [95, 80, 79, 94], 'huy': None, 'goc': None, 'may': ['p9686074']}
+  [174.1] pro_rut_chac {'gio': 174.14, 'tu': 95, 'toi': 94, 'bo': ['noi', 80], 'cu': [80], 'huy': None, 'goc': 65, 'may': ['p9686074']}
+  [176.3] pro_cham {'ai': 'Kong Kong', 'chet': True, 'nhot_s': 1.05, 'dau_px': 288, 'gan_px': [16, 16], 'luc': 1.0, 'nham': True, 'da_cuu': 4, 'da_khien': 3}
+
+GỘP: máy (không khiên / bất tử) đứng trong vùng nổ lúc quả nối hiện ra -> có dính không
+    báo trước    0–0.25 s: máy đứng trong vùng lúc quả hiện    3, dính   1 | riêng bóng mình   1, dính   0
+    báo trước 0.25–0.5  s: máy đứng trong vùng lúc quả hiện   23, dính   8 | riêng bóng mình  21, dính   8
+    báo trước  0.5–0.8  s: máy đứng trong vùng lúc quả hiện    4, dính   0 | riêng bóng mình   3, dính   0
+    báo trước  0.8–1.2  s: máy đứng trong vùng lúc quả hiện    1, dính   0 | riêng bóng mình   0, dính   0
+    báo trước  2.0–2.8  s: máy đứng trong vùng lúc quả hiện    4, dính   0 | riêng bóng mình   4, dính   0
+    báo trước  2.8–9    s: máy đứng trong vùng lúc quả hiện  141, dính   7 | riêng bóng mình  31, dính   1
+
+=== 20261220_153556_pro.jsonl.gz: DÍNH (2 lần)
+  DÍNH 23.7 s khien_tu_dong ở (5, 5) lệch (-10, 0) | tia None bóng None | khong_ro_nguon | còn đường lần cuối trước 0.0 s: nhat [(6, 5), (7, 5), (8, 5), (9, 5)]
+  DÍNH 34.2 s khien_tu_dong ở (6, 4) lệch (1, 0) | tia None bóng None | khong_ro_nguon | còn đường lần cuối trước 0.0 s: farm [(6, 5), (5, 5), (4, 5), (4, 6), (4, 7)]
+  song_s: 179.3
+  ket_thuc: du_tran
+  mat_mau_s: 0.0
+  bong_dat: 75
+  bong_moi_phut: 25.1
+  thung_minh_pha: 36
+  thung_ca_tran: 138
+  dung_mot_cho_lau_nhat: {'giay': 0.4, 'toi_giay': 1.8, 'o': (8, 2)}
+  giay_bo_co_hoi_dat: 0.6
+  phan_tram_dung: 3.6
+  so_o_da_qua: 179
+  phan_tram_quanh_quan_5x5: 21.8
+  mon_nhat: {'Ultra': 4, 'Kim': 1, 'Bóng': 7, 'Nước': 4, 'Giày': 5}
+  mon_gan_bo: 1
+  phan_tram_khong_phim_huong: 1.0
+  nhip_het_duong: 210
+  nhip_thu_bien: 17
+  ap_luc: {'ca_tran': {'giay': 176, 'pt_may_trong_4_o': 45, 'pt_co_bong_may_phu_minh_hoac_ke': 80, 'so_bong_may_phu': 179}, 'con_thung': {'giay': 37, 'pt_may_trong_4_o': 36, 'pt_co_bong_may_phu_minh_hoac_ke': 80, 'so_bong_may_phu': 40}, 'het_thung': {'giay': 139, 'pt_may_trong_4_o': 48, 'pt_co_bong_may_phu_minh_hoac_ke': 80, 'so_bong_may_phu': 139}, 'bong_may_ca_tran': 212, 'thung_con_cuoi_tran': 0}
+  lan_trong_vung_sap_no: 227
+  du_nho_nhat_moi_lan_s: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]

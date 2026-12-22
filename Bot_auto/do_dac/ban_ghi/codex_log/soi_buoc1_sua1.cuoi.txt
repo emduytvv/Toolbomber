@@ -1,0 +1,9 @@
+**Kết luận: ĐẠT CÓ ĐIỀU KIỆN.** Dùng để ghi nhận và phân tích. Chưa dùng để quyết định đánh.
+
+- **Cờ hết Kim:** Không thấy báo sớm trước lần tự thoát nào trong 18 trận. Tuy nhiên, còn 18 lần thoát có dấu đồng đội cứu và lỗi pet mất ID có thể làm cờ bật sai.
+- **Phần ghi thêm:** Khi tắt, không phát sinh lượt đọc bộ nhớ game. Khi bật, socket đồng bộ có thể chặn luồng đọc. Nên giữ tắt đến khi sửa.
+- **Số tụt:** Có cả trường hợp thận trọng hợp lý và hồi quy thực sự. Đã xác định 8 lượt phân loại bị hồi quy.
+
+[Báo cáo đầy đủ, 59 dòng]( /Users/mai.ngx/BomberTool/Bot_auto/tai_lieu/phan_tich/20261220_buoc1_soi2.md)
+
+Đã kiểm theo commit `fbbc6f8`. Chỉ ghi file báo cáo, không sửa code hay chạy game.

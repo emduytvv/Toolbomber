@@ -1,0 +1,28 @@
+**Đã sửa xong cả 5 nhóm việc trong phạm vi cho phép.**
+
+- P0 · Siết cổng trước khi bấm, bỏ tự đăng nhập, chỉ dọn đúng phòng và bảng của lô.
+- P0 · Truyền mã 7 từ con lên cha, canh nhường quyền, chờ luồng V và xử lý con treo.
+- P0 · Khôi phục các chốt dừng lô.
+- P1 · Sửa bảng điểm, công thức dính, hình học tia và chấm gộp có điều kiện.
+- P1 · Lưu cờ bỏ kiểm máy, mã kết thúc thật và ghim hạ tầng chuẩn.
+
+**Kết quả kiểm thử**
+
+| Bộ thử | Kết quả |
+|---|---:|
+| `nao_pro/kiem_ha_tang.py` | 39/39 ĐẠT |
+| `cham/kiem_bang_diem.py` | 140/140 ĐẠT |
+| `nao_pro/kiem_xac_minh_map.py` | 2/2 ĐẠT |
+
+**Chấm lại lô 8 và 9**
+
+- Lô 8, bản mới, trận 161802. Đinh có ích tăng 4/9 → 5/9. Bóng điều khiển tăng 3/9 → 4/9.
+- Lô 9 không đổi món nào.
+- Gộp 12 trận sạch. Nhốt/phút cũ → mới là 2,39 → 2,04. Dính 2 → 0.
+- **CHƯA KẾT LUẬN GIỮ/BỎ.** Hai JSON cũ thiếu mã kết thúc và cờ bỏ kiểm máy.
+
+Đường chạy giả của cả hai lô đều đi hết sáu trận. Chưa kiểm chứng trên game thật. Các chốt mới có thể dừng sớm khi ảnh chưa ổn định hoặc thiếu thông tin chủ phòng. Điểm Bóng điều khiển tăng thêm vẫn là kết quả suy từ thời gian và hình học tia.
+
+Không sửa tệp cấm. Không commit. Không tạo `.bak`.
+
+[Báo cáo đầy đủ vòng 3](tai_lieu/phan_tich/20261220_sua_ha_tang_3.md) · 54 dòng, đã có dấu `<!-- DU -->`.

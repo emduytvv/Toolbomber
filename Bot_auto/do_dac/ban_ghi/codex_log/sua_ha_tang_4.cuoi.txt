@@ -1,0 +1,24 @@
+**Hạ tầng vòng 4 đã sửa đủ 7/7 mục.**
+
+- Chặn VỀ khi bảng bản đồ còn mở. Không bấm lặp.
+- Phòng có nguy cơ mở không khoá báo mã riêng **11**.
+- Sửa nhận sai chủ, kiểm đủ người trước F5 và Space.
+- Chặn cây bộ nhớ lặp, giới hạn thời gian đọc.
+- Bản ghi mất đoạn bị loại. Không mở trận kế.
+- Ngắt bảng V có cảnh báo trong log và kết quả trận.
+- Thiếu dấu chỉ được đối chiếu. Không tự GIỮ/BỎ.
+
+**Kết quả kiểm thử**
+
+| Bộ thử | Kết quả |
+|---|---:|
+| `nao_pro/kiem_ha_tang.py` | 63/63 ĐẠT |
+| `cham/kiem_bang_diem.py` | 147/147 ĐẠT |
+
+Lịch giả R344 và R156 đều đi hết sáu lượt. Chốt Space cho qua đủ 1.799 lần trong bản ghi cũ. Cả 12 trận vẫn sạch mạng.
+
+Chưa thử trên game thật. Chưa xác định mã hộp bản đồ thực tế. Kiểm ảnh và giới hạn đọc mới có thể ảnh hưởng thời gian dọn.
+
+Không sửa tệp cấm. Không commit. Không tạo `.bak`.
+
+[Báo cáo vòng 4](tai_lieu/phan_tich/20261221_sua_ha_tang_4.md) · 34 dòng, đã có dấu `<!-- DU -->`.

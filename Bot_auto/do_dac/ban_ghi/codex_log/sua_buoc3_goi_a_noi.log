@@ -1,0 +1,1608 @@
+OpenAI Codex v0.177.4
+--------
+workdir: /Users/mai.ngx/BomberTool
+model: gpt-6.3-astra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a294ae-6598-7ce2-822b-4b264f3eb3d2
+--------
+user
+LÀM NỐT (phiên Codex SỬA não HLM36): lần trước bạn hết lượt lúc đang tự kiểm bản sửa bước 3 gói A (đề bài tai_lieu/de_bai/codex_sua_buoc3_goi_a.txt, báo cáo tai_lieu/phan_tich/20261221_buoc3_goi_a_sua1.md). Code 7 việc đã nằm trong cây làm việc (chưa commit). ~10 phút. Đường dẫn tính từ ~/BomberTool/Bot_auto.
+
+Người điều phối đã chạy bộ lọc `cham/kiem_nhanh.sh` trên cây làm việc (do_dac/ban_ghi/kiem_nhanh_1448.log): diễn tập 40/40 dính 0, hết đường 0, văng 0; bàn cảnh 187/187 dính 0, hết đường 0; NHƯNG bàn tay 142 ĐẠT, 1 SAI:
+  ca CŨ `ghi_lai` trong nao_pro/kiem_pro.py (quanh 1019–1025, tên "trúng: 3 nhịp xét liên tiếp cùng đòn ... cú đã bấm thì sau lúc nổ ghi pro_mon_kq kết quả thật từng địch").
+  Nửa đầu (gộp một dòng pro_xet_mon) vẫn đúng. Nửa sau: ca gọi `_kq_mo("dinh", ...)` rồi cho máy bị nhốt mà mẫu KHÔNG có tia thật; bản sửa ra `no: False`, `kq: {may0: "dang_nhot"}`, `trung: 0` (ca chờ "nhot", trung 1).
+
+VIỆC
+1. Xác định rõ rồi xử lý ca này:
+   a. Nếu ca cũ sai với luật nhãn mới (không có tia thật thì không được nhận): được phép SỬA ĐÚNG ca `ghi_lai` này cho mẫu có tia thật ở tâm Đinh và thân máy chồng ≥ 316 px², giữ nguyên ý kiểm
+      ("cú đã bấm thì sau lúc nổ ghi pro_mon_kq kết quả thật từng địch": kq nhot, trung 1). Không sửa ca cũ nào khác.
+   b. Nếu là code sai thì sửa code (mon_danh.py). Xét riêng hai điểm: (i) máy bị nhốt SAU lúc bấm nhưng không thấy nổ mà ra "dang_nhot" (nghĩa cũ của dang_nhot là nhốt SẴN từ trước cú bấm): nhãn nào đúng ý, có làm lẫn
+      "nhốt sẵn" với "bị nguồn khác nhốt trước khi đòn nổ" không; nếu lẫn thì tách (thêm nhãn / khoá), giữ tương thích khoá cũ; (ii) Đinh không có ID: nếu mẫu không thấy tia ở tâm thì `no` False.
+      Trên 18 cú Đinh thật của 6 trận mới lô 15 + 16 (phát lại nhãn mới): bao nhiêu cú `no` True? Có cú nào Đinh nổ thật mà nhãn mới báo `no` False (mẫu thưa / tia hiện trễ)? Có thì sửa cách bắt nổ.
+2. Chạy lại `do_dac/nang.sh PY nao_pro/kiem_pro.py --ban-tay`: phải ĐẠT HẾT (143 ca hoặc hơn). Ghi số vào mục a của báo cáo.
+3. Việc d còn dở: `nao_pro/vong_pro.py --xem` 2 trận lô 16 bản mới (134115, 135408) không văng; p99 thời gian tính 0abbb53 → bản sửa. Ghi số.
+4. Bổ sung báo cáo tai_lieu/phan_tich/20261221_buoc3_goi_a_sua1.md (mục a, d + việc 1 ở trên: ca cũ sai hay code sai, đã sửa gì). Giữ dòng cuối <!-- DU -->.
+
+LUẬT như đề bài trước: chỉ sửa nao_pro/tinh_trung.py, nao_pro/mon_danh.py, nao_pro/kiem_pro.py (thêm ca + ĐÚNG ca `ghi_lai` nói trên), khối `trung` của nao_pro/thong_so_pro.json. Không commit git. Không đụng game.
+Lệnh nặng qua do_dac/nang.sh, mỗi lệnh chạy xong là THOÁT (không giữ phiên python tương tác trong nang.sh). PY = ~/SacNuocAutoClick/.venv/bin/python. Sửa bằng apply_patch. Đừng in nguyên văn log.
+Nếu bạn đổi code trong mon_danh.py / tinh_trung.py ở lần này: ghi rõ ở đầu báo cáo "CÓ ĐỔI CODE LẦN NỐI" để người điều phối chạy lại bộ lọc; chỉ sửa ca kiểm thì ghi "CHỈ ĐỔI CA KIỂM".
+
+warning: clamping SessionEnd hook timeout to 3s in /Users/mai.ngx/.codex/plugins/cache/openai-codex/codex/1.0.6/hooks/hooks.json
+codex
+Mình sẽ kiểm tra lại `ghi_lai`, tách trường hợp nhốt sẵn khỏi nhốt sau bấm, rồi chạy bàn tay và đo p99 trên hai trận.
+exec
+/bin/zsh -lc "cd Bot_auto && date; git diff --stat 0abbb53 -- nao_pro; cat tai_lieu/phan_tich/20261221_buoc3_goi_a_sua1.md; sed -n '174,188p;233,266p' nao_pro/mon_danh.py; sed -n '917,935p;1020,1026p;1071,1089p' nao_pro/kiem_pro.py; ls /private/tmp/hlm3a.U6lyy9gA | head" in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+Mon Dec 21 14:56:51 +07 2026
+ Bot_auto/nao_pro/kiem_pro.py   |  91 +++++++++++++++++++++++
+ Bot_auto/nao_pro/mon_danh.py   | 163 +++++++++++++++++++++++++++++++++++------
+ Bot_auto/nao_pro/tinh_trung.py |  73 ++++++++++++++----
+ 3 files changed, 289 insertions(+), 38 deletions(-)
+# Bước 3 gói A sau lô 15 và 16
+
+Nền 0abbb53. Giữ chi_ghi = ["remote"].
+1. `TinhTrung._du, _cham, tinh` cộng diện tích thân trên các ô cùng có tia. Xét giờ lan, tia đang cháy và tia quả khác.
+2. `_nhanh` chia lại theo tổng còn lại. Cách này giữ tỉ lệ các hướng đã chọn.
+3. `MonDanh._kq_mo, _tia_song, _tia_don, _kq_nhip` theo ID và tâm mới (Đinh không cần ID), hướng tia và tâm nổ lây. Chỉ nhận chuyển cờ khi x2,y2 chồng đủ 316 px². Ghi `nguon, trong_vung, cung_mau`. Khiên có trước nổ là gap_khien.
+4. `canh_luot, _dinh, _bam` ghi `pro_dinh_dat` với P ngay lúc đặt ở cả hai lối. Giữ nguyên quyết định.
+5. `_ghi_xet, _xa_xet` thêm ly_do_cao, tong_cao, luc_dinh. Giữ lý do cuối và P lúc bấm.
+6. `_cho_kich_p` tính quãng ra mép tia theo px thân, tính cả khiên, chờ ít nhất 120 ms rồi cộng kích muộn 190 ms. Chỉ dùng cho P đặt. Giữ _ra và cửa kích.
+7. Không nâng tieu_muon. Vượt mốc ở 2/3/4/5/6/7/8 ô lần lượt 0/6, 1/25, 0/18, 0/9, 0/4, 0/2, 0/1. Ba ô có 0/21 mẫu + 1/4 mới = 4%.
+
+ĐK đặt → nổ trên 17 cú, trung vị dự báo 660 → 394 ms, thật 368. Sai số tuyệt đối trung bình 277 → 35 ms. Dự trễ 17 → 13. Riêng 132426 giây 14,93 dự 720 → 360, thật 327 ms.
+Trong 117 ĐK bộ mẫu ghép được 115 mốc đặt. Dự 620 → 358 ms, thật 344. Sai số tuyệt đối trung bình 250 → 72 ms. Dự trễ 112 → 85.
+135408 giây 12,41 bảng điểm đúng. Tâm 106 kéo 91 và 31. Máy bị nhốt ngoài cụm, sau nổ 139 ms, gần bom máy 19. Bảng điểm còn ghép bào sớm 350 ms, giao điều phối xử lý.
+
+## b. Brier càng thấp càng tốt. Mỗi ô ghi phép cũ / 0abbb53 / sửa
+|Tập|Chung khi bấm|Đinh|Phi tiêu|ĐK kích|ĐK đặt riêng|
+|---|---|---|---|---|---|
+|Mẫu 277/289 có nhãn|0,226/0,170/0,164|0,092/0,077/0,078|0,240/0,213/0,209|0,351/0,240/0,225|0,296/0,334/0,259|
+|Kiểm lô 5–11, 194|0,208/0,177/0,167|0,099/0,081/0,082|0,239/0,183/0,175|0,294/0,264/0,240|0,313/0,387/0,285|
+|Bảng điểm lô 15–16, 40|0,234/0,274/0,280|0,177/0,244/0,252|0,176/0,142/0,156|0,312/0,356/0,358|0,182/0,392/0,077|
+|Cùng 40, nhãn sửa|0,277/0,296/0,304|0,177/0,244/0,252|0,284/0,453/0,476|0,367/0,280/0,282|0,497/0,305/0,507|
+|Cả 42, nhãn sửa|0,287/0,303/0,310|0,213/0,266/0,273|0,284/0,453/0,476|0,367/0,280/0,282|0,497/0,305/0,507|
+P sửa hơn phép cũ cả ba món trên mẫu và tập kiểm. ĐK đặt có 108 và 76 nhãn. Trên 40 theo bảng điểm chỉ tiêu và ĐK đặt hơn. Đổi nhãn thì chỉ ĐK kích hơn ở cả 40 và 42.
+Ghép đủ 289. Giữ nhãn bộ mẫu. Sáu trận khớp P ghi ở cả 42 lần bấm và 17 lần đặt ĐK. Cắt p cũ ở 1. Nhãn sửa nhận 12/18 Đinh, 3/7 tiêu, 4/17 ĐK.
+Chỉ tính khi tia đã hiện. Nếu đổi cờ cùng mẫu nổ và đủ diện tích thì nhận, ghi cung_mau vì không biết thứ tự trong mẫu. 132426 giây 14,93 gặp khiên có trước.
+
+## Kiểm ngoại tuyến từ Bot_auto
+Đặt `PY=~/SacNuocAutoClick/.venv/bin/python`, `D=/private/tmp/hlm3a.U6lyy9gA`. Mọi lệnh dưới chạy qua `do_dac/nang.sh "$PY"`.
+a. `nao_pro/kiem_pro.py --ban-tay` đang kiểm lại. Ca 414 px² đã hết báo ngoài. Tổng nhánh 0,80045 → 1.
+b. `-I "$D/tay_hlm.py" cu` kiểm ngược. Chấm bằng `-I "$D/brier_hlm.py"` trên ảnh chụp gói A và ảnh dựng từ bản ghi. Dùng thêm nhan_hlm.py, moc_hlm.py, san_hlm.py, tre_hlm.py cùng cách gọi.
+c. Đúng 25 mốc đặt Đinh / ném, 0 đổi ngưỡng. Dựng lại khớp 17/18 Đinh và 7/7 tiêu, riêng 134737 giây 39,60 cả hai bản đều bác dù trận thật bấm.
+Phát vòng hở ghép cùng món, ô, gần nhất ±0,6 s. Đinh 11 → 11, bỏ 0 thêm 0. Tiêu 8 → 7, bỏ 1 thêm 0. So thẳng sau sửa với bấm thật thì thiếu 7/18 Đinh, 3/7 tiêu và thêm 3 tiêu. Không quy hết cho P.
+Lệnh `-I "$D/chup_hlm.py" --goc "$PWD" --ra "$D/b$f.pkl" do_dac/ban_ghi/20261221_${f}_pro.jsonl.gz` và `-I "$D/bam_hlm.py"`. Nền dùng $D/goc và tiền tố a. Cố định đồng hồ ngân sách.
+d. `nao_pro/vong_pro.py --xem FILE` đang đo p99 theo cặp.
+e. `nao_pro/do/dien_tap_dinh.py 1000 1001 25` đạt 1/1. Dính 0, hết đường 0, văng 0.
+Không đề xuất đổi thông số. Nhãn mẫu và nhãn mới khác cách ghép. Chỉ 7 cú tiêu mới. Chưa đủ cơ sở bật P cho ĐK.
+<!-- DU -->
+            elif self.tia_cho.get((a.c, a.r, a.loai, a.huong)): continue
+            song[cs((a.c, a.r)), a.loai, a.huong] = a.con
+        return song
+
+    def _kq_mo(self, kieu, now, o, ids, kq):
+        """Theo đúng ID quả bị kích. Đinh thường nổ giữa hai mẫu, chỉ thấy tâm mới."""
+        n = self.nao
+        self.cho_kq.append(dict(kieu=kieu, t=now, gio=round(n.ban.mau.gio, 2), o=o, suc=n.suc,
+                                ids=tuple(i for i in ids if i is not None), P=dict(kq.P) if kq else {},
+                                vi=dict(kq.vi) if kq else {}, tong=kq.tong if kq else None,
+                                cu={e.id: (e.nhot, e.khien, e.bat_tu) for e in n.ban.may},
+                                tia_cu=self._tia_song(), tia={}, tam={}, nguon=set(), trong=set(), cung_mau=set(), kq={}, t_no=None))
+
+    def _tia_don(self, z, now, song):
+        """Tâm cùng đợt chỉ thuộc chuỗi khi nối được từ gốc. Ghép thân tia theo hướng và giờ lan."""
+    def _kq_nhip(self, now):
+        """Chỉ nhận chuyển cờ khi thân máy đang trúng tia của đòn, từ mẫu nổ thật trở đi."""
+        n = self.nao; may = n.ban.may; het = not n.ban.trong_tran or n.ban.xong
+        song = self._tia_song()
+        for z in self.cho_kq[:]:
+            vung = self._tia_don(z, now, song)
+            han = z["t_no"] + self.tr.c["kq_sau"] if z["t_no"] is not None else z["t"] + (0.4 if z["kieu"] == "dinh" else 1.2)
+            for e in may:
+                cu = z["cu"].get(e.id)
+                if cu is None: continue
+                z["cu"][e.id] = (e.nhot, e.khien, e.bat_tu)
+                if z["kq"].get(e.id) in ("nhot", "mat_khien"): continue
+                trung = now <= han and vung and nua_o.chong(e.x2, e.y2, vung.intersection(nua_o.o_than(e.x2, e.y2))) >= nua_o.MAC_DINH["dt_dinh"]
+                if trung: z["trong"].add(e.id)
+                if cu[0]:
+                    if z["t_no"] is None or now == z["t_no"]: z["kq"].setdefault(e.id, "dang_nhot")
+                elif trung and (e.nhot or e.khien and not cu[1]):
+                    z["kq"][e.id] = "nhot" if e.nhot else "mat_khien"
+                    if now == z["t_no"]: z["cung_mau"].add(e.id)
+                elif z["t_no"] is None or now == z["t_no"] or trung:
+                    if e.khien or e.bat_tu: z["kq"].setdefault(e.id, "gap_khien")
+                    elif e.nhot: z["kq"].setdefault(e.id, "dang_nhot")
+            if not het and now < han: continue
+            self.cho_kq.remove(z)
+            xem = set(z["P"]) | set(z["vi"]) | z["trong"]
+            kq = {i: z["kq"].get(i, "thoat") for i in xem}
+            self.sk("pro_mon_kq", kieu=z["kieu"], o=z["o"], gio=z["gio"], no=z["t_no"] is not None, no_sau=None if z["t_no"] is None else round(z["t_no"] - z["t"], 3), P={i: round(p, 2) for i, p in z["P"].items()}, tong=None if z["tong"] is None else round(z["tong"], 2),
+                    kq=kq, trung=sum(k in ("nhot", "mat_khien") for k in kq.values()), trong_vung=sorted(z["trong"]),
+                    nguon=sorted(z["nguon"]), cung_mau=sorted(z["cung_mau"]))
+
+    # ---- đồ ----
+    def con(self, mon):
+        if mon == "khien": return sum(self.con(m) for m in KHIEN)
+        return 0 if self.hut.get(mon, 0) >= 3 else self.nao.con(mon, True)
+    def ban(may, hang=None, bong=(), bat=True, ma="N01"):
+        with im(): n, b, tam, q, s, sk = ban_tay(hang or TRONG, bong=bong, suc=5, so_bong=9, toc=10, may=may)
+        n.o_do, n.tui = ["dart", "remote", "pin"], {"dart": 3, "remote": 3, "pin": 3}; n.mon.tr.bat = bat; n.mon.tr.c["chi_ghi"] = []      # các ca dưới thử CƠ CHẾ cửa P bằng Bóng điều khiển (JSON đang để món này chỉ ghi: ca chi_ghi thử riêng)
+        if may: q, s = tiep(n, b, tam, s, [0.01], {"ma": ma, "toc": 10})
+        del sk[:]; n.bam = []; return n, b, tam, q, s, sk
+    def tiep(n, ban_, tam, s, dts, may0, giu=None):
+        q = None
+        for dt in dts:
+            t = s["t"] + dt; ng = [dict(x) for x in s["nguoi"]]; ng[1].update(may0); s = {**s, "t": t, "gio": s["gio"] + dt, "nguoi": ng}
+            m = ban_.mau._replace(t=t, gio=s["gio"], nguoi=tuple(x._replace(**{k: v for k, v in may0.items() if k in x._fields}) if k1 == 1 else x for k1, x in enumerate(ban_.mau.nguoi)))
+            with im(): sks = ban_.cap_nhat(m); tam.cap_nhat(ban_, sks); q = n.quyet(ban_, tam, s, sks, giu)
+            giu = q.huong
+        return q, s
+    def kip_dat(n, i): now = n.now; return n.mon._xet("remote", [i], now + 0.5, now + 0.4, now + 0.05, n.suc, (i,))      # Bóng điều khiển sắp ĐẶT ở ô i: hộp hiện sau 0,05 s, nổ muộn nhất sau 0,5 s
+    def thu_kip(n, b, i):
+        """1 nhịp xét ĐẶT Bóng điều khiển tại ô i, các cửa an toàn của mình coi như cho (cửa có ca riêng) -> đã bấm món chưa"""
+        n.cua.duyet_no = lambda *a, **k: True; n.cua.duyet_don = lambda *a, **k: (True, "", 0.1); n._con_thoat = lambda *a, **k: True; n.bam = []; n.mon.luot = 2; n.mon.t_mon = {}; n.mon.kip = None
+        with im(): n.mon.nhip(b.minh.x, b.minh.y, None, i, 5, 0)
+        return "remote" in n.bam
+    def ghi_lai():
+        n, b, tam, q, s, sk = ban([(9, 6)]); id_ = s["nguoi"][1]["id"]; kq = ttm.KQ("remote", {id_: 0.4}, 0.4, False, "p_thap", {}, (id_, 0.7, 99, None, 0.03)); n.mon.tr.tinh = lambda *a, **k: kq      # chỉ thử phần GHI: P cố định 0,4 (dưới ngưỡng)
+        for _ in range(3): bam = thu_kip(n, b, i0); n.now += 0.025
+        n.mon._xa_xet(None, n.now + 1.0); x = ten(sk, "pro_xet_mon"); n.mon._kq_mo("dinh", s["t"], i0, (), kq); q, s = tiep(n, b, tam, s, [0.05, 0.1, 0.2, 0.2, 0.1], {"nhot": 1}); r = ten(sk, "pro_mon_kq")
+        return (not bam and len(x) == 1 and x[0]["n"] == 3 and x[0]["mon"] == "remote" and not x[0]["bam"] and x[0]["ly_do"] == "p_thap" and id_ in x[0]["P"] and x[0]["nhanh"] and len(r) == 1 and r[0]["kq"].get(id_) == "nhot" and r[0]["trung"] == 1 and id_ in r[0]["P"]), bam, x, r
+    xem("trúng: 3 nhịp xét liên tiếp cùng đòn (không bấm vì P thấp) gộp MỘT dòng pro_xet_mon có P + nhánh lớn nhất + lý do; cú đã bấm thì sau lúc nổ ghi pro_mon_kq kết quả thật từng địch", ghi_lai)
+
+
+    def nhot_lay():
+        a = nhan_dinh(340, 300, "nhot", lay=True)
+        return a == ("nhot", 1, 0.08, [97, 98], True), a
+    xem("3A sửa · Nhận nhốt ở ô 113 do đúng tâm 98 nổ lây, bỏ tâm 19", nhot_lay)
+
+    def khong_tam():
+        n, b, tam, q, s, sk = ban([(9, 6)])
+        i = b.may[0].id
+        n.mon._kq_mo("dinh", n.now, i0, (), ttm.KQ("pin", {i: 0.4}, 0.4, False, "p_thap", {}, None))
+        tiep(n, b, tam, s, [0.05, 0.1, 0.2, 0.2, 0.1], {"nhot": 1})
+        z = ten(sk, "pro_mon_kq")
+        return len(z) == 1 and not z[0]["no"] and not z[0]["trung"] and i in z[0]["P"], z
+    xem("3A sửa · Không thấy tâm Đinh thì không lấy nhốt sau 50 ms làm nhãn trúng", khong_tam)
+
+    def ghi_cao():
+        n, b, tam, q, s, sk = ban([(8, 6)])
+        for p, ly_do in ((0.91, "cua_bac"), (0.2, "p_thap")):
+            n.mon._ghi_xet("dart", 97, ttm.KQ("dart", {}, p, p >= 0.7, "", {}, None), ly_do)
+a132426.pkl
+a133057.pkl
+a133726.pkl
+a134115.pkl
+a134737.pkl
+a135408.pkl
+b132426.pkl
+b133057.pkl
+b133726.pkl
+b134115.pkl
+
+exec
+/bin/zsh -lc 'cd Bot_auto && P=$HOME/SacNuocAutoClick/.venv/bin/python; D=/private/tmp/hlm3a.U6lyy9gA; export PYTHONDONTWRITEBYTECODE=1; head -12 tai_lieu/de_bai/codex_sua_buoc3_goi_a.txt; rg '"'dang_nhot|pro_mon_kq' nao_pro/ --stats | grep -v 'kiem_pro' | head -16; ls \""'$D"/goc/nao_pro/vong_pro.py; rg -n '"'Tia' nao_pro/kiem_pro.py | head; sed -n '187,211p' nao_pro/mon_danh.py" in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+Bạn là PHIÊN CODEX SỬA não HLM36 (bạn đã sửa gói B ra e4ed044 và gói C ra ee8f5d7). Việc lần này: SỬA bản BƯỚC 3 GÓI A (phép tính trúng P) theo báo cáo soi lô 15 + 16. ~35 phút. Viết tiếng Việt có dấu, câu ngắn. Đường dẫn tính từ ~/BomberTool/Bot_auto.
+
+ĐỌC TRƯỚC: tai_lieu/phan_tich/20261221_pro_lo15_16.md (mục 2, 4, 6 là danh sách việc; đọc hết); tai_lieu/thiet_ke/de_bai_buoc3_goi_a.md (đề bài gói A); tai_lieu/thiet_ke/pro_tan_cong.md mục C1, C2; do_dac/SO_DO.md mục L (luật một phần ba: dính khi TỔNG diện tích thân trên MỌI ô có tia ≥ 316 px²).
+BẢN ĐANG CÓ: commit 0abbb53 (gói 3A), cây làm việc sạch phần não. Bản để so: ee8f5d7 (nền bước 3). Phiên soi kết luận GIỮ 0abbb53 và giữ `trung.chi_ghi = ["remote"]`.
+Lô 15 + 16 (5 trận cũ, 6 trận mới): dính 0 → 0; nhốt do bom mình / phút 2,33 → 2,68; Phi tiêu ích 4/8 → 6/7. Nhưng trên 40 cú bấm rõ kết quả của 6 trận mới, điểm Brier của P mới KÉM hơn phép cũ (0,234 → 0,274; Đinh 0,177 → 0,244, Bóng điều khiển 0,312 → 0,356, Phi tiêu 0,176 → 0,142).
+
+VIỆC PHẢI SỬA (được chạy các phép thử song song, tối đa 3 lệnh nặng cùng lúc qua do_dac/nang.sh)
+1. `tinh_trung.py` `_du` (quanh 200–230): hiện xét từng ô tia riêng. Luật thật là CỘNG diện tích thân trên mọi ô có tia cùng lúc. Ca phiên soi dựng: thân ở (315, 270), tia cùng lúc ở ô 97 / 112 / 113, tổng chồng 414 px²
+   mà `_du` báo "ngoài" (None). Sửa để chỗ đứng chỉ được coi là NGOÀI / đã ra khi tổng diện tích trên các ô tia (của đòn + ô đang cháy còn tới lúc tia tới + ô sắp có tia quả khác) < 316 px². Dùng thước có sẵn ở nao_pro/nua_o.py (chỉ GỌI).
+2. `tinh_trung.py` `_nhanh` (quanh 146–197): nhánh dưới `nhanh_min` (3 %) bị bỏ mà không chia lại, tổng trọng số < 1 (ca dựng: từ tâm ô 97 chạy phải 88 px trên sân trống, tổng còn 0,800) nên P bị kéo thấp.
+   Sửa: tổng các nhánh trả về luôn = 1 (chia lại, hoặc gộp phần bỏ vào nhánh gần nhất; bạn chọn cách ít làm lệch nhất và nêu lý do).
+3. `mon_danh.py` `_kq_nhip` (quanh 165–186) = NHÃN kết quả thật của từng cú (`pro_mon_kq`), đang sai hai chiều:
+nao_pro/vong_pro.py:    kim_lan = 0; dang_nhot = False; ctrl_cu = None; auto_cu = None; mat_auto = 0
+nao_pro/vong_pro.py:        if nh and (not self.dang_nhot or c != self.ctrl_cu): self.sk("pro_ctrl_nhot", ctrl=c, sau=round(now - (self.nao.t_minh_nhot or now), 3), gio=round(s["gio"], 2))
+nao_pro/vong_pro.py:        self.dang_nhot = nh; self.ctrl_cu = c
+nao_pro/mon_danh.py:                    if z["t_no"] is None or now == z["t_no"]: z["kq"].setdefault(e.id, "dang_nhot")
+nao_pro/mon_danh.py:                    elif e.nhot: z["kq"].setdefault(e.id, "dang_nhot")
+nao_pro/mon_danh.py:            self.sk("pro_mon_kq", kieu=z["kieu"], o=z["o"], gio=z["gio"], no=z["t_no"] is not None, no_sau=None if z["t_no"] is None else round(z["t_no"] - z["t"], 3), P={i: round(p, 2) for i, p in z["P"].items()}, tong=None if z["tong"] is None else round(z["tong"], 2),
+nao_pro/thong_so_pro.json:    "_": "BƯỚC 3 GÓI A (21/12/2026): PHÉP TÍNH TRÚNG DÙNG CHUNG cho Đinh / Phi tiêu / Bóng điều khiển (nao_pro/tinh_trung.py; thiết kế pro_tan_cong.md C1-C3; mặc định + nghĩa từng số: tinh_trung.MAC_DINH). bat: CÔNG TẮC: true = chỉ bấm 3 món khi P trúng đạt ngưỡng; false = quyết định y như bản trước (p + he_v x V so với co_so, p_dinh, p_nem), vẫn tính và ghi P để chấm. phan_xa: s địch đi tiếp hướng cũ sau khi THẤY rồi mới né (may: máy Cực khó 0,20: chỉnh trên 122 cú món thật của lô 12 + 13 (phép chấm tự viết, CHƯA THẨM ĐỊNH): điểm Brier theo đòn 0,10 s 0,161 / 0,15 s 0,145 / 0,20 s 0,126 / 0,25 s 0,118 / 0,30 s 0,120, lấy 0,20 = phía xấu cho đòn của vùng tốt nhất; khớp SO_DO mục I: máy rời vùng nổ p25 0,17 s, trung vị 0,23 s. nguoi: 0,15 người dùng chốt tạm 20/12, chưa có mẫu; rieng: {tên đối thủ: s}, kẹp trong khung: khung để sau này chỉnh theo từng người). nguong.bao 0,7 (thiết kế tạm 0,8): P trên mẫu chia hai cụm rõ (< 0,3 và >= 0,7) nên 0,7 hay 0,8 không đổi số cú Bóng điều khiển / Phi tiêu, chỉ giữ lại 2 cú Đinh trúng thật. tre: biên SỚM / MUỘN của từng món (SO_DO mục I, L; tính trúng dùng MUỘN, xét khiên địch dùng SỚM); tieu_muon[d] = bấm -> quả cách d ô nổ. quan_tinh + ep: trọng số chia nhánh ở mỗi tâm ô (C2: quán tính x hình bàn x bom ép theo mắt địch). bang_du: [dư giây <, xác suất dính của nhánh], dư lớn hơn hết = p_xa. nguong: P tối thiểu để bấm (giet: địch đã hết Kim; bao: còn lớp đỡ; đặt riêng từng món được: nguong.dart = {giet, bao}). boc: món mà P chỉ BỌC cách cũ (phải qua cả P lẫn công thức cũ); đang để Đinh: phát lại 6 trận lô 13, nếu P THAY hẳn cách cũ thì đòn Đinh lướt được mở 49 lần so với 17 (ngưỡng cũ co_so.pin 1,25 gần như đòi 2 máy), mà Đinh lướt là đòn mình đứng ngay tâm nổ nên giữ nhịp cũ, P chỉ lọc bớt; Bóng điều khiển + Phi tiêu: P thay hẳn. Để [] = P thay hẳn cho cả ba món. chi_ghi: món chỉ GHI P còn quyết định bấm như bản trước (công tắc riêng từng món: ghi tên remote / dart / pin vào danh sách). ĐANG ĐỂ Bóng điều khiển (remote) ở chi_ghi, vì trên bộ mẫu 40 trận (do_dac/ban_ghi/bo_mau_don_mon.json, 277 đòn có nhãn, phép chấm tự viết CHƯA THẨM ĐỊNH) P lúc ĐẶT Bóng điều khiển chấm KÉM hơn điểm cũ (Brier 0,334 so với 0,296) và nếu dùng nó làm cửa thì trong 108 cú cũ đã đặt chỉ còn 25 (nhốt 3, bào khiên 15, hụt 7), bỏ 83 cú trong đó có 23 cú NHỐT thật + 14 cú bào khiên: máy bị nhốt bằng Bóng điều khiển phần lớn ở những cú tính ra 'kịp thoát'. Muốn thử cửa P cho Bóng điều khiển: để chi_ghi rỗng. Phi tiêu (P thay cách cũ): giữ 27 / 58 cú (ích 22 = 81 %; bỏ 31 cú gồm nhốt 6, bào 9, hụt 16); Đinh (P bọc cách cũ): giữ 94 / 109 (ích 89 = 95 %; bỏ 15 cú gồm nhốt 6, hụt 9). gom: s gộp các nhịp xét liên tiếp thành một dòng pro_xet_mon; kq_sau: s sau lúc nổ thì ghi pro_mon_kq"},
+nao_pro/tinh_trung.py:    "kq_sau": 0.4,                                                # s sau lúc nổ thì chốt kết quả thật từng địch (pro_mon_kq)
+nao_pro/tinh_trung.py:            if self._gan(x, y, 30.0, tia): vi[i] = "dang_nhot"; khien += 1
+
+17 matches
+17 matched lines
+5 files contained matches
+75 files searched
+5884 bytes printed
+919068 bytes searched
+/private/tmp/hlm3a.U6lyy9gA/goc/nao_pro/vong_pro.py
+1029:    from kieu import Tia
+1056:                b.tia = (Tia(7, 6, 0.48, 0, 0), Tia(8, 6, 0.64, 1, 2), Tia(4, 1, 0.48, 0, 0))
+1057:                if lay: b.tia += (Tia(8, 6, 0.48, 0, 0), Tia(8, 7, 0.64, 1, 3))
+    def _tia_don(self, z, now, song):
+        """Tâm cùng đợt chỉ thuộc chuỗi khi nối được từ gốc. Ghép thân tia theo hướng và giờ lan."""
+        ban = self.nao.ban
+        for k, con in song.items():
+            if k not in z["tia_cu"] or con > z["tia_cu"][k] + 0.05: z["tia"][k] = now
+        z["tia_cu"] = song
+        if z["t_no"] is None or now - z["t_no"] <= 0.05:
+            for i in z["ids"]:
+                b = ban.bong.get(i)
+                if b and b.mat and b.t_mat is not None and b.t_mat >= z["t"]:
+                    z["nguon"].add(cs(b.o))
+                    if z["t_no"] is None: z["t_no"] = b.t_mat
+            for (o, loai, h), t in z["tia"].items():
+                if loai or t != now: continue
+                if z["kieu"] == "dinh" and o == z["o"] and z["t_no"] is None and now - z["t"] <= 0.4:
+                    z["nguon"].add(o); z["t_no"] = now
+                b = next((b for b in ban.bong.values() if b.mat and b.t_mat is not None and cs(b.o) == o and abs(b.t_mat - t) <= 0.05), None)
+                suc = (b and b.pw) or (z["suc"] if o == z["o"] and z["kieu"] == "dinh" else 14)
+                luoi = (b and b.luoi_no) or ban.luoi_truoc or ban.luoi
+                z["tam"][o] = (t, phu_nho(luoi, o, min(suc, 14))[0])
+        if z["t_no"] is None: return set()
+        # Vòng lặp này chỉ theo những tâm mới đã thấy thật. Không cộng tia từ
+        # quả nổ độc lập chỉ vì nó cũng mất trong cửa sổ chấm kết quả.
+        hang = list(z["nguon"])
+        for o in hang:
+
+apply patch
+patch: completed
+/Users/mai.ngx/BomberTool/Bot_auto/nao_pro/kiem_pro.py
+/Users/mai.ngx/BomberTool/Bot_auto/nao_pro/mon_danh.py
+/Users/mai.ngx/BomberTool/Bot_auto/tai_lieu/phan_tich/20261221_buoc3_goi_a_sua1.md
+diff --git a/Bot_auto/nao_pro/kiem_pro.py b/Bot_auto/nao_pro/kiem_pro.py
+index 0265803dfd0f61908be48413e746980c6bf809ce..6c17c77f1eba2dc9cb8c8f62dc8aa8c28da5afa7
+--- a/Bot_auto/nao_pro/kiem_pro.py
++++ b/Bot_auto/nao_pro/kiem_pro.py
+@@ -1018,9 +1018,15 @@
+     xem("trúng: mọi sự kiện pro_* của phần xét món: khoá \"vi\" (nếu có) là CHUỖI, lý do từng địch nằm ở P_vi (dict); biểu thức đếm của dien_tap.py không văng", khoa_vi)
+ 
+     def ghi_lai():
++        from kieu import Tia
+         n, b, tam, q, s, sk = ban([(9, 6)]); id_ = s["nguoi"][1]["id"]; kq = ttm.KQ("remote", {id_: 0.4}, 0.4, False, "p_thap", {}, (id_, 0.7, 99, None, 0.03)); n.mon.tr.tinh = lambda *a, **k: kq      # chỉ thử phần GHI: P cố định 0,4 (dưới ngưỡng)
+         for _ in range(3): bam = thu_kip(n, b, i0); n.now += 0.025
+-        n.mon._xa_xet(None, n.now + 1.0); x = ten(sk, "pro_xet_mon"); n.mon._kq_mo("dinh", s["t"], i0, (), kq); q, s = tiep(n, b, tam, s, [0.05, 0.1, 0.2, 0.2, 0.1], {"nhot": 1}); r = ten(sk, "pro_mon_kq")
++        n.mon._xa_xet(None, n.now + 1.0); x = ten(sk, "pro_xet_mon"); n.mon._kq_mo("dinh", s["t"], i0, (), kq)
++        # Tâm Đinh 97 nổ trước. Tia sang phải tới 99 sau 33 ms, chồng thân máy 480 px².
++        b.mau = b.mau._replace(tia=(Tia(7, 6, 0.48, 0, 0), Tia(8, 6, 0.64, 1, 2)))
++        q, s = tiep(n, b, tam, s, [0.08], {"nhot": 0})
++        b.mau = b.mau._replace(tia=b.mau.tia + (Tia(9, 6, 0.64, 1, 2),))
++        q, s = tiep(n, b, tam, s, [0.033, 0.1, 0.2, 0.1], {"nhot": 1}); r = ten(sk, "pro_mon_kq")
+         return (not bam and len(x) == 1 and x[0]["n"] == 3 and x[0]["mon"] == "remote" and not x[0]["bam"] and x[0]["ly_do"] == "p_thap" and id_ in x[0]["P"] and x[0]["nhanh"] and len(r) == 1 and r[0]["kq"].get(id_) == "nhot" and r[0]["trung"] == 1 and id_ in r[0]["P"]), bam, x, r
+     xem("trúng: 3 nhịp xét liên tiếp cùng đòn (không bấm vì P thấp) gộp MỘT dòng pro_xet_mon có P + nhánh lớn nhất + lý do; cú đã bấm thì sau lúc nổ ghi pro_mon_kq kết quả thật từng địch", ghi_lai)
+ 
+@@ -1083,6 +1089,19 @@
+         return len(z) == 1 and not z[0]["no"] and not z[0]["trung"] and i in z[0]["P"], z
+     xem("3A sửa · Không thấy tâm Đinh thì không lấy nhốt sau 50 ms làm nhãn trúng", khong_tam)
+ 
++    def moc_nhot():
++        def thu(san):
++            n, b, tam, q, s, sk = ban([(8, 6)])
++            i = b.may[0].id
++            if san: q, s = tiep(n, b, tam, s, [0.01], {"nhot": 1})
++            n.mon._kq_mo("dinh", n.now, i0, (), ttm.KQ("pin", {i: 0.8}, 0.8, True, "", {}, None))
++            tiep(n, b, tam, s, [0.05, 0.2, 0.2], {"nhot": 1})
++            z = ten(sk, "pro_mon_kq")[0]
++            return z["kq"][i], z["trung"]
++        a, b, c = thu(True), thu(False), nhan_dinh(340, 260, "nhot", True)[:2]
++        return (a, b, c) == (("dang_nhot", 0), ("nhot_khong_ro", 0), ("nhot_truoc_no", 0)), a, b, c
++    xem("3A sửa · Tách nhốt sẵn, nhốt sau bấm thiếu tâm và nhốt trước nổ", moc_nhot)
++
+     def ghi_cao():
+         n, b, tam, q, s, sk = ban([(8, 6)])
+         for p, ly_do in ((0.91, "cua_bac"), (0.2, "p_thap")):
+diff --git a/Bot_auto/nao_pro/mon_danh.py b/Bot_auto/nao_pro/mon_danh.py
+index 9102bec7c302784552838bcf6f6bf486fa99fcfc..7e7c42cd7c1fcf3d26415a6055d049985088c8f3
+--- a/Bot_auto/nao_pro/mon_danh.py
++++ b/Bot_auto/nao_pro/mon_danh.py
+@@ -182,7 +182,8 @@
+                                 ids=tuple(i for i in ids if i is not None), P=dict(kq.P) if kq else {},
+                                 vi=dict(kq.vi) if kq else {}, tong=kq.tong if kq else None,
+                                 cu={e.id: (e.nhot, e.khien, e.bat_tu) for e in n.ban.may},
+-                                tia_cu=self._tia_song(), tia={}, tam={}, nguon=set(), trong=set(), cung_mau=set(), kq={}, t_no=None))
++                                tia_cu=self._tia_song(), tia={}, tam={}, nguon=set(), trong=set(), cung_mau=set(),
++                                kq={e.id: "dang_nhot" for e in n.ban.may if e.nhot}, t_no=None))
+ 
+     def _tia_don(self, z, now, song):
+         """Tâm cùng đợt chỉ thuộc chuỗi khi nối được từ gốc. Ghép thân tia theo hướng và giờ lan."""
+@@ -241,21 +242,25 @@
+                 cu = z["cu"].get(e.id)
+                 if cu is None: continue
+                 z["cu"][e.id] = (e.nhot, e.khien, e.bat_tu)
+-                if z["kq"].get(e.id) in ("nhot", "mat_khien"): continue
++                if z["kq"].get(e.id) in ("nhot", "mat_khien", "dang_nhot"): continue
+                 trung = now <= han and vung and nua_o.chong(e.x2, e.y2, vung.intersection(nua_o.o_than(e.x2, e.y2))) >= nua_o.MAC_DINH["dt_dinh"]
+                 if trung: z["trong"].add(e.id)
+-                if cu[0]:
+-                    if z["t_no"] is None or now == z["t_no"]: z["kq"].setdefault(e.id, "dang_nhot")
+-                elif trung and (e.nhot or e.khien and not cu[1]):
++                if cu[0]: continue
++                if trung and (e.nhot or e.khien and not cu[1]):
+                     z["kq"][e.id] = "nhot" if e.nhot else "mat_khien"
+                     if now == z["t_no"]: z["cung_mau"].add(e.id)
+-                elif z["t_no"] is None or now == z["t_no"] or trung:
+-                    if e.khien or e.bat_tu: z["kq"].setdefault(e.id, "gap_khien")
+-                    elif e.nhot: z["kq"].setdefault(e.id, "dang_nhot")
++                elif e.nhot and z["t_no"] is None:
++                    # Cờ mới bật sau bấm. Chưa có bằng chứng đòn này gây nhốt.
++                    z["kq"][e.id] = "nhot_truoc_no"
++                elif (z["t_no"] is None or now == z["t_no"] or trung) and (e.khien or e.bat_tu):
++                    z["kq"].setdefault(e.id, "gap_khien")
+             if not het and now < han: continue
+             self.cho_kq.remove(z)
+             xem = set(z["P"]) | set(z["vi"]) | z["trong"]
+             kq = {i: z["kq"].get(i, "thoat") for i in xem}
++            if z["t_no"] is None:
++                for i in kq:
++                    if kq[i] == "nhot_truoc_no": kq[i] = "nhot_khong_ro"
+             self.sk("pro_mon_kq", kieu=z["kieu"], o=z["o"], gio=z["gio"], no=z["t_no"] is not None, no_sau=None if z["t_no"] is None else round(z["t_no"] - z["t"], 3), P={i: round(p, 2) for i, p in z["P"].items()}, tong=None if z["tong"] is None else round(z["tong"], 2),
+                     kq=kq, trung=sum(k in ("nhot", "mat_khien") for k in kq.values()), trong_vung=sorted(z["trong"]),
+                     nguon=sorted(z["nguon"]), cung_mau=sorted(z["cung_mau"]))
+diff --git a/Bot_auto/tai_lieu/phan_tich/20261221_buoc3_goi_a_sua1.md b/Bot_auto/tai_lieu/phan_tich/20261221_buoc3_goi_a_sua1.md
+index 153ee7ef28665827d17680f7e8035dae7f5dc639..c959656b0c790a0acebbd55ca4fe833e488a1c4c
+--- a/Bot_auto/tai_lieu/phan_tich/20261221_buoc3_goi_a_sua1.md
++++ b/Bot_auto/tai_lieu/phan_tich/20261221_buoc3_goi_a_sua1.md
+@@ -1,5 +1,5 @@
++CÓ ĐỔI CODE LẦN NỐI
+ # Bước 3 gói A sau lô 15 và 16
+-
+ Nền 0abbb53. Giữ chi_ghi = ["remote"].
+ 1. `TinhTrung._du, _cham, tinh` cộng diện tích thân trên các ô cùng có tia. Xét giờ lan, tia đang cháy và tia quả khác.
+ 2. `_nhanh` chia lại theo tổng còn lại. Cách này giữ tỉ lệ các hướng đã chọn.
+
+exec
+/bin/zsh -lc 'cd Bot_auto && P=$HOME/SacNuocAutoClick/.venv/bin/python; D=/private/tmp/hlm3a.U6lyy9gA; export PYTHONDONTWRITEBYTECODE=1; do_dac/nang.sh "$P" nao_pro/kiem_pro.py --trung > "$D/knoit"; echo $?; grep -c '"'"'^ĐẠT'"' \""'$D/knoit"; grep '"'"'^SAI'"' \""'$D/knoit" | cut -c1-230; date' in /Users/mai.ngx/BomberTool
+ succeeded in 634ms:
+nice: setpriority: Operation not permitted
+0
+21
+Mon Dec 21 14:57:35 +07 2026
+
+exec
+/bin/zsh -lc 'cd Bot_auto && P=$HOME/SacNuocAutoClick/.venv/bin/python; D=/private/tmp/hlm3a.U6lyy9gA; export PYTHONDONTWRITEBYTECODE=1; ( do_dac/nang.sh "$P" nao_pro/kiem_pro.py --ban-tay > "$D/tay_noi"; rc=$?; echo $rc; grep -c '"'"'^ĐẠT'"' \""'$D/tay_noi"; grep '"'"'^SAI'"' \""'$D/tay_noi" | cut -c1-155; exit $rc ); do_dac/nang.sh "$P" -I "$D/nhan_hlm.py" > "$D/nhan_noi"; tail -1 "$D/nhan_noi"; do_dac/nang.sh "$P" -I "$D/brier_hlm.py" > "$D/br_noi"; grep -E '"'"'^(tat|dinh|nem|kip|dat) '"' \""'$D/br_noi" | head -25' in /Users/mai.ngx/BomberTool
+exec
+/bin/zsh -lc 'cd Bot_auto && P=$HOME/SacNuocAutoClick/.venv/bin/python; D=/private/tmp/hlm3a.U6lyy9gA; export PYTHONDONTWRITEBYTECODE=1; (PYTHONPATH="$PWD/do_dac" do_dac/nang.sh "$P" "$D/goc/nao_pro/vong_pro.py" --xem "do_dac/ban_ghi/20261221_134115_pro.jsonl.gz" > "$D/noi_0_1_134115"; echo 0 1 134115 $?; grep "tính p50" "$D/noi_0_1_134115" | tail -1; grep -c '"'"'^pro_xet_loi'"' \""'$D/noi_0_1_134115") &
+(PYTHONPATH="$PWD/do_dac" do_dac/nang.sh "$P" "./nao_pro/vong_pro.py" --xem "do_dac/ban_ghi/20261221_134115_pro.jsonl.gz" > "$D/noi_1_1_134115"; echo 1 1 134115 $?; grep "tính p50" "$D/noi_1_1_134115" | tail -1; grep -c '"'"'^pro_xet_loi'"' \""'$D/noi_1_1_134115") &
+wait
+(PYTHONPATH="$PWD/do_dac" do_dac/nang.sh "$P" "$D/goc/nao_pro/vong_pro.py" --xem "do_dac/ban_ghi/20261221_135408_pro.jsonl.gz" > "$D/noi_0_1_135408"; echo 0 1 135408 $?; grep "tính p50" "$D/noi_0_1_135408" | tail -1; grep -c '"'"'^pro_xet_loi'"' \""'$D/noi_0_1_135408") &
+(PYTHONPATH="$PWD/do_dac" do_dac/nang.sh "$P" "./nao_pro/vong_pro.py" --xem "do_dac/ban_ghi/20261221_135408_pro.jsonl.gz" > "$D/noi_1_1_135408"; echo 1 1 135408 $?; grep "tính p50" "$D/noi_1_1_135408" | tail -1; grep -c '"'"'^pro_xet_loi'"' \""'$D/noi_1_1_135408") &
+wait
+(PYTHONPATH="$PWD/do_dac" do_dac/nang.sh "$P" "$D/goc/nao_pro/vong_pro.py" --xem "do_dac/ban_ghi/20261221_134115_pro.jsonl.gz" > "$D/noi_0_2_134115"; echo 0 2 134115 $?; grep "tính p50" "$D/noi_0_2_134115" | tail -1; grep -c '"'"'^pro_xet_loi'"' \""'$D/noi_0_2_134115") &
+(PYTHONPATH="$PWD/do_dac" do_dac/nang.sh "$P" "./nao_pro/vong_pro.py" --xem "do_dac/ban_ghi/20261221_134115_pro.jsonl.gz" > "$D/noi_1_2_134115"; echo 1 2 134115 $?; grep "tính p50" "$D/noi_1_2_134115" | tail -1; grep -c '"'"'^pro_xet_loi'"' \""'$D/noi_1_2_134115") &
+wait
+(PYTHONPATH="$PWD/do_dac" do_dac/nang.sh "$P" "$D/goc/nao_pro/vong_pro.py" --xem "do_dac/ban_ghi/20261221_135408_pro.jsonl.gz" > "$D/noi_0_2_135408"; echo 0 2 135408 $?; grep "tính p50" "$D/noi_0_2_135408" | tail -1; grep -c '"'"'^pro_xet_loi'"' \""'$D/noi_0_2_135408") &
+(PYTHONPATH="$PWD/do_dac" do_dac/nang.sh "$P" "./nao_pro/vong_pro.py" --xem "do_dac/ban_ghi/20261221_135408_pro.jsonl.gz" > "$D/noi_1_2_135408"; echo 1 2 135408 $?; grep "tính p50" "$D/noi_1_2_135408" | tail -1; grep -c '"'"'^pro_xet_loi'"' \""'$D/noi_1_2_135408") &
+wait
+(PYTHONPATH="$PWD/do_dac" do_dac/nang.sh "$P" "$D/goc/nao_pro/vong_pro.py" --xem "do_dac/ban_ghi/20261221_134115_pro.jsonl.gz" > "$D/noi_0_3_134115"; echo 0 3 134115 $?; grep "tính p50" "$D/noi_0_3_134115" | tail -1; grep -c '"'"'^pro_xet_loi'"' \""'$D/noi_0_3_134115") &
+(PYTHONPATH="$PWD/do_dac" do_dac/nang.sh "$P" "./nao_pro/vong_pro.py" --xem "do_dac/ban_ghi/20261221_134115_pro.jsonl.gz" > "$D/noi_1_3_134115"; echo 1 3 134115 $?; grep "tính p50" "$D/noi_1_3_134115" | tail -1; grep -c '"'"'^pro_xet_loi'"' \""'$D/noi_1_3_134115") &
+wait
+(PYTHONPATH="$PWD/do_dac" do_dac/nang.sh "$P" "$D/goc/nao_pro/vong_pro.py" --xem "do_dac/ban_ghi/20261221_135408_pro.jsonl.gz" > "$D/noi_0_3_135408"; echo 0 3 135408 $?; grep "tính p50" "$D/noi_0_3_135408" | tail -1; grep -c '"'"'^pro_xet_loi'"' \""'$D/noi_0_3_135408") &
+(PYTHONPATH="$PWD/do_dac" do_dac/nang.sh "$P" "./nao_pro/vong_pro.py" --xem "do_dac/ban_ghi/20261221_135408_pro.jsonl.gz" > "$D/noi_1_3_135408"; echo 1 3 135408 $?; grep "tính p50" "$D/noi_1_3_135408" | tail -1; grep -c '"'"'^pro_xet_loi'"' \""'$D/noi_1_3_135408") &
+wait' in /Users/mai.ngx/BomberTool
+codex
+Ca `ghi_lai` thiếu tia thật. Mình đã thêm tâm Đinh ở ô 97 và cho tia tới ô 99 sau 33 ms, giữ nguyên điều kiện chấm. Mình cũng sửa lỗi nhãn trong `mon_danh.py`. Nhóm kiểm P đã đạt 21/21.
+exec
+/bin/zsh -lc 'cd Bot_auto && P=$HOME/SacNuocAutoClick/.venv/bin/python; D=/private/tmp/hlm3a.U6lyy9gA; export PYTHONDONTWRITEBYTECODE=1; date; cat "$D/nhan_hlm.py" | head -64; git diff --check 0abbb53 -- nao_pro; git diff --numstat 0abbb53 -- nao_pro; rg -n '"'"'^(#|##|'"\\w\\.)' tai_lieu/phan_tich/20261221_buoc3_goi_a_sua1.md | cut -c1-135; wc -l \""'$D"/noi_* "$D/tay_noi"' in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+Mon Dec 21 14:57:56 +07 2026
+import gzip,json,pickle,sys,statistics,collections,hashlib
+from pathlib import Path
+from types import SimpleNamespace as NS
+D=Path(__file__).parent
+W=Path.cwd()
+sys.path[:0]=[str(W/x) for x in ("nao_pro","nao","do_dac","cham")]
+from ban import Ban
+from doc import NguonPhatLai
+from kieu import SoDo
+import mon_danh as md, tinh_trung as tt
+import bang_diem as bd
+def main():
+ out=[]
+ for file in sorted(D.glob("a1*.pkl")):
+  a=pickle.load(file.open("rb")); f=W/'do_dac/ban_ghi'/a['file']
+  r=bd.doc_tho(f);bd.cuu(r);bd.kich(r)
+  ev={z["t"]:z["e"] for z in a["mau"] if z['e']['sk']=='pro_mon'}
+  so=SoDo(); ban=Ban(so); kq=[]
+  def sk(name,**kw):
+   if name=='pro_mon_kq':kq.append(kw)
+  n=NS(ban=ban,sk=sk,tsp=json.load(open("nao_pro/thong_so_pro.json")),s_tho={})
+  mon=md.MonDanh(n); ng=NguonPhatLai(f,0); raw={}
+  t_s=[]
+  while True:
+   m=ng.lay()
+   if m is None:break
+   ban.cap_nhat(m)
+   if not mon.cho_kq and m.t not in ev:continue
+   for k,h in (ng.s.get('tho_tia') or {}).items():raw[tuple(map(int,k.split(',')))]=bytes.fromhex(h)
+   n.s_tho={"tho":{"tia":[raw.get((a.c,a.r,a.loai,a.huong),b"") for a in m.tia]}}
+   if mon.cho_kq:
+    for z in mon.cho_kq:
+     for e in ban.may:
+      cu=z['cu'].get(e.id)
+      if cu and (e.khien and not cu[1] or e.nhot and not cu[0]): t_s.append((z['gio'],m.t-z['t'],e.id,'khien' if e.khien else 'nhot'))
+    mon._kq_nhip(m.t)
+   if m.t in ev:
+    e=ev[m.t]; n.suc=ban.minh.suc
+    ids=[i for i,b in ban.bong.items() if not b.mat and b.r*15+b.c==e['o']] if e['kieu']!='dinh' else []
+    k=tt.KQ('',e['P'],e['P_tong'],False,'',e['P_vi'],None)
+    mon._kq_mo(e['kieu'],m.t,e['o'],ids,k)
+  print(f.name[9:15],len(ev),len(kq),sum(q['no'] for q in kq))
+  for t,e in ev.items():
+   z=next(z for z in kq if z['kieu']==e['kieu'] and abs(z['gio']-e['gio'])<.03)
+   u=next((y for y in r['dung'] if y['mon']==bd.MON_DANH[e['kieu']] and abs(y.get('kich',-9)-e['gio'])<.03),{})
+   m=next(y for g in a['ev'].values() for y in g if y['sk']=='pro_mon_kq' and abs(y['gio']-z['gio'])<.03)
+   kq0,kq1=bool(m['trung']),bool(z['trung'])
+   if kq0 and not kq1:print('moc',f.name[9:15],e['gio'],[(str(k),round((dt-z['no_sau'])*1000),i in z['trong_vung']) for g,dt,i,k in t_s if g==e['gio']])
+   label=lambda z:next((k for k in ('nhot','mat_khien','gap_khien','dang_nhot') if k in z['kq'].values()),'thoat')
+   out.append(dict(f=f.name[9:15],t=t,gio=e['gio'],kieu=e['kieu'],old=kq0,new=kq1,bd=u.get('ich'),nhan=label(z),z=z))
+   if u.get('ich')!=kq1 or kq0!=kq1 or label(z)=='gap_khien': print(e["kieu"],e["gio"],'bang',u.get('ich'),'truoc/sau',label(m),label(z),'vung',len(z['trong_vung']),'tam',len(z['nguon']),'ms',round((z['no_sau'] or 0)*1000))
+   if file.stem=='a135408' and e['gio']<13:
+    print('doi chieu',[(u['o'],round((u['t']-t)*1000)) for u in r['san'].tam if t<=u['t']<=t+.25])
+ print(collections.Counter((d['kieu'],d['nhan']) for d in out))
+ json.dump(out,(D/'nhan.json').open('w'))
+if __name__=="__main__":main()
+111	1	Bot_auto/nao_pro/kiem_pro.py
+144	24	Bot_auto/nao_pro/mon_danh.py
+59	14	Bot_auto/nao_pro/tinh_trung.py
+2:# Bước 3 gói A sau lô 15 và 16
+4:1. `TinhTrung._du, _cham, tinh` cộng diện tích thân trên các ô cùng có tia. Xét giờ lan, tia đang cháy và tia quả khác.
+5:2. `_nhanh` chia lại theo tổng còn lại. Cách này giữ tỉ lệ các hướng đã chọn.
+6:3. `MonDanh._kq_mo, _tia_song, _tia_don, _kq_nhip` theo ID và tâm mới (Đinh không cần ID), hướng tia và tâm nổ lây. Chỉ nhận chuyển c
+7:4. `canh_luot, _dinh, _bam` ghi `pro_dinh_dat` với P ngay lúc đặt ở cả hai lối. Giữ nguyên quyết định.
+8:5. `_ghi_xet, _xa_xet` thêm ly_do_cao, tong_cao, luc_dinh. Giữ lý do cuối và P lúc bấm.
+9:6. `_cho_kich_p` tính quãng ra mép tia theo px thân, tính cả khiên, chờ ít nhất 120 ms rồi cộng kích muộn 190 ms. Chỉ dùng cho P đặt.
+10:7. Không nâng tieu_muon. Vượt mốc ở 2/3/4/5/6/7/8 ô lần lượt 0/6, 1/25, 0/18, 0/9, 0/4, 0/2, 0/1. Ba ô có 0/21 mẫu + 1/4 mới = 4%.
+16:## b. Brier càng thấp càng tốt. Mỗi ô ghi phép cũ / 0abbb53 / sửa
+28:## Kiểm ngoại tuyến từ Bot_auto
+30:a. `nao_pro/kiem_pro.py --ban-tay` đang kiểm lại. Ca 414 px² đã hết báo ngoài. Tổng nhánh 0,80045 → 1.
+31:b. `-I "$D/tay_hlm.py" cu` kiểm ngược. Chấm bằng `-I "$D/brier_hlm.py"` trên ảnh chụp gói A và ảnh dựng từ bản ghi. Dùng thêm nhan_h
+32:c. Đúng 25 mốc đặt Đinh / ném, 0 đổi ngưỡng. Dựng lại khớp 17/18 Đinh và 7/7 tiêu, riêng 134737 giây 39,60 cả hai bản đều bác dù trậ
+35:d. `nao_pro/vong_pro.py --xem FILE` đang đo p99 theo cặp.
+36:e. `nao_pro/do/dien_tap_dinh.py 1000 1001 25` đạt 1/1. Dính 0, hết đường 0, văng 0.
+     237 /private/tmp/hlm3a.U6lyy9gA/noi_0_1_134115
+     235 /private/tmp/hlm3a.U6lyy9gA/noi_1_1_134115
+       0 /private/tmp/hlm3a.U6lyy9gA/tay_noi
+     472 total
+
+exec
+/bin/zsh -lc 'mktemp -d /private/tmp/hlm3a_noi.XXXXXXXX' in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+/private/tmp/hlm3a_noi.gsZI1tKG
+
+exec
+/bin/zsh -lc 'cd Bot_auto && P=$HOME/SacNuocAutoClick/.venv/bin/python; D=/private/tmp/hlm3a.U6lyy9gA; export PYTHONDONTWRITEBYTECODE=1; sed -n '"'72,94p;110,136p' cham/bang_diem.py; git diff 0abbb53 -- nao_pro/kiem_pro.py | grep -E '"'^(@@|'"\\-)' | cut -c1-105; date; wc -l \""'$D"/noi_*' in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+def dien_tich(x, y, vung):
+    tong = 0.
+    for i in set(vung):
+        a, b = i % 15 * 40, i // 15 * 40
+        dx = min(x + 16, a + 40) - max(x - 16, a)
+        dy = min(y + 19, b + 40) - max(y + 4, b)
+        tong += max(0, dx) * max(0, dy)
+    return tong
+
+
+def tia_song(ds, tho):
+    # tho_tia là thay đổi theo (c, r, loại, hướng). Giây còn lấy ở tia từng mẫu.
+    for c, r, giay, loai, h in ds:
+        if giay > .25 and tho.get((c, r, loai, h)) == 0:
+            yield r * 15 + c, loai, h
+
+
+def mau(f, dau):
+    """Đọc đến EOF thật để lỗi gzip, JSON hoặc tệp bị cắt không thành số 0."""
+    s = {}
+    with gzip.open(f, "rb") as doc:
+        for dong in doc:
+            dau.update(dong)
+        self.tam = []
+        self.tia = {}
+        self.thieu_nt = False
+        self.nt = {}
+        self.kieu = {}
+        self.kip = set()
+
+    def doc(self, s, d):
+        t, g = s["t"], s["gio"]
+        for k, raw in d.get("tho_tia", {}).items():
+            key = tuple(map(int, k.split(",")))
+            data = bytes.fromhex(raw)
+            self.nt[key] = data[0x31]
+            if key[2] == 0:
+                self.kieu[key[1]*15+key[0]] = 0 < data[0x2f] < 24
+        for k, raw in d.get("tho_bong", {}).items():
+            if bytes.fromhex(raw)[0x5c]:
+                self.kip.add(int(k))
+        if "tia" in d and any((c,r,l,h) not in self.nt for c,r,_,l,h in d["tia"]):
+            self.thieu_nt = True
+        song = set(tia_song(s["tia"], self.nt))
+        vung = {i for i, _, _ in song}
+        moi = {b[0]: b for b in s["bong"]}
+        mat = {}
+        for id_ in self.cu.keys() - moi.keys():
+            b = self.bong[id_]
+            b.update(mat=t, no=g)
+--- a/Bot_auto/nao_pro/kiem_pro.py
+@@ -1018,11 +1018,121 @@ def kiem_trung():
+-        n.mon._xa_xet(None, n.now + 1.0); x = ten(sk, "pro_xet_mon"); n.mon._kq_mo("dinh", s["t"], i0, (
+Mon Dec 21 14:58:07 +07 2026
+     545 /private/tmp/hlm3a.U6lyy9gA/noi_0_1_134115
+     541 /private/tmp/hlm3a.U6lyy9gA/noi_1_1_134115
+    1086 total
+
+apply patch
+patch: completed
+/private/tmp/hlm3a_noi.gsZI1tKG/doi_tam_dinh_hlm.py
+diff --git a//private/tmp/hlm3a_noi.gsZI1tKG/doi_tam_dinh_hlm.py b//private/tmp/hlm3a_noi.gsZI1tKG/doi_tam_dinh_hlm.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..c337de0c4122f750ab05197961bc4cd0779dafc3
+--- /dev/null
++++ b//private/tmp/hlm3a_noi.gsZI1tKG/doi_tam_dinh_hlm.py
+@@ -0,0 +1,39 @@
++import gzip,json,sys
++from pathlib import Path
++from collections import Counter
++import statistics
++
++def main():
++    ds = json.load(open(Path(sys.argv[1])/"nhan.json"))
++    pins = [a for a in ds if a["kieu"]=="dinh"]
++    times = []
++    for f in sorted(set(a["f"] for a in pins)):
++        flags = {}
++        centers = {}
++        last = set()
++        rays = []
++        with gzip.open(Path("do_dac/ban_ghi")/f"20261221_{f}_pro.jsonl.gz","rt") as stream:
++            for line in stream:
++                x = json.loads(line)
++                if "phim" in x or "sk" in x or "t" not in x:continue
++                if "tia" in x: rays=x["tia"]
++                for k,raw in x.get("tho_tia",{}).items():
++                    flags[tuple(map(int,k.split(",")))] = bytes.fromhex(raw)[0x31]
++                active = {r*15+c for c,r,life,kind,h in rays if kind==0 and life>.25 and flags.get((c,r,kind,h))==0}
++                for tile in active-last:centers.setdefault(tile,[]).append(x["t"])
++                last=active
++        part = [a for a in pins if a["f"]==f]
++        ok=0
++        for a in part:
++            z=a["z"]
++            obs=[t-a["t"] for t in centers.get(z["o"],()) if a["t"]<t<a["t"]+1.0]
++            if obs and z["no"] and abs(obs[0]-z["no_sau"])<=.00051:
++                ok+=1
++                times.append(1000*obs[0])
++        print(f,len(part),sum(a["z"]["no"] for a in part),ok)
++    print("ms",len(times),round(min(times),1),round(statistics.median(times),1),round(max(times),1))
++    print("nhan",Counter(k for a in ds for k in a["z"]["kq"].values()))
++    print("cung_mau",sum(bool(a["z"]["cung_mau"]) for a in ds))
++    assert len(times)==len(pins)==18
++
++if __name__=="__main__":main()
+diff --git a/Bot_auto/nao_pro/kiem_pro.py b/Bot_auto/nao_pro/kiem_pro.py
+index 0265803dfd0f61908be48413e746980c6bf809ce..6c17c77f1eba2dc9cb8c8f62dc8aa8c28da5afa7
+--- a/Bot_auto/nao_pro/kiem_pro.py
++++ b/Bot_auto/nao_pro/kiem_pro.py
+@@ -1018,9 +1018,15 @@
+     xem("trúng: mọi sự kiện pro_* của phần xét món: khoá \"vi\" (nếu có) là CHUỖI, lý do từng địch nằm ở P_vi (dict); biểu thức đếm của dien_tap.py không văng", khoa_vi)
+ 
+     def ghi_lai():
++        from kieu import Tia
+         n, b, tam, q, s, sk = ban([(9, 6)]); id_ = s["nguoi"][1]["id"]; kq = ttm.KQ("remote", {id_: 0.4}, 0.4, False, "p_thap", {}, (id_, 0.7, 99, None, 0.03)); n.mon.tr.tinh = lambda *a, **k: kq      # chỉ thử phần GHI: P cố định 0,4 (dưới ngưỡng)
+         for _ in range(3): bam = thu_kip(n, b, i0); n.now += 0.025
+-        n.mon._xa_xet(None, n.now + 1.0); x = ten(sk, "pro_xet_mon"); n.mon._kq_mo("dinh", s["t"], i0, (), kq); q, s = tiep(n, b, tam, s, [0.05, 0.1, 0.2, 0.2, 0.1], {"nhot": 1}); r = ten(sk, "pro_mon_kq")
++        n.mon._xa_xet(None, n.now + 1.0); x = ten(sk, "pro_xet_mon"); n.mon._kq_mo("dinh", s["t"], i0, (), kq)
++        # Tâm Đinh 97 nổ trước. Tia sang phải tới 99 sau 33 ms, chồng thân máy 480 px².
++        b.mau = b.mau._replace(tia=(Tia(7, 6, 0.48, 0, 0), Tia(8, 6, 0.64, 1, 2)))
++        q, s = tiep(n, b, tam, s, [0.08], {"nhot": 0})
++        b.mau = b.mau._replace(tia=b.mau.tia + (Tia(9, 6, 0.64, 1, 2),))
++        q, s = tiep(n, b, tam, s, [0.033, 0.1, 0.2, 0.1], {"nhot": 1}); r = ten(sk, "pro_mon_kq")
+         return (not bam and len(x) == 1 and x[0]["n"] == 3 and x[0]["mon"] == "remote" and not x[0]["bam"] and x[0]["ly_do"] == "p_thap" and id_ in x[0]["P"] and x[0]["nhanh"] and len(r) == 1 and r[0]["kq"].get(id_) == "nhot" and r[0]["trung"] == 1 and id_ in r[0]["P"]), bam, x, r
+     xem("trúng: 3 nhịp xét liên tiếp cùng đòn (không bấm vì P thấp) gộp MỘT dòng pro_xet_mon có P + nhánh lớn nhất + lý do; cú đã bấm thì sau lúc nổ ghi pro_mon_kq kết quả thật từng địch", ghi_lai)
+ 
+@@ -1083,6 +1089,19 @@
+         return len(z) == 1 and not z[0]["no"] and not z[0]["trung"] and i in z[0]["P"], z
+     xem("3A sửa · Không thấy tâm Đinh thì không lấy nhốt sau 50 ms làm nhãn trúng", khong_tam)
+ 
++    def moc_nhot():
++        def thu(san):
++            n, b, tam, q, s, sk = ban([(8, 6)])
++            i = b.may[0].id
++            if san: q, s = tiep(n, b, tam, s, [0.01], {"nhot": 1})
++            n.mon._kq_mo("dinh", n.now, i0, (), ttm.KQ("pin", {i: 0.8}, 0.8, True, "", {}, None))
++            tiep(n, b, tam, s, [0.05, 0.2, 0.2], {"nhot": 1})
++            z = ten(sk, "pro_mon_kq")[0]
++            return z["kq"][i], z["trung"]
++        a, b, c = thu(True), thu(False), nhan_dinh(340, 260, "nhot", True)[:2]
++        return (a, b, c) == (("dang_nhot", 0), ("nhot_khong_ro", 0), ("nhot_truoc_no", 0)), a, b, c
++    xem("3A sửa · Tách nhốt sẵn, nhốt sau bấm thiếu tâm và nhốt trước nổ", moc_nhot)
++
+     def ghi_cao():
+         n, b, tam, q, s, sk = ban([(8, 6)])
+         for p, ly_do in ((0.91, "cua_bac"), (0.2, "p_thap")):
+diff --git a/Bot_auto/nao_pro/mon_danh.py b/Bot_auto/nao_pro/mon_danh.py
+index 9102bec7c302784552838bcf6f6bf486fa99fcfc..7e7c42cd7c1fcf3d26415a6055d049985088c8f3
+--- a/Bot_auto/nao_pro/mon_danh.py
++++ b/Bot_auto/nao_pro/mon_danh.py
+@@ -182,7 +182,8 @@
+                                 ids=tuple(i for i in ids if i is not None), P=dict(kq.P) if kq else {},
+                                 vi=dict(kq.vi) if kq else {}, tong=kq.tong if kq else None,
+                                 cu={e.id: (e.nhot, e.khien, e.bat_tu) for e in n.ban.may},
+-                                tia_cu=self._tia_song(), tia={}, tam={}, nguon=set(), trong=set(), cung_mau=set(), kq={}, t_no=None))
++                                tia_cu=self._tia_song(), tia={}, tam={}, nguon=set(), trong=set(), cung_mau=set(),
++                                kq={e.id: "dang_nhot" for e in n.ban.may if e.nhot}, t_no=None))
+ 
+     def _tia_don(self, z, now, song):
+         """Tâm cùng đợt chỉ thuộc chuỗi khi nối được từ gốc. Ghép thân tia theo hướng và giờ lan."""
+@@ -241,21 +242,25 @@
+                 cu = z["cu"].get(e.id)
+                 if cu is None: continue
+                 z["cu"][e.id] = (e.nhot, e.khien, e.bat_tu)
+-                if z["kq"].get(e.id) in ("nhot", "mat_khien"): continue
++                if z["kq"].get(e.id) in ("nhot", "mat_khien", "dang_nhot"): continue
+                 trung = now <= han and vung and nua_o.chong(e.x2, e.y2, vung.intersection(nua_o.o_than(e.x2, e.y2))) >= nua_o.MAC_DINH["dt_dinh"]
+                 if trung: z["trong"].add(e.id)
+-                if cu[0]:
+-                    if z["t_no"] is None or now == z["t_no"]: z["kq"].setdefault(e.id, "dang_nhot")
+-                elif trung and (e.nhot or e.khien and not cu[1]):
++                if cu[0]: continue
++                if trung and (e.nhot or e.khien and not cu[1]):
+                     z["kq"][e.id] = "nhot" if e.nhot else "mat_khien"
+                     if now == z["t_no"]: z["cung_mau"].add(e.id)
+-                elif z["t_no"] is None or now == z["t_no"] or trung:
+-                    if e.khien or e.bat_tu: z["kq"].setdefault(e.id, "gap_khien")
+-                    elif e.nhot: z["kq"].setdefault(e.id, "dang_nhot")
++                elif e.nhot and z["t_no"] is None:
++                    # Cờ mới bật sau bấm. Chưa có bằng chứng đòn này gây nhốt.
++                    z["kq"][e.id] = "nhot_truoc_no"
++                elif (z["t_no"] is None or now == z["t_no"] or trung) and (e.khien or e.bat_tu):
++                    z["kq"].setdefault(e.id, "gap_khien")
+             if not het and now < han: continue
+             self.cho_kq.remove(z)
+             xem = set(z["P"]) | set(z["vi"]) | z["trong"]
+             kq = {i: z["kq"].get(i, "thoat") for i in xem}
++            if z["t_no"] is None:
++                for i in kq:
++                    if kq[i] == "nhot_truoc_no": kq[i] = "nhot_khong_ro"
+             self.sk("pro_mon_kq", kieu=z["kieu"], o=z["o"], gio=z["gio"], no=z["t_no"] is not None, no_sau=None if z["t_no"] is None else round(z["t_no"] - z["t"], 3), P={i: round(p, 2) for i, p in z["P"].items()}, tong=None if z["tong"] is None else round(z["tong"], 2),
+                     kq=kq, trung=sum(k in ("nhot", "mat_khien") for k in kq.values()), trong_vung=sorted(z["trong"]),
+                     nguon=sorted(z["nguon"]), cung_mau=sorted(z["cung_mau"]))
+diff --git a/Bot_auto/tai_lieu/phan_tich/20261221_buoc3_goi_a_sua1.md b/Bot_auto/tai_lieu/phan_tich/20261221_buoc3_goi_a_sua1.md
+index 153ee7ef28665827d17680f7e8035dae7f5dc639..c959656b0c790a0acebbd55ca4fe833e488a1c4c
+--- a/Bot_auto/tai_lieu/phan_tich/20261221_buoc3_goi_a_sua1.md
++++ b/Bot_auto/tai_lieu/phan_tich/20261221_buoc3_goi_a_sua1.md
+@@ -1,5 +1,5 @@
++CÓ ĐỔI CODE LẦN NỐI
+ # Bước 3 gói A sau lô 15 và 16
+-
+ Nền 0abbb53. Giữ chi_ghi = ["remote"].
+ 1. `TinhTrung._du, _cham, tinh` cộng diện tích thân trên các ô cùng có tia. Xét giờ lan, tia đang cháy và tia quả khác.
+ 2. `_nhanh` chia lại theo tổng còn lại. Cách này giữ tỉ lệ các hướng đã chọn.
+
+exec
+/bin/zsh -lc 'cd Bot_auto && P=$HOME/SacNuocAutoClick/.venv/bin/python; D=/private/tmp/hlm3a.U6lyy9gA; export PYTHONDONTWRITEBYTECODE=1; date; grep -c "''^ĐẠT" "$D/tay_noi"; grep "tính p50" "$D"/noi_*; wc -l "$D/noi_"*' in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+Mon Dec 21 14:58:23 +07 2026
+126
+     936 /private/tmp/hlm3a.U6lyy9gA/noi_0_1_134115
+     935 /private/tmp/hlm3a.U6lyy9gA/noi_1_1_134115
+    1871 total
+
+exec
+/bin/zsh -lc 'cd Bot_auto && P=$HOME/SacNuocAutoClick/.venv/bin/python; D=/private/tmp/hlm3a.U6lyy9gA; export PYTHONDONTWRITEBYTECODE=1; date; ls -l "$D/goc/nao_pro"/{mon_danh,tinh_trung}.py; for f in mon_danh tinh_trung vong_pro; do git show 0abbb53:Bot_auto/nao_pro/$f.py | cmp - "$D/goc/nao_pro/$f.py" && echo "$f goc ok"; done; grep -c "''^ĐẠT" "$D/tay_noi"; grep "tính p50" "$D"/noi_*; git status --short -- nao_pro tai_lieu/phan_tich/20261221_buoc3_goi_a_sua1.md' in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+Mon Dec 21 14:58:32 +07 2026
+-rw-r--r--@ 1 mai.ngx  wheel  71649 Dec 21 13:20 /private/tmp/hlm3a.U6lyy9gA/goc/nao_pro/mon_danh.py
+-rw-r--r--@ 1 mai.ngx  wheel  18749 Dec 21 13:20 /private/tmp/hlm3a.U6lyy9gA/goc/nao_pro/tinh_trung.py
+mon_danh goc ok
+tinh_trung goc ok
+vong_pro goc ok
+126
+ M nao_pro/kiem_pro.py
+ M nao_pro/mon_danh.py
+ M nao_pro/tinh_trung.py
+?? tai_lieu/phan_tich/20261221_buoc3_goi_a_sua1.md
+
+exec
+/bin/zsh -lc 'cd Bot_auto && P=$HOME/SacNuocAutoClick/.venv/bin/python; D=/private/tmp/hlm3a.U6lyy9gA; export PYTHONDONTWRITEBYTECODE=1; date; grep -c "''^ĐẠT" "$D/tay_noi"; grep "tính p50" "$D"/noi_*; wc -l "$D/noi_"*; tail -n 15 tai_lieu/de_bai/codex_sua_buoc3_goi_a.txt | cut -c1-210' in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+Mon Dec 21 14:58:55 +07 2026
+126
+/private/tmp/hlm3a.U6lyy9gA/noi_0_1_134115:20261221_134115_pro.jsonl.gz: tính p50 3.18 p99 6.58 ms
+/private/tmp/hlm3a.U6lyy9gA/noi_1_1_134115:20261221_134115_pro.jsonl.gz: tính p50 3.13 p99 6.29 ms
+    1482 /private/tmp/hlm3a.U6lyy9gA/noi_0_1_134115
+     412 /private/tmp/hlm3a.U6lyy9gA/noi_0_1_135408
+    1473 /private/tmp/hlm3a.U6lyy9gA/noi_1_1_134115
+     416 /private/tmp/hlm3a.U6lyy9gA/noi_1_1_135408
+    3783 total
+    ca nhãn "khiên bật trước nổ → gap_khien"; ca nhãn "máy ngoài vùng bị nhốt do bom khác → không tính cho đòn".
+ b. CHẤM LẠI P trước → sau khi sửa, đặt cạnh phép cũ: (1) bộ mẫu 289 đòn (Brier cả bộ + tách món + tập kiểm lô 5–11; trước khi sửa: cũ 0,226 → mới 0,170); (2) 42 cú bấm của 6 trận mới lô 15 + 16 với NHÃN ĐÃ SỬA
+    (trước khi sửa: 0,234 → 0,274). Phải nêu rõ: sau sửa P mới hơn hay kém phép cũ ở từng món, trên từng tập. Không đạt thì KHÔNG tự chỉnh thông số cho đẹp: báo số thật.
+ c. Số cú bấm trên phát lại: với P sau sửa, trong các cú Phi tiêu + Đinh mà bản 0abbb53 đã bấm ở 6 trận mới, bao nhiêu cú sẽ KHÔNG bấm nữa và ngược lại (ước lượng; nêu cách tính).
+ d. `PY nao_pro/vong_pro.py --xem` 2 trận lô 16 bản mới (134115, 135408) không văng; thời gian tính p99 không tăng quá 10 %.
+ e. Chạy 1 lượt diễn tập ngắn qua nang.sh (nao_pro/dien_tap.py, xem cách gọi trong cham/kiem_nhanh.sh) để chắc khoá mới trong sự kiện không làm văng bộ kiểm (gói A từng văng 40 / 40 vì khoá `vi` khác kiểu).
+ Người điều phối sẽ chạy bộ lọc `cham/kiem_nhanh.sh`; bạn KHÔNG chạy bộ đó.
+
+LUẬT
+- Được sửa ĐÚNG: nao_pro/tinh_trung.py, nao_pro/mon_danh.py, nao_pro/kiem_pro.py (chỉ THÊM ca), nao_pro/thong_so_pro.json (chỉ khối `trung`: thêm khoá, hoặc đổi `tre.tieu_muon` theo việc 7). KHÔNG sửa: nao_pro/
+- KHÔNG chạy gì đụng game, không gửi phím / chuột, không mở socket /tmp/sacnuoc_*, không chạy danh_lo.py / phong_lo.py / truoc_tran.py / vong_pro.py --choi.
+- Lệnh nặng qua do_dac/nang.sh, chạy xong là THOÁT (không giữ một phiên python tương tác mở suốt buổi trong nang.sh: nó giữ khoá chung làm tool không rời được phòng). Đứng chờ quá 2 phút = đang có trận thật: là
+- Script tạm ở thư mục con mới dưới /private/tmp, chạy python -I. Sửa bằng apply_patch. Đừng in nguyên văn log / bản ghi.
+- PY = ~/SacNuocAutoClick/.venv/bin/python.
+- BÁO CÁO: tai_lieu/phan_tich/20261221_buoc3_goi_a_sua1.md (tối đa ~35 dòng): từng việc sửa gì ở hàm nào; bảng số a–e (trước → sau); đề xuất thông số nếu có; chuyện bảng điểm; điều còn lo. VIẾT FILE SỚM (sau vi
+
+codex
+Mình đã kiểm tra bản dùng để so p99. Ba tệp `mon_danh.py`, `tinh_trung.py` và `vong_pro.py` đều khớp `0abbb53`. Mình đo ba lượt theo cặp, cho hai bản chạy cùng lúc trên cùng trận.
+ succeeded in 102837ms:
+nice: setpriority: Operation not permitted
+0
+144
+nice: setpriority: Operation not permitted
+Counter({('dinh', 'nhot'): 12, ('kip', 'gap_khien'): 11, ('dinh', 'thoat'): 3, ('nem', 'gap_khien'): 3, ('nem', 'nhot'): 3, ('dinh', 'gap_khien'): 3, ('kip', 'nhot'): 3, ('kip', 'thoat'): 2, ('kip', 'mat_khien'): 1, ('nem', 'thoat'): 1})
+nice: setpriority: Operation not permitted
+tat 277 187 0.22593 0.17029 0.16083 doiP 73
+dinh 109 95 0.09235 0.07706 0.07799 doiP 32
+nem 58 37 0.24048 0.21291 0.20891 doiP 21
+kip 110 55 0.35061 0.2402 0.21756 doiP 20
+dat 108 55 0.29569 0.33404 0.25795 doiP 91
+tat 194 132 0.20805 0.17711 0.1623 doiP 56
+dinh 73 63 0.09857 0.08071 0.08243 doiP 22
+nem 43 27 0.23858 0.18313 0.17549 doiP 17
+kip 78 42 0.29368 0.26402 0.22978 doiP 17
+dat 76 42 0.31252 0.38725 0.28323 doiP 65
+tat 40 31 0.23408 0.27388 0.27985 0.27388 doiP 9
+dinh 16 12 0.17696 0.24405 0.25157 0.24405 doiP 4
+nem 7 6 0.17567 0.14204 0.15579 0.14204 doiP 3
+kip 17 13 0.3119 0.35623 0.35754 0.35623 doiP 2
+dat 17 13 0.182 0.39237 0.07729 0.39237 doiP 15
+tat 42 19 0.28722 0.30282 0.31041 0.30282 doiP 9
+dinh 18 12 0.21286 0.26602 0.27271 0.26602 doiP 4
+nem 7 3 0.28424 0.45347 0.47579 0.45347 doiP 3
+kip 17 4 0.36719 0.27976 0.28225 0.27976 doiP 2
+dat 17 4 0.49729 0.30531 0.5067 0.30531 doiP 15
+tat 40 19 0.27659 0.29587 0.30385 0.29587 doiP 9
+dinh 16 12 0.17696 0.24405 0.25157 0.24405 doiP 4
+nem 7 3 0.28424 0.45347 0.47579 0.45347 doiP 3
+kip 17 4 0.36719 0.27976 0.28225 0.27976 doiP 2
+dat 17 4 0.49729 0.30531 0.5067 0.30531 doiP 15
+
+exec
+/bin/zsh -lc 'cd Bot_auto && P=$HOME/SacNuocAutoClick/.venv/bin/python; D=/private/tmp/hlm3a.U6lyy9gA; export PYTHONDONTWRITEBYTECODE=1; do_dac/nang.sh "$P" -I "/private/tmp/hlm3a_noi.gsZI1tKG/doi_tam_dinh_hlm.py" "$D"; do_dac/nang.sh "$P" -I "$D/tay_hlm.py" cu > "$D/tay_noi_cu"; grep -c '"'"'^ĐẠT'"' \""'$D/tay_noi_cu"; grep -c '"'"'^SAI  3A sửa'"' \""'$D/tay_noi_cu"; grep '"'"'^SAI'"' \""'$D/tay_noi_cu" | cut -c1-65; date; grep "tính p50" "$D"/noi_*' in /Users/mai.ngx/BomberTool
+ succeeded in 2386ms:
+nice: setpriority: Operation not permitted
+132426 3 3 3
+133057 3 3 3
+133726 3 3 3
+134115 3 3 3
+134737 3 3 3
+135408 3 3 3
+ms 18 55.5 78.2 100.9
+nhan Counter({'nhot': 28, 'gap_khien': 27, 'thoat': 25, 'mat_khien': 2, 'dang_nhot': 2})
+cung_mau 9
+nice: setpriority: Operation not permitted
+10
+10
+SAI  trúng: 3 nhịp xét liên tiếp cùng đòn (không bấm vì P thấp) g
+SAI  3A sửa · Thân (315,270) trên 97/112/113 chồng 414 px², xét c
+SAI  3A sửa · Tâm 97 chạy phải 88 px, tổng nhánh bằng một 0.80045
+SAI  3A sửa · Khiên bật trước nổ là gap_khien, sau nổ trên tia mớ
+SAI  3A sửa · Không nhận nhốt do bom ô 19 hay nhốt trước lúc nổ d
+SAI  3A sửa · Nhận nhốt ở ô 113 do đúng tâm 98 nổ lây, bỏ tâm 19 
+SAI  3A sửa · Không thấy tâm Đinh thì không lấy nhốt sau 50 ms là
+SAI  3A sửa · Tách nhốt sẵn, nhốt sau bấm thiếu tâm và nhốt trước
+SAI  3A sửa · Giữ lý do cuối và lý do tại đỉnh P của nhóm [{'mon'
+SAI  3A sửa · Đặt Đinh đã ghi P dù chưa Space ['pin'] []
+SAI  3A sửa · Giờ kích dùng cho P tính tới mép thân và tôn trọng 
+Mon Dec 21 14:59:38 +07 2026
+/private/tmp/hlm3a.U6lyy9gA/noi_0_1_134115:20261221_134115_pro.jsonl.gz: tính p50 3.18 p99 6.58 ms
+/private/tmp/hlm3a.U6lyy9gA/noi_0_1_135408:20261221_135408_pro.jsonl.gz: tính p50 2.83 p99 5.91 ms
+/private/tmp/hlm3a.U6lyy9gA/noi_1_1_134115:20261221_134115_pro.jsonl.gz: tính p50 3.13 p99 6.29 ms
+/private/tmp/hlm3a.U6lyy9gA/noi_1_1_135408:20261221_135408_pro.jsonl.gz: tính p50 2.77 p99 7.57 ms
+
+exec
+/bin/zsh -lc 'cd Bot_auto && P=$HOME/SacNuocAutoClick/.venv/bin/python; D=/private/tmp/hlm3a.U6lyy9gA; export PYTHONDONTWRITEBYTECODE=1; head -1 "$D/tay_noi_cu" | cut -c1-145; grep '"'"'^SAI  trúng:'"' \""'$D/tay_noi_cu" | tail -c 650; date; wc -l "$D"/noi_*; rg '"'trung|dinh' \""'$D/br_noi" | head -1' in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+ĐẠT  trúng: địch đang khiên (đồng hồ khiên trong bộ nhớ còn 1,5 s) -> P = 0, lý do dich_khien, KHÔNG bấm Bóng điều khiển; không khiên thì P >= 0,
+SAI  trúng: 3 nhịp xét liên tiếp cùng đòn (không bấm vì P thấp) gộp MỘT dòng pro_xet_mon có P + nhánh lớn nhất + lý do; cú đã bấm thì sau lúc nổ ghi pro_mon_kq kết quả thật từng địch False [{'mon': 'remote', 'o': 97, 'gio': 13.21, 'dai': 0.05, 'n': 3, 'n_dat': 0, 'bam': False, 'ly_do': 'p_thap', 'p_cu': 0.0, 'luc_cao': 0.05, 'bat': True, 'P': {'may0': 0.4}, 'tong': 0.4, 'nhanh': ('may0', 0.7, 99, None, 0.03), 'P_vi': {}}] []
+Mon Dec 21 14:59:45 +07 2026
+    1482 /private/tmp/hlm3a.U6lyy9gA/noi_0_1_134115
+    1069 /private/tmp/hlm3a.U6lyy9gA/noi_0_1_135408
+     745 /private/tmp/hlm3a.U6lyy9gA/noi_0_2_134115
+    1473 /private/tmp/hlm3a.U6lyy9gA/noi_1_1_134115
+    1083 /private/tmp/hlm3a.U6lyy9gA/noi_1_1_135408
+     667 /private/tmp/hlm3a.U6lyy9gA/noi_1_2_134115
+    6519 total
+dinh 109 95 0.09235 0.07706 0.07799 doiP 32
+
+apply patch
+patch: completed
+/Users/mai.ngx/BomberTool/Bot_auto/nao_pro/kiem_pro.py
+diff --git a//private/tmp/hlm3a_noi.gsZI1tKG/doi_tam_dinh_hlm.py b//private/tmp/hlm3a_noi.gsZI1tKG/doi_tam_dinh_hlm.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..c337de0c4122f750ab05197961bc4cd0779dafc3
+--- /dev/null
++++ b//private/tmp/hlm3a_noi.gsZI1tKG/doi_tam_dinh_hlm.py
+@@ -0,0 +1,39 @@
++import gzip,json,sys
++from pathlib import Path
++from collections import Counter
++import statistics
++
++def main():
++    ds = json.load(open(Path(sys.argv[1])/"nhan.json"))
++    pins = [a for a in ds if a["kieu"]=="dinh"]
++    times = []
++    for f in sorted(set(a["f"] for a in pins)):
++        flags = {}
++        centers = {}
++        last = set()
++        rays = []
++        with gzip.open(Path("do_dac/ban_ghi")/f"20261221_{f}_pro.jsonl.gz","rt") as stream:
++            for line in stream:
++                x = json.loads(line)
++                if "phim" in x or "sk" in x or "t" not in x:continue
++                if "tia" in x: rays=x["tia"]
++                for k,raw in x.get("tho_tia",{}).items():
++                    flags[tuple(map(int,k.split(",")))] = bytes.fromhex(raw)[0x31]
++                active = {r*15+c for c,r,life,kind,h in rays if kind==0 and life>.25 and flags.get((c,r,kind,h))==0}
++                for tile in active-last:centers.setdefault(tile,[]).append(x["t"])
++                last=active
++        part = [a for a in pins if a["f"]==f]
++        ok=0
++        for a in part:
++            z=a["z"]
++            obs=[t-a["t"] for t in centers.get(z["o"],()) if a["t"]<t<a["t"]+1.0]
++            if obs and z["no"] and abs(obs[0]-z["no_sau"])<=.00051:
++                ok+=1
++                times.append(1000*obs[0])
++        print(f,len(part),sum(a["z"]["no"] for a in part),ok)
++    print("ms",len(times),round(min(times),1),round(statistics.median(times),1),round(max(times),1))
++    print("nhan",Counter(k for a in ds for k in a["z"]["kq"].values()))
++    print("cung_mau",sum(bool(a["z"]["cung_mau"]) for a in ds))
++    assert len(times)==len(pins)==18
++
++if __name__=="__main__":main()
+diff --git a/Bot_auto/nao_pro/kiem_pro.py b/Bot_auto/nao_pro/kiem_pro.py
+index 0265803dfd0f61908be48413e746980c6bf809ce..f359d66177b6ab625b35b963754791e1657e505d
+--- a/Bot_auto/nao_pro/kiem_pro.py
++++ b/Bot_auto/nao_pro/kiem_pro.py
+@@ -1018,9 +1018,15 @@
+     xem("trúng: mọi sự kiện pro_* của phần xét món: khoá \"vi\" (nếu có) là CHUỖI, lý do từng địch nằm ở P_vi (dict); biểu thức đếm của dien_tap.py không văng", khoa_vi)
+ 
+     def ghi_lai():
++        from kieu import Tia
+         n, b, tam, q, s, sk = ban([(9, 6)]); id_ = s["nguoi"][1]["id"]; kq = ttm.KQ("remote", {id_: 0.4}, 0.4, False, "p_thap", {}, (id_, 0.7, 99, None, 0.03)); n.mon.tr.tinh = lambda *a, **k: kq      # chỉ thử phần GHI: P cố định 0,4 (dưới ngưỡng)
+         for _ in range(3): bam = thu_kip(n, b, i0); n.now += 0.025
+-        n.mon._xa_xet(None, n.now + 1.0); x = ten(sk, "pro_xet_mon"); n.mon._kq_mo("dinh", s["t"], i0, (), kq); q, s = tiep(n, b, tam, s, [0.05, 0.1, 0.2, 0.2, 0.1], {"nhot": 1}); r = ten(sk, "pro_mon_kq")
++        n.mon._xa_xet(None, n.now + 1.0); x = ten(sk, "pro_xet_mon"); n.mon._kq_mo("dinh", s["t"], i0, (), kq)
++        # Tâm Đinh 97 nổ trước. Tia sang phải tới 99 sau 33 ms, chồng thân máy 480 px².
++        b.mau = b.mau._replace(tia=(Tia(7, 6, 0.48, 0, 0), Tia(8, 6, 0.64, 1, 2)))
++        q, s = tiep(n, b, tam, s, [0.08], {"nhot": 0})
++        b.mau = b.mau._replace(tia=b.mau.tia + (Tia(9, 6, 0.64, 1, 2),))
++        q, s = tiep(n, b, tam, s, [0.033, 0.1, 0.2, 0.2], {"nhot": 1}); r = ten(sk, "pro_mon_kq")
+         return (not bam and len(x) == 1 and x[0]["n"] == 3 and x[0]["mon"] == "remote" and not x[0]["bam"] and x[0]["ly_do"] == "p_thap" and id_ in x[0]["P"] and x[0]["nhanh"] and len(r) == 1 and r[0]["kq"].get(id_) == "nhot" and r[0]["trung"] == 1 and id_ in r[0]["P"]), bam, x, r
+     xem("trúng: 3 nhịp xét liên tiếp cùng đòn (không bấm vì P thấp) gộp MỘT dòng pro_xet_mon có P + nhánh lớn nhất + lý do; cú đã bấm thì sau lúc nổ ghi pro_mon_kq kết quả thật từng địch", ghi_lai)
+ 
+@@ -1083,6 +1089,19 @@
+         return len(z) == 1 and not z[0]["no"] and not z[0]["trung"] and i in z[0]["P"], z
+     xem("3A sửa · Không thấy tâm Đinh thì không lấy nhốt sau 50 ms làm nhãn trúng", khong_tam)
+ 
++    def moc_nhot():
++        def thu(san):
++            n, b, tam, q, s, sk = ban([(8, 6)])
++            i = b.may[0].id
++            if san: q, s = tiep(n, b, tam, s, [0.01], {"nhot": 1})
++            n.mon._kq_mo("dinh", n.now, i0, (), ttm.KQ("pin", {i: 0.8}, 0.8, True, "", {}, None))
++            tiep(n, b, tam, s, [0.05, 0.2, 0.2], {"nhot": 1})
++            z = ten(sk, "pro_mon_kq")[0]
++            return z["kq"][i], z["trung"]
++        a, b, c = thu(True), thu(False), nhan_dinh(340, 260, "nhot", True)[:2]
++        return (a, b, c) == (("dang_nhot", 0), ("nhot_khong_ro", 0), ("nhot_truoc_no", 0)), a, b, c
++    xem("3A sửa · Tách nhốt sẵn, nhốt sau bấm thiếu tâm và nhốt trước nổ", moc_nhot)
++
+     def ghi_cao():
+         n, b, tam, q, s, sk = ban([(8, 6)])
+         for p, ly_do in ((0.91, "cua_bac"), (0.2, "p_thap")):
+diff --git a/Bot_auto/nao_pro/mon_danh.py b/Bot_auto/nao_pro/mon_danh.py
+index 9102bec7c302784552838bcf6f6bf486fa99fcfc..7e7c42cd7c1fcf3d26415a6055d049985088c8f3
+--- a/Bot_auto/nao_pro/mon_danh.py
++++ b/Bot_auto/nao_pro/mon_danh.py
+@@ -182,7 +182,8 @@
+                                 ids=tuple(i for i in ids if i is not None), P=dict(kq.P) if kq else {},
+                                 vi=dict(kq.vi) if kq else {}, tong=kq.tong if kq else None,
+                                 cu={e.id: (e.nhot, e.khien, e.bat_tu) for e in n.ban.may},
+-                                tia_cu=self._tia_song(), tia={}, tam={}, nguon=set(), trong=set(), cung_mau=set(), kq={}, t_no=None))
++                                tia_cu=self._tia_song(), tia={}, tam={}, nguon=set(), trong=set(), cung_mau=set(),
++                                kq={e.id: "dang_nhot" for e in n.ban.may if e.nhot}, t_no=None))
+ 
+     def _tia_don(self, z, now, song):
+         """Tâm cùng đợt chỉ thuộc chuỗi khi nối được từ gốc. Ghép thân tia theo hướng và giờ lan."""
+@@ -241,21 +242,25 @@
+                 cu = z["cu"].get(e.id)
+                 if cu is None: continue
+                 z["cu"][e.id] = (e.nhot, e.khien, e.bat_tu)
+-                if z["kq"].get(e.id) in ("nhot", "mat_khien"): continue
++                if z["kq"].get(e.id) in ("nhot", "mat_khien", "dang_nhot"): continue
+                 trung = now <= han and vung and nua_o.chong(e.x2, e.y2, vung.intersection(nua_o.o_than(e.x2, e.y2))) >= nua_o.MAC_DINH["dt_dinh"]
+                 if trung: z["trong"].add(e.id)
+-                if cu[0]:
+-                    if z["t_no"] is None or now == z["t_no"]: z["kq"].setdefault(e.id, "dang_nhot")
+-                elif trung and (e.nhot or e.khien and not cu[1]):
++                if cu[0]: continue
++                if trung and (e.nhot or e.khien and not cu[1]):
+                     z["kq"][e.id] = "nhot" if e.nhot else "mat_khien"
+                     if now == z["t_no"]: z["cung_mau"].add(e.id)
+-                elif z["t_no"] is None or now == z["t_no"] or trung:
+-                    if e.khien or e.bat_tu: z["kq"].setdefault(e.id, "gap_khien")
+-                    elif e.nhot: z["kq"].setdefault(e.id, "dang_nhot")
++                elif e.nhot and z["t_no"] is None:
++                    # Cờ mới bật sau bấm. Chưa có bằng chứng đòn này gây nhốt.
++                    z["kq"][e.id] = "nhot_truoc_no"
++                elif (z["t_no"] is None or now == z["t_no"] or trung) and (e.khien or e.bat_tu):
++                    z["kq"].setdefault(e.id, "gap_khien")
+             if not het and now < han: continue
+             self.cho_kq.remove(z)
+             xem = set(z["P"]) | set(z["vi"]) | z["trong"]
+             kq = {i: z["kq"].get(i, "thoat") for i in xem}
++            if z["t_no"] is None:
++                for i in kq:
++                    if kq[i] == "nhot_truoc_no": kq[i] = "nhot_khong_ro"
+             self.sk("pro_mon_kq", kieu=z["kieu"], o=z["o"], gio=z["gio"], no=z["t_no"] is not None, no_sau=None if z["t_no"] is None else round(z["t_no"] - z["t"], 3), P={i: round(p, 2) for i, p in z["P"].items()}, tong=None if z["tong"] is None else round(z["tong"], 2),
+                     kq=kq, trung=sum(k in ("nhot", "mat_khien") for k in kq.values()), trong_vung=sorted(z["trong"]),
+                     nguon=sorted(z["nguon"]), cung_mau=sorted(z["cung_mau"]))
+diff --git a/Bot_auto/tai_lieu/phan_tich/20261221_buoc3_goi_a_sua1.md b/Bot_auto/tai_lieu/phan_tich/20261221_buoc3_goi_a_sua1.md
+index 153ee7ef28665827d17680f7e8035dae7f5dc639..c959656b0c790a0acebbd55ca4fe833e488a1c4c
+--- a/Bot_auto/tai_lieu/phan_tich/20261221_buoc3_goi_a_sua1.md
++++ b/Bot_auto/tai_lieu/phan_tich/20261221_buoc3_goi_a_sua1.md
+@@ -1,5 +1,5 @@
++CÓ ĐỔI CODE LẦN NỐI
+ # Bước 3 gói A sau lô 15 và 16
+-
+ Nền 0abbb53. Giữ chi_ghi = ["remote"].
+ 1. `TinhTrung._du, _cham, tinh` cộng diện tích thân trên các ô cùng có tia. Xét giờ lan, tia đang cháy và tia quả khác.
+ 2. `_nhanh` chia lại theo tổng còn lại. Cách này giữ tỉ lệ các hướng đã chọn.
+
+exec
+/bin/zsh -lc 'cd Bot_auto && P=$HOME/SacNuocAutoClick/.venv/bin/python; D=/private/tmp/hlm3a.U6lyy9gA; export PYTHONDONTWRITEBYTECODE=1; do_dac/nang.sh "$P" -I "$D/tay_hlm.py" cu > "$D/tay_noi_cu"; grep -c '"'"'^ĐẠT'"' \""'$D/tay_noi_cu"; grep -c '"'"'^SAI  3A sửa'"' \""'$D/tay_noi_cu"; grep -c '"'"'^SAI  trúng:'"' \""'$D/tay_noi_cu"; do_dac/nang.sh "$P" nao_pro/kiem_pro.py --ban-tay > "$D/tay_noi"; rc=$?; echo $rc; grep -c '"'"'^ĐẠT'"' \""'$D/tay_noi"; grep '"'"'^SAI'"' \""'$D/tay_noi" | cut -c1-155; exit $rc' in /Users/mai.ngx/BomberTool
+codex
+Cả 18 cú Đinh đều có `no=True`. Mình đối chiếu trực tiếp từng tâm nổ trong 6 bản ghi. Cả 18 khớp ô và giờ, từ 55,5 đến 100,9 ms sau bấm. Không có cú nào cần sửa cách bắt nổ. Bộ bàn tay đã đạt 144/144 ở lượt đầu.
+exec
+/bin/zsh -lc 'cd Bot_auto && P=$HOME/SacNuocAutoClick/.venv/bin/python; D=/private/tmp/hlm3a.U6lyy9gA; export PYTHONDONTWRITEBYTECODE=1; date; grep '"'tính p50' \""'$D"/noi_*; rg -n '"'"'^def |class '"' \""'$D/doi_tam_dinh_hlm.py" 2>/dev/null || true; wc -l "$D/tay_noi"; rg -n '"'p99|tính p50' nao_pro/vong_pro.py | head" in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+Mon Dec 21 15:00:02 +07 2026
+/private/tmp/hlm3a.U6lyy9gA/noi_0_1_134115:20261221_134115_pro.jsonl.gz: tính p50 3.18 p99 6.58 ms
+/private/tmp/hlm3a.U6lyy9gA/noi_0_1_135408:20261221_135408_pro.jsonl.gz: tính p50 2.83 p99 5.91 ms
+/private/tmp/hlm3a.U6lyy9gA/noi_1_1_134115:20261221_134115_pro.jsonl.gz: tính p50 3.13 p99 6.29 ms
+/private/tmp/hlm3a.U6lyy9gA/noi_1_1_135408:20261221_135408_pro.jsonl.gz: tính p50 2.77 p99 7.57 ms
+       0 /private/tmp/hlm3a.U6lyy9gA/tay_noi
+170:    """luồng đọc giao mẫu xong thì ĐỢI não tính + gửi phím rồi mới nén / ghi file: hai luồng không tranh GIL (p99 mẫu -> phím). Não rảnh hoặc quá 12 ms thì không đợi"""
+458:    ds = sorted(v.tinh); print(f"{os.path.basename(f)}: tính p50 {ds[len(ds) // 2] * 1e3:.2f} p99 {ds[int(len(ds) * .99)] * 1e3:.2f} ms") if ds else None; return v
+
+exec
+/bin/zsh -lc 'cat Bot_auto/tai_lieu/phan_tich/20261221_buoc3_goi_a_sua1.md' in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+CÓ ĐỔI CODE LẦN NỐI
+# Bước 3 gói A sau lô 15 và 16
+Nền 0abbb53. Giữ chi_ghi = ["remote"].
+1. `TinhTrung._du, _cham, tinh` cộng diện tích thân trên các ô cùng có tia. Xét giờ lan, tia đang cháy và tia quả khác.
+2. `_nhanh` chia lại theo tổng còn lại. Cách này giữ tỉ lệ các hướng đã chọn.
+3. `MonDanh._kq_mo, _tia_song, _tia_don, _kq_nhip` theo ID và tâm mới (Đinh không cần ID), hướng tia và tâm nổ lây. Chỉ nhận chuyển cờ khi x2,y2 chồng đủ 316 px². Ghi `nguon, trong_vung, cung_mau`. Khiên có trước nổ là gap_khien.
+4. `canh_luot, _dinh, _bam` ghi `pro_dinh_dat` với P ngay lúc đặt ở cả hai lối. Giữ nguyên quyết định.
+5. `_ghi_xet, _xa_xet` thêm ly_do_cao, tong_cao, luc_dinh. Giữ lý do cuối và P lúc bấm.
+6. `_cho_kich_p` tính quãng ra mép tia theo px thân, tính cả khiên, chờ ít nhất 120 ms rồi cộng kích muộn 190 ms. Chỉ dùng cho P đặt. Giữ _ra và cửa kích.
+7. Không nâng tieu_muon. Vượt mốc ở 2/3/4/5/6/7/8 ô lần lượt 0/6, 1/25, 0/18, 0/9, 0/4, 0/2, 0/1. Ba ô có 0/21 mẫu + 1/4 mới = 4%.
+
+ĐK đặt → nổ trên 17 cú, trung vị dự báo 660 → 394 ms, thật 368. Sai số tuyệt đối trung bình 277 → 35 ms. Dự trễ 17 → 13. Riêng 132426 giây 14,93 dự 720 → 360, thật 327 ms.
+Trong 117 ĐK bộ mẫu ghép được 115 mốc đặt. Dự 620 → 358 ms, thật 344. Sai số tuyệt đối trung bình 250 → 72 ms. Dự trễ 112 → 85.
+135408 giây 12,41 bảng điểm đúng. Tâm 106 kéo 91 và 31. Máy bị nhốt ngoài cụm, sau nổ 139 ms, gần bom máy 19. Bảng điểm còn ghép bào sớm 350 ms, giao điều phối xử lý.
+
+## b. Brier càng thấp càng tốt. Mỗi ô ghi phép cũ / 0abbb53 / sửa
+|Tập|Chung khi bấm|Đinh|Phi tiêu|ĐK kích|ĐK đặt riêng|
+|---|---|---|---|---|---|
+|Mẫu 277/289 có nhãn|0,226/0,170/0,164|0,092/0,077/0,078|0,240/0,213/0,209|0,351/0,240/0,225|0,296/0,334/0,259|
+|Kiểm lô 5–11, 194|0,208/0,177/0,167|0,099/0,081/0,082|0,239/0,183/0,175|0,294/0,264/0,240|0,313/0,387/0,285|
+|Bảng điểm lô 15–16, 40|0,234/0,274/0,280|0,177/0,244/0,252|0,176/0,142/0,156|0,312/0,356/0,358|0,182/0,392/0,077|
+|Cùng 40, nhãn sửa|0,277/0,296/0,304|0,177/0,244/0,252|0,284/0,453/0,476|0,367/0,280/0,282|0,497/0,305/0,507|
+|Cả 42, nhãn sửa|0,287/0,303/0,310|0,213/0,266/0,273|0,284/0,453/0,476|0,367/0,280/0,282|0,497/0,305/0,507|
+P sửa hơn phép cũ cả ba món trên mẫu và tập kiểm. ĐK đặt có 108 và 76 nhãn. Trên 40 theo bảng điểm chỉ tiêu và ĐK đặt hơn. Đổi nhãn thì chỉ ĐK kích hơn ở cả 40 và 42.
+Ghép đủ 289. Giữ nhãn bộ mẫu. Sáu trận khớp P ghi ở cả 42 lần bấm và 17 lần đặt ĐK. Cắt p cũ ở 1. Nhãn sửa nhận 12/18 Đinh, 3/7 tiêu, 4/17 ĐK.
+Chỉ tính khi tia đã hiện. Nếu đổi cờ cùng mẫu nổ và đủ diện tích thì nhận, ghi cung_mau vì không biết thứ tự trong mẫu. 132426 giây 14,93 gặp khiên có trước.
+
+## Kiểm ngoại tuyến từ Bot_auto
+Đặt `PY=~/SacNuocAutoClick/.venv/bin/python`, `D=/private/tmp/hlm3a.U6lyy9gA`. Mọi lệnh dưới chạy qua `do_dac/nang.sh "$PY"`.
+a. `nao_pro/kiem_pro.py --ban-tay` đang kiểm lại. Ca 414 px² đã hết báo ngoài. Tổng nhánh 0,80045 → 1.
+b. `-I "$D/tay_hlm.py" cu` kiểm ngược. Chấm bằng `-I "$D/brier_hlm.py"` trên ảnh chụp gói A và ảnh dựng từ bản ghi. Dùng thêm nhan_hlm.py, moc_hlm.py, san_hlm.py, tre_hlm.py cùng cách gọi.
+c. Đúng 25 mốc đặt Đinh / ném, 0 đổi ngưỡng. Dựng lại khớp 17/18 Đinh và 7/7 tiêu, riêng 134737 giây 39,60 cả hai bản đều bác dù trận thật bấm.
+Phát vòng hở ghép cùng món, ô, gần nhất ±0,6 s. Đinh 11 → 11, bỏ 0 thêm 0. Tiêu 8 → 7, bỏ 1 thêm 0. So thẳng sau sửa với bấm thật thì thiếu 7/18 Đinh, 3/7 tiêu và thêm 3 tiêu. Không quy hết cho P.
+Lệnh `-I "$D/chup_hlm.py" --goc "$PWD" --ra "$D/b$f.pkl" do_dac/ban_ghi/20261221_${f}_pro.jsonl.gz` và `-I "$D/bam_hlm.py"`. Nền dùng $D/goc và tiền tố a. Cố định đồng hồ ngân sách.
+d. `nao_pro/vong_pro.py --xem FILE` đang đo p99 theo cặp.
+e. `nao_pro/do/dien_tap_dinh.py 1000 1001 25` đạt 1/1. Dính 0, hết đường 0, văng 0.
+Không đề xuất đổi thông số. Nhãn mẫu và nhãn mới khác cách ghép. Chỉ 7 cú tiêu mới. Chưa đủ cơ sở bật P cho ĐK.
+<!-- DU -->
+
+apply patch
+patch: completed
+/Users/mai.ngx/BomberTool/Bot_auto/tai_lieu/phan_tich/20261221_buoc3_goi_a_sua1.md
+diff --git a//private/tmp/hlm3a_noi.gsZI1tKG/doi_tam_dinh_hlm.py b//private/tmp/hlm3a_noi.gsZI1tKG/doi_tam_dinh_hlm.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..c337de0c4122f750ab05197961bc4cd0779dafc3
+--- /dev/null
++++ b//private/tmp/hlm3a_noi.gsZI1tKG/doi_tam_dinh_hlm.py
+@@ -0,0 +1,39 @@
++import gzip,json,sys
++from pathlib import Path
++from collections import Counter
++import statistics
++
++def main():
++    ds = json.load(open(Path(sys.argv[1])/"nhan.json"))
++    pins = [a for a in ds if a["kieu"]=="dinh"]
++    times = []
++    for f in sorted(set(a["f"] for a in pins)):
++        flags = {}
++        centers = {}
++        last = set()
++        rays = []
++        with gzip.open(Path("do_dac/ban_ghi")/f"20261221_{f}_pro.jsonl.gz","rt") as stream:
++            for line in stream:
++                x = json.loads(line)
++                if "phim" in x or "sk" in x or "t" not in x:continue
++                if "tia" in x: rays=x["tia"]
++                for k,raw in x.get("tho_tia",{}).items():
++                    flags[tuple(map(int,k.split(",")))] = bytes.fromhex(raw)[0x31]
++                active = {r*15+c for c,r,life,kind,h in rays if kind==0 and life>.25 and flags.get((c,r,kind,h))==0}
++                for tile in active-last:centers.setdefault(tile,[]).append(x["t"])
++                last=active
++        part = [a for a in pins if a["f"]==f]
++        ok=0
++        for a in part:
++            z=a["z"]
++            obs=[t-a["t"] for t in centers.get(z["o"],()) if a["t"]<t<a["t"]+1.0]
++            if obs and z["no"] and abs(obs[0]-z["no_sau"])<=.00051:
++                ok+=1
++                times.append(1000*obs[0])
++        print(f,len(part),sum(a["z"]["no"] for a in part),ok)
++    print("ms",len(times),round(min(times),1),round(statistics.median(times),1),round(max(times),1))
++    print("nhan",Counter(k for a in ds for k in a["z"]["kq"].values()))
++    print("cung_mau",sum(bool(a["z"]["cung_mau"]) for a in ds))
++    assert len(times)==len(pins)==18
++
++if __name__=="__main__":main()
+diff --git a/Bot_auto/nao_pro/kiem_pro.py b/Bot_auto/nao_pro/kiem_pro.py
+index 0265803dfd0f61908be48413e746980c6bf809ce..f359d66177b6ab625b35b963754791e1657e505d
+--- a/Bot_auto/nao_pro/kiem_pro.py
++++ b/Bot_auto/nao_pro/kiem_pro.py
+@@ -1018,9 +1018,15 @@
+     xem("trúng: mọi sự kiện pro_* của phần xét món: khoá \"vi\" (nếu có) là CHUỖI, lý do từng địch nằm ở P_vi (dict); biểu thức đếm của dien_tap.py không văng", khoa_vi)
+ 
+     def ghi_lai():
++        from kieu import Tia
+         n, b, tam, q, s, sk = ban([(9, 6)]); id_ = s["nguoi"][1]["id"]; kq = ttm.KQ("remote", {id_: 0.4}, 0.4, False, "p_thap", {}, (id_, 0.7, 99, None, 0.03)); n.mon.tr.tinh = lambda *a, **k: kq      # chỉ thử phần GHI: P cố định 0,4 (dưới ngưỡng)
+         for _ in range(3): bam = thu_kip(n, b, i0); n.now += 0.025
+-        n.mon._xa_xet(None, n.now + 1.0); x = ten(sk, "pro_xet_mon"); n.mon._kq_mo("dinh", s["t"], i0, (), kq); q, s = tiep(n, b, tam, s, [0.05, 0.1, 0.2, 0.2, 0.1], {"nhot": 1}); r = ten(sk, "pro_mon_kq")
++        n.mon._xa_xet(None, n.now + 1.0); x = ten(sk, "pro_xet_mon"); n.mon._kq_mo("dinh", s["t"], i0, (), kq)
++        # Tâm Đinh 97 nổ trước. Tia sang phải tới 99 sau 33 ms, chồng thân máy 480 px².
++        b.mau = b.mau._replace(tia=(Tia(7, 6, 0.48, 0, 0), Tia(8, 6, 0.64, 1, 2)))
++        q, s = tiep(n, b, tam, s, [0.08], {"nhot": 0})
++        b.mau = b.mau._replace(tia=b.mau.tia + (Tia(9, 6, 0.64, 1, 2),))
++        q, s = tiep(n, b, tam, s, [0.033, 0.1, 0.2, 0.2], {"nhot": 1}); r = ten(sk, "pro_mon_kq")
+         return (not bam and len(x) == 1 and x[0]["n"] == 3 and x[0]["mon"] == "remote" and not x[0]["bam"] and x[0]["ly_do"] == "p_thap" and id_ in x[0]["P"] and x[0]["nhanh"] and len(r) == 1 and r[0]["kq"].get(id_) == "nhot" and r[0]["trung"] == 1 and id_ in r[0]["P"]), bam, x, r
+     xem("trúng: 3 nhịp xét liên tiếp cùng đòn (không bấm vì P thấp) gộp MỘT dòng pro_xet_mon có P + nhánh lớn nhất + lý do; cú đã bấm thì sau lúc nổ ghi pro_mon_kq kết quả thật từng địch", ghi_lai)
+ 
+@@ -1083,6 +1089,19 @@
+         return len(z) == 1 and not z[0]["no"] and not z[0]["trung"] and i in z[0]["P"], z
+     xem("3A sửa · Không thấy tâm Đinh thì không lấy nhốt sau 50 ms làm nhãn trúng", khong_tam)
+ 
++    def moc_nhot():
++        def thu(san):
++            n, b, tam, q, s, sk = ban([(8, 6)])
++            i = b.may[0].id
++            if san: q, s = tiep(n, b, tam, s, [0.01], {"nhot": 1})
++            n.mon._kq_mo("dinh", n.now, i0, (), ttm.KQ("pin", {i: 0.8}, 0.8, True, "", {}, None))
++            tiep(n, b, tam, s, [0.05, 0.2, 0.2], {"nhot": 1})
++            z = ten(sk, "pro_mon_kq")[0]
++            return z["kq"][i], z["trung"]
++        a, b, c = thu(True), thu(False), nhan_dinh(340, 260, "nhot", True)[:2]
++        return (a, b, c) == (("dang_nhot", 0), ("nhot_khong_ro", 0), ("nhot_truoc_no", 0)), a, b, c
++    xem("3A sửa · Tách nhốt sẵn, nhốt sau bấm thiếu tâm và nhốt trước nổ", moc_nhot)
++
+     def ghi_cao():
+         n, b, tam, q, s, sk = ban([(8, 6)])
+         for p, ly_do in ((0.91, "cua_bac"), (0.2, "p_thap")):
+diff --git a/Bot_auto/nao_pro/mon_danh.py b/Bot_auto/nao_pro/mon_danh.py
+index 9102bec7c302784552838bcf6f6bf486fa99fcfc..7e7c42cd7c1fcf3d26415a6055d049985088c8f3
+--- a/Bot_auto/nao_pro/mon_danh.py
++++ b/Bot_auto/nao_pro/mon_danh.py
+@@ -182,7 +182,8 @@
+                                 ids=tuple(i for i in ids if i is not None), P=dict(kq.P) if kq else {},
+                                 vi=dict(kq.vi) if kq else {}, tong=kq.tong if kq else None,
+                                 cu={e.id: (e.nhot, e.khien, e.bat_tu) for e in n.ban.may},
+-                                tia_cu=self._tia_song(), tia={}, tam={}, nguon=set(), trong=set(), cung_mau=set(), kq={}, t_no=None))
++                                tia_cu=self._tia_song(), tia={}, tam={}, nguon=set(), trong=set(), cung_mau=set(),
++                                kq={e.id: "dang_nhot" for e in n.ban.may if e.nhot}, t_no=None))
+ 
+     def _tia_don(self, z, now, song):
+         """Tâm cùng đợt chỉ thuộc chuỗi khi nối được từ gốc. Ghép thân tia theo hướng và giờ lan."""
+@@ -241,21 +242,25 @@
+                 cu = z["cu"].get(e.id)
+                 if cu is None: continue
+                 z["cu"][e.id] = (e.nhot, e.khien, e.bat_tu)
+-                if z["kq"].get(e.id) in ("nhot", "mat_khien"): continue
++                if z["kq"].get(e.id) in ("nhot", "mat_khien", "dang_nhot"): continue
+                 trung = now <= han and vung and nua_o.chong(e.x2, e.y2, vung.intersection(nua_o.o_than(e.x2, e.y2))) >= nua_o.MAC_DINH["dt_dinh"]
+                 if trung: z["trong"].add(e.id)
+-                if cu[0]:
+-                    if z["t_no"] is None or now == z["t_no"]: z["kq"].setdefault(e.id, "dang_nhot")
+-                elif trung and (e.nhot or e.khien and not cu[1]):
++                if cu[0]: continue
++                if trung and (e.nhot or e.khien and not cu[1]):
+                     z["kq"][e.id] = "nhot" if e.nhot else "mat_khien"
+                     if now == z["t_no"]: z["cung_mau"].add(e.id)
+-                elif z["t_no"] is None or now == z["t_no"] or trung:
+-                    if e.khien or e.bat_tu: z["kq"].setdefault(e.id, "gap_khien")
+-                    elif e.nhot: z["kq"].setdefault(e.id, "dang_nhot")
++                elif e.nhot and z["t_no"] is None:
++                    # Cờ mới bật sau bấm. Chưa có bằng chứng đòn này gây nhốt.
++                    z["kq"][e.id] = "nhot_truoc_no"
++                elif (z["t_no"] is None or now == z["t_no"] or trung) and (e.khien or e.bat_tu):
++                    z["kq"].setdefault(e.id, "gap_khien")
+             if not het and now < han: continue
+             self.cho_kq.remove(z)
+             xem = set(z["P"]) | set(z["vi"]) | z["trong"]
+             kq = {i: z["kq"].get(i, "thoat") for i in xem}
++            if z["t_no"] is None:
++                for i in kq:
++                    if kq[i] == "nhot_truoc_no": kq[i] = "nhot_khong_ro"
+             self.sk("pro_mon_kq", kieu=z["kieu"], o=z["o"], gio=z["gio"], no=z["t_no"] is not None, no_sau=None if z["t_no"] is None else round(z["t_no"] - z["t"], 3), P={i: round(p, 2) for i, p in z["P"].items()}, tong=None if z["tong"] is None else round(z["tong"], 2),
+                     kq=kq, trung=sum(k in ("nhot", "mat_khien") for k in kq.values()), trong_vung=sorted(z["trong"]),
+                     nguon=sorted(z["nguon"]), cung_mau=sorted(z["cung_mau"]))
+diff --git a/Bot_auto/tai_lieu/phan_tich/20261221_buoc3_goi_a_sua1.md b/Bot_auto/tai_lieu/phan_tich/20261221_buoc3_goi_a_sua1.md
+index 153ee7ef28665827d17680f7e8035dae7f5dc639..c121020867b37abdb487e148c15c4e09af487e68
+--- a/Bot_auto/tai_lieu/phan_tich/20261221_buoc3_goi_a_sua1.md
++++ b/Bot_auto/tai_lieu/phan_tich/20261221_buoc3_goi_a_sua1.md
+@@ -1,38 +1,35 @@
++CÓ ĐỔI CODE LẦN NỐI
+ # Bước 3 gói A sau lô 15 và 16
+-
+-Nền 0abbb53. Giữ chi_ghi = ["remote"].
++Nền `0abbb53`. Giữ `chi_ghi = ["remote"]` và mọi thông số. Cần chạy lại bộ lọc vì đã sửa nhãn trong `mon_danh.py`.
+ 1. `TinhTrung._du, _cham, tinh` cộng diện tích thân trên các ô cùng có tia. Xét giờ lan, tia đang cháy và tia quả khác.
+-2. `_nhanh` chia lại theo tổng còn lại. Cách này giữ tỉ lệ các hướng đã chọn.
++2. `_nhanh` chia lại theo tổng còn lại. Cách này giữ tỉ lệ các hướng đã chọn. Ca 88 px từ tâm ô 97 chạy phải có tổng 0,80045 → 1. Ca 414 px² đã hết báo ngoài.
+ 3. `MonDanh._kq_mo, _tia_song, _tia_don, _kq_nhip` theo ID và tâm mới (Đinh không cần ID), hướng tia và tâm nổ lây. Chỉ nhận chuyển cờ khi x2,y2 chồng đủ 316 px². Ghi `nguon, trong_vung, cung_mau`. Khiên có trước nổ là gap_khien.
++   Lần nối sửa `_kq_mo, _kq_nhip`. `dang_nhot` chỉ dùng khi nhốt sẵn lúc bấm. Máy mới bị nhốt trước nổ nhận `nhot_truoc_no`. Không thấy nổ thì ghi `nhot_khong_ro`. Cả ba đều không tính trúng.
+ 4. `canh_luot, _dinh, _bam` ghi `pro_dinh_dat` với P ngay lúc đặt ở cả hai lối. Giữ nguyên quyết định.
+ 5. `_ghi_xet, _xa_xet` thêm ly_do_cao, tong_cao, luc_dinh. Giữ lý do cuối và P lúc bấm.
+ 6. `_cho_kich_p` tính quãng ra mép tia theo px thân, tính cả khiên, chờ ít nhất 120 ms rồi cộng kích muộn 190 ms. Chỉ dùng cho P đặt. Giữ _ra và cửa kích.
+ 7. Không nâng tieu_muon. Vượt mốc ở 2/3/4/5/6/7/8 ô lần lượt 0/6, 1/25, 0/18, 0/9, 0/4, 0/2, 0/1. Ba ô có 0/21 mẫu + 1/4 mới = 4%.
+-
+-ĐK đặt → nổ trên 17 cú, trung vị dự báo 660 → 394 ms, thật 368. Sai số tuyệt đối trung bình 277 → 35 ms. Dự trễ 17 → 13. Riêng 132426 giây 14,93 dự 720 → 360, thật 327 ms.
+-Trong 117 ĐK bộ mẫu ghép được 115 mốc đặt. Dự 620 → 358 ms, thật 344. Sai số tuyệt đối trung bình 250 → 72 ms. Dự trễ 112 → 85.
+-135408 giây 12,41 bảng điểm đúng. Tâm 106 kéo 91 và 31. Máy bị nhốt ngoài cụm, sau nổ 139 ms, gần bom máy 19. Bảng điểm còn ghép bào sớm 350 ms, giao điều phối xử lý.
+-
++ĐK đặt → nổ trên 17 cú, trung vị dự báo 660 → 394 ms, thật 368. Sai số tuyệt đối trung bình 277 → 35 ms. Dự trễ 17 → 13. Riêng 132426 giây 14,93 dự 720 → 360, thật 327 ms. Trong 117 ĐK bộ mẫu ghép được 115 mốc đặt. Dự 620 → 358 ms, thật 344. Sai số tuyệt đối trung bình 250 → 72 ms. Dự trễ 112 → 85.
++135408 giây 12,41 bảng điểm đúng. Tâm 106 kéo 91 và 31. Máy bị nhốt ngoài cụm, sau nổ 139 ms, gần bom máy 19. `bang_diem.py` còn ghép bào sớm 350 ms, giao điều phối xử lý.
+ ## b. Brier càng thấp càng tốt. Mỗi ô ghi phép cũ / 0abbb53 / sửa
+ |Tập|Chung khi bấm|Đinh|Phi tiêu|ĐK kích|ĐK đặt riêng|
+ |---|---|---|---|---|---|
+-|Mẫu 277/289 có nhãn|0,226/0,170/0,164|0,092/0,077/0,078|0,240/0,213/0,209|0,351/0,240/0,225|0,296/0,334/0,259|
+-|Kiểm lô 5–11, 194|0,208/0,177/0,167|0,099/0,081/0,082|0,239/0,183/0,175|0,294/0,264/0,240|0,313/0,387/0,285|
++|Mẫu 277/289 có nhãn|0,226/0,170/0,161|0,092/0,077/0,078|0,240/0,213/0,209|0,351/0,240/0,218|0,296/0,334/0,258|
++|Kiểm lô 5–11, 194|0,208/0,177/0,162|0,099/0,081/0,082|0,239/0,183/0,175|0,294/0,264/0,230|0,313/0,387/0,283|
+ |Bảng điểm lô 15–16, 40|0,234/0,274/0,280|0,177/0,244/0,252|0,176/0,142/0,156|0,312/0,356/0,358|0,182/0,392/0,077|
+ |Cùng 40, nhãn sửa|0,277/0,296/0,304|0,177/0,244/0,252|0,284/0,453/0,476|0,367/0,280/0,282|0,497/0,305/0,507|
+ |Cả 42, nhãn sửa|0,287/0,303/0,310|0,213/0,266/0,273|0,284/0,453/0,476|0,367/0,280/0,282|0,497/0,305/0,507|
+ P sửa hơn phép cũ cả ba món trên mẫu và tập kiểm. ĐK đặt có 108 và 76 nhãn. Trên 40 theo bảng điểm chỉ tiêu và ĐK đặt hơn. Đổi nhãn thì chỉ ĐK kích hơn ở cả 40 và 42.
+ Ghép đủ 289. Giữ nhãn bộ mẫu. Sáu trận khớp P ghi ở cả 42 lần bấm và 17 lần đặt ĐK. Cắt p cũ ở 1. Nhãn sửa nhận 12/18 Đinh, 3/7 tiêu, 4/17 ĐK.
+-Chỉ tính khi tia đã hiện. Nếu đổi cờ cùng mẫu nổ và đủ diện tích thì nhận, ghi cung_mau vì không biết thứ tự trong mẫu. 132426 giây 14,93 gặp khiên có trước.
+-
+-## Kiểm ngoại tuyến từ Bot_auto
+-Đặt `PY=~/SacNuocAutoClick/.venv/bin/python`, `D=/private/tmp/hlm3a.U6lyy9gA`. Mọi lệnh dưới chạy qua `do_dac/nang.sh "$PY"`.
+-a. `nao_pro/kiem_pro.py --ban-tay` đang kiểm lại. Ca 414 px² đã hết báo ngoài. Tổng nhánh 0,80045 → 1.
+-b. `-I "$D/tay_hlm.py" cu` kiểm ngược. Chấm bằng `-I "$D/brier_hlm.py"` trên ảnh chụp gói A và ảnh dựng từ bản ghi. Dùng thêm nhan_hlm.py, moc_hlm.py, san_hlm.py, tre_hlm.py cùng cách gọi.
++Có 9/42 cú đổi cờ cùng mẫu nổ. Chỉ nhận khi chồng đủ diện tích, ghi `cung_mau` vì không biết thứ tự trong mẫu. 132426 giây 14,93 gặp khiên có trước.
++Kiểm từ Bot_auto với `PY=~/SacNuocAutoClick/.venv/bin/python`, `D=/private/tmp/hlm3a.U6lyy9gA`. Lệnh dưới đều qua `do_dac/nang.sh "$PY"`.
++a. `nao_pro/kiem_pro.py --ban-tay` từ 142 đạt, 1 sai lên 144/144. Ca cũ `ghi_lai` thiếu tia. Thêm tâm 97 và tia tới 99 sau 33 ms, chồng 480 px². Giữ kiểm gộp và nhốt, trung = 1. Thêm ca phân biệt ba mốc nhốt.
++Đối chiếu `-I "$D/nhan_hlm.py"` và `-I "/private/tmp/hlm3a_noi.gsZI1tKG/doi_tam_dinh_hlm.py" "$D"`. 18/18 Đinh `no=True`, mỗi trận 3/3. Tâm đúng ô sau 55,5–100,9 ms, trung vị 78,2. Bỏ sót 0. Giữ cách bắt nổ.
++b. `-I "$D/tay_hlm.py" cu` cho 10/10 ca mới sai trên nền. `-I "$D/brier_hlm.py"` dùng ảnh chụp gói A và ảnh dựng từ bản ghi. Dùng thêm moc_hlm.py, san_hlm.py, tre_hlm.py cùng cách gọi.
+ c. Đúng 25 mốc đặt Đinh / ném, 0 đổi ngưỡng. Dựng lại khớp 17/18 Đinh và 7/7 tiêu, riêng 134737 giây 39,60 cả hai bản đều bác dù trận thật bấm.
+ Phát vòng hở ghép cùng món, ô, gần nhất ±0,6 s. Đinh 11 → 11, bỏ 0 thêm 0. Tiêu 8 → 7, bỏ 1 thêm 0. So thẳng sau sửa với bấm thật thì thiếu 7/18 Đinh, 3/7 tiêu và thêm 3 tiêu. Không quy hết cho P.
+ Lệnh `-I "$D/chup_hlm.py" --goc "$PWD" --ra "$D/b$f.pkl" do_dac/ban_ghi/20261221_${f}_pro.jsonl.gz` và `-I "$D/bam_hlm.py"`. Nền dùng $D/goc và tiền tố a. Cố định đồng hồ ngân sách.
+ d. `nao_pro/vong_pro.py --xem FILE` đang đo p99 theo cặp.
+ e. `nao_pro/do/dien_tap_dinh.py 1000 1001 25` đạt 1/1. Dính 0, hết đường 0, văng 0.
+-Không đề xuất đổi thông số. Nhãn mẫu và nhãn mới khác cách ghép. Chỉ 7 cú tiêu mới. Chưa đủ cơ sở bật P cho ĐK.
++Chưa đủ cơ sở bật P cho ĐK. Nhãn mẫu và nhãn sửa khác cách ghép. Chỉ có 7 cú tiêu mới.
+ <!-- DU -->
+
+exec
+/bin/zsh -lc 'cd Bot_auto && P=$HOME/SacNuocAutoClick/.venv/bin/python; D=/private/tmp/hlm3a.U6lyy9gA; export PYTHONDONTWRITEBYTECODE=1; date; grep "tính p50" "$D"/noi_*; grep -c "''^ĐẠT" "$D/tay_noi"' in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+Mon Dec 21 15:00:28 +07 2026
+/private/tmp/hlm3a.U6lyy9gA/noi_0_1_134115:20261221_134115_pro.jsonl.gz: tính p50 3.18 p99 6.58 ms
+/private/tmp/hlm3a.U6lyy9gA/noi_0_1_135408:20261221_135408_pro.jsonl.gz: tính p50 2.83 p99 5.91 ms
+/private/tmp/hlm3a.U6lyy9gA/noi_0_2_134115:20261221_134115_pro.jsonl.gz: tính p50 3.17 p99 6.06 ms
+/private/tmp/hlm3a.U6lyy9gA/noi_1_1_134115:20261221_134115_pro.jsonl.gz: tính p50 3.13 p99 6.29 ms
+/private/tmp/hlm3a.U6lyy9gA/noi_1_1_135408:20261221_135408_pro.jsonl.gz: tính p50 2.77 p99 7.57 ms
+/private/tmp/hlm3a.U6lyy9gA/noi_1_2_134115:20261221_134115_pro.jsonl.gz: tính p50 3.12 p99 5.89 ms
+126
+
+exec
+/bin/zsh -lc 'cd Bot_auto && P=$HOME/SacNuocAutoClick/.venv/bin/python; D=/private/tmp/hlm3a.U6lyy9gA; export PYTHONDONTWRITEBYTECODE=1; git diff --check 0abbb53 -- nao_pro; date; sed -n '"'1,7p;13,20p;25,35p' tai_lieu/phan_tich/20261221_buoc3_goi_a_sua1.md; wc -l \""'$D"/noi_* | tail -5; rg '"'self.tinh\\s*=' nao_pro/vong_pro.py | cut -c1-165" in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+Mon Dec 21 15:00:37 +07 2026
+CÓ ĐỔI CODE LẦN NỐI
+# Bước 3 gói A sau lô 15 và 16
+Nền `0abbb53`. Giữ `chi_ghi = ["remote"]` và mọi thông số. Cần chạy lại bộ lọc vì đã sửa nhãn trong `mon_danh.py`.
+1. `TinhTrung._du, _cham, tinh` cộng diện tích thân trên các ô cùng có tia. Xét giờ lan, tia đang cháy và tia quả khác.
+2. `_nhanh` chia lại theo tổng còn lại. Cách này giữ tỉ lệ các hướng đã chọn. Ca 88 px từ tâm ô 97 chạy phải có tổng 0,80045 → 1. Ca 414 px² đã hết báo ngoài.
+3. `MonDanh._kq_mo, _tia_song, _tia_don, _kq_nhip` theo ID và tâm mới (Đinh không cần ID), hướng tia và tâm nổ lây. Chỉ nhận chuyển cờ khi x2,y2 chồng đủ 316 px². Ghi `nguon, trong_vung, cung_mau`. Khiên có trước nổ là gap_khien.
+   Lần nối sửa `_kq_mo, _kq_nhip`. `dang_nhot` chỉ dùng khi nhốt sẵn lúc bấm. Máy mới bị nhốt trước nổ nhận `nhot_truoc_no`. Không thấy nổ thì ghi `nhot_khong_ro`. Cả ba đều không tính trúng.
+135408 giây 12,41 bảng điểm đúng. Tâm 106 kéo 91 và 31. Máy bị nhốt ngoài cụm, sau nổ 139 ms, gần bom máy 19. `bang_diem.py` còn ghép bào sớm 350 ms, giao điều phối xử lý.
+## b. Brier càng thấp càng tốt. Mỗi ô ghi phép cũ / 0abbb53 / sửa
+|Tập|Chung khi bấm|Đinh|Phi tiêu|ĐK kích|ĐK đặt riêng|
+|---|---|---|---|---|---|
+|Mẫu 277/289 có nhãn|0,226/0,170/0,161|0,092/0,077/0,078|0,240/0,213/0,209|0,351/0,240/0,218|0,296/0,334/0,258|
+|Kiểm lô 5–11, 194|0,208/0,177/0,162|0,099/0,081/0,082|0,239/0,183/0,175|0,294/0,264/0,230|0,313/0,387/0,283|
+|Bảng điểm lô 15–16, 40|0,234/0,274/0,280|0,177/0,244/0,252|0,176/0,142/0,156|0,312/0,356/0,358|0,182/0,392/0,077|
+|Cùng 40, nhãn sửa|0,277/0,296/0,304|0,177/0,244/0,252|0,284/0,453/0,476|0,367/0,280/0,282|0,497/0,305/0,507|
+Kiểm từ Bot_auto với `PY=~/SacNuocAutoClick/.venv/bin/python`, `D=/private/tmp/hlm3a.U6lyy9gA`. Lệnh dưới đều qua `do_dac/nang.sh "$PY"`.
+a. `nao_pro/kiem_pro.py --ban-tay` từ 142 đạt, 1 sai lên 144/144. Ca cũ `ghi_lai` thiếu tia. Thêm tâm 97 và tia tới 99 sau 33 ms, chồng 480 px². Giữ kiểm gộp và nhốt, trung = 1. Thêm ca phân biệt ba mốc nhốt.
+Đối chiếu `-I "$D/nhan_hlm.py"` và `-I "/private/tmp/hlm3a_noi.gsZI1tKG/doi_tam_dinh_hlm.py" "$D"`. 18/18 Đinh `no=True`, mỗi trận 3/3. Tâm đúng ô sau 55,5–100,9 ms, trung vị 78,2. Bỏ sót 0. Giữ cách bắt nổ.
+b. `-I "$D/tay_hlm.py" cu` cho 10/10 ca mới sai trên nền. `-I "$D/brier_hlm.py"` dùng ảnh chụp gói A và ảnh dựng từ bản ghi. Dùng thêm moc_hlm.py, san_hlm.py, tre_hlm.py cùng cách gọi.
+c. Đúng 25 mốc đặt Đinh / ném, 0 đổi ngưỡng. Dựng lại khớp 17/18 Đinh và 7/7 tiêu, riêng 134737 giây 39,60 cả hai bản đều bác dù trận thật bấm.
+Phát vòng hở ghép cùng món, ô, gần nhất ±0,6 s. Đinh 11 → 11, bỏ 0 thêm 0. Tiêu 8 → 7, bỏ 1 thêm 0. So thẳng sau sửa với bấm thật thì thiếu 7/18 Đinh, 3/7 tiêu và thêm 3 tiêu. Không quy hết cho P.
+Lệnh `-I "$D/chup_hlm.py" --goc "$PWD" --ra "$D/b$f.pkl" do_dac/ban_ghi/20261221_${f}_pro.jsonl.gz` và `-I "$D/bam_hlm.py"`. Nền dùng $D/goc và tiền tố a. Cố định đồng hồ ngân sách.
+d. `nao_pro/vong_pro.py --xem FILE` đang đo p99 theo cặp.
+e. `nao_pro/do/dien_tap_dinh.py 1000 1001 25` đạt 1/1. Dính 0, hết đường 0, văng 0.
+Chưa đủ cơ sở bật P cho ĐK. Nhãn mẫu và nhãn sửa khác cách ghép. Chỉ có 7 cú tiêu mới.
+<!-- DU -->
+    1473 /private/tmp/hlm3a.U6lyy9gA/noi_1_1_134115
+    1083 /private/tmp/hlm3a.U6lyy9gA/noi_1_1_135408
+    1467 /private/tmp/hlm3a.U6lyy9gA/noi_1_2_134115
+     724 /private/tmp/hlm3a.U6lyy9gA/noi_1_2_135408
+    9515 total
+
+exec
+/bin/zsh -lc 'cd Bot_auto && P=$HOME/SacNuocAutoClick/.venv/bin/python; D=/private/tmp/hlm3a.U6lyy9gA; export PYTHONDONTWRITEBYTECODE=1; date; grep "tính p50" "$D"/noi_*2_135408; grep -c "''^ĐẠT" "$D/tay_noi"; rg -n "tinh.*deque|tinh.*400|tinh'"\\.append\" nao_pro/vong_pro.py | cut -c1-240" in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+Mon Dec 21 15:01:08 +07 2026
+/private/tmp/hlm3a.U6lyy9gA/noi_0_2_135408:20261221_135408_pro.jsonl.gz: tính p50 3.06 p99 6.09 ms
+/private/tmp/hlm3a.U6lyy9gA/noi_1_2_135408:20261221_135408_pro.jsonl.gz: tính p50 3.03 p99 5.59 ms
+126
+
+codex
+Mình kiểm ngược trên `0abbb53`. Ca `ghi_lai` đã bổ sung tia vẫn đạt, còn cả 10 ca mới đều sai như yêu cầu. Mình cũng cập nhật lại điểm Brier trong báo cáo theo bản cuối của phép cộng diện tích.
+ succeeded in 91180ms:
+nice: setpriority: Operation not permitted
+11
+10
+0
+nice: setpriority: Operation not permitted
+0
+144
+
+exec
+/bin/zsh -lc 'cd Bot_auto && P=$HOME/SacNuocAutoClick/.venv/bin/python; D=/private/tmp/hlm3a.U6lyy9gA; export PYTHONDONTWRITEBYTECODE=1; date; wc -l "$D"/noi_*3_135408; grep -c "''^SAI" "$D/tay_noi"; git diff --check 0abbb53 -- nao_pro; git diff 0abbb53 -- nao_pro/kiem_pro.py | grep -E "''^'"\\-\" | cut -c1-98" in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+Mon Dec 21 15:02:04 +07 2026
+     548 /private/tmp/hlm3a.U6lyy9gA/noi_0_3_135408
+     540 /private/tmp/hlm3a.U6lyy9gA/noi_1_3_135408
+    1088 total
+0
+--- a/Bot_auto/nao_pro/kiem_pro.py
+-        n.mon._xa_xet(None, n.now + 1.0); x = ten(sk, "pro_xet_mon"); n.mon._kq_mo("dinh", s["t"]
+
+ succeeded in 276182ms:
+zsh:1: nice(5) failed: operation not permitted
+zsh:2: nice(5) failed: operation not permitted
+nice: setpriority: Operation not permitted
+nice: setpriority: Operation not permitted
+1 1 134115 0
+20261221_134115_pro.jsonl.gz: tính p50 3.13 p99 6.29 ms
+0
+0 1 134115 0
+20261221_134115_pro.jsonl.gz: tính p50 3.18 p99 6.58 ms
+0
+zsh:4: nice(5) failed: operation not permitted
+zsh:5: nice(5) failed: operation not permitted
+nice: setpriority: Operation not permitted
+nice: setpriority: Operation not permitted
+0 1 135408 0
+1 1 135408 0
+20261221_135408_pro.jsonl.gz: tính p50 2.83 p99 5.91 ms
+0
+20261221_135408_pro.jsonl.gz: tính p50 2.77 p99 7.57 ms
+0
+zsh:7: nice(5) failed: operation not permitted
+zsh:8: nice(5) failed: operation not permitted
+nice: setpriority: Operation not permitted
+nice: setpriority: Operation not permitted
+0 2 134115 0
+20261221_134115_pro.jsonl.gz: tính p50 3.17 p99 6.06 ms
+0
+1 2 134115 0
+20261221_134115_pro.jsonl.gz: tính p50 3.12 p99 5.89 ms
+0
+zsh:10: nice(5) failed: operation not permitted
+zsh:11: nice(5) failed: operation not permitted
+nice: setpriority: Operation not permitted
+nice: setpriority: Operation not permitted
+1 2 135408 0
+20261221_135408_pro.jsonl.gz: tính p50 3.03 p99 5.59 ms
+0
+0 2 135408 0
+20261221_135408_pro.jsonl.gz: tính p50 3.06 p99 6.09 ms
+0
+zsh:13: nice(5) failed: operation not permitted
+zsh:14: nice(5) failed: operation not permitted
+nice: setpriority: Operation not permitted
+nice: setpriority: Operation not permitted
+0 3 134115 0
+20261221_134115_pro.jsonl.gz: tính p50 3.39 p99 6.90 ms
+0
+1 3 134115 0
+20261221_134115_pro.jsonl.gz: tính p50 3.33 p99 7.06 ms
+0
+zsh:16: nice(5) failed: operation not permitted
+zsh:17: nice(5) failed: operation not permitted
+nice: setpriority: Operation not permitted
+nice: setpriority: Operation not permitted
+1 3 135408 0
+20261221_135408_pro.jsonl.gz: tính p50 2.88 p99 5.84 ms
+0
+0 3 135408 0
+20261221_135408_pro.jsonl.gz: tính p50 2.85 p99 6.34 ms
+0
+
+codex
+Bàn tay lần cuối đạt 144/144. Hai trận đều phát lại đủ ba lượt, không văng. Trung vị p99 giảm ở cả hai trận. Riêng lượt đầu của 135408 tăng 28,1%, mình ghi rõ ngoại lệ này trong báo cáo.
+apply patch
+patch: completed
+/Users/mai.ngx/BomberTool/Bot_auto/tai_lieu/phan_tich/20261221_buoc3_goi_a_sua1.md
+diff --git a//private/tmp/hlm3a_noi.gsZI1tKG/doi_tam_dinh_hlm.py b//private/tmp/hlm3a_noi.gsZI1tKG/doi_tam_dinh_hlm.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..c337de0c4122f750ab05197961bc4cd0779dafc3
+--- /dev/null
++++ b//private/tmp/hlm3a_noi.gsZI1tKG/doi_tam_dinh_hlm.py
+@@ -0,0 +1,39 @@
++import gzip,json,sys
++from pathlib import Path
++from collections import Counter
++import statistics
++
++def main():
++    ds = json.load(open(Path(sys.argv[1])/"nhan.json"))
++    pins = [a for a in ds if a["kieu"]=="dinh"]
++    times = []
++    for f in sorted(set(a["f"] for a in pins)):
++        flags = {}
++        centers = {}
++        last = set()
++        rays = []
++        with gzip.open(Path("do_dac/ban_ghi")/f"20261221_{f}_pro.jsonl.gz","rt") as stream:
++            for line in stream:
++                x = json.loads(line)
++                if "phim" in x or "sk" in x or "t" not in x:continue
++                if "tia" in x: rays=x["tia"]
++                for k,raw in x.get("tho_tia",{}).items():
++                    flags[tuple(map(int,k.split(",")))] = bytes.fromhex(raw)[0x31]
++                active = {r*15+c for c,r,life,kind,h in rays if kind==0 and life>.25 and flags.get((c,r,kind,h))==0}
++                for tile in active-last:centers.setdefault(tile,[]).append(x["t"])
++                last=active
++        part = [a for a in pins if a["f"]==f]
++        ok=0
++        for a in part:
++            z=a["z"]
++            obs=[t-a["t"] for t in centers.get(z["o"],()) if a["t"]<t<a["t"]+1.0]
++            if obs and z["no"] and abs(obs[0]-z["no_sau"])<=.00051:
++                ok+=1
++                times.append(1000*obs[0])
++        print(f,len(part),sum(a["z"]["no"] for a in part),ok)
++    print("ms",len(times),round(min(times),1),round(statistics.median(times),1),round(max(times),1))
++    print("nhan",Counter(k for a in ds for k in a["z"]["kq"].values()))
++    print("cung_mau",sum(bool(a["z"]["cung_mau"]) for a in ds))
++    assert len(times)==len(pins)==18
++
++if __name__=="__main__":main()
+diff --git a/Bot_auto/nao_pro/kiem_pro.py b/Bot_auto/nao_pro/kiem_pro.py
+index 0265803dfd0f61908be48413e746980c6bf809ce..f359d66177b6ab625b35b963754791e1657e505d
+--- a/Bot_auto/nao_pro/kiem_pro.py
++++ b/Bot_auto/nao_pro/kiem_pro.py
+@@ -1018,9 +1018,15 @@
+     xem("trúng: mọi sự kiện pro_* của phần xét món: khoá \"vi\" (nếu có) là CHUỖI, lý do từng địch nằm ở P_vi (dict); biểu thức đếm của dien_tap.py không văng", khoa_vi)
+ 
+     def ghi_lai():
++        from kieu import Tia
+         n, b, tam, q, s, sk = ban([(9, 6)]); id_ = s["nguoi"][1]["id"]; kq = ttm.KQ("remote", {id_: 0.4}, 0.4, False, "p_thap", {}, (id_, 0.7, 99, None, 0.03)); n.mon.tr.tinh = lambda *a, **k: kq      # chỉ thử phần GHI: P cố định 0,4 (dưới ngưỡng)
+         for _ in range(3): bam = thu_kip(n, b, i0); n.now += 0.025
+-        n.mon._xa_xet(None, n.now + 1.0); x = ten(sk, "pro_xet_mon"); n.mon._kq_mo("dinh", s["t"], i0, (), kq); q, s = tiep(n, b, tam, s, [0.05, 0.1, 0.2, 0.2, 0.1], {"nhot": 1}); r = ten(sk, "pro_mon_kq")
++        n.mon._xa_xet(None, n.now + 1.0); x = ten(sk, "pro_xet_mon"); n.mon._kq_mo("dinh", s["t"], i0, (), kq)
++        # Tâm Đinh 97 nổ trước. Tia sang phải tới 99 sau 33 ms, chồng thân máy 480 px².
++        b.mau = b.mau._replace(tia=(Tia(7, 6, 0.48, 0, 0), Tia(8, 6, 0.64, 1, 2)))
++        q, s = tiep(n, b, tam, s, [0.08], {"nhot": 0})
++        b.mau = b.mau._replace(tia=b.mau.tia + (Tia(9, 6, 0.64, 1, 2),))
++        q, s = tiep(n, b, tam, s, [0.033, 0.1, 0.2, 0.2], {"nhot": 1}); r = ten(sk, "pro_mon_kq")
+         return (not bam and len(x) == 1 and x[0]["n"] == 3 and x[0]["mon"] == "remote" and not x[0]["bam"] and x[0]["ly_do"] == "p_thap" and id_ in x[0]["P"] and x[0]["nhanh"] and len(r) == 1 and r[0]["kq"].get(id_) == "nhot" and r[0]["trung"] == 1 and id_ in r[0]["P"]), bam, x, r
+     xem("trúng: 3 nhịp xét liên tiếp cùng đòn (không bấm vì P thấp) gộp MỘT dòng pro_xet_mon có P + nhánh lớn nhất + lý do; cú đã bấm thì sau lúc nổ ghi pro_mon_kq kết quả thật từng địch", ghi_lai)
+ 
+@@ -1083,6 +1089,19 @@
+         return len(z) == 1 and not z[0]["no"] and not z[0]["trung"] and i in z[0]["P"], z
+     xem("3A sửa · Không thấy tâm Đinh thì không lấy nhốt sau 50 ms làm nhãn trúng", khong_tam)
+ 
++    def moc_nhot():
++        def thu(san):
++            n, b, tam, q, s, sk = ban([(8, 6)])
++            i = b.may[0].id
++            if san: q, s = tiep(n, b, tam, s, [0.01], {"nhot": 1})
++            n.mon._kq_mo("dinh", n.now, i0, (), ttm.KQ("pin", {i: 0.8}, 0.8, True, "", {}, None))
++            tiep(n, b, tam, s, [0.05, 0.2, 0.2], {"nhot": 1})
++            z = ten(sk, "pro_mon_kq")[0]
++            return z["kq"][i], z["trung"]
++        a, b, c = thu(True), thu(False), nhan_dinh(340, 260, "nhot", True)[:2]
++        return (a, b, c) == (("dang_nhot", 0), ("nhot_khong_ro", 0), ("nhot_truoc_no", 0)), a, b, c
++    xem("3A sửa · Tách nhốt sẵn, nhốt sau bấm thiếu tâm và nhốt trước nổ", moc_nhot)
++
+     def ghi_cao():
+         n, b, tam, q, s, sk = ban([(8, 6)])
+         for p, ly_do in ((0.91, "cua_bac"), (0.2, "p_thap")):
+diff --git a/Bot_auto/nao_pro/mon_danh.py b/Bot_auto/nao_pro/mon_danh.py
+index 9102bec7c302784552838bcf6f6bf486fa99fcfc..7e7c42cd7c1fcf3d26415a6055d049985088c8f3
+--- a/Bot_auto/nao_pro/mon_danh.py
++++ b/Bot_auto/nao_pro/mon_danh.py
+@@ -182,7 +182,8 @@
+                                 ids=tuple(i for i in ids if i is not None), P=dict(kq.P) if kq else {},
+                                 vi=dict(kq.vi) if kq else {}, tong=kq.tong if kq else None,
+                                 cu={e.id: (e.nhot, e.khien, e.bat_tu) for e in n.ban.may},
+-                                tia_cu=self._tia_song(), tia={}, tam={}, nguon=set(), trong=set(), cung_mau=set(), kq={}, t_no=None))
++                                tia_cu=self._tia_song(), tia={}, tam={}, nguon=set(), trong=set(), cung_mau=set(),
++                                kq={e.id: "dang_nhot" for e in n.ban.may if e.nhot}, t_no=None))
+ 
+     def _tia_don(self, z, now, song):
+         """Tâm cùng đợt chỉ thuộc chuỗi khi nối được từ gốc. Ghép thân tia theo hướng và giờ lan."""
+@@ -241,21 +242,25 @@
+                 cu = z["cu"].get(e.id)
+                 if cu is None: continue
+                 z["cu"][e.id] = (e.nhot, e.khien, e.bat_tu)
+-                if z["kq"].get(e.id) in ("nhot", "mat_khien"): continue
++                if z["kq"].get(e.id) in ("nhot", "mat_khien", "dang_nhot"): continue
+                 trung = now <= han and vung and nua_o.chong(e.x2, e.y2, vung.intersection(nua_o.o_than(e.x2, e.y2))) >= nua_o.MAC_DINH["dt_dinh"]
+                 if trung: z["trong"].add(e.id)
+-                if cu[0]:
+-                    if z["t_no"] is None or now == z["t_no"]: z["kq"].setdefault(e.id, "dang_nhot")
+-                elif trung and (e.nhot or e.khien and not cu[1]):
++                if cu[0]: continue
++                if trung and (e.nhot or e.khien and not cu[1]):
+                     z["kq"][e.id] = "nhot" if e.nhot else "mat_khien"
+                     if now == z["t_no"]: z["cung_mau"].add(e.id)
+-                elif z["t_no"] is None or now == z["t_no"] or trung:
+-                    if e.khien or e.bat_tu: z["kq"].setdefault(e.id, "gap_khien")
+-                    elif e.nhot: z["kq"].setdefault(e.id, "dang_nhot")
++                elif e.nhot and z["t_no"] is None:
++                    # Cờ mới bật sau bấm. Chưa có bằng chứng đòn này gây nhốt.
++                    z["kq"][e.id] = "nhot_truoc_no"
++                elif (z["t_no"] is None or now == z["t_no"] or trung) and (e.khien or e.bat_tu):
++                    z["kq"].setdefault(e.id, "gap_khien")
+             if not het and now < han: continue
+             self.cho_kq.remove(z)
+             xem = set(z["P"]) | set(z["vi"]) | z["trong"]
+             kq = {i: z["kq"].get(i, "thoat") for i in xem}
++            if z["t_no"] is None:
++                for i in kq:
++                    if kq[i] == "nhot_truoc_no": kq[i] = "nhot_khong_ro"
+             self.sk("pro_mon_kq", kieu=z["kieu"], o=z["o"], gio=z["gio"], no=z["t_no"] is not None, no_sau=None if z["t_no"] is None else round(z["t_no"] - z["t"], 3), P={i: round(p, 2) for i, p in z["P"].items()}, tong=None if z["tong"] is None else round(z["tong"], 2),
+                     kq=kq, trung=sum(k in ("nhot", "mat_khien") for k in kq.values()), trong_vung=sorted(z["trong"]),
+                     nguon=sorted(z["nguon"]), cung_mau=sorted(z["cung_mau"]))
+diff --git a/Bot_auto/tai_lieu/phan_tich/20261221_buoc3_goi_a_sua1.md b/Bot_auto/tai_lieu/phan_tich/20261221_buoc3_goi_a_sua1.md
+index 153ee7ef28665827d17680f7e8035dae7f5dc639..767e9d64676d03227a90ea01cd3f96018e3a16ef
+--- a/Bot_auto/tai_lieu/phan_tich/20261221_buoc3_goi_a_sua1.md
++++ b/Bot_auto/tai_lieu/phan_tich/20261221_buoc3_goi_a_sua1.md
+@@ -1,38 +1,35 @@
++CÓ ĐỔI CODE LẦN NỐI
+ # Bước 3 gói A sau lô 15 và 16
+-
+-Nền 0abbb53. Giữ chi_ghi = ["remote"].
++Nền `0abbb53`. Giữ `chi_ghi = ["remote"]` và mọi thông số. Cần chạy lại bộ lọc vì đã sửa nhãn trong `mon_danh.py`.
+ 1. `TinhTrung._du, _cham, tinh` cộng diện tích thân trên các ô cùng có tia. Xét giờ lan, tia đang cháy và tia quả khác.
+-2. `_nhanh` chia lại theo tổng còn lại. Cách này giữ tỉ lệ các hướng đã chọn.
++2. `_nhanh` chia lại theo tổng còn lại. Cách này giữ tỉ lệ các hướng đã chọn. Ca 88 px từ tâm ô 97 chạy phải có tổng 0,80045 → 1. Ca 414 px² đã hết báo ngoài.
+ 3. `MonDanh._kq_mo, _tia_song, _tia_don, _kq_nhip` theo ID và tâm mới (Đinh không cần ID), hướng tia và tâm nổ lây. Chỉ nhận chuyển cờ khi x2,y2 chồng đủ 316 px². Ghi `nguon, trong_vung, cung_mau`. Khiên có trước nổ là gap_khien.
++   Lần nối sửa `_kq_mo, _kq_nhip`. `dang_nhot` chỉ dùng khi nhốt sẵn lúc bấm. Máy mới bị nhốt trước nổ nhận `nhot_truoc_no`. Không thấy nổ thì ghi `nhot_khong_ro`. Cả ba đều không tính trúng.
+ 4. `canh_luot, _dinh, _bam` ghi `pro_dinh_dat` với P ngay lúc đặt ở cả hai lối. Giữ nguyên quyết định.
+ 5. `_ghi_xet, _xa_xet` thêm ly_do_cao, tong_cao, luc_dinh. Giữ lý do cuối và P lúc bấm.
+ 6. `_cho_kich_p` tính quãng ra mép tia theo px thân, tính cả khiên, chờ ít nhất 120 ms rồi cộng kích muộn 190 ms. Chỉ dùng cho P đặt. Giữ _ra và cửa kích.
+ 7. Không nâng tieu_muon. Vượt mốc ở 2/3/4/5/6/7/8 ô lần lượt 0/6, 1/25, 0/18, 0/9, 0/4, 0/2, 0/1. Ba ô có 0/21 mẫu + 1/4 mới = 4%.
+-
+-ĐK đặt → nổ trên 17 cú, trung vị dự báo 660 → 394 ms, thật 368. Sai số tuyệt đối trung bình 277 → 35 ms. Dự trễ 17 → 13. Riêng 132426 giây 14,93 dự 720 → 360, thật 327 ms.
+-Trong 117 ĐK bộ mẫu ghép được 115 mốc đặt. Dự 620 → 358 ms, thật 344. Sai số tuyệt đối trung bình 250 → 72 ms. Dự trễ 112 → 85.
+-135408 giây 12,41 bảng điểm đúng. Tâm 106 kéo 91 và 31. Máy bị nhốt ngoài cụm, sau nổ 139 ms, gần bom máy 19. Bảng điểm còn ghép bào sớm 350 ms, giao điều phối xử lý.
+-
++ĐK đặt → nổ trên 17 cú, trung vị dự báo 660 → 394 ms, thật 368. Sai số tuyệt đối trung bình 277 → 35 ms. Dự trễ 17 → 13. Riêng 132426 giây 14,93 dự 720 → 360, thật 327 ms. Trong 117 ĐK bộ mẫu ghép được 115 mốc đặt. Dự 620 → 358 ms, thật 344. Sai số tuyệt đối trung bình 250 → 72 ms. Dự trễ 112 → 85.
++135408 giây 12,41 bảng điểm đúng. Tâm 106 kéo 91 và 31. Máy bị nhốt ngoài cụm, sau nổ 139 ms, gần bom máy 19. `bang_diem.py` còn ghép bào sớm 350 ms, giao điều phối xử lý.
+ ## b. Brier càng thấp càng tốt. Mỗi ô ghi phép cũ / 0abbb53 / sửa
+ |Tập|Chung khi bấm|Đinh|Phi tiêu|ĐK kích|ĐK đặt riêng|
+ |---|---|---|---|---|---|
+-|Mẫu 277/289 có nhãn|0,226/0,170/0,164|0,092/0,077/0,078|0,240/0,213/0,209|0,351/0,240/0,225|0,296/0,334/0,259|
+-|Kiểm lô 5–11, 194|0,208/0,177/0,167|0,099/0,081/0,082|0,239/0,183/0,175|0,294/0,264/0,240|0,313/0,387/0,285|
++|Mẫu 277/289 có nhãn|0,226/0,170/0,161|0,092/0,077/0,078|0,240/0,213/0,209|0,351/0,240/0,218|0,296/0,334/0,258|
++|Kiểm lô 5–11, 194|0,208/0,177/0,162|0,099/0,081/0,082|0,239/0,183/0,175|0,294/0,264/0,230|0,313/0,387/0,283|
+ |Bảng điểm lô 15–16, 40|0,234/0,274/0,280|0,177/0,244/0,252|0,176/0,142/0,156|0,312/0,356/0,358|0,182/0,392/0,077|
+ |Cùng 40, nhãn sửa|0,277/0,296/0,304|0,177/0,244/0,252|0,284/0,453/0,476|0,367/0,280/0,282|0,497/0,305/0,507|
+ |Cả 42, nhãn sửa|0,287/0,303/0,310|0,213/0,266/0,273|0,284/0,453/0,476|0,367/0,280/0,282|0,497/0,305/0,507|
+ P sửa hơn phép cũ cả ba món trên mẫu và tập kiểm. ĐK đặt có 108 và 76 nhãn. Trên 40 theo bảng điểm chỉ tiêu và ĐK đặt hơn. Đổi nhãn thì chỉ ĐK kích hơn ở cả 40 và 42.
+ Ghép đủ 289. Giữ nhãn bộ mẫu. Sáu trận khớp P ghi ở cả 42 lần bấm và 17 lần đặt ĐK. Cắt p cũ ở 1. Nhãn sửa nhận 12/18 Đinh, 3/7 tiêu, 4/17 ĐK.
+-Chỉ tính khi tia đã hiện. Nếu đổi cờ cùng mẫu nổ và đủ diện tích thì nhận, ghi cung_mau vì không biết thứ tự trong mẫu. 132426 giây 14,93 gặp khiên có trước.
+-
+-## Kiểm ngoại tuyến từ Bot_auto
+-Đặt `PY=~/SacNuocAutoClick/.venv/bin/python`, `D=/private/tmp/hlm3a.U6lyy9gA`. Mọi lệnh dưới chạy qua `do_dac/nang.sh "$PY"`.
+-a. `nao_pro/kiem_pro.py --ban-tay` đang kiểm lại. Ca 414 px² đã hết báo ngoài. Tổng nhánh 0,80045 → 1.
+-b. `-I "$D/tay_hlm.py" cu` kiểm ngược. Chấm bằng `-I "$D/brier_hlm.py"` trên ảnh chụp gói A và ảnh dựng từ bản ghi. Dùng thêm nhan_hlm.py, moc_hlm.py, san_hlm.py, tre_hlm.py cùng cách gọi.
++Có 9/42 cú đổi cờ cùng mẫu nổ. Chỉ nhận khi chồng đủ diện tích, ghi `cung_mau` vì không biết thứ tự trong mẫu. 132426 giây 14,93 gặp khiên có trước.
++Kiểm từ Bot_auto với `PY=~/SacNuocAutoClick/.venv/bin/python`, `D=/private/tmp/hlm3a.U6lyy9gA`. Lệnh dưới đều qua `do_dac/nang.sh "$PY"`.
++a. `nao_pro/kiem_pro.py --ban-tay` từ 142 đạt, 1 sai lên 144/144. Ca cũ `ghi_lai` thiếu tia. Thêm tâm 97 và tia tới 99 sau 33 ms, chồng 480 px². Giữ kiểm gộp và nhốt, trung = 1. Thêm ca phân biệt ba mốc nhốt.
++Đối chiếu `-I "$D/nhan_hlm.py"` và `-I "/private/tmp/hlm3a_noi.gsZI1tKG/doi_tam_dinh_hlm.py" "$D"`. 18/18 Đinh `no=True`, mỗi trận 3/3. Tâm đúng ô sau 55,5–100,9 ms, trung vị 78,2. Bỏ sót 0. Giữ cách bắt nổ.
++b. `-I "$D/tay_hlm.py" cu` cho 10/10 ca mới sai trên nền. `-I "$D/brier_hlm.py"` dùng ảnh chụp gói A và ảnh dựng từ bản ghi. Dùng thêm moc_hlm.py, san_hlm.py, tre_hlm.py cùng cách gọi.
+ c. Đúng 25 mốc đặt Đinh / ném, 0 đổi ngưỡng. Dựng lại khớp 17/18 Đinh và 7/7 tiêu, riêng 134737 giây 39,60 cả hai bản đều bác dù trận thật bấm.
+ Phát vòng hở ghép cùng món, ô, gần nhất ±0,6 s. Đinh 11 → 11, bỏ 0 thêm 0. Tiêu 8 → 7, bỏ 1 thêm 0. So thẳng sau sửa với bấm thật thì thiếu 7/18 Đinh, 3/7 tiêu và thêm 3 tiêu. Không quy hết cho P.
+ Lệnh `-I "$D/chup_hlm.py" --goc "$PWD" --ra "$D/b$f.pkl" do_dac/ban_ghi/20261221_${f}_pro.jsonl.gz` và `-I "$D/bam_hlm.py"`. Nền dùng $D/goc và tiền tố a. Cố định đồng hồ ngân sách.
+-d. `nao_pro/vong_pro.py --xem FILE` đang đo p99 theo cặp.
++d. `nao_pro/vong_pro.py --xem FILE` chạy 3 cặp mỗi trận, tất cả mã 0. Trung vị p99 nền → sửa ở 134115 là 6,58 → 6,29 ms (−4,4%), 135408 là 6,09 → 5,84 ms (−4,1%). Có 1/6 cặp vượt 10%, lượt đầu 135408 từ 5,91 lên 7,57 ms (+28,1%).
+ e. `nao_pro/do/dien_tap_dinh.py 1000 1001 25` đạt 1/1. Dính 0, hết đường 0, văng 0.
+-Không đề xuất đổi thông số. Nhãn mẫu và nhãn mới khác cách ghép. Chỉ 7 cú tiêu mới. Chưa đủ cơ sở bật P cho ĐK.
++Chưa đủ cơ sở bật P cho ĐK. Nhãn mẫu và nhãn sửa khác cách ghép. Chỉ có 7 cú tiêu mới.
+ <!-- DU -->
+
+exec
+/bin/zsh -lc 'cd Bot_auto && P=$HOME/SacNuocAutoClick/.venv/bin/python; D=/private/tmp/hlm3a.U6lyy9gA; export PYTHONDONTWRITEBYTECODE=1; f=tai_lieu/phan_tich/20261221_buoc3_goi_a_sua1.md; wc -l "$f"; head -1 "$f"; tail -4 "$f"; git diff --check 0abbb53 -- nao_pro; git status --short -- nao_pro "$f"; grep -c '"'"'^ĐẠT'"' \""'$D/tay_noi"; grep -c '"'"'^SAI'"' \""'$D/tay_noi" || true; date' in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+      35 tai_lieu/phan_tich/20261221_buoc3_goi_a_sua1.md
+CÓ ĐỔI CODE LẦN NỐI
+d. `nao_pro/vong_pro.py --xem FILE` chạy 3 cặp mỗi trận, tất cả mã 0. Trung vị p99 nền → sửa ở 134115 là 6,58 → 6,29 ms (−4,4%), 135408 là 6,09 → 5,84 ms (−4,1%). Có 1/6 cặp vượt 10%, lượt đầu 135408 từ 5,91 lên 7,57 ms (+28,1%).
+e. `nao_pro/do/dien_tap_dinh.py 1000 1001 25` đạt 1/1. Dính 0, hết đường 0, văng 0.
+Chưa đủ cơ sở bật P cho ĐK. Nhãn mẫu và nhãn sửa khác cách ghép. Chỉ có 7 cú tiêu mới.
+<!-- DU -->
+ M nao_pro/kiem_pro.py
+ M nao_pro/mon_danh.py
+ M nao_pro/tinh_trung.py
+?? tai_lieu/phan_tich/20261221_buoc3_goi_a_sua1.md
+144
+0
+Mon Dec 21 15:02:33 +07 2026
+
+codex
+**CÓ ĐỔI CODE LẦN NỐI.**
+
+- Sửa đúng ca `ghi_lai` thiếu tia thật. Giữ nguyên điều kiện chấm.
+- Sửa `mon_danh.py` để tách nhốt sẵn, nhốt trước nổ và nhốt chưa rõ nguồn.
+- Đinh thật nhận đúng tâm nổ **18/18**, không bỏ sót.
+- Bàn tay **144/144 đạt**.
+
+| Trận | p99 nền → sửa |
+|---|---|
+| 134115 | 6,58 → 6,29 ms |
+| 135408 | 6,09 → 5,84 ms |
+
+Cả hai trận không văng. Trung vị ba lượt đều giảm. Riêng một lượt 135408 tăng 28,1%.
+
+[Báo cáo đã hoàn tất](./Bot_auto/tai_lieu/phan_tich/20261221_buoc3_goi_a_sua1.md), đủ 35 dòng và kết thúc bằng `<!-- DU -->`.
+
+Chưa commit. Người điều phối cần chạy lại bộ lọc.
+tokens used
+1,604,790
+**CÓ ĐỔI CODE LẦN NỐI.**
+
+- Sửa đúng ca `ghi_lai` thiếu tia thật. Giữ nguyên điều kiện chấm.
+- Sửa `mon_danh.py` để tách nhốt sẵn, nhốt trước nổ và nhốt chưa rõ nguồn.
+- Đinh thật nhận đúng tâm nổ **18/18**, không bỏ sót.
+- Bàn tay **144/144 đạt**.
+
+| Trận | p99 nền → sửa |
+|---|---|
+| 134115 | 6,58 → 6,29 ms |
+| 135408 | 6,09 → 5,84 ms |
+
+Cả hai trận không văng. Trung vị ba lượt đều giảm. Riêng một lượt 135408 tăng 28,1%.
+
+[Báo cáo đã hoàn tất](./Bot_auto/tai_lieu/phan_tich/20261221_buoc3_goi_a_sua1.md), đủ 35 dòng và kết thúc bằng `<!-- DU -->`.
+
+Chưa commit. Người điều phối cần chạy lại bộ lọc.
+XONG_CODEX_SUA_3A_NOI ma 0

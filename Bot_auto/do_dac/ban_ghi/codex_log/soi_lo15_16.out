@@ -1,0 +1,10 @@
+**Kết luận A — GIỮ `0abbb53` làm nền.** Giữ nguyên `trung.chi_ghi=["remote"]`.
+
+- Lô 16 đảo chiều. Hai cặp đủ trận, máy chết 2 → 6.
+- Gộp hai lô, nhốt do bom mình/phút tăng 2,33 → 2,68. Dính 0.
+- P mới chưa chứng minh tốt hơn trong trận thật. Brier tăng từ 0,234 lên 0,274.
+- Phát hiện hai lỗi tính P. Mất trọng số nhánh và tính thiếu diện tích chồng tia.
+
+Đã chấm tay 5 trận sạch lô 16, loại trận 135641. Cỡ mẫu còn nhỏ.
+
+[Báo cáo đầy đủ 53 dòng](Bot_auto/tai_lieu/phan_tich/20261221_pro_lo15_16.md)

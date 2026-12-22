@@ -1,0 +1,11 @@
+Đã soi xong và ghi [báo cáo vòng 2](Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_soi2.md).
+
+**Kết luận B — phải sửa trước khi đánh lô 21.**
+
+- #5 còn hai ca trượt vào tia, chồng 331,66 và 327,38 px².
+- #6 và #7 đã sửa đúng các ca được giao.
+- #11 vẫn còn. Đề nghị **tắt `co_vong`**. Trận giả đạt 12 vòng xong khi tắt, 7 khi bật.
+
+Hai ca nguy được dựng bằng mô phỏng. Chưa xác định tần suất trong trận thật.
+
+Không sửa code, không đụng game.

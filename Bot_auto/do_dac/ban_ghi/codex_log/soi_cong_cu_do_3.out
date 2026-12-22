@@ -1,0 +1,10 @@
+**CHƯA CHẠY THẬT.** Còn hai việc cần sửa.
+
+1. **Trước trận thử:** `--da` thiếu giá trị có thể nuốt `--kho`, khiến công cụ đi vào nhánh chạy thật.
+2. **Trước đợt 3:** `noi` ngừng canh đường rút quá sớm. Hai ca giả vẫn mất khiên.
+
+Chốt Rất dễ đã đạt trên các mẫu có sẵn. Không cấp sai nào lọt trong 72 ca thử. Nhả phím, khoá lô và chế độ lấy mẫu đều đạt.
+
+[Báo cáo đầy đủ, 28 dòng](Bot_auto/tai_lieu/phan_tich/20261221_soi_cong_cu_do_3.md)
+
+Chỉ thử ngoại tuyến. Không nối game, không sửa mã nguồn.

@@ -1,0 +1,16 @@
+**Vòng 2b đã sửa xong.**
+
+- Ngưỡng khác cấp tăng lên 0,95. Ca hạ thật 0,9150 đã qua.
+- Xác minh Rất dễ bắt buộc khớp mẫu ≥ 0,96, hơn hai mẫu kia ≥ 0,04 và có nắp xám.
+- Ảnh thật lệch ±1 px theo tám hướng đều nhận đúng. Ca nuốt lần hạ thứ hai bị chặn.
+- Lấy mẫu giả đủ hai ô, in số đo màu và bảng 6×6. Không F5, có dọn.
+
+| Bộ thử | Kết quả |
+|---|---:|
+| `--tu-thu` | 3.824/3.824 |
+| `kiem_ha_tang.py` | 83/83 |
+| `--ban-tay` | 91/91 |
+
+**Chưa xác minh ô 181 thật.** Phép thử dùng lại ảnh ô 75. Không chạy game, không chép mẫu duyệt, không commit.
+
+Đã ghi nối [báo cáo Vòng 2b](Bot_auto/tai_lieu/phan_tich/20261221_sua_cong_cu_do_2.md).

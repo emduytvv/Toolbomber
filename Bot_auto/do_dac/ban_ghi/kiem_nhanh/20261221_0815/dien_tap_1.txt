@@ -1,0 +1,10 @@
+hat 1012 dinh 0 het duong 1
+   15.9 pro_vong {'gio': 20.9, 'vi': 'rut', 'tha': 0, 'du': 2, 'o': 95, 'p': 0.08, 'x': 1.05, 'bac': 'may_khoa_lung'}
+   16.09 pro_rut_chac {'gio': 21.09, 'tu': 80, 'toi': 34, 'bo': ('mua', 94), 'cu': [79, 94], 'huy': 'm2', 'goc': 51, 'may': ['m2']}
+   16.09 pro_vong {'gio': 21.09, 'vi': 'rut', 'tha': 0, 'du': 2, 'o': 49, 'p': 0.08, 'x': 0.91, 'bac': 'may_khoa_lung'}
+   16.13 pro_don {'so': 14, 'kieu': 'noi_1', 'o': 79, 'gio': 21.13, 'truoc': 0.3, 'p': 0.4, 'nham': ['m2', 'm1'], 'goc': [13], 'goc_dich': 0, 'gan': 1.2, 'tu_rinh': True, 'keo_som': 0, 'du': 0.086, 'lech': (10, 2), 'thung': 0, 'v': 0.0, 'ke': False, 'pha': 'danh', 'muon': 0.0, 'cum': 3, 'toc': 320}
+   16.14 pro_khoa_het {'gio': 21.14, 'goc': 65, 'huy': 'm2', 'giu': 0.232, 'vi': 'ban_doi'}
+   16.14 pro_khoa_het {'gio': 21.14, 'goc': 51, 'huy': 'm2', 'giu': 0.05, 'vi': 'ban_doi'}
+   16.24 pro_het_duong {'gio': 21.24}
+XONG 1010 1020 dinh 0 het duong 1 vang 0
+MA 0 GIAY 276

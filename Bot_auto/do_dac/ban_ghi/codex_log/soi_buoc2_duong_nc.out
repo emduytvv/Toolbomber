@@ -1,0 +1,12 @@
+**Kết luận B — Giữ bản sửa, nhưng chưa đánh lô thật.**
+
+Có hai lỗi cần chặn trước khi đánh.
+
+- Giữ lối sau chen có nhánh bỏ qua kiểm tra máy thả bom bịt đường.
+- Lớp chọn làn có thể duyệt tư thế sát tia dù quãng trôi đưa thân tới 318,6 px², vượt ngưỡng dính 316.
+
+Tạm tắt `dnc.sat_tia`, giữ `dnc.co_vong=false`. Ca sát tia là nguy cơ từ mô phỏng, chưa xác nhận dính thật.
+
+[Báo cáo đầy đủ 8 câu, 40 dòng](Bot_auto/tai_lieu/phan_tich/20261221_buoc2_duong_nc_soi1.md)
+
+Không sửa code, không đụng game.

@@ -1,0 +1,17 @@
+**CÓ ĐỔI CODE LẦN NỐI.**
+
+- Sửa đúng ca `ghi_lai` thiếu tia thật. Giữ nguyên điều kiện chấm.
+- Sửa `mon_danh.py` để tách nhốt sẵn, nhốt trước nổ và nhốt chưa rõ nguồn.
+- Đinh thật nhận đúng tâm nổ **18/18**, không bỏ sót.
+- Bàn tay **144/144 đạt**.
+
+| Trận | p99 nền → sửa |
+|---|---|
+| 134115 | 6,58 → 6,29 ms |
+| 135408 | 6,09 → 5,84 ms |
+
+Cả hai trận không văng. Trung vị ba lượt đều giảm. Riêng một lượt 135408 tăng 28,1%.
+
+[Báo cáo đã hoàn tất](./Bot_auto/tai_lieu/phan_tich/20261221_buoc3_goi_a_sua1.md), đủ 35 dòng và kết thúc bằng `<!-- DU -->`.
+
+Chưa commit. Người điều phối cần chạy lại bộ lọc.

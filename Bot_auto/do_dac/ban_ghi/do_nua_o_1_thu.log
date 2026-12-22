@@ -1,0 +1,35 @@
+05:38:06 [đo] đợt 1: N1 + N2 + N3 bằng bom thường (không tốn món); 41 lượt từ lượt 0: hang:8,hang:10,hang:13,hang:7,cot:20,cot:17,cot:24,dat:13:12,dat:13:14,dat:13:15,dat:13:16,dat:13:17,dat:13:19,dat:16:12,dat:16:14,dat:16:15,dat:16:16,dat:16:17,dat:16:19,dat:19:12,dat:19:14,dat:19:15,dat:19:16,dat:19:17,dat:19:19,datl:13.5:8,datl:13.5:11,datl:13.5:14,datl:15:8,datl:15:11,datl:15:14,datl:12:11,hang:8,hang:10,hang:13,hang:7,cot:20,cot:17,cot:24,cot:15,cot:15
+[ WARN:0@0.015] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.015] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.025] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.025] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.025] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.026] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+05:38:07 ô mật khẩu: mực trước 0.077 sau 0.312 (cần tăng >= 0.04)
+05:38:09 ô nhập mật khẩu: điểm tối trước 0 sau 44 (cần tăng >= 36)
+05:38:10 nhận phòng vừa tạo R042
+05:38:10 đã tạo phòng Đấu trường CÓ KHOÁ (bộ nhớ: locked = true)
+05:38:22 phòng đo: 2 máy rat_de
+05:38:22 PHÒNG CỦA LÔ: phòng R042 khoá, mình + 2 máy, Rất dễ, Thuyền Chiến 15
+05:38:23 xác minh trước trận: phòng R042 khoá, mình + 2 máy, Rất dễ, Thuyền Chiến 15
+05:38:23 trận: bản code 08137030, bản ghi 20261221_053823_luot.jsonl.gz
+05:38:24 vào trận, bản ghi 20261221_053823_luot.jsonl.gz; ô đồ 1-8 ['spring', 'tshield', 'shield', 'glue', 'remote', 'pin', 'dart', 'ginseng'], Radar 6, Kính 1
+05:39:18   [đo] bỏ lượt hang:[8.0] ở bước 5 cho_no: may_toi_gan {'bom': [], 'may': ['Go Ril']}
+05:39:42   [đo] hang:[8.0] N2 giây 75.3 P(9, 6) N(12, 6) tốc 10: lech 6.8, luc_no (-0.4, 6.8, -0.4, 6.8), tuoi_no 2.966, chong 294 -> KHÔNG dính
+05:39:52   [đo] hang:[10.0] N2 giây 85.0 P(5, 5) N(2, 5) tốc 10: lech 8.6, luc_no (-0.1, 8.6, -0.1, 8.6), tuoi_no 2.965, chong 237 -> KHÔNG dính
+05:40:01   [đo] hang:[13.0] N2 giây 94.7 P(7, 9) N(10, 9) tốc 10: lech 11.7, luc_no (-1.1, 11.7, -1.1, 11.7), tuoi_no 2.979, chong 138 -> KHÔNG dính
+05:40:27   [đo] hang:[7.0] N2 giây 120.1 P(11, 4) N(14, 4) tốc 10: lech 6.9, luc_no (0.0, 6.9, 0.0, 6.9), tuoi_no 2.962, chong 291 -> KHÔNG dính
+05:40:39   [đo] bỏ lượt cot:[20.0] ở bước 5 cho_no: co_bom_la {'bom': [(9, 6)], 'may': []}
+05:40:48   [đo] cot:[20.0] N1 giây 140.9 P(4, 7) N(4, 10) tốc 10: lech 20.9, luc_no (20.9, -0.8, 20.9, -0.8), tuoi_no 2.962, chong 227 -> KHÔNG dính
+05:41:00   [đo] bỏ lượt cot:[17.0] ở bước 3 toi: may_toi_gan {'bom': [], 'may': ['Zom Kang']}
+05:41:27 hết trận giờ 180.0: dính 0, nuốt phím 54, 12815 nhịp, mẫu→phím p50 2.3 p99 4.2 lớn nhất 13 ms, tính p50 1.9 ms; món ở ô góc chưa dùng được: ['radar', 'scanner']
+05:41:35 về phòng: True
+05:41:35 Khiên tự động mất 0 (= dính thật), bị nhốt 0
+05:41:37 ĐÃ VỀ SẢNH (bộ nhớ: sảnh, không hộp thoại)
+05:41:37 [đo] xong 5 / 41 lượt
+    hang [8.0] toc 10 bam None luc_no (-0.4, 6.8, -0.4, 6.8) no_sau None khong 
+    hang [10.0] toc 10 bam None luc_no (-0.1, 8.6, -0.1, 8.6) no_sau None khong 
+    hang [13.0] toc 10 bam None luc_no (-1.1, 11.7, -1.1, 11.7) no_sau None khong 
+    hang [7.0] toc 10 bam None luc_no (0.0, 6.9, 0.0, 6.9) no_sau None khong 
+    cot [20.0] toc 10 bam None luc_no (20.9, -0.8, 20.9, -0.8) no_sau None khong 
+XONG_DO_THU ma 0

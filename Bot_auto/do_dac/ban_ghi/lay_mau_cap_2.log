@@ -1,0 +1,29 @@
+[ WARN:0@0.015] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.015] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.025] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.025] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.025] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.026] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+05:24:20 Ảnh cấp máy lưu tại /Users/mai.ngx/BomberTool/Bot_auto/do_dac/ban_ghi/mau_cap/20261221_052420
+05:24:22 ô mật khẩu: mực trước 0.077 sau 0.312 (cần tăng >= 0.04)
+05:24:24 ô nhập mật khẩu: điểm tối trước 0 sau 44 (cần tăng >= 36)
+05:24:24 nhận phòng vừa tạo R252
+05:24:25 đã tạo phòng Đấu trường CÓ KHOÁ (bộ nhớ: locked = true)
+05:24:30 ô 75 mốc 0 (thuong dự kiến): nắp xanh dương, chênh 101.00, đỏ−lam -100.85, sáng 231.03
+05:24:31 ô 75 mốc 1 (de dự kiến): nắp cam, chênh 105.55, đỏ−lam 103.82, sáng 228.82
+05:24:32 ô 75 mốc 2 (rat_de dự kiến): nắp xám, chênh 4.64, đỏ−lam -4.48, sáng 161.67
+05:24:34 ô 181 mốc 0 (thuong dự kiến): nắp xanh dương, chênh 101.00, đỏ−lam -100.85, sáng 231.03
+05:24:35 ô 181 mốc 1 (de dự kiến): nắp cam, chênh 105.55, đỏ−lam 103.82, sáng 228.82
+05:24:37 ô 181 mốc 2 (rat_de dự kiến): nắp xám, chênh 4.64, đỏ−lam -4.48, sáng 161.67
+05:24:37 phòng đo: 2 máy rat_de
+05:24:37 Điểm giống nhau giữa các biểu tượng, tên cấp theo thứ tự bấm, cần duyệt chữ vàng
+05:24:37                  75_thuong        75_de    75_rat_de   181_thuong       181_de   181_rat_de
+05:24:37     75_thuong       1.0000       0.7699       0.8099       1.0000       0.7699       0.8099
+05:24:37         75_de       0.7699       1.0000       0.9150       0.7699       1.0000       0.9150
+05:24:37     75_rat_de       0.8099       0.9150       1.0000       0.8099       0.9150       1.0000
+05:24:37    181_thuong       1.0000       0.7699       0.8099       1.0000       0.7699       0.8099
+05:24:37        181_de       0.7699       1.0000       0.9150       0.7699       1.0000       0.9150
+05:24:37    181_rat_de       0.8099       0.9150       1.0000       0.8099       0.9150       1.0000
+05:24:37 PHÒNG CỦA LÔ: phòng R252 khoá, mình + 2 máy, đã hạ hai lần, chờ duyệt mẫu, Thuyền Chiến 15
+05:24:39 ĐÃ VỀ SẢNH (bộ nhớ: sảnh, không hộp thoại)
+XONG_LAY_MAU ma 0

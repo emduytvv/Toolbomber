@@ -1,0 +1,12 @@
+**Kết luận B — Giữ bản sửa, nhưng chưa đánh thật.**
+
+Còn một lỗi NẶNG. Khi bom vừa bịt ô phía trước, phím cũ có thể kéo thân trượt sang tia bên cạnh. Ca dựng cho mức chồng **331,66 px²**, vượt ngưỡng dính 316. Chưa xác nhận trong trận thật.
+
+- Hai cảnh từng dính đã qua.
+- Sửa rút sau chen có tác dụng.
+- Cả 12 ca mới đạt, nhưng còn thiếu kiểm trượt phím cũ.
+- Tỉ lệ chọn làn gần bom giảm từ 12,7% xuống 9,7% trên cùng mẫu.
+
+[Báo cáo vòng 2 — đủ 6 câu, 40 dòng](Bot_auto/tai_lieu/phan_tich/20261222_buoc2_duong_nc_soi2.md)
+
+Không sửa code, không đụng game.

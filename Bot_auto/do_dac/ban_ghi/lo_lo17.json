@@ -1,0 +1,98 @@
+{
+ "ten": "lo17",
+ "bat_dau": "2026-12-21 15:57:34",
+ "cu": "ee8f5d7224",
+ "moi": "cf33657e45",
+ "pid": 4339,
+ "tran": [
+  {
+   "file": "20261221_155802_pro.jsonl.gz",
+   "ban": "cu",
+   "dau_nao": "bca57fa1c95fca6599fc675cfbadaaa090bdc5fcf2693594be0eda4d9e4197a1",
+   "guc": false,
+   "so_nhot": 0,
+   "mat_auto": 0,
+   "nguoi_that": [],
+   "tai": 10.5,
+   "ma": 0,
+   "dau_ban": "c96526b2",
+   "commit": "ee8f5d7224",
+   "tai_dau": 11.1,
+   "tai_cuoi": 10.1,
+   "sach": true,
+   "mang": {
+    "tre_p50": 0.03717,
+    "tre_p95": 0.04038,
+    "lech_p95": 30.200000000000017,
+    "im_goi": 0.07116999999999507,
+    "dut_60": 0
+   },
+   "danh_bu": false
+  },
+  {
+   "file": "20261221_160117_pro.jsonl.gz",
+   "ban": "moi",
+   "dau_nao": "071be270967663649f787e76d5303b25aa458d9ea45868fbf40fda92e008d4b9",
+   "guc": false,
+   "so_nhot": 0,
+   "mat_auto": 0,
+   "nguoi_that": [],
+   "tai": 7.5,
+   "ma": 0,
+   "dau_ban": "360a283d",
+   "commit": "cf33657e45",
+   "tai_dau": 10.1,
+   "tai_cuoi": 8.2,
+   "sach": true,
+   "mang": {
+    "tre_p50": 0.03706,
+    "tre_p95": 0.03968,
+    "lech_p95": 28.099999999999966,
+    "im_goi": 0.09065999999999974,
+    "dut_60": 0
+   },
+   "danh_bu": false
+  },
+  {
+   "file": "20261221_160432_pro.jsonl.gz",
+   "ban": "cu",
+   "dau_nao": "bca57fa1c95fca6599fc675cfbadaaa090bdc5fcf2693594be0eda4d9e4197a1",
+   "guc": false,
+   "so_nhot": 0,
+   "mat_auto": 0,
+   "nguoi_that": [],
+   "tai": 10.0,
+   "ma": 0,
+   "dau_ban": "c96526b2",
+   "commit": "ee8f5d7224",
+   "tai_dau": 8.2,
+   "tai_cuoi": 9.5,
+   "sach": true,
+   "mang": {
+    "tre_p50": 0.04048,
+    "tre_p95": 0.04288,
+    "lech_p95": 30.39999999999999,
+    "im_goi": 0.07791000000000281,
+    "dut_60": 0
+   },
+   "danh_bu": false
+  },
+  {
+   "ban": "moi",
+   "dau_ban": null,
+   "commit": "cf33657e45",
+   "ma": -15,
+   "tai_dau": 9.5,
+   "tai_cuoi": 7.5,
+   "sach": false,
+   "mang": null,
+   "danh_bu": false
+  }
+ ],
+ "bo_kiem_may": true,
+ "thu_xem": false,
+ "ma_ra": 7,
+ "ma_phong": "R707",
+ "xong": "2026-12-21 16:10:17",
+ "don": "can_nguoi"
+}

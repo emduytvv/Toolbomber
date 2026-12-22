@@ -1,0 +1,11 @@
+**Kết luận B — Giữ `cf33657`, nhưng phải sửa thêm trước gói 3B.**
+
+- `_du` sai 2/10 ca biên, có cả báo an toàn nhầm và báo hết lối nhầm.
+- Nhãn mới xử đúng 12 cú lệch với bảng điểm. Tuy nhiên, chưa đủ chắc để tự động bồi khi hụt.
+- Brier trên 75 cú rõ nguồn là 0,369 → 0,260 → 0,262. Bản sửa chưa hơn `0abbb53`.
+- Giữ `trung.chi_ghi=["remote"]`. P đặt Bóng điều khiển ≥ 0,7 chỉ trúng 3/16 cú.
+- P99 đạt yêu cầu. Bàn tay chạy riêng đạt 144/144, nhưng lượt lọc 1504 chỉ đạt 137/144. Chưa rõ nguyên nhân.
+
+[Đọc báo cáo đầy đủ](Bot_auto/tai_lieu/phan_tich/20261221_buoc3_goi_a_soi_sua1.md) · 40 dòng, đủ sáu câu hỏi.
+
+Không sửa code, không đụng game.

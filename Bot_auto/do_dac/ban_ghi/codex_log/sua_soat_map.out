@@ -1,0 +1,20 @@
+**Đã sửa lỗi chọn đúng bản đồ nhưng vẫn bỏ phòng.**
+
+- Ưu tiên bộ nhớ khi dựng phòng và trước mỗi F5.
+- Thiếu cả `olabel` và `omap` mới dùng ảnh dự phòng. Bộ nhớ mâu thuẫn thì chặn.
+- Thêm mẫu Leo hạng 9 đúng cỡ 800. Giữ nguyên ngưỡng cũ và cách bấm.
+- Dựng phòng hỏng sẽ ghi rõ bước lỗi và điểm khớp.
+
+| Ảnh | Điểm cũ | Mẫu mới |
+|---|---:|---:|
+| Làng ngẫu nhiên | 0,4780 | 0,5802 |
+| Bảng chọn | 0,4290 | 0,5119 |
+| Leo hạng 9 | 0,6391 | **1,0000** |
+
+Ngưỡng mẫu mới là 0,95.
+
+**Kiểm thử đạt** 102/102 ca hạ tầng, 2/2 ca xác minh bản đồ, 3/3 file biên dịch. Ca dựng giả chỉ chọn đúng một lần.
+
+Chưa thử game thật. Ảnh đạt 1,0000 cũng là ảnh nguồn cắt mẫu.
+
+Đã ghi [báo cáo và lệnh kiểm thử](Bot_auto/tai_lieu/phan_tich/20261221_sua_soat_map.md). Không sửa não. Không commit.

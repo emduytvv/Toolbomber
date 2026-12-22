@@ -1,0 +1,30 @@
+18:23:42 [lô] PID 4339 là game duy nhất dùng command3.txt
+18:23:42 [lô] bản CŨ 3b47828710 ở /Users/mai.ngx/BomberTool/Bot_auto/do_dac/ban_ghi/ban_lo/3b47828710; bản MỚI 3b47828710 ở /Users/mai.ngx/BomberTool/Bot_auto/do_dac/ban_ghi/ban_lo/3b47828710
+ĐẠT  | tải máy: tải 1 phút 4.7, 5 phút 7.4 (máy 10 nhân, ngưỡng < 18)
+ĐẠT  | game khác (League of Legends / Riot): không có
+LƯU Ý | ứng dụng khác ăn CPU (cộng theo tên): WindowServer 42 %
+LƯU Ý | game Sặc Nước đang mở: tổng 40 % CPU (nick cày vàng cũng tính vào đây)
+ĐẠT  | game HLM36 (PID 4339): đúng nick xHyo, kênh Kênh 6 (free6), đang ở sảnh
+ĐẠT  | cờ nhường quyền (người dùng cầm game): không
+LƯU Ý | trễ mạng game tự đo (chỉ xem, không chặn): 40 ms. Ở sảnh số này đứng yên từ trận trước; chặn bằng ping
+LƯU Ý | ô đồ 1-8 (chỉ xem): spring, tshield, shield, glue, remote, pin, dart, ginseng
+ĐẠT  | mạng (ping máy chủ game): 103.154.63.143:9760: 10/10 gói về, trung vị 30 ms, p95 30 ms (ngưỡng < 100 ms, mất tối đa 0 gói)
+ĐẠT  | việc nặng / bàn kiểm đang chạy: không có
+ĐẠT  | khoá 'đang đánh' (lô khác / việc nặng): không ai giữ
+LƯU Ý | code não có sửa dở chưa commit (chỉ xem): không
+KẾT LUẬN: NÊN ĐÁNH
+[ WARN:0@0.028] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.028] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.050] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.050] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.050] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.052] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+18:23:46 [lô] ô mật khẩu: mực trước 0.077 sau 0.312 (cần tăng >= 0.04)
+18:23:48 [lô] ô nhập mật khẩu: điểm tối trước 0 sau 44 (cần tăng >= 36)
+18:23:48 [lô] nhận phòng vừa tạo R747
+18:23:49 [lô] đã tạo phòng Đấu trường CÓ KHOÁ (bộ nhớ: locked = true)
+18:23:54 [lô] CỔNG KHOÁ: mất phiên, sai nick/kênh hoặc không đọc được lúc thao tác phòng -> không gửi gì nữa, CẦN NGƯỜI CAN THIỆP
+18:23:54 [lô] KHÔNG dọn: mất phiên, sai nick/kênh hoặc không đọc được lúc thao tác phòng
+18:23:54 [lô] CẦN NGƯỜI CAN THIỆP: mất phiên, sai nick/kênh hoặc không đọc được lúc thao tác phòng
+18:23:54 [lô] HẾT LÔ: 0 trận đã đánh, sạch 0 (cũ 0, mới 0); dọn: can_nguoi, mã 7. Chấm: /Users/mai.ngx/SacNuocAutoClick/.venv/bin/python cham/bang_diem.py --lo do_dac/ban_ghi/lo_lo18.json
+XONG_LO18 ma 7

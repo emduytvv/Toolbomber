@@ -1,0 +1,19 @@
+Đã sửa xong #3, #4, #5, #6. **Cả 18/18 kíp đều được kích trên phát lại.**
+
+| Chỉ số | Vòng 1 | Vòng 2 |
+|---|---:|---:|
+| Kích đúng nhịp nền | 8/18 | 17/18 |
+| Kích chậm | 2 | 1 (+34 ms) |
+| Chưa kích | 8 | 0 |
+| Space qua cửa ngay | 8/19 | 17/19 |
+| p99 nhịp có kíp | 13,843 ms | 11,510 ms |
+
+Ca 013149 nhận đúng #88, bỏ dự báo kích sai và còn đường thoát dư 0,79 giây. Lần kích lại bị bác vì cả hai ô có thể sinh bom đều bí.
+
+- Kiểm riêng đạt 28/28.
+- Bàn tay đầy đủ đạt 236/236.
+- Phát lại 013149 không văng.
+
+Giữ nguyên thông số. #2 để vòng sau. Không commit git.
+
+[Báo cáo và bảng 18 kíp](Bot_auto/tai_lieu/phan_tich/20261222_kich_ra_bom_sua2.md).

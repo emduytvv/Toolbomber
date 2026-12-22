@@ -1,0 +1,87 @@
+{
+ "ten": "lo20",
+ "bat_dau": "2026-12-22 01:26:33",
+ "cu": "da7b52c5fb",
+ "moi": "da7b52c5fb",
+ "pid": 4339,
+ "tran": [
+  {
+   "file": "20261222_012645_pro.jsonl.gz",
+   "ban": "cu",
+   "dau_nao": "e886a2bea307ed55679e3db579650e9a0032aa534a76ebd5167dfaacbd01d71c",
+   "guc": false,
+   "so_nhot": 0,
+   "mat_auto": 0,
+   "nguoi_that": [],
+   "tai": 3.1,
+   "ma": 0,
+   "dau_ban": "64dbe243",
+   "commit": "da7b52c5fb",
+   "tai_dau": 2.5,
+   "tai_cuoi": 2.9,
+   "sach": true,
+   "mang": {
+    "tre_p50": 0.0373,
+    "tre_p95": 0.04008,
+    "lech_p95": 28.0,
+    "im_goi": 0.06691000000000003,
+    "dut_60": 0
+   },
+   "danh_bu": false
+  },
+  {
+   "file": "20261222_012959_pro.jsonl.gz",
+   "ban": "moi",
+   "dau_nao": "e886a2bea307ed55679e3db579650e9a0032aa534a76ebd5167dfaacbd01d71c",
+   "guc": false,
+   "so_nhot": 0,
+   "mat_auto": 0,
+   "nguoi_that": [],
+   "tai": 3.4,
+   "ma": 0,
+   "dau_ban": "64dbe243",
+   "commit": "da7b52c5fb",
+   "tai_dau": 2.9,
+   "tai_cuoi": 3.5,
+   "sach": true,
+   "mang": {
+    "tre_p50": 0.03524,
+    "tre_p95": 0.03742,
+    "lech_p95": 28.0,
+    "im_goi": 0.07173999999999836,
+    "dut_60": 0
+   },
+   "danh_bu": false
+  },
+  {
+   "file": "20261222_013149_pro.jsonl.gz",
+   "ban": "cu",
+   "dau_nao": "e886a2bea307ed55679e3db579650e9a0032aa534a76ebd5167dfaacbd01d71c",
+   "guc": false,
+   "so_nhot": 0,
+   "mat_auto": 0,
+   "nguoi_that": [],
+   "tai": 3.4,
+   "ma": 0,
+   "dau_ban": "64dbe243",
+   "commit": "da7b52c5fb",
+   "tai_dau": 3.5,
+   "tai_cuoi": 3.3,
+   "sach": true,
+   "mang": {
+    "tre_p50": 0.03488,
+    "tre_p95": 0.03751,
+    "lech_p95": 25.19999999999999,
+    "im_goi": 0.0909899999999979,
+    "dut_60": 2
+   },
+   "danh_bu": false
+  }
+ ],
+ "bo_kiem_may": false,
+ "thu_xem": false,
+ "ma_ra": 0,
+ "ma_phong": "R445",
+ "xong": "2026-12-22 01:35:04",
+ "don": "ok"
+}

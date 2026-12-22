@@ -1,0 +1,7 @@
+Đã viết [báo cáo soi hạ tầng vòng 3](Bot_auto/tai_lieu/phan_tich/20261220_soi_ha_tang_3.md), 59 dòng, đủ 5 mục.
+
+- **Tool đánh lô — CHƯA dùng cho lô kế.** Bốn ca giả bắt buộc đều qua. Tuy nhiên, đã tái hiện lỗi P0 khiến `don()` gửi sáu lần bấm rời khi bảng bản đồ vẫn mở trong mô phỏng.
+- **Bảng điểm — chỉ dùng đối chiếu.** Công thức dính đã đúng. Chấm gộp đúng yêu cầu. Vẫn lọt bản ghi mất đoạn và thiếu dấu xác minh.
+- **Sau khi sửa P0**, thử khô → dựng rồi rời → một trận → mới chạy lô.
+
+Không chạy vào game. Chỉ ghi đúng file báo cáo.

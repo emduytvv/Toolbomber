@@ -1,0 +1,14 @@
+Đã viết [báo cáo soi lô 8 và lô 9](./Bot_auto/tai_lieu/phan_tich/20261220_pro_lo8.md), đủ 6 câu hỏi, 90 dòng và 42 ca máy thoát.
+
+**Kết luận bước 0 — chọn B.** Giữ phần giữ mạng của `074e5fa`, sửa tiếp phần tấn công.
+
+| Hai lô gộp | Cũ | Mới |
+|---|---:|---:|
+| Máy gục | 17 | 12 |
+| Mình dính | 2 | 0 |
+| Hết đường | 6 | 4 |
+| Thắng đủ bốn | 1 | 1 |
+
+Lô 9 đảo chiều, bản mới hạ 9 máy, bản cũ hạ 8. Chưa đủ bằng chứng quy phần hụt hạ cho bản sửa hoặc hạ tầng an toàn.
+
+Chỉ ghi file báo cáo. Không sửa code hay cấu hình.

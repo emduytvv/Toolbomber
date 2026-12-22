@@ -1,0 +1,6 @@
+20261219_232748_pro.jsonl.gz 12000 nhịp, khác 0
+20261219_232433_pro.jsonl.gz ['thời gian quyết 1 nhịp: p50 3.55 p90 5.91 p99 8.57 max 69.0 ms (n 15006)'] {'khien_tay': 9, 'khien_tu_dong_vua_cuu': 0, 'no_som_do_viec_sau': 5, 'bong_bi_da_di': 0, 'SAI_THAT': 0}
+20261219_232748_pro.jsonl.gz ['thời gian quyết 1 nhịp: p50 3.08 p90 5.27 p99 8.04 max 27.6 ms (n 13343)'] {'khien_tay': 13, 'khien_tu_dong_vua_cuu': 0, 'no_som_do_viec_sau': 5, 'bong_bi_da_di': 0, 'SAI_THAT': 0}
+20261220_060434_pro.jsonl.gz ['thời gian quyết 1 nhịp: p50 3.59 p90 6.30 p99 9.01 max 37.6 ms (n 14858)'] {'khien_tay': 6, 'khien_tu_dong_vua_cuu': 0, 'no_som_do_viec_sau': 5, 'bong_bi_da_di': 0, 'SAI_THAT': 1}
+   SAI THẬT ('20261220_060434_pro.jsonl.gz', 45.73, 'gan_bong_da_thay', (280, 300), 'day', 0, [(5, 7), (5, 6), (5, 5), (6, 5), (6, 4), (6, 3), (6, 2), (5, 2)], 'tia', (5, 7), 'sau', 0.24, 'bong', 100, (6, 7), 'no luc', 0.23, 'du', 0.76) lịch lúc đó None
+20261220_060749_pro.jsonl.gz ['thời gian quyết 1 nhịp: p50 3.32 p90 5.44 p99 7.65 max 39.2 ms (n 12053)'] {'khien_tay': 11, 'khien_tu_dong_vua_cuu': 0, 'no_som_do_viec_sau': 6, 'bong_bi_da_di': 0, 'SAI_THAT': 0}

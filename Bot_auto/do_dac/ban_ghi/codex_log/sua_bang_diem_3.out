@@ -1,0 +1,21 @@
+Đã sửa thước chấm và hoàn tất [báo cáo 32 dòng](./Bot_auto/tai_lieu/phan_tich/20261221_sua_bang_diem_3.md).
+
+- **180/180 ca đạt.** Cả 30 ca mới đều sai trên mã cũ.
+- **12/12 cú** chuyển từ ích sang gặp khiên.
+- Giữ cửa sổ **0–400 ms** sau khi đo 280 lượt bật khiên.
+- Các chỉ số không liên quan giữ nguyên trên 35/35 trận.
+
+| Lô | Cú ích cũ → mới | Kết luận giữ nguyên |
+|---|---:|---|
+| 11 | 20 → 19 | GIỮ |
+| 12 | 30 → 19 | CHƯA KẾT LUẬN |
+| 13 | 25 → 18 | CHƯA KẾT LUẬN |
+| 14 | 27 → 21 | GIỮ |
+| 15 | 28 → 15 | CHƯA KẾT LUẬN |
+| 16 | 23 → 15 | CHƯA KẾT LUẬN |
+
+Lô 14–16 giảm **78 → 51**. Mức giảm từng lô là 6/13/8. Báo cáo giải thích hai cú chênh so với ước tính và cách chấm tay lô 16.
+
+SHA-256 `bang_diem.py` đổi từ `48f6eeaa…` sang `cd51b9ff…`. Báo cáo có mã đầy đủ, bảng từng món và lệnh chạy.
+
+Không sửa não, quy tắc kết luận hay `kiem_nhanh.sh`. Không commit Git.

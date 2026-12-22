@@ -1,0 +1,29 @@
+=== bản đang sửa · trận 091251, tắt đồ cứu
+5,96 s: farm #4 hiện trễ 349 ms, nổ sớm hơn lịch (chưa bật mô hình trễ: lỗi là LỊCH NỔ): 4 cảnh, dính 0
+     từ giây 4.0 thoát [] hết đường [] nối lúc cũ 0
+     từ giây 5.0 thoát [] hết đường [] nối lúc cũ 0
+     từ giây 5.5 thoát [] hết đường [] nối lúc cũ 0
+     từ giây 5.8 thoát [] hết đường [] nối lúc cũ 0
+5,96 s: như trên + mô hình trễ: 4 cảnh, dính 0
+     từ giây 4.0 thoát [] hết đường [] nối lúc cũ 0
+     từ giây 5.0 thoát [] hết đường [] nối lúc cũ 0
+     từ giây 5.5 thoát [] hết đường [] nối lúc cũ 0
+     từ giây 5.8 thoát [] hết đường [] nối lúc cũ 0
+9,06 s: farm #8 nổ lúc khiên vừa hết, vị trí báo về lệch ~85 px (review: chưa chốt ô trúng): 3 cảnh, dính 0
+     từ giây 8.3 thoát [] hết đường [] nối lúc cũ 0
+     từ giây 8.6 thoát [] hết đường [] nối lúc cũ 0
+     từ giây 8.8 thoát [] hết đường [9.005] nối lúc cũ 0
+44,38 s: farm #92 thấy muộn 2,8 s; máy chủ còn thấy mình ở (0,4): 4 cảnh, dính 0
+     từ giây 43.2 thoát [] hết đường [43.197] nối lúc cũ 0
+     từ giây 43.3 thoát [] hết đường [43.292] nối lúc cũ 0
+     từ giây 43.48 thoát [] hết đường [43.472] nối lúc cũ 0
+     từ giây 43.6 thoát [] hết đường [43.585] nối lúc cũ 0
+51,95 s: #112 / #113 + #114 nổ, máy chủ còn thấy mình ở (5,6) rồi (4,6). Từ 50,3 (vừa thoát nhốt, còn bất tử): 7 cảnh, dính 5
+     từ giây 50.3 thoát [] hết đường [52.08] nối lúc cũ 0
+     từ giây 50.45 DÍNH [(51.745, (4, 4))] hết đường [] nối lúc cũ 0
+     từ giây 50.6 thoát [] hết đường [] nối lúc cũ 0
+     từ giây 50.75 DÍNH [(51.717, (4, 6))] hết đường [] nối lúc cũ 0
+     từ giây 50.95 DÍNH [(51.648, (5, 6))] hết đường [50.931] nối lúc cũ 0
+     từ giây 51.05 DÍNH [(51.648, (5, 6))] hết đường [51.035] nối lúc cũ 0
+     từ giây 51.25 DÍNH [(51.644, (5, 6))] hết đường [51.255, 51.3] nối lúc cũ 0
+MA 0 GIAY 79

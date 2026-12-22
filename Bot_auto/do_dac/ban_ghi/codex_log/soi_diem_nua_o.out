@@ -1,0 +1,10 @@
+**Kết luận B — Giữ cửa kích 94bdb85, sửa phần đi nửa ô trước lô 21.**
+
+- Cửa kích đạt. 17/18 kíp đúng nhịp, một kíp chậm 34 ms. Ca 013149 còn lối thoát dư 0,79 s.
+- Có đường mới dẫn tới trượt vào tia, chồng 331,66 px² trên bàn dựng.
+- Nhánh chờ nhặt và farm có thể lắc sang ô kề khi phím trễ.
+- Hai thay đổi đề xuất đã qua 48/48 ca kiểm trong bộ nhớ. Lỗi lắc cũ của việc `cho` vẫn còn.
+
+**Giữ tắt `dno.tru` và `dno.co_vong`.** Đã xác định được cơ chế làm mất nối của cả hai.
+
+[Báo cáo đầy đủ — 44 dòng](Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_soi1.md). Không sửa code, không đụng game.

@@ -1,0 +1,74 @@
+16:27:53 lô 17c: 3 trận chỉ bản mới cf33657 (luật mới của người dùng 16:20); hạ tầng c84343f (cửa sổ game ở trước không còn khoá)
+đã gỡ cờ nhường quyền PID 4339
+16:27:53 [phòng] PID 4339 là game duy nhất dùng command3.txt
+16:27:53 [phòng] BẬN: khoá 'đang đánh' đang bị giữ
+16:27:53 rời phòng: khoá bận, thử lại sau 15 s (lần 1)
+16:28:08 [phòng] PID 4339 là game duy nhất dùng command3.txt
+16:28:08 [phòng] BẬN: khoá 'đang đánh' đang bị giữ
+16:28:08 rời phòng: khoá bận, thử lại sau 15 s (lần 2)
+16:28:23 [phòng] PID 4339 là game duy nhất dùng command3.txt
+16:28:23 [phòng] BẬN: khoá 'đang đánh' đang bị giữ
+16:28:23 rời phòng: khoá bận, thử lại sau 15 s (lần 3)
+16:28:39 [phòng] PID 4339 là game duy nhất dùng command3.txt
+16:28:39 [phòng] BẬN: khoá 'đang đánh' đang bị giữ
+16:28:39 rời phòng: khoá bận, thử lại sau 15 s (lần 4)
+16:28:54 [phòng] PID 4339 là game duy nhất dùng command3.txt
+16:28:54 [phòng] BẬN: khoá 'đang đánh' đang bị giữ
+16:28:54 rời phòng: khoá bận, thử lại sau 15 s (lần 5)
+16:29:09 [phòng] PID 4339 là game duy nhất dùng command3.txt
+16:29:09 [phòng] BẬN: khoá 'đang đánh' đang bị giữ
+16:29:09 rời phòng: khoá bận, thử lại sau 15 s (lần 6)
+16:29:24 [phòng] PID 4339 là game duy nhất dùng command3.txt
+16:29:24 [phòng] BẬN: khoá 'đang đánh' đang bị giữ
+16:29:24 rời phòng: khoá bận, thử lại sau 15 s (lần 7)
+16:29:39 [phòng] PID 4339 là game duy nhất dùng command3.txt
+16:29:39 [phòng] BẬN: khoá 'đang đánh' đang bị giữ
+16:29:39 rời phòng: khoá bận, thử lại sau 15 s (lần 8)
+16:29:54 [phòng] PID 4339 là game duy nhất dùng command3.txt
+16:29:54 [phòng] BẬN: khoá 'đang đánh' đang bị giữ
+16:29:54 rời phòng: khoá bận, thử lại sau 15 s (lần 9)
+16:30:09 [phòng] PID 4339 là game duy nhất dùng command3.txt
+16:30:09 [phòng] BẬN: khoá 'đang đánh' đang bị giữ
+16:30:09 rời phòng: khoá bận, thử lại sau 15 s (lần 10)
+16:30:24 [phòng] PID 4339 là game duy nhất dùng command3.txt
+16:30:24 [phòng] BẬN: khoá 'đang đánh' đang bị giữ
+16:30:24 rời phòng: khoá bận, thử lại sau 15 s (lần 11)
+16:30:39 [phòng] PID 4339 là game duy nhất dùng command3.txt
+16:30:39 [phòng] BẬN: khoá 'đang đánh' đang bị giữ
+16:30:39 rời phòng: khoá bận, thử lại sau 15 s (lần 12)
+16:30:54 [phòng] PID 4339 là game duy nhất dùng command3.txt
+16:30:54 [phòng] BẬN: khoá 'đang đánh' đang bị giữ
+16:30:54 rời phòng: khoá bận, thử lại sau 15 s (lần 13)
+16:31:09 [phòng] PID 4339 là game duy nhất dùng command3.txt
+16:31:11 [phòng] ĐÃ VỀ SẢNH (bộ nhớ: sảnh, không hộp thoại)
+16:31:11 RỜI PHÒNG R449 mã 0
+16:31:11 [lô] PID 4339 là game duy nhất dùng command3.txt
+16:31:11 [lô] bản CŨ cf33657e45 ở /Users/mai.ngx/BomberTool/Bot_auto/do_dac/ban_ghi/ban_lo/cf33657e45; bản MỚI cf33657e45 ở /Users/mai.ngx/BomberTool/Bot_auto/do_dac/ban_ghi/ban_lo/cf33657e45
+ĐẠT  | tải máy: tải 1 phút 3.4, 5 phút 4.3 (máy 10 nhân, ngưỡng < 18)
+ĐẠT  | game khác (League of Legends / Riot): không có
+LƯU Ý | ứng dụng khác ăn CPU (cộng theo tên): WindowServer 44 %
+LƯU Ý | game Sặc Nước đang mở: tổng 42 % CPU (nick cày vàng cũng tính vào đây)
+ĐẠT  | game HLM36 (PID 4339): đúng nick xHyo, kênh Kênh 6 (free6), đang ở sảnh
+ĐẠT  | cờ nhường quyền (người dùng cầm game): không
+LƯU Ý | trễ mạng game tự đo (chỉ xem, không chặn): 40 ms. Ở sảnh số này đứng yên từ trận trước; chặn bằng ping
+LƯU Ý | ô đồ 1-8 (chỉ xem): spring, tshield, shield, glue, remote, pin, dart, ginseng
+ĐẠT  | mạng (ping máy chủ game): 103.154.63.143:9760: 10/10 gói về, trung vị 30 ms, p95 30 ms (ngưỡng < 100 ms, mất tối đa 0 gói)
+ĐẠT  | việc nặng / bàn kiểm đang chạy: không có
+ĐẠT  | khoá 'đang đánh' (lô khác / việc nặng): không ai giữ
+LƯU Ý | code não có sửa dở chưa commit (chỉ xem): 4 file: nao_pro/kiem_pro.py, nao_pro/mon_danh.py, nao_pro/thong_so_pro.json, nao_pro/lap_don.py
+KẾT LUẬN: NÊN ĐÁNH
+[ WARN:0@0.010] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.010] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.022] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.022] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.022] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.023] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+16:31:15 [lô] ô mật khẩu: mực trước 0.077 sau 0.420 (cần tăng >= 0.04)
+16:31:16 [lô] game lên trước
+16:31:18 [lô] ô nhập mật khẩu: điểm tối trước 0 sau 44 (cần tăng >= 36)
+16:31:18 [lô] nhận phòng vừa tạo R615
+16:31:19 [lô] đã tạo phòng Đấu trường CÓ KHOÁ (bộ nhớ: locked = true)
+16:31:27 [lô] PHÒNG HỎNG: dựng phòng hỏng (xem log phòng)
+16:31:29 [lô] ĐÃ VỀ SẢNH (bộ nhớ: sảnh, không hộp thoại)
+16:31:29 [lô] HẾT LÔ: 0 trận đã đánh, sạch 0 (cũ 0, mới 0); dọn: ok, mã 3. Chấm: /Users/mai.ngx/SacNuocAutoClick/.venv/bin/python cham/bang_diem.py --lo do_dac/ban_ghi/lo_lo17c.json
+XONG_LO17C ma 3

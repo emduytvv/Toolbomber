@@ -1,0 +1,7 @@
+hat 1025 VANG LOI TypeError('can only concatenate str (not "NoneType") to str')
+hat 1026 VANG LOI TypeError('can only concatenate str (not "NoneType") to str')
+hat 1027 VANG LOI TypeError('can only concatenate str (not "NoneType") to str')
+hat 1028 VANG LOI TypeError('can only concatenate str (not "NoneType") to str')
+hat 1029 VANG LOI TypeError('can only concatenate str (not "NoneType") to str')
+XONG 1025 1030 dinh 0 het duong 0 vang 5
+MA 0 GIAY 141

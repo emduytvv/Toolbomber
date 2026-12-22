@@ -1,0 +1,13 @@
+**Vòng 4b đã sửa xong cả hai lỗi.**
+
+- Sau ảnh cuối, kiểm lại toàn bộ điều kiện trước VỀ. Cả ba ca đổi muộn đều không gửi lệnh VỀ.
+- So khoảng trống bằng mili giây nguyên. 999 ms đạt. Từ 1.000 ms trở lên báo THIẾU DỮ LIỆU.
+
+| Bộ thử | Kết quả |
+|---|---:|
+| Hạ tầng | 66/66 ĐẠT |
+| Bảng điểm | 150/150 ĐẠT |
+
+Lịch giả R344 và R156 đều đi hết sáu lượt. Chưa đo độ trễ thực của lần đọc phòng bổ sung.
+
+Đã [nối báo cáo Vòng 4b](tai_lieu/phan_tich/20261221_sua_ha_tang_4.md#vòng-4b). Không chạy vào game, không commit, không sửa ngoài phạm vi.

@@ -1,0 +1,21 @@
+Đã hoàn thành vòng sửa 1 và ghi [báo cáo 66 dòng](./Bot_auto/tai_lieu/phan_tich/20261220_buoc1_sua1.md).
+
+**Kết luận chung: CHƯA ĐẠT.**
+
+| Phép kiểm | Trước → Sau |
+|---|---|
+| Bàn giả | 57/57 đạt |
+| Khiên máy | 32/32 → 32/32 |
+| Thoát nhốt | 65/65 → 65/65 |
+| Đồ của mình | 16/16 → 16/16 |
+| Cờ hết Kim theo đề | 13/16 |
+| Trung bình mỗi nhịp | 0,0325 ms |
+| p99 | 0,172 ms |
+
+A1–A4 đã sửa và qua bàn giả. A5–A6 đã sửa. A7 còn thiếu dữ liệu phản xạ thực.
+
+Trong 14 trận bổ sung, thoát nhốt giảm từ 226/226 xuống 215/226. Đồ của mình giảm từ 56/56 xuống 55/56. Nguyên nhân đã ghi trong báo cáo.
+
+**Phần B mặc định `false`.** Đã kiểm byte giả, công tắc và `--xem`. Khi tắt, không đọc thêm bộ nhớ.
+
+Các phép mới chưa thẩm định. Không chạy game, không sửa `danh_lo.py`, không commit.

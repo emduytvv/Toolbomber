@@ -1,0 +1,10 @@
+Đã viết và kiểm tra [báo cáo soi lại hạ tầng](Bot_auto/tai_lieu/phan_tich/20261220_soi_lai_ha_tang.md), 68 dòng.
+
+- **A.** Đạt 110/110 ca thử. Trận 060749 đúng 10 lần, 3,81/phút. Công thức “mình dính” vẫn bị đổi.
+- **B.** Nguy cơ giữ nhầm giảm từ 32,2% xuống 18,4% trên mẫu thử.
+- **C.** Bốn dòng sửa mới đạt. Vẫn còn lỗi an toàn P0 cần xử lý.
+- **D.** Lô 9 in đúng CHƯA KẾT LUẬN. Không thể gộp lô 8 và 9 vì hai bản mới khác dấu.
+
+**Lô 8 dùng được để đối chiếu số liệu. CHƯA dùng để chốt giữ hay bỏ bản.**
+
+Chỉ ghi một file báo cáo. Không sửa mã, không đụng game.

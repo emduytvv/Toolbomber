@@ -1,0 +1,14 @@
+[ WARN:0@0.022] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.022] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.042] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.042] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.042] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.044] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+05:17:16 Ảnh cấp máy lưu tại /Users/mai.ngx/BomberTool/Bot_auto/do_dac/ban_ghi/mau_cap/20261221_051716
+05:17:18 ô mật khẩu: mực trước 0.077 sau 0.312 (cần tăng >= 0.04)
+05:17:20 ô nhập mật khẩu: điểm tối trước 0 sau 44 (cần tăng >= 36)
+05:17:21 nhận phòng vừa tạo R371
+05:17:21 đã tạo phòng Đấu trường CÓ KHOÁ (bộ nhớ: locked = true)
+05:17:29 PHÒNG HỎNG: ô 75: chưa xác minh được lần hạ cấp thứ 2
+05:17:31 ĐÃ VỀ SẢNH (bộ nhớ: sảnh, không hộp thoại)
+HET ma 1

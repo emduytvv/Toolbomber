@@ -1,0 +1,4 @@
+2026-12-20T22:19:49.010719Z ERROR codex_core::session::session: failed to initialize thread persistence: thread-store conflict: thread 01a292e2-fd33-7122-b30c-357fbf6e34c5 already has an active writer
+2026-12-20T22:19:49.011069Z ERROR codex_core::session: Failed to create session: thread-store conflict: thread 01a292e2-fd33-7122-b30c-357fbf6e34c5 already has an active writer
+Error: thread/resume: thread/resume failed: thread 01a292e2-fd33-7122-b30c-357fbf6e34c5 already has an active writer (code -32600)
+HET ma 1

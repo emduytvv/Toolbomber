@@ -1,0 +1,13 @@
+**KẾT LUẬN B — Giữ nhưng sửa.**
+
+Đã hết lỗi dừng chỉ vì đưa cửa sổ game lên xem. Còn ba lỗ nặng:
+
+- Người giữ hướng thật 3 giây nhưng bot có thể không nhường.
+- Bot vẫn có thể bấm tăng cấp khi người chơi mở bảng bản đồ.
+- Bot có thể giành quyền chơi trận do người dùng tự bắt đầu.
+
+Lô 17c dừng vì dựng phòng hỏng, mã 3. Chưa có trận để xác nhận hành vi xem giữa trận.
+
+[Báo cáo đầy đủ, 27 dòng](Bot_auto/tai_lieu/phan_tich/20261221_canh_nguoi_soi.md)
+
+Chỉ thử giả và đọc bản ghi. Không đụng game, không sửa mã nguồn.

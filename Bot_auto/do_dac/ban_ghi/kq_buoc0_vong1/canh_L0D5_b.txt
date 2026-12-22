@@ -1,0 +1,8 @@
+232748 cảnh từ giây 149.0 hết đường [153.653]
+232748 {'canh': 45, 'dinh': 0, 'het_duong': 1, 'qua': 188, 'noi': 55, 'noi_phu_moi': 10, 'trung': 25, 'goc_mua': 42, 'goc_noi': 16, 'mon_rut': 47, 'goc_som': 9, 'goc_som_noi': 9, 'cum': 40, 'cum_noi': 14, 'sat_n': 35, 'sat_ok': 27, 'cuoi_n': 37, 'cuoi_phu_moi': 7, 'nhip_cu': 241, 'vong_bo': 71, 'het_dong_qua': 2}
+060749 {'canh': 87, 'dinh': 0, 'het_duong': 1, 'qua': 383, 'noi': 133, 'noi_phu_moi': 30, 'trung': 51, 'goc_mua': 89, 'goc_noi': 50, 'mon_rut': 83, 'goc_som': 24, 'goc_som_noi': 24, 'cum': 79, 'cum_noi': 40, 'sat_n': 81, 'sat_ok': 59, 'cuoi_n': 88, 'cuoi_phu_moi': 21, 'nhip_cu': 241, 'vong_bo': 127, 'het_dong_qua': 3}
+LY_DO_VONG {'rut:may_khoa_lung:0': 50, 'xong::2': 35, 'xong::1': 20, 'het_vong::0': 19, 'khong_muc_tieu::0': 15, 'xong:sat_ranh:1': 12, 'lo_gio::0': 11, 'lo_gio:may_bit_het_cua:0': 11, 'cua_dong:khong_co_o_tru:0': 10, 'xong:sat_ranh:2': 8, 'du_lieu_cu:du_lieu_cu:0': 3, 'rut::1': 3, 'dung_keo:cua_khong_cho_qua_ke:1': 3, 'dung_keo:may_bit_het_cua:1': 3}
+
+real	4m2.403s
+user	3m36.106s
+sys	0m5.904s

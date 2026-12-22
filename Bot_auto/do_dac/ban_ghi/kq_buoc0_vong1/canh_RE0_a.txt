@@ -1,0 +1,7 @@
+232433 {'canh': 49, 'dinh': 0, 'het_duong': 0, 'qua': 196, 'noi': 38, 'noi_phu_moi': 16, 'trung': 44, 'goc_mua': 60, 'goc_noi': 23, 'mon_rut': 57, 'goc_som': 12, 'goc_som_noi': 9, 'cum': 53, 'cum_noi': 18, 'sat_n': 23, 'sat_ok': 15, 'cuoi_n': 26, 'cuoi_phu_moi': 16, 'nhip_cu': 2616, 'vong_bo': 107, 'het_dong_qua': 1}
+060434 {'canh': 100, 'dinh': 0, 'het_duong': 0, 'qua': 431, 'noi': 78, 'noi_phu_moi': 38, 'trung': 87, 'goc_mua': 128, 'goc_noi': 43, 'mon_rut': 114, 'goc_som': 25, 'goc_som_noi': 22, 'cum': 120, 'cum_noi': 37, 'sat_n': 51, 'sat_ok': 29, 'cuoi_n': 55, 'cuoi_phu_moi': 35, 'nhip_cu': 2616, 'vong_bo': 224, 'het_dong_qua': 5}
+LY_DO_VONG {'khong_muc_tieu::0': 108, 'rut:may_khoa_lung:0': 48, 'xong::2': 21, 'lo_gio::0': 16, 'du_lieu_cu:du_lieu_cu:0': 13, 'het_vong::0': 9, 'dung_keo:khong_co_o_tru:1': 8, 'xong::1': 7, 'lo_gio:may_bit_het_cua:0': 7, 'thieu_suat::0': 6, 'xong:sat_ranh:1': 6, 'cua_dong:khong_co_o_tru:0': 6, 'dung_keo:cua_khong_cho_qua_ke:1': 5, 'lo_gio:ep_goc:0': 3}
+
+real	4m56.480s
+user	4m29.226s
+sys	0m6.733s

@@ -1,0 +1,14 @@
+**Kết luận B — Giữ gói 3B, nhưng phải sửa trước khi commit để đánh.**
+
+Hai lỗi mới cần xử lý:
+
+1. Tắt cả 5 công tắc vẫn có ca đổi quyết định ném Phi tiêu so với bản nền.
+2. Cửa giữ kíp bỏ sót bom sắp nổ trong 200 ms tới.
+
+Hạt 1002 bắt nguồn từ lỗi đổi hướng rút có sẵn. Hai lần bí ở 171132 có nguyên nhân khác nhau.
+
+Lô 17d đã lần đủ 19 lần nhốt không thành gục. Trong đó 15 lần máy ở xa rồi thoát nhanh.
+
+[Đọc báo cáo đầy đủ](Bot_auto/tai_lieu/phan_tich/20261221_buoc3_goi_b_soi1.md) · 45 dòng, 7 phát hiện.
+
+Không sửa code, không commit, không đụng game.

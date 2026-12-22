@@ -1,0 +1,55 @@
+06:34:21 [đo] --da do_dac/ban_ghi/20261221_*_luot.jsonl.gz: bỏ 6 lượt đã xong
+06:34:21 [đo] đợt 1: N1 + N2 + N3 bằng bom thường (không tốn món); 35 lượt từ lượt 0: cot:24,dat:13:12,dat:13:14,dat:13:15,dat:13:16,dat:13:17,dat:13:19,dat:16:12,dat:16:14,dat:16:15,dat:16:16,dat:16:17,dat:16:19,dat:19:12,dat:19:14,dat:19:15,dat:19:16,dat:19:17,dat:19:19,datl:13.5:8,datl:13.5:11,datl:13.5:14,datl:15:8,datl:15:11,datl:15:14,datl:12:11,hang:8,hang:10,hang:13,hang:7,cot:20,cot:17,cot:24,cot:15,cot:15
+[ WARN:0@0.016] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.016] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.027] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.027] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.027] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.027] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+06:34:23 ô mật khẩu: mực trước 0.077 sau 0.312 (cần tăng >= 0.04)
+06:34:26 ô nhập mật khẩu: điểm tối trước 0 sau 44 (cần tăng >= 36)
+06:34:26 nhận phòng vừa tạo R156
+06:34:26 đã tạo phòng Đấu trường CÓ KHOÁ (bộ nhớ: locked = true)
+06:34:35 phòng đo: 1 máy cuc_kho
+06:34:35 PHÒNG CỦA LÔ: phòng R156 khoá, mình + 1 máy, Cực khó, Thuyền Chiến 15
+06:34:35 xác minh trước trận: phòng R156 khoá, mình + 1 máy, Cực khó, Thuyền Chiến 15
+06:34:35 trận: bản code 08137030, bản ghi 20261221_063435_luot.jsonl.gz
+06:34:36 vào trận, bản ghi 20261221_063435_luot.jsonl.gz; ô đồ 1-8 ['spring', 'tshield', 'shield', 'glue', 'remote', 'pin', 'dart', 'ginseng'], Radar 6, Kính 1
+06:35:14 [ 35.1] DÍNH #1: khiên tự động bật ở (2, 1)
+06:35:27   [đo] cot [24.0] có bom lạ gần (không chạm theo ước tầm)
+06:35:27   [đo] bỏ lượt cot:[24.0] ở bước 4 toi: co_bom_la {'bom': [(4, 9)], 'bom_la_bo_qua': 2, 'bom_la_gan': True, 'canh_bao': 'có bom lạ gần (không chạm theo ước tầm)', 'nhieu': False}
+06:35:43   [đo] đổi lượt ở (9, 6), làm ('datl', 13.5, 8.0) trước, giữ lại ('dat', 13.0, 12.0)
+06:35:44   [đo] datl [13.5, 8.0] có bom lạ gần (không chạm theo ước tầm)
+06:35:44   [đo] bỏ lượt datl:[13.5, 8.0] ở bước 1 toi: co_bom_la {'bom': [(9, 8)], 'bom_la_bo_qua': 2, 'bom_la_gan': True, 'canh_bao': 'có bom lạ gần (không chạm theo ước tầm)', 'nhieu': False}
+06:35:52   [đo] bỏ lượt dat:[13.0, 12.0] ở bước 0 x: co_bom_la {'bom': [(7, 9)], 'bom_la_bo_qua': 1}
+06:35:55   [đo] đổi lượt ở (10, 11), làm ('datl', 13.5, 11.0) trước, giữ lại ('dat', 13.0, 14.0)
+06:35:56   [đo] datl:[13.5, 11.0] N3 giây 76.7 P(10, 11) N(11, 11) tốc 10: bam (15.5, 14.1), chong 0, o_bom (11, 11), lech_o (1, 0)
+06:36:04   [đo] dat [13.0, 14.0] có bom lạ gần (không chạm theo ước tầm)
+06:36:04   [đo] dat:[13.0, 14.0] giây 84.3 P(7, 7) tốc 10: bấm ở lệch (12.0, 13.7) -> bom vào ô lệch (0, 0)
+06:36:19   [đo] dat [13.0, 15.0] có bom lạ gần (không chạm theo ước tầm)
+06:36:19   [đo] dat:[13.0, 15.0] giây 99.4 P(5, 5) tốc 10: bấm ở lệch (-11.6, 13.8) -> bom vào ô lệch (0, 0)
+06:36:41   [đo] bỏ lượt dat:[13.0, 16.0] ở bước 1 y: co_bom_la {'bom': [(9, 9)], 'bom_la_bo_qua': 1}
+06:36:48   [đo] đổi lượt ở (9, 5), làm ('datl', 13.5, 14.0) trước, giữ lại ('dat', 13.0, 17.0)
+06:36:48   [đo] bỏ lượt datl:[13.5, 14.0] ở bước 0 toi: co_bom_la {'bom': [(9, 8)], 'bom_la_bo_qua': 1}
+06:37:10   [đo] dat:[13.0, 17.0] giây 150.5 P(0, 2) tốc 10: bấm ở lệch (13.3, 15.8) -> bom vào ô lệch (0, 0)
+06:37:23   [đo] dat [13.0, 19.0] có bom lạ gần (không chạm theo ước tầm)
+06:37:23   [đo] dat:[13.0, 19.0] giây 163.7 P(5, 7) tốc 10: bấm ở lệch (13.2, 19.8) -> bom vào ô lệch (0, 1)
+06:37:39 hết trận giờ 180.0: dính 1, nuốt phím 0, 13210 nhịp, mẫu→phím p50 2.3 p99 4.5 lớn nhất 16 ms, tính p50 2.3 ms; món ở ô góc chưa dùng được: ['radar', 'scanner']
+06:37:41 [đo] cuối trận mở 10 / xong 5 / bỏ 5 | chờ nhiều nhất: co_tia × 46, chua_ngay_lan × 41, co_bom_la × 24
+06:37:48 về phòng: True
+06:37:48 Khiên tự động mất 1 (= dính thật), bị nhốt 0
+06:37:48 xác minh trước trận: phòng R156 khoá, mình + 1 máy, Cực khó, Thuyền Chiến 15
+06:37:48 trận: bản code 08137030, bản ghi 20261221_063748_luot.jsonl.gz
+06:37:49 vào trận, bản ghi 20261221_063748_luot.jsonl.gz; ô đồ 1-8 ['spring', 'tshield', 'shield', 'glue', 'remote', 'pin', 'dart', 'ginseng'], Radar 6, Kính 1
+06:38:43 hết trận giờ 50.6: dính 0, nuốt phím 0, 3700 nhịp, mẫu→phím p50 2.6 p99 5.2 lớn nhất 19 ms, tính p50 2.5 ms; món ở ô góc chưa dùng được: ['radar', 'scanner']
+06:38:44 [đo] cuối trận mở 0 / xong 0 / bỏ 0 | chờ nhiều nhất: co_tia × 17, vua_space × 17, ban_phim × 9
+06:38:51 về phòng: True
+06:38:51 Khiên tự động mất 0 (= dính thật), bị nhốt 0
+06:38:53 ĐÃ VỀ SẢNH (bộ nhớ: sảnh, không hộp thoại)
+06:38:53 [đo] xong 5 / 35 lượt
+    datl [13.5, 11.0] toc 10 bam (15.5, 14.1) bom vao o lech (1, 0)
+    dat [13.0, 14.0] toc 10 bam (12.0, 13.7) bom vao o lech (0, 0)
+    dat [13.0, 15.0] toc 10 bam (-11.6, 13.8) bom vao o lech (0, 0)
+    dat [13.0, 17.0] toc 10 bam (13.3, 15.8) bom vao o lech (0, 0)
+    dat [13.0, 19.0] toc 10 bam (13.2, 19.8) bom vao o lech (0, 1)
+XONG_DO_1E ma 0

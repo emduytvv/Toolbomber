@@ -1,0 +1,20 @@
+060434 từ giây 0.6, CHÈN TRỄ 091251 [bản đang sửa]: dính 0 [], hết đường 1 [44.62], quả 66 (farm 54, múa 11, nối theo vòng 0, đòn lẻ 1), nhịp não coi là dữ liệu cũ 87.3 %, NỐI / ĐÒN lúc dữ liệu cũ hoặc trễ >= 0,2 s: 0 [], sự kiện pro_mang 31, bóng hiện trễ 51, bật vị trí 9
+
+real	1m44.023s
+user	1m31.223s
+sys	0m2.859s
+060434 từ giây 0.6, không trễ [bản đang sửa]: dính 0 [], hết đường 1 [171.997], quả 174 (farm 51, múa 84, nối theo vòng 24, đòn lẻ 15), nhịp não coi là dữ liệu cũ 0.0 %, NỐI / ĐÒN lúc dữ liệu cũ hoặc trễ >= 0,2 s: 0 [], sự kiện pro_mang 0, bóng hiện trễ 0, bật vị trí 0
+
+real	1m44.895s
+user	1m35.262s
+sys	0m2.386s
+060749 từ giây 0.6, CHÈN TRỄ 091251 [bản đang sửa]: dính 0 [], hết đường 0 [], quả 41 (farm 31, múa 10, nối theo vòng 0, đòn lẻ 0), nhịp não coi là dữ liệu cũ 88.4 %, NỐI / ĐÒN lúc dữ liệu cũ hoặc trễ >= 0,2 s: 0 [], sự kiện pro_mang 17, bóng hiện trễ 29, bật vị trí 10
+
+real	1m19.675s
+user	1m12.072s
+sys	0m1.946s
+060749 từ giây 0.6, không trễ [bản đang sửa]: dính 0 [], hết đường 0 [], quả 147 (farm 47, múa 74, nối theo vòng 20, đòn lẻ 6), nhịp não coi là dữ liệu cũ 0.0 %, NỐI / ĐÒN lúc dữ liệu cũ hoặc trễ >= 0,2 s: 0 [], sự kiện pro_mang 0, bóng hiện trễ 0, bật vị trí 0
+
+real	1m26.750s
+user	1m18.152s
+sys	0m2.117s

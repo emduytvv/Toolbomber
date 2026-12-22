@@ -1,0 +1,11 @@
+**CHƯA CHẠY THẬT.** Đã viết [báo cáo soi an toàn công cụ đo](Bot_auto/tai_lieu/phan_tich/20261221_soi_cong_cu_do.md), 34 dòng.
+
+Ba việc cần sửa trước khi chạy:
+
+1. Canh quyền người dùng suốt trận, xử lý SIGTERM an toàn và xác minh cấp Rất dễ.
+2. Chặn kẹt Space khi lỗi ghi, tránh tranh phím với não.
+3. Kiểm lại khiên và đường rút trước khi kích hoặc đặt quả nối.
+
+Bộ tự thử đạt 3.760/3.760. Tuy nhiên, các ca giả độc lập đã tái hiện lỗi trên.
+
+Không kết nối game. Chỉ ghi file báo cáo.

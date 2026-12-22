@@ -1,0 +1,22 @@
+**Vòng 4 đã sửa xong.**
+
+Trận 054445 mắc kẹt ở ô (10,6), lệch lên 13,8 px. Não giữ trái vào thùng. Cả `cot`, `dat` và `datl` đều đủ ô trống.
+
+Đã sửa công cụ để:
+
+- Tự căn làn sau 1 giây đứng yên, nếu mọi chốt khác đều đạt.
+- Thử kiểu khác sau 6 giây kẹt địa hình. Giữ lượt cũ và thứ tự bậc.
+- In tổng kết cuối mỗi trận.
+
+**Dựng lại tư thế thật:** bản cũ mở 0 lượt trong 20 giây giả. Bản mới mở sau 1,208 giây, căn xong mới đặt bom, hoàn thành sau 5,483 giây. Dính 0.
+
+| Bộ thử | Kết quả |
+|---|---:|
+| `--tu-thu` | 3.891/3.891 |
+| `--kho` | 104 lượt |
+| `kiem_ha_tang.py` | 84/84 |
+| `--ban-tay` | 91/91 |
+
+Đã viết [báo cáo Vòng 4](Bot_auto/tai_lieu/phan_tich/20261221_sua_cong_cu_do_4.md).
+
+Không nới chốt an toàn, không đổi não, không commit. Chưa chạy thật bản sửa nên chưa thể kết luận năng suất thực tế.

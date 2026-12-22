@@ -1,0 +1,20 @@
+Đã sửa xong **#5, #6, #7** và hoàn tất tự kiểm.
+
+- Bàn tay **244/244 đạt**. Cả 6 ca mới đều sai trên `cd53e51`.
+- Hai cảnh 060749 đều dính 0, hết đường 0.
+- Tắt đi nửa ô, mã băm 7.746 quyết định trùng `94bdb85`.
+- Nhặt và farm đều giảm còn 0/42 ca vượt ranh.
+
+**Điều còn lo:** Trận giả cho kết quả sau.
+
+| Chỉ số | Trước | Sau |
+|---|---:|---:|
+| Đi nửa ô | 44,03% | 43,03% |
+| Bom | 113 | 115 |
+| Vòng xong | 12 | 7 |
+
+Số vòng xong giảm rõ. Mình giữ nguyên thông số theo đề.
+
+Đã viết [báo cáo đầy đủ](Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua1.md), có dòng cuối `<!-- DU -->`.
+
+Không chạy game, không chạy bộ lọc dài, không commit.

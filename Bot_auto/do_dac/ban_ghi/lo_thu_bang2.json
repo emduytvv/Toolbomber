@@ -1,0 +1,39 @@
+{
+ "ten": "thu_bang2",
+ "bat_dau": "2026-12-21 19:57:14",
+ "cu": "699a6ec33d",
+ "moi": "699a6ec33d",
+ "pid": 4339,
+ "tran": [
+  {
+   "file": "20261221_195727_pro.jsonl.gz",
+   "ban": "cu",
+   "dau_nao": "9155cf6c674cfea06adb1f8abec0ae806336480f508e58da648493b896e54f8b",
+   "guc": false,
+   "so_nhot": 0,
+   "mat_auto": 0,
+   "nguoi_that": [],
+   "tai": 5.6,
+   "ma": 0,
+   "dau_ban": "2140f6fb",
+   "commit": "699a6ec33d",
+   "tai_dau": 4.0,
+   "tai_cuoi": 5.6,
+   "sach": true,
+   "mang": {
+    "tre_p50": 0.04064,
+    "tre_p95": 0.04612,
+    "lech_p95": 30.799999999999983,
+    "im_goi": 0.09574999999999889,
+    "dut_60": 4
+   },
+   "danh_bu": false
+  }
+ ],
+ "bo_kiem_may": false,
+ "thu_xem": false,
+ "ma_ra": 0,
+ "ma_phong": "R533",
+ "xong": "2026-12-21 20:00:43",
+ "don": "ok"
+}

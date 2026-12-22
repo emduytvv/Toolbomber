@@ -1,0 +1,1954 @@
+OpenAI Codex v0.177.4
+--------
+workdir: /Users/mai.ngx/BomberTool
+model: gpt-6.3-astra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a292e2-fd33-7122-b30c-357fbf6e34c5
+--------
+user
+Bạn vẫn là PHIÊN CODEX SỬA hạ tầng / công cụ đo. Bản vòng 2 của bạn đã commit 6fb7c61 (bộ thử giả đạt). Người điều phối đã CHẠY THẬT chế độ lấy mẫu 1 lần lúc 05:17 và có số thật. Việc lần này: SỬA VÒNG 2b, nhỏ, ~15 phút. Viết tiếng Việt có dấu, câu ngắn. Đường dẫn tính từ ~/BomberTool/Bot_auto.
+
+KẾT QUẢ CHẠY THẬT (log do_dac/ban_ghi/lay_mau_cap_1.log; ảnh ở do_dac/ban_ghi/mau_cap/20261221_051716/, bạn được ĐỌC các PNG này)
+- Dựng phòng khoá R371 xong, ô 75: thêm máy, hạ 2 lần, rồi tool dừng: "PHÒNG HỎNG: ô 75: chưa xác minh được lần hạ cấp thứ 2", dọn về sảnh đúng, mã 1. Ô 181 chưa kịp làm.
+- Ảnh toàn cửa sổ chụp sau 0,1 s CÓ chữ vàng rõ: sau lần hạ 1 hiện "Dễ", sau lần hạ 2 hiện "Rất dễ" (người điều phối đã tự xem). Lúc vừa thêm máy không có chữ (đúng: máy mới là Thường).
+- Ba biểu tượng 20×20 của ô 75 (đúng thứ tự Thường, Dễ, Rất dễ). Điểm giống nhau (TM_CCOEFF_NORMED): Thường–Dễ 0,7699; Thường–Rất dễ 0,8099; **Dễ–Rất dễ 0,9150**. Tức ngưỡng "khác cấp < 0,90" của chuỗi bằng chứng chặn OAN đúng ca hạ thật.
+- Nhìn bằng mắt: Thường = nắp XANH DƯƠNG + hình sao; Dễ = nắp CAM / VÀNG + bình tròn hồng nhạt; Rất dễ = nắp XÁM / TRẮNG + cùng bình tròn hồng nhạt. Dễ và Rất dễ chỉ khác MÀU NẮP (dải ngang phía trên biểu tượng).
+
+VIỆC PHẢI SỬA
+1. Chuỗi bằng chứng (`dieu_phong._theo_cap_may`): ngưỡng "khác cấp" lấy từ nao_pro/nguong_cap_may.json, đặt theo số thật để lần hạ Dễ → Rất dễ (0,9150) qua được nhưng ảnh lặp lại cùng cấp (≥ 0,97) vẫn bị coi là "chưa đổi". Vì khoảng hở hẹp, chuỗi này KHÔNG còn là bằng chứng chính.
+2. Bằng chứng chính khi xác minh Rất dễ (`kiem_anh`, lúc dựng và trước mỗi F5): thêm phép kiểm MÀU NẮP bền với lệch ±1 px, thiết kế từ 3 ảnh thật ở trên: Rất dễ = nắp xám / trắng (không màu), Dễ = cam, Thường = xanh dương. Một ô chỉ được coi là Rất dễ khi CẢ HAI đạt: (a) khớp mẫu `level_rat_de` như bản 6fb7c61 (chỉnh ngưỡng / biên theo số thật: mẫu Rất dễ so với ảnh Dễ là 0,9150), (b) màu nắp thuộc nhóm xám. Ngưỡng màu để trong JSON. Thiếu mẫu vẫn chặn + dọn như cũ.
+3. Chế độ lấy mẫu phải chạy TRỌN cả hai ô với số thật trên (không còn dừng ở lần hạ 2), in thêm cho từng ô × mốc: số đo màu nắp, và nhóm màu suy ra; cuối cùng in bảng 6×6 như cũ.
+4. Thử giả (thêm vào kiem_ha_tang.py), DÙNG 3 ẢNH THẬT ở thư mục trên làm dữ liệu (đọc PNG; nếu thư mục không có thì ca đó báo BỎ QUA chứ không sai): ảnh Rất dễ thật → qua; ảnh Dễ thật → CHẶN; ảnh Thường thật → CHẶN; ảnh Dễ thật lệch ±1 px theo x và theo y → CHẶN; ảnh Rất dễ thật lệch ±1 px → nêu rõ qua hay chặn (chặn oan chấp nhận được, ghi vào báo cáo); ca "nuốt lần hạ thứ hai" của phiên soi → CHẶN.
+
+LUẬT (như vòng 2)
+- Được sửa ĐÚNG: nao_pro/dieu_phong.py, nao_pro/nguong_cap_may.json, nao_pro/kiem_ha_tang.py, do_dac/do_dinh_luot.py (chỉ nếu cần cho việc 3), tai_lieu/ban_giao/hlm36.md (chỉ mục 14). KHÔNG sửa file não, cham/, san_boss/, do_dac/ghi.py, doc_game.py, phim.py, thư viện dựng phòng dùng chung, CLAUDE.md, CHOT.md. Không commit. Không tạo .bak. KHÔNG tự chép file vào nao_pro/mau/ (người điều phối chép sau khi chạy lấy mẫu trọn hai ô).
+- KHÔNG chạy gì đụng game, không gửi phím / chuột, không mở socket /tmp/sacnuoc_*.
+- Lệnh nặng qua do_dac/nang.sh, từng cái một. Script tạm ở thư mục con mới dưới /private/tmp, chạy python -I. Sửa bằng apply_patch.
+- Xong chạy và ghi số: `do_dac/nang.sh PY do_dac/do_dinh_luot.py --tu-thu`, `PY -I -B nao_pro/kiem_ha_tang.py`, `do_dac/nang.sh PY nao_pro/kiem_pro.py --ban-tay` (91/91). PY = ~/SacNuocAutoClick/.venv/bin/python.
+- BÁO CÁO: GHI NỐI vào cuối tai_lieu/phan_tich/20261221_sua_cong_cu_do_2.md một mục "Vòng 2b" (tối đa ~15 dòng, đặt TRƯỚC dòng <!-- DU -->): phép kiểm màu đo gì, số của 3 ảnh thật, ngưỡng chọn, kết quả các ca lệch ±1 px.
+
+warning: clamping SessionEnd hook timeout to 3s in /Users/mai.ngx/.codex/plugins/cache/openai-codex/codex/1.0.6/hooks/hooks.json
+codex
+Mình sẽ đọc log và đo màu trên ba PNG thật. Sau đó mình sẽ thử các độ lệch ±1 px, kiểm cả hai ô bằng dữ liệu giả và ghi nối báo cáo. Mình không chạy game hay chép mẫu vào `nao_pro/mau/`.
+exec
+/bin/zsh -lc "cd Bot_auto && git status --short -- nao_pro/{dieu_phong.py,nguong_cap_may.json,kiem_ha_tang.py} tai_lieu/phan_tich/20261221_sua_cong_cu_do_2.md; cat do_dac/ban_ghi/lay_mau_cap_1.log | tail -26; ls -l do_dac/ban_ghi/mau_cap/20261221_051716/; cat nao_pro/nguong_cap_may.json; sed -n '454,573p;605,639p' nao_pro/dieu_phong.py; sed -n '230,348p' nao_pro/kiem_ha_tang.py; tail -16 nao_pro/kiem_ha_tang.py; tail -7 tai_lieu/phan_tich/20261221_sua_cong_cu_do_2.md; mktemp -d /private/tmp/kiemcap2b.XXXXXX" in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+[ WARN:0@0.022] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.022] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.042] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.042] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.042] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.044] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+05:17:16 Ảnh cấp máy lưu tại /Users/mai.ngx/BomberTool/Bot_auto/do_dac/ban_ghi/mau_cap/20261221_051716
+05:17:18 ô mật khẩu: mực trước 0.077 sau 0.312 (cần tăng >= 0.04)
+05:17:20 ô nhập mật khẩu: điểm tối trước 0 sau 44 (cần tăng >= 36)
+05:17:21 nhận phòng vừa tạo R371
+05:17:21 đã tạo phòng Đấu trường CÓ KHOÁ (bộ nhớ: locked = true)
+05:17:29 PHÒNG HỎNG: ô 75: chưa xác minh được lần hạ cấp thứ 2
+05:17:31 ĐÃ VỀ SẢNH (bộ nhớ: sảnh, không hộp thoại)
+HET ma 1
+total 2864
+-rw-r--r--@ 1 mai.ngx  staff     691 Dec 21 05:17 o_075_0_level_thuong_bieu_tuong.png
+-rw-r--r--@ 1 mai.ngx  staff  482170 Dec 21 05:17 o_075_0_level_thuong_cua_so.png
+-rw-r--r--@ 1 mai.ngx  staff     661 Dec 21 05:17 o_075_1_level_de_bieu_tuong.png
+-rw-r--r--@ 1 mai.ngx  staff  482167 Dec 21 05:17 o_075_1_level_de_cua_so.png
+-rw-r--r--@ 1 mai.ngx  staff     694 Dec 21 05:17 o_075_2_level_rat_de_bieu_tuong.png
+-rw-r--r--@ 1 mai.ngx  staff  485314 Dec 21 05:17 o_075_2_level_rat_de_cua_so.png
+{
+  "nguong_rat_de": 0.93,
+  "bien": 0.05
+}
+    x = an_toan.doc_sanh(cong.pid, phong=True) if cong.ghi is None else None
+    return (x or {}).get("phong"), x
+
+
+def _bieu_tuong(a, x):
+    """Vùng 20×20 của LEVEL như SANH.md, ảnh Tab đã quy về 800."""
+    if getattr(a, "shape", ()) != (632, 800, 3): return None
+    m = a[328:348, x+18:x+38]
+    return m.copy() if m.std(axis=(0, 1)).max() > 10 else None
+
+
+def _giong(m, n):
+    import cv2
+    return float(cv2.matchTemplate(m, n, cv2.TM_CCOEFF_NORMED)[0, 0])
+
+
+def _doc_mau_cap():
+    """Đọc lại cả ba mẫu đã duyệt kể cả khi thử lại F5. Hong vẫn cho dọn có kiểm."""
+    import cv2
+    try:
+        ts = json.loads(NGUONG_CAP.read_text(encoding="utf-8"))
+        nguong, bien = ts["nguong_rat_de"], ts["bien"]
+        if not all(type(v) in (float, int) and 0 < v <= 1 for v in (nguong, bien)):
+            raise ValueError("ngưỡng và biên phải thuộc (0, 1]")
+    except (OSError, ValueError, KeyError, TypeError) as e:
+        raise Hong(f"không đọc được {NGUONG_CAP}: {e}") from e
+    mau = []
+    for cap in CAC_CAP:
+        f = MAU_DUYET / f"level_{cap}.png"
+        m = cv2.imread(str(f), cv2.IMREAD_COLOR) if f.is_file() else None
+        if m is None or m.shape != (20, 20, 3) or m.std(axis=(0, 1)).max() <= 10:
+            raise Hong(f"thiếu hoặc sai mẫu {f}. Chạy do_dac/do_dinh_luot.py <PID> --lay-mau-cap rồi duyệt và chép đủ 3 mẫu")
+        mau.append(m)
+    return mau, nguong, bien
+
+
+def _luu_cap(thu_muc, x, moc, loai, a):
+    import cv2
+    f = thu_muc / f"o_{x:03d}_{moc}_level_{CAC_CAP[moc]}_{loai}.png"
+    try:
+        if a is None or not cv2.imwrite(str(f), a): raise Hong(f"không lưu được {f}")
+    except cv2.error as e:
+        raise Hong(f"không lưu được {f}: {e}") from e
+
+
+def _bang_cap(cong):
+    ds = [(f"{x}_{CAC_CAP[i]}", m) for x, (_, anh) in cong.cap_may.items() for i, m in enumerate(anh)]
+    cong.log("Điểm giống nhau giữa các biểu tượng, tên cấp theo thứ tự bấm, cần duyệt chữ vàng")
+    cong.log(" "*13 + "".join(f"{ten:>13}" for ten, _ in ds))
+    for ten, m in ds:
+        cong.log(f"{ten:>13}" + "".join(f"{_giong(m, n):13.4f}" for _, n in ds))
+
+
+def _theo_cap_may(ph, cong):
+    """BOTS.md: máy mới ở Thường, mỗi lần hạ một cấp. Chỉ theo hai lệnh có sẵn
+    của PhongDo, lưu ba biểu tượng trong RAM của chính phòng này."""
+    from dieu_khien import dung_phong as dp, nhan_vat
+    t = ph.t
+    if not hasattr(t, "bam_den"): return
+    bam_den, bam = t.bam_den, t.bam
+    cap = cong.cap_may = {}
+    xs = dp.SLOT_X[:cong.so_may]
+    if cong.lay_mau_cap:
+        thu_muc = MAU_CHUP / time.strftime("%Y%m%d_%H%M%S")
+        try: thu_muc.mkdir(parents=True, exist_ok=False)
+        except OSError as e: raise Hong(f"không tạo được thư mục lấy mẫu: {e}") from e
+        cong.log(f"Ảnh cấp máy lưu tại {thu_muc}")
+
+    def chup_sau_bam(x, y, o, moc):
+        # Tab 1200 tự dời sau 0,1 s. Để doc() dời qua cổng sau ảnh toàn cửa sổ.
+        bam(x, y, dep=False)
+        time.sleep(.1)
+        a = t.chup()
+        cong.co()
+        if getattr(a, "shape", ()) != (632, 800, 3): raise Hong(f"ô {o}: thiếu ảnh toàn cửa sổ")
+        _luu_cap(thu_muc, o, moc, "cua_so", a)
+
+    def doc(x):
+        if not t.co_di: raise Hong("không thể dời con trỏ game khỏi biểu tượng cấp máy")
+        nhan_vat._doi_ra(t)  # qua cổng di của gan, kể cả cửa sổ 800
+        time.sleep(.35)
+        a = t.chup()
+        time.sleep(.12)
+        b = t.chup()
+        m, n = _bieu_tuong(a, x), _bieu_tuong(b, x)
+        if (m is None or n is None or not dp.co_may(a, x) or not dp.co_may(b, x)
+                or not _giong(m, n) >= .97):
+            raise Hong(f"ô {x}: không đọc được biểu tượng cấp máy ổn định")
+        cong.co()
+        if cong.lay_mau_cap: _luu_cap(thu_muc, x, len(cap[x][1]) if x in cap else 0, "bieu_tuong", n)
+        return n
+
+    def them(xy, *args, **kw):
+        x, y = xy
+        if y != 318 or x not in xs or not cong.phong_lo or cong.bang_map or cong.dang_choi:
+            return bam_den(xy, *args, **kw)
+        truoc = t.chup()
+        if truoc is None or dp.co_may(truoc, x) or x in cap:
+            raise Hong(f"ô {x}: không chứng minh được là máy mới")
+        a = bam_den(xy, *args, **kw)
+        if a is not None:
+            cap[x] = (cong.phong_lo, [doc(x)])
+        return a
+
+    def ha(x, y, *args, **kw):
+        if (cong.lay_mau_cap and y == 318 and x in xs and cong.phong_lo
+                and not cong.bang_map and not cong.dang_choi and not cong.don):
+            return chup_sau_bam(x, y, x, 0)
+        o = x - 32
+        if (y != dp.LV_XUONG_Y or o not in xs or not cong.phong_lo or cong.bang_map
+                or cong.dang_choi or cong.don):
+            return bam(x, y, *args, **kw)
+        ma, anh = cap.get(o, (None, []))
+        if ma != cong.phong_lo or len(anh) not in (1, 2): raise Hong(f"ô {o}: thiếu mốc cấp máy")
+        if cong.lay_mau_cap: chup_sau_bam(x, y, o, len(anh))
+        else: bam(x, y, *args, **kw)
+        moi = doc(o)
+        if not all(_giong(cu, moi) < .90 for cu in anh):
+            raise Hong(f"ô {o}: chưa xác minh được lần hạ cấp thứ {len(anh)}")
+        anh.append(moi)
+        d = [dp.diem_ck(a, x) for x in xs]
+        if t.lon:
+            dat, can = all(v >= dp.NGUONG_CK for v in d), f">= {dp.NGUONG_CK}"
+        else:
+            dat, can = all(v > ph.d.CK for v in d), f"> {ph.d.CK}"
+        if not dat: return False, f"ảnh: level Cực khó chưa chắc (điểm {d}, cần {can})"
+    elif cong.level == "rat_de":
+        if not cong.phong_lo or len(xs) != cong.so_may or not xs:
+            return False, "thiếu phòng hoặc ô máy để xác minh Rất dễ"
+        cap_may = getattr(cong, "cap_may", {})
+        if not cap_may: return False, "thiếu bằng chứng hạ cấp máy"
+        if not cong.lay_mau_cap: mau, nguong, bien = _doc_mau_cap()
+        for x in xs:
+            ma, anh = cap_may.get(x, (None, []))
+            if ma != cong.phong_lo or len(anh) != 3:
+                return False, f"ô {x}: thiếu bằng chứng hạ từ Thường xuống Rất dễ"
+            m = _bieu_tuong(a, x)
+            if (m is None or not _giong(anh[-1], m) >= .97
+                    or not dp.diem_ck(a, x) < (dp.NGUONG_CK if t.lon else ph.d.CK)
+                    or not dp.diem_level(a, x) < dp.NGUONG_SK):
+                return False, f"ô {x}: ảnh không xác minh được cấp Rất dễ"
+            if not cong.lay_mau_cap:
+                thuong, de, rat_de = (_giong(m, n) for n in mau)
+                if not (rat_de >= nguong and rat_de - max(thuong, de) >= bien):
+                    return False, (f"ô {x}: Thường {thuong:.4f}, Dễ {de:.4f}, Rất dễ {rat_de:.4f}, "
+                                   f"cần Rất dễ ≥ {nguong} và hơn cả hai cấp ≥ {bien}")
+    dung_map = ph.d.trong_phong_map if t.lon else ph.d.phong_dung
+    if not dung_map(a):
+        anh = t.luu("xac_minh_map")
+        return False, f"ảnh: khung BẢN ĐỒ không khớp {ph.d.ten_map}, ảnh {anh}"
+    return True, ""
+
+
+def dung_phong(ph, cong, log, so_may=4, level="cuc_kho"):
+    """dựng phòng khoá mới (phong_khoa.khoa đã vá vào ph) rồi xác minh -> mã phòng. Hỏng -> Hong (nơi gọi dọn). Chỉ dựng khi đang ở SẢNH"""
+    def test_do_thieu_cap(self):
+        """Đo, đủ hai máy mà không có bằng chứng Rất dễ phải chặn"""
+        self.phong_do_gia()
+        self.assertFalse(p.xac_minh(self.ph, self.cong, "R123")[0])
+
+    def do_cap(self, nuot=False, lech=False, cho_dung=False):
+        self.phong_do_gia()
+        t, cong = self.ph.t, self.cong
+        dp = sys.modules["dieu_khien"].dung_phong
+        dp.SLOT_X, dp.LV_XUONG_Y = (75,181), 349
+        dp.diem_ck = dp.diem_level = lambda *args: .5
+        dp.NGUONG_SK = .93
+        cap = {}
+        dp.co_may = lambda a,x: x in cap
+        # Ba hoa văn độc lập, chỉ để kiểm bằng chứng chuyển cấp trong RAM.
+        mau = np.random.default_rng(61).integers(0, 256, (3,20,20,3), dtype=np.uint8)
+        thu_muc = tempfile.TemporaryDirectory(dir="/private/tmp")
+        self.addCleanup(thu_muc.cleanup)
+        self.mau_gia = Path(thu_muc.name)
+        for ten, a in zip(p.CAC_CAP, mau):
+            if not cho_dung or (not cong.lay_mau_cap and ten != "de"):
+                self.assertTrue(cv2.imwrite(str(self.mau_gia / f"level_{ten}.png"), a))
+        for ten, gia in (( "MAU_DUYET", self.mau_gia), ("MAU_CHUP", self.mau_gia / "chup")):
+            va = patch.object(p, ten, gia)
+            va.start()
+            self.addCleanup(va.stop)
+        con_tro = []
+        def chup():
+            if self.x["man"] == 2: return 0
+            a = np.zeros((632,800,3), dtype=np.uint8)
+            if con_tro: a[0,0] = 255
+            for x,i in cap.items():
+                if lech and x == 181 and i == 1: m = np.roll(mau[1], 1, axis=1)
+                elif lech and x == 181 and i == 2: m = mau[1]
+                else: m = mau[i]
+                a[328:348,x+18:x+38] = m
+            return a
+        def bam(x,y,dep):
+            if (x,y) == CP.VE:
+                self.gui.append(CP.VE)
+                self.x.update(man=2,phong=None)
+                return
+            con_tro.append((x,y))
+            if y == 318: cap[x] = 0
+            if y == 349 and not nuot: cap[x-32] += 1
+        def bam_den(xy, dk):
+            t.bam(*xy)
+            return chup() if dk(chup()) else None
+        t.chup, t.bam, t.bam_den, t.co_di = chup, bam, bam_den, True
+        sys.modules["dieu_khien"].nhan_vat.CHO_800 = (790,40)
+        def dung(*args, **kw):
+            self.phong_do_gia()
+            for x in dp.SLOT_X:
+                t.bam_den((x,318), lambda a: dp.co_may(a,x))
+                for _ in range(2): t.bam(x+32,349)
+            return True
+        for va in (patch.object(CP, "chuot", NS(di=lambda *a,**k:con_tro.clear()), create=True),
+                   patch.object(CP, "co_ban_do", lambda a:False)):
+            va.start()
+            self.addCleanup(va.stop)
+        self.ph.dung = dung
+        p.gan(self.ph, cong)
+        if cho_dung:
+            self.x.update(man=2,phong=None)
+            cong.phong_lo = None
+        else: dung()
+        return cap
+
+    def test_do_lech_mot_px(self):
+        """Ô 181 nuốt lần hạ hai, ảnh Dễ mốc giữa lệch 1 px vẫn phải chặn"""
+        self.do_cap(lech=True)
+        self.assertGreater(p._giong(self.cong.cap_may[181][1][2], self.cong.cap_may[75][1][1]), .99)
+        ok, ly, _ = p.xac_minh(self.ph, self.cong, "R123")
+        self.assertFalse(ok)
+        self.assertIn("ô 181", ly)
+        with self.assertRaises(p.CanNguoi): p.gac_phim(PhimGia(self.phim), self.cong).bam(96)
+        self.assertEqual(self.phim, [])
+
+    def test_do_mau_thieu_don(self):
+        """Thiếu riêng mẫu Dễ thì báo lấy mẫu và dọn về sảnh"""
+        self.assertEqual(self.do_gia("thiếu mẫu"), (1, ["canh","dựng","dọn","tắt"]))
+        self.assertIn("--lay-mau-cap", str(self.cong.log.call_args_list))
+        self.assertEqual((self.gui,self.x["man"],self.phim), ([CP.VE],2,[]))
+
+    def test_do_lay_mau(self):
+        """Lấy sáu cặp ảnh, kiểm thứ tự con trỏ, không vào trận, dọn về sảnh"""
+        self.assertEqual(self.do_gia("lấy mẫu"), (0, ["canh","dựng","dọn","tắt"]))
+        self.assertEqual((self.gui,self.x["man"],self.phim), ([CP.VE],2,[]))
+        files = list((self.mau_gia / "chup").glob("*/*.png"))
+        self.assertEqual(len(files), 12)
+        for f in files:
+            a = cv2.imread(str(f))
+            if "cua_so" in f.name:
+                self.assertEqual(a.shape, (632,800,3))
+                self.assertEqual(a[0,0,0], 255)
+            else: self.assertEqual(a.shape, (20,20,3))
+        self.assertIn("181_rat_de", str(self.cong.log.call_args_list))
+        with self.assertRaisesRegex(p.Hong, "cấm F5"): p.gac_phim(PhimGia(self.phim), self.cong).bam(96)
+        self.assertFalse(self.phim)
+
+    def test_do_thieu_bien(self):
+        """Đúng mẫu Rất dễ nhưng trùng cả Dễ thì chặn"""
+        self.do_cap()
+        (self.mau_gia / "level_de.png").write_bytes((self.mau_gia / "level_rat_de.png").read_bytes())
+        self.assertFalse(p.kiem_anh(self.ph, self.cong)[0])
+
+    def test_do_cap(self):
+        """Đo, đủ hai lần hạ mỗi máy, ghi đúng Rất dễ, đổi cấp trước F5 phải chặn"""
+        cap = self.do_cap()
+        ok, ly, _ = p.xac_minh(self.ph, self.cong, "R123")
+        self.assertTrue(ok, ly)
+        self.assertIn("Rất dễ", ly)
+        self.assertNotIn("Cực khó", ly)
+        phim = p.gac_phim(PhimGia(self.phim), self.cong)
+        phim.bam(96)
+        f = self.mau_gia / "level_thuong.png"
+        cu = f.read_bytes()
+        f.unlink()
+        with self.assertRaisesRegex(p.Hong, "--lay-mau-cap"): phim.bam(96)
+        self.assertEqual(self.danh("ban"),(3,1))
+
+
+class KetQua(unittest.TestResult):
+    def stopTest(self,test):
+        loi = any(t is test for t,_ in self.errors+self.failures)
+        print("KHÔNG" if loi else "ĐẠT",test.shortDescription(),flush=True)
+        super().stopTest(test)
+
+
+if __name__=="__main__":
+    kq = KetQua()
+    unittest.defaultTestLoader.loadTestsFromTestCase(Thu).run(kq)
+    for _,ly in kq.errors+kq.failures: print(ly)
+    print(f"{kq.testsRun-len(kq.errors)-len(kq.failures)}/{kq.testsRun} ĐẠT")
+    sys.exit(not kq.wasSuccessful())
+- `do_dac/ke_hoach_do_nua_o.json` bỏ ba đối chứng đợt 2. Còn 11 cú ném, tối thiểu 4 trận. `cho_ke_tay` cảnh báo và đòi `--bo-bac` với dkl hoặc noi dưới 0,20 s ngoài --dot.
+- `choi_that` tắt canh sau dọn. Khoá giữ tới hết hai lệnh mổ, nhả trong finally kể cả khi mổ lỗi.
+
+## Kiểm ngoại tuyến
+- `--tu-thu` đạt 3.824/3.824. `--kho` đủ 41 + 19 + 44 lượt. `nao_pro/kiem_ha_tang.py` đạt 79/79, gồm ca lệch 1 px, đủ và thiếu mẫu, lấy mẫu, thứ tự nhả khoá, R344 và R156.
+- `nao_pro/kiem_pro.py --ban-tay` đạt 91/91. Thử thêm 240 ca chặn lối giả ở hai hướng và hai tốc độ. 132 ca thoát, 108 ca trả quyền, không kẹt phím.
+<!-- DU -->
+/private/tmp/kiemcap2b.1RBnqI
+
+apply patch
+patch: completed
+/private/tmp/kiemcap2b.1RBnqI/phan_tich_nap_mau.py
+diff --git a//private/tmp/kiemcap2b.1RBnqI/phan_tich_nap_mau.py b//private/tmp/kiemcap2b.1RBnqI/phan_tich_nap_mau.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..750b6c62783392a89998cddb069c025b5ace473f
+--- /dev/null
++++ b//private/tmp/kiemcap2b.1RBnqI/phan_tich_nap_mau.py
+@@ -0,0 +1,7 @@
++from pathlib import Path
++import cv2, numpy as np
++imgs = [cv2.imread(str(f)) for f in sorted(Path("do_dac/ban_ghi/mau_cap/20261221_051716").glob("*bieu_tuong.png"))]
++for m in imgs:
++    print([round(float(cv2.matchTemplate(m,n,cv2.TM_CCOEFF_NORMED)[0,0]),5) for n in imgs])
++    for i,r in enumerate(m[:12]):
++        print(i,' '.join('%02x%02x%02x'%(red,g,b) for b,g,red in r[2:18]))
+
+exec
+/bin/zsh -lc 'cd Bot_auto && do_dac/nang.sh ~/SacNuocAutoClick/.venv/bin/python -B -I /private/tmp/kiemcap2b.1RBnqI/phan_tich_nap_mau.py >/private/tmp/kiemcap2b.1RBnqI/so 2>&1; k=$?; cat /private/tmp/kiemcap2b.1RBnqI/so | cut -c1-245; exit $k' in /Users/mai.ngx/BomberTool
+ succeeded in 163ms:
+nice: setpriority: Operation not permitted
+[1.0, 0.76989, 0.80993]
+0 212121 434442 434442 434442 434442 434442 434442 434442 434442 434442 434442 434442 434442 434442 434442 434442
+1 212121 313131 434442 313131 434442 434442 434442 434442 434442 434442 434442 434442 434442 434442 434442 434442
+2 212121 313131 313131 313131 434442 000000 000000 000000 000000 000000 000000 000000 000000 000000 000000 000000
+3 000000 212121 313131 313131 000000 1d201c 1d201c 1d201c 1d201c 1d201c 1d201c 1d201c 1d201c 1d201c 1d201c 1d201c
+4 000000 2848b0 355ecf 355ecf 355ecf bbbbcf bbbbcf bbbbcf bbbbcf 355ecf 355ecf 355ecf 355ecf 1d201c 1d201c 1d201c
+5 212121 2848b0 4e8bf7 4e8bf7 4e8bf7 d4d4dd ffffff ffffff f4f4f4 4e8bf7 4e8bf7 4e8bf7 355ecf 1d201c 1d201c 1d201c
+6 313131 2848b0 4e8bf7 4e8bf7 4e8bf7 d4d4dd ffffff ffffff f4f4f4 4e8bf7 4e8bf7 4e8bf7 355ecf 1d201c 1d201c 1d201c
+7 313131 434442 2848b0 4e8bf7 4e8bf7 d4d4dd e0e0e0 e0e0e0 e0e0e0 4e8bf7 4e8bf7 355ecf 1d201c 1d201c 1d201c 1d201c
+8 313131 434442 434442 2848b0 355ecf 355ecf 355ecf 355ecf 355ecf 355ecf 355ecf 1d201c 1d201c 1d201c 1d201c 1d201c
+9 313131 434442 434442 434442 000000 6c5239 6c5239 8c7052 93795c 1d201c 1d201c 1d201c 1d201c 1d201c 1d201c 1d201c
+10 313131 434442 434442 434442 56412a 56412a a58969 c6b296 8c7052 977b5c 1d201c 1d201c 1d201c 1d201c 1d201c 1d201c
+11 212121 8e795e 434442 a58969 000000 6c5239 7be3b1 88f4e3 a58969 1d201c baa38c 1d201c 766147 1d201c 1d201c 1d201c
+[0.76989, 1.0, 0.91502]
+0 212121 434442 434442 434442 434442 434442 434442 434442 434442 434442 434442 434442 434442 434442 434442 434442
+1 212121 313131 434442 313131 434442 434442 434442 434442 434442 434442 434442 434442 434442 434442 434442 434442
+2 212121 313131 313131 313131 434442 000000 000000 000000 000000 000000 000000 000000 000000 000000 000000 000000
+3 000000 212121 313131 313131 000000 1d201c 1d201c 1d201c 1d201c 1d201c 1d201c 1d201c 1d201c 1d201c 1d201c 1d201c
+4 000000 c06625 dc8a31 dc8a31 dc8a31 bbbbcf bbbbcf bbbbcf bbbbcf dc8a31 dc8a31 dc8a31 dc8a31 1d201c 1d201c 1d201c
+5 212121 c06625 efbd41 efbd41 efbd41 d4d4dd ffffff ffffff f4f4f4 efbd41 efbd41 efbd41 dc8a31 1d201c 1d201c 1d201c
+6 313131 c06625 efbd41 efbd41 efbd41 d4d4dd ffffff ffffff f4f4f4 efbd41 efbd41 efbd41 dc8a31 1d201c 1d201c 1d201c
+7 313131 434442 c06625 efbd41 efbd41 d4d4dd e0e0e0 e0e0e0 e0e0e0 efbd41 efbd41 dc8a31 1d201c 1d201c 1d201c 1d201c
+8 313131 434442 434442 c06625 dc8a31 dc8a31 dc8a31 dc8a31 dc8a31 dc8a31 dc8a31 1d201c 1d201c 1d201c 1d201c 1d201c
+9 313131 434442 434442 7e5953 956a5e 956a5e 9d7468 9d7468 9d7468 855f58 855f58 1d201c 1d201c 1d201c 1d201c 1d201c
+10 313131 434442 6a4e4e 977267 e2cec9 e2cec9 dcc4be c7a59a caa99d caa99d a07468 836258 1d201c 1d201c 1d201c 1d201c
+11 212121 6d4f4e 815f57 e2cec9 c7a59a bf9d93 c6a79a ccab9d eaddda ccab9d ccab9d 956a5e 6d514e 1d201c 1d201c 1d201c
+[0.80993, 0.91502, 1.0]
+0 212121 434442 434442 434442 434442 434442 434442 434442 434442 434442 434442 434442 434442 434442 434442 434442
+1 212121 313131 434442 313131 434442 434442 434442 434442 434442 434442 434442 434442 434442 434442 434442 434442
+2 212121 313131 313131 313131 434442 000000 000000 000000 000000 000000 000000 000000 000000 000000 000000 000000
+3 000000 212121 313131 313131 000000 1d201c 1d201c 1d201c 1d201c 1d201c 1d201c 1d201c 1d201c 1d201c 1d201c 1d201c
+4 000000 282832 505059 bbbbcf 505059 505059 bbbbcf bbbbcf 505059 505059 bbbbcf 505059 505059 1d201c 1d201c 1d201c
+5 212121 282832 7d7d84 ffffff 7d7d84 7d7d84 e0e0e0 ffffff 7d7d84 7d7d84 ffffff 7d7d84 505059 1d201c 1d201c 1d201c
+6 313131 282832 7d7d84 ffffff 7d7d84 7d7d84 e0e0e0 ffffff 7d7d84 7d7d84 ffffff 7d7d84 505059 1d201c 1d201c 1d201c
+7 313131 434442 282832 e0e0e0 7d7d84 7d7d84 e0e0e0 e0e0e0 7d7d84 7d7d84 e0e0e0 505059 1d201c 1d201c 1d201c 1d201c
+8 313131 434442 434442 282832 505059 505059 505059 505059 505059 505059 505059 1d201c 1d201c 1d201c 1d201c 1d201c
+9 313131 434442 434442 7e5953 956a5e 956a5e 9d7468 9d7468 9d7468 855f58 855f58 1d201c 1d201c 1d201c 1d201c 1d201c
+10 313131 434442 6a4e4e 977267 e2cec9 e2cec9 dcc4be c7a59a caa99d caa99d a07468 836258 1d201c 1d201c 1d201c 1d201c
+11 212121 6d4f4e 815f57 e2cec9 c7a59a bf9d93 c6a79a ccab9d eaddda ccab9d ccab9d 956a5e 6d514e 1d201c 1d201c 1d201c
+
+apply patch
+patch: completed
+/private/tmp/kiemcap2b.1RBnqI/phan_tich_nap_mau.py
+diff --git a//private/tmp/kiemcap2b.1RBnqI/phan_tich_nap_mau.py b//private/tmp/kiemcap2b.1RBnqI/phan_tich_nap_mau.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..81685d58b573d6b705b113ac87ced5b17a2d7cde
+--- /dev/null
++++ b//private/tmp/kiemcap2b.1RBnqI/phan_tich_nap_mau.py
+@@ -0,0 +1,10 @@
++from pathlib import Path
++import cv2, numpy as np
++imgs = [cv2.imread(str(f)) for f in sorted(Path("do_dac/ban_ghi/mau_cap/20261221_051716").glob("*bieu_tuong.png"))]
++for m in imgs:
++    print([round(float(cv2.matchTemplate(m,n,cv2.TM_CCOEFF_NORMED)[0,0]),5) for n in imgs])
++    for dy,dx in [(0,0),(-1,0),(1,0),(0,-1),(0,1),(-1,-1),(1,1),(-1,1),(1,-1)]:
++        n=np.roll(m,(dy,dx),(0,1))
++        a=n[5:8,4:15].astype(float)
++        print(dx,dy, [round(float(v),2) for v in ((a.max(2)-a.min(2)).mean(),(a[:,:,2]-a[:,:,0]).mean(),a.max(2).mean())])
++    print("18x18", [round(float(cv2.matchTemplate(m,n[1:-1,1:-1],cv2.TM_CCOEFF_NORMED).max()),5) for n in imgs])
+
+exec
+/bin/zsh -lc 'cd Bot_auto && do_dac/nang.sh ~/SacNuocAutoClick/.venv/bin/python -B -I /private/tmp/kiemcap2b.1RBnqI/phan_tich_nap_mau.py >/private/tmp/kiemcap2b.1RBnqI/do_nap 2>&1; k=$?; cat /private/tmp/kiemcap2b.1RBnqI/do_nap | cut -c1-245; exit $k' in /Users/mai.ngx/BomberTool
+ succeeded in 161ms:
+nice: setpriority: Operation not permitted
+[1.0, 0.76989, 0.80993]
+0 0 [101.0, -100.85, 231.03]
+0 -1 [102.42, -101.88, 203.55]
+0 1 [106.42, -106.42, 230.45]
+-1 0 [87.0, -86.39, 213.64]
+1 0 [99.85, -99.76, 230.24]
+-1 -1 [93.48, -92.58, 191.58]
+1 1 [104.79, -104.79, 227.64]
+1 -1 [101.76, -101.33, 204.79]
+-1 1 [91.88, -91.42, 212.12]
+18x18 [1.0, 0.73176, 0.77731]
+[0.76989, 1.0, 0.91502]
+0 0 [105.55, 103.82, 228.82]
+0 -1 [109.73, 108.33, 205.64]
+0 1 [112.88, 106.94, 231.09]
+-1 0 [90.67, 88.67, 211.42]
+1 0 [104.52, 102.85, 228.21]
+-1 -1 [100.06, 98.42, 193.42]
+1 1 [111.42, 105.48, 228.55]
+1 -1 [109.12, 107.85, 206.97]
+-1 1 [97.52, 91.3, 212.85]
+18x18 [0.73176, 1.0, 0.90063]
+[0.80993, 0.91502, 1.0]
+0 0 [4.64, -4.48, 161.67]
+0 -1 [5.61, -5.06, 129.39]
+0 1 [7.42, -7.42, 157.3]
+-1 0 [4.27, -3.67, 155.06]
+1 0 [4.64, -4.55, 160.39]
+-1 -1 [5.39, -4.48, 124.73]
+1 1 [7.52, -7.52, 153.76]
+1 -1 [5.52, -5.09, 130.39]
+-1 1 [7.09, -6.64, 149.52]
+18x18 [0.77731, 0.90063, 1.0]
+
+exec
+/bin/zsh -lc "cd Bot_auto && rg -n '_doc_mau_cap|_giong\\(|_bang_cap|_theo_cap_may|def do_gia|class KetQua|test_do_nuot|import numpy|import cv' nao_pro/{dieu_phong,kiem_ha_tang}.py; date" in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+nao_pro/dieu_phong.py:437:    if cong.level == "rat_de": _theo_cap_may(ph, cong)
+nao_pro/dieu_phong.py:465:def _giong(m, n):
+nao_pro/dieu_phong.py:466:    import cv2
+nao_pro/dieu_phong.py:470:def _doc_mau_cap():
+nao_pro/dieu_phong.py:472:    import cv2
+nao_pro/dieu_phong.py:491:    import cv2
+nao_pro/dieu_phong.py:499:def _bang_cap(cong):
+nao_pro/dieu_phong.py:504:        cong.log(f"{ten:>13}" + "".join(f"{_giong(m, n):13.4f}" for _, n in ds))
+nao_pro/dieu_phong.py:507:def _theo_cap_may(ph, cong):
+nao_pro/dieu_phong.py:540:                or not _giong(m, n) >= .97):
+nao_pro/dieu_phong.py:571:        if not all(_giong(cu, moi) < .90 for cu in anh):
+nao_pro/dieu_phong.py:616:        if not cong.lay_mau_cap: mau, nguong, bien = _doc_mau_cap()
+nao_pro/dieu_phong.py:622:            if (m is None or not _giong(anh[-1], m) >= .97
+nao_pro/dieu_phong.py:627:                thuong, de, rat_de = (_giong(m, n) for n in mau)
+nao_pro/dieu_phong.py:649:    if cong.lay_mau_cap: _bang_cap(cong)
+nao_pro/kiem_ha_tang.py:13:import numpy as np
+nao_pro/kiem_ha_tang.py:14:import cv2  # nạp trước khi các ca giả thay sys.modules
+nao_pro/kiem_ha_tang.py:127:    def do_gia(self, tinh_huong):
+nao_pro/kiem_ha_tang.py:301:        self.assertGreater(p._giong(self.cong.cap_may[181][1][2], self.cong.cap_may[75][1][1]), .99)
+nao_pro/kiem_ha_tang.py:354:    def test_do_nuot(self):
+nao_pro/kiem_ha_tang.py:1050:class KetQua(unittest.TestResult):
+Mon Dec 21 05:19:26 +07 2026
+
+codex
+Mình đo lại được điểm Dễ–Rất dễ là 0,9150. Trên dải nắp 11×3 px, độ chênh màu trung bình của Rất dễ là 4,64, còn Dễ là 105,55. Khi dịch ảnh một pixel theo cả tám hướng, hai nhóm vẫn cách nhau rõ. Mình sẽ dùng màu và điểm khớp mẫu làm hai điều kiện bắt buộc.
+apply patch
+patch: completed
+/Users/mai.ngx/BomberTool/Bot_auto/nao_pro/dieu_phong.py
+/Users/mai.ngx/BomberTool/Bot_auto/nao_pro/nguong_cap_may.json
+diff --git a//private/tmp/kiemcap2b.1RBnqI/phan_tich_nap_mau.py b//private/tmp/kiemcap2b.1RBnqI/phan_tich_nap_mau.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..81685d58b573d6b705b113ac87ced5b17a2d7cde
+--- /dev/null
++++ b//private/tmp/kiemcap2b.1RBnqI/phan_tich_nap_mau.py
+@@ -0,0 +1,10 @@
++from pathlib import Path
++import cv2, numpy as np
++imgs = [cv2.imread(str(f)) for f in sorted(Path("do_dac/ban_ghi/mau_cap/20261221_051716").glob("*bieu_tuong.png"))]
++for m in imgs:
++    print([round(float(cv2.matchTemplate(m,n,cv2.TM_CCOEFF_NORMED)[0,0]),5) for n in imgs])
++    for dy,dx in [(0,0),(-1,0),(1,0),(0,-1),(0,1),(-1,-1),(1,1),(-1,1),(1,-1)]:
++        n=np.roll(m,(dy,dx),(0,1))
++        a=n[5:8,4:15].astype(float)
++        print(dx,dy, [round(float(v),2) for v in ((a.max(2)-a.min(2)).mean(),(a[:,:,2]-a[:,:,0]).mean(),a.max(2).mean())])
++    print("18x18", [round(float(cv2.matchTemplate(m,n[1:-1,1:-1],cv2.TM_CCOEFF_NORMED).max()),5) for n in imgs])
+diff --git a/Bot_auto/nao_pro/dieu_phong.py b/Bot_auto/nao_pro/dieu_phong.py
+index 88b584391b6b0f4f0a07fdb7ab725dc0dbeca21f..de3cfd61050c0f2e83f3737a63ae9dde9745ed96
+--- a/Bot_auto/nao_pro/dieu_phong.py
++++ b/Bot_auto/nao_pro/dieu_phong.py
+@@ -467,16 +467,44 @@
+     return float(cv2.matchTemplate(m, n, cv2.TM_CCOEFF_NORMED)[0, 0])
+ 
+ 
+-def _doc_mau_cap():
+-    """Đọc lại cả ba mẫu đã duyệt kể cả khi thử lại F5. Hong vẫn cho dọn có kiểm."""
+-    import cv2
++def _khop_cap(m, n):
++    """So phần ảnh trùng nhau ở độ lệch tối đa 1 px. Giữ nguyên 20×20 khi không lệch."""
++    return max(_giong(m[max(0,y):20+min(0,y), max(0,x):20+min(0,x)],
++                      n[max(0,-y):20-min(0,-y)*-1, max(0,-x):20-min(0,-x)*-1])
++               for y in (-1, 0, 1) for x in (-1, 0, 1))
++
++
++def _nguong_cap():
+     try:
+         ts = json.loads(NGUONG_CAP.read_text(encoding="utf-8"))
+-        nguong, bien = ts["nguong_rat_de"], ts["bien"]
+-        if not all(type(v) in (float, int) and 0 < v <= 1 for v in (nguong, bien)):
+-            raise ValueError("ngưỡng và biên phải thuộc (0, 1]")
++        for k in ("nguong_rat_de", "bien", "khac_cap", "chenh_xam_toi_da", "sang_toi_thieu", "chenh_do_lam_toi_thieu"):
++            gioi_han = 1 if k in ("nguong_rat_de", "bien", "khac_cap") else 255
++            if type(ts[k]) not in (float, int) or not 0 < ts[k] <= gioi_han:
++                raise ValueError(f"{k} phải thuộc (0, {gioi_han}]")
++        if ts["khac_cap"] > .97 or ts["chenh_xam_toi_da"] >= ts["chenh_do_lam_toi_thieu"]:
++            raise ValueError("ngưỡng khác cấp hoặc nhóm màu chồng nhau")
++        return ts
+     except (OSError, ValueError, KeyError, TypeError) as e:
+         raise Hong(f"không đọc được {NGUONG_CAP}: {e}") from e
++
++
++def _mau_nap(m, ts):
++    """BGR 20×20. Hàng 5–7 vẫn trong nắp khi ảnh xê dịch một pixel."""
++    nap = m[5:8, 4:15].astype(float)
++    sang = nap.max(axis=2)
++    chenh = (sang - nap.min(axis=2)).mean()
++    do_lam = (nap[:, :, 2] - nap[:, :, 0]).mean()
++    nhom = "không rõ"
++    if sang.mean() >= ts["sang_toi_thieu"]:
++        if chenh <= ts["chenh_xam_toi_da"]: nhom = "xám"
++        elif do_lam >= ts["chenh_do_lam_toi_thieu"]: nhom = "cam"
++        elif do_lam <= -ts["chenh_do_lam_toi_thieu"]: nhom = "xanh dương"
++    return nhom, f"nắp {nhom}, chênh {chenh:.2f}, đỏ−lam {do_lam:.2f}, sáng {sang.mean():.2f}"
++
++
++def _doc_mau_cap():
++    """Đọc lại cả ba mẫu đã duyệt kể cả khi thử lại F5. Hong vẫn cho dọn có kiểm."""
++    import cv2
+     mau = []
+     for cap in CAC_CAP:
+         f = MAU_DUYET / f"level_{cap}.png"
+@@ -484,7 +512,7 @@
+         if m is None or m.shape != (20, 20, 3) or m.std(axis=(0, 1)).max() <= 10:
+             raise Hong(f"thiếu hoặc sai mẫu {f}. Chạy do_dac/do_dinh_luot.py <PID> --lay-mau-cap rồi duyệt và chép đủ 3 mẫu")
+         mau.append(m)
+-    return mau, nguong, bien
++    return mau
+ 
+ 
+ def _luu_cap(thu_muc, x, moc, loai, a):
+@@ -513,6 +541,7 @@
+     bam_den, bam = t.bam_den, t.bam
+     cap = cong.cap_may = {}
+     xs = dp.SLOT_X[:cong.so_may]
++    ts = _nguong_cap()
+     if cong.lay_mau_cap:
+         thu_muc = MAU_CHUP / time.strftime("%Y%m%d_%H%M%S")
+         try: thu_muc.mkdir(parents=True, exist_ok=False)
+@@ -540,7 +569,10 @@
+                 or not _giong(m, n) >= .97):
+             raise Hong(f"ô {x}: không đọc được biểu tượng cấp máy ổn định")
+         cong.co()
+-        if cong.lay_mau_cap: _luu_cap(thu_muc, x, len(cap[x][1]) if x in cap else 0, "bieu_tuong", n)
++        if cong.lay_mau_cap:
++            moc = len(cap[x][1]) if x in cap else 0
++            _luu_cap(thu_muc, x, moc, "bieu_tuong", n)
++            cong.log(f"ô {x} mốc {moc} ({CAC_CAP[moc]} dự kiến): {_mau_nap(n, ts)[1]}")
+         return n
+ 
+     def them(xy, *args, **kw):
+@@ -568,7 +600,7 @@
+         if cong.lay_mau_cap: chup_sau_bam(x, y, o, len(anh))
+         else: bam(x, y, *args, **kw)
+         moi = doc(o)
+-        if not all(_giong(cu, moi) < .90 for cu in anh):
++        if not all(_giong(cu, moi) < ts["khac_cap"] for cu in anh):
+             raise Hong(f"ô {o}: chưa xác minh được lần hạ cấp thứ {len(anh)}")
+         anh.append(moi)
+ 
+@@ -613,21 +645,24 @@
+             return False, "thiếu phòng hoặc ô máy để xác minh Rất dễ"
+         cap_may = getattr(cong, "cap_may", {})
+         if not cap_may: return False, "thiếu bằng chứng hạ cấp máy"
+-        if not cong.lay_mau_cap: mau, nguong, bien = _doc_mau_cap()
++        if not cong.lay_mau_cap:
++            ts, mau = _nguong_cap(), _doc_mau_cap()
++            nguong, bien = ts["nguong_rat_de"], ts["bien"]
+         for x in xs:
+             ma, anh = cap_may.get(x, (None, []))
+             if ma != cong.phong_lo or len(anh) != 3:
+                 return False, f"ô {x}: thiếu bằng chứng hạ từ Thường xuống Rất dễ"
+             m = _bieu_tuong(a, x)
+-            if (m is None or not _giong(anh[-1], m) >= .97
++            if (m is None or not _khop_cap(anh[-1], m) >= .97
+                     or not dp.diem_ck(a, x) < (dp.NGUONG_CK if t.lon else ph.d.CK)
+                     or not dp.diem_level(a, x) < dp.NGUONG_SK):
+                 return False, f"ô {x}: ảnh không xác minh được cấp Rất dễ"
+             if not cong.lay_mau_cap:
+-                thuong, de, rat_de = (_giong(m, n) for n in mau)
+-                if not (rat_de >= nguong and rat_de - max(thuong, de) >= bien):
++                thuong, de, rat_de = (_khop_cap(m, n) for n in mau)
++                nhom, so = _mau_nap(m, ts)
++                if not (nhom == "xám" and rat_de >= nguong and rat_de - max(thuong, de) >= bien):
+                     return False, (f"ô {x}: Thường {thuong:.4f}, Dễ {de:.4f}, Rất dễ {rat_de:.4f}, "
+-                                   f"cần Rất dễ ≥ {nguong} và hơn cả hai cấp ≥ {bien}")
++                                   f"{so}. Cần nắp xám, Rất dễ ≥ {nguong} và hơn cả hai cấp ≥ {bien}")
+     dung_map = ph.d.trong_phong_map if t.lon else ph.d.phong_dung
+     if not dung_map(a):
+         anh = t.luu("xac_minh_map")
+diff --git a/Bot_auto/nao_pro/nguong_cap_may.json b/Bot_auto/nao_pro/nguong_cap_may.json
+index 722d6d39ded281fd1b1bdde95f4a8f87a49a91a3..5aa73e57d67749a66914b1bb550b11405ffb93d3
+--- a/Bot_auto/nao_pro/nguong_cap_may.json
++++ b/Bot_auto/nao_pro/nguong_cap_may.json
+@@ -1,4 +1,8 @@
+ {
+-  "nguong_rat_de": 0.93,
+-  "bien": 0.05
++  "khac_cap": 0.95,
++  "nguong_rat_de": 0.96,
++  "bien": 0.04,
++  "chenh_xam_toi_da": 25,
++  "sang_toi_thieu": 90,
++  "chenh_do_lam_toi_thieu": 50
+ }
+
+apply patch
+patch: completed
+/Users/mai.ngx/BomberTool/Bot_auto/nao_pro/dieu_phong.py
+/Users/mai.ngx/BomberTool/Bot_auto/nao_pro/kiem_ha_tang.py
+diff --git a//private/tmp/kiemcap2b.1RBnqI/phan_tich_nap_mau.py b//private/tmp/kiemcap2b.1RBnqI/phan_tich_nap_mau.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..81685d58b573d6b705b113ac87ced5b17a2d7cde
+--- /dev/null
++++ b//private/tmp/kiemcap2b.1RBnqI/phan_tich_nap_mau.py
+@@ -0,0 +1,10 @@
++from pathlib import Path
++import cv2, numpy as np
++imgs = [cv2.imread(str(f)) for f in sorted(Path("do_dac/ban_ghi/mau_cap/20261221_051716").glob("*bieu_tuong.png"))]
++for m in imgs:
++    print([round(float(cv2.matchTemplate(m,n,cv2.TM_CCOEFF_NORMED)[0,0]),5) for n in imgs])
++    for dy,dx in [(0,0),(-1,0),(1,0),(0,-1),(0,1),(-1,-1),(1,1),(-1,1),(1,-1)]:
++        n=np.roll(m,(dy,dx),(0,1))
++        a=n[5:8,4:15].astype(float)
++        print(dx,dy, [round(float(v),2) for v in ((a.max(2)-a.min(2)).mean(),(a[:,:,2]-a[:,:,0]).mean(),a.max(2).mean())])
++    print("18x18", [round(float(cv2.matchTemplate(m,n[1:-1,1:-1],cv2.TM_CCOEFF_NORMED).max()),5) for n in imgs])
+diff --git a/Bot_auto/nao_pro/dieu_phong.py b/Bot_auto/nao_pro/dieu_phong.py
+index 88b584391b6b0f4f0a07fdb7ab725dc0dbeca21f..1c38214cb421b3bc5a09043a1c9e0e1a1fcfa601
+--- a/Bot_auto/nao_pro/dieu_phong.py
++++ b/Bot_auto/nao_pro/dieu_phong.py
+@@ -467,16 +467,45 @@
+     return float(cv2.matchTemplate(m, n, cv2.TM_CCOEFF_NORMED)[0, 0])
+ 
+ 
+-def _doc_mau_cap():
+-    """Đọc lại cả ba mẫu đã duyệt kể cả khi thử lại F5. Hong vẫn cho dọn có kiểm."""
+-    import cv2
++def _khop_cap(m, n):
++    """So phần ảnh trùng nhau ở độ lệch tối đa 1 px. Giữ nguyên 20×20 khi không lệch."""
++    def cat(a, x, y):
++        return a[max(0, y):min(20, 20+y), max(0, x):min(20, 20+x)]
++    return max(_giong(cat(m, x, y), cat(n, -x, -y))
++               for y in (-1, 0, 1) for x in (-1, 0, 1))
++
++
++def _nguong_cap():
+     try:
+         ts = json.loads(NGUONG_CAP.read_text(encoding="utf-8"))
+-        nguong, bien = ts["nguong_rat_de"], ts["bien"]
+-        if not all(type(v) in (float, int) and 0 < v <= 1 for v in (nguong, bien)):
+-            raise ValueError("ngưỡng và biên phải thuộc (0, 1]")
++        for k in ("nguong_rat_de", "bien", "khac_cap", "chenh_xam_toi_da", "sang_toi_thieu", "chenh_do_lam_toi_thieu"):
++            gioi_han = 1 if k in ("nguong_rat_de", "bien", "khac_cap") else 255
++            if type(ts[k]) not in (float, int) or not 0 < ts[k] <= gioi_han:
++                raise ValueError(f"{k} phải thuộc (0, {gioi_han}]")
++        if ts["khac_cap"] > .97 or ts["chenh_xam_toi_da"] >= ts["chenh_do_lam_toi_thieu"]:
++            raise ValueError("ngưỡng khác cấp hoặc nhóm màu chồng nhau")
++        return ts
+     except (OSError, ValueError, KeyError, TypeError) as e:
+         raise Hong(f"không đọc được {NGUONG_CAP}: {e}") from e
++
++
++def _mau_nap(m, ts):
++    """BGR 20×20. Hàng 5–7 vẫn trong nắp khi ảnh xê dịch một pixel."""
++    nap = m[5:8, 4:15].astype(float)
++    sang = nap.max(axis=2)
++    chenh = (sang - nap.min(axis=2)).mean()
++    do_lam = (nap[:, :, 2] - nap[:, :, 0]).mean()
++    nhom = "không rõ"
++    if sang.mean() >= ts["sang_toi_thieu"]:
++        if chenh <= ts["chenh_xam_toi_da"]: nhom = "xám"
++        elif do_lam >= ts["chenh_do_lam_toi_thieu"]: nhom = "cam"
++        elif do_lam <= -ts["chenh_do_lam_toi_thieu"]: nhom = "xanh dương"
++    return nhom, f"nắp {nhom}, chênh {chenh:.2f}, đỏ−lam {do_lam:.2f}, sáng {sang.mean():.2f}"
++
++
++def _doc_mau_cap():
++    """Đọc lại cả ba mẫu đã duyệt kể cả khi thử lại F5. Hong vẫn cho dọn có kiểm."""
++    import cv2
+     mau = []
+     for cap in CAC_CAP:
+         f = MAU_DUYET / f"level_{cap}.png"
+@@ -484,7 +513,7 @@
+         if m is None or m.shape != (20, 20, 3) or m.std(axis=(0, 1)).max() <= 10:
+             raise Hong(f"thiếu hoặc sai mẫu {f}. Chạy do_dac/do_dinh_luot.py <PID> --lay-mau-cap rồi duyệt và chép đủ 3 mẫu")
+         mau.append(m)
+-    return mau, nguong, bien
++    return mau
+ 
+ 
+ def _luu_cap(thu_muc, x, moc, loai, a):
+@@ -513,6 +542,7 @@
+     bam_den, bam = t.bam_den, t.bam
+     cap = cong.cap_may = {}
+     xs = dp.SLOT_X[:cong.so_may]
++    ts = _nguong_cap()
+     if cong.lay_mau_cap:
+         thu_muc = MAU_CHUP / time.strftime("%Y%m%d_%H%M%S")
+         try: thu_muc.mkdir(parents=True, exist_ok=False)
+@@ -540,7 +570,10 @@
+                 or not _giong(m, n) >= .97):
+             raise Hong(f"ô {x}: không đọc được biểu tượng cấp máy ổn định")
+         cong.co()
+-        if cong.lay_mau_cap: _luu_cap(thu_muc, x, len(cap[x][1]) if x in cap else 0, "bieu_tuong", n)
++        if cong.lay_mau_cap:
++            moc = len(cap[x][1]) if x in cap else 0
++            _luu_cap(thu_muc, x, moc, "bieu_tuong", n)
++            cong.log(f"ô {x} mốc {moc} ({CAC_CAP[moc]} dự kiến): {_mau_nap(n, ts)[1]}")
+         return n
+ 
+     def them(xy, *args, **kw):
+@@ -568,7 +601,7 @@
+         if cong.lay_mau_cap: chup_sau_bam(x, y, o, len(anh))
+         else: bam(x, y, *args, **kw)
+         moi = doc(o)
+-        if not all(_giong(cu, moi) < .90 for cu in anh):
++        if not all(_giong(cu, moi) < ts["khac_cap"] for cu in anh):
+             raise Hong(f"ô {o}: chưa xác minh được lần hạ cấp thứ {len(anh)}")
+         anh.append(moi)
+ 
+@@ -613,21 +646,24 @@
+             return False, "thiếu phòng hoặc ô máy để xác minh Rất dễ"
+         cap_may = getattr(cong, "cap_may", {})
+         if not cap_may: return False, "thiếu bằng chứng hạ cấp máy"
+-        if not cong.lay_mau_cap: mau, nguong, bien = _doc_mau_cap()
++        if not cong.lay_mau_cap:
++            ts, mau = _nguong_cap(), _doc_mau_cap()
++            nguong, bien = ts["nguong_rat_de"], ts["bien"]
+         for x in xs:
+             ma, anh = cap_may.get(x, (None, []))
+             if ma != cong.phong_lo or len(anh) != 3:
+                 return False, f"ô {x}: thiếu bằng chứng hạ từ Thường xuống Rất dễ"
+             m = _bieu_tuong(a, x)
+-            if (m is None or not _giong(anh[-1], m) >= .97
++            if (m is None or not _khop_cap(anh[-1], m) >= .97
+                     or not dp.diem_ck(a, x) < (dp.NGUONG_CK if t.lon else ph.d.CK)
+                     or not dp.diem_level(a, x) < dp.NGUONG_SK):
+                 return False, f"ô {x}: ảnh không xác minh được cấp Rất dễ"
+             if not cong.lay_mau_cap:
+-                thuong, de, rat_de = (_giong(m, n) for n in mau)
+-                if not (rat_de >= nguong and rat_de - max(thuong, de) >= bien):
++                thuong, de, rat_de = (_khop_cap(m, n) for n in mau)
++                nhom, so = _mau_nap(m, ts)
++                if not (nhom == "xám" and rat_de >= nguong and rat_de - max(thuong, de) >= bien):
+                     return False, (f"ô {x}: Thường {thuong:.4f}, Dễ {de:.4f}, Rất dễ {rat_de:.4f}, "
+-                                   f"cần Rất dễ ≥ {nguong} và hơn cả hai cấp ≥ {bien}")
++                                   f"{so}. Cần nắp xám, Rất dễ ≥ {nguong} và hơn cả hai cấp ≥ {bien}")
+     dung_map = ph.d.trong_phong_map if t.lon else ph.d.phong_dung
+     if not dung_map(a):
+         anh = t.luu("xac_minh_map")
+diff --git a/Bot_auto/nao_pro/kiem_ha_tang.py b/Bot_auto/nao_pro/kiem_ha_tang.py
+index a87849a415ac5bd5b2a233ade46e5245d0d6ac4f..2d8f40d4dc534be2763b941123ebfd0bf0e141b6
+--- a/Bot_auto/nao_pro/kiem_ha_tang.py
++++ b/Bot_auto/nao_pro/kiem_ha_tang.py
+@@ -27,6 +27,7 @@
+ from ghi import TRUONG
+ 
+ PID = -123456
++ANH_R371 = D.parent / "do_dac" / "ban_ghi" / "mau_cap" / "20261221_051716"
+ DOC_GOC = a.doc_sanh
+ CP = NS(TAO_PHONG=(285,113), XN_TAO=(340,510), HUY_TAO=(457,510), VE=(116,615),
+         CHON_BAN_DO=(706,484), XN_BAN_DO=(340,548), HUY_BAN_DO=(457,547),
+@@ -241,8 +242,10 @@
+         dp.NGUONG_SK = .93
+         cap = {}
+         dp.co_may = lambda a,x: x in cap
+-        # Ba hoa văn độc lập, chỉ để kiểm bằng chứng chuyển cấp trong RAM.
+-        mau = np.random.default_rng(61).integers(0, 256, (3,20,20,3), dtype=np.uint8)
++        mau = getattr(self, "anh_cap", None)
++        if mau is None:
++            mau = np.random.default_rng(61).integers(0, 256, (3,20,20,3), dtype=np.uint8)
++            mau[:,5:8,4:15] = np.array([(220,120,50), (50,150,220), (160,160,160)])[:,None,None,:]
+         thu_muc = tempfile.TemporaryDirectory(dir="/private/tmp")
+         self.addCleanup(thu_muc.cleanup)
+         self.mau_gia = Path(thu_muc.name)
+@@ -295,6 +298,83 @@
+         else: dung()
+         return cap
+ 
++    def doc_cap_r371(self):
++        if not ANH_R371.is_dir(): self.skipTest("không có bộ ảnh R371")
++        self.anh_cap = []
++        for i, ten in enumerate(p.CAC_CAP):
++            f = ANH_R371 / f"o_075_{i}_level_{ten}_bieu_tuong.png"
++            m = cv2.imread(str(f))
++            self.assertIsNotNone(m, str(f))
++            self.assertEqual(m.shape, (20,20,3))
++            self.anh_cap.append(m)
++
++    def test_cap_r371_lay(self):
++        """R371, giả hai ô bằng ảnh ô 75, lưu đủ sáu cặp và in màu trước bảng 6×6"""
++        self.doc_cap_r371()
++        self.assertEqual(self.do_gia("lấy mẫu"), (0, ["canh","dựng","dọn","tắt"]))
++        self.assertEqual(len(list((self.mau_gia / "chup").glob("*/*.png"))), 12)
++        ds = [c.args[0] for c in self.cong.log.call_args_list]
++        i = next(i for i, s in enumerate(ds) if s.startswith("Điểm giống nhau"))
++        for x in (75,181):
++            for j, nhom in enumerate(("xanh dương", "cam", "xám")):
++                self.assertTrue(any(s.startswith(f"ô {x} mốc {j} ") and f"nắp {nhom}," in s for s in ds[:i]))
++        self.assertEqual([len(s.split()) for s in ds[i+1:i+8]], [6]+[7]*6)
++        self.assertEqual((self.gui,self.phim), ([CP.VE],[]))
++
++    def test_cap_r371_dich(self):
++        """R371, đúng tâm và lệch một pixel theo tám hướng chỉ Rất dễ được qua"""
++        self.doc_cap_r371()
++        self.do_cap()
++        ts = p._nguong_cap()
++        a = self.ph.t.chup()
++        self.ph.t.chup = lambda: a
++        for i, nhom in enumerate(("xanh dương", "cam", "xám")):
++            # Khi thử cấp sai, cho ảnh mốc cuối cùng sai theo để kiểm riêng lớp mẫu + màu.
++            self.cong.cap_may[181][1][-1] = self.anh_cap[i]
++            for dy in (-1,0,1):
++                for dx in (-1,0,1):
++                    m = cv2.copyMakeBorder(self.anh_cap[i],1,1,1,1,cv2.BORDER_REPLICATE)
++                    m = m[1-dy:21-dy, 1-dx:21-dx]
++                    a[328:348,199:219] = m
++                    self.assertEqual(p._mau_nap(m, ts)[0], nhom, (i,dx,dy))
++                    ok, ly, _ = p.xac_minh(self.ph, self.cong, "R123")
++                    self.assertEqual(ok, i == 2, (i,dx,dy,ly))
++                    if not ok: self.assertIn(f"nắp {nhom}", ly)
++        phim = p.gac_phim(PhimGia(self.phim), self.cong)
++        phim.bam(96)
++        a[328:348,199:219] = self.anh_cap[1]
++        self.cong.cap_may[181][1][-1] = self.anh_cap[1]
++        with self.assertRaisesRegex(p.CanNguoi, "nắp cam"): phim.bam(96)
++        self.assertEqual(self.phim, [(96,True),(96,False)])
++
++    def test_cap_r371_nuot(self):
++        """R371, nuốt lần hạ hai, ảnh giữa lệch 1 px vẫn chặn trước F5"""
++        self.doc_cap_r371()
++        self.do_cap(lech=True)
++        ok, ly = p.kiem_anh(self.ph, self.cong)
++        self.assertFalse(ok)
++        self.assertIn("nắp cam", ly)
++        with self.assertRaises(p.CanNguoi): p.gac_phim(PhimGia(self.phim), self.cong).bam(96)
++        self.assertEqual(self.phim, [])
++
++    def test_cap_cam_khop_mau(self):
++        """Ảnh trùng mẫu Rất dễ nhưng nắp cam thì riêng kiểm màu phải chặn"""
++        self.do_cap()
++        m = self.cong.cap_may[181][1][-1].copy()
++        m[5:8,4:15] = (50,150,220)
++        self.cong.cap_may[181][1][-1] = m
++        a = self.ph.t.chup()
++        a[328:348,199:219] = m
++        self.ph.t.chup = lambda: a
++        f = self.mau_gia / "level_rat_de.png"
++        self.assertTrue(cv2.imwrite(str(f), m))
++        self.cong.cap_may[75][1][-1] = m
++        a[328:348,93:113] = m
++        ok, ly = p.kiem_anh(self.ph, self.cong)
++        self.assertFalse(ok)
++        self.assertIn("Rất dễ 1.0000", ly)
++        self.assertIn("nắp cam", ly)
++
+     def test_do_lech_mot_px(self):
+         """Ô 181 nuốt lần hạ hai, ảnh Dễ mốc giữa lệch 1 px vẫn phải chặn"""
+         self.do_cap(lech=True)
+@@ -1050,7 +1130,8 @@
+ class KetQua(unittest.TestResult):
+     def stopTest(self,test):
+         loi = any(t is test for t,_ in self.errors+self.failures)
+-        print("KHÔNG" if loi else "ĐẠT",test.shortDescription(),flush=True)
++        bo = next((ly for t,ly in self.skipped if t is test), None)
++        print(f"BỎ QUA ({bo})" if bo else "KHÔNG" if loi else "ĐẠT",test.shortDescription(),flush=True)
+         super().stopTest(test)
+ 
+ 
+@@ -1058,5 +1139,6 @@
+     kq = KetQua()
+     unittest.defaultTestLoader.loadTestsFromTestCase(Thu).run(kq)
+     for _,ly in kq.errors+kq.failures: print(ly)
+-    print(f"{kq.testsRun-len(kq.errors)-len(kq.failures)}/{kq.testsRun} ĐẠT")
++    da_thu = kq.testsRun - len(kq.skipped)
++    print(f"{da_thu-len(kq.errors)-len(kq.failures)}/{da_thu} ĐẠT" + (f", {len(kq.skipped)} BỎ QUA" if kq.skipped else ""))
+     sys.exit(not kq.wasSuccessful())
+diff --git a/Bot_auto/nao_pro/nguong_cap_may.json b/Bot_auto/nao_pro/nguong_cap_may.json
+index 722d6d39ded281fd1b1bdde95f4a8f87a49a91a3..5aa73e57d67749a66914b1bb550b11405ffb93d3
+--- a/Bot_auto/nao_pro/nguong_cap_may.json
++++ b/Bot_auto/nao_pro/nguong_cap_may.json
+@@ -1,4 +1,8 @@
+ {
+-  "nguong_rat_de": 0.93,
+-  "bien": 0.05
++  "khac_cap": 0.95,
++  "nguong_rat_de": 0.96,
++  "bien": 0.04,
++  "chenh_xam_toi_da": 25,
++  "sang_toi_thieu": 90,
++  "chenh_do_lam_toi_thieu": 50
+ }
+
+exec
+/bin/zsh -lc 'cd Bot_auto && do_dac/nang.sh ~/SacNuocAutoClick/.venv/bin/python -B -I nao_pro/kiem_ha_tang.py >/private/tmp/kiemcap2b.1RBnqI/ht 2>&1; k=$?; grep -E '"'KHÔNG|BỎ QUA|Error|/.*ĐẠT"'$|R371|nắp|Lô 8|Lô 9'"' /private/tmp/kiemcap2b.1RBnqI/ht | cut -c1-245; exit "'$k' in /Users/mai.ngx/BomberTool
+ succeeded in 1684ms:
+ĐẠT Ảnh trùng mẫu Rất dễ nhưng nắp cam thì riêng kiểm màu phải chặn
+ĐẠT R371, đúng tâm và lệch một pixel theo tám hướng chỉ Rất dễ được qua
+ĐẠT R371, giả hai ô bằng ảnh ô 75, lưu đủ sáu cặp và in màu trước bảng 6×6
+ĐẠT R371, nuốt lần hạ hai, ảnh giữa lệch 1 px vẫn chặn trước F5
+ĐẠT Lô 8 đi hết 6 lượt cũ trước, 4 số và về sảnh
+ĐẠT Lô 9 đi hết 6 lượt mới trước
+83/83 ĐẠT
+
+apply patch
+patch: completed
+/private/tmp/kiemcap2b.1RBnqI/kiem_vong_hai_b.py
+diff --git a//private/tmp/kiemcap2b.1RBnqI/kiem_vong_hai_b.py b//private/tmp/kiemcap2b.1RBnqI/kiem_vong_hai_b.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..3b13aacb5d063d37b837795d46e67b3cd568b877
+--- /dev/null
++++ b//private/tmp/kiemcap2b.1RBnqI/kiem_vong_hai_b.py
+@@ -0,0 +1,13 @@
++import sys, unittest, cv2
++from pathlib import Path
++sys.path.insert(0, str(Path.cwd()/"nao_pro"))
++import kiem_ha_tang as k
++p = k.p
++ms = [cv2.imread(str(f)) for f in sorted(k.ANH_R371.glob("*bieu_tuong.png"))]
++for m in ms:
++    print(p._mau_nap(m, p._nguong_cap())[1], [round(p._khop_cap(m, mau), 4) for mau in ms])
++k.ANH_R371 = Path(__file__).parent/"khong_co"
++suite=unittest.TestSuite(k.Thu(n) for n in dir(k.Thu) if n.startswith("test_cap_r371"))
++ket=k.KetQua()
++suite.run(ket)
++assert len(ket.skipped) == 3 and ket.wasSuccessful()
+diff --git a//private/tmp/kiemcap2b.1RBnqI/phan_tich_nap_mau.py b//private/tmp/kiemcap2b.1RBnqI/phan_tich_nap_mau.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..81685d58b573d6b705b113ac87ced5b17a2d7cde
+--- /dev/null
++++ b//private/tmp/kiemcap2b.1RBnqI/phan_tich_nap_mau.py
+@@ -0,0 +1,10 @@
++from pathlib import Path
++import cv2, numpy as np
++imgs = [cv2.imread(str(f)) for f in sorted(Path("do_dac/ban_ghi/mau_cap/20261221_051716").glob("*bieu_tuong.png"))]
++for m in imgs:
++    print([round(float(cv2.matchTemplate(m,n,cv2.TM_CCOEFF_NORMED)[0,0]),5) for n in imgs])
++    for dy,dx in [(0,0),(-1,0),(1,0),(0,-1),(0,1),(-1,-1),(1,1),(-1,1),(1,-1)]:
++        n=np.roll(m,(dy,dx),(0,1))
++        a=n[5:8,4:15].astype(float)
++        print(dx,dy, [round(float(v),2) for v in ((a.max(2)-a.min(2)).mean(),(a[:,:,2]-a[:,:,0]).mean(),a.max(2).mean())])
++    print("18x18", [round(float(cv2.matchTemplate(m,n[1:-1,1:-1],cv2.TM_CCOEFF_NORMED).max()),5) for n in imgs])
+diff --git a/Bot_auto/nao_pro/dieu_phong.py b/Bot_auto/nao_pro/dieu_phong.py
+index 88b584391b6b0f4f0a07fdb7ab725dc0dbeca21f..1c38214cb421b3bc5a09043a1c9e0e1a1fcfa601
+--- a/Bot_auto/nao_pro/dieu_phong.py
++++ b/Bot_auto/nao_pro/dieu_phong.py
+@@ -467,16 +467,45 @@
+     return float(cv2.matchTemplate(m, n, cv2.TM_CCOEFF_NORMED)[0, 0])
+ 
+ 
+-def _doc_mau_cap():
+-    """Đọc lại cả ba mẫu đã duyệt kể cả khi thử lại F5. Hong vẫn cho dọn có kiểm."""
+-    import cv2
++def _khop_cap(m, n):
++    """So phần ảnh trùng nhau ở độ lệch tối đa 1 px. Giữ nguyên 20×20 khi không lệch."""
++    def cat(a, x, y):
++        return a[max(0, y):min(20, 20+y), max(0, x):min(20, 20+x)]
++    return max(_giong(cat(m, x, y), cat(n, -x, -y))
++               for y in (-1, 0, 1) for x in (-1, 0, 1))
++
++
++def _nguong_cap():
+     try:
+         ts = json.loads(NGUONG_CAP.read_text(encoding="utf-8"))
+-        nguong, bien = ts["nguong_rat_de"], ts["bien"]
+-        if not all(type(v) in (float, int) and 0 < v <= 1 for v in (nguong, bien)):
+-            raise ValueError("ngưỡng và biên phải thuộc (0, 1]")
++        for k in ("nguong_rat_de", "bien", "khac_cap", "chenh_xam_toi_da", "sang_toi_thieu", "chenh_do_lam_toi_thieu"):
++            gioi_han = 1 if k in ("nguong_rat_de", "bien", "khac_cap") else 255
++            if type(ts[k]) not in (float, int) or not 0 < ts[k] <= gioi_han:
++                raise ValueError(f"{k} phải thuộc (0, {gioi_han}]")
++        if ts["khac_cap"] > .97 or ts["chenh_xam_toi_da"] >= ts["chenh_do_lam_toi_thieu"]:
++            raise ValueError("ngưỡng khác cấp hoặc nhóm màu chồng nhau")
++        return ts
+     except (OSError, ValueError, KeyError, TypeError) as e:
+         raise Hong(f"không đọc được {NGUONG_CAP}: {e}") from e
++
++
++def _mau_nap(m, ts):
++    """BGR 20×20. Hàng 5–7 vẫn trong nắp khi ảnh xê dịch một pixel."""
++    nap = m[5:8, 4:15].astype(float)
++    sang = nap.max(axis=2)
++    chenh = (sang - nap.min(axis=2)).mean()
++    do_lam = (nap[:, :, 2] - nap[:, :, 0]).mean()
++    nhom = "không rõ"
++    if sang.mean() >= ts["sang_toi_thieu"]:
++        if chenh <= ts["chenh_xam_toi_da"]: nhom = "xám"
++        elif do_lam >= ts["chenh_do_lam_toi_thieu"]: nhom = "cam"
++        elif do_lam <= -ts["chenh_do_lam_toi_thieu"]: nhom = "xanh dương"
++    return nhom, f"nắp {nhom}, chênh {chenh:.2f}, đỏ−lam {do_lam:.2f}, sáng {sang.mean():.2f}"
++
++
++def _doc_mau_cap():
++    """Đọc lại cả ba mẫu đã duyệt kể cả khi thử lại F5. Hong vẫn cho dọn có kiểm."""
++    import cv2
+     mau = []
+     for cap in CAC_CAP:
+         f = MAU_DUYET / f"level_{cap}.png"
+@@ -484,7 +513,7 @@
+         if m is None or m.shape != (20, 20, 3) or m.std(axis=(0, 1)).max() <= 10:
+             raise Hong(f"thiếu hoặc sai mẫu {f}. Chạy do_dac/do_dinh_luot.py <PID> --lay-mau-cap rồi duyệt và chép đủ 3 mẫu")
+         mau.append(m)
+-    return mau, nguong, bien
++    return mau
+ 
+ 
+ def _luu_cap(thu_muc, x, moc, loai, a):
+@@ -513,6 +542,7 @@
+     bam_den, bam = t.bam_den, t.bam
+     cap = cong.cap_may = {}
+     xs = dp.SLOT_X[:cong.so_may]
++    ts = _nguong_cap()
+     if cong.lay_mau_cap:
+         thu_muc = MAU_CHUP / time.strftime("%Y%m%d_%H%M%S")
+         try: thu_muc.mkdir(parents=True, exist_ok=False)
+@@ -540,7 +570,10 @@
+                 or not _giong(m, n) >= .97):
+             raise Hong(f"ô {x}: không đọc được biểu tượng cấp máy ổn định")
+         cong.co()
+-        if cong.lay_mau_cap: _luu_cap(thu_muc, x, len(cap[x][1]) if x in cap else 0, "bieu_tuong", n)
++        if cong.lay_mau_cap:
++            moc = len(cap[x][1]) if x in cap else 0
++            _luu_cap(thu_muc, x, moc, "bieu_tuong", n)
++            cong.log(f"ô {x} mốc {moc} ({CAC_CAP[moc]} dự kiến): {_mau_nap(n, ts)[1]}")
+         return n
+ 
+     def them(xy, *args, **kw):
+@@ -568,7 +601,7 @@
+         if cong.lay_mau_cap: chup_sau_bam(x, y, o, len(anh))
+         else: bam(x, y, *args, **kw)
+         moi = doc(o)
+-        if not all(_giong(cu, moi) < .90 for cu in anh):
++        if not all(_giong(cu, moi) < ts["khac_cap"] for cu in anh):
+             raise Hong(f"ô {o}: chưa xác minh được lần hạ cấp thứ {len(anh)}")
+         anh.append(moi)
+ 
+@@ -613,21 +646,24 @@
+             return False, "thiếu phòng hoặc ô máy để xác minh Rất dễ"
+         cap_may = getattr(cong, "cap_may", {})
+         if not cap_may: return False, "thiếu bằng chứng hạ cấp máy"
+-        if not cong.lay_mau_cap: mau, nguong, bien = _doc_mau_cap()
++        if not cong.lay_mau_cap:
++            ts, mau = _nguong_cap(), _doc_mau_cap()
++            nguong, bien = ts["nguong_rat_de"], ts["bien"]
+         for x in xs:
+             ma, anh = cap_may.get(x, (None, []))
+             if ma != cong.phong_lo or len(anh) != 3:
+                 return False, f"ô {x}: thiếu bằng chứng hạ từ Thường xuống Rất dễ"
+             m = _bieu_tuong(a, x)
+-            if (m is None or not _giong(anh[-1], m) >= .97
++            if (m is None or not _khop_cap(anh[-1], m) >= .97
+                     or not dp.diem_ck(a, x) < (dp.NGUONG_CK if t.lon else ph.d.CK)
+                     or not dp.diem_level(a, x) < dp.NGUONG_SK):
+                 return False, f"ô {x}: ảnh không xác minh được cấp Rất dễ"
+             if not cong.lay_mau_cap:
+-                thuong, de, rat_de = (_giong(m, n) for n in mau)
+-                if not (rat_de >= nguong and rat_de - max(thuong, de) >= bien):
++                thuong, de, rat_de = (_khop_cap(m, n) for n in mau)
++                nhom, so = _mau_nap(m, ts)
++                if not (nhom == "xám" and rat_de >= nguong and rat_de - max(thuong, de) >= bien):
+                     return False, (f"ô {x}: Thường {thuong:.4f}, Dễ {de:.4f}, Rất dễ {rat_de:.4f}, "
+-                                   f"cần Rất dễ ≥ {nguong} và hơn cả hai cấp ≥ {bien}")
++                                   f"{so}. Cần nắp xám, Rất dễ ≥ {nguong} và hơn cả hai cấp ≥ {bien}")
+     dung_map = ph.d.trong_phong_map if t.lon else ph.d.phong_dung
+     if not dung_map(a):
+         anh = t.luu("xac_minh_map")
+diff --git a/Bot_auto/nao_pro/kiem_ha_tang.py b/Bot_auto/nao_pro/kiem_ha_tang.py
+index a87849a415ac5bd5b2a233ade46e5245d0d6ac4f..2d8f40d4dc534be2763b941123ebfd0bf0e141b6
+--- a/Bot_auto/nao_pro/kiem_ha_tang.py
++++ b/Bot_auto/nao_pro/kiem_ha_tang.py
+@@ -27,6 +27,7 @@
+ from ghi import TRUONG
+ 
+ PID = -123456
++ANH_R371 = D.parent / "do_dac" / "ban_ghi" / "mau_cap" / "20261221_051716"
+ DOC_GOC = a.doc_sanh
+ CP = NS(TAO_PHONG=(285,113), XN_TAO=(340,510), HUY_TAO=(457,510), VE=(116,615),
+         CHON_BAN_DO=(706,484), XN_BAN_DO=(340,548), HUY_BAN_DO=(457,547),
+@@ -241,8 +242,10 @@
+         dp.NGUONG_SK = .93
+         cap = {}
+         dp.co_may = lambda a,x: x in cap
+-        # Ba hoa văn độc lập, chỉ để kiểm bằng chứng chuyển cấp trong RAM.
+-        mau = np.random.default_rng(61).integers(0, 256, (3,20,20,3), dtype=np.uint8)
++        mau = getattr(self, "anh_cap", None)
++        if mau is None:
++            mau = np.random.default_rng(61).integers(0, 256, (3,20,20,3), dtype=np.uint8)
++            mau[:,5:8,4:15] = np.array([(220,120,50), (50,150,220), (160,160,160)])[:,None,None,:]
+         thu_muc = tempfile.TemporaryDirectory(dir="/private/tmp")
+         self.addCleanup(thu_muc.cleanup)
+         self.mau_gia = Path(thu_muc.name)
+@@ -295,6 +298,83 @@
+         else: dung()
+         return cap
+ 
++    def doc_cap_r371(self):
++        if not ANH_R371.is_dir(): self.skipTest("không có bộ ảnh R371")
++        self.anh_cap = []
++        for i, ten in enumerate(p.CAC_CAP):
++            f = ANH_R371 / f"o_075_{i}_level_{ten}_bieu_tuong.png"
++            m = cv2.imread(str(f))
++            self.assertIsNotNone(m, str(f))
++            self.assertEqual(m.shape, (20,20,3))
++            self.anh_cap.append(m)
++
++    def test_cap_r371_lay(self):
++        """R371, giả hai ô bằng ảnh ô 75, lưu đủ sáu cặp và in màu trước bảng 6×6"""
++        self.doc_cap_r371()
++        self.assertEqual(self.do_gia("lấy mẫu"), (0, ["canh","dựng","dọn","tắt"]))
++        self.assertEqual(len(list((self.mau_gia / "chup").glob("*/*.png"))), 12)
++        ds = [c.args[0] for c in self.cong.log.call_args_list]
++        i = next(i for i, s in enumerate(ds) if s.startswith("Điểm giống nhau"))
++        for x in (75,181):
++            for j, nhom in enumerate(("xanh dương", "cam", "xám")):
++                self.assertTrue(any(s.startswith(f"ô {x} mốc {j} ") and f"nắp {nhom}," in s for s in ds[:i]))
++        self.assertEqual([len(s.split()) for s in ds[i+1:i+8]], [6]+[7]*6)
++        self.assertEqual((self.gui,self.phim), ([CP.VE],[]))
++
++    def test_cap_r371_dich(self):
++        """R371, đúng tâm và lệch một pixel theo tám hướng chỉ Rất dễ được qua"""
++        self.doc_cap_r371()
++        self.do_cap()
++        ts = p._nguong_cap()
++        a = self.ph.t.chup()
++        self.ph.t.chup = lambda: a
++        for i, nhom in enumerate(("xanh dương", "cam", "xám")):
++            # Khi thử cấp sai, cho ảnh mốc cuối cùng sai theo để kiểm riêng lớp mẫu + màu.
++            self.cong.cap_may[181][1][-1] = self.anh_cap[i]
++            for dy in (-1,0,1):
++                for dx in (-1,0,1):
++                    m = cv2.copyMakeBorder(self.anh_cap[i],1,1,1,1,cv2.BORDER_REPLICATE)
++                    m = m[1-dy:21-dy, 1-dx:21-dx]
++                    a[328:348,199:219] = m
++                    self.assertEqual(p._mau_nap(m, ts)[0], nhom, (i,dx,dy))
++                    ok, ly, _ = p.xac_minh(self.ph, self.cong, "R123")
++                    self.assertEqual(ok, i == 2, (i,dx,dy,ly))
++                    if not ok: self.assertIn(f"nắp {nhom}", ly)
++        phim = p.gac_phim(PhimGia(self.phim), self.cong)
++        phim.bam(96)
++        a[328:348,199:219] = self.anh_cap[1]
++        self.cong.cap_may[181][1][-1] = self.anh_cap[1]
++        with self.assertRaisesRegex(p.CanNguoi, "nắp cam"): phim.bam(96)
++        self.assertEqual(self.phim, [(96,True),(96,False)])
++
++    def test_cap_r371_nuot(self):
++        """R371, nuốt lần hạ hai, ảnh giữa lệch 1 px vẫn chặn trước F5"""
++        self.doc_cap_r371()
++        self.do_cap(lech=True)
++        ok, ly = p.kiem_anh(self.ph, self.cong)
++        self.assertFalse(ok)
++        self.assertIn("nắp cam", ly)
++        with self.assertRaises(p.CanNguoi): p.gac_phim(PhimGia(self.phim), self.cong).bam(96)
++        self.assertEqual(self.phim, [])
++
++    def test_cap_cam_khop_mau(self):
++        """Ảnh trùng mẫu Rất dễ nhưng nắp cam thì riêng kiểm màu phải chặn"""
++        self.do_cap()
++        m = self.cong.cap_may[181][1][-1].copy()
++        m[5:8,4:15] = (50,150,220)
++        self.cong.cap_may[181][1][-1] = m
++        a = self.ph.t.chup()
++        a[328:348,199:219] = m
++        self.ph.t.chup = lambda: a
++        f = self.mau_gia / "level_rat_de.png"
++        self.assertTrue(cv2.imwrite(str(f), m))
++        self.cong.cap_may[75][1][-1] = m
++        a[328:348,93:113] = m
++        ok, ly = p.kiem_anh(self.ph, self.cong)
++        self.assertFalse(ok)
++        self.assertIn("Rất dễ 1.0000", ly)
++        self.assertIn("nắp cam", ly)
++
+     def test_do_lech_mot_px(self):
+         """Ô 181 nuốt lần hạ hai, ảnh Dễ mốc giữa lệch 1 px vẫn phải chặn"""
+         self.do_cap(lech=True)
+@@ -1050,7 +1130,8 @@
+ class KetQua(unittest.TestResult):
+     def stopTest(self,test):
+         loi = any(t is test for t,_ in self.errors+self.failures)
+-        print("KHÔNG" if loi else "ĐẠT",test.shortDescription(),flush=True)
++        bo = next((ly for t,ly in self.skipped if t is test), None)
++        print(f"BỎ QUA ({bo})" if bo else "KHÔNG" if loi else "ĐẠT",test.shortDescription(),flush=True)
+         super().stopTest(test)
+ 
+ 
+@@ -1058,5 +1139,6 @@
+     kq = KetQua()
+     unittest.defaultTestLoader.loadTestsFromTestCase(Thu).run(kq)
+     for _,ly in kq.errors+kq.failures: print(ly)
+-    print(f"{kq.testsRun-len(kq.errors)-len(kq.failures)}/{kq.testsRun} ĐẠT")
++    da_thu = kq.testsRun - len(kq.skipped)
++    print(f"{da_thu-len(kq.errors)-len(kq.failures)}/{da_thu} ĐẠT" + (f", {len(kq.skipped)} BỎ QUA" if kq.skipped else ""))
+     sys.exit(not kq.wasSuccessful())
+diff --git a/Bot_auto/nao_pro/nguong_cap_may.json b/Bot_auto/nao_pro/nguong_cap_may.json
+index 722d6d39ded281fd1b1bdde95f4a8f87a49a91a3..5aa73e57d67749a66914b1bb550b11405ffb93d3
+--- a/Bot_auto/nao_pro/nguong_cap_may.json
++++ b/Bot_auto/nao_pro/nguong_cap_may.json
+@@ -1,4 +1,8 @@
+ {
+-  "nguong_rat_de": 0.93,
+-  "bien": 0.05
++  "khac_cap": 0.95,
++  "nguong_rat_de": 0.96,
++  "bien": 0.04,
++  "chenh_xam_toi_da": 25,
++  "sang_toi_thieu": 90,
++  "chenh_do_lam_toi_thieu": 50
+ }
+
+exec
+/bin/zsh -lc 'cd Bot_auto && do_dac/nang.sh ~/SacNuocAutoClick/.venv/bin/python -B -I /private/tmp/kiemcap2b.1RBnqI/kiem_vong_hai_b.py >/private/tmp/kiemcap2b.1RBnqI/mau 2>&1; k=$?; cat /private/tmp/kiemcap2b.1RBnqI/mau | cut -c1-245; exit $k' in /Users/mai.ngx/BomberTool
+ succeeded in 319ms:
+nice: setpriority: Operation not permitted
+nắp xanh dương, chênh 101.00, đỏ−lam -100.85, sáng 231.03 [1.0, 0.7699, 0.8099]
+nắp cam, chênh 105.55, đỏ−lam 103.82, sáng 228.82 [0.7699, 1.0, 0.915]
+nắp xám, chênh 4.64, đỏ−lam -4.48, sáng 161.67 [0.8099, 0.915, 1.0]
+BỎ QUA (không có bộ ảnh R371) R371, đúng tâm và lệch một pixel theo tám hướng chỉ Rất dễ được qua
+BỎ QUA (không có bộ ảnh R371) R371, giả hai ô bằng ảnh ô 75, lưu đủ sáu cặp và in màu trước bảng 6×6
+BỎ QUA (không có bộ ảnh R371) R371, nuốt lần hạ hai, ảnh giữa lệch 1 px vẫn chặn trước F5
+
+exec
+/bin/zsh -lc 'cd Bot_auto && do_dac/nang.sh ~/SacNuocAutoClick/.venv/bin/python -B do_dac/do_dinh_luot.py --tu-thu >/private/tmp/kiemcap2b.1RBnqI/tu 2>&1; k=$?; tail -1 /private/tmp/kiemcap2b.1RBnqI/tu | cut -c1-245; exit $k' in /Users/mai.ngx/BomberTool
+ succeeded in 1655ms:
+TỰ THỬ: 3824 phép, SAI 0
+
+exec
+/bin/zsh -lc 'cd Bot_auto && do_dac/nang.sh ~/SacNuocAutoClick/.venv/bin/python -B nao_pro/kiem_pro.py --ban-tay >/private/tmp/kiemcap2b.1RBnqI/ban 2>&1; k=$?; awk '"'/"'^ĐẠT/{n++} /''^KHÔNG/{m++;print} END{print n,"ĐẠT",m+0,"KHÔNG"}'"' /private/tmp/kiemcap2b.1RBnqI/ban | cut -c1-245; exit "'$k' in /Users/mai.ngx/BomberTool
+codex
+Bộ hạ tầng đạt 83/83. Cả tám hướng lệch 1 px đều nhận đúng Rất dễ và chặn Dễ, Thường. Ca nuốt lần hạ thứ hai cũng bị chặn trước F5. Mình đã kiểm cả trường hợp thiếu thư mục ảnh, ba ca liên quan đều báo BỎ QUA.
+exec
+/bin/zsh -lc 'cd Bot_auto && git diff --check -- nao_pro/dieu_phong.py nao_pro/nguong_cap_may.json nao_pro/kiem_ha_tang.py; git diff --stat -- nao_pro/dieu_phong.py nao_pro/nguong_cap_may.json nao_pro/kiem_ha_tang.py; git diff -- nao_pro/dieu_phong.py | head -148; date; tail -1 /private/tmp/kiemcap2b.1RBnqI/ban | cut -c1-100' in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+ Bot_auto/nao_pro/dieu_phong.py       | 64 +++++++++++++++++++------
+ Bot_auto/nao_pro/kiem_ha_tang.py     | 90 ++++++++++++++++++++++++++++++++++--
+ Bot_auto/nao_pro/nguong_cap_may.json |  8 +++-
+ 3 files changed, 142 insertions(+), 20 deletions(-)
+diff --git a/Bot_auto/nao_pro/dieu_phong.py b/Bot_auto/nao_pro/dieu_phong.py
+index 88b5843..1c38214 100644
+--- a/Bot_auto/nao_pro/dieu_phong.py
++++ b/Bot_auto/nao_pro/dieu_phong.py
+@@ -467,16 +467,45 @@ def _giong(m, n):
+     return float(cv2.matchTemplate(m, n, cv2.TM_CCOEFF_NORMED)[0, 0])
+ 
+ 
+-def _doc_mau_cap():
+-    """Đọc lại cả ba mẫu đã duyệt kể cả khi thử lại F5. Hong vẫn cho dọn có kiểm."""
+-    import cv2
++def _khop_cap(m, n):
++    """So phần ảnh trùng nhau ở độ lệch tối đa 1 px. Giữ nguyên 20×20 khi không lệch."""
++    def cat(a, x, y):
++        return a[max(0, y):min(20, 20+y), max(0, x):min(20, 20+x)]
++    return max(_giong(cat(m, x, y), cat(n, -x, -y))
++               for y in (-1, 0, 1) for x in (-1, 0, 1))
++
++
++def _nguong_cap():
+     try:
+         ts = json.loads(NGUONG_CAP.read_text(encoding="utf-8"))
+-        nguong, bien = ts["nguong_rat_de"], ts["bien"]
+-        if not all(type(v) in (float, int) and 0 < v <= 1 for v in (nguong, bien)):
+-            raise ValueError("ngưỡng và biên phải thuộc (0, 1]")
++        for k in ("nguong_rat_de", "bien", "khac_cap", "chenh_xam_toi_da", "sang_toi_thieu", "chenh_do_lam_toi_thieu"):
++            gioi_han = 1 if k in ("nguong_rat_de", "bien", "khac_cap") else 255
++            if type(ts[k]) not in (float, int) or not 0 < ts[k] <= gioi_han:
++                raise ValueError(f"{k} phải thuộc (0, {gioi_han}]")
++        if ts["khac_cap"] > .97 or ts["chenh_xam_toi_da"] >= ts["chenh_do_lam_toi_thieu"]:
++            raise ValueError("ngưỡng khác cấp hoặc nhóm màu chồng nhau")
++        return ts
+     except (OSError, ValueError, KeyError, TypeError) as e:
+         raise Hong(f"không đọc được {NGUONG_CAP}: {e}") from e
++
++
++def _mau_nap(m, ts):
++    """BGR 20×20. Hàng 5–7 vẫn trong nắp khi ảnh xê dịch một pixel."""
++    nap = m[5:8, 4:15].astype(float)
++    sang = nap.max(axis=2)
++    chenh = (sang - nap.min(axis=2)).mean()
++    do_lam = (nap[:, :, 2] - nap[:, :, 0]).mean()
++    nhom = "không rõ"
++    if sang.mean() >= ts["sang_toi_thieu"]:
++        if chenh <= ts["chenh_xam_toi_da"]: nhom = "xám"
++        elif do_lam >= ts["chenh_do_lam_toi_thieu"]: nhom = "cam"
++        elif do_lam <= -ts["chenh_do_lam_toi_thieu"]: nhom = "xanh dương"
++    return nhom, f"nắp {nhom}, chênh {chenh:.2f}, đỏ−lam {do_lam:.2f}, sáng {sang.mean():.2f}"
++
++
++def _doc_mau_cap():
++    """Đọc lại cả ba mẫu đã duyệt kể cả khi thử lại F5. Hong vẫn cho dọn có kiểm."""
++    import cv2
+     mau = []
+     for cap in CAC_CAP:
+         f = MAU_DUYET / f"level_{cap}.png"
+@@ -484,7 +513,7 @@ def _doc_mau_cap():
+         if m is None or m.shape != (20, 20, 3) or m.std(axis=(0, 1)).max() <= 10:
+             raise Hong(f"thiếu hoặc sai mẫu {f}. Chạy do_dac/do_dinh_luot.py <PID> --lay-mau-cap rồi duyệt và chép đủ 3 mẫu")
+         mau.append(m)
+-    return mau, nguong, bien
++    return mau
+ 
+ 
+ def _luu_cap(thu_muc, x, moc, loai, a):
+@@ -513,6 +542,7 @@ def _theo_cap_may(ph, cong):
+     bam_den, bam = t.bam_den, t.bam
+     cap = cong.cap_may = {}
+     xs = dp.SLOT_X[:cong.so_may]
++    ts = _nguong_cap()
+     if cong.lay_mau_cap:
+         thu_muc = MAU_CHUP / time.strftime("%Y%m%d_%H%M%S")
+         try: thu_muc.mkdir(parents=True, exist_ok=False)
+@@ -540,7 +570,10 @@ def _theo_cap_may(ph, cong):
+                 or not _giong(m, n) >= .97):
+             raise Hong(f"ô {x}: không đọc được biểu tượng cấp máy ổn định")
+         cong.co()
+-        if cong.lay_mau_cap: _luu_cap(thu_muc, x, len(cap[x][1]) if x in cap else 0, "bieu_tuong", n)
++        if cong.lay_mau_cap:
++            moc = len(cap[x][1]) if x in cap else 0
++            _luu_cap(thu_muc, x, moc, "bieu_tuong", n)
++            cong.log(f"ô {x} mốc {moc} ({CAC_CAP[moc]} dự kiến): {_mau_nap(n, ts)[1]}")
+         return n
+ 
+     def them(xy, *args, **kw):
+@@ -568,7 +601,7 @@ def _theo_cap_may(ph, cong):
+         if cong.lay_mau_cap: chup_sau_bam(x, y, o, len(anh))
+         else: bam(x, y, *args, **kw)
+         moi = doc(o)
+-        if not all(_giong(cu, moi) < .90 for cu in anh):
++        if not all(_giong(cu, moi) < ts["khac_cap"] for cu in anh):
+             raise Hong(f"ô {o}: chưa xác minh được lần hạ cấp thứ {len(anh)}")
+         anh.append(moi)
+ 
+@@ -613,21 +646,24 @@ def kiem_anh(ph, cong):
+             return False, "thiếu phòng hoặc ô máy để xác minh Rất dễ"
+         cap_may = getattr(cong, "cap_may", {})
+         if not cap_may: return False, "thiếu bằng chứng hạ cấp máy"
+-        if not cong.lay_mau_cap: mau, nguong, bien = _doc_mau_cap()
++        if not cong.lay_mau_cap:
++            ts, mau = _nguong_cap(), _doc_mau_cap()
++            nguong, bien = ts["nguong_rat_de"], ts["bien"]
+         for x in xs:
+             ma, anh = cap_may.get(x, (None, []))
+             if ma != cong.phong_lo or len(anh) != 3:
+                 return False, f"ô {x}: thiếu bằng chứng hạ từ Thường xuống Rất dễ"
+             m = _bieu_tuong(a, x)
+-            if (m is None or not _giong(anh[-1], m) >= .97
++            if (m is None or not _khop_cap(anh[-1], m) >= .97
+                     or not dp.diem_ck(a, x) < (dp.NGUONG_CK if t.lon else ph.d.CK)
+                     or not dp.diem_level(a, x) < dp.NGUONG_SK):
+                 return False, f"ô {x}: ảnh không xác minh được cấp Rất dễ"
+             if not cong.lay_mau_cap:
+-                thuong, de, rat_de = (_giong(m, n) for n in mau)
+-                if not (rat_de >= nguong and rat_de - max(thuong, de) >= bien):
++                thuong, de, rat_de = (_khop_cap(m, n) for n in mau)
++                nhom, so = _mau_nap(m, ts)
++                if not (nhom == "xám" and rat_de >= nguong and rat_de - max(thuong, de) >= bien):
+                     return False, (f"ô {x}: Thường {thuong:.4f}, Dễ {de:.4f}, Rất dễ {rat_de:.4f}, "
+-                                   f"cần Rất dễ ≥ {nguong} và hơn cả hai cấp ≥ {bien}")
++                                   f"{so}. Cần nắp xám, Rất dễ ≥ {nguong} và hơn cả hai cấp ≥ {bien}")
+     dung_map = ph.d.trong_phong_map if t.lon else ph.d.phong_dung
+     if not dung_map(a):
+         anh = t.luu("xac_minh_map")
+Mon Dec 21 05:21:21 +07 2026
+ĐẠT  
+context compacted
+ succeeded in 59870ms:
+91 ĐẠT 0 KHÔNG
+
+exec
+/bin/zsh -lc 'cd Bot_auto && tail -7 tai_lieu/phan_tich/20261221_sua_cong_cu_do_2.md && git diff --stat -- nao_pro/dieu_phong.py nao_pro/nguong_cap_may.json nao_pro/kiem_ha_tang.py && cat nao_pro/nguong_cap_may.json' in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+- `do_dac/ke_hoach_do_nua_o.json` bỏ ba đối chứng đợt 2. Còn 11 cú ném, tối thiểu 4 trận. `cho_ke_tay` cảnh báo và đòi `--bo-bac` với dkl hoặc noi dưới 0,20 s ngoài --dot.
+- `choi_that` tắt canh sau dọn. Khoá giữ tới hết hai lệnh mổ, nhả trong finally kể cả khi mổ lỗi.
+
+## Kiểm ngoại tuyến
+- `--tu-thu` đạt 3.824/3.824. `--kho` đủ 41 + 19 + 44 lượt. `nao_pro/kiem_ha_tang.py` đạt 79/79, gồm ca lệch 1 px, đủ và thiếu mẫu, lấy mẫu, thứ tự nhả khoá, R344 và R156.
+- `nao_pro/kiem_pro.py --ban-tay` đạt 91/91. Thử thêm 240 ca chặn lối giả ở hai hướng và hai tốc độ. 132 ca thoát, 108 ca trả quyền, không kẹt phím.
+<!-- DU -->
+ Bot_auto/nao_pro/dieu_phong.py       | 64 +++++++++++++++++++------
+ Bot_auto/nao_pro/kiem_ha_tang.py     | 90 ++++++++++++++++++++++++++++++++++--
+ Bot_auto/nao_pro/nguong_cap_may.json |  8 +++-
+ 3 files changed, 142 insertions(+), 20 deletions(-)
+{
+  "khac_cap": 0.95,
+  "nguong_rat_de": 0.96,
+  "bien": 0.04,
+  "chenh_xam_toi_da": 25,
+  "sang_toi_thieu": 90,
+  "chenh_do_lam_toi_thieu": 50
+}
+
+exec
+/bin/zsh -lc 'cd Bot_auto && git diff -- nao_pro/dieu_phong.py' in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+diff --git a/Bot_auto/nao_pro/dieu_phong.py b/Bot_auto/nao_pro/dieu_phong.py
+index 88b5843..1c38214 100644
+--- a/Bot_auto/nao_pro/dieu_phong.py
++++ b/Bot_auto/nao_pro/dieu_phong.py
+@@ -467,16 +467,45 @@ def _giong(m, n):
+     return float(cv2.matchTemplate(m, n, cv2.TM_CCOEFF_NORMED)[0, 0])
+ 
+ 
+-def _doc_mau_cap():
+-    """Đọc lại cả ba mẫu đã duyệt kể cả khi thử lại F5. Hong vẫn cho dọn có kiểm."""
+-    import cv2
++def _khop_cap(m, n):
++    """So phần ảnh trùng nhau ở độ lệch tối đa 1 px. Giữ nguyên 20×20 khi không lệch."""
++    def cat(a, x, y):
++        return a[max(0, y):min(20, 20+y), max(0, x):min(20, 20+x)]
++    return max(_giong(cat(m, x, y), cat(n, -x, -y))
++               for y in (-1, 0, 1) for x in (-1, 0, 1))
++
++
++def _nguong_cap():
+     try:
+         ts = json.loads(NGUONG_CAP.read_text(encoding="utf-8"))
+-        nguong, bien = ts["nguong_rat_de"], ts["bien"]
+-        if not all(type(v) in (float, int) and 0 < v <= 1 for v in (nguong, bien)):
+-            raise ValueError("ngưỡng và biên phải thuộc (0, 1]")
++        for k in ("nguong_rat_de", "bien", "khac_cap", "chenh_xam_toi_da", "sang_toi_thieu", "chenh_do_lam_toi_thieu"):
++            gioi_han = 1 if k in ("nguong_rat_de", "bien", "khac_cap") else 255
++            if type(ts[k]) not in (float, int) or not 0 < ts[k] <= gioi_han:
++                raise ValueError(f"{k} phải thuộc (0, {gioi_han}]")
++        if ts["khac_cap"] > .97 or ts["chenh_xam_toi_da"] >= ts["chenh_do_lam_toi_thieu"]:
++            raise ValueError("ngưỡng khác cấp hoặc nhóm màu chồng nhau")
++        return ts
+     except (OSError, ValueError, KeyError, TypeError) as e:
+         raise Hong(f"không đọc được {NGUONG_CAP}: {e}") from e
++
++
++def _mau_nap(m, ts):
++    """BGR 20×20. Hàng 5–7 vẫn trong nắp khi ảnh xê dịch một pixel."""
++    nap = m[5:8, 4:15].astype(float)
++    sang = nap.max(axis=2)
++    chenh = (sang - nap.min(axis=2)).mean()
++    do_lam = (nap[:, :, 2] - nap[:, :, 0]).mean()
++    nhom = "không rõ"
++    if sang.mean() >= ts["sang_toi_thieu"]:
++        if chenh <= ts["chenh_xam_toi_da"]: nhom = "xám"
++        elif do_lam >= ts["chenh_do_lam_toi_thieu"]: nhom = "cam"
++        elif do_lam <= -ts["chenh_do_lam_toi_thieu"]: nhom = "xanh dương"
++    return nhom, f"nắp {nhom}, chênh {chenh:.2f}, đỏ−lam {do_lam:.2f}, sáng {sang.mean():.2f}"
++
++
++def _doc_mau_cap():
++    """Đọc lại cả ba mẫu đã duyệt kể cả khi thử lại F5. Hong vẫn cho dọn có kiểm."""
++    import cv2
+     mau = []
+     for cap in CAC_CAP:
+         f = MAU_DUYET / f"level_{cap}.png"
+@@ -484,7 +513,7 @@ def _doc_mau_cap():
+         if m is None or m.shape != (20, 20, 3) or m.std(axis=(0, 1)).max() <= 10:
+             raise Hong(f"thiếu hoặc sai mẫu {f}. Chạy do_dac/do_dinh_luot.py <PID> --lay-mau-cap rồi duyệt và chép đủ 3 mẫu")
+         mau.append(m)
+-    return mau, nguong, bien
++    return mau
+ 
+ 
+ def _luu_cap(thu_muc, x, moc, loai, a):
+@@ -513,6 +542,7 @@ def _theo_cap_may(ph, cong):
+     bam_den, bam = t.bam_den, t.bam
+     cap = cong.cap_may = {}
+     xs = dp.SLOT_X[:cong.so_may]
++    ts = _nguong_cap()
+     if cong.lay_mau_cap:
+         thu_muc = MAU_CHUP / time.strftime("%Y%m%d_%H%M%S")
+         try: thu_muc.mkdir(parents=True, exist_ok=False)
+@@ -540,7 +570,10 @@ def _theo_cap_may(ph, cong):
+                 or not _giong(m, n) >= .97):
+             raise Hong(f"ô {x}: không đọc được biểu tượng cấp máy ổn định")
+         cong.co()
+-        if cong.lay_mau_cap: _luu_cap(thu_muc, x, len(cap[x][1]) if x in cap else 0, "bieu_tuong", n)
++        if cong.lay_mau_cap:
++            moc = len(cap[x][1]) if x in cap else 0
++            _luu_cap(thu_muc, x, moc, "bieu_tuong", n)
++            cong.log(f"ô {x} mốc {moc} ({CAC_CAP[moc]} dự kiến): {_mau_nap(n, ts)[1]}")
+         return n
+ 
+     def them(xy, *args, **kw):
+@@ -568,7 +601,7 @@ def _theo_cap_may(ph, cong):
+         if cong.lay_mau_cap: chup_sau_bam(x, y, o, len(anh))
+         else: bam(x, y, *args, **kw)
+         moi = doc(o)
+-        if not all(_giong(cu, moi) < .90 for cu in anh):
++        if not all(_giong(cu, moi) < ts["khac_cap"] for cu in anh):
+             raise Hong(f"ô {o}: chưa xác minh được lần hạ cấp thứ {len(anh)}")
+         anh.append(moi)
+ 
+@@ -613,21 +646,24 @@ def kiem_anh(ph, cong):
+             return False, "thiếu phòng hoặc ô máy để xác minh Rất dễ"
+         cap_may = getattr(cong, "cap_may", {})
+         if not cap_may: return False, "thiếu bằng chứng hạ cấp máy"
+-        if not cong.lay_mau_cap: mau, nguong, bien = _doc_mau_cap()
++        if not cong.lay_mau_cap:
++            ts, mau = _nguong_cap(), _doc_mau_cap()
++            nguong, bien = ts["nguong_rat_de"], ts["bien"]
+         for x in xs:
+             ma, anh = cap_may.get(x, (None, []))
+             if ma != cong.phong_lo or len(anh) != 3:
+                 return False, f"ô {x}: thiếu bằng chứng hạ từ Thường xuống Rất dễ"
+             m = _bieu_tuong(a, x)
+-            if (m is None or not _giong(anh[-1], m) >= .97
++            if (m is None or not _khop_cap(anh[-1], m) >= .97
+                     or not dp.diem_ck(a, x) < (dp.NGUONG_CK if t.lon else ph.d.CK)
+                     or not dp.diem_level(a, x) < dp.NGUONG_SK):
+                 return False, f"ô {x}: ảnh không xác minh được cấp Rất dễ"
+             if not cong.lay_mau_cap:
+-                thuong, de, rat_de = (_giong(m, n) for n in mau)
+-                if not (rat_de >= nguong and rat_de - max(thuong, de) >= bien):
++                thuong, de, rat_de = (_khop_cap(m, n) for n in mau)
++                nhom, so = _mau_nap(m, ts)
++                if not (nhom == "xám" and rat_de >= nguong and rat_de - max(thuong, de) >= bien):
+                     return False, (f"ô {x}: Thường {thuong:.4f}, Dễ {de:.4f}, Rất dễ {rat_de:.4f}, "
+-                                   f"cần Rất dễ ≥ {nguong} và hơn cả hai cấp ≥ {bien}")
++                                   f"{so}. Cần nắp xám, Rất dễ ≥ {nguong} và hơn cả hai cấp ≥ {bien}")
+     dung_map = ph.d.trong_phong_map if t.lon else ph.d.phong_dung
+     if not dung_map(a):
+         anh = t.luu("xac_minh_map")
+
+codex
+Cả ba bộ thử đều đạt. Mình sẽ ghi rõ trong báo cáo rằng ô 181 được mô phỏng bằng ảnh ô 75. Chưa có ảnh thật của ô 181 để đối chiếu.
+apply patch
+patch: completed
+/Users/mai.ngx/BomberTool/Bot_auto/tai_lieu/phan_tich/20261221_sua_cong_cu_do_2.md
+diff --git a//private/tmp/kiemcap2b.1RBnqI/kiem_vong_hai_b.py b//private/tmp/kiemcap2b.1RBnqI/kiem_vong_hai_b.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..3b13aacb5d063d37b837795d46e67b3cd568b877
+--- /dev/null
++++ b//private/tmp/kiemcap2b.1RBnqI/kiem_vong_hai_b.py
+@@ -0,0 +1,13 @@
++import sys, unittest, cv2
++from pathlib import Path
++sys.path.insert(0, str(Path.cwd()/"nao_pro"))
++import kiem_ha_tang as k
++p = k.p
++ms = [cv2.imread(str(f)) for f in sorted(k.ANH_R371.glob("*bieu_tuong.png"))]
++for m in ms:
++    print(p._mau_nap(m, p._nguong_cap())[1], [round(p._khop_cap(m, mau), 4) for mau in ms])
++k.ANH_R371 = Path(__file__).parent/"khong_co"
++suite=unittest.TestSuite(k.Thu(n) for n in dir(k.Thu) if n.startswith("test_cap_r371"))
++ket=k.KetQua()
++suite.run(ket)
++assert len(ket.skipped) == 3 and ket.wasSuccessful()
+diff --git a//private/tmp/kiemcap2b.1RBnqI/phan_tich_nap_mau.py b//private/tmp/kiemcap2b.1RBnqI/phan_tich_nap_mau.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..81685d58b573d6b705b113ac87ced5b17a2d7cde
+--- /dev/null
++++ b//private/tmp/kiemcap2b.1RBnqI/phan_tich_nap_mau.py
+@@ -0,0 +1,10 @@
++from pathlib import Path
++import cv2, numpy as np
++imgs = [cv2.imread(str(f)) for f in sorted(Path("do_dac/ban_ghi/mau_cap/20261221_051716").glob("*bieu_tuong.png"))]
++for m in imgs:
++    print([round(float(cv2.matchTemplate(m,n,cv2.TM_CCOEFF_NORMED)[0,0]),5) for n in imgs])
++    for dy,dx in [(0,0),(-1,0),(1,0),(0,-1),(0,1),(-1,-1),(1,1),(-1,1),(1,-1)]:
++        n=np.roll(m,(dy,dx),(0,1))
++        a=n[5:8,4:15].astype(float)
++        print(dx,dy, [round(float(v),2) for v in ((a.max(2)-a.min(2)).mean(),(a[:,:,2]-a[:,:,0]).mean(),a.max(2).mean())])
++    print("18x18", [round(float(cv2.matchTemplate(m,n[1:-1,1:-1],cv2.TM_CCOEFF_NORMED).max()),5) for n in imgs])
+diff --git a/Bot_auto/nao_pro/dieu_phong.py b/Bot_auto/nao_pro/dieu_phong.py
+index 88b584391b6b0f4f0a07fdb7ab725dc0dbeca21f..1c38214cb421b3bc5a09043a1c9e0e1a1fcfa601
+--- a/Bot_auto/nao_pro/dieu_phong.py
++++ b/Bot_auto/nao_pro/dieu_phong.py
+@@ -467,16 +467,45 @@
+     return float(cv2.matchTemplate(m, n, cv2.TM_CCOEFF_NORMED)[0, 0])
+ 
+ 
+-def _doc_mau_cap():
+-    """Đọc lại cả ba mẫu đã duyệt kể cả khi thử lại F5. Hong vẫn cho dọn có kiểm."""
+-    import cv2
++def _khop_cap(m, n):
++    """So phần ảnh trùng nhau ở độ lệch tối đa 1 px. Giữ nguyên 20×20 khi không lệch."""
++    def cat(a, x, y):
++        return a[max(0, y):min(20, 20+y), max(0, x):min(20, 20+x)]
++    return max(_giong(cat(m, x, y), cat(n, -x, -y))
++               for y in (-1, 0, 1) for x in (-1, 0, 1))
++
++
++def _nguong_cap():
+     try:
+         ts = json.loads(NGUONG_CAP.read_text(encoding="utf-8"))
+-        nguong, bien = ts["nguong_rat_de"], ts["bien"]
+-        if not all(type(v) in (float, int) and 0 < v <= 1 for v in (nguong, bien)):
+-            raise ValueError("ngưỡng và biên phải thuộc (0, 1]")
++        for k in ("nguong_rat_de", "bien", "khac_cap", "chenh_xam_toi_da", "sang_toi_thieu", "chenh_do_lam_toi_thieu"):
++            gioi_han = 1 if k in ("nguong_rat_de", "bien", "khac_cap") else 255
++            if type(ts[k]) not in (float, int) or not 0 < ts[k] <= gioi_han:
++                raise ValueError(f"{k} phải thuộc (0, {gioi_han}]")
++        if ts["khac_cap"] > .97 or ts["chenh_xam_toi_da"] >= ts["chenh_do_lam_toi_thieu"]:
++            raise ValueError("ngưỡng khác cấp hoặc nhóm màu chồng nhau")
++        return ts
+     except (OSError, ValueError, KeyError, TypeError) as e:
+         raise Hong(f"không đọc được {NGUONG_CAP}: {e}") from e
++
++
++def _mau_nap(m, ts):
++    """BGR 20×20. Hàng 5–7 vẫn trong nắp khi ảnh xê dịch một pixel."""
++    nap = m[5:8, 4:15].astype(float)
++    sang = nap.max(axis=2)
++    chenh = (sang - nap.min(axis=2)).mean()
++    do_lam = (nap[:, :, 2] - nap[:, :, 0]).mean()
++    nhom = "không rõ"
++    if sang.mean() >= ts["sang_toi_thieu"]:
++        if chenh <= ts["chenh_xam_toi_da"]: nhom = "xám"
++        elif do_lam >= ts["chenh_do_lam_toi_thieu"]: nhom = "cam"
++        elif do_lam <= -ts["chenh_do_lam_toi_thieu"]: nhom = "xanh dương"
++    return nhom, f"nắp {nhom}, chênh {chenh:.2f}, đỏ−lam {do_lam:.2f}, sáng {sang.mean():.2f}"
++
++
++def _doc_mau_cap():
++    """Đọc lại cả ba mẫu đã duyệt kể cả khi thử lại F5. Hong vẫn cho dọn có kiểm."""
++    import cv2
+     mau = []
+     for cap in CAC_CAP:
+         f = MAU_DUYET / f"level_{cap}.png"
+@@ -484,7 +513,7 @@
+         if m is None or m.shape != (20, 20, 3) or m.std(axis=(0, 1)).max() <= 10:
+             raise Hong(f"thiếu hoặc sai mẫu {f}. Chạy do_dac/do_dinh_luot.py <PID> --lay-mau-cap rồi duyệt và chép đủ 3 mẫu")
+         mau.append(m)
+-    return mau, nguong, bien
++    return mau
+ 
+ 
+ def _luu_cap(thu_muc, x, moc, loai, a):
+@@ -513,6 +542,7 @@
+     bam_den, bam = t.bam_den, t.bam
+     cap = cong.cap_may = {}
+     xs = dp.SLOT_X[:cong.so_may]
++    ts = _nguong_cap()
+     if cong.lay_mau_cap:
+         thu_muc = MAU_CHUP / time.strftime("%Y%m%d_%H%M%S")
+         try: thu_muc.mkdir(parents=True, exist_ok=False)
+@@ -540,7 +570,10 @@
+                 or not _giong(m, n) >= .97):
+             raise Hong(f"ô {x}: không đọc được biểu tượng cấp máy ổn định")
+         cong.co()
+-        if cong.lay_mau_cap: _luu_cap(thu_muc, x, len(cap[x][1]) if x in cap else 0, "bieu_tuong", n)
++        if cong.lay_mau_cap:
++            moc = len(cap[x][1]) if x in cap else 0
++            _luu_cap(thu_muc, x, moc, "bieu_tuong", n)
++            cong.log(f"ô {x} mốc {moc} ({CAC_CAP[moc]} dự kiến): {_mau_nap(n, ts)[1]}")
+         return n
+ 
+     def them(xy, *args, **kw):
+@@ -568,7 +601,7 @@
+         if cong.lay_mau_cap: chup_sau_bam(x, y, o, len(anh))
+         else: bam(x, y, *args, **kw)
+         moi = doc(o)
+-        if not all(_giong(cu, moi) < .90 for cu in anh):
++        if not all(_giong(cu, moi) < ts["khac_cap"] for cu in anh):
+             raise Hong(f"ô {o}: chưa xác minh được lần hạ cấp thứ {len(anh)}")
+         anh.append(moi)
+ 
+@@ -613,21 +646,24 @@
+             return False, "thiếu phòng hoặc ô máy để xác minh Rất dễ"
+         cap_may = getattr(cong, "cap_may", {})
+         if not cap_may: return False, "thiếu bằng chứng hạ cấp máy"
+-        if not cong.lay_mau_cap: mau, nguong, bien = _doc_mau_cap()
++        if not cong.lay_mau_cap:
++            ts, mau = _nguong_cap(), _doc_mau_cap()
++            nguong, bien = ts["nguong_rat_de"], ts["bien"]
+         for x in xs:
+             ma, anh = cap_may.get(x, (None, []))
+             if ma != cong.phong_lo or len(anh) != 3:
+                 return False, f"ô {x}: thiếu bằng chứng hạ từ Thường xuống Rất dễ"
+             m = _bieu_tuong(a, x)
+-            if (m is None or not _giong(anh[-1], m) >= .97
++            if (m is None or not _khop_cap(anh[-1], m) >= .97
+                     or not dp.diem_ck(a, x) < (dp.NGUONG_CK if t.lon else ph.d.CK)
+                     or not dp.diem_level(a, x) < dp.NGUONG_SK):
+                 return False, f"ô {x}: ảnh không xác minh được cấp Rất dễ"
+             if not cong.lay_mau_cap:
+-                thuong, de, rat_de = (_giong(m, n) for n in mau)
+-                if not (rat_de >= nguong and rat_de - max(thuong, de) >= bien):
++                thuong, de, rat_de = (_khop_cap(m, n) for n in mau)
++                nhom, so = _mau_nap(m, ts)
++                if not (nhom == "xám" and rat_de >= nguong and rat_de - max(thuong, de) >= bien):
+                     return False, (f"ô {x}: Thường {thuong:.4f}, Dễ {de:.4f}, Rất dễ {rat_de:.4f}, "
+-                                   f"cần Rất dễ ≥ {nguong} và hơn cả hai cấp ≥ {bien}")
++                                   f"{so}. Cần nắp xám, Rất dễ ≥ {nguong} và hơn cả hai cấp ≥ {bien}")
+     dung_map = ph.d.trong_phong_map if t.lon else ph.d.phong_dung
+     if not dung_map(a):
+         anh = t.luu("xac_minh_map")
+diff --git a/Bot_auto/nao_pro/kiem_ha_tang.py b/Bot_auto/nao_pro/kiem_ha_tang.py
+index a87849a415ac5bd5b2a233ade46e5245d0d6ac4f..2d8f40d4dc534be2763b941123ebfd0bf0e141b6
+--- a/Bot_auto/nao_pro/kiem_ha_tang.py
++++ b/Bot_auto/nao_pro/kiem_ha_tang.py
+@@ -27,6 +27,7 @@
+ from ghi import TRUONG
+ 
+ PID = -123456
++ANH_R371 = D.parent / "do_dac" / "ban_ghi" / "mau_cap" / "20261221_051716"
+ DOC_GOC = a.doc_sanh
+ CP = NS(TAO_PHONG=(285,113), XN_TAO=(340,510), HUY_TAO=(457,510), VE=(116,615),
+         CHON_BAN_DO=(706,484), XN_BAN_DO=(340,548), HUY_BAN_DO=(457,547),
+@@ -241,8 +242,10 @@
+         dp.NGUONG_SK = .93
+         cap = {}
+         dp.co_may = lambda a,x: x in cap
+-        # Ba hoa văn độc lập, chỉ để kiểm bằng chứng chuyển cấp trong RAM.
+-        mau = np.random.default_rng(61).integers(0, 256, (3,20,20,3), dtype=np.uint8)
++        mau = getattr(self, "anh_cap", None)
++        if mau is None:
++            mau = np.random.default_rng(61).integers(0, 256, (3,20,20,3), dtype=np.uint8)
++            mau[:,5:8,4:15] = np.array([(220,120,50), (50,150,220), (160,160,160)])[:,None,None,:]
+         thu_muc = tempfile.TemporaryDirectory(dir="/private/tmp")
+         self.addCleanup(thu_muc.cleanup)
+         self.mau_gia = Path(thu_muc.name)
+@@ -295,6 +298,83 @@
+         else: dung()
+         return cap
+ 
++    def doc_cap_r371(self):
++        if not ANH_R371.is_dir(): self.skipTest("không có bộ ảnh R371")
++        self.anh_cap = []
++        for i, ten in enumerate(p.CAC_CAP):
++            f = ANH_R371 / f"o_075_{i}_level_{ten}_bieu_tuong.png"
++            m = cv2.imread(str(f))
++            self.assertIsNotNone(m, str(f))
++            self.assertEqual(m.shape, (20,20,3))
++            self.anh_cap.append(m)
++
++    def test_cap_r371_lay(self):
++        """R371, giả hai ô bằng ảnh ô 75, lưu đủ sáu cặp và in màu trước bảng 6×6"""
++        self.doc_cap_r371()
++        self.assertEqual(self.do_gia("lấy mẫu"), (0, ["canh","dựng","dọn","tắt"]))
++        self.assertEqual(len(list((self.mau_gia / "chup").glob("*/*.png"))), 12)
++        ds = [c.args[0] for c in self.cong.log.call_args_list]
++        i = next(i for i, s in enumerate(ds) if s.startswith("Điểm giống nhau"))
++        for x in (75,181):
++            for j, nhom in enumerate(("xanh dương", "cam", "xám")):
++                self.assertTrue(any(s.startswith(f"ô {x} mốc {j} ") and f"nắp {nhom}," in s for s in ds[:i]))
++        self.assertEqual([len(s.split()) for s in ds[i+1:i+8]], [6]+[7]*6)
++        self.assertEqual((self.gui,self.phim), ([CP.VE],[]))
++
++    def test_cap_r371_dich(self):
++        """R371, đúng tâm và lệch một pixel theo tám hướng chỉ Rất dễ được qua"""
++        self.doc_cap_r371()
++        self.do_cap()
++        ts = p._nguong_cap()
++        a = self.ph.t.chup()
++        self.ph.t.chup = lambda: a
++        for i, nhom in enumerate(("xanh dương", "cam", "xám")):
++            # Khi thử cấp sai, cho ảnh mốc cuối cùng sai theo để kiểm riêng lớp mẫu + màu.
++            self.cong.cap_may[181][1][-1] = self.anh_cap[i]
++            for dy in (-1,0,1):
++                for dx in (-1,0,1):
++                    m = cv2.copyMakeBorder(self.anh_cap[i],1,1,1,1,cv2.BORDER_REPLICATE)
++                    m = m[1-dy:21-dy, 1-dx:21-dx]
++                    a[328:348,199:219] = m
++                    self.assertEqual(p._mau_nap(m, ts)[0], nhom, (i,dx,dy))
++                    ok, ly, _ = p.xac_minh(self.ph, self.cong, "R123")
++                    self.assertEqual(ok, i == 2, (i,dx,dy,ly))
++                    if not ok: self.assertIn(f"nắp {nhom}", ly)
++        phim = p.gac_phim(PhimGia(self.phim), self.cong)
++        phim.bam(96)
++        a[328:348,199:219] = self.anh_cap[1]
++        self.cong.cap_may[181][1][-1] = self.anh_cap[1]
++        with self.assertRaisesRegex(p.CanNguoi, "nắp cam"): phim.bam(96)
++        self.assertEqual(self.phim, [(96,True),(96,False)])
++
++    def test_cap_r371_nuot(self):
++        """R371, nuốt lần hạ hai, ảnh giữa lệch 1 px vẫn chặn trước F5"""
++        self.doc_cap_r371()
++        self.do_cap(lech=True)
++        ok, ly = p.kiem_anh(self.ph, self.cong)
++        self.assertFalse(ok)
++        self.assertIn("nắp cam", ly)
++        with self.assertRaises(p.CanNguoi): p.gac_phim(PhimGia(self.phim), self.cong).bam(96)
++        self.assertEqual(self.phim, [])
++
++    def test_cap_cam_khop_mau(self):
++        """Ảnh trùng mẫu Rất dễ nhưng nắp cam thì riêng kiểm màu phải chặn"""
++        self.do_cap()
++        m = self.cong.cap_may[181][1][-1].copy()
++        m[5:8,4:15] = (50,150,220)
++        self.cong.cap_may[181][1][-1] = m
++        a = self.ph.t.chup()
++        a[328:348,199:219] = m
++        self.ph.t.chup = lambda: a
++        f = self.mau_gia / "level_rat_de.png"
++        self.assertTrue(cv2.imwrite(str(f), m))
++        self.cong.cap_may[75][1][-1] = m
++        a[328:348,93:113] = m
++        ok, ly = p.kiem_anh(self.ph, self.cong)
++        self.assertFalse(ok)
++        self.assertIn("Rất dễ 1.0000", ly)
++        self.assertIn("nắp cam", ly)
++
+     def test_do_lech_mot_px(self):
+         """Ô 181 nuốt lần hạ hai, ảnh Dễ mốc giữa lệch 1 px vẫn phải chặn"""
+         self.do_cap(lech=True)
+@@ -1050,7 +1130,8 @@
+ class KetQua(unittest.TestResult):
+     def stopTest(self,test):
+         loi = any(t is test for t,_ in self.errors+self.failures)
+-        print("KHÔNG" if loi else "ĐẠT",test.shortDescription(),flush=True)
++        bo = next((ly for t,ly in self.skipped if t is test), None)
++        print(f"BỎ QUA ({bo})" if bo else "KHÔNG" if loi else "ĐẠT",test.shortDescription(),flush=True)
+         super().stopTest(test)
+ 
+ 
+@@ -1058,5 +1139,6 @@
+     kq = KetQua()
+     unittest.defaultTestLoader.loadTestsFromTestCase(Thu).run(kq)
+     for _,ly in kq.errors+kq.failures: print(ly)
+-    print(f"{kq.testsRun-len(kq.errors)-len(kq.failures)}/{kq.testsRun} ĐẠT")
++    da_thu = kq.testsRun - len(kq.skipped)
++    print(f"{da_thu-len(kq.errors)-len(kq.failures)}/{da_thu} ĐẠT" + (f", {len(kq.skipped)} BỎ QUA" if kq.skipped else ""))
+     sys.exit(not kq.wasSuccessful())
+diff --git a/Bot_auto/nao_pro/nguong_cap_may.json b/Bot_auto/nao_pro/nguong_cap_may.json
+index 722d6d39ded281fd1b1bdde95f4a8f87a49a91a3..5aa73e57d67749a66914b1bb550b11405ffb93d3
+--- a/Bot_auto/nao_pro/nguong_cap_may.json
++++ b/Bot_auto/nao_pro/nguong_cap_may.json
+@@ -1,4 +1,8 @@
+ {
+-  "nguong_rat_de": 0.93,
+-  "bien": 0.05
++  "khac_cap": 0.95,
++  "nguong_rat_de": 0.96,
++  "bien": 0.04,
++  "chenh_xam_toi_da": 25,
++  "sang_toi_thieu": 90,
++  "chenh_do_lam_toi_thieu": 50
+ }
+diff --git a/Bot_auto/tai_lieu/phan_tich/20261221_sua_cong_cu_do_2.md b/Bot_auto/tai_lieu/phan_tich/20261221_sua_cong_cu_do_2.md
+index ec2821c41f312d0e3eeb2f1c370fd35f5b16f54a..476546cea369bafab9cf1357f50760319f558756
+--- a/Bot_auto/tai_lieu/phan_tich/20261221_sua_cong_cu_do_2.md
++++ b/Bot_auto/tai_lieu/phan_tich/20261221_sua_cong_cu_do_2.md
+@@ -25,4 +25,16 @@
+ ## Kiểm ngoại tuyến
+ - `--tu-thu` đạt 3.824/3.824. `--kho` đủ 41 + 19 + 44 lượt. `nao_pro/kiem_ha_tang.py` đạt 79/79, gồm ca lệch 1 px, đủ và thiếu mẫu, lấy mẫu, thứ tự nhả khoá, R344 và R156.
+ - `nao_pro/kiem_pro.py --ban-tay` đạt 91/91. Thử thêm 240 ca chặn lối giả ở hai hướng và hai tốc độ. 132 ca thoát, 108 ca trả quyền, không kẹt phím.
++
++## Vòng 2b
++- `nao_pro/dieu_phong.py` đọc ngưỡng từ `nao_pro/nguong_cap_may.json`. `_theo_cap_may` yêu cầu điểm với từng mốc trước < 0,95. Dễ → Rất dễ ở R371 đạt 0,9150. Ảnh lặp ≥ 0,97 vẫn bị chặn.
++- `_mau_nap` lấy 33 điểm ở x=4–14, y=5–7, tính từ 0. Ba số dưới là trung bình của max(RGB)−min(RGB), đỏ−lam và max(RGB).
++- Ô 75 Thường có nắp xanh dương, đo được 101,00 / −100,85 / 231,03.
++- Dễ có nắp cam, đo được 105,55 / 103,82 / 228,82.
++- Rất dễ có nắp xám, đo được 4,64 / −4,48 / 161,67.
++- Độ sáng phải ≥ 90. Xám cần chênh ≤ 25. Cam cần đỏ−lam ≥ 50, xanh dương ≤ −50.
++- Khi dựng để đánh và trước mỗi F5, `kiem_anh` đòi nắp xám và điểm Rất dễ ≥ 0,96, hơn cả hai mẫu kia ≥ 0,04. `_khop_cap` so phần trùng khi dịch tối đa 1 px mỗi trục. Thiếu mẫu vẫn chặn và dọn.
++- `nao_pro/kiem_ha_tang.py` thử ảnh gốc và 8 hướng lệch 1 px. Rất dễ qua 9/9, Dễ và Thường mỗi cấp bị chặn 9/9. Nuốt lần hạ thứ hai cũng bị chặn.
++- Lấy mẫu giả đủ 2 ô, in 6 dòng màu và bảng 6×6, không F5, có dọn. Ô 181 dùng lại ảnh ô 75. Chưa kiểm ô 181 thật, chưa chép mẫu duyệt.
++- Thử ngoại tuyến đạt 3.824/3.824 với `--tu-thu`, 83/83 với `kiem_ha_tang.py` và 91/91 với `--ban-tay`.
+ <!-- DU -->
+
+exec
+/bin/zsh -lc 'cd Bot_auto && git diff --check -- nao_pro/dieu_phong.py nao_pro/nguong_cap_may.json nao_pro/kiem_ha_tang.py tai_lieu/phan_tich/20261221_sua_cong_cu_do_2.md && tail -1 tai_lieu/phan_tich/20261221_sua_cong_cu_do_2.md && git diff --stat -- nao_pro/dieu_phong.py nao_pro/nguong_cap_may.json nao_pro/kiem_ha_tang.py tai_lieu/phan_tich/20261221_sua_cong_cu_do_2.md' in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+<!-- DU -->
+ Bot_auto/nao_pro/dieu_phong.py                     | 64 +++++++++++----
+ Bot_auto/nao_pro/kiem_ha_tang.py                   | 90 +++++++++++++++++++++-
+ Bot_auto/nao_pro/nguong_cap_may.json               |  8 +-
+ .../phan_tich/20261221_sua_cong_cu_do_2.md         | 12 +++
+ 4 files changed, 154 insertions(+), 20 deletions(-)
+
+codex
+**Vòng 2b đã sửa xong.**
+
+- Ngưỡng khác cấp tăng lên 0,95. Ca hạ thật 0,9150 đã qua.
+- Xác minh Rất dễ bắt buộc khớp mẫu ≥ 0,96, hơn hai mẫu kia ≥ 0,04 và có nắp xám.
+- Ảnh thật lệch ±1 px theo tám hướng đều nhận đúng. Ca nuốt lần hạ thứ hai bị chặn.
+- Lấy mẫu giả đủ hai ô, in số đo màu và bảng 6×6. Không F5, có dọn.
+
+| Bộ thử | Kết quả |
+|---|---:|
+| `--tu-thu` | 3.824/3.824 |
+| `kiem_ha_tang.py` | 83/83 |
+| `--ban-tay` | 91/91 |
+
+**Chưa xác minh ô 181 thật.** Phép thử dùng lại ảnh ô 75. Không chạy game, không chép mẫu duyệt, không commit.
+
+Đã ghi nối [báo cáo Vòng 2b](Bot_auto/tai_lieu/phan_tich/20261221_sua_cong_cu_do_2.md).
+tokens used
+1,169,829
+**Vòng 2b đã sửa xong.**
+
+- Ngưỡng khác cấp tăng lên 0,95. Ca hạ thật 0,9150 đã qua.
+- Xác minh Rất dễ bắt buộc khớp mẫu ≥ 0,96, hơn hai mẫu kia ≥ 0,04 và có nắp xám.
+- Ảnh thật lệch ±1 px theo tám hướng đều nhận đúng. Ca nuốt lần hạ thứ hai bị chặn.
+- Lấy mẫu giả đủ hai ô, in số đo màu và bảng 6×6. Không F5, có dọn.
+
+| Bộ thử | Kết quả |
+|---|---:|
+| `--tu-thu` | 3.824/3.824 |
+| `kiem_ha_tang.py` | 83/83 |
+| `--ban-tay` | 91/91 |
+
+**Chưa xác minh ô 181 thật.** Phép thử dùng lại ảnh ô 75. Không chạy game, không chép mẫu duyệt, không commit.
+
+Đã ghi nối [báo cáo Vòng 2b](Bot_auto/tai_lieu/phan_tich/20261221_sua_cong_cu_do_2.md).
+HET ma 0

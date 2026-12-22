@@ -1,0 +1,10 @@
+Đã cấm Phi tiêu nhắm bom địch và bom không rõ chủ. Kiểm lại quả đầu tiên ngay trước khi xếp phím. Bom mình kéo nổ bom địch vẫn được phép.
+
+- Bàn tay đạt **176/176**, gồm 8 ca mới.
+- Sáu trận, 85.360 nhịp. Ném bom địch **8 → 0**.
+- Một bom mình đạt P trong hai nhịp, nhưng cửa an toàn bác. Tổng số cú ném sau sửa là 0.
+- Bật lại quyền ném, giữ cùng cấu hình `tieu_cum`, khớp bản cũ 14.204/14.204 nhịp.
+
+Đã tắt `tieu_cum`, giữ `boi=false`. Không đổi Đinh và Bóng điều khiển.
+
+Đã cập nhật [báo cáo](Bot_auto/tai_lieu/phan_tich/20261221_buoc3_goi_b_sua1.md). Không chạy bộ lọc chung. Không commit.

@@ -1,0 +1,12 @@
+**CHƯA CHẠY THẬT.**
+
+- **Việc 1 — CHƯA.** Ảnh giả lệch 1 px khiến máy Dễ vẫn được xác nhận là Rất dễ.
+- **Việc 2 — ĐẠT.** Cả 24 ca ngắt giả đều nhả phím đúng.
+- **Việc 3 — ĐẠT** chốt trước khi đặt. Vẫn có rủi ro dính khi đường rút bị chặn sau Space.
+- **Đánh lô thường — ĐẠT**, nhưng khoá được nhả sớm hơn bản cũ.
+
+Cần sửa xác minh Rất dễ bằng mẫu chuẩn độc lập trước trận thử đầu tiên.
+
+[Báo cáo đầy đủ, 32 dòng](Bot_auto/tai_lieu/phan_tich/20261221_soi_cong_cu_do_2.md)
+
+Chỉ thử giả. Không nối game, không sửa mã nguồn, không commit.

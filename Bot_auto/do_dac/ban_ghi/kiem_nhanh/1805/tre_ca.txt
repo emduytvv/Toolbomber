@@ -1,0 +1,24 @@
+=== bản đang sửa · trận 091251, tắt đồ cứu
+5,96 s: farm #4 hiện trễ 349 ms, nổ sớm hơn lịch (chưa bật mô hình trễ: lỗi là LỊCH NỔ): 4 cảnh, dính 0
+     từ giây 4.0 thoát [] hết đường [] nối lúc cũ 0
+     từ giây 5.0 thoát [] hết đường [] nối lúc cũ 0
+     từ giây 5.5 thoát [] hết đường [] nối lúc cũ 0
+     từ giây 5.8 thoát [] hết đường [] nối lúc cũ 0
+5,96 s: như trên + mô hình trễ: 4 cảnh, dính 0
+     từ giây 4.0 thoát [] hết đường [] nối lúc cũ 0
+     từ giây 5.0 thoát [] hết đường [] nối lúc cũ 0
+     từ giây 5.5 thoát [] hết đường [] nối lúc cũ 0
+     từ giây 5.8 thoát [] hết đường [] nối lúc cũ 0
+Traceback (most recent call last):
+  File "/Users/mai.ngx/BomberTool/Bot_auto/nao_pro/do/tre.py", line 131, in <module>
+    if a.viec == "ca": ca()
+  File "/Users/mai.ngx/BomberTool/Bot_auto/nao_pro/do/tre.py", line 71, in ca
+    r = c.chay(g, dai, no_that=True, nap_lenh=True, tre=tre, ca_bat_tu=True)
+  File "/Users/mai.ngx/BomberTool/Bot_auto/nao_pro/do/canh.py", line 92, in chay
+    if not self.toi_luc(gio, nap_lenh): return None
+  File "/Users/mai.ngx/BomberTool/Bot_auto/nao_pro/do/canh.py", line 86, in toi_luc
+    nao.cua.now = s2["t"]; nao.cua._doi_chieu(v.ban, s2["t"])
+  File "/Users/mai.ngx/BomberTool/Bot_auto/nao_pro/do/../cua_pro.py", line 158, in _doi_chieu
+    if b.id not in self.tt.bong_minh and not ((tb := self.tam.tam_cua(b.id)) and tb.minh): continue
+AttributeError: 'CuaPro' object has no attribute 'tam'
+MA 1 GIAY 6

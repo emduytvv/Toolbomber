@@ -1,0 +1,1679 @@
+OpenAI Codex v0.177.4
+--------
+workdir: /Users/mai.ngx/BomberTool
+model: gpt-6.3-astra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a294ae-6598-7ce2-822b-4b264f3eb3d2
+--------
+user
+LÀM TIẾP (phiên này vừa bị ngắt vì tài khoản hết lượt, nay đã có lượt lại). KHÔNG làm lại từ đầu.
+Đề bài gốc vẫn là tai_lieu/de_bai/codex_sua_diem_nua_o.txt (đọc lại nếu cần). Cây làm việc đang có phần sửa DỞ của chính bạn (git diff HEAD -- nao_pro: duong_nc.py, nao_pro.py, kiem_pro.py, thong_so_pro.json, khoảng +76 / −11). Báo cáo tai_lieu/phan_tich/20261222_diem_nua_o_sua1.md mới có phần đầu (dòng <!-- DU --> ở cuối là chưa đúng: XOÁ dòng đó, chỉ ghi lại khi thật sự xong).
+Việc: kiểm phần đã sửa, làm nốt #5, #6, #7 theo đề bài, chạy đủ phần tự kiểm trong đề bài (bàn tay qua do_dac/nang.sh lúc máy rảnh, ca mới SAI trên cd53e51, 2 cảnh 060749, tắt diem_nua_o trùng mã băm 94bdb85, trận giả trước / sau), rồi viết đủ báo cáo. Mọi luật an toàn và danh sách file được / cấm sửa như đề bài gốc. Không commit.
+
+warning: clamping SessionEnd hook timeout to 3s in /Users/mai.ngx/.codex/plugins/cache/openai-codex/codex/1.0.6/hooks/hooks.json
+codex
+Mình sẽ nối tiếp từ phần sửa đang có. Trước tiên mình sẽ bỏ dấu hoàn tất trong báo cáo, kiểm lại diff và đối chiếu các kết quả đã chạy để biết phép nào còn thiếu.
+exec
+/bin/zsh -lc 'cd Bot_auto && cat tai_lieu/phan_tich/20261222_diem_nua_o_sua1.md; git diff HEAD --stat -- nao_pro; ls -l /private/tmp/hlm_dno.AUJB1mGb; cat tai_lieu/de_bai/codex_sua_diem_nua_o.txt' in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+# Đi nửa ô trước lô 21 · vòng sửa 1
+
+Mốc so là cd53e51. Đối chứng khi tắt là 94bdb85.
+
+## Phạm vi
+- #5. Kiểm tra chỗ bịt xa và phím cũ trượt sát cột có tia.
+- #6. Dùng chung dải giữ và dải miễn phanh.
+- #7. Chỉ đứng chờ lệch khi làm việc `cho`. Giữ phần đi của nhặt.
+
+## Tự kiểm
+Đang dựng lại các ca trên bản trước sửa.
+<!-- DU -->
+ Bot_auto/nao_pro/duong_nc.py       | 36 ++++++++++++++++++++++++-------
+ Bot_auto/nao_pro/kiem_pro.py       | 43 ++++++++++++++++++++++++++++++++++++++
+ Bot_auto/nao_pro/nao_pro.py        |  6 +++---
+ Bot_auto/nao_pro/thong_so_pro.json |  2 +-
+ 4 files changed, 76 insertions(+), 11 deletions(-)
+total 104
+-rw-r--r--@ 1 mai.ngx  wheel   2379 Dec 22 06:49 bam_hlm_dno.py
+-rw-r--r--@ 1 mai.ngx  wheel    294 Dec 22 06:51 canh_hlm_dno.py
+-rw-r--r--@ 1 mai.ngx  wheel    952 Dec 22 06:49 cd53e5111.txt
+-rw-r--r--@ 1 mai.ngx  wheel    909 Dec 22 06:48 cd53e517.txt
+-rw-r--r--@ 1 mai.ngx  wheel   1236 Dec 22 06:50 doc_hlm_dno.py
+-rw-r--r--@ 1 mai.ngx  wheel    982 Dec 22 06:48 nap_hlm_dno.py
+-rw-r--r--@ 1 mai.ngx  wheel   1344 Dec 22 06:49 ranh_hlm_dno.py
+-rw-r--r--@ 1 mai.ngx  wheel  24389 Dec 22 06:51 tay.txt
+Bạn là PHIÊN CODEX SỬA não HLM36 (KHÁC phiên đã soi). Việc: sửa 3 lỗi của "đi nửa ô" theo báo cáo soi, trước lô 21. ~30 phút. Viết tiếng Việt có dấu, câu ngắn. Đường dẫn tính từ ~/BomberTool/Bot_auto.
+
+ĐỌC TRƯỚC: tai_lieu/phan_tich/20261222_diem_nua_o_soi1.md (đọc hết, nhất là "Phán quyết Claude chính" cuối file); tai_lieu/ban_giao/buoc2_diem_nua_o_ban_giao.md (cả mục Vòng 2); CHOT.md mục 4 (cách đi nửa ô đơn giản người dùng chốt; người dùng muốn > 90 % thời gian đi nửa ô).
+BẢN ĐANG CÓ: commit cd53e51 (vòng 2 của agent: dno.luon, co_vong bật). Bản để so: 94bdb85 (= tắt nua_o.diem_nua_o).
+
+VIỆC PHẢI SỬA (Claude chính đánh ĐÚNG): #5, #6, #7.
+1. (#5) `lan_doc_diem` chỉ đòi làn bên trống 3 ô đầu: khi làn bên có lịch tia trong thời gian quét và bị chặn ở xa hơn, phải xét cả quãng như lớp cũ (về tâm trước chỗ bị chặn, không để trượt / bị kéo vào tia). Thêm thử trượt của PHÍM CŨ (`di_dung.diem_truot`) trước khi chọn làn khi cột bên đang / sắp cháy, để chặn ca "bom mới bịt ô giữa bước" (chồng 331,66 px²). Ca bàn tay mới cho đúng ca đó.
+2. (#6) Đồng bộ dải giữ của đường hàng (nao_pro.py ~1347–1353, 6,6–8,9) với dải miễn phanh của thước (6,1–9,9) để không có chỗ "não giữ mà thước không xét phanh". Thêm ca tia hàng dưới tới đúng lúc đang phanh.
+3. (#7) Đứng chờ ở điểm nửa ô: chỉ cho việc "cho" (`dno.dung_viec` = ["cho"]); nhặt / farm đứng chờ thì như cũ (14 / 42 ca thân vượt sang ô kề). Phần ĐI của nhặt (dno.luon_viec) giữ nguyên. Kiểm lại số "vượt ranh" sau sửa.
+Mọi phát hiện khác: KHÔNG làm (tru giữ tắt; co_vong giữ bật). Thấy lỗi mới ngoài danh sách: ghi vào báo cáo, không tự sửa.
+KHÔNG làm: đổi tìm đường theo ô, đích, cửa an toàn, nối bom, món, thông số khác.
+
+Được sửa: nao_pro/nao_pro.py (chỉ _huong_diem và hàm phụ của nó), nao_pro/duong_nc.py (chỉ lan_doc_diem, lan_ngang_diem, DNO), nao_pro/thong_so_pro.json khối nua_o.dno (đổi dung_viec; thêm khoá nếu cần), nao_pro/kiem_pro.py (chỉ THÊM ca, trong kiem_diem_nua_o).
+  Ngoài danh sách = KHÔNG đụng; buộc phải đụng thì dừng và báo.
+CẤM sửa (thước chấm, Claude chính giữ): Bot_auto/cham/, nao_pro/dat_lo.py, nao_pro/dem_*.py, nao_pro/mo_tran.py, nao_pro/do/, nao_pro/an_toan.py, truoc_tran.py, danh_lo.py, phong_lo.py,
+  phong_khoa.py, vong_pro.py, vong_noi.py, cua_pro.py, mon_danh.py, nua_o.py, bộ kiểm có sẵn, san_boss/, nao_boss_moi/, nao/, mon/, CLAUDE.md, CHOT.md, TIEN_DO.md, NOI_TIEP.md, tai_lieu/thiet_ke/.
+  Ca bàn tay cũ: không sửa, không xoá.
+
+SỐ PHẢI ĐẠT: KHÔNG có ngưỡng tuyệt đối.
+  Tự kiểm: bàn tay `do_dac/nang.sh PY nao_pro/kiem_pro.py --ban-tay` đạt hết (đang 238 / 0 khi máy rảnh) + ca mới (phải SAI trên cd53e51); 2 cảnh 060749 giây 62,0 và 152,0 (do/canh.py) dính 0; tắt `nua_o.diem_nua_o` vẫn trùng mã băm quyết định với 94bdb85 (phát lại 1 trận, gieo hạt, đồng hồ cố định); trận giả của agent (/private/tmp/claude-501/s/457364351353/scratchpad/agent_td/thu_dno.py, chưa thẩm định): trên đường / bom / vòng xong trước và sau sửa, để biết sửa có làm tụt nhiều không.
+  Không tự chấm bàn cảnh đủ / diễn tập / trận thật.
+  Không đạt thì KHÔNG tự chỉnh cho đẹp: báo số thật.
+
+Kiểm dài: KHÔNG tự chạy kiem_nhanh. Không ngồi chờ bằng sleep / vòng lặp. Lệnh nặng qua do_dac/nang.sh, mỗi lệnh chạy xong là thoát. Script tạm ở thư mục con mới dưới /private/tmp, chạy python -I.
+Không chạy / mở game, không gửi phím / chuột, không commit git, không tạo .bak, không in mật khẩu. PY = ~/SacNuocAutoClick/.venv/bin/python.
+
+BÁO CÁO: tai_lieu/phan_tich/20261222_diem_nua_o_sua1.md. VIẾT SỚM rồi bổ sung. Gồm: diff theo file : hàm; từng việc; số tự kiểm (số thật + lệnh); điều còn lo. Dòng cuối cùng: <!-- DU -->
+
+apply patch
+patch: completed
+/Users/mai.ngx/BomberTool/Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua1.md
+diff --git a/Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua1.md b/Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua1.md
+index 74e2afb0e0ba3cde45c1a7df4fa3cec94703e023..1455358b4a03193bf4da346904169ca056a3f296
+--- a/Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua1.md
++++ b/Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua1.md
+@@ -8,5 +8,4 @@
+ - #7. Chỉ đứng chờ lệch khi làm việc `cho`. Giữ phần đi của nhặt.
+ 
+ ## Tự kiểm
+-Đang dựng lại các ca trên bản trước sửa.
+-<!-- DU -->
++Đã dựng 5 ca mới. Cả 5 sai trên cd53e51. Đang kiểm lại bản sửa.
+
+exec
+/bin/zsh -lc 'cd Bot_auto && P=$HOME/SacNuocAutoClick/.venv/bin/python; D=/private/tmp/hlm_dno.AUJB1mGb; A=/private/tmp/claude-501/s/457364351353/scratchpad/agent_td; export PYTHONDONTWRITEBYTECODE=1; git diff HEAD -- nao_pro/duong_nc.py nao_pro/nao_pro.py; git diff cd53e51 HEAD --stat -- nao_pro; date; uptime; wc -l "$D/tay.txt"; ls "$A/thu_dno.py"' in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+diff --git a/Bot_auto/nao_pro/duong_nc.py b/Bot_auto/nao_pro/duong_nc.py
+index 0991c14..0fde21d 100644
+--- a/Bot_auto/nao_pro/duong_nc.py
++++ b/Bot_auto/nao_pro/duong_nc.py
+@@ -202,13 +202,13 @@ DNO = {
+     "thong_tha": ["cho"],             # việc được tốn tới dnc.tra_thong_tha px (kể cả bấm căn giữa quãng) để vào điểm nửa ô, khi đứng chỗ sạch, ngoài pha farm. Việc khác: dnc.tra = 2 px,
+                                       # tức chỉ chọn phía / điểm KHÔNG làm đường dài thêm ("vẫn move kiểu bình thường"; bàn tay 1a: tốn 18 px cho việc múa thì chậm 6 nhịp)
+     "luon": True,                     # VÒNG 2 (người dùng 22/12 ~06:40: muốn > 90 %, "chỉ khác điểm đứng của ô"): ngoài pha farm, đứng chỗ sạch thì LUÔN nhắm điểm nửa ô (tốn tới tra_luon px,
+-                                      # được bấm căn giữa quãng), đứng chờ ở điểm nửa ô với mọi việc. false = như vòng 1 (thong_tha, dung_viec)
++                                      # được bấm căn giữa quãng). Chỉ áp khi đi. Đứng chờ luôn theo dung_viec.
+     "luon_viec": ["cho", "nhat"],     # việc được tốn tra_luon px (việc khác: 2 px, chỉ chọn phía không làm đường dài thêm); None = mọi việc.
+                                       # Trận giả 22/12 (4 lượt): mọi việc -> trên đường ~50 %, bom 108, vòng xong 5; chỉ cho + nhặt -> ~44 %, bom 113, vòng xong 12; bản vòng 1: 27 %, 133, 16
+     "tra_luon": 40.0,                # px được đi thêm khi luon (40 = không giới hạn thực tế: lệch tối đa 17 + 17)
+     "ve_noi": 0.4,                    # s: đang có vòng nối (co_vong) mà còn ít hơn ngần này tới giờ bấm quả kế thì về cách đi cũ (giờ tới / giờ bấm của vòng tính theo cách cũ)
+     "nhin": 3,                        # số ô nhìn trước dọc quãng (kể cả ô đang đứng) phải có làn bên / làn dưới trống; xa hơn thì tới gần mới xét (cũ: cả quãng, thiếu 1 ô là bỏ)
+-    "dung_viec": ["cho", "nhat", "farm"],      # việc mà lúc ĐỨNG CHỜ trong ô thì đứng ở điểm nửa ô (đường cột, lắc dọc); việc khác đứng như cũ
++    "dung_viec": ["cho"],             # việc mà lúc ĐỨNG CHỜ trong ô thì đứng ở điểm nửa ô (đường cột, lắc dọc). Nhặt và farm đứng như cũ.
+     "dy_san": 8.0,                    # px lệch xuống khi hàng dưới còn đợt tia ở XA (ngoài cửa sổ giờ): San.o_trung vẫn coi thân ở ô mình / kẽ (< 9), cửa duyet_di không coi là bước vào hàng dưới
+     "dy_san_giu": [6.6, 8.9],         # px: lệch xuống trong khoảng này coi như đã trên đường (trường hợp dy_san)
+     "tru": False,                     # CHỖ TRÚ nửa ô khi né (NaoPro / SanDiem): ô có tia mà điểm lệch xuống / lệch ngang qua thước thì coi là chỗ trú
+@@ -223,8 +223,8 @@ def thong_so_diem(nl):
+ 
+ 
+ def lan_doc_diem(san, c, nl, x, y, v, o, sau, now, cho=(), tra=None, s_cu=None, lech=6.0, giu=None, nhin=3):
+-    """như lan_doc, KHÁC một điểm: làn bên chỉ phải trống ở `nhin` ô đầu của quãng (kể cả ô đang đứng), không đòi cả quãng (lô 20: het_lan 30 s); lịch nổ + thước vẫn quét CẢ quãng
+-    như cũ (cửa sổ giờ tới hết quãng + xa). Tới gần ô bị chặn thì nhịp đó trả về giữa làn (game kéo về tâm làn còn trống: phải về trước)."""
++    """Làn bên sạch chỉ cần trống ở `nhin` ô đầu. Nếu có tia trong quãng quét, đòi trống
++    suốt quãng như lan_doc và thử trượt khi bom mới bịt bước tới."""
+     i0 = o[0]; cx, cy = tam_px(i0); ex, ey = x - cx, y - cy; cot = i0 % COT; D = c["dx"]; tra = c["tra"] if tra is None else tra
+     gan = o[:max(2, nhin)]
+     if len(gan) < len(o) and not all(mo(san, cho, q + s) for q in o for s in (-1, 1) if 0 <= q % COT + s < COT): sau = None      # quãng còn ô bị chặn phía xa: tới đó phải về giữa, không tính rẽ
+@@ -241,7 +241,27 @@ def lan_doc_diem(san, c, nl, x, y, v, o, sau, now, cho=(), tra=None, s_cu=None,
+         tia, bac = _vet_lan(san, c, nl, x, y, v, giu, True, cx + s * D, y, y1, tren, now, den)
+         if bac:
+             ly = "hai_tia" if any(q % COT == cot for q in tia) and any(q % COT != cot for q in tia) else "lich_no"; continue
+-        ung.append((s != s_cu, any(q % COT == cot + s for q in tia), abs(ex - s * D), s))
++        tia_ben = any(q % COT == cot + s for q in tia)
++        if tia_ben and not all(mo(san, cho, q + s) for q in o[len(gan):]):
++            ly = "het_lan"; continue
++        if tia:
++            from nap_mon import nap_mon
++            di_dung, = nap_mon("di_dung")
++            troi = v * c["tre_p95"]
++            # Phím còn giữ có thể ép vào bom vừa hiện, kể cả khi đường đã tìm lại.
++            if giu is not None and nua_o.dinh(*di_dung.diem_truot(san, x, y, giu, troi, now), tia, v, nl):
++                return None, 0, "het_lan"
++            if tia_ben:
++                # Sang nhịp sau, phím dọc này đã là phím cũ. Thử bom hiện ngay khi
++                # tới ngang tâm (hoặc ngay bây giờ nếu đã qua tâm), không sửa sân thật.
++                from types import SimpleNamespace
++                bit = SimpleNamespace(luoi=san.luoi, khoang=san.khoang, bong=san.bong | {o[1]})
++                hy = 2 if y1 > y else 3
++                py = max(y, cy) if hy == 2 else min(y, cy)
++                p = di_dung.diem_truot(bit, x if tren else cx + s * D, py, hy, troi, now)
++                if nua_o.dinh(*p, tia, v, nl):
++                    ly = "het_lan"; continue
++        ung.append((s != s_cu, tia_ben, abs(ex - s * D), s))
+     if not ung: return None, 0, ly
+     s = min(ung)[3]; return cx + s * D, s, ""
+ 
+@@ -261,9 +281,11 @@ def lan_ngang_diem(san, c, dm, nl, x, y, v, o, sau, now, cho=(), tra=None, dy_cu
+     re = 0 if sau is None else max(-1, min(1, sau // COT - o[-1] // COT)); ly = "di_vong"
+     x1 = tam_px(o[-1])[0]
+     for d in sorted(ds, key=lambda d: d != dy_cu):
+-        if them_px(ey, d, re, lech) > tra + 1e-6 and not (d == dy_cu and abs(ey - d) <= c["dy_giu"]): continue
++        # Như _huong_diem: chỉ miễn phanh khi não thực sự giữ làn.
++        tren = dm["dy_san_giu"][0] <= ey <= dm["dy_san_giu"][1] if xa else abs(y - (cy + d)) <= c["dy_giu"]
++        if them_px(ey, d, re, lech) > tra + 1e-6 and not (d == dy_cu and tren): continue
+         den = now + (abs(x1 - x) + abs(ey - d)) / max(v, 60.0) + c["xa"]
+-        tia, bac = _vet_lan(san, c, nl, x, y, v, giu, False, cy + d, x, x1, abs(ey - d) <= c["dy_giu"], now, den)
++        tia, bac = _vet_lan(san, c, nl, x, y, v, giu, False, cy + d, x, x1, tren, now, den)
+         if bac:
+             ly = "hai_tia" if any(q // COT == hang for q in tia) and any(q // COT != hang for q in tia) else "lich_no"; continue
+         return cy + d, d, "", xa
+diff --git a/Bot_auto/nao_pro/nao_pro.py b/Bot_auto/nao_pro/nao_pro.py
+index db3e52c..db283d9 100644
+--- a/Bot_auto/nao_pro/nao_pro.py
++++ b/Bot_auto/nao_pro/nao_pro.py
+@@ -1264,7 +1264,7 @@ class NaoPro(VongNoi, BoNao):
+     dno = None
+     def _huong_diem(self, duong, i0, x, y, v, giu):
+         """Thay _huong_nc khi bật nua_o.diem_nua_o. Đường theo ô, việc, đích, cửa: như cũ; chỉ đổi ĐIỂM NHẮM trong ô (trả None = trục đó về tâm như cũ, _huong0 đi tiếp cách cũ).
+-        Khác _huong_nc: (1) mọi việc đi bình thường, kể cả đi TỚI ô nối khi đang có vòng (dno.co_vong); (2) chỉ xét làn bên / làn dưới của dno.nhin ô trước mặt, không đòi cả quãng;
++        Khác _huong_nc: (1) mọi việc đi bình thường, kể cả đi TỚI ô nối khi đang có vòng (dno.co_vong); (2) xét dno.nhin ô trước mặt, riêng cột bên có tia phải trống cả quãng;
+         (3) đường hàng không bỏ chỉ vì hàng dưới còn đợt tia ở xa (lan_ngang_diem); (4) px được đi thêm như _huong_nc (2 px; việc dno.thong_tha lúc sạch, ngoài farm: dnc.tra_thong_tha), tức đường không dài ra;
+         (5) đứng chờ ở điểm nửa ô với các việc dno.dung_viec; (6) món cần nhặt: chỉ trục ngang về tâm (lệch xuống <= 12 px vẫn nhặt: SO_DO M). Mọi thước / quãng trôi / trượt / thoát dùng lại của _huong_nc."""
+         c = self.dnc; dm = self.dno; san = self.san; now = self.now; viec, dich = self.dang; cua = self.cua; nl = cua.nl
+@@ -1285,8 +1285,8 @@ class NaoPro(VongNoi, BoNao):
+         on_cot = giu in (2, 3) and c["dx_giu"][0] <= abs(ex) <= c["dx_giu"][1]
+         chan_vao = "toc_doi" if now - self._toc_cu[1] < c["toc_on"] else "may_ban" if self.dt_mau > c["nhip_dai"] else ""
+         i, t, roi = duong[0]
+-        if i == i0 and (len(duong) == 1 or roi - t > 0.03):                    # ---- đứng chờ: như _huong_nc, thêm việc
+-            if not c["dung"] or viec not in dm["dung_viec"] and not dm["luon"] or not sach: return self._dnc_ghi(None, False, i0, "")
++        if i == i0 and (len(duong) == 1 or roi - t > 0.03):                    # ---- đứng chờ: luon chỉ áp khi đi
++            if not c["dung"] or viec not in dm["dung_viec"] or not sach: return self._dnc_ghi(None, False, i0, "")
+             if chan_vao and not on_cot: return self._dnc_ghi(None, False, i0, chan_vao)
+             X, s, ly = duong_nc.diem_dung(san, c, nl, x, y, i0, now, cho, tra, tt[1] if tt and tt[0] == "cot" else None, giu)
+             if X is None: return self._dnc_ghi(None, False, i0, ly)
+Tue Dec 22 06:58:55 +07 2026
+ 6:58  1 user, load averages: 4.20 3.78 4.81
+     186 /private/tmp/hlm_dno.AUJB1mGb/tay.txt
+/private/tmp/claude-501/s/457364351353/scratchpad/agent_td/thu_dno.py
+
+exec
+/bin/zsh -lc 'cd Bot_auto && P=$HOME/SacNuocAutoClick/.venv/bin/python; D=/private/tmp/hlm_dno.AUJB1mGb; A=/private/tmp/claude-501/s/457364351353/scratchpad/agent_td; export PYTHONDONTWRITEBYTECODE=1; do_dac/nang.sh "$P" -u nao_pro/kiem_pro.py --ban-tay > "$D/tay2.txt" 2>&1; k=$?; grep -c '"'ĐẠT ' \""'$D/tay2.txt"; grep -E '"'"'^SAI |Error:'"' \""'$D/tay2.txt" | cut -c1-190; tail -2 "$D/tay2.txt" | cut -c1-160; exit $k' in /Users/mai.ngx/BomberTool
+exec
+/bin/zsh -lc 'cd Bot_auto && P=$HOME/SacNuocAutoClick/.venv/bin/python; D=/private/tmp/hlm_dno.AUJB1mGb; A=/private/tmp/claude-501/s/457364351353/scratchpad/agent_td; export PYTHONDONTWRITEBYTECODE=1; wc -l "$D/tay2.txt"; tail -4 "$D/tay2.txt" | cut -c1-140; cat "$D"/{nap,ranh,bam,canh}_hlm_dno.py; git diff HEAD -- nao_pro/kiem_pro.py | tail -50' in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+      65 /private/tmp/hlm_dno.AUJB1mGb/tay2.txt
+ĐẠT  tốc thấp (tốc 6) / tốc vừa đổi 0,5 s trước lúc bấm (10 -> 9, kiểu Sâm hết): không thả lệch, không dính
+ĐẠT  đang múa có hướng phải thì không nhích hay nhả dù đứng sát ranh
+ĐẠT  quả thường dùng hộp cũ, chỉ nới sau 0,5 s kẹt trong 1 px
+ĐẠT  tới hạn cửa thường, thân còn chạy thì đặt thường ngay nhịp này
+import sys,os,json,importlib.abc,importlib.util,subprocess,runpy
+def nguon(f):return subprocess.check_output(['git','show',rev+':Bot_auto/nao_pro/'+f])
+class Nen(importlib.abc.MetaPathFinder,importlib.abc.Loader):
+ def find_spec(self,name,path,target=None):
+  if rev!='sua' and name in ('nao_pro','duong_nc'):return importlib.util.spec_from_loader(name,self)
+ def exec_module(self,mod):
+  mod.__file__=os.path.abspath('nao_pro/'+mod.__name__+'.py')
+  exec(compile(nguon(mod.__name__+'.py'),mod.__file__,'exec'),mod.__dict__)
+def main():
+ global rev
+ rev=sys.argv.pop(1)
+ sys.meta_path.insert(0,Nen())
+ sys.path[:0]=[os.path.abspath(p) for p in ('nao_pro','nao','do_dac')]
+ import kiem_pro as kp
+ if rev!='sua':
+  ts=nguon('thong_so_pro.json')
+  kp.doc_tsp=lambda:json.loads(ts)
+ if sys.argv[1]=='tay':
+  print(kp.kiem_diem_nua_o());return
+ script=sys.argv.pop(1)
+ sys.path.insert(0,os.path.dirname(script))
+ runpy.run_path(script,run_name='__main__')
+if __name__=="__main__":main()
+import inspect,kiem_pro as kp,duong_nc as dc,di_dung as dd,nua_o
+from duong import o_cua,tam_px
+def fixtures():
+ s=inspect.getsource(kp.kiem_diem_nua_o).split('    Z =')[0]+'    return ban,nao,chay,so\n'
+ env=dict(kp.__dict__)
+ exec(s,env)
+ return env["kiem_diem_nua_o"]()
+if __name__=='__main__':
+ ban,nao,chay,so=fixtures()
+ for vi in ('cho','farm','nhat'):
+  for mode in [False]:
+   n,_=nao(ban(7,6),cu=mode);n.dang=(vi,97);v=n.san.v;san=n.san
+   for step in (1/120,.0125,1/60):
+    nums=[]
+    for ms in [0,4,8,10,12,14,16,18,20,22,24,25,26,28.5]:
+     x,y=300.,260.;g=2;start=2;cmd=[];n._dnc_tt=None;n.ck=dd.ChongKet()
+     bad=0;sw=0;xx=0;first=0
+     for it in range(round(1/step)):
+      t=step*it;n.now+=step;san.now=n.cua.now=n.now;n.dt_mau=step
+      i=o_cua(x,y);n.ban.minh=n.ban.minh._replace(x=x,y=y);n.cua.giu=g
+      u=n._huong([(97,n.now,n.now+9)],i,x,y,v,g)
+      if u!=g:cmd.append((t+ms/1000,u));sw+=1
+      if i!=97:bad+=1;first=first or it
+      xx=max(xx,abs(x-300))
+      while cmd and cmd[0][0]<step*(it+1):
+       end,which=cmd.pop(0)
+       x,y=dd.diem_truot(san,x,y,start,v*(end-t),n.now);start=which;t=end
+      x,y=dd.diem_truot(san,x,y,start,v*(step*(it+1)-t),n.now);g=u
+     if bad:nums.append((ms,bad,round(xx,1),sw,first))
+    print(vi,mode,round(step*1000,2),len(nums),nums[:1],[q for q in nums if q[0]==25])
+import os,sys,contextlib,collections,subprocess,types,time,statistics,io,random,copy,json,gzip,bisect
+sys.path[:0]=[os.path.abspath(k) for k in ('nao_pro','nao','do_dac')]
+from kiem_pro import Ban,Tam,SoDo,mo_xe,NaoPro,doc_tsp,NguonPhatLai
+import nao_pro,cua_pro,mon_danh
+from vong_pro import VongPro
+from duong import o_cua
+C=collections.Counter
+def reads(f):
+ ng=NguonPhatLai(f,0);raw={}
+ try:
+  while (m:=ng.lay()) is not None:
+   s,m=VongPro._mot_kieu(None,ng.s,None,m)
+   for i,h in (s.get('tho_bong') or {}).items():raw[int(i)]=bytes.fromhex(h)
+   s=dict(s,tho={'bong':[raw.get(q[0],bytes(100)) for q in s['bong']]})
+   h=next((d for d,key in enumerate((124,123,125,126)) if key in m.phim_giu),None)
+   ids={b[0] for b,a in zip(s['bong'],s['tho']['bong']) if a[0x5c] and b[6]}
+   yield m,s,h,ids
+ finally:ng.dong()
+def path(tr):return 'do_dac/ban_ghi/202612'+('22_' if tr.startswith('0') else '21_')+tr+'_pro.jsonl.gz'
+import hashlib
+random.seed(20261222)
+for name in ('nao_pro','vong_noi','mon_danh','lap_don','cua_pro','viec','tinh_trung','dieu_phong'):
+ z=sys.modules.get(name)
+ if z and hasattr(z,'time'): z.time=types.SimpleNamespace(perf_counter=lambda:100.)
+tr=os.getenv('TRAN21','012959')
+mode=os.getenv('MODE21','cu')
+def run():
+ so=SoDo();tam=Tam(so);b=Ban(so);ts=doc_tsp()
+ if mode=='tat':ts['nua_o']['diem_nua_o']=False
+ elif mode in ('tru','co_vong'):ts['nua_o']['dno'][mode]=True
+ so_sk=C(); c=C(); reps=[]
+ def log(evt,**d):
+  if evt=='pro_vong':so_sk[d.get('vi')]+=1
+  if evt=='pro_tru':c['tru_'+str(d.get('viec'))]+=1
+ n=NaoPro(so,mo_xe.doc_json('thong_so_choi.json'),ts,log,True)
+ h=hashlib.sha256();a=hashlib.sha256();count=0
+ for m,s,g,ids in reads(path(tr)):
+  sks=b.cap_nhat(m);tam.cap_nhat(b,sks)
+  n.dat_do((),s.get('tui') or {});n.ctrl=s.get('ctrl')
+  q=n.quyet(b,tam,s,sks,g)
+  count+=1
+  h.update(repr((tuple(q),tuple(n.bam))).encode());a.update(repr((q.huong,q.viec,q.dich,q.space,tuple(n.bam))).encode())
+  if q.space:c['space']+=1
+  if count%4000==0:print(mode,count,h.hexdigest()[:10],file=sys.stderr,flush=True)
+  if q.viec in ('farm','nhat','cho') and getattr(n,'_dnc_tt',None) and n._dnc_tt[2] is not None and b.minh and o_cua(b.minh.x,b.minh.y)==q.dich:c['dung_'+q.viec]+=1
+ return count,h.hexdigest(),a.hexdigest(),so_sk,c
+if __name__=="__main__":
+ with contextlib.redirect_stdout(io.StringIO()):ans=run()
+ print(tr,mode,ans,flush=True)
+import os,sys
+def main():
+ sys.path.insert(0,os.path.abspath("nao_pro/do"))
+ import canh
+ c=canh.Canh(os.path.abspath("do_dac/ban_ghi/20261220_060749_pro.jsonl.gz"))
+ for g in (62.,152.):
+  r=c.chay(g,dai=5,phim_tre=1)
+  print(g, r.dinh, r.het_duong, flush=True)
+if __name__=="__main__":main()
+@@ -1167,6 +1167,49 @@ def kiem_diem_nua_o():
+     xem("(d) tia ở ô mình ĐANG cháy (thân giữa ô đã dính): tới điểm trú không kịp, không chọn; tia sau 0,2 s: chọn; đứng (5,5) đã sạch: không thêm chỗ trú ở ô kề (chỉ thêm khi sớm hơn mọi ô sạch)", khong and khong2, khong, khong2)
+     n3, _ = nao(ban(5, 6), bong=[(8, 6, 2.6, 4)], dno={"tru": False}); m3 = n3.ban.minh; kq3 = n3.san.tim2(m3.x, m3.y)
+     xem("(e) dno.tru tắt: không có khoá chỗ trú, lớp San như cũ ((5,6) chỉ sạch SAU đợt tia)", kq3.khoa_sach.get(i) != i * 16 + 15 and "Tru" not in type(n3.san).__name__ and kq3.sach.get(i, 9) - n3.now > 0.5, type(n3.san).__name__, kq3.sach.get(i))
++    # Ô 97. Tách chỗ bịt xa khỏi nguy cơ trượt ngay ở bước 97 → 112.
++    import di_dung
++    def sat_cot(chan, tia):
++        n, _ = nao(ban(7, 6, [(8, 9, "x")] if chan else []), lech=(17, -4))
++        n.dang = ("cho", 157)
++        s = n.san
++        # Đã đi làn phải từ nhịp trước. Nếu chưa chọn làn, luon có thể chọn luôn bên trái.
++        n._huong(s.tim2(317, 252).duong(157), 97, 317, 252, s.v, 2)
++        s.khoang[tia] = [(n.now - 0.01, n.now + 0.49)]
++        s.sach_tu[tia] = n.now + 0.49
++        h = n._huong(s.tim2(317, 256).duong(157), 97, 317, 256, s.v, 2)
++        return n, h
++    n, h = sat_cot(True, 158)
++    xem("cột bên có tia ở cuối quãng, ô 143 bịt từ ô thứ tư: về tâm ngay", h == 1, h)
++    for chan in (True, False):
++        n, h = sat_cot(chan, 98)
++        # Nếu tiếp tục xuống, sau 12,5 ms thân ở (317,260). Bom mới xuất hiện ngay lúc đổi phím.
++        s = n.san
++        s.bong.add(112)
++        p = di_dung.diem_truot(s, 317, 260, 2, s.v * n.dnc["tre_p95"], n.now + 0.0125)
++        dt = nua_o.chong(*p, [98])
++        xem(f"tia 98, bom bịt 112 giữa bước (chặn 143 = {chan}): phím xuống cũ trượt 331,66 px², phải rời làn trước",
++            abs(dt - 331.66) < 0.01 and h == 1, p, dt, h)
++    # Ở mép phải 97, thân chỉ chạm một phần tia 112. Đứng ở +8 thì qua thước, trôi khi phanh thì dính.
++    n, _ = nao(ban(7, 6), lech=(14, 6.2))
++    n.dang = ("cho", 100)
++    n.san.khoang[112] = [(n.now + 0.02, n.now + 0.47)]
++    n.san.sach_tu[112] = n.now + 0.47
++    def hang(dy):
++        return n._huong_diem([(j, 0, 0) for j in (98, 99, 100)], 97, 314, 260 + dy, n.san.v, 0)
++    ha, hb = hang(6.2), hang(6.8)
++    phanh = 268 + n.san.v * n.dnc["tre_p95"]
++    xem("tia 112 tới khi phanh: +6,2 phải xét quãng phanh, +6,8 đã trong dải giữ thì đi ngang",
++        nua_o.chong(314, phanh, [112]) >= 316 and ha is None and hb == 0, ha, hb)
++    n, _ = nao(ban(7, 6))
++    def dung(viec):
++        n.dang = (viec, 97)
++        return n._huong_diem([(97, n.now, n.now + 1)], 97, 300, 260, n.san.v, 2)
++    cho, nhat, farm = map(dung, ("cho", "nhat", "farm"))
++    n.dang = ("nhat", 143)
++    di = n._huong_diem([(j, 0, 0) for j in (112, 127, 142, 143)], 97, 300, 260, n.san.v, 2)
++    xem("luon bật: chỉ chờ đứng lệch, nhặt vẫn đi lệch trên đường tới chỗ rẽ",
++        cho is not None and nhat is None and farm is None and di in (0, 1), cho, nhat, farm, di)
+     return ok
+ 
+ 
+
+exec
+/bin/zsh -lc 'cd Bot_auto && P=$HOME/SacNuocAutoClick/.venv/bin/python; D=/private/tmp/hlm_dno.AUJB1mGb; A=/private/tmp/claude-501/s/457364351353/scratchpad/agent_td; export PYTHONDONTWRITEBYTECODE=1; wc -l "$D/tay2.txt"; grep '"'"'^SAI'"' \""'$D/tay2.txt" | cut -c1-140; tail -2 "$D/tay2.txt" | cut -c1-100; sed -n '"'56,82p' \""'$A/thu_dno.py"; git status --short -- nao_pro tai_lieu/phan_tich/20261222_diem_nua_o_sua1.md' in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+     240 /private/tmp/hlm_dno.AUJB1mGb/tay2.txt
+SAI  Làn · Chạy phải về phía 98 sắp nổ thì bỏ căn, đã dọc ổn định +17 vẫn giữ 1 1
+ĐẠT  gốc: ô đang nằm trong vùng quả nổ trước thì không thả (sẽ bị kéo nổ sớm, mất lượt nối)
+ĐẠT  Đinh kiểu khiên: canh tới giây 0,76 mới bấm thì vẫn đợi Đinh hiện rồi nổ, không hao
+        ev = collections.Counter(k for k, _ in sk)
+        return dict(T=T, viec=dict(viec), bom=so_bom, dinh=dinh, het=ev["pro_het_duong"], doi=doi, vao=ev["pro_duong_vao"], khong=dict(collections.Counter(z["vi"] for k, z in sk if k == "pro_duong_khong")), vong=dict(collections.Counter(z["vi"] for k, z in sk if k == "pro_vong")), chen=ev["pro_chen"])
+
+
+def tia_da(tia, b): return {i[1] for i in tia if isinstance(i, tuple)}
+
+
+def main():
+    giay = float(sys.argv[1]) if len(sys.argv) > 1 else 20.0; hat = int(sys.argv[2]) if len(sys.argv) > 2 else 7
+    T0 = ["..............."] * 13
+    def ban(mx, my, them=()):
+        H = [list(r) for r in T0]; H[my][mx] = "M"
+        for c, r, k in them: H[r][c] = k
+        return ["".join(r) for r in H]
+    kieu = {"moi": ("", None), "cu": ("cu", None), "het": ("het", None), "khong_vong": ("", {"co_vong": False}), "tru": ("", {"tru": True}),
+            "ve0": ("", {"ve_noi": 0.0}), "v1": ("", {"luon": False, "co_vong": False}), "ve6": ("", {"ve_noi": 0.6}), "luon_kv": ("", {"co_vong": False}), "lv": ("", {"luon_viec": ["cho", "nhat"]}), "lv_kv": ("", {"luon_viec": ["cho", "nhat"], "co_vong": False})}
+    chon = [k for k in sys.argv[3:] if k in kieu] or ["moi", "cu"]
+    for ten, H, may in (("ban TRONG, may (8,6) (10,3)", ban(3, 3), [(8, 6), (10, 3)]), ("ban 5 khoi cung nhu Thuyen Chien, may (11,8) (4,9) (9,2)", ban(3, 3, [(1, 1, "#"), (13, 1, "#"), (6, 6, "#"), (7, 6, "#"), (8, 6, "#"), (1, 11, "#"), (13, 11, "#")]), [(11, 8), (4, 9), (9, 2)])):
+        for k in chon:
+            r = mot(H, may, giay, kieu[k][0], hat, kieu[k][1]); T = r["T"]; n = T["yen"] + T["doc"] + T["ngang"]
+            print(f"{ten} | {k} ({giay:.0f} s, hat {hat}): bom {r['bom']}, DINH {r['dinh']}, het duong {r['het']}, doi phim {r['doi']}/{n}; TREN DUONG {T['tren']}/{n} ({100 * T['tren'] / n:.0f} %): doc {T['doc_cot']}/{T['doc']}, ngang {T['ngang_hang']}/{T['ngang']}; viec cho {T['cho_tren']}/{r['viec'].get('cho', 0)} tren duong; nhip co vong {T['co_vong']}; viec {r['viec']}; pro_vong {r['vong']}; chen {r['chen']}; khong {r['khong']}", flush=True)
+
+
+if __name__ == "__main__":
+    main()
+ M nao_pro/duong_nc.py
+ M nao_pro/kiem_pro.py
+ M nao_pro/nao_pro.py
+ M nao_pro/thong_so_pro.json
+?? tai_lieu/phan_tich/20261222_diem_nua_o_sua1.md
+
+exec
+/bin/zsh -lc 'cd Bot_auto && P=$HOME/SacNuocAutoClick/.venv/bin/python; D=/private/tmp/hlm_dno.AUJB1mGb; A=/private/tmp/claude-501/s/457364351353/scratchpad/agent_td; export PYTHONDONTWRITEBYTECODE=1; sed -n '"'976,1036p' nao_pro/kiem_pro.py; rg -n 'may|may_gan' nao_pro/nao_pro.py |grep -E 'o_cua|x2|\\.x|\\.y|gan' | head -22; rg -n 'def ban_tay' -A24 nao_pro/kiem_pro.py" in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+    # 1f: bom trên đường phải rơi đúng ô: cửa chỉ cho khi thước bom_chac báo chắc
+    n, sk = nao(ban(5, 6), lech=(17, 0)); m = n.ban.minh; cua = n.cua
+    with im():
+        cua.tren_duong = False; r0 = cua.duyet_dat(m.x, m.y, 2, 5)[:2]; cua.tren_duong = True; r1 = cua.duyet_dat(m.x, m.y, 2, 5)[:2]; r2 = cua.duyet_dat(m.x + 2.5, m.y, 2, 5)[:2]; r3 = cua.duyet_dat(m.x, m.y, 0, 5)[:2]
+    xem("đường nâng cao 1f: đứng lệch ngang 17 px đang chạy dọc: không báo trên đường thì cửa bác sat_ranh như cũ; báo trên đường thì cửa cho (thước chắc ô); lệch 19,5 px hoặc đang bấm ngang ra phía ranh thì vẫn bác",
+        r0 == (False, "sat_ranh") and r1[0] and r2 == (False, "sat_ranh") and r3 == (False, "sat_ranh"), r0, r1, r2, r3)
+
+    import nua_o
+    from nao_pro import di_dung
+    doc = [112, 127, 142, 143]
+    ngang = [98, 99, 100, 115]
+    def mau(dx, dy, tia=()):
+        n, _ = nao(ban(7, 6), lech=(dx, dy))
+        n.kh = None; n._dnc_tt = None; n.dt_mau = 0.0083
+        n._toc_cu = (n.san.v, n.now - 1)
+        for j, bat in tia:
+            n.san.khoang[j] = [(n.now + bat, n.now + bat + 0.45)]
+            n.san.sach_tu[j] = n.now + bat + 0.45
+        return n
+
+    def buoc(n, ds, giu, rieng=False):
+        n.dang = ("cho", ds[-1])
+        m = n.ban.minh
+        duong = [(j, n.now, n.now) for j in ds]
+        return (n._huong_nc if rieng else n._huong)(duong, 97, m.x, m.y, n.san.v, giu)
+
+    n = mau(10.8, 0, [(98, 0.53)])
+    h = buoc(n, doc, 0)
+    on = mau(17, 0, [(98, 0.53)])
+    h2 = buoc(on, doc, 2)
+    xem("Làn · Chạy phải về phía 98 sắp nổ thì bỏ căn, đã dọc ổn định +17 vẫn giữ",
+        h == 1 and h2 == 2 and on.cua.tren_duong and not n.cua.tren_duong, h, h2)
+
+    n = mau(17, -1); n.san.bong.add(82)
+    h = buoc(n, [97], 3)
+    xem("Làn · Đứng chờ lệch 17, ô trên bị chặn thì không ép lên trượt sang 98",
+        di_dung.truot(n.san, 317, 259, 3, n.now) == 0 and h != 3
+        and di_dung.truot(n.san, 317, 259, h, n.now) is None and not n.cua.tren_duong, h)
+
+    n = mau(17, 0); a = buoc(n, doc, 2)
+    n.san.bong.add(112); n.now += 0.0083; b = buoc(n, doc, 2)
+    t = mau(0, 8.5); c = buoc(t, ngang, 0)
+    t.san.bong.add(98); t.now += 0.0083; d = buoc(t, ngang, 0)
+    xem("Làn · Bom mới chặn ngay trước giữa bước dọc hoặc ngang, về tâm thay vì trượt",
+        (a, b, c, d) == (2, 1, 0, 3) and not n.cua.tren_duong, a, b, c, d)
+
+    n = mau(17, 0, [(97, 0.72)]); n.san.bong.add(128)
+    h = buoc(n, doc, 2)
+    xem("Làn · Đang thoát có ô chéo thứ ba bị bịt thì về tâm", h == 1 and not n.cua.tren_duong, h)
+
+    n = mau(17, 0, [(97, 0.72), (127, 0.21)])
+    h = buoc(n, doc, 2)
+    xem("Làn · Thoát dọc qua 112 sạch nhưng gặp tia 127 giữa quãng thì bỏ làn",
+        h == 1 and not n.cua.tren_duong, h)
+
+    n = mau(17, -1); n.san.bong.add(83)
+    h = buoc(n, [97], 3)
+    xem("Làn · Đứng chờ có ô chéo trên bên lệch bị chặn thì bỏ lắc", h != 3 and not n.cua.tren_duong, h)
+
+    for ly in ("toc_doi", "may_ban"):
+        n = mau(10.8, 0)
+195:            e = self.kim.nhip(s["t"], nh, self.tsp["pet"]["ma"], [(n.x2, n.y2) for n in ban.may if n.song and not n.guc and not n.nhot], m.x, m.y, pet, bool(m.guc))
+344:            T = O_PX / e["v"]; buoc = buoc_tu(san, [o_cua(e["x"], e["y"])], 6); h = self.tam.may.get(e["id"]); tam = min(h.tam if h else 8, 14); ps = []
+415:    def _ban_sat(self, n): return any(o.id != n.id and o.song and not o.guc and not o.nhot and abs(o.x2 - n.x2) <= 34 and abs(o.y2 - n.y2) <= 34 for o in self.ban.may)
+423:            b = buoc_tu(self.san, [o_cua(n.x2, n.y2)], 9); r = min((max(b[o_cua(o.x2, o.y2)] * O_PX - 20, 0) / 220.0 for o in self.ban.may if o.id != n.id and o.song and not o.guc and not o.nhot and o_cua(o.x2, o.y2) in b), default=9.0); self._han[1][n.id] = r
+455:        con = 1.0 - exp(-self.so_con / c["thung_nua"]); d = min((e for e in ban.may if e.song and not e.guc), key=lambda e: abs(e.x - m.x) + abs(e.y - m.y), default=None); so = 0.0
+724:            elif self.la_may(n) and c["som"] and abs(n.x2 - m.x) + abs(n.y2 - m.y) <= c["gan_px"]:
+859:        n = 0; m = self.ban.minh; may = [(e["x"], e["y"], e["v"]) for e in self.td.dich if abs(e["x"] - m.x) + abs(e["y"] - m.y) <= 260]
+889:        kb = self._may_tai_cho(m.x, m.y)
+918:        if self.now - self._rut[0] > 0.5 or huy: self.sk("pro_rut_chac", gio=round(self.ban.mau.gio, 2), tu=i0, toi=j, bo=(tot[1], tot[2]), cu=cu[:6], huy=huy, goc=kh and kh["goc"], may=[e["id"] for e in self.td.dich if abs(e["x"] - m.x) + abs(e["y"] - m.y) <= 170])
+1052:            h = self.tam.may.get(e["id"]); tam = min(h.tam if h else 8, 14); o0 = o_cua(e["x"], e["y"]); thang = {o0, o_cua(*self.td.cho_dich(e, c["toi_s"]))}
+1534:            if d <= xa: h = self.tam.may.get(id_); t = h.tam if h else 8; a.append((o_cua(e["x"], e["y"]), t)); b.append((o_cua(*self.td.cho_dich(e, 0.2)), t))
+20:def ban_tay(hang, dem=None, **k):
+21-    """như kiem_choi.ban_tay nhưng não pro; dem(nao) chỉnh não trước nhịp cuối"""
+22-    goc = kc.BoNao; nho = []
+23-    def tao(so, ts, xem):
+24-        n = NaoPro(so, copy.deepcopy(ts), doc_tsp(), lambda ten, **kw: nho.append((ten, kw)), xem); n.tt.goc_that = [9, 8, 10]; return n
+25-    kc.BoNao = tao
+26-    try: r = kc.ban_tay(hang, **k)
+27-    finally: kc.BoNao = goc
+28-    return (*r, nho)
+29-
+30-
+31-def kiem_dinh_khien():
+32-    """đòn Đinh KIỂU KHIÊN: địch chỉ vào vùng ở phút chót của lúc canh thì vẫn phải đợi Đinh hiện rồi nổ, không bỏ ngang (diễn tập hạt 70: hao Đinh, Đinh sót làm não báo hết đường giả)"""
+33-    from types import SimpleNamespace as NS
+34-    from mon_danh import MonDanh
+35-    sk = []; cua = NS(dinh=set(), khien_con=lambda: 4.0, duyet_dinh=lambda x, y, i, sap=False: True, xa=frozenset()); bong = []
+36-    n = NS(now=100.0, tsp={**doc_tsp()}, sk=lambda ten, **k: sk.append((ten, k)), cua=cua, suc=5, san=NS(bong=set(), khoang=[()] * 195), bam=[], mo_bang=False, hang=[], nho={}, ban=NS(mau=NS(gio=20.0, con=160), may=[]), con=lambda m, nhanh=False: 3, kieu_cu="")
+37-    vao = [False]; n.td = NS(bong=[], dich=[{"id": "a", "x": 220.0, "y": 220.0}], danh_gia=lambda o, t, w, suc=2: ((1.0, 1.0, ["a"], [], {80}) if vao[0] else (0.0, 0.0, [], [], set()))); n.hang = NS(clear=lambda: None); n.nho = NS(clear=lambda: None)
+38-    m = MonDanh(n); n.mon = m; m.buoc, m.o, m.t = "dinh", 80, n.now; t0 = n.now; no = False; t_bam = None
+39-    while n.now - t0 < 2.0 and m.buoc and not no:
+40-        vao[0] = n.now - t0 > 0.75; n.bam.clear(); r = m._dinh(220.0, 220.0, 80, 3, 4.0, True); no = r[0]
+41-        if "pin" in n.bam: t_bam = n.now
+42-        if t_bam and n.now - t_bam > 0.085: cua.dinh.add(80)
+43-        n.now += 0.0083
+44-    dung = no and t_bam is not None; print("ĐẠT " if dung else "SAI ", "Đinh kiểu khiên: canh tới giây 0,76 mới bấm thì vẫn đợi Đinh hiện rồi nổ, không hao", *(() if dung else (t_bam and round(t_bam - t0, 2), [k for _, k in sk][-1:]))); return dung
+
+codex
+Bàn tay vừa phát hiện một ca cũ bị bác nhầm. Tia còn 530 ms mới tới, nhưng phép thử bom giả đã tính như tia đang cháy lúc trượt. Mình sẽ xét đúng khoảng thời gian có thể trượt. Phần kiểm vật cản xa vẫn quét cả quãng.
+exec
+/bin/zsh -lc 'cd Bot_auto && P=$HOME/SacNuocAutoClick/.venv/bin/python; D=/private/tmp/hlm_dno.AUJB1mGb; A=/private/tmp/claude-501/s/457364351353/scratchpad/agent_td; export PYTHONDONTWRITEBYTECODE=1; tail -6 "$D/tay2.txt" | cut -c1-110; grep -c '"'"'^ĐẠT'"' \""'$D/tay2.txt"; rg -n '"'sach_tu|def _tia|def _vet_lan' nao_pro/duong_nc.py | head; sed -n '2160,2205p' nao_pro/kiem_pro.py" in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+ĐẠT  Space kích · Bỏ qua bom máy, nhận bom mình ngay, kíp còn nằm, ghi đúng một lần
+ĐẠT  đòn nhớ ô vừa hết đường tới: bỏ qua, không văng lỗi
+ĐẠT  gốc: phân bố địch giữ đủ xác suất, không lọt vào khối cứng
+ĐẠT  gốc: thả gần chỗ địch hay tới đáng hơn thả ở góc xa
+ĐẠT  gốc: ô đang nằm trong vùng quả nổ trước thì không thả (sẽ bị kéo nổ sớm, mất lượt nối)
+ĐẠT  Đinh kiểu khiên: canh tới giây 0,76 mới bấm thì vẫn đợi Đinh hiện rồi nổ, không hao
+229
+78:def _tia(san, cac_o, now, den):
+108:def _vet_lan(san, c, nl, x, y, v, giu, doc, dich, dau, cuoi, tren, now, den):
+183:    if any(san.sach_tu[q + COT] >= now for q in o): return None, 0, "lich_no"      # lệch xuống quá 9 px là sân coi mình chịu tia của hàng DƯỚI (San.o_trung): hàng dưới còn đợt tia nào, dù xa, thì cửa duyet_di sẽ bác bước hạ xuống -> khỏi thử
+279:    xa = any(san.sach_tu[q + COT] >= now for q in o)
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(); ap.add_argument("--trung", action="store_true", help="chỉ các ca phép tính trúng (bước 3 gói A)"); ap.add_argument("--ban-tay", action="store_true"); ap.add_argument("--giong", nargs="*"); ap.add_argument("--ban-ghi", nargs="*"); ap.add_argument("--cu", action="store_true", help="chỉ các ca dữ liệu cũ / review lô 6"); ap.add_argument("--nua-o", action="store_true", help="chỉ các ca nửa ô (bước 2 gói B)"); ap.add_argument("--goi-c", action="store_true", help="chỉ các ca món từ tư thế lệch (bước 2 gói C)"); a = ap.parse_args(); ok = True
+    if not a.ban_tay and not a.giong and not a.ban_ghi and not a.cu and not a.nua_o and not a.goi_c and not a.trung: ap.error("cần --ban-tay, --giong FILE hoặc --ban-ghi FILE (không có gì để kiểm)")
+    if a.ban_tay: ok &= kiem_tay()
+    if a.cu or a.ban_tay: ok &= kiem_cu()
+    if a.nua_o or a.ban_tay: ok &= kiem_nua_o()
+    if a.goi_c or a.ban_tay: ok &= kiem_goi_c()
+    if a.trung or a.ban_tay: ok &= kiem_trung()
+    if a.ban_tay: ok &= kiem_cum()
+    if a.ban_tay:
+        ok &= kiem_v2()
+        ok &= kiem_v3()
+        ok &= kiem_chen()
+        ok &= kiem_duong_nc()
+        ok &= kiem_diem_nua_o()
+        ok &= kiem_kip()
+        ok &= kiem_kich_ra_bom()
+        ok &= kiem_o_cu()
+        ok &= kiem_goc()
+        ok &= kiem_dinh_khien()
+        import kiem_canh; hong_c = []; kiem_canh.kiem(lambda ten, dung, *ct: (print("ĐẠT " if dung else "SAI ", ten, *(() if dung else ct)), dung or hong_c.append(ten))); ok &= not hong_c      # để CUỐI: bàn cảnh thay đồng hồ của não
+        from vong_pro import VongPro
+        s = {"nguoi": [{"id": "toi", "minh": True}, {"id": "m1", "minh": False}], "bong": [(1, 2, 3, 0, 0, 5, "A"), (2, 4, 3, 0, 0, 5, "B"), (3, 5, 3, 0, 0, 5, "")]}; s1, _ = VongPro._mot_kieu(None, s, {"toi": "A", "m1": ""}, None); VongPro.kieu_minh = set()
+        s2, _ = VongPro._mot_kieu(None, s, {"toi": "A", "m1": "B"}, None); VongPro.kieu_minh = set(); dung = [b[6] for b in s1["bong"]] == ["A", "A", ""] and [b[6] for b in s2["bong"]] == ["A", "B", ""]
+        print("ĐẠT " if dung else "SAI ", "skin bóng 2 kiểu: bóng kiểu thứ hai vẫn là của mình, bóng máy và bóng người khác thì không"); ok &= dung
+        import kiem_luot; hong = []; kiem_luot.kiem(lambda ten, dung, *ct: (print("ĐẠT " if dung else "SAI ", ten, *(() if dung else ct)), dung or hong.append(ten))); ok &= not hong
+    if a.giong: ok &= giong(a.giong)
+    if a.ban_ghi: ok &= not cham(a.ban_ghi)      # có SAI_THAT là bài kiểm THẤT BẠI
+    sys.exit(0 if ok else 1)
+
+apply patch
+patch: completed
+/Users/mai.ngx/BomberTool/Bot_auto/nao_pro/duong_nc.py
+diff --git a/Bot_auto/nao_pro/duong_nc.py b/Bot_auto/nao_pro/duong_nc.py
+index 0fde21d169a60d795661b80d9908c1673ee3cd3b..d147dae1a9dc76424c3dedb3bb4216695131cbbe
+--- a/Bot_auto/nao_pro/duong_nc.py
++++ b/Bot_auto/nao_pro/duong_nc.py
+@@ -244,22 +244,26 @@
+         tia_ben = any(q % COT == cot + s for q in tia)
+         if tia_ben and not all(mo(san, cho, q + s) for q in o[len(gan):]):
+             ly = "het_lan"; continue
+-        if tia:
++        # Chỉ giả lập bom mới trong bước kế và phần trôi của phím cũ.
++        # Tia muộn hơn vẫn qua _vet_lan và kiểm chỗ bịt xa ở trên.
++        tia_truot = _tia(san, tia, now, now + c["nhip_dai"] + c["tre_p95"]) if tia else ()
++        if tia_truot:
+             from nap_mon import nap_mon
+             di_dung, = nap_mon("di_dung")
+             troi = v * c["tre_p95"]
+             # Phím còn giữ có thể ép vào bom vừa hiện, kể cả khi đường đã tìm lại.
+-            if giu is not None and nua_o.dinh(*di_dung.diem_truot(san, x, y, giu, troi, now), tia, v, nl):
++            if giu is not None and nua_o.dinh(*di_dung.diem_truot(san, x, y, giu, troi, now), tia_truot, v, nl):
+                 return None, 0, "het_lan"
+             if tia_ben:
+-                # Sang nhịp sau, phím dọc này đã là phím cũ. Thử bom hiện ngay khi
+-                # tới ngang tâm (hoặc ngay bây giờ nếu đã qua tâm), không sửa sân thật.
++                # Sang nhịp sau, phím dọc này đã là phím cũ. Thử ở vị trí gần
++                # tâm nhất có thể tới trước mẫu kế, không sửa sân thật.
+                 from types import SimpleNamespace
+                 bit = SimpleNamespace(luoi=san.luoi, khoang=san.khoang, bong=san.bong | {o[1]})
+                 hy = 2 if y1 > y else 3
+-                py = max(y, cy) if hy == 2 else min(y, cy)
++                dr = VEC[hy][1]
++                py = y + dr * min(v * c["nhip_dai"], max(0, dr * (cy - y)))
+                 p = di_dung.diem_truot(bit, x if tren else cx + s * D, py, hy, troi, now)
+-                if nua_o.dinh(*p, tia, v, nl):
++                if nua_o.dinh(*p, tia_truot, v, nl):
+                     ly = "het_lan"; continue
+         ung.append((s != s_cu, tia_ben, abs(ex - s * D), s))
+     if not ung: return None, 0, ly
+diff --git a/Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua1.md b/Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua1.md
+index 74e2afb0e0ba3cde45c1a7df4fa3cec94703e023..1455358b4a03193bf4da346904169ca056a3f296
+--- a/Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua1.md
++++ b/Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua1.md
+@@ -8,5 +8,4 @@
+ - #7. Chỉ đứng chờ lệch khi làm việc `cho`. Giữ phần đi của nhặt.
+ 
+ ## Tự kiểm
+-Đang dựng lại các ca trên bản trước sửa.
+-<!-- DU -->
++Đã dựng 5 ca mới. Cả 5 sai trên cd53e51. Đang kiểm lại bản sửa.
+
+exec
+/bin/zsh -lc 'cd Bot_auto && P=$HOME/SacNuocAutoClick/.venv/bin/python; D=/private/tmp/hlm_dno.AUJB1mGb; A=/private/tmp/claude-501/s/457364351353/scratchpad/agent_td; export PYTHONDONTWRITEBYTECODE=1; wc -l "$D/tay2.txt"; tail -2 "$D/tay2.txt" | cut -c1-80; head -44 nao_pro/kiem_canh.py' in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+     241 /private/tmp/hlm_dno.AUJB1mGb/tay2.txt
+ĐẠT  Đinh kiểu khiên: canh tới giây 0,76 mới bấm thì vẫn đợi Đinh hiện rồi nổ, k
+ĐẠT  A 232433 giây 165,13: máy thả #308 khoá sau lưng: 25 lượt, tắt đồ cứu, dính
+"""KIỂM TRÊN BÀN CẢNH (do/canh.py): ca hết đường / suýt dính thật của review, tắt mọi đồ cứu, bom máy hiện sớm / đúng / muộn 1 nhịp, nhiều mốc bắt đầu. Không đụng game.   python kiem_canh.py [--in]"""
+import os, sys; D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(D, "do"))
+from canh import Canh, GOC
+CA = [("A 232433 giây 165,13: máy thả #308 khoá sau lưng", "232433", 308, (164.2, 164.4, 164.6, 164.75, 164.9), 2.0), ("B 232748 giây 115,17: #216 bịt ô mình đang rẽ vào", "232748", 216, (114.2, 114.5, 114.7, 114.9, 115.0), 2.0)]
+
+
+def kiem(xem, ke=False):
+    for ten, f, id_, moc, dai in CA:
+        c = Canh(os.path.join(GOC, "do_dac", "ban_ghi", f"20261219_{f}_pro.jsonl.gz")); sai = []; hd = n = 0
+        for g in moc:
+            for l in (-0.0167, -0.0083, 0.0, 0.0083, 0.0167):
+                r = c.chay(g, dai, them={id_: l})
+                if r is None: continue
+                n += 1; hd += bool(r.het_duong)
+                if r.dinh: sai.append((g, l, r.dinh))
+                if ke: print(f, g, l, r.dinh, r.het_duong, [(round(z[0], 2), *z[1:3]) for z in r.su])
+        xem(f"{ten}: {n} lượt, tắt đồ cứu, dính {len(sai)}, hết đường {hd}", n >= 20 and not sai, sai[:5])
+
+
+if __name__ == "__main__":
+    loi = []
+    def xem(ten, dung, *ct): print("ĐẠT " if dung else "SAI ", ten, *(() if dung else ct)); loi.append(ten) if not dung else None
+    kiem(xem, "--in" in sys.argv); sys.exit(bool(loi))
+
+exec
+/bin/zsh -lc 'cd Bot_auto && P=$HOME/SacNuocAutoClick/.venv/bin/python; D=/private/tmp/hlm_dno.AUJB1mGb; A=/private/tmp/claude-501/s/457364351353/scratchpad/agent_td; export PYTHONDONTWRITEBYTECODE=1; do_dac/nang.sh "$P" -I "$D/nap_hlm_dno.py" sua tay | tail -6; wc -l "$D/tay2.txt"; cat "$D/doc_hlm_dno.py"; rg -n '"'def _dnc_ghi|_dnc_tt =' nao_pro/nao_pro.py | tail -6" in /Users/mai.ngx/BomberTool
+ succeeded in 1007ms:
+nice: setpriority: Operation not permitted
+ĐẠT  điểm nửa ô · cột bên có tia ở cuối quãng, ô 143 bịt từ ô thứ tư: về tâm ngay
+ĐẠT  điểm nửa ô · tia 98, bom bịt 112 giữa bước (chặn 143 = True): phím xuống cũ trượt 331,66 px², phải rời làn trước
+ĐẠT  điểm nửa ô · tia 98, bom bịt 112 giữa bước (chặn 143 = False): phím xuống cũ trượt 331,66 px², phải rời làn trước
+ĐẠT  điểm nửa ô · tia 112 tới khi phanh: +6,2 phải xét quãng phanh, +6,8 đã trong dải giữ thì đi ngang
+ĐẠT  điểm nửa ô · luon bật: chỉ chờ đứng lệch, nhặt vẫn đi lệch trên đường tới chỗ rẽ
+True
+     241 /private/tmp/hlm_dno.AUJB1mGb/tay2.txt
+import inspect,kiem_pro as kp,duong_nc as dc,di_dung as dd,nua_o
+from duong import o_cua,tam_px
+def fixtures():
+ s=inspect.getsource(kp.kiem_diem_nua_o).split('    Z =')[0]+'    return ban,nao,chay,so\n'
+ env=dict(kp.__dict__)
+ exec(s,env)
+ return env["kiem_diem_nua_o"]()
+if __name__=='__main__':
+ ban,nao,chay,so=fixtures()
+ for mode in [True,False]:
+  for giu in [2,3,None]:
+   n,_=nao(ban(7,6,[(8,9,'x')]),lech=(17,-4),cu=mode)
+   s=n.san;now=n.now;n.dang=('cho',157)
+   s.khoang[98]=[(now-.01,now+.49)];s.sach_tu[98]=now+.49
+   def h(x,y,g,d):
+    n.ban.minh=n.ban.minh._replace(x=x,y=y);n.cua.giu=g
+    n.dang=('cho',d);w=s.tim2(x,y).duong(d)
+    if w is None:return (None,)
+    u=n._huong(w,97,x,y,s.v,g)
+    return (u,n.cua.duyet_di(x,y,u,s,True),n.cua.tren_duong,[p[0] for p in w])
+   base=dc.lan_doc_diem
+   def watch(*args):
+    r=base(*args)
+    print('tra, s_cu, lech, giu, nhin=',args[-5:],r)
+    return r
+   dc.lan_doc_diem=watch
+   a=h(317,256,giu,157)
+   dc.lan_doc_diem=base
+   if a[0]!=2:print('cu',mode,giu,'from',a);continue
+   n.now+=.0125;s.now=n.now;n.cua.now=n.now;s.bong.add(112)
+   b=h(317,260,2,157);p=dd.diem_truot(s,317,260,2,s.v*.0285,n.now)
+   print('cu',mode,giu,'from',a,'to',b,p,nua_o.chong(*p,[98]))
+155:        self._loi_rut = (); self._loi_chen = None; self._dnc_tt = None; self._dnc_khong = {}; self._dnc_vong = None; self._dnc_dc = False
+1163:    dnc = None; _dnc_tt = None; _dnc_khong = {}; _dnc_dc = False; _dnc_vong = None
+1418:    def _dnc_ghi(self, moi, tren, i0, ly):
+1425:            self._dnc_tt = None
+1438:        self._dnc_tt = (*moi, t)
+
+ exited 1 in 76273ms:
+242
+SAI  Làn · Chạy phải về phía 98 sắp nổ thì bỏ căn, đã dọc ổn định +17 vẫn giữ 1 1
+ĐẠT  Đinh lướt: não không chốt thì không bấm gì
+ĐẠT  Đinh lướt: bị hoãn giữa chừng rồi vẫn nổ đúng, không dính
+
+apply patch
+patch: completed
+/Users/mai.ngx/BomberTool/Bot_auto/nao_pro/kiem_pro.py
+diff --git a/Bot_auto/nao_pro/duong_nc.py b/Bot_auto/nao_pro/duong_nc.py
+index 0fde21d169a60d795661b80d9908c1673ee3cd3b..d147dae1a9dc76424c3dedb3bb4216695131cbbe
+--- a/Bot_auto/nao_pro/duong_nc.py
++++ b/Bot_auto/nao_pro/duong_nc.py
+@@ -244,22 +244,26 @@
+         tia_ben = any(q % COT == cot + s for q in tia)
+         if tia_ben and not all(mo(san, cho, q + s) for q in o[len(gan):]):
+             ly = "het_lan"; continue
+-        if tia:
++        # Chỉ giả lập bom mới trong bước kế và phần trôi của phím cũ.
++        # Tia muộn hơn vẫn qua _vet_lan và kiểm chỗ bịt xa ở trên.
++        tia_truot = _tia(san, tia, now, now + c["nhip_dai"] + c["tre_p95"]) if tia else ()
++        if tia_truot:
+             from nap_mon import nap_mon
+             di_dung, = nap_mon("di_dung")
+             troi = v * c["tre_p95"]
+             # Phím còn giữ có thể ép vào bom vừa hiện, kể cả khi đường đã tìm lại.
+-            if giu is not None and nua_o.dinh(*di_dung.diem_truot(san, x, y, giu, troi, now), tia, v, nl):
++            if giu is not None and nua_o.dinh(*di_dung.diem_truot(san, x, y, giu, troi, now), tia_truot, v, nl):
+                 return None, 0, "het_lan"
+             if tia_ben:
+-                # Sang nhịp sau, phím dọc này đã là phím cũ. Thử bom hiện ngay khi
+-                # tới ngang tâm (hoặc ngay bây giờ nếu đã qua tâm), không sửa sân thật.
++                # Sang nhịp sau, phím dọc này đã là phím cũ. Thử ở vị trí gần
++                # tâm nhất có thể tới trước mẫu kế, không sửa sân thật.
+                 from types import SimpleNamespace
+                 bit = SimpleNamespace(luoi=san.luoi, khoang=san.khoang, bong=san.bong | {o[1]})
+                 hy = 2 if y1 > y else 3
+-                py = max(y, cy) if hy == 2 else min(y, cy)
++                dr = VEC[hy][1]
++                py = y + dr * min(v * c["nhip_dai"], max(0, dr * (cy - y)))
+                 p = di_dung.diem_truot(bit, x if tren else cx + s * D, py, hy, troi, now)
+-                if nua_o.dinh(*p, tia, v, nl):
++                if nua_o.dinh(*p, tia_truot, v, nl):
+                     ly = "het_lan"; continue
+         ung.append((s != s_cu, tia_ben, abs(ex - s * D), s))
+     if not ung: return None, 0, ly
+diff --git a/Bot_auto/nao_pro/kiem_pro.py b/Bot_auto/nao_pro/kiem_pro.py
+index cf614eadf653780887e02bbc5f6aabfad7bcafeb..518e69e3de2cfa50e186c6f699c2f5a62162930c
+--- a/Bot_auto/nao_pro/kiem_pro.py
++++ b/Bot_auto/nao_pro/kiem_pro.py
+@@ -1190,6 +1190,14 @@
+         dt = nua_o.chong(*p, [98])
+         xem(f"tia 98, bom bịt 112 giữa bước (chặn 143 = {chan}): phím xuống cũ trượt 331,66 px², phải rời làn trước",
+             abs(dt - 331.66) < 0.01 and h == 1, p, dt, h)
++    # Nếu bom đã hiện và đường mới đi lên, hướng xuống cũ vẫn có thể trượt phải.
++    n.now += 0.0125
++    s.now = n.cua.now = n.now
++    n.dang = ("cho", 52)
++    doi = s.tim2(317, 260).duong(52)
++    h = n._huong_diem(doi, 97, 317, 260, s.v, 2)
++    xem("bom 112 đã hiện, tìm lại qua 82: không chọn làn khi phím xuống cũ còn trượt vào tia 98",
++        doi[0][0] == 82 and h is None, doi, h)
+     # Ở mép phải 97, thân chỉ chạm một phần tia 112. Đứng ở +8 thì qua thước, trôi khi phanh thì dính.
+     n, _ = nao(ban(7, 6), lech=(14, 6.2))
+     n.dang = ("cho", 100)
+diff --git a/Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua1.md b/Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua1.md
+index 74e2afb0e0ba3cde45c1a7df4fa3cec94703e023..1455358b4a03193bf4da346904169ca056a3f296
+--- a/Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua1.md
++++ b/Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua1.md
+@@ -8,5 +8,4 @@
+ - #7. Chỉ đứng chờ lệch khi làm việc `cho`. Giữ phần đi của nhặt.
+ 
+ ## Tự kiểm
+-Đang dựng lại các ca trên bản trước sửa.
+-<!-- DU -->
++Đã dựng 5 ca mới. Cả 5 sai trên cd53e51. Đang kiểm lại bản sửa.
+
+exec
+/bin/zsh -lc 'cd Bot_auto && P=$HOME/SacNuocAutoClick/.venv/bin/python; D=/private/tmp/hlm_dno.AUJB1mGb; A=/private/tmp/claude-501/s/457364351353/scratchpad/agent_td; export PYTHONDONTWRITEBYTECODE=1; do_dac/nang.sh "$P" -I "$D/nap_hlm_dno.py" cd53e51 tay | grep -E "''^SAI|''^True|''^False"; do_dac/nang.sh "$P" -I "$D/nap_hlm_dno.py" sua tay | grep -E "''^SAI|''^True|''^False"; wc -l "$D/tay2.txt"' in /Users/mai.ngx/BomberTool
+ succeeded in 2064ms:
+nice: setpriority: Operation not permitted
+SAI  điểm nửa ô · cột bên có tia ở cuối quãng, ô 143 bịt từ ô thứ tư: về tâm ngay 2
+SAI  điểm nửa ô · tia 98, bom bịt 112 giữa bước (chặn 143 = True): phím xuống cũ trượt 331,66 px², phải rời làn trước (326.11088, 260.0) 331.66320000000013 2
+SAI  điểm nửa ô · tia 98, bom bịt 112 giữa bước (chặn 143 = False): phím xuống cũ trượt 331,66 px², phải rời làn trước (326.11088, 260.0) 331.66320000000013 2
+SAI  điểm nửa ô · bom 112 đã hiện, tìm lại qua 82: không chọn làn khi phím xuống cũ còn trượt vào tia 98 [(82, 103.37203453453449, 103.37203453453449), (67, 103.49715965965962, 103.49715965965962), (52, 103.62228478478474, 1e+18)] 3
+SAI  điểm nửa ô · tia 112 tới khi phanh: +6,2 phải xét quãng phanh, +6,8 đã trong dải giữ thì đi ngang 2 0
+SAI  điểm nửa ô · luon bật: chỉ chờ đứng lệch, nhặt vẫn đi lệch trên đường tới chỗ rẽ 1 1 None 1
+False
+nice: setpriority: Operation not permitted
+True
+     254 /private/tmp/hlm_dno.AUJB1mGb/tay2.txt
+
+exec
+/bin/zsh -lc 'cd Bot_auto && P=$HOME/SacNuocAutoClick/.venv/bin/python; D=/private/tmp/hlm_dno.AUJB1mGb; A=/private/tmp/claude-501/s/457364351353/scratchpad/agent_td; export PYTHONDONTWRITEBYTECODE=1; do_dac/nang.sh "$P" -u nao_pro/kiem_pro.py --ban-tay > "$D/tay3.txt" 2>&1; k=$?; grep -c '"'ĐẠT ' \""'$D/tay3.txt"; grep -E '"'"'^SAI |Error:'"' \""'$D/tay3.txt" | cut -c1-190; tail -2 "$D/tay3.txt" | cut -c1-160; exit $k' in /Users/mai.ngx/BomberTool
+exec
+/bin/zsh -lc 'cd Bot_auto && P=$HOME/SacNuocAutoClick/.venv/bin/python; D=/private/tmp/hlm_dno.AUJB1mGb; A=/private/tmp/claude-501/s/457364351353/scratchpad/agent_td; export PYTHONDONTWRITEBYTECODE=1; grep -E '"'"'^SAI'"' \""'$D/tay3.txt" | cut -c1-100; wc -l "$D"/tay3.txt; git diff --check -- nao_pro; sed -n '"'1,34p' tai_lieu/ban_giao/buoc2_diem_nua_o_ban_giao.md | grep -E 'trận giả|giây|Tắt|kiểm' | cut -c1-215; cat \""'$D"/cd53e51*.txt | sed -E "s/; viec cho .*; pro_vong /; /;s/; chen .*//"' in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+      61 /private/tmp/hlm_dno.AUJB1mGb/tay3.txt
+  1. Đi TỚI ô nối khi đang có vòng nối cũng nhắm điểm nửa ô: công tắc con `dno.co_vong`, **để TẮT** (trận giả bật thì vòng xong ít hẳn, mục 4).
+ban TRONG, may (8,6) (10,3) | moi (30 s, hat 11): bom 26, DINH 0, het duong 0, doi phim 817/3615; TREN DUONG 1701/3615 (47 %): doc 883/1911, ngang 814/1699; {'lo_gio': 3, 'rut': 8, 'xong': 2, 'khong_muc_tieu': 3, 'het_vong': 1, 'dung_keo': 1}
+ban 5 khoi cung nhu Thuyen Chien, may (11,8) (4,9) (9,2) | moi (30 s, hat 11): bom 31, DINH 0, het duong 0, doi phim 701/3615; TREN DUONG 1462/3615 (40 %): doc 631/1638, ngang 827/1972; {'lo_gio': 4, 'rut': 6, 'cua_dong': 1, 'khong_muc_tieu': 4, 'xong': 2, 'chen': 1, 'dung_keo': 1}
+ban TRONG, may (8,6) (10,3) | moi (30 s, hat 7): bom 25, DINH 0, het duong 0, doi phim 803/3615; TREN DUONG 1704/3615 (47 %): doc 903/1875, ngang 801/1739; {'lo_gio': 4, 'rut': 4, 'xong': 4, 'dung_keo': 1, 'khong_muc_tieu': 1}
+ban 5 khoi cung nhu Thuyen Chien, may (11,8) (4,9) (9,2) | moi (30 s, hat 7): bom 31, DINH 0, het duong 0, doi phim 712/3615; TREN DUONG 1500/3615 (41 %): doc 863/1899, ngang 633/1711; {'lo_gio': 4, 'khong_muc_tieu': 3, 'dung_keo': 2, 'rut': 2, 'xong': 4}
+
+exec
+/bin/zsh -lc 'cd Bot_auto && P=$HOME/SacNuocAutoClick/.venv/bin/python; D=/private/tmp/hlm_dno.AUJB1mGb; A=/private/tmp/claude-501/s/457364351353/scratchpad/agent_td; export PYTHONDONTWRITEBYTECODE=1; rg -n '"'Vòng 2|30 s|7 và 11|co_vong|thu_dno' tai_lieu/ban_giao/buoc2_diem_nua_o_ban_giao.md | tail -12 | cut -c1-260; wc -l \""'$D"/tay3.txt; tail -1 "$D/tay3.txt" | cut -c1-100; rg -n '"'class San|self.bong = |self.khoang =' nao/duong.py" in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+88:- `dno.co_vong` BẬT (mặc định true) + `dno.ve_noi` 0,4 s: đi tới ô nối bằng điểm nửa ô; còn < 0,4 s tới giờ bấm quả kế (`kh["tha"]`) hoặc đang ở ô nối thì về cách đi cũ
+94:| vòng 1 (luon tắt, co_vong tắt) | 27, 29, 28, 24 % | 133 | 16 | 0 / 0 |
+95:| luon mọi việc, co_vong tắt | 31, 33, 43, 35 % | 108 | 3 | 0 / 0 |
+96:| luon mọi việc, co_vong bật, ve_noi 0,4 | 53, 41, 60, 46 % | 108 | 5 | 0 / 0 |
+97:| luon mọi việc, co_vong bật, ve_noi 0 | 53, 46, 62, 47 % | 106 | 6 | 0 / 0 |
+98:| **luon chỉ cho + nhặt, co_vong bật, ve_noi 0,4 (MẶC ĐỊNH)** | **47, 41, 47, 40 %** | **113** | **12** | 0 / 0 |
+99:| luon chỉ cho + nhặt, co_vong tắt | 31, 28, 29, 23 % | 119 | 10 | 0 / 0 |
+100:- Giả thuyết KHÔNG đúng: ve_noi 0,4 và 0 cho cùng số; co_vong bật / tắt không làm vòng kém (12 so với 10). Thứ làm bom và vòng tụt là cho MỌI việc (múa, nối...) tốn px để
+101:  vào điểm nửa ô (108 bom, 3–6 vòng xong). Giới hạn ở cho + nhặt giữ vòng xong 12 (bản tắt co_vong 10), bom 113 (bản tắt co_vong 119, cũ 124; chênh trong nhiễu nhưng vẫn thấp hơn chút).
+109:- Bàn tay đầy đủ: **237 ĐẠT / 1 SAI** (mã 1). SAI duy nhất: ca CŨ "đường nâng cao 1f" (đòi đang có vòng thì không đổi làn, viết cho `_huong_nc`): đúng thiết kế vì co_vong nay bật.
+110:  Đổi `dno.co_vong` = false thì ca này đạt (đã đạt ở vòng 1). Ca mới: 16 ca `kiem_diem_nua_o` đạt hết (thêm: luon chỉ cho + nhặt; múa đi giữa ở mặc định / farm / tắt; còn < ve_noi thì như cũ).
+114:  `pro_duong_khong` (vòng 1 → vòng 2, 3 trận cộng): co_vong 358 → 155, di_vong 680 → 1.071, het_lan 499 → 694, lich_no 131 → 208, hai_tia 193 → 274, lay_mon 63 → 70.
+      83 /private/tmp/hlm_dno.AUJB1mGb/tay3.txt
+ĐẠT  C sửa 1 · Ép phải bị trượt xuống, cuối quãng hết đường thì không ép giữ
+73:class San:
+80:        self.khoang = [()] * N; vao = ts["bien_vao"]; self.cam_qua = set()
+87:        self.bong = {cs(b.o) for b in ban.bong.values() if not b.mat}
+
+exec
+/bin/zsh -lc 'cd Bot_auto && P=$HOME/SacNuocAutoClick/.venv/bin/python; D=/private/tmp/hlm_dno.AUJB1mGb; A=/private/tmp/claude-501/s/457364351353/scratchpad/agent_td; export PYTHONDONTWRITEBYTECODE=1; wc -l "$D"/tay3.txt; grep -E "''^SAI " "$D/tay3.txt" | cut -c1-135; do_dac/nang.sh "$P" -I "$D/nap_hlm_dno.py" sua "$D/ranh_hlm_dno.py" && do_dac/nang.sh "$P" -I "$D/canh_hlm_dno.py" && MODE21=tat do_dac/nang.sh "$P" -I "$D/nap_hlm_dno.py" sua "$D/bam_hlm_dno.py"' in /Users/mai.ngx/BomberTool
+codex
+Mình đã thêm ca thứ sáu cho lúc bom đã hiện và đường mới rẽ lên qua ô 82. Cả 6 ca đều sai trên `cd53e51` và đạt trên bản sửa. Ca cũ có tia tới sau 530 ms cũng đã đạt. Mình đang chạy nốt bộ bàn tay và đối chiếu bản ghi.
+apply patch
+patch: completed
+/Users/mai.ngx/BomberTool/Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua1.md
+diff --git a/Bot_auto/nao_pro/duong_nc.py b/Bot_auto/nao_pro/duong_nc.py
+index 0fde21d169a60d795661b80d9908c1673ee3cd3b..d147dae1a9dc76424c3dedb3bb4216695131cbbe
+--- a/Bot_auto/nao_pro/duong_nc.py
++++ b/Bot_auto/nao_pro/duong_nc.py
+@@ -244,22 +244,26 @@
+         tia_ben = any(q % COT == cot + s for q in tia)
+         if tia_ben and not all(mo(san, cho, q + s) for q in o[len(gan):]):
+             ly = "het_lan"; continue
+-        if tia:
++        # Chỉ giả lập bom mới trong bước kế và phần trôi của phím cũ.
++        # Tia muộn hơn vẫn qua _vet_lan và kiểm chỗ bịt xa ở trên.
++        tia_truot = _tia(san, tia, now, now + c["nhip_dai"] + c["tre_p95"]) if tia else ()
++        if tia_truot:
+             from nap_mon import nap_mon
+             di_dung, = nap_mon("di_dung")
+             troi = v * c["tre_p95"]
+             # Phím còn giữ có thể ép vào bom vừa hiện, kể cả khi đường đã tìm lại.
+-            if giu is not None and nua_o.dinh(*di_dung.diem_truot(san, x, y, giu, troi, now), tia, v, nl):
++            if giu is not None and nua_o.dinh(*di_dung.diem_truot(san, x, y, giu, troi, now), tia_truot, v, nl):
+                 return None, 0, "het_lan"
+             if tia_ben:
+-                # Sang nhịp sau, phím dọc này đã là phím cũ. Thử bom hiện ngay khi
+-                # tới ngang tâm (hoặc ngay bây giờ nếu đã qua tâm), không sửa sân thật.
++                # Sang nhịp sau, phím dọc này đã là phím cũ. Thử ở vị trí gần
++                # tâm nhất có thể tới trước mẫu kế, không sửa sân thật.
+                 from types import SimpleNamespace
+                 bit = SimpleNamespace(luoi=san.luoi, khoang=san.khoang, bong=san.bong | {o[1]})
+                 hy = 2 if y1 > y else 3
+-                py = max(y, cy) if hy == 2 else min(y, cy)
++                dr = VEC[hy][1]
++                py = y + dr * min(v * c["nhip_dai"], max(0, dr * (cy - y)))
+                 p = di_dung.diem_truot(bit, x if tren else cx + s * D, py, hy, troi, now)
+-                if nua_o.dinh(*p, tia, v, nl):
++                if nua_o.dinh(*p, tia_truot, v, nl):
+                     ly = "het_lan"; continue
+         ung.append((s != s_cu, tia_ben, abs(ex - s * D), s))
+     if not ung: return None, 0, ly
+diff --git a/Bot_auto/nao_pro/kiem_pro.py b/Bot_auto/nao_pro/kiem_pro.py
+index cf614eadf653780887e02bbc5f6aabfad7bcafeb..518e69e3de2cfa50e186c6f699c2f5a62162930c
+--- a/Bot_auto/nao_pro/kiem_pro.py
++++ b/Bot_auto/nao_pro/kiem_pro.py
+@@ -1190,6 +1190,14 @@
+         dt = nua_o.chong(*p, [98])
+         xem(f"tia 98, bom bịt 112 giữa bước (chặn 143 = {chan}): phím xuống cũ trượt 331,66 px², phải rời làn trước",
+             abs(dt - 331.66) < 0.01 and h == 1, p, dt, h)
++    # Nếu bom đã hiện và đường mới đi lên, hướng xuống cũ vẫn có thể trượt phải.
++    n.now += 0.0125
++    s.now = n.cua.now = n.now
++    n.dang = ("cho", 52)
++    doi = s.tim2(317, 260).duong(52)
++    h = n._huong_diem(doi, 97, 317, 260, s.v, 2)
++    xem("bom 112 đã hiện, tìm lại qua 82: không chọn làn khi phím xuống cũ còn trượt vào tia 98",
++        doi[0][0] == 82 and h is None, doi, h)
+     # Ở mép phải 97, thân chỉ chạm một phần tia 112. Đứng ở +8 thì qua thước, trôi khi phanh thì dính.
+     n, _ = nao(ban(7, 6), lech=(14, 6.2))
+     n.dang = ("cho", 100)
+diff --git a/Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua1.md b/Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua1.md
+index 74e2afb0e0ba3cde45c1a7df4fa3cec94703e023..5564f1ddfa4977610d2103db48696a4d93350f9a
+--- a/Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua1.md
++++ b/Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua1.md
+@@ -2,11 +2,27 @@
+ 
+ Mốc so là cd53e51. Đối chứng khi tắt là 94bdb85.
+ 
+-## Phạm vi
+-- #5. Kiểm tra chỗ bịt xa và phím cũ trượt sát cột có tia.
+-- #6. Dùng chung dải giữ và dải miễn phanh.
+-- #7. Chỉ đứng chờ lệch khi làm việc `cho`. Giữ phần đi của nhặt.
++## Thay đổi
++- #5. `nao_pro/duong_nc.py` · `lan_doc_diem` đòi làn bên trống suốt quãng nếu có tia trong cửa sổ quét. Làn sạch vẫn nhìn 3 ô.
++- Dùng `di_dung.diem_truot` cho phím cũ trên sân hiện tại và cho phím dọc nếu bước tới bị bom mới bịt. Sân thử tách khỏi sân thật.
++- Bản sửa dở đã bác nhầm ca cũ đi dọc ổn định +17 px khi tia còn 530 ms mới tới. Nay chỉ thử trượt trong 1 nhịp dài cộng trôi p95 (30 + 28,5 ms). Thước quét làn và kiểm vật cản xa vẫn xét cả quãng.
++- #6. `duong_nc.py` · `lan_ngang_diem` dùng `dy_san_giu` 6,6–8,9 px như `_huong_diem` khi hàng dưới có lịch. Ngoài dải này thước xét thêm quãng phanh. Khi hàng dưới sạch vẫn dùng `dy_giu`.
++- #7. `duong_nc.py` · `DNO` và `thong_so_pro.json` · `nua_o.dno.dung_viec` chỉ còn `["cho"]`. `nao_pro.py` · `_huong_diem` không cho `luon` bỏ qua danh sách khi đứng. Phần đi của nhặt giữ nguyên.
++- `kiem_pro.py` · `kiem_diem_nua_o` chỉ thêm 6 ca. Không sửa ca cũ. Không đổi ngoài đề. Giữ `co_vong` bật, `tru` tắt.
+ 
+ ## Tự kiểm
+-Đang dựng lại các ca trên bản trước sửa.
+-<!-- DU -->
++Chạy từ Bot_auto. `P=~/SacNuocAutoClick/.venv/bin/python`, `D=/private/tmp/hlm_dno.AUJB1mGb`, `A=/private/tmp/claude-501/s/457364351353/scratchpad/agent_td`.
++Trong các lệnh dưới, `R` là mã bản gốc hoặc `sua` cho cây làm việc. Script nạp hai mô-đun não và JSON theo R, giữ bộ kiểm có ca mới.
++
++- `do_dac/nang.sh "$P" -I "$D/nap_hlm_dno.py" "$R" tay` · cd53e51 → sửa. 6 ca mới sai cả 6 → đạt cả 6.
++- Ô 143 bịt xa, tia cuối quãng ở 158. Hướng xuống → trái. Tia 98 và bom mới ở 112 sau 12,5 ms, có hoặc không chặn 143 đều xuống → trái. Nếu tiếp tục xuống, phím cũ trượt tới x = 326,11 và chồng 331,66 px². Khi tìm lại qua 82, não bỏ làn ngay.
++- Tia 112 tới sau 20 ms. Ở +6,2 px não bỏ căn xuống. Ở +6,8 px vẫn đi ngang. Ca cuối kiểm đứng chờ và đi nhặt.
++- `do_dac/nang.sh "$P" -I "$D/nap_hlm_dno.py" "$R" "$D/ranh_hlm_dno.py"` · từ tâm 97, phím xuống, 1 s, 3 nhịp × 14 độ trễ. Số ca sang ô kề trên 42 ca mỗi việc như sau.
++
++| Việc | cd53e51 | Sửa |
++|---|---:|---:|
++| Nhặt | 21 | 0 |
++| Farm | 14 | 0 |
++| Chờ | 21 | 21 |
++
++Số nhặt trước sửa khác 14/42 của phiên soi trên 967476d. Bản cd53e51 đã bật `luon` cho nhặt.
+
+exec
+/bin/zsh -lc 'cd Bot_auto && P=$HOME/SacNuocAutoClick/.venv/bin/python; D=/private/tmp/hlm_dno.AUJB1mGb; A=/private/tmp/claude-501/s/457364351353/scratchpad/agent_td; export PYTHONDONTWRITEBYTECODE=1; do_dac/nang.sh "$P" -I "$D/nap_hlm_dno.py" sua "$A/thu_dno.py" 30 7 moi > "$D/sua7.txt" && sed -E "s/; viec cho .*; pro_vong /; /;s/; chen .*//" "$D/sua7.txt" && do_dac/nang.sh "$P" -I "$D/nap_hlm_dno.py" sua "$A/thu_dno.py" 30 11 moi > "$D/sua11.txt" && sed -E "s/; viec cho .*; pro_vong /; /;s/; chen .*//" "$D/sua11.txt"' in /Users/mai.ngx/BomberTool
+ succeeded in 36918ms:
+     241 /private/tmp/hlm_dno.AUJB1mGb/tay3.txt
+nice: setpriority: Operation not permitted
+cho False 8.33 6 [(20, 3, 21.3, 80, 10)] [(25, 28, 21.3, 39, 11)]
+cho False 12.5 4 [(24, 31, 24.0, 32, 7)] [(25, 16, 24.0, 44, 8)]
+cho False 16.67 11 [(10, 1, 21.3, 17, 5)] [(25, 9, 21.3, 39, 6)]
+farm False 8.33 0 [] []
+farm False 12.5 0 [] []
+farm False 16.67 0 [] []
+nhat False 8.33 0 [] []
+nhat False 12.5 0 [] []
+nhat False 16.67 0 [] []
+nice: setpriority: Operation not permitted
+62.0 None []
+152.0 None []
+nice: setpriority: Operation not permitted
+tat 4000 01ee4b9531
+012959 tat (7746, '7803fbdc1cfb2a72f86faaed9a40e3b4d0c8cbfecd4822d01b081281114aa39e', '407de34c0bd8c87d50dbde0a48db98b762f6e2fc9fb615ebf8f6c851ace68c47', Counter({'khong_muc_tieu': 33, 'rut': 11, 'chen': 7, 'lo_gio': 6, 'xong': 6, 'het_vong': 2, 'dung_keo': 1}), Counter({'space': 114, 'dung_cho': 7}))
+
+exec
+/bin/zsh -lc 'cd Bot_auto && P=$HOME/SacNuocAutoClick/.venv/bin/python; D=/private/tmp/hlm_dno.AUJB1mGb; A=/private/tmp/claude-501/s/457364351353/scratchpad/agent_td; export PYTHONDONTWRITEBYTECODE=1; wc -l "$D/tay3.txt"; tail -2 "$D/tay3.txt" | cut -c1-140; grep -c "''^ĐẠT" "$D/tay3.txt"; grep -c "''^SAI" "$D/tay3.txt"; git diff --check -- nao_pro; git diff cd53e51 --stat -- nao_pro; git diff -U0 cd53e51 -- nao_pro | grep '"'"'^@@'"'" in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+     242 /private/tmp/hlm_dno.AUJB1mGb/tay3.txt
+ĐẠT  Đinh kiểu khiên: canh tới giây 0,76 mới bấm thì vẫn đợi Đinh hiện rồi nổ, không hao
+ĐẠT  A 232433 giây 165,13: máy thả #308 khoá sau lưng: 25 lượt, tắt đồ cứu, dính 0, hết đường 0
+232
+0
+ Bot_auto/nao_pro/duong_nc.py       | 40 ++++++++++++++++++++++++------
+ Bot_auto/nao_pro/kiem_pro.py       | 51 ++++++++++++++++++++++++++++++++++++++
+ Bot_auto/nao_pro/nao_pro.py        |  6 ++---
+ Bot_auto/nao_pro/thong_so_pro.json |  2 +-
+ 4 files changed, 88 insertions(+), 11 deletions(-)
+@@ -205 +205 @@ DNO = {
+@@ -211 +211 @@ DNO = {
+@@ -226,2 +226,2 @@ def lan_doc_diem(san, c, nl, x, y, v, o, sau, now, cho=(), tra=None, s_cu=None,
+@@ -244 +244,25 @@ def lan_doc_diem(san, c, nl, x, y, v, o, sau, now, cho=(), tra=None, s_cu=None,
+@@ -264 +288,3 @@ def lan_ngang_diem(san, c, dm, nl, x, y, v, o, sau, now, cho=(), tra=None, dy_cu
+@@ -266 +292 @@ def lan_ngang_diem(san, c, dm, nl, x, y, v, o, sau, now, cho=(), tra=None, dy_cu
+@@ -1169,0 +1170,51 @@ def kiem_diem_nua_o():
+@@ -1267 +1267 @@ class NaoPro(VongNoi, BoNao):
+@@ -1288,2 +1288,2 @@ class NaoPro(VongNoi, BoNao):
+@@ -59 +59 @@
+
+exec
+/bin/zsh -lc 'cd Bot_auto && P=$HOME/SacNuocAutoClick/.venv/bin/python; D=/private/tmp/hlm_dno.AUJB1mGb; A=/private/tmp/claude-501/s/457364351353/scratchpad/agent_td; export PYTHONDONTWRITEBYTECODE=1; sed -n '"'50,59p' nao_pro/thong_so_pro.json | cut -c1-215; sed -n '26,56p' \""'$A/thu_dno.py" | cut -c1-160; ls -l "$D"/sua*.txt' in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+  "cham": {"het_kim": 3, "lao_sau": 0.3, "_lao_sau": "nhốt quá ngần này giây mới đáng tiêu khiên lao tới (232748 giây 72,3: tự thoát lần 4 sau 0,40 s, phí khiên)", "tin_het_kim": 0.9, "_het_kim": "ĐẾM CHỈ LẦN TỰ THO
+    "_": "nhốt quá hong_cuu giây chưa thoát = hết đồ cứu -> lao tới chạm. som: THỬ NGHIỆM với máy: chạm ngay lúc vừa nhốt khi cách <= gan_px và xác suất nó còn nhốt lúc mình tới >= p_min. con_nhot: đo 104 lần máy th
+  "rinh": {"truoc": [0.75, 1.9], "nghi": 0.09, "xa": 8, "min": 0.12, "_": "đứng sẵn gần gốc còn truoc[0]..truoc[1] giây; chỉ xét ô thả cách mình <= xa ô; min = mức phủ vùng địch tối thiểu"},
+  "pet": {"ma": "Pet051", "cho": 0.12, "toi_da": 2, "dich_kip": 0.45},
+  "khoan": {"den_gio": 9, "toi_da": 3, "cho": 0.3},
+  "sam_dai": 14.99, "sam_sap_het": 2.8,
+  "nua_o": {"duong_nang_cao": true,
+    "dnc": {"doc": true, "ngang": true, "dung": true, "farm": true, "thoat": true, "co_vong": false, "sat_tia": true, "thong_tha": ["cho"], "dx": 17.0, "dy": [8.5, 11.5], "tra": 2.0, "tra_thong_tha": 18.0, "tre_p95"
+    "_dnc": "ĐƯỜNG MOVE NÂNG CAO (bước 2 mở lại, 21/12/2026; luật + mặc định + nghĩa từng số: nao_pro/duong_nc.py MAC_DINH; não: NaoPro._huong_nc; bàn giao: tai_lieu/ban_giao/buoc2_viec1_ban_giao.md). duong_nang_cao
+    "diem_nua_o": true, "dno": {"co_vong": true, "tru": false, "luon": true, "dung_viec": ["cho"]},
+                t = s["t"] + 0.0083; v = 33.3 * 10
+                if giu is not None:
+                    nx, ny = x + VEC[giu][0] * v * 0.0083, y + VEC[giu][1] * v * 0.0083
+                    if 16 <= nx <= 15 * 40 - 16 and 0 <= ny <= 13 * 40 - 20: x, y = nx, ny
+                for z in list(cho):
+                    if t >= z[0]: cho.remove(z); ma += 1; bong.append(Bong(ma, z[1] % COT, z[1] // COT, 0, 0, 5, "B")); no[ma] = z[0] - 0.08 + 2.975; n.tt.bong_
+                den = {b.id for b in bong if t >= no[b.id]}
+                if den:
+                    tia = set(); moi = True
+                    while moi:
+                        moi = False
+                        for b in bong:
+                            if b.id in den and b.id not in tia_da(tia, b): tia |= set(o_phu(ban.luoi, b.r * COT + b.c, 5)[0]) | {("id", b.id)}; moi = True
+                        for b in bong:
+                            if b.id not in den and b.r * COT + b.c in tia: den.add(b.id); moi = True
+                    chay.append((t + 0.45, {i for i in tia if not isinstance(i, tuple)})); bong = [b for b in bong if b.id not in den]
+                chay = [z for z in chay if z[0] > t]
+                dang_tia = set().union(*[z[1] for z in chay]) if chay else set()
+                if dang_tia and t - t_dinh > 1.0 and nguy.trung_hop(x, y, [(i % COT, i // COT) for i in dang_tia], n.so): dinh += 1; t_dinh = t
+                ng = [dict(z) for z in s["nguoi"]]; ng[0].update(x=x, y=y, x2=x, y2=y); s = {**s, "t": t, "gio": s["gio"] + 0.0083, "nguoi": ng}; cu = ban.mau
+                sks = ban.cap_nhat(cu._replace(t=t, gio=s["gio"], nguoi=(cu.nguoi[0]._replace(x=x, y=y, x2=x, y2=y),) + cu.nguoi[1:], bong=tuple(bong))); tam.ca
+                q = n.quyet(ban, tam, s, sks, giu)
+                if q.space: cho.append((t + 0.08, int((y + 4) // 40) * COT + int(x // 40))); so_bom += 1
+                c, r = int(x // 40), int((y + 4) // 40); dx, dy = x - (c * 40 + 20), y - (r * 40 + 20)
+                mv = "yen" if giu is None else "doc" if giu in (2, 3) else "ngang"; T[mv] += 1
+                if abs(dx) >= 15 and mv != "ngang": T[mv + "_cot"] += 1
+                if 6.2 <= dy < 16 and mv != "doc": T[mv + "_hang"] += 1
+                viec[q.viec] += 1; doi += q.huong != cu_h; cu_h = q.huong; giu = q.huong
+                T["co_vong"] += n.kh is not None; T["tt"] += getattr(n, "_dnc_tt", None) is not None; T["tren"] += bool(abs(dx) >= 15 and mv != "ngang" or 6.2 <
+                if q.viec == "cho": T["cho_" + mv] += 1; T["cho_tren"] += bool(abs(dx) >= 15 and mv != "ngang" or 6.2 <= dy < 16 and mv != "doc")
+        ev = collections.Counter(k for k, _ in sk)
+-rw-r--r--@ 1 mai.ngx  wheel  423 Dec 22 07:01 /private/tmp/hlm_dno.AUJB1mGb/sua7.txt
+
+exec
+/bin/zsh -lc 'cd Bot_auto && P=$HOME/SacNuocAutoClick/.venv/bin/python; D=/private/tmp/hlm_dno.AUJB1mGb; A=/private/tmp/claude-501/s/457364351353/scratchpad/agent_td; export PYTHONDONTWRITEBYTECODE=1; sed -n '"'57p' nao_pro/thong_so_pro.json; wc -l \""'$D/tay3.txt"; git diff --numstat HEAD -- nao_pro; ls -l "$D"/sua*.txt' in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+    "dnc": {"doc": true, "ngang": true, "dung": true, "farm": true, "thoat": true, "co_vong": false, "sat_tia": true, "thong_tha": ["cho"], "dx": 17.0, "dy": [8.5, 11.5], "tra": 2.0, "tra_thong_tha": 18.0, "tre_p95": 0.0285},
+     242 /private/tmp/hlm_dno.AUJB1mGb/tay3.txt
+33	7	Bot_auto/nao_pro/duong_nc.py
+51	0	Bot_auto/nao_pro/kiem_pro.py
+3	3	Bot_auto/nao_pro/nao_pro.py
+1	1	Bot_auto/nao_pro/thong_so_pro.json
+-rw-r--r--@ 1 mai.ngx  wheel  423 Dec 22 07:01 /private/tmp/hlm_dno.AUJB1mGb/sua7.txt
+
+ succeeded in 77244ms:
+244
+ĐẠT  Đinh lướt: não không chốt thì không bấm gì
+ĐẠT  Đinh lướt: bị hoãn giữa chừng rồi vẫn nổ đúng, không dính
+
+apply patch
+patch: completed
+/Users/mai.ngx/BomberTool/Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua1.md
+diff --git a/Bot_auto/nao_pro/duong_nc.py b/Bot_auto/nao_pro/duong_nc.py
+index 0fde21d169a60d795661b80d9908c1673ee3cd3b..d147dae1a9dc76424c3dedb3bb4216695131cbbe
+--- a/Bot_auto/nao_pro/duong_nc.py
++++ b/Bot_auto/nao_pro/duong_nc.py
+@@ -244,22 +244,26 @@
+         tia_ben = any(q % COT == cot + s for q in tia)
+         if tia_ben and not all(mo(san, cho, q + s) for q in o[len(gan):]):
+             ly = "het_lan"; continue
+-        if tia:
++        # Chỉ giả lập bom mới trong bước kế và phần trôi của phím cũ.
++        # Tia muộn hơn vẫn qua _vet_lan và kiểm chỗ bịt xa ở trên.
++        tia_truot = _tia(san, tia, now, now + c["nhip_dai"] + c["tre_p95"]) if tia else ()
++        if tia_truot:
+             from nap_mon import nap_mon
+             di_dung, = nap_mon("di_dung")
+             troi = v * c["tre_p95"]
+             # Phím còn giữ có thể ép vào bom vừa hiện, kể cả khi đường đã tìm lại.
+-            if giu is not None and nua_o.dinh(*di_dung.diem_truot(san, x, y, giu, troi, now), tia, v, nl):
++            if giu is not None and nua_o.dinh(*di_dung.diem_truot(san, x, y, giu, troi, now), tia_truot, v, nl):
+                 return None, 0, "het_lan"
+             if tia_ben:
+-                # Sang nhịp sau, phím dọc này đã là phím cũ. Thử bom hiện ngay khi
+-                # tới ngang tâm (hoặc ngay bây giờ nếu đã qua tâm), không sửa sân thật.
++                # Sang nhịp sau, phím dọc này đã là phím cũ. Thử ở vị trí gần
++                # tâm nhất có thể tới trước mẫu kế, không sửa sân thật.
+                 from types import SimpleNamespace
+                 bit = SimpleNamespace(luoi=san.luoi, khoang=san.khoang, bong=san.bong | {o[1]})
+                 hy = 2 if y1 > y else 3
+-                py = max(y, cy) if hy == 2 else min(y, cy)
++                dr = VEC[hy][1]
++                py = y + dr * min(v * c["nhip_dai"], max(0, dr * (cy - y)))
+                 p = di_dung.diem_truot(bit, x if tren else cx + s * D, py, hy, troi, now)
+-                if nua_o.dinh(*p, tia, v, nl):
++                if nua_o.dinh(*p, tia_truot, v, nl):
+                     ly = "het_lan"; continue
+         ung.append((s != s_cu, tia_ben, abs(ex - s * D), s))
+     if not ung: return None, 0, ly
+diff --git a/Bot_auto/nao_pro/kiem_pro.py b/Bot_auto/nao_pro/kiem_pro.py
+index cf614eadf653780887e02bbc5f6aabfad7bcafeb..518e69e3de2cfa50e186c6f699c2f5a62162930c
+--- a/Bot_auto/nao_pro/kiem_pro.py
++++ b/Bot_auto/nao_pro/kiem_pro.py
+@@ -1190,6 +1190,14 @@
+         dt = nua_o.chong(*p, [98])
+         xem(f"tia 98, bom bịt 112 giữa bước (chặn 143 = {chan}): phím xuống cũ trượt 331,66 px², phải rời làn trước",
+             abs(dt - 331.66) < 0.01 and h == 1, p, dt, h)
++    # Nếu bom đã hiện và đường mới đi lên, hướng xuống cũ vẫn có thể trượt phải.
++    n.now += 0.0125
++    s.now = n.cua.now = n.now
++    n.dang = ("cho", 52)
++    doi = s.tim2(317, 260).duong(52)
++    h = n._huong_diem(doi, 97, 317, 260, s.v, 2)
++    xem("bom 112 đã hiện, tìm lại qua 82: không chọn làn khi phím xuống cũ còn trượt vào tia 98",
++        doi[0][0] == 82 and h is None, doi, h)
+     # Ở mép phải 97, thân chỉ chạm một phần tia 112. Đứng ở +8 thì qua thước, trôi khi phanh thì dính.
+     n, _ = nao(ban(7, 6), lech=(14, 6.2))
+     n.dang = ("cho", 100)
+diff --git a/Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua1.md b/Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua1.md
+index 74e2afb0e0ba3cde45c1a7df4fa3cec94703e023..3f8ddc7a60711cc43af63e19cea4208015ba09f0
+--- a/Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua1.md
++++ b/Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua1.md
+@@ -2,11 +2,31 @@
+ 
+ Mốc so là cd53e51. Đối chứng khi tắt là 94bdb85.
+ 
+-## Phạm vi
+-- #5. Kiểm tra chỗ bịt xa và phím cũ trượt sát cột có tia.
+-- #6. Dùng chung dải giữ và dải miễn phanh.
+-- #7. Chỉ đứng chờ lệch khi làm việc `cho`. Giữ phần đi của nhặt.
++## Thay đổi
++- #5. `nao_pro/duong_nc.py` · `lan_doc_diem` đòi làn bên trống suốt quãng nếu có tia trong cửa sổ quét. Làn sạch vẫn nhìn 3 ô.
++- Dùng `di_dung.diem_truot` cho phím cũ trên sân hiện tại và cho phím dọc nếu bước tới bị bom mới bịt. Sân thử tách khỏi sân thật.
++- Bản sửa dở đã bác nhầm ca cũ đi dọc ổn định +17 px khi tia còn 530 ms mới tới. Nay chỉ thử trượt trong 1 nhịp dài cộng trôi p95 (30 + 28,5 ms). Thước quét làn và kiểm vật cản xa vẫn xét cả quãng.
++- #6. `duong_nc.py` · `lan_ngang_diem` dùng `dy_san_giu` 6,6–8,9 px như `_huong_diem` khi hàng dưới có lịch. Ngoài dải này thước xét thêm quãng phanh. Khi hàng dưới sạch vẫn dùng `dy_giu`.
++- #7. `duong_nc.py` · `DNO` và `thong_so_pro.json` · `nua_o.dno.dung_viec` chỉ còn `["cho"]`. `nao_pro.py` · `_huong_diem` không cho `luon` bỏ qua danh sách khi đứng. Phần đi của nhặt giữ nguyên.
++- `kiem_pro.py` · `kiem_diem_nua_o` chỉ thêm 6 ca. Không sửa ca cũ. Không đổi ngoài đề. Giữ `co_vong` bật, `tru` tắt.
+ 
+ ## Tự kiểm
+-Đang dựng lại các ca trên bản trước sửa.
+-<!-- DU -->
++Chạy từ Bot_auto. `P=~/SacNuocAutoClick/.venv/bin/python`, `D=/private/tmp/hlm_dno.AUJB1mGb`, `A=/private/tmp/claude-501/s/457364351353/scratchpad/agent_td`.
++Trong các lệnh dưới, `R` là mã bản gốc hoặc `sua` cho cây làm việc. Script nạp hai mô-đun não và JSON theo R, giữ bộ kiểm có ca mới.
++
++- `do_dac/nang.sh "$P" -I "$D/nap_hlm_dno.py" "$R" tay` · cd53e51 → sửa. 6 ca mới sai cả 6 → đạt cả 6.
++- Ô 143 bịt xa, tia cuối quãng ở 158. Hướng xuống → trái. Tia 98 và bom mới ở 112 sau 12,5 ms, có hoặc không chặn 143 đều xuống → trái. Nếu tiếp tục xuống, phím cũ trượt tới x = 326,11 và chồng 331,66 px². Khi tìm lại qua 82, não bỏ làn ngay.
++- Tia 112 tới sau 20 ms. Ở +6,2 px não bỏ căn xuống. Ở +6,8 px vẫn đi ngang. Ca cuối kiểm đứng chờ và đi nhặt.
++- `do_dac/nang.sh "$P" -I "$D/nap_hlm_dno.py" "$R" "$D/ranh_hlm_dno.py"` · từ tâm 97, phím xuống, 1 s, 3 nhịp × 14 độ trễ. Số ca sang ô kề trên 42 ca mỗi việc như sau.
++
++| Việc | cd53e51 | Sửa |
++|---|---:|---:|
++| Nhặt | 21 | 0 |
++| Farm | 14 | 0 |
++| Chờ | 21 | 21 |
++
++Số nhặt trước sửa khác 14/42 của phiên soi trên 967476d. Bản cd53e51 đã bật `luon` cho nhặt.
++
++- `do_dac/nang.sh "$P" -I "$D/canh_hlm_dno.py"` · `do/canh.py` trận 060749, mỗi cảnh 5 s, trễ 1 nhịp. Từ 62,0 s và 152,0 s đều dính 0, hết đường 0.
++- `MODE21=tat do_dac/nang.sh "$P" -I "$D/nap_hlm_dno.py" "$R" "$D/bam_hlm_dno.py"` · 94bdb85 và bản sửa tắt điểm nửa ô. Trận 012959, hạt 20261222, đồng hồ 100, hướng thật và byte kíp từ bản ghi.
++- Trùng cả 7.746 quyết định đủ trường kèm món, 114 Space, 6 vòng xong. SHA-256 `7803fbdc1cfb2a72f86faaed9a40e3b4d0c8cbfecd4822d01b081281114aa39e`.
+
+codex
+Bàn tay đã đạt 244/244. Hai cảnh 060749 đều không dính và không hết đường. Khi tắt đi nửa ô, cả 7.746 quyết định kèm món của trận 012959 cho cùng mã băm với `94bdb85`. Mình đang đối chiếu số bom và vòng xong ở trận giả.
+ succeeded in 52407ms:
+nice: setpriority: Operation not permitted
+ban TRONG, may (8,6) (10,3) | moi (30 s, hat 7): bom 30, DINH 0, het duong 0, doi phim 727/3615; TREN DUONG 1504/3615 (42 %): doc 747/1772, ngang 737/1822; {'lo_gio': 3, 'rut': 7, 'xong': 2, 'chen': 1, 'dung_keo': 3}
+ban 5 khoi cung nhu Thuyen Chien, may (11,8) (4,9) (9,2) | moi (30 s, hat 7): bom 28, DINH 0, het duong 0, doi phim 776/3615; TREN DUONG 1486/3615 (41 %): doc 739/1842, ngang 745/1770; {'lo_gio': 7, 'khong_muc_tieu': 4, 'dung_keo': 1, 'rut': 3, 'het_vong': 1, 'xong': 2, 'chen': 1, 'cua_dong': 1}
+nice: setpriority: Operation not permitted
+ban TRONG, may (8,6) (10,3) | moi (30 s, hat 11): bom 28, DINH 0, het duong 0, doi phim 863/3615; TREN DUONG 1753/3615 (48 %): doc 877/1756, ngang 870/1852; {'lo_gio': 3, 'rut': 7, 'het_vong': 1, 'dung_keo': 3, 'xong': 1, 'khong_muc_tieu': 1, 'chen': 1, 'cua_dong': 1}
+ban 5 khoi cung nhu Thuyen Chien, may (11,8) (4,9) (9,2) | moi (30 s, hat 11): bom 29, DINH 0, het duong 0, doi phim 679/3615; TREN DUONG 1479/3615 (41 %): doc 766/1747, ngang 711/1865; {'lo_gio': 5, 'rut': 1, 'chen': 2, 'khong_muc_tieu': 5, 'xong': 2, 'dung_keo': 1, 'cua_dong': 1}
+
+exec
+/bin/zsh -lc 'cd Bot_auto && P=$HOME/SacNuocAutoClick/.venv/bin/python; D=/private/tmp/hlm_dno.AUJB1mGb; A=/private/tmp/claude-501/s/457364351353/scratchpad/agent_td; export PYTHONDONTWRITEBYTECODE=1; grep -c '"'"'^ĐẠT'"' \""'$D/tay3.txt"; grep -c '"'"'^SAI'"' \""'$D/tay3.txt"; git diff HEAD --check -- nao_pro; wc -l tai_lieu/phan_tich/20261222_diem_nua_o_sua1.md; git diff -U0 HEAD -- nao_pro/thong_so_pro.json | tail -3' in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+244
+0
+      32 tai_lieu/phan_tich/20261222_diem_nua_o_sua1.md
+@@ -59 +59 @@
+-    "diem_nua_o": true, "dno": {"co_vong": true, "tru": false, "luon": true},
++    "diem_nua_o": true, "dno": {"co_vong": true, "tru": false, "luon": true, "dung_viec": ["cho"]},
+
+exec
+/bin/zsh -lc "cd Bot_auto && git status --short -- nao_pro; sed -n '1,36p' tai_lieu/phan_tich/20261222_diem_nua_o_sua1.md" in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+ M nao_pro/duong_nc.py
+ M nao_pro/kiem_pro.py
+ M nao_pro/nao_pro.py
+ M nao_pro/thong_so_pro.json
+# Đi nửa ô trước lô 21 · vòng sửa 1
+
+Mốc so là cd53e51. Đối chứng khi tắt là 94bdb85.
+
+## Thay đổi
+- #5. `nao_pro/duong_nc.py` · `lan_doc_diem` đòi làn bên trống suốt quãng nếu có tia trong cửa sổ quét. Làn sạch vẫn nhìn 3 ô.
+- Dùng `di_dung.diem_truot` cho phím cũ trên sân hiện tại và cho phím dọc nếu bước tới bị bom mới bịt. Sân thử tách khỏi sân thật.
+- Bản sửa dở đã bác nhầm ca cũ đi dọc ổn định +17 px khi tia còn 530 ms mới tới. Nay chỉ thử trượt trong 1 nhịp dài cộng trôi p95 (30 + 28,5 ms). Thước quét làn và kiểm vật cản xa vẫn xét cả quãng.
+- #6. `duong_nc.py` · `lan_ngang_diem` dùng `dy_san_giu` 6,6–8,9 px như `_huong_diem` khi hàng dưới có lịch. Ngoài dải này thước xét thêm quãng phanh. Khi hàng dưới sạch vẫn dùng `dy_giu`.
+- #7. `duong_nc.py` · `DNO` và `thong_so_pro.json` · `nua_o.dno.dung_viec` chỉ còn `["cho"]`. `nao_pro.py` · `_huong_diem` không cho `luon` bỏ qua danh sách khi đứng. Phần đi của nhặt giữ nguyên.
+- `kiem_pro.py` · `kiem_diem_nua_o` chỉ thêm 6 ca. Không sửa ca cũ. Không đổi ngoài đề. Giữ `co_vong` bật, `tru` tắt.
+
+## Tự kiểm
+Chạy từ Bot_auto. `P=~/SacNuocAutoClick/.venv/bin/python`, `D=/private/tmp/hlm_dno.AUJB1mGb`, `A=/private/tmp/claude-501/s/457364351353/scratchpad/agent_td`.
+Trong các lệnh dưới, `R` là mã bản gốc hoặc `sua` cho cây làm việc. Script nạp hai mô-đun não và JSON theo R, giữ bộ kiểm có ca mới.
+
+- `do_dac/nang.sh "$P" -I "$D/nap_hlm_dno.py" "$R" tay` · cd53e51 → sửa. 6 ca mới sai cả 6 → đạt cả 6.
+- Ô 143 bịt xa, tia cuối quãng ở 158. Hướng xuống → trái. Tia 98 và bom mới ở 112 sau 12,5 ms, có hoặc không chặn 143 đều xuống → trái. Nếu tiếp tục xuống, phím cũ trượt tới x = 326,11 và chồng 331,66 px². Khi tìm lại qua 82, não bỏ làn ngay.
+- Tia 112 tới sau 20 ms. Ở +6,2 px não bỏ căn xuống. Ở +6,8 px vẫn đi ngang. Ca cuối kiểm đứng chờ và đi nhặt.
+- `do_dac/nang.sh "$P" -I "$D/nap_hlm_dno.py" "$R" "$D/ranh_hlm_dno.py"` · từ tâm 97, phím xuống, 1 s, 3 nhịp × 14 độ trễ. Số ca sang ô kề trên 42 ca mỗi việc như sau.
+
+| Việc | cd53e51 | Sửa |
+|---|---:|---:|
+| Nhặt | 21 | 0 |
+| Farm | 14 | 0 |
+| Chờ | 21 | 21 |
+
+Số nhặt trước sửa khác 14/42 của phiên soi trên 967476d. Bản cd53e51 đã bật `luon` cho nhặt.
+
+- `do_dac/nang.sh "$P" -I "$D/canh_hlm_dno.py"` · `do/canh.py` trận 060749, mỗi cảnh 5 s, trễ 1 nhịp. Từ 62,0 s và 152,0 s đều dính 0, hết đường 0.
+- `MODE21=tat do_dac/nang.sh "$P" -I "$D/nap_hlm_dno.py" "$R" "$D/bam_hlm_dno.py"` · 94bdb85 và bản sửa tắt điểm nửa ô. Trận 012959, hạt 20261222, đồng hồ 100, hướng thật và byte kíp từ bản ghi.
+- Trùng cả 7.746 quyết định đủ trường kèm món, 114 Space, 6 vòng xong. SHA-256 `7803fbdc1cfb2a72f86faaed9a40e3b4d0c8cbfecd4822d01b081281114aa39e`.
+
+apply patch
+patch: completed
+/private/tmp/hlm_dno.AUJB1mGb/nap_hlm_dno.py
+diff --git a//private/tmp/hlm_dno.AUJB1mGb/nap_hlm_dno.py b//private/tmp/hlm_dno.AUJB1mGb/nap_hlm_dno.py
+index 155d25296e5715cfa6f6fb1fb2c583284579d0ef..15aa533280f77e8fe3dda2823ae2695d3ac0c6f0
+--- a//private/tmp/hlm_dno.AUJB1mGb/nap_hlm_dno.py
++++ b//private/tmp/hlm_dno.AUJB1mGb/nap_hlm_dno.py
+@@ -2,17 +2,19 @@
+ def nguon(f):return subprocess.check_output(['git','show',rev+':Bot_auto/nao_pro/'+f])
+ class Nen(importlib.abc.MetaPathFinder,importlib.abc.Loader):
+  def find_spec(self,name,path,target=None):
+-  if rev!='sua' and name in ('nao_pro','duong_nc'):return importlib.util.spec_from_loader(name,self)
++  if rev!='sua' and name in ('nao_pro','duong_nc') and (not chi7 or name=='duong_nc'):return importlib.util.spec_from_loader(name,self)
+  def exec_module(self,mod):
+   mod.__file__=os.path.abspath('nao_pro/'+mod.__name__+'.py')
+   exec(compile(nguon(mod.__name__+'.py'),mod.__file__,'exec'),mod.__dict__)
+ def main():
+- global rev
++ global rev,chi7
+  rev=sys.argv.pop(1)
++ chi7=rev=='chi7'
++ if chi7:rev='cd53e51'
+  sys.meta_path.insert(0,Nen())
+  sys.path[:0]=[os.path.abspath(p) for p in ('nao_pro','nao','do_dac')]
+  import kiem_pro as kp
+- if rev!='sua':
++ if rev!='sua' and not chi7:
+   ts=nguon('thong_so_pro.json')
+   kp.doc_tsp=lambda:json.loads(ts)
+  if sys.argv[1]=='tay':
+diff --git a/Bot_auto/nao_pro/duong_nc.py b/Bot_auto/nao_pro/duong_nc.py
+index 0fde21d169a60d795661b80d9908c1673ee3cd3b..d147dae1a9dc76424c3dedb3bb4216695131cbbe
+--- a/Bot_auto/nao_pro/duong_nc.py
++++ b/Bot_auto/nao_pro/duong_nc.py
+@@ -244,22 +244,26 @@
+         tia_ben = any(q % COT == cot + s for q in tia)
+         if tia_ben and not all(mo(san, cho, q + s) for q in o[len(gan):]):
+             ly = "het_lan"; continue
+-        if tia:
++        # Chỉ giả lập bom mới trong bước kế và phần trôi của phím cũ.
++        # Tia muộn hơn vẫn qua _vet_lan và kiểm chỗ bịt xa ở trên.
++        tia_truot = _tia(san, tia, now, now + c["nhip_dai"] + c["tre_p95"]) if tia else ()
++        if tia_truot:
+             from nap_mon import nap_mon
+             di_dung, = nap_mon("di_dung")
+             troi = v * c["tre_p95"]
+             # Phím còn giữ có thể ép vào bom vừa hiện, kể cả khi đường đã tìm lại.
+-            if giu is not None and nua_o.dinh(*di_dung.diem_truot(san, x, y, giu, troi, now), tia, v, nl):
++            if giu is not None and nua_o.dinh(*di_dung.diem_truot(san, x, y, giu, troi, now), tia_truot, v, nl):
+                 return None, 0, "het_lan"
+             if tia_ben:
+-                # Sang nhịp sau, phím dọc này đã là phím cũ. Thử bom hiện ngay khi
+-                # tới ngang tâm (hoặc ngay bây giờ nếu đã qua tâm), không sửa sân thật.
++                # Sang nhịp sau, phím dọc này đã là phím cũ. Thử ở vị trí gần
++                # tâm nhất có thể tới trước mẫu kế, không sửa sân thật.
+                 from types import SimpleNamespace
+                 bit = SimpleNamespace(luoi=san.luoi, khoang=san.khoang, bong=san.bong | {o[1]})
+                 hy = 2 if y1 > y else 3
+-                py = max(y, cy) if hy == 2 else min(y, cy)
++                dr = VEC[hy][1]
++                py = y + dr * min(v * c["nhip_dai"], max(0, dr * (cy - y)))
+                 p = di_dung.diem_truot(bit, x if tren else cx + s * D, py, hy, troi, now)
+-                if nua_o.dinh(*p, tia, v, nl):
++                if nua_o.dinh(*p, tia_truot, v, nl):
+                     ly = "het_lan"; continue
+         ung.append((s != s_cu, tia_ben, abs(ex - s * D), s))
+     if not ung: return None, 0, ly
+diff --git a/Bot_auto/nao_pro/kiem_pro.py b/Bot_auto/nao_pro/kiem_pro.py
+index cf614eadf653780887e02bbc5f6aabfad7bcafeb..518e69e3de2cfa50e186c6f699c2f5a62162930c
+--- a/Bot_auto/nao_pro/kiem_pro.py
++++ b/Bot_auto/nao_pro/kiem_pro.py
+@@ -1190,6 +1190,14 @@
+         dt = nua_o.chong(*p, [98])
+         xem(f"tia 98, bom bịt 112 giữa bước (chặn 143 = {chan}): phím xuống cũ trượt 331,66 px², phải rời làn trước",
+             abs(dt - 331.66) < 0.01 and h == 1, p, dt, h)
++    # Nếu bom đã hiện và đường mới đi lên, hướng xuống cũ vẫn có thể trượt phải.
++    n.now += 0.0125
++    s.now = n.cua.now = n.now
++    n.dang = ("cho", 52)
++    doi = s.tim2(317, 260).duong(52)
++    h = n._huong_diem(doi, 97, 317, 260, s.v, 2)
++    xem("bom 112 đã hiện, tìm lại qua 82: không chọn làn khi phím xuống cũ còn trượt vào tia 98",
++        doi[0][0] == 82 and h is None, doi, h)
+     # Ở mép phải 97, thân chỉ chạm một phần tia 112. Đứng ở +8 thì qua thước, trôi khi phanh thì dính.
+     n, _ = nao(ban(7, 6), lech=(14, 6.2))
+     n.dang = ("cho", 100)
+diff --git a/Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua1.md b/Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua1.md
+index 74e2afb0e0ba3cde45c1a7df4fa3cec94703e023..3f8ddc7a60711cc43af63e19cea4208015ba09f0
+--- a/Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua1.md
++++ b/Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua1.md
+@@ -2,11 +2,31 @@
+ 
+ Mốc so là cd53e51. Đối chứng khi tắt là 94bdb85.
+ 
+-## Phạm vi
+-- #5. Kiểm tra chỗ bịt xa và phím cũ trượt sát cột có tia.
+-- #6. Dùng chung dải giữ và dải miễn phanh.
+-- #7. Chỉ đứng chờ lệch khi làm việc `cho`. Giữ phần đi của nhặt.
++## Thay đổi
++- #5. `nao_pro/duong_nc.py` · `lan_doc_diem` đòi làn bên trống suốt quãng nếu có tia trong cửa sổ quét. Làn sạch vẫn nhìn 3 ô.
++- Dùng `di_dung.diem_truot` cho phím cũ trên sân hiện tại và cho phím dọc nếu bước tới bị bom mới bịt. Sân thử tách khỏi sân thật.
++- Bản sửa dở đã bác nhầm ca cũ đi dọc ổn định +17 px khi tia còn 530 ms mới tới. Nay chỉ thử trượt trong 1 nhịp dài cộng trôi p95 (30 + 28,5 ms). Thước quét làn và kiểm vật cản xa vẫn xét cả quãng.
++- #6. `duong_nc.py` · `lan_ngang_diem` dùng `dy_san_giu` 6,6–8,9 px như `_huong_diem` khi hàng dưới có lịch. Ngoài dải này thước xét thêm quãng phanh. Khi hàng dưới sạch vẫn dùng `dy_giu`.
++- #7. `duong_nc.py` · `DNO` và `thong_so_pro.json` · `nua_o.dno.dung_viec` chỉ còn `["cho"]`. `nao_pro.py` · `_huong_diem` không cho `luon` bỏ qua danh sách khi đứng. Phần đi của nhặt giữ nguyên.
++- `kiem_pro.py` · `kiem_diem_nua_o` chỉ thêm 6 ca. Không sửa ca cũ. Không đổi ngoài đề. Giữ `co_vong` bật, `tru` tắt.
+ 
+ ## Tự kiểm
+-Đang dựng lại các ca trên bản trước sửa.
+-<!-- DU -->
++Chạy từ Bot_auto. `P=~/SacNuocAutoClick/.venv/bin/python`, `D=/private/tmp/hlm_dno.AUJB1mGb`, `A=/private/tmp/claude-501/s/457364351353/scratchpad/agent_td`.
++Trong các lệnh dưới, `R` là mã bản gốc hoặc `sua` cho cây làm việc. Script nạp hai mô-đun não và JSON theo R, giữ bộ kiểm có ca mới.
++
++- `do_dac/nang.sh "$P" -I "$D/nap_hlm_dno.py" "$R" tay` · cd53e51 → sửa. 6 ca mới sai cả 6 → đạt cả 6.
++- Ô 143 bịt xa, tia cuối quãng ở 158. Hướng xuống → trái. Tia 98 và bom mới ở 112 sau 12,5 ms, có hoặc không chặn 143 đều xuống → trái. Nếu tiếp tục xuống, phím cũ trượt tới x = 326,11 và chồng 331,66 px². Khi tìm lại qua 82, não bỏ làn ngay.
++- Tia 112 tới sau 20 ms. Ở +6,2 px não bỏ căn xuống. Ở +6,8 px vẫn đi ngang. Ca cuối kiểm đứng chờ và đi nhặt.
++- `do_dac/nang.sh "$P" -I "$D/nap_hlm_dno.py" "$R" "$D/ranh_hlm_dno.py"` · từ tâm 97, phím xuống, 1 s, 3 nhịp × 14 độ trễ. Số ca sang ô kề trên 42 ca mỗi việc như sau.
++
++| Việc | cd53e51 | Sửa |
++|---|---:|---:|
++| Nhặt | 21 | 0 |
++| Farm | 14 | 0 |
++| Chờ | 21 | 21 |
++
++Số nhặt trước sửa khác 14/42 của phiên soi trên 967476d. Bản cd53e51 đã bật `luon` cho nhặt.
++
++- `do_dac/nang.sh "$P" -I "$D/canh_hlm_dno.py"` · `do/canh.py` trận 060749, mỗi cảnh 5 s, trễ 1 nhịp. Từ 62,0 s và 152,0 s đều dính 0, hết đường 0.
++- `MODE21=tat do_dac/nang.sh "$P" -I "$D/nap_hlm_dno.py" "$R" "$D/bam_hlm_dno.py"` · 94bdb85 và bản sửa tắt điểm nửa ô. Trận 012959, hạt 20261222, đồng hồ 100, hướng thật và byte kíp từ bản ghi.
++- Trùng cả 7.746 quyết định đủ trường kèm món, 114 Space, 6 vòng xong. SHA-256 `7803fbdc1cfb2a72f86faaed9a40e3b4d0c8cbfecd4822d01b081281114aa39e`.
+
+exec
+/bin/zsh -lc 'cd Bot_auto && P=$HOME/SacNuocAutoClick/.venv/bin/python; D=/private/tmp/hlm_dno.AUJB1mGb; A=/private/tmp/claude-501/s/457364351353/scratchpad/agent_td; export PYTHONDONTWRITEBYTECODE=1; do_dac/nang.sh "$P" -I "$D/nap_hlm_dno.py" chi7 "$A/thu_dno.py" 30 7 moi > "$D/chi77.txt" && sed -E "s/; viec cho .*; pro_vong /; /;s/; chen .*//" "$D/chi77.txt" && do_dac/nang.sh "$P" -I "$D/nap_hlm_dno.py" chi7 "$A/thu_dno.py" 30 11 moi > "$D/chi711.txt" && sed -E "s/; viec cho .*; pro_vong /; /;s/; chen .*//" "$D/chi711.txt"' in /Users/mai.ngx/BomberTool
+codex
+Trận giả cho thấy thời gian đi nửa ô giảm từ 44,03% xuống 43,03%. Số bom tăng từ 113 lên 115, nhưng số vòng xong giảm từ 12 xuống 7. Mình đang chạy thêm một đối chứng chỉ áp dụng #7 trong bộ nhớ để xem phần đứng chờ góp bao nhiêu vào mức giảm này.
+apply patch
+patch: completed
+/Users/mai.ngx/BomberTool/Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua1.md
+diff --git a//private/tmp/hlm_dno.AUJB1mGb/nap_hlm_dno.py b//private/tmp/hlm_dno.AUJB1mGb/nap_hlm_dno.py
+index 155d25296e5715cfa6f6fb1fb2c583284579d0ef..15aa533280f77e8fe3dda2823ae2695d3ac0c6f0
+--- a//private/tmp/hlm_dno.AUJB1mGb/nap_hlm_dno.py
++++ b//private/tmp/hlm_dno.AUJB1mGb/nap_hlm_dno.py
+@@ -2,17 +2,19 @@
+ def nguon(f):return subprocess.check_output(['git','show',rev+':Bot_auto/nao_pro/'+f])
+ class Nen(importlib.abc.MetaPathFinder,importlib.abc.Loader):
+  def find_spec(self,name,path,target=None):
+-  if rev!='sua' and name in ('nao_pro','duong_nc'):return importlib.util.spec_from_loader(name,self)
++  if rev!='sua' and name in ('nao_pro','duong_nc') and (not chi7 or name=='duong_nc'):return importlib.util.spec_from_loader(name,self)
+  def exec_module(self,mod):
+   mod.__file__=os.path.abspath('nao_pro/'+mod.__name__+'.py')
+   exec(compile(nguon(mod.__name__+'.py'),mod.__file__,'exec'),mod.__dict__)
+ def main():
+- global rev
++ global rev,chi7
+  rev=sys.argv.pop(1)
++ chi7=rev=='chi7'
++ if chi7:rev='cd53e51'
+  sys.meta_path.insert(0,Nen())
+  sys.path[:0]=[os.path.abspath(p) for p in ('nao_pro','nao','do_dac')]
+  import kiem_pro as kp
+- if rev!='sua':
++ if rev!='sua' and not chi7:
+   ts=nguon('thong_so_pro.json')
+   kp.doc_tsp=lambda:json.loads(ts)
+  if sys.argv[1]=='tay':
+diff --git a/Bot_auto/nao_pro/duong_nc.py b/Bot_auto/nao_pro/duong_nc.py
+index 0fde21d169a60d795661b80d9908c1673ee3cd3b..d147dae1a9dc76424c3dedb3bb4216695131cbbe
+--- a/Bot_auto/nao_pro/duong_nc.py
++++ b/Bot_auto/nao_pro/duong_nc.py
+@@ -244,22 +244,26 @@
+         tia_ben = any(q % COT == cot + s for q in tia)
+         if tia_ben and not all(mo(san, cho, q + s) for q in o[len(gan):]):
+             ly = "het_lan"; continue
+-        if tia:
++        # Chỉ giả lập bom mới trong bước kế và phần trôi của phím cũ.
++        # Tia muộn hơn vẫn qua _vet_lan và kiểm chỗ bịt xa ở trên.
++        tia_truot = _tia(san, tia, now, now + c["nhip_dai"] + c["tre_p95"]) if tia else ()
++        if tia_truot:
+             from nap_mon import nap_mon
+             di_dung, = nap_mon("di_dung")
+             troi = v * c["tre_p95"]
+             # Phím còn giữ có thể ép vào bom vừa hiện, kể cả khi đường đã tìm lại.
+-            if giu is not None and nua_o.dinh(*di_dung.diem_truot(san, x, y, giu, troi, now), tia, v, nl):
++            if giu is not None and nua_o.dinh(*di_dung.diem_truot(san, x, y, giu, troi, now), tia_truot, v, nl):
+                 return None, 0, "het_lan"
+             if tia_ben:
+-                # Sang nhịp sau, phím dọc này đã là phím cũ. Thử bom hiện ngay khi
+-                # tới ngang tâm (hoặc ngay bây giờ nếu đã qua tâm), không sửa sân thật.
++                # Sang nhịp sau, phím dọc này đã là phím cũ. Thử ở vị trí gần
++                # tâm nhất có thể tới trước mẫu kế, không sửa sân thật.
+                 from types import SimpleNamespace
+                 bit = SimpleNamespace(luoi=san.luoi, khoang=san.khoang, bong=san.bong | {o[1]})
+                 hy = 2 if y1 > y else 3
+-                py = max(y, cy) if hy == 2 else min(y, cy)
++                dr = VEC[hy][1]
++                py = y + dr * min(v * c["nhip_dai"], max(0, dr * (cy - y)))
+                 p = di_dung.diem_truot(bit, x if tren else cx + s * D, py, hy, troi, now)
+-                if nua_o.dinh(*p, tia, v, nl):
++                if nua_o.dinh(*p, tia_truot, v, nl):
+                     ly = "het_lan"; continue
+         ung.append((s != s_cu, tia_ben, abs(ex - s * D), s))
+     if not ung: return None, 0, ly
+diff --git a/Bot_auto/nao_pro/kiem_pro.py b/Bot_auto/nao_pro/kiem_pro.py
+index cf614eadf653780887e02bbc5f6aabfad7bcafeb..518e69e3de2cfa50e186c6f699c2f5a62162930c
+--- a/Bot_auto/nao_pro/kiem_pro.py
++++ b/Bot_auto/nao_pro/kiem_pro.py
+@@ -1190,6 +1190,14 @@
+         dt = nua_o.chong(*p, [98])
+         xem(f"tia 98, bom bịt 112 giữa bước (chặn 143 = {chan}): phím xuống cũ trượt 331,66 px², phải rời làn trước",
+             abs(dt - 331.66) < 0.01 and h == 1, p, dt, h)
++    # Nếu bom đã hiện và đường mới đi lên, hướng xuống cũ vẫn có thể trượt phải.
++    n.now += 0.0125
++    s.now = n.cua.now = n.now
++    n.dang = ("cho", 52)
++    doi = s.tim2(317, 260).duong(52)
++    h = n._huong_diem(doi, 97, 317, 260, s.v, 2)
++    xem("bom 112 đã hiện, tìm lại qua 82: không chọn làn khi phím xuống cũ còn trượt vào tia 98",
++        doi[0][0] == 82 and h is None, doi, h)
+     # Ở mép phải 97, thân chỉ chạm một phần tia 112. Đứng ở +8 thì qua thước, trôi khi phanh thì dính.
+     n, _ = nao(ban(7, 6), lech=(14, 6.2))
+     n.dang = ("cho", 100)
+diff --git a/Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua1.md b/Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua1.md
+index 74e2afb0e0ba3cde45c1a7df4fa3cec94703e023..cfac05fdd962a2f654aacb88c10c48f92bd3b867
+--- a/Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua1.md
++++ b/Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua1.md
+@@ -2,11 +2,45 @@
+ 
+ Mốc so là cd53e51. Đối chứng khi tắt là 94bdb85.
+ 
+-## Phạm vi
+-- #5. Kiểm tra chỗ bịt xa và phím cũ trượt sát cột có tia.
+-- #6. Dùng chung dải giữ và dải miễn phanh.
+-- #7. Chỉ đứng chờ lệch khi làm việc `cho`. Giữ phần đi của nhặt.
++## Thay đổi
++- #5. `nao_pro/duong_nc.py` · `lan_doc_diem` đòi làn bên trống suốt quãng nếu có tia trong cửa sổ quét. Làn sạch vẫn nhìn 3 ô.
++- Dùng `di_dung.diem_truot` cho phím cũ trên sân hiện tại và cho phím dọc nếu bước tới bị bom mới bịt. Sân thử tách khỏi sân thật.
++- Bản sửa dở đã bác nhầm ca cũ đi dọc ổn định +17 px khi tia còn 530 ms mới tới. Nay chỉ thử trượt trong 1 nhịp dài cộng trôi p95 (30 + 28,5 ms). Thước quét làn và kiểm vật cản xa vẫn xét cả quãng.
++- #6. `duong_nc.py` · `lan_ngang_diem` dùng `dy_san_giu` 6,6–8,9 px như `_huong_diem` khi hàng dưới có lịch. Ngoài dải này thước xét thêm quãng phanh. Khi hàng dưới sạch vẫn dùng `dy_giu`.
++- #7. `duong_nc.py` · `DNO` và `thong_so_pro.json` · `nua_o.dno.dung_viec` chỉ còn `["cho"]`. `nao_pro.py` · `_huong_diem` không cho `luon` bỏ qua danh sách khi đứng. Phần đi của nhặt giữ nguyên.
++- `kiem_pro.py` · `kiem_diem_nua_o` chỉ thêm 6 ca. Không sửa ca cũ. Không đổi ngoài đề. Giữ `co_vong` bật, `tru` tắt.
+ 
+ ## Tự kiểm
+-Đang dựng lại các ca trên bản trước sửa.
+-<!-- DU -->
++Chạy từ Bot_auto. `P=~/SacNuocAutoClick/.venv/bin/python`, `D=/private/tmp/hlm_dno.AUJB1mGb`, `A=/private/tmp/claude-501/s/457364351353/scratchpad/agent_td`.
++Trong các lệnh dưới, `R` là mã bản gốc hoặc `sua` cho cây làm việc. Script nạp hai mô-đun não và JSON theo R, giữ bộ kiểm có ca mới.
++
++- `do_dac/nang.sh "$P" -u nao_pro/kiem_pro.py --ban-tay` · mã 0, **244 đạt, 0 sai** (238 cũ + 6 mới).
++- `do_dac/nang.sh "$P" -I "$D/nap_hlm_dno.py" "$R" tay` · cd53e51 → sửa. 6 ca mới sai cả 6 → đạt cả 6.
++- Ô 143 bịt xa, tia cuối quãng ở 158. Hướng xuống → trái. Tia 98 và bom mới ở 112 sau 12,5 ms, có hoặc không chặn 143 đều xuống → trái. Nếu tiếp tục xuống, phím cũ trượt tới x = 326,11 và chồng 331,66 px². Khi tìm lại qua 82, não bỏ làn ngay.
++- Tia 112 tới sau 20 ms. Ở +6,2 px não bỏ căn xuống. Ở +6,8 px vẫn đi ngang. Ca cuối kiểm đứng chờ và đi nhặt.
++- `do_dac/nang.sh "$P" -I "$D/nap_hlm_dno.py" "$R" "$D/ranh_hlm_dno.py"` · từ tâm 97, phím xuống, 1 s, 3 nhịp × 14 độ trễ. Số ca sang ô kề trên 42 ca mỗi việc như sau.
++
++| Việc | cd53e51 | Sửa |
++|---|---:|---:|
++| Nhặt | 21 | 0 |
++| Farm | 14 | 0 |
++| Chờ | 21 | 21 |
++
++Số nhặt trước sửa khác 14/42 của phiên soi trên 967476d. Bản cd53e51 đã bật `luon` cho nhặt.
++
++- `do_dac/nang.sh "$P" -I "$D/canh_hlm_dno.py"` · `do/canh.py` trận 060749, mỗi cảnh 5 s, trễ 1 nhịp. Từ 62,0 s và 152,0 s đều dính 0, hết đường 0.
++- `MODE21=tat do_dac/nang.sh "$P" -I "$D/nap_hlm_dno.py" "$R" "$D/bam_hlm_dno.py"` · 94bdb85 và bản sửa tắt điểm nửa ô. Trận 012959, hạt 20261222, đồng hồ 100, hướng thật và byte kíp từ bản ghi.
++- Trùng cả 7.746 quyết định đủ trường kèm món, 114 Space, 6 vòng xong. SHA-256 `7803fbdc1cfb2a72f86faaed9a40e3b4d0c8cbfecd4822d01b081281114aa39e`.
++
++## Trận giả của agent
++`do_dac/nang.sh "$P" -I "$D/nap_hlm_dno.py" "$R" "$A/thu_dno.py" 30 "$H" moi` với H bằng 7 và 11. Mỗi lượt 3.615 nhịp. Từ cd53e51 sang bản sửa.
++
++| Hạt và bàn | Nhịp trên đường | Bom | Vòng xong |
++|---|---:|---:|---:|
++| 7 trống | 1.704 → 1.504 | 25 → 30 | 4 → 2 |
++| 7 có khối | 1.500 → 1.486 | 31 → 28 | 4 → 2 |
++| 11 trống | 1.701 → 1.753 | 26 → 28 | 2 → 1 |
++| 11 có khối | 1.462 → 1.479 | 31 → 29 | 2 → 2 |
++| Tổng 14.460 nhịp | 44,03% → 43,03% | 113 → 115 | 12 → 7 |
++
++Cả hai bản đều dính 0 và hết đường 0 trên bốn lượt.
+
+ succeeded in 59913ms:
+nice: setpriority: Operation not permitted
+ban TRONG, may (8,6) (10,3) | moi (30 s, hat 7): bom 26, DINH 0, het duong 0, doi phim 861/3615; TREN DUONG 1476/3615 (41 %): doc 720/1614, ngang 723/1967; {'lo_gio': 7, 'rut': 4, 'khong_muc_tieu': 2, 'xong': 2, 'chen': 1, 'dung_keo': 2}
+ban 5 khoi cung nhu Thuyen Chien, may (11,8) (4,9) (9,2) | moi (30 s, hat 7): bom 31, DINH 0, het duong 0, doi phim 617/3615; TREN DUONG 1405/3615 (39 %): doc 757/1752, ngang 648/1862; {'lo_gio': 5, 'khong_muc_tieu': 6, 'dung_keo': 2, 'rut': 2, 'xong': 2, 'chen': 2, 'het_vong': 1}
+nice: setpriority: Operation not permitted
+ban TRONG, may (8,6) (10,3) | moi (30 s, hat 11): bom 28, DINH 0, het duong 0, doi phim 825/3615; TREN DUONG 1655/3615 (46 %): doc 775/1693, ngang 880/1921; {'lo_gio': 6, 'rut': 7, 'het_vong': 1, 'xong': 3, 'chen': 3}
+ban 5 khoi cung nhu Thuyen Chien, may (11,8) (4,9) (9,2) | moi (30 s, hat 11): bom 31, DINH 0, het duong 0, doi phim 727/3615; TREN DUONG 1487/3615 (41 %): doc 667/1694, ngang 818/1918; {'lo_gio': 3, 'rut': 6, 'xong': 4, 'dung_keo': 2, 'khong_muc_tieu': 1, 'chen': 1}
+
+exec
+/bin/zsh -lc 'cd Bot_auto && P=$HOME/SacNuocAutoClick/.venv/bin/python; D=/private/tmp/hlm_dno.AUJB1mGb; A=/private/tmp/claude-501/s/457364351353/scratchpad/agent_td; export PYTHONDONTWRITEBYTECODE=1; git diff --check HEAD -- nao_pro; git status --short -- nao_pro tai_lieu/phan_tich/20261222_diem_nua_o_sua1.md; grep -nE '"'def lan_doc_diem|def lan_ngang_diem|def _huong_diem|def kiem_diem_nua_o' nao_pro/{duong_nc,nao_pro,kiem_pro}.py" in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+ M nao_pro/duong_nc.py
+ M nao_pro/kiem_pro.py
+ M nao_pro/nao_pro.py
+ M nao_pro/thong_so_pro.json
+?? tai_lieu/phan_tich/20261222_diem_nua_o_sua1.md
+nao_pro/duong_nc.py:225:def lan_doc_diem(san, c, nl, x, y, v, o, sau, now, cho=(), tra=None, s_cu=None, lech=6.0, giu=None, nhin=3):
+nao_pro/duong_nc.py:273:def lan_ngang_diem(san, c, dm, nl, x, y, v, o, sau, now, cho=(), tra=None, dy_cu=None, lech=6.0, giu=None):
+nao_pro/nao_pro.py:1265:    def _huong_diem(self, duong, i0, x, y, v, giu):
+nao_pro/kiem_pro.py:1068:def kiem_diem_nua_o():
+
+apply patch
+patch: completed
+/Users/mai.ngx/BomberTool/Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua1.md
+diff --git a//private/tmp/hlm_dno.AUJB1mGb/nap_hlm_dno.py b//private/tmp/hlm_dno.AUJB1mGb/nap_hlm_dno.py
+index 155d25296e5715cfa6f6fb1fb2c583284579d0ef..15aa533280f77e8fe3dda2823ae2695d3ac0c6f0
+--- a//private/tmp/hlm_dno.AUJB1mGb/nap_hlm_dno.py
++++ b//private/tmp/hlm_dno.AUJB1mGb/nap_hlm_dno.py
+@@ -2,17 +2,19 @@
+ def nguon(f):return subprocess.check_output(['git','show',rev+':Bot_auto/nao_pro/'+f])
+ class Nen(importlib.abc.MetaPathFinder,importlib.abc.Loader):
+  def find_spec(self,name,path,target=None):
+-  if rev!='sua' and name in ('nao_pro','duong_nc'):return importlib.util.spec_from_loader(name,self)
++  if rev!='sua' and name in ('nao_pro','duong_nc') and (not chi7 or name=='duong_nc'):return importlib.util.spec_from_loader(name,self)
+  def exec_module(self,mod):
+   mod.__file__=os.path.abspath('nao_pro/'+mod.__name__+'.py')
+   exec(compile(nguon(mod.__name__+'.py'),mod.__file__,'exec'),mod.__dict__)
+ def main():
+- global rev
++ global rev,chi7
+  rev=sys.argv.pop(1)
++ chi7=rev=='chi7'
++ if chi7:rev='cd53e51'
+  sys.meta_path.insert(0,Nen())
+  sys.path[:0]=[os.path.abspath(p) for p in ('nao_pro','nao','do_dac')]
+  import kiem_pro as kp
+- if rev!='sua':
++ if rev!='sua' and not chi7:
+   ts=nguon('thong_so_pro.json')
+   kp.doc_tsp=lambda:json.loads(ts)
+  if sys.argv[1]=='tay':
+diff --git a/Bot_auto/nao_pro/duong_nc.py b/Bot_auto/nao_pro/duong_nc.py
+index 0fde21d169a60d795661b80d9908c1673ee3cd3b..d147dae1a9dc76424c3dedb3bb4216695131cbbe
+--- a/Bot_auto/nao_pro/duong_nc.py
++++ b/Bot_auto/nao_pro/duong_nc.py
+@@ -244,22 +244,26 @@
+         tia_ben = any(q % COT == cot + s for q in tia)
+         if tia_ben and not all(mo(san, cho, q + s) for q in o[len(gan):]):
+             ly = "het_lan"; continue
+-        if tia:
++        # Chỉ giả lập bom mới trong bước kế và phần trôi của phím cũ.
++        # Tia muộn hơn vẫn qua _vet_lan và kiểm chỗ bịt xa ở trên.
++        tia_truot = _tia(san, tia, now, now + c["nhip_dai"] + c["tre_p95"]) if tia else ()
++        if tia_truot:
+             from nap_mon import nap_mon
+             di_dung, = nap_mon("di_dung")
+             troi = v * c["tre_p95"]
+             # Phím còn giữ có thể ép vào bom vừa hiện, kể cả khi đường đã tìm lại.
+-            if giu is not None and nua_o.dinh(*di_dung.diem_truot(san, x, y, giu, troi, now), tia, v, nl):
++            if giu is not None and nua_o.dinh(*di_dung.diem_truot(san, x, y, giu, troi, now), tia_truot, v, nl):
+                 return None, 0, "het_lan"
+             if tia_ben:
+-                # Sang nhịp sau, phím dọc này đã là phím cũ. Thử bom hiện ngay khi
+-                # tới ngang tâm (hoặc ngay bây giờ nếu đã qua tâm), không sửa sân thật.
++                # Sang nhịp sau, phím dọc này đã là phím cũ. Thử ở vị trí gần
++                # tâm nhất có thể tới trước mẫu kế, không sửa sân thật.
+                 from types import SimpleNamespace
+                 bit = SimpleNamespace(luoi=san.luoi, khoang=san.khoang, bong=san.bong | {o[1]})
+                 hy = 2 if y1 > y else 3
+-                py = max(y, cy) if hy == 2 else min(y, cy)
++                dr = VEC[hy][1]
++                py = y + dr * min(v * c["nhip_dai"], max(0, dr * (cy - y)))
+                 p = di_dung.diem_truot(bit, x if tren else cx + s * D, py, hy, troi, now)
+-                if nua_o.dinh(*p, tia, v, nl):
++                if nua_o.dinh(*p, tia_truot, v, nl):
+                     ly = "het_lan"; continue
+         ung.append((s != s_cu, tia_ben, abs(ex - s * D), s))
+     if not ung: return None, 0, ly
+diff --git a/Bot_auto/nao_pro/kiem_pro.py b/Bot_auto/nao_pro/kiem_pro.py
+index cf614eadf653780887e02bbc5f6aabfad7bcafeb..518e69e3de2cfa50e186c6f699c2f5a62162930c
+--- a/Bot_auto/nao_pro/kiem_pro.py
++++ b/Bot_auto/nao_pro/kiem_pro.py
+@@ -1190,6 +1190,14 @@
+         dt = nua_o.chong(*p, [98])
+         xem(f"tia 98, bom bịt 112 giữa bước (chặn 143 = {chan}): phím xuống cũ trượt 331,66 px², phải rời làn trước",
+             abs(dt - 331.66) < 0.01 and h == 1, p, dt, h)
++    # Nếu bom đã hiện và đường mới đi lên, hướng xuống cũ vẫn có thể trượt phải.
++    n.now += 0.0125
++    s.now = n.cua.now = n.now
++    n.dang = ("cho", 52)
++    doi = s.tim2(317, 260).duong(52)
++    h = n._huong_diem(doi, 97, 317, 260, s.v, 2)
++    xem("bom 112 đã hiện, tìm lại qua 82: không chọn làn khi phím xuống cũ còn trượt vào tia 98",
++        doi[0][0] == 82 and h is None, doi, h)
+     # Ở mép phải 97, thân chỉ chạm một phần tia 112. Đứng ở +8 thì qua thước, trôi khi phanh thì dính.
+     n, _ = nao(ban(7, 6), lech=(14, 6.2))
+     n.dang = ("cho", 100)
+diff --git a/Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua1.md b/Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua1.md
+index 74e2afb0e0ba3cde45c1a7df4fa3cec94703e023..f194ec9f4dfbf97dd74ff7fbe72aef627db7f01e
+--- a/Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua1.md
++++ b/Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua1.md
+@@ -2,11 +2,52 @@
+ 
+ Mốc so là cd53e51. Đối chứng khi tắt là 94bdb85.
+ 
+-## Phạm vi
+-- #5. Kiểm tra chỗ bịt xa và phím cũ trượt sát cột có tia.
+-- #6. Dùng chung dải giữ và dải miễn phanh.
+-- #7. Chỉ đứng chờ lệch khi làm việc `cho`. Giữ phần đi của nhặt.
++## Thay đổi
++- #5. `nao_pro/duong_nc.py` · `lan_doc_diem` đòi làn bên trống suốt quãng nếu có tia trong cửa sổ quét. Làn sạch vẫn nhìn 3 ô.
++- Dùng `di_dung.diem_truot` cho phím cũ trên sân hiện tại và cho phím dọc nếu bước tới bị bom mới bịt. Sân thử tách khỏi sân thật.
++- Bản sửa dở đã bác nhầm ca cũ đi dọc ổn định +17 px khi tia còn 530 ms mới tới. Nay chỉ thử trượt trong 1 nhịp dài cộng trôi p95 (30 + 28,5 ms). Thước quét làn và kiểm vật cản xa vẫn xét cả quãng.
++- #6. `duong_nc.py` · `lan_ngang_diem` dùng `dy_san_giu` 6,6–8,9 px như `_huong_diem` khi hàng dưới có lịch. Ngoài dải này thước xét thêm quãng phanh. Khi hàng dưới sạch vẫn dùng `dy_giu`.
++- #7. `duong_nc.py` · `DNO` và `thong_so_pro.json` · `nua_o.dno.dung_viec` chỉ còn `["cho"]`. `nao_pro.py` · `_huong_diem` không cho `luon` bỏ qua danh sách khi đứng. Phần đi của nhặt giữ nguyên.
++- `kiem_pro.py` · `kiem_diem_nua_o` chỉ thêm 6 ca. Không sửa ca cũ. Không đổi ngoài đề. Giữ `co_vong` bật, `tru` tắt.
+ 
+ ## Tự kiểm
+-Đang dựng lại các ca trên bản trước sửa.
++Chạy từ Bot_auto. `P=~/SacNuocAutoClick/.venv/bin/python`, `D=/private/tmp/hlm_dno.AUJB1mGb`, `A=/private/tmp/claude-501/s/457364351353/scratchpad/agent_td`.
++Trong các lệnh dưới, `R` là mã bản gốc hoặc `sua` cho cây làm việc. Script nạp hai mô-đun não và JSON theo R, giữ bộ kiểm có ca mới.
++
++- `do_dac/nang.sh "$P" -u nao_pro/kiem_pro.py --ban-tay` · mã 0, **244 đạt, 0 sai** (238 cũ + 6 mới).
++- `do_dac/nang.sh "$P" -I "$D/nap_hlm_dno.py" "$R" tay` · cd53e51 → sửa. 6 ca mới sai cả 6 → đạt cả 6.
++- Ô 143 bịt xa, tia cuối quãng ở 158. Hướng xuống → trái. Tia 98 và bom mới ở 112 sau 12,5 ms, có hoặc không chặn 143 đều xuống → trái. Nếu tiếp tục xuống, phím cũ trượt tới x = 326,11 và chồng 331,66 px². Khi tìm lại qua 82, não bỏ làn ngay.
++- Tia 112 tới sau 20 ms. Ở +6,2 px não bỏ căn xuống. Ở +6,8 px vẫn đi ngang. Ca cuối kiểm đứng chờ và đi nhặt.
++- `do_dac/nang.sh "$P" -I "$D/nap_hlm_dno.py" "$R" "$D/ranh_hlm_dno.py"` · từ tâm 97, phím xuống, 1 s, 3 nhịp × 14 độ trễ. Số ca sang ô kề trên 42 ca mỗi việc như sau.
++
++| Việc | cd53e51 | Sửa |
++|---|---:|---:|
++| Nhặt | 21 | 0 |
++| Farm | 14 | 0 |
++| Chờ | 21 | 21 |
++
++Số nhặt trước sửa khác 14/42 của phiên soi trên 967476d. Bản cd53e51 đã bật `luon` cho nhặt.
++
++- `do_dac/nang.sh "$P" -I "$D/canh_hlm_dno.py"` · `do/canh.py` trận 060749, mỗi cảnh 5 s, trễ 1 nhịp. Từ 62,0 s và 152,0 s đều dính 0, hết đường 0.
++- `MODE21=tat do_dac/nang.sh "$P" -I "$D/nap_hlm_dno.py" "$R" "$D/bam_hlm_dno.py"` · 94bdb85 và bản sửa tắt điểm nửa ô. Trận 012959, hạt 20261222, đồng hồ 100, hướng thật và byte kíp từ bản ghi.
++- Trùng cả 7.746 quyết định đủ trường kèm món, 114 Space, 6 vòng xong. SHA-256 `7803fbdc1cfb2a72f86faaed9a40e3b4d0c8cbfecd4822d01b081281114aa39e`.
++
++## Trận giả của agent
++`do_dac/nang.sh "$P" -I "$D/nap_hlm_dno.py" "$R" "$A/thu_dno.py" 30 "$H" moi` với H bằng 7 và 11. Mỗi lượt 3.615 nhịp. Từ cd53e51 sang bản sửa.
++
++| Hạt và bàn | Nhịp trên đường | Bom | Vòng xong |
++|---|---:|---:|---:|
++| 7 trống | 1.704 → 1.504 | 25 → 30 | 4 → 2 |
++| 7 có khối | 1.500 → 1.486 | 31 → 28 | 4 → 2 |
++| 11 trống | 1.701 → 1.753 | 26 → 28 | 2 → 1 |
++| 11 có khối | 1.462 → 1.479 | 31 → 29 | 2 → 2 |
++| Tổng 14.460 nhịp | 44,03% → 43,03% | 113 → 115 | 12 → 7 |
++
++Cả hai bản đều dính 0 và hết đường 0 trên bốn lượt.
++Đối chứng cùng lệnh với `R=chi7` (nạp riêng `duong_nc.py` của cd53e51 trong bộ nhớ, giữ JSON và não đã sửa). Chỉ áp #7 được 41,65%, 116 bom, 11 vòng xong (2/2/3/4), dính 0, hết đường 0. Khi thêm #5 và #6, chênh 4 vòng tập trung ở hạt 11. Chưa tách riêng ảnh hưởng của từng lỗi.
++
++## Điều còn lo
++- Số vòng xong giảm 5/12. Tỉ lệ đi nửa ô còn xa mong muốn trên 90%. Trận giả chưa thẩm định, máy đứng yên, không mô phỏng va chạm. Chưa thể suy ra mức giảm trong lô thật.
++- Việc `cho` vẫn vượt ranh 21/42. Giữ theo đề. Biên thử trượt dùng p95 nên chưa bao hết các lần trễ lớn.
++- Đã xong #5, #6, #7 và tự kiểm. `git diff --check HEAD -- nao_pro` sạch. Không chạy bộ lọc dài hoặc trận thật. Không commit.
+ <!-- DU -->
+
+exec
+/bin/zsh -lc 'cd Bot_auto && P=$HOME/SacNuocAutoClick/.venv/bin/python; D=/private/tmp/hlm_dno.AUJB1mGb; A=/private/tmp/claude-501/s/457364351353/scratchpad/agent_td; export PYTHONDONTWRITEBYTECODE=1; tail -1 tai_lieu/phan_tich/20261222_diem_nua_o_sua1.md; grep -c '"'<"'!-- DU -->'"' tai_lieu/phan_tich/20261222_diem_nua_o_sua1.md; git diff --check HEAD -- nao_pro" in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+<!-- DU -->
+1
+
+codex
+Đã sửa xong **#5, #6, #7** và hoàn tất tự kiểm.
+
+- Bàn tay **244/244 đạt**. Cả 6 ca mới đều sai trên `cd53e51`.
+- Hai cảnh 060749 đều dính 0, hết đường 0.
+- Tắt đi nửa ô, mã băm 7.746 quyết định trùng `94bdb85`.
+- Nhặt và farm đều giảm còn 0/42 ca vượt ranh.
+
+**Điều còn lo:** Trận giả cho kết quả sau.
+
+| Chỉ số | Trước | Sau |
+|---|---:|---:|
+| Đi nửa ô | 44,03% | 43,03% |
+| Bom | 113 | 115 |
+| Vòng xong | 12 | 7 |
+
+Số vòng xong giảm rõ. Mình giữ nguyên thông số theo đề.
+
+Đã viết [báo cáo đầy đủ](Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua1.md), có dòng cuối `<!-- DU -->`.
+
+Không chạy game, không chạy bộ lọc dài, không commit.
+tokens used
+3,375,619
+Đã sửa xong **#5, #6, #7** và hoàn tất tự kiểm.
+
+- Bàn tay **244/244 đạt**. Cả 6 ca mới đều sai trên `cd53e51`.
+- Hai cảnh 060749 đều dính 0, hết đường 0.
+- Tắt đi nửa ô, mã băm 7.746 quyết định trùng `94bdb85`.
+- Nhặt và farm đều giảm còn 0/42 ca vượt ranh.
+
+**Điều còn lo:** Trận giả cho kết quả sau.
+
+| Chỉ số | Trước | Sau |
+|---|---:|---:|
+| Đi nửa ô | 44,03% | 43,03% |
+| Bom | 113 | 115 |
+| Vòng xong | 12 | 7 |
+
+Số vòng xong giảm rõ. Mình giữ nguyên thông số theo đề.
+
+Đã viết [báo cáo đầy đủ](Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua1.md), có dòng cuối `<!-- DU -->`.
+
+Không chạy game, không chạy bộ lọc dài, không commit.
+XONG_SUA_DNO2 ma 0

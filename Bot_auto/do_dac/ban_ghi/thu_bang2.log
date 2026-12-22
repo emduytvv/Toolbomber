@@ -1,0 +1,48 @@
+19:57:12 [lô] PID 4339 là game duy nhất dùng command3.txt
+19:57:12 [lô] bản CŨ 699a6ec33d ở /Users/mai.ngx/BomberTool/Bot_auto/do_dac/ban_ghi/ban_lo/699a6ec33d; bản MỚI 699a6ec33d ở /Users/mai.ngx/BomberTool/Bot_auto/do_dac/ban_ghi/ban_lo/699a6ec33d
+ĐẠT  | tải máy: tải 1 phút 3.8, 5 phút 4.6 (máy 10 nhân, ngưỡng < 18)
+ĐẠT  | game khác (League of Legends / Riot): không có
+LƯU Ý | ứng dụng khác ăn CPU (cộng theo tên): Python 100 %, WindowServer 30 %
+LƯU Ý | game Sặc Nước đang mở: tổng 87 % CPU (nick cày vàng cũng tính vào đây)
+ĐẠT  | game HLM36 (PID 4339): đúng nick xHyo, kênh Kênh 6 (free6), đang ở sảnh
+ĐẠT  | cờ nhường quyền (người dùng cầm game): không
+LƯU Ý | trễ mạng game tự đo (chỉ xem, không chặn): 48 ms. Ở sảnh số này đứng yên từ trận trước; chặn bằng ping
+LƯU Ý | ô đồ 1-8 (chỉ xem): spring, tshield, shield, glue, remote, pin, dart, ginseng
+ĐẠT  | mạng (ping máy chủ game): 103.154.63.143:9760: 10/10 gói về, trung vị 30 ms, p95 30 ms (ngưỡng < 100 ms, mất tối đa 0 gói)
+ĐẠT  | việc nặng / bàn kiểm đang chạy: không có
+ĐẠT  | khoá 'đang đánh' (lô khác / việc nặng): không ai giữ
+LƯU Ý | code não có sửa dở chưa commit (chỉ xem): 13 file: nao_pro/bang_theo_doi.py, nao_pro/mau/icon/bay_chuot.png, nao_pro/mau/icon/keo.png, nao_pro/mau/icon/kim.png, nao_pro/mau/icon/kinh_soi.png, nao_pro/mau/icon/mat_N01.png, nao_pro/mau/icon/mat_N02.png, nao_pro/mau/icon/mat_N03.png …
+KẾT LUẬN: NÊN ĐÁNH
+[ WARN:0@0.016] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.016] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.033] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.033] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.033] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.034] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+19:57:16 [lô] ô mật khẩu: mực trước 0.077 sau 0.312 (cần tăng >= 0.04)
+19:57:18 [lô] ô nhập mật khẩu: điểm tối trước 0 sau 44 (cần tăng >= 36)
+19:57:18 [lô] nhận phòng vừa tạo R533
+19:57:18 [lô] đã tạo phòng Đấu trường CÓ KHOÁ (bộ nhớ: locked = true)
+19:57:26 phòng đo: 4 máy cuc_kho
+19:57:26 [lô] PHÒNG CỦA LÔ: phòng R533 khoá, mình + 4 máy, Cực khó, Thuyền Chiến 15
+19:57:26 [lô] trận bản cu: choi_lo.py --goc Bot_auto/do_dac/ban_ghi/ban_lo/699a6ec33d
+    [ WARN:0@0.030] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/Bot_auto/do_dac/ban_ghi/ban_lo/699a6ec33d/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+    [ WARN:0@0.030] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/Bot_auto/do_dac/ban_ghi/ban_lo/699a6ec33d/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+    [ WARN:0@0.046] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/Bot_auto/do_dac/ban_ghi/ban_lo/699a6ec33d/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+    [ WARN:0@0.046] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/Bot_auto/do_dac/ban_ghi/ban_lo/699a6ec33d/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+    [ WARN:0@0.046] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/Bot_auto/do_dac/ban_ghi/ban_lo/699a6ec33d/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+    [ WARN:0@0.047] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/Bot_auto/do_dac/ban_ghi/ban_lo/699a6ec33d/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+    19:57:27 xác minh trước trận: phòng R533 khoá, mình + 4 máy, Cực khó, Thuyền Chiến 15
+    19:57:27 trận: bản code 2140f6fb, bản ghi 20261221_195727_pro.jsonl.gz
+    19:57:28 vào trận, bản ghi 20261221_195727_pro.jsonl.gz; ô đồ 1-8 ['spring', 'tshield', 'shield', 'glue', 'remote', 'pin', 'dart', 'ginseng'], Radar 6, Kính 1
+19:57:42 [lô] game lên trước
+19:58:18 [lô] game hết ở trước
+19:59:14 [lô] game lên trước
+19:59:15 [lô] game hết ở trước
+    20:00:31 hết trận giờ 180.5: dính 0, nuốt phím 0, 15071 nhịp, mẫu→phím p50 4.1 p99 10.2 lớn nhất 42 ms, tính p50 3.6 ms
+    20:00:40 về phòng: True
+    KQ_TRAN {"file": "20261221_195727_pro.jsonl.gz", "ban": "2140f6fb", "dau_nao": "9155cf6c674cfea06adb1f8abec0ae806336480f508e58da648493b896e54f8b", "guc": false, "so_nhot": 0, "mat_auto": 0, "nguoi_that": [], "tai": 5.6, "ma": 0}
+20:00:41 [lô] trận 1/1 bản cu: mạng SẠCH: trễ p50 / p95 41 / 46 ms, lệch p95 31 px, im gói lâu nhất 0.10 s, máy chủ sửa vị trí 0 lần, đứt mẫu > 60 ms 4 lần (lâu nhất 67 ms); tải máy 4 -> 6
+20:00:43 [lô] ĐÃ VỀ SẢNH (bộ nhớ: sảnh, không hộp thoại)
+20:00:43 [lô] HẾT LÔ: 1 trận đã đánh, sạch 1 (cũ 1, mới 0); dọn: ok, mã 0. Chấm: /Users/mai.ngx/SacNuocAutoClick/.venv/bin/python cham/bang_diem.py --lo do_dac/ban_ghi/lo_thu_bang2.json
+XONG_THU ma 0

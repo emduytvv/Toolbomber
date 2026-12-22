@@ -1,0 +1,15 @@
+**Vòng 3 đã sửa xong cả hai việc.**
+
+- Dòng lệnh chặn tham số sai. `--kho` và `--tu-thu` luôn ưu tiên ngoại tuyến. Cấp máy lạ bị chặn cả trước F5.
+- Kiểu `noi` kiểm lối rút tới khi trả quyền. Hai ca phiên soi đều nhả hết phím và trả quyền ngay nhịp phát hiện nguy hiểm.
+
+| Bộ thử | Kết quả |
+|---|---:|
+| `--tu-thu` | 3.860/3.860 |
+| `--kho` | 104 lượt |
+| `kiem_ha_tang.py` | 84/84 |
+| `--ban-tay` | 91/91 |
+
+Đã ghi nối [báo cáo Vòng 3](Bot_auto/tai_lieu/phan_tich/20261221_sua_cong_cu_do_2.md).
+
+Chỉ thử giả. Chưa xác minh não có né kịp sau khi nhận lại quyền. Không chạy game, không commit.

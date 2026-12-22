@@ -1,0 +1,20 @@
+Đã sửa Gói B. **Đạt các phép kiểm ngoại tuyến để chuyển sang vòng lọc lô 11.**
+
+| Phép kiểm | 7aa5caf | Sau sửa |
+|---|---:|---:|
+| Bàn tay | 99 cũ | 104/104 |
+| Dính trên 187 cảnh | 1 | 0 |
+| Hết đường trên 187 cảnh | 1 | 0 |
+| Quả cuối ≤ 350 ms | 50/91 | 61/95 |
+| Thả lệch hoàn tất | 0 | 6/6 đúng ô, cùng nổ, không dính |
+
+- Hạt 1012 hết bí. Tắt thả lệch, cả ba ca lỗi chạy trùng bản nền.
+- Trận 054445 gỡ kẹt sau 530 ms.
+- Hai trận lô 10 phát lại đều mã 0.
+- Cả 5 ca mới đều bắt được lỗi trên 7aa5caf.
+
+**Còn lưu ý:** Chưa xác minh trễ phím thực tế. Não ghi hai mốc bao quanh lúc gửi Space. Giờ chính xác nằm trong dòng ghi phím 49.
+
+[Báo cáo đầy đủ](Bot_auto/tai_lieu/phan_tich/20261221_buoc2_goi_b_sua1.md) đã đủ 40 dòng, kết thúc `<!-- DU -->`.
+
+Không commit. Không đụng game. Không chạy bộ lọc chung.

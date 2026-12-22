@@ -1,0 +1,15 @@
+Đã sửa đủ 6 mục Gói C. Giữ `kip_lech=false`. Không commit, không đụng game.
+
+| Phép kiểm | Kết quả |
+|---|---|
+| Bàn tay hiện tại | 122/123 |
+| 11 ca mới | Đạt 11/11, đều sai trên `4759c22` |
+| Ô 97–98 | Cả hai mức lệch đều bác `may_tha` |
+| Trận 104651 tắt Gói C | 0/13.467 dòng quyết định khác |
+| Hai trận lô 13 | 2/2 không văng |
+
+**Còn một vướng mắc.** Ca `kip_lech()` cũ lấy mặc định từ JSON nên cả hai lượt thử đều tắt. Chạy riêng với JSON gốc đạt 123/123. Mình giữ nguyên ca cũ theo luật chỉ thêm ca.
+
+Báo cáo đã viết đủ 27 dòng, có dấu `<!-- DU -->` cuối file.
+
+[Đọc báo cáo sửa Gói C](Bot_auto/tai_lieu/phan_tich/20261221_buoc2_goi_c_sua1.md)

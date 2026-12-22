@@ -1,0 +1,8 @@
+**CHỐT 07af325 làm nền cho bước 2.**
+
+- Huỷ vòng lặp giảm từ 15 xuống 1. Lần còn lại có lý do chính đáng.
+- Phi tiêu còn lỗi giữ hướng. Hai cú đều thoát an toàn, nhưng chưa chứng minh hiệu quả.
+- Kim giảm do đổi món nhặt. Không thấy bấm nhầm.
+- Chưa đủ bằng chứng quy hai trận thắng nhanh cho bản sửa.
+
+Đã ghi [báo cáo soi lô 10](Bot_auto/tai_lieu/phan_tich/20261221_pro_lo10.md), 53 dòng. Chỉ kiểm ngoại tuyến, không sửa code.

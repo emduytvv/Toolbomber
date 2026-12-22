@@ -1,0 +1,17 @@
+Đã sửa gói 3B theo phát hiện 7.
+
+- Kích ngay khi đủ 120 ms và an toàn. Vẫn ghi P.
+- Cụm chỉ đếm bom mình. Giữ nguyên vùng nổ lây và luật đặt quả lẻ.
+
+**Kết quả kiểm**
+
+| Phép kiểm | Trước → sau |
+|---|---:|
+| Mở cụm trên 6 trận | 14 → 10 |
+| Đặt → kích lâu nhất, cùng 18 lần đặt | 681 → 438 ms |
+| Phát lại `--xem` | 2/2 không văng |
+| Ca mới | 0/5 → 5/5 |
+
+**Còn vướng:** Bàn tay mặc định đạt 176/181. Năm ca cũ yêu cầu luật cũ. Khôi phục cấu hình cũ trong bộ nhớ thì đạt 181/181. Mình giữ nguyên các ca cũ theo giới hạn đề bài.
+
+[Báo cáo chi tiết](Bot_auto/tai_lieu/phan_tich/20261221_buoc3_goi_b_sua2.md) đã ghi đủ số liệu. Không commit, không chạy game hay bộ lọc.

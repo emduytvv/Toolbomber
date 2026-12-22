@@ -1,0 +1,10 @@
+Đã viết [báo cáo soi lô 20](tai_lieu/phan_tich/20261222_pro_lo20.md), đúng 40 dòng.
+
+**Kết luận B — Giữ đường nâng cao, sửa thêm trước khi đánh tiếp.**
+
+- Pha bí 29,83 do lệnh kích sinh thêm bom thường. Đã dựng lại và xác nhận nguyên nhân.
+- Không thấy đường nâng cao gây dính.
+- Chỉ 9/23 lần bỏ vòng vì chen liên quan gốc múa không nối được.
+- Phát hiện bảng điểm bỏ sót một cú kích lại bị hụt.
+
+Chưa đủ bằng chứng để quy mức tụt nối cho đường nâng cao. Giữ `co_vong=false`. Không sửa code, không đụng game.

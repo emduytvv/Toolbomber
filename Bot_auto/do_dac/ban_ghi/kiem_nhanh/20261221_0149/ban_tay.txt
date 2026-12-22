@@ -1,0 +1,102 @@
+ĐẠT  nối 1 gốc: quả mới nổ theo gốc, địch giữa hành lang không kịp ra Don(o=79, t=103.2, no=103.8, w=0.5099999999999909, p=0.9390000000000099, kieu='kich_dich', goc=(1,), nham=('may0',), som=0)
+ĐẠT  giờ nổ quả nối = giờ gốc 0.6
+ĐẠT  gốc còn 2,5 s, địch còn lối bên kia: chỉ là lùa, không tính là đòn None
+ĐẠT  nối kéo thêm quả giữa hành lang nổ sớm: noi_nhieu Don(o=79, t=103.2, no=103.8, w=0.5099999999999909, p=0.9390000000000099, kieu='kich_dich', goc=(1,), nham=('may0',), som=1)
+ĐẠT  địch trong ngõ cụt: 1 quả đủ giờ cũng là bịt lối Don(o=66, t=103.2, no=106.265, w=2.9749999999999943, p=0.34, kieu='bit_loi', goc=(), nham=('may0',), som=0)
+ĐẠT  ngõ cụt của chính mình: cửa không cho thả (True, '', 1.9449459459459966)
+ĐẠT  bàn trống, địch bước ngang 1 ô là thoát, còn 0,6 s: điểm thấp Don(o=97, t=103.2, no=103.875, w=0.5849999999999937, p=0.06306006006006132, kieu='kich_dich', goc=(1,), nham=('may0',), som=0)
+ĐẠT  thùng bị 2 quả với tới (tuổi 2.45 / 2.6): ô sau thùng phải báo nguy
+ĐẠT  thùng bị 2 quả với tới (tuổi 2.6 / 2.45): ô sau thùng phải báo nguy
+ĐẠT  đứng trú lệch 8 px cạnh khối có làn bên trống: về tâm trước, không ép 3
+ĐẠT  đứng sát mép bàn: ép mép, không trượt
+ĐẠT  khoan: chọn thùng nối sang vùng trống [(10, 0), (10, 1)]
+ĐẠT  máy vừa bị nhốt cách 2 ô, đường trống: lao tới chạm cham may0 đang nhốt, tới sau 0.20 s, còn nhốt 79%
+ĐẠT  nó bị nhốt đã 0,4 s, tới nơi thì gần chắc đã thoát: thôi cho
+ĐẠT  đấu NGƯỜI, vừa bị nhốt: không lao vào mua
+ĐẠT  đấu NGƯỜI, nhốt > 1 s chưa thoát (hết đồ cứu): lao tới chạm cham
+ĐẠT  giữa đường có cột sắp nổ ngay: không lao qua mua
+ĐẠT  máy vừa thoát nhốt (bất tử): đi ra xa (đang cách 2 ô), không bám cho (4, 1) ['pro_cham']
+ĐẠT  có ghi lại lần tới gần lúc máy bị nhốt [{'ai': 'may0', 'chet': False, 'nhot_s': 0.4, 'dau_px': 80, 'gan_px': [80, 0], 'luc': 0.0, 'nham': True, 'da_cuu': 1, 'da_khien': 0}]
+ĐẠT  gốc còn ~1,3 s: có chỗ đứng sẵn, đều là ô sạch 32 [((11, 3), 0.3, 0.74), ((11, 1), 0.3, 0.74), ((8, 6), 0.3, 0.74)]
+ĐẠT  bảng xác suất: cần lâu hơn mới ra thì kẹt nhiều hơn, báo trước lâu hơn thì kẹt ít hơn [0.94, 0.73, 0.47]
+ĐẠT  nhận máy (N01) / người (mã khác)
+ĐẠT  Bóng điều khiển nằm trong tia bom máy: ô trong chữ thập của nó nguy từ lúc bom máy nổ (~0,48 s) [(0.37, 1.62, 'day_chuyen')]
+ĐẠT  Bóng điều khiển KHÔNG nằm trong tia nào: không tự nổ, không báo nguy []
+
+NỐI SÁT NHẤT cửa còn cho (giây từ lúc BẤM tới giờ nổ trung vị của gốc):
+  tốc 6, đứng giữa ô: 0.47 s (cửa bác ở 0.46: khong_co_o_tru)
+  tốc 6, nửa ô: lệch 10 px theo hướng chạy: 0.4 s (cửa bác ở 0.39: khong_co_o_tru)
+  tốc 8, đứng giữa ô: 0.4 s (cửa bác ở 0.39: khong_co_o_tru)
+  tốc 8, nửa ô: lệch 10 px theo hướng chạy: 0.35 s (cửa bác ở 0.34: khong_co_o_tru)
+  tốc 10, đứng giữa ô: 0.37 s (cửa bác ở 0.36: khong_co_o_tru)
+  tốc 10, nửa ô: lệch 10 px theo hướng chạy: 0.32 s (cửa bác ở 0.31: khong_co_o_tru)
+
+ĐẠT HẾT
+ĐẠT  mạng sạch: không coi là dữ liệu cũ, cửa không dời gì
+ĐẠT  trễ khứ hồi 500 ms: coi là dữ liệu cũ, đợt nguy ở ô mình bắt đầu sớm lên ~0,45 s
+ĐẠT  có ghi sự kiện pro_mang lúc chuyển sang dữ liệu cũ
+ĐẠT  hình và vị trí máy chủ báo về lệch 120 px: coi là dữ liệu cũ
+ĐẠT  gói server đứng im 0,36 s: coi là dữ liệu cũ (gói đều 30 ms thì không)
+ĐẠT  mạng sạch: lệnh bom 0,3 s chưa hiện thì quên (như cũ)
+ĐẠT  mạng có dấu hiệu trễ sau lúc bấm: 0,4 s chưa hiện vẫn giữ lệnh, vùng nổ của nó vẫn tính
+ĐẠT  bóng hiện trễ 0,41 s: đối chiếu đúng ô, lịch nổ tính theo GIỜ BẤM (sớm nhất = bấm + 2,87 s)
+ĐẠT  có ghi pro_bong_tre
+ĐẠT  lệnh không bao giờ hiện: quá cho_toi_da (4 s) thì bỏ
+ĐẠT  dữ liệu cũ: vòng nối đang dở bị bỏ (du_lieu_cu)
+ĐẠT  còn 1 suất mà vòng là dãy 2 quả: bỏ dãy (thieu_suat), không bấm quả đầu bằng điểm cả dãy
+ĐẠT  dữ liệu cũ: không MỞ đòn món nào (Bóng điều khiển, Phi tiêu, Đinh lướt, Đinh khiên)
+ĐẠT  dãy 2 quả: lịch vừa duyệt (dời sớm 20 ms) được dùng nguyên, chọn lại vòng cũ vẫn đúng lịch đó (không trừ lần hai)
+ĐẠT  bàn đổi (có lệnh bom mới): lịch cũ hết hiệu lực, phải duyệt lại
+ĐẠT  thoát nhờ Kim (túi trừ 1) dù bảng V đang mở: ghi là kim, không mất lượt pet (091251: 2 lần bị ghi nhầm là pet)
+ĐẠT  thoát có hiệu ứng Pet trong bộ nhớ, Kim không bị trừ: ghi là pet
+ĐẠT  lớp chung đoán pet (chưa bấm Kim) nhưng túi Kim bị trừ, không có hiệu ứng Pet: sửa thành kim
+ĐẠT  Space trên Đinh mà 0,6 s sau Đinh còn đó (mạng trễ): lệnh vẫn được giữ, hàng / cột Đinh vẫn là vùng sắp nổ (091251 giây 47,81)
+ĐẠT  Phi tiêu: bom máy cách 2 ô, mình trong tầm nó (thân lệch xuống 4 px: cửa cũ cho, dư 0,048 s), không khiên (161448 giây 77,45): KHÔNG ném, có ghi pro_nem_khong
+ĐẠT  Phi tiêu: bom cách 3 ô, đứng giữa ô trong tầm nó (cửa cũ cho, dư 0,078 s; giữ mặt 0,05 s xong thì hết đường): KHÔNG ném
+ĐẠT  Phi tiêu: bom cách 7 ô ở chỗ thoáng (đủ giờ bước ngang ra sau khi giữ mặt): vẫn ném
+ĐẠT  ném Phi tiêu xong, quả chưa nổ: không nhận việc NỐI / chờ / múa trong vùng quả đó, không thả gì, sau 0,15 s thân đã ra khỏi vùng, không đổi hướng qua lại
+ĐẠT  máy đứng trên đường định đi, gốc còn ~1,3 s: rút đường chắc + huỷ vòng (ca khoá thật vẫn bắt được)
+ĐẠT  vừa huỷ vì máy khoá: gốc đó bị cấm dựng vòng lại (160507 giây 145,87-146,16 dựng lại rồi huỷ lại 3 lần trong 0,3 s)
+ĐẠT  máy còn đứng chặn 0,2 s: lệnh cấm được giữ suốt, không có vòng nào của gốc đó
+ĐẠT  máy đó đi khỏi: 0,05 s sau còn nhớ; tới khi gốc còn < 0,75 s (hoặc máy đi đủ 0,5 s) thì thôi nhớ, có ghi pro_khoa_het, lệnh cấm hết
+ĐẠT  trễ 500 ms sau 0 ms tính: pro_mang đúng một lần ngay nhịp chuyển
+ĐẠT  trễ 500 ms sau 5 ms tính: pro_mang đúng một lần ngay nhịp chuyển
+ĐẠT  trễ 160 ms sau hoãn 3 ms: bỏ nối 97, tính đủ, chạy ra
+ĐẠT  ngừng nối: chặn riêng ngay trước _dat_vong
+ĐẠT  ngừng nối: không nhận vòng mới
+ĐẠT  khoá thật gốc 52 không dời tâm hay hạn cam_goc T + 80 ms
+ĐẠT  cam_goc T + 80 ms vẫn chặn ứng viên T + 160 ms
+ĐẠT  khoá 52, giữ 15 vòng 124 lệch 80 ms
+ĐẠT  ba vòng 52 bị khoá: đôn vòng 124 hạng tư
+ĐẠT  chỉ còn gốc 52: nhớ riêng, không tạo lệnh cam_goc
+ĐẠT  đổi riêng ô 0 ở xa: vẫn nhớ 52
+ĐẠT  đổi ô 98 trên đường cũ: xét lại khoá
+ĐẠT  52 mất, 151 nổ muộn 80 ms: quên 52 vì gốc mất
+ĐẠT  quả khác cùng ô 52: không cấm nhầm ID mới
+ĐẠT  Phi tiêu: kiểm lại lối ra sau cả thử lối và rút chắc
+ĐẠT  Phi tiêu: hết chỗ trú ngoài vùng thì cứu nguy, bật khiên khi tia sắp tới
+ĐẠT  Phi tiêu: tâm ở 97, thân còn chạm 112 thì không thả
+ĐẠT  Phi tiêu: có khiên vẫn không thả khi thân còn trong vùng
+ĐẠT  Phi tiêu: vừa bác 99 từ 97 vẫn rủ ném 52 từ 97
+ĐẠT  Phi tiêu: hết nghỉ 0,6 s lại được rủ đúng quả 99
+ĐẠT  Bóng điều khiển ở hàng dưới, thân còn lệch xuống 10 px: phải tự kéo thân lên rồi kích được ngay
+ĐẠT  đòn nhớ ô vừa hết đường tới: bỏ qua, không văng lỗi
+ĐẠT  gốc: phân bố địch giữ đủ xác suất, không lọt vào khối cứng
+ĐẠT  gốc: thả gần chỗ địch hay tới đáng hơn thả ở góc xa
+ĐẠT  gốc: ô đang nằm trong vùng quả nổ trước thì không thả (sẽ bị kéo nổ sớm, mất lượt nối)
+ĐẠT  Đinh kiểu khiên: canh tới giây 0,76 mới bấm thì vẫn đợi Đinh hiện rồi nổ, không hao
+ĐẠT  A 232433 giây 165,13: máy thả #308 khoá sau lưng: 25 lượt, tắt đồ cứu, dính 0, hết đường 0
+ĐẠT  B 232748 giây 115,17: #216 bịt ô mình đang rẽ vào: 25 lượt, tắt đồ cứu, dính 0, hết đường 10
+ĐẠT  skin bóng 2 kiểu: bóng kiểu thứ hai vẫn là của mình, bóng máy và bóng người khác thì không
+ĐẠT  Đinh lướt, đủ 1080 ca: nổ đúng 1008, bỏ trước khi tiêu 72, HAO 0, DÍNH 0
+   theo nhịp: {'bo_truoc 0.0125': 2, 'bo_truoc 0.0167': 70, 'no_dung 0.0083': 648, 'no_dung 0.0125': 214, 'no_dung 0.0167': 146}; cả đòn trung vị 0.49 s, lâu nhất 0.92 s
+ĐẠT  Đinh lướt: nhịp thường (8,3 ms) thì gần như không phải bỏ
+ĐẠT  Đinh lướt: ô chéo bị bom bịt 0-0,16 s sau Space, 36 ca: không dính, Đinh vẫn nổ
+ĐẠT  Đinh lướt: bàn trống thì được, không cần khiên, chạy theo hướng đang đi
+ĐẠT  Đinh lướt: một bên bị chặn thì sang bên kia
+ĐẠT  Đinh lướt: các ca phải từ chối (chặn lối, hàng cuối, tốc chậm, bom nổ lây quét ô chéo, Keo, tia đang cháy...)
+ĐẠT  Đinh lướt: máy đang đứng / sắp vào ô phải chạy qua thì đổi bên; hai bên đều có máy thì thôi
+ĐẠT  Đinh lướt: Đinh không lên thì bỏ, không Space
+ĐẠT  Đinh lướt: não không chốt thì không bấm gì
+ĐẠT  Đinh lướt: bị hoãn giữa chừng rồi vẫn nổ đúng, không dính
+MA 0 GIAY 68

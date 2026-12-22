@@ -1,0 +1,16 @@
+Đã sửa đủ 6 việc. Giữ `sat_tia=true`, `co_vong=false` và `dx=17`.
+
+| Phép kiểm | Trước → sau |
+|---|---:|
+| Bàn tay | 201/201 → 213/213 |
+| Hai cảnh 060749 dính | 2 → 0 |
+| Hết đường | 1 → 0 |
+| Thời gian trên đường giả | 24,02% → 25,28% |
+
+Cả 12 ca mới đều sai trên `4f72369` và đạt sau sửa.
+
+Phát lại 192205 không văng. Khi tắt lớp làn, 60/14.707 nhịp khác do sửa `_rut_chac`. Khôi phục riêng hàm cũ thì khác 0 nhịp.
+
+**Còn lo:** Trận giả chưa mô phỏng va chạm và trễ phím thật. P95 chưa bao hết các lần trôi xa.
+
+[Báo cáo đầy đủ](Bot_auto/tai_lieu/phan_tich/20261222_buoc2_duong_nc_sua1.md) đã ghi xong. Không commit, không chạy game hay bộ lọc đầy đủ.

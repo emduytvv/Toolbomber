@@ -1,0 +1,10 @@
+**Kết luận B — Giữ bản sửa, nhưng phải sửa thêm trước khi đánh thật.**
+
+- Cửa mới chặn đúng pha 013149 giây 29,76.
+- Vẫn có thể tự mất đường khi bấm Space rồi chạy qua ranh. Bàn dựng tái hiện được 16/35 ca.
+- Phát lại 6 trận, 8/18 kíp chưa kích khi ID biến mất. Chưa đủ căn cứ kết luận chúng sẽ bị bỏ trong trận thật.
+- Thời gian tính p99 tăng từ 7,82 lên 12,68 ms.
+
+Ưu tiên giữ đúng hướng thoát chung tới khi biết kết quả Space và xử lý kíp bị bác liên tục.
+
+[Báo cáo đầy đủ — 33 dòng](Bot_auto/tai_lieu/phan_tich/20261222_kich_ra_bom_soi1.md). Không sửa code, không đụng game.

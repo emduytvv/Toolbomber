@@ -1,0 +1,2660 @@
+OpenAI Codex v0.177.4
+--------
+workdir: /Users/mai.ngx/BomberTool
+model: gpt-6.3-astra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a29165-676f-7f60-9c72-51e9c7160ad7
+--------
+user
+Bạn là PHIÊN CODEX SOI bước 1 (sổ địch; báo cáo gần nhất của bạn: Bot_auto/tai_lieu/phan_tich/20261220_buoc1_soi2.md, kết luận ĐẠT CÓ ĐIỀU KIỆN + danh sách vòng sửa 2). Một phiên Codex khác đã làm vòng sửa 2. Việc lần này: KIỂM NGẮN (~15 phút, không soi lại phần đã đạt). Viết tiếng Việt có dấu, câu ngắn. Đường dẫn tính từ ~/BomberTool/Bot_auto.
+
+BẢN SỬA: commit 0487c3f so với fbbc6f8, chỉ các file: `git diff fbbc6f8 0487c3f -- mon nao_pro/vong_pro.py tai_lieu/ban_giao/so_dich.md` và khối "o_them" trong nao_pro/thong_so_pro.json. Báo cáo người sửa: tai_lieu/phan_tich/20261220_buoc1_sua2.md (bàn giả 77/77; phân loại thoát 14 trận 215/226 → 223/226, lô 10 117/117; trường mới dong_doi_kip_cuu; phần ghi thêm B vẫn TẮT, cần kênh đọc riêng). Đề bài họ nhận: tai_lieu/de_bai/codex_sua_buoc1_v2.txt. Bản ghi mới: 6 trận lô 10 trong do_dac/ban_ghi/lo_lo10.json.
+
+CÂU HỎI
+1. Năm ca P0 của bạn (pet mất ID; pet trễ 0,40 s; món 41 hiện lại; hẹn nhặt qua hồi sinh; rank mã N): tự thử lại, ĐẠT / CHƯA từng ca.
+2. Tám lượt hồi quy phân loại đã về đúng chưa; cách gỡ nghi bằng "dòng trống khớp giờ ShieldFlash / GinsengEffectOff" có thể gỡ NHẦM một lượt Kim / pet thật không.
+3. Trường dong_doi_kip_cuu và cờ het_han / het_sach mới: trên 24 trận (18 cũ + 6 lô 10) có lượt nào cờ "hết hẳn" còn bật ngay trước khi máy thoát không (phải là 0). Ước giờ chạm trên sân trống có lạc quan quá không (đề nghị số an toàn nếu cần).
+4. Phần B khi TẮT: vòng chơi có y như trước không (số lần đọc, không luồng phụ nào được tạo). Thiết kế kênh đọc riêng có hạn 3 ms: đúng hướng chưa; nên đặt hàm đọc riêng ở đâu để KHÔNG sửa do_dac/doc_game.py (file dùng chung với tool cày vàng).
+5. Kết luận một dòng: bước 1 ĐẠT cho việc GHI + PHÂN TÍCH (đủ để chuyển sang bước 2, phần dùng cờ để quyết định đánh sẽ kiểm tiếp ở bước 3–5) / CHƯA (tối đa 2 mục phải sửa).
+
+LUẬT: CHỈ ĐỌC. Không sửa .py / .json, không commit. Không chạy tool đụng game, không gửi phím / chuột, không mở socket /tmp/sacnuoc_*, không đụng san_boss/ và bản ghi các nick cày vàng. Lệnh nặng chạy từng cái một qua do_dac/nang.sh. Script tạm để thư mục con mới dưới /private/tmp, chạy python -I.
+CHỈ GHI ĐÚNG 1 FILE: tai_lieu/phan_tich/20261221_buoc1_soi3.md (tối đa ~35 dòng). Dòng cuối file: <!-- DU -->
+
+warning: clamping SessionEnd hook timeout to 3s in /Users/mai.ngx/.codex/plugins/cache/openai-codex/codex/1.0.6/hooks/hooks.json
+codex
+Tôi sẽ chỉ kiểm phần thay đổi ở `0487c3f`, tự dựng lại năm ca P0 và quét hai cờ ở nhịp cuối trước khi máy thoát trên 24 trận.
+exec
+/bin/zsh -lc 'cd Bot_auto && git rev-parse --short HEAD; git diff --stat fbbc6f8 0487c3f -- mon nao_pro/vong_pro.py tai_lieu/ban_giao/so_dich.md; git diff --stat 0487c3f -- mon nao_pro/vong_pro.py; cat tai_lieu/phan_tich/20261220_buoc1_sua2.md tai_lieu/de_bai/codex_sua_buoc1_v2.txt; head -c 1300 do_dac/ban_ghi/lo_lo10.json; cat do_dac/nang.sh' in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+9758135
+ Bot_auto/mon/kiem_so_dich.py          | 219 +++++++++++++++++++++++++---
+ Bot_auto/mon/so_dich.py               | 259 ++++++++++++++++++++++++++++------
+ Bot_auto/mon/thong_so_so_dich.json    |   8 +-
+ Bot_auto/nao_pro/vong_pro.py          |  96 +++++++++----
+ Bot_auto/tai_lieu/ban_giao/so_dich.md |  18 ++-
+ 5 files changed, 507 insertions(+), 93 deletions(-)
+# Sổ địch · bước 1 · vòng sửa 2/3 · 21/12/2026
+
+**Đạt các mốc yêu cầu của vòng 2 trên bản ghi và nguồn giả. Bộ kiểm gốc vẫn trả 1.** Chỉ phân tích ngoại tuyến. Chưa dùng cờ để lao chạm. B giữ tắt.
+Đã đợi lô 10 xong, chạy tuần tự qua `do_dac/nang.sh`. Sandbox từ chối hạ ưu tiên nice. Không chạy game hay mở socket. Các phép mới **chưa thẩm định**.
+
+## Việc đã sửa
+
+- 1a, 1b xong trong `mon/so_dich.py` (S), `_dau_tu_thoat/_nha/_xep_thoat/_nghi_pet`. Tách nhả sống có bất tử khỏi nhãn tiêu Kim. Có thể có pet thì giữ Kim hết cửa sửa 1 s. Thiếu ID cứu hoặc tên hình thì chỉ ghi nghi.
+- 1c xong trong S `nhip/_do/_bo_du_phong/_huy_nhat/_mat_do`. Thiếu nguồn đồ làm mất độ chắc. Món hiện lại thì bỏ dự phòng. Chết hoặc hồi sinh huỷ hẹn của người đó. Nhật ký lấy cờ cuối nhịp.
+- 1d xong trong S `_du_mau/_kip_cuu/co_cuu/xem/bang`. Giữ `het_han_c1` riêng. `het_han` và `het_sach` cần `dong_doi_kip_cuu=False`. Thiếu đội hoặc vị trí thì chưa rõ. Không trộn cứu ngoài vào `het_kim`.
+- Ước giờ chạm bằng đường bốn hướng trên sân trống, tốc đo hoặc tốc đọc, cho đồng đội thêm 42 ms. Chưa tính đường vòng, vật cản hay thay đổi hướng.
+- 1e xong trong S `_loi_hieu_ung/_khop_dau_khac`. Chỉ gỡ nghi cho máy không có pet khi dòng trống khớp giờ, trường thứ tư và mẫu gần có ID rõ của ShieldFlash hoặc GinsengEffectOff. Gặp cả hai ở 160821 giây 13,296. Đây là suy luận.
+- 1f xong trong S `_khien`. Rank mã N vượt trần ghi khiên chưa rõ, vẫn giữ đồng hồ. Không trừ khiên tay.
+- 3 xong trong `mon/kiem_so_dich.py` (K), `thu_pet/thu_vong_hai/su_that/chay/kiem_tran/bang_cuoi`. Tách chắc, nghi, nhặt thêm, đối chiếu não hai cách. Kiểm từng nhịp nhốt tới khi nhả. Ngưỡng mới ở `mon/thong_so_so_dich.json`. Cập nhật `tai_lieu/ban_giao/so_dich.md`.
+- S `_lot_nhot` ghi riêng bước tăng bộ đếm thiếu sườn. Kong Kong 091251 giây 43,142 chỉ thấy bộ đếm. 161802 thấy bất tử 115,300 rồi bộ đếm 115,316. Cả hai chưa rõ cách thoát. Cộng lại khớp 55/55, phép vòng tròn không tính điểm. Thiếu so_nhot của Ghost 091251.
+
+## Trước → sau
+
+Chạy lại cùng dữ liệu HLM36 trên mã vòng 1 và 2. Nhóm 14 gồm 091251, 153556 và lô 8, 9. Lô 10 tách riêng.
+Bàn giả 57/57 → 77/77. Cùng phép mới trên mã cũ cho SAI rồi ĐÚNG với pet ID ?, trễ 0,40 s, 41 hiện lại, hẹn qua hồi sinh và rank N. Chỉ mô phỏng che ID vì 121015 ngoài danh sách được đọc.
+
+| Phép kiểm | 4 mốc | 14 bổ sung | 6 lô 10 |
+|---|---|---|---|
+| Khiên máy | 32/32 → 32/32 | 115/115 → 115/115 | 44/44 → 44/44 |
+| Phân loại thoát | 65/65 → 65/65 | 215/226 → 223/226 | 114/117 → 117/117 |
+| Bốn món HLM36 | 16/16 → 16/16 | 55/56 → 55/56 | 24/24 → 24/24 |
+| da_cuu chỉ chắc | 28/28 → 28/28 | 74/88 → 85/88 | 40/44 → 44/44 |
+| da_cuu kể cả nghi, cùng dấu | mới 28/28 | mới 88/88 | mới 44/44 |
+| Cờ Kim đúng mọi nhịp theo trần 3 | 13/16 → 9/16 | 36/56 → 28/56 | 14/24 → 10/24 |
+| Nhịp lệch theo trần 3 | 23.469 → 23.473 | 150.494 → 135.531 | 43.604 → 27.115 |
+| S.nhip phát lại, TB / p99 µs | 29,0 / 149,7 → 30,3 / 141,5 | 29,0 / 141,7 → 30,4 / 149,0 | 28,9 / 145,7 → 30,2 / 148,0 |
+| S.nhip mẫu mới, TB / p99 µs | 29,3 / 139,1 → 30,5 / 134,7 | 29,6 / 137,5 → 30,8 / 141,7 | 29,7 / 145,5 → 30,8 / 147,0 |
+
+- Lấy trận chậm nhất theo từng cột. Đạt 200 / 1000 µs. Nhịp đơn dài nhất 1,25 ms. Chưa đo trên game.
+- Tám lượt ShieldFlash về đúng. Giữ nghi ở 091251 Go Ril 11,458, 164001 Go Ril 41,733 và Zom 44,683 do khe 0,621 / 0,116 / 0,180 s. HLM36 091251 vẫn 1 chắc + 1 nghi so với túi 2 do khe 0,158 s.
+- Cờ trần 3 giảm số lượt đúng mọi nhịp vì khoá cờ khi thiếu mẫu. Riêng 060749 giây 157,312 mất 0,645 s đúng mẫu kết thúc, thêm 4 nhịp lệch. Trần cố định cũng bỏ qua nhặt thêm. Chưa có túi máy.
+- Trên 291 lượt đủ sườn của 18 trận, từng bật hết Kim 52 lượt. Sau đó tự thoát có bất tử **0 → 0**. Nhả sống không bất tử 18 lượt, cả 18 có đồng đội kịp. Hết hẳn từng bật ở 4 trong 18, còn bật ngay trước nhả 0/18. Phải kiểm lại suốt đường chạy.
+- Lô 10 có 12 lượt nhả sống không bất tử sau cờ Kim, cả 12 có đồng đội kịp. Không thấy tự thoát sau cờ. Tầm sai quá một ô vẫn 1/748 khi có Radar, 3/746 khi che pw.
+- Cả ba nhóm còn trượt Kim theo đề và thiếu mã pet. Hai nhóm đầu thiếu mẫu hồ sơ theo ID. Nhóm bốn chưa đủ sáu trận. Không sửa cách đánh.
+
+## 2 · B đã sửa luồng và kiểm giả, còn chặn triển khai thật
+
+- `nao_pro/thong_so_pro.json` chỉ sửa `o_them`, **bat=false**. Nguồn giả 100 mẫu tắt, 201 → 201 lượt đọc, thêm 0. Phi tiêu và Ctrl giữ nguyên.
+- `nao_pro/vong_pro.py` chỉ đổi `GhiOThem.nhip/_chay/_ghi/_doc/_thua` và khởi tạo lớp. Luồng mẫu giao việc, không chờ. Hạn `han_ms=3` tính từ giao việc. Dùng chung một hạn tuyệt đối cho mọi tầng đọc. Đợt cũ bỏ trước đọc. Lỗi giữa phản hồi tắt tới khi tạo nguồn mới, không mở lại sau man 3 → 4.
+- Cần bổ sung `doc_nhieu_rieng(ds, han=...)` trong `do_dac/doc_game.py` trên kết nối độc lập, áp hạn khi gửi và nhận, đóng nếu dở phản hồi. File này bị cấm sửa. Với hạ tầng hiện tại dù bật, B sẽ báo lỗi một lần rồi dừng. Không dùng socket chung.
+- Thử byte giả qua cây hai tầng, pet thiếu ID vẫn dò sau 5 s, lỗi byte, quá hạn, chờ giữa phản hồi và mất kênh. S `phat_lai` ghép `t_mau`, dùng `t_gui` khi cần quy gốc. Qua ca ghi trễ bốn mẫu. Đổi lại cần quét file thêm một lượt.
+- Hạn không ngắt được hàm đọc phớt lờ hạn hay khoá ghi/nén. Luồng phụ có thể kẹt và tranh khoá hoặc GIL. Chưa xác minh giờ, vector <ffII> và chi phí thật. Vòng 3 cần soi kênh riêng, hiệu ứng, giờ và đối chiếu hai phía trước khi dùng cờ.
+<!-- DU -->
+Bạn là PHIÊN CODEX SỬA của bước 1 (sổ địch); bạn đã làm vòng sửa 1 (báo cáo Bot_auto/tai_lieu/phan_tich/20261220_buoc1_sua1.md). Phiên soi đã kiểm lại: Bot_auto/tai_lieu/phan_tich/20261220_buoc1_soi2.md, kết luận ĐẠT CÓ ĐIỀU KIỆN (dùng để ghi và phân tích ngoại tuyến; chưa dùng cờ để lao chạm; phần B giữ tắt). Việc lần này: VÒNG SỬA 2 / tối đa 3, làm đúng mục "5. Vòng sửa 2" và các lỗi còn lại ở mục 1, 2, 4 của báo cáo soi đó. Trả lời tiếng Việt có dấu, câu ngắn. Đường dẫn tính từ ~/BomberTool/Bot_auto.
+
+VIỆC, theo thứ tự ưu tiên
+1. P0 · Sổ không được báo hết Kim / hết hẳn đồ cứu từ dữ liệu thiếu (mon/so_dich.py):
+   a. Tách "dấu tự thoát" khỏi kết luận "đã tiêu Kim". Hiệu ứng pet MẤT ID (ID `?`) hoặc mất tên hình: GIỮ Kim tối đa, không đổi pet thành Kim (ca bàn giả của phiên soi: Pet_EffectSave sau 0,18 s, ID `?`; ca thật 121015 giây 27,993 khi che ID).
+   b. Pet trễ 0,40 s: `het_kim` không được bật ở 0,32 s rồi mới sửa nhãn. Bộ kiểm K:414–423 không được bỏ kiểm sớm khi trễ > 0,3 s.
+   c. Món 41: `do = None` một nhịp rồi món hiện lại thì KHÔNG cộng nhặt; thiếu hẳn nguồn đồ thì không được báo "đủ mẫu"; hẹn nhặt trước lúc chết phải HUỶ khi hồi sinh.
+   d. Cờ `het_han` / `het_sach` thêm điều kiện ngoài C1 để dùng được cho việc lao chạm sau này: xuất thêm trường "đồng đội kịp cứu" (đồng đội còn sống, không bị nhốt, trong tầm tới trước mình: 18 lượt thật phiên soi liệt kê đều thoát kiểu này) thành trường RIÊNG, không trộn vào `het_kim`. Kiểm cả hai cờ tới lúc nhả.
+   e. Hồi quy phân loại do lọc quá rộng (8 lượt nêu ở mục 2 của báo cáo soi, ví dụ 160154 Kong 32,098 và Zom 32,173): dòng hiệu ứng trống trùng giờ với ShieldFlash không được làm mọi người đang nhốt chuyển sang "nghi Kim". Sửa sao cho 8 lượt này về đúng, 3 lượt thận trọng hợp lý (khe mẫu 0,116–0,621 s) vẫn giữ "nghi".
+   f. Chế độ rank, mã N: không đếm khiên tay vượt trần 0 thành số âm / sai.
+2. P0 · Phần B (nao_pro/vong_pro.py lớp GhiOThem; công tắc `o_them.bat` vẫn để `false`): phần đọc thêm KHÔNG ĐƯỢC chặn luồng đọc mẫu. Đặt hạn thời gian cho từng đợt (hạn để JSON, gợi ý ≤ 3 ms cho cả đợt; quá hạn thì bỏ đợt đó), không dùng tiếp kết nối đã mất đồng bộ sau lỗi giữa phản hồi (lỗi là tắt hẳn tới hết trận, KHÔNG tự mở lại khi thấy mẫu ngoài trận rồi vào lại), ghi kèm giờ của mẫu nguồn vào dòng `o_them` để sổ ghép đúng nhịp, đọc pet tiếp cho tới khi đủ số người trong trận (không dừng khi mới có 1 phần tử). Nếu kết nối `doc.doc_nhieu` hiện có không cho đặt hạn mà không sửa do_dac/doc_game.py (file CẤM): KHÔNG sửa file đó; ghi rõ cần gì, và làm phương án an toàn nhất trong phạm vi (ví dụ chỉ đọc thêm ở mẫu mà não rảnh / ngoài lúc đang có bom sắp nổ gần mình) hoặc để nguyên tắt.
+3. P1 · mon/kiem_so_dich.py: tách điểm chắc / nghi / nhặt thêm; phép "so với da_cuu của não" cộng cả nghi thành dòng riêng; kiểm `het_han` và lần cứu sau cờ; hai lượt Kong Kong thiếu sườn nhốt (091251 giây 43,142; 161802 giây 115,300–115,316) xử lý được sự kiện lọt giữa mẫu.
+Mọi thông số mới để ở mon/thong_so_so_dich.json hoặc khối `o_them` của nao_pro/thong_so_pro.json, kèm nhãn [ĐO] / [LUẬT] / [ĐOÁN].
+
+RÀNG BUỘC
+- ĐƯỢC sửa: mon/so_dich.py, mon/kiem_so_dich.py, mon/thong_so_so_dich.json, tai_lieu/ban_giao/so_dich.md; nao_pro/vong_pro.py CHỈ lớp GhiOThem và chỗ gọi nó; nao_pro/thong_so_pro.json CHỈ khối `o_them` (không đụng khoá khác: file này vừa được người khác sửa phần não, giữ nguyên). Ngoài danh sách = KHÔNG đụng.
+- CẤM: nao_pro/nao_pro.py, mon_danh.py, cua_pro.py, kiem_pro.py, vong_noi.py, tin_pro.py, hạ tầng đánh lô (an_toan, dieu_phong, choi_lo, danh_lo, phong_lo, phong_khoa, truoc_tran, kiem_ha_tang), cham/, do_dac/, nao/, san_boss/, CLAUDE.md, CHOT.md, TIEN_DO.md, NOI_TIEP.md. Không commit, không tạo .bak.
+- KHÔNG chạy vào game: không chạy vong_pro.py --choi, danh_lo.py, phong_lo.py, truoc_tran.py, choi_lo.py; không gửi phím / chuột; không mở socket /tmp/sacnuoc_*; không đụng các nick cày vàng, không đọc san_boss/ban_ghi/.
+- Bản ghi để thử (chỉ đọc, HLM36): 4 mốc cũ + 091251 + 153556 + 12 trận lô 8, lô 9 (do_dac/ban_ghi/lo_lo8.json, lo_lo9.json). Có thể có thêm lô 10 (lo_lo10.json) nếu đã đánh.
+- Lệnh nặng chạy từng cái một qua do_dac/nang.sh (đứng chờ quá 2 phút = đang có trận thật: làm phần sửa code trước, không tự bỏ qua). Script tạm để thư mục con mới dưới /private/tmp, chạy python -I, không đặt tên trùng module dự án.
+- Ngân sách ~75 phút. Hết giờ: dừng ở trạng thái CHẠY ĐƯỢC, bàn giao chỗ dở theo thứ tự 1a → 1f → 2 → 3.
+
+SỐ PHẢI ĐẠT (so với chính bộ kiểm trước khi sửa)
+- Mỗi ca thử của phiên soi ở mục 1 (pet mất ID, pet trễ 0,40 s, món hiện lại, hẹn nhặt qua hồi sinh, rank mã N) thành một ca trong bàn giả: SAI trước sửa → ĐÚNG sau sửa.
+- Xếp loại thoát trên 14 trận bổ sung: 215/226 → ít nhất 223/226 (8 lượt hồi quy về đúng, 3 lượt thận trọng giữ nguyên). Bốn mốc không tụt: khiên 32/32, phân loại 65/65, ô đồ 16/16.
+- Không có lượt nào trong 18 trận mà `het_kim` bật rồi máy vẫn tự thoát CÓ bất tử (hiện đang là 0: giữ 0).
+- Thời gian S.nhip: trung bình ≤ 0,2 ms, p99 ≤ 1 ms. Khi `o_them.bat = false`: số lần đọc bộ nhớ mỗi mẫu y như trước (phiên soi đo 201 lần / 100 mẫu).
+
+BÁO LẠI (ghi vào file tai_lieu/phan_tich/20261220_buoc1_sua2.md, tối đa ~60 dòng, và in tóm tắt cuối): từng việc xong / dở / không làm được vì sao; diff theo file : hàm; bảng số trước → sau; với phần B: hạn thời gian đặt ở đâu, cái gì vẫn có thể chặn, cần sửa gì ở file cấm (nếu có); điều chưa chắc. Dòng cuối file: <!-- DU -->
+{
+ "ten": "lo10",
+ "bat_dau": "2026-12-21 02:05:05",
+ "cu": "fbbc6f84ed",
+ "moi": "07af3250af",
+ "pid": 4339,
+ "tran": [
+  {
+   "file": "20261221_020535_pro.jsonl.gz",
+   "ban": "cu",
+   "dau_nao": "43b804ceb7ce47f9d5a00b6dbff416cef905f7040f9cb7de2c6b0b6298351533",
+   "guc": false,
+   "so_nhot": 0,
+   "mat_auto": 0,
+   "nguoi_that": [],
+   "tai": 5.1,
+   "ma": 0,
+   "dau_ban": "7eb49e54",
+   "commit": "fbbc6f84ed",
+   "tai_dau": 4.2,
+   "tai_cuoi": 5.3,
+   "sach": true,
+   "mang": {
+    "tre_p50": 0.0346,
+    "tre_p95": 0.03719,
+    "lech_p95": 21.69999999999999,
+    "im_goi": 0.06745999999999697,
+    "dut_60": 1
+   },
+   "danh_bu": false
+  },
+  {
+   "file": "20261221_020846_pro.jsonl.gz",
+   "ban": "moi",
+   "dau_nao": "66fb025e159017177a11106834156f3ebde9c07a14b20fa9397722010929bf79",
+   "guc": false,
+   "so_nhot": 0,
+   "mat_auto": 0,
+   "nguoi_that": [],
+   "tai": 2.8,
+   "ma": 0,
+   "dau_ban": "2508fba3",
+   "commit": "07af3250af",
+   "tai_dau": 5.3,
+   "tai_cuoi": 2.7,
+   "sach": true,
+   "mang": {
+    "tre_p50": 0.03703,
+    "tre_p95": 0.03965,
+    "lech_p95": 28.19999999999999,
+    "im_goi": 0.06679999999998643,
+    "dut_60": 0
+   },
+   "danh_bu": false
+  },
+  {
+   "file": "20261221_021053_pro.jsonl.gz",
+   "ban": "cu",
+   "dau_nao": "43b804ceb7ce47f9d5a00b6dbff416cef905f#!/bin/bash
+# Chạy VIỆC NẶNG (phân tích, phát lại, bộ kiểm) mà không tranh CPU với bot đang đánh: mức utility + nice 19.
+# Đo 19/12: utility chậm ~1,4 lần; mức nền (taskpolicy -b) chậm ~16 lần nên KHÔNG dùng.
+#   do_dac/nang.sh python mon/kiem_vong.py ...        KHÔNG dùng cho tiến trình điều khiển game (tim_boss, nick, vong_pro)
+# Cả máy tối đa 3 việc nặng một lúc: đủ 3 thì đợi tới lượt.
+# Thêm 20/12/2026 (soát quy trình + soi Codex), mặc định giữ hành vi cũ khi không có trận thật:
+#   NANG_SO=4 do_dac/nang.sh ...   cho phép tới 4 chỗ (người dùng chốt: diễn tập tối đa 4 việc nặng; 2 khi người dùng đang mở game khác).
+#                                  Mỗi tiến trình tự xét theo NANG_SO của nó: chỗ 4 chỉ ai đặt NANG_SO=4 mới lấy.
+#   Khoá "ĐANG ĐÁNH" /tmp/sacnuoc_dang_danh (flock): SAU khi lấy chỗ, việc nặng giữ khoá CHIA SẺ qua do_dac/khoa_chung.py tới khi xong.
+#   Lô / trận thật giữ khoá ĐỘC QUYỀN -> việc nặng đợi lô xong; đang có việc nặng thì lô báo bận. Không có cờ bỏ qua.
+D=/tmp/sacnuoc_nang; mkdir -p "$D"; SO=${NANG_SO:-3}; KC="$(cd "$(dirname "$0")" && pwd)/khoa_chung.py"
+while :; do
+  for i in $(seq 1 "$SO"); do
+    if mkdir "$D/$i" 2>/dev/null; then echo $$ > "$D/$i/pid"; trap 'rm -f "$D/$i/pid"; rmdir "$D/$i" 2>/dev/null' EXIT; taskpolicy -c utility nice -n 19 /usr/bin/python3 "$KC" "$@"; exit $?; fi
+    [ -d "$D/$i" ] && [ ! -e "$D/$i/pid" ] && [ $(( $(date +%s) - $(stat -f %m "$D/$i" 2>/dev/null || date +%s) )) -gt 10 ] && rmdir "$D/$i" 2>/dev/null      # khoá mồ côi (chết giữa mkdir và ghi pid): 19/12 kẹt 2/3 chỗ suốt 7 giờ
+    p=$(cat "$D/$i/pid" 2>/dev/null); if [ -n "$p" ] && ! kill -0 "$p" 2>/dev/null; then rm -f "$D/$i/pid"; rmdir "$D/$i" 2>/dev/null; fi
+  done
+  sleep 1
+done
+
+exec
+/bin/zsh -lc "cd Bot_auto && git diff -U2 fbbc6f8 0487c3f -- mon/so_dich.py mon/thong_so_so_dich.json; head -85 mon/kiem_so_dich.py; rg -n 'def |co_cuu|het_han' mon/kiem_so_dich.py" in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+diff --git a/Bot_auto/mon/so_dich.py b/Bot_auto/mon/so_dich.py
+index 18901ad..e42707b 100644
+--- a/Bot_auto/mon/so_dich.py
++++ b/Bot_auto/mon/so_dich.py
+@@ -84,8 +84,31 @@ def _byte(h):
+ 
+ 
++def _o_them_theo_gio(file):
++    """Luồng ghi có thể đến sau nhiều nhịp. Lập chỉ mục nhỏ trước khi phát."""
++    them = []
++    try:
++        with gzip.open(file, "rb") as f:
++            for l in f:
++                if b'"o_them"' not in l or b'"t_mau"' not in l: continue
++                d = json.loads(l)
++                if d.get("sk") == "o_them" and "t_mau" in d:
++                    # t của file có thể tính từ khi bắt đầu ghi trong khi
++                    # t_mau và t_gui là hai số perf_counter chưa trừ gốc.
++                    if d["t_mau"] > d["t"] + TS["ghi"]["sai_so_gio"] and "t_gui" in d:
++                        d["t_mau"] = d["t"] - (d["t_gui"] - d["t_mau"])
++                        d["quy_gio"] = True
++                    them.append(d)
++    except (EOFError, OSError, ValueError, zlib.error) as e:
++        raise ValueError(f"Bản ghi cụt hoặc hỏng {file}") from e
++    return iter(sorted(them, key=lambda d: d["t_mau"]))
++
++
+ def phat_lai(file):
+     """bản ghi do_dac/ghi.py -> (s, ev) từng dòng. s cùng dạng DocGame.doc(): nguoi = list dict, có s["tho"] = {"nguoi": [bytes], "bong": [bytes | None] xếp theo s["bong"], "bay": [bytes]}"""
+     s = {k: None for k in ("nguoi", "bong", "tia", "do", "soi", "luoi", "con", "xong", "man", "soi_con", "tui", "huong_nhan", "gio_sv", "tre_mang", "so_nhot", "bong_cho", "mon_nhat", "het_dem", "sua_vt", "hieu_ung", "goi")}
+     tn = []; tb = {}; bay = []; tbl = []; phat = []
++    truong = ("pet", "thoat", "thoat_vt", "khien_doi", "phi_tieu")
++    them = _o_them_theo_gio(file)
++    doi_gio = next(them, None)
+     with gzip.open(file, "rt") as f:
+         while True:
+@@ -96,8 +119,14 @@ def phat_lai(file):
+             try: d = json.loads(l)
+             except ValueError as e: raise ValueError(f"Dòng JSON cụt trong {file}") from e
+-            if d.get("sk") == "o_them":
++            if d.get("sk") == "o_them" and "t_mau" not in d:
+                 if "phi_tieu" in d: phat.append((d["t"], d["phi_tieu"]))
+-                s = {**s, **{k: d[k] for k in ("pet", "thoat", "thoat_vt", "khien_doi", "phi_tieu") if k in d}}
++                s = {**s, **{k: d[k] for k in truong if k in d}}
+             if "phim" in d or "sk" in d: yield s, d; continue
++            while doi_gio is not None:
++                sai_so = TS["ghi"]["sai_so_gui" if doi_gio.get("quy_gio") else "sai_so_gio"]
++                if doi_gio["t_mau"] > d["t"] + sai_so: break
++                if "phi_tieu" in doi_gio: phat.append((doi_gio["t_mau"], doi_gio["phi_tieu"]))
++                s = {**s, **{k: doi_gio[k] for k in truong if k in doi_gio}}
++                doi_gio = next(them, None)
+             doi = False
+             if "nguoi" in d:
+@@ -132,5 +161,5 @@ class So:
+                  "x2", "y2", "px", "py", "o", "hd", "goi_di", "goi_cu", "toc", "suc", "bong", "thu", "da", "nhat", "nghi", "lan_nhot", "nhot_game", "pet_da", "ban_cuu", "khac", "chet",
+                  "t_nhot", "px_nhot", "t_thoat", "luot", "du_mau", "lan_cu", "t_bat_tu", "bt_dai", "het", "kh_loai", "dem_bst", "bom_song", "bom_max", "tam_moc", "nuoc", "ultra",
+-                 "nhay_tg", "khoan", "sam", "keo", "roi", "t_roi", "t_an", "kt", "mau", "kh_cho", "vt", "lan_nhay", "hu_la", "sot", "ma_pet", "t_het_kim", "t_khien", "kt_dau", "nghi_dung", "kieu_ds", "bst_hang", "v_ls", "t_lech", "truoc", "biet", "thieu", "du_hu", "bst_nghi")
++                 "nhay_tg", "khoan", "sam", "keo", "roi", "t_roi", "t_an", "kt", "mau", "kh_cho", "vt", "lan_nhay", "hu_la", "sot", "ma_pet", "t_het_kim", "t_khien", "kt_dau", "nghi_dung", "kieu_ds", "bst_hang", "v_ls", "t_lech", "truoc", "biet", "thieu", "du_hu", "bst_nghi", "lot", "gio_lech", "tu_thoat")
+ 
+     def __init__(self, n, la_may, td):
+@@ -154,4 +183,7 @@ class So:
+         self.kt = []; self.kh_cho = None; self.vt = []; self.hu_la = set(); self.sot = 0; self.ma_pet = None; self.t_het_kim = None; self.kt_dau = -INF; self.kieu_ds = set(); self.bst_hang = False; self.v_ls = []; self.t_lech = -INF
+         self.truoc = (self.x2, self.y2)
++        self.lot = []
++        self.gio_lech = None
++        self.tu_thoat = 0
+         self.mau = {"px": [], "kh": [], "kim": [], "nhay": [], "thu": []}                  # mẫu cho hồ sơ: phản xạ, khiên, thoát nhốt, Lò xo, rơi thú
+ 
+@@ -181,4 +213,7 @@ class SoDich:
+         self.tieu_cu = None
+         self.mat_do = []; self.do = {}; self.do_cu = None; self.bay = {}; self.bay_cu = None; self.hu_cu = None; self.hu_roi = set()
++        self.dau_khac = {}
++        self.hinh_khac = tuple(self.ts["thoat"]["hinh_khac"])
++        self.do_thieu = False
+         self.tia_cu = self.tia = (); self.luoi = self.luoi_cu = None; self.luoi_t = -INF; self.mat_ls = []; self.cum_het = -INF; self.no_vung = []
+         self.hen = []; self.stt = 0; self.cho_sot = False; self.cho_tia = []; self.no_ls = []; self.dinh_gan = {}; self.doi_gan = {}
+@@ -211,4 +246,5 @@ class SoDich:
+     def _khoi_tao_doi(self, so, n):
+         """Lấy mẫu đầu đời làm mốc, không dựng lại sườn bật hoặc giờ đã mất."""
++        self._huy_nhat(so)
+         for w in so.luot:
+             if not w.get("e") and "ra" in w:
+@@ -272,5 +308,7 @@ class SoDich:
+         pet = s.get("pet")
+         hu_ok = s.get("hieu_ung") is not None
+-        hu_loi = {h[0] for h in s.get("hieu_ung") or () if not h[1] or h[1] == "?"}
++        hu = s.get("hieu_ung") or ()
++        hu_loi = self._loi_hieu_ung(hu, t)
++        mat_do = s.get("do") is None
+         so_d = self.so
+         for i, n in enumerate(ng):
+@@ -286,12 +324,15 @@ class SoDich:
+                     so.td["pet_luot"] = self.ts["pet"]["chua_ro"]["luot"]
+             lien = so.lan_cu is None or (so.lan_cu == self.t_cu and t - so.lan_cu <= self.ts["thoat"]["dut_mau"])
+-            so.du_hu = hu_ok and so.id not in hu_loi and "?" not in hu_loi
+-            du = so.du_hu and lien
++            if mat_do and (gio > 0 or n["nhot"]):
++                so.du_mau = False
++                so.thieu.add("kim")
++            loi = hu_loi.get(so.id, ()) + hu_loi.get("?", ())
++            if loi: loi = tuple(k for k in loi if not self._khop_dau_khac(so, k, t))
++            so.du_hu = hu_ok and not loi
+             so.lan_cu = t
+-            if not du and (gio > 0 or n["nhot"] or so.c_nhot):
+-                # Một hiệu ứng vô danh ngoài cửa cứu không làm mất cả trận.
+-                # Khe mất mẫu có thể che một lần nhặt nên vẫn khoá C1.
+-                if not lien or not hu_ok: so.du_mau = False
+-                if not lien or not hu_ok or so.c_nhot or n["nhot"]: so.thieu.add("kim")
++            if (not lien or not hu_ok) and (gio > 0 or n["nhot"] or so.c_nhot):
++                # Khe mất mẫu có thể che một lần nhặt.
++                so.du_mau = False
++                so.thieu.add("kim")
+                 for w in so.luot:
+                     if not w.get("e"): w["du"] = False
+@@ -326,6 +367,7 @@ class SoDich:
+             if v != so.c_nhot:
+                 so.c_nhot = v
+-                if v: self._nhot(so, n, t, du)
++                if v: self._nhot(so, n, t, hu_ok and lien)
+                 else: self._nha(so, n, t)
++            if loi: self._nghi_pet(so, loi, t)
+             v = n["khien"]; kms = n["khien_ms"]
+             if v != so.c_khien:
+@@ -343,7 +385,7 @@ class SoDich:
+                     if not so.c_nhot and so.luot:
+                         w = so.luot[-1]
+-                        if w.get("ra") is not None and w.get("e") is None and t - w["ra"] <= self.cho_thoat:
+-                            w["bt"] = True
+-                            if so.may: self._xep_thoat((so, w), t)        # máy không có pet: thấy bất tử là xếp loại ngay
++                        if w.get("ra") is not None and t - w["ra"] <= self.cho_thoat:
++                            self._dau_tu_thoat(so, w)
++                            if so.may and not w.get("e") and not self._pet(so)[1]: self._xep_thoat((so, w), t)
+                 else: so.het.pop("bat_tu", None)
+             if n["song"] != so.c_song or (n["guc"] and so.chet is None):
+@@ -353,4 +395,5 @@ class SoDich:
+                         if "tn" in k: self._ket_qua((so, k), t)
+                     so.chet = t
++                    self._huy_nhat(so)
+                     so.kt.clear()
+                     so.het.clear()
+@@ -415,7 +458,9 @@ class SoDich:
+         if s.get("phi_tieu") is not None: self._tieu_bay(s["phi_tieu"], t)
+         # ---- đồ trên sàn, bẫy, hiệu ứng
+-        do = s.get("do") or ()
+-        if do is not self.do_cu and do != self.do_cu: self._do(do, t)
+-        self.do_cu = do
++        if not mat_do:
++            do = s["do"]
++            if do is not self.do_cu and do != self.do_cu: self._do(do, t)
++            self.do_cu = do
++        self.do_thieu = mat_do
+         if self.mat_do: self._theo_do(t)
+         bay = tho.get("bay")
+@@ -426,5 +471,4 @@ class SoDich:
+             if bay is not self.bay_cu and bay != self.bay_cu: self._bay(bay, t, self.bay_cu is None)
+             self.bay_cu = bay
+-        hu = s.get("hieu_ung") or ()
+         if hu is not self.hu_cu and hu != self.hu_cu: self._hieu_ung(hu, t, self.hu_cu is None)
+         self.hu_cu = hu
+@@ -436,7 +480,10 @@ class SoDich:
+                 if so is None: continue
+                 so.nhot_game = v
+-                if v - so.lan_nhot > so.sot and not self.giua_tran:               # game đếm nhiều lần nhốt hơn sổ thấy (đứt mẫu): lần sót CÓ THỂ đã tốn 1 Kim
+-                    if so.t_lech < 0: so.t_lech = t; self.cho_sot = True
+-                    elif t - so.t_lech > 0.2: so.nghi_dung["kim"] = so.nghi_dung.get("kim", 0) + v - so.lan_nhot - so.sot; so.sot = v - so.lan_nhot; so.t_lech = -INF; self._sk("sot_nhot", so, sot=so.sot)
++                if v - so.lan_nhot > so.sot and not self.giua_tran:
++                    if so.t_lech < 0:
++                        so.t_lech, so.gio_lech = t, gio
++                        self.cho_sot = True
++                    elif t - so.t_lech > self.ts["thoat"]["cho_sot"]:
++                        self._lot_nhot(so, v)
+                     else: self.cho_sot = True
+                 else: so.t_lech = -INF
+@@ -446,4 +493,9 @@ class SoDich:
+         while hen and hen[0][0] <= t:
+             _, _, viec, du = heapq.heappop(hen); viec(du, t)
++        # Chỉ xuất cờ sau khi đã xử lý cả hiệu ứng và đồ mất cùng nhịp.
++        for j, (ten, i, data) in enumerate(sk):
++            if ten in ("thoat", "sua_thoat"):
++                data["het_kim"] = self.het_kim(so_d[i])
++                if self.ghi_kiem: self.nk[j - len(sk)][4]["het_kim"] = data["het_kim"]
+         self.tia_cu = tia
+         return sk
+@@ -633,4 +685,19 @@ class SoDich:
+ 
+     # ------------------------------------------------------------------ nhốt, thoát
++    def _lot_nhot(self, so, dem):
++        """Map nhốt tăng nhưng không thấy sườn. Không tạo lượt quan sát giả."""
++        thieu = dem - so.lan_nhot - so.sot
++        gan = self.ts["thoat"]["cho_sot"]
++        bt = (abs(so.t_bat_tu - so.t_lech) <= gan and abs(so.t_roi - so.t_bat_tu) > gan
++              and (so.t_thoat is None or abs(so.t_thoat - so.t_bat_tu) > gan))
++        for i in range(thieu):
++            so.sot += 1
++            e = dict(gio=so.gio_lech, t_dem=so.t_lech, lan_game=dem - thieu + i + 1,
++                     bat_tu=bool(bt and i == thieu - 1), nho="chua_ro")
++            so.lot.append(e)
++            self._sk("sot_nhot", so, sot=so.sot, **e)
++        so.nghi_dung["kim"] = so.nghi_dung.get("kim", 0) + thieu
++        so.t_lech = -INF
++
+     def _nhot(self, so, n, t, du):
+         so.lan_nhot += 1
+@@ -641,8 +708,16 @@ class SoDich:
+         self._sk("nhot", so, gio=self.gio, lan=so.lan_nhot)
+ 
++    def _dau_tu_thoat(self, so, w):
++        if w["bt"] or w["chet"]: return
++        w["bt"] = True
++        if w.get("e"): w["e"]["tu_thoat"] = True
++        so.tu_thoat += 1
++        self._sk("tu_thoat", so, lan=w["lan"], gio=w["gio"])
++
+     def _nha(self, so, n, t):
+         if not so.luot or "ra" in so.luot[-1]: return
+         w = so.luot[-1]
+-        w.update(ra=t, gio=self.gio, bt=bool(n["bat_tu"]), chet=not n["song"] or bool(n["guc"]))
++        w.update(ra=t, gio=self.gio, chet=not n["song"] or bool(n["guc"]))
++        if n["bat_tu"]: self._dau_tu_thoat(so, w)
+         w["ban"] = min((max(abs(x.px - so.px), abs(x.py - so.py)) for x in self.thu_tu
+                         if x is not so and x.doi is not None and x.doi == so.doi and x.chet is None and not x.c_nhot), default=INF)
+@@ -651,5 +726,7 @@ class SoDich:
+             self._xep_thoat((so, w), t)
+         else:
+-            cho = max(self.cho_thoat, self.ts["pet"]["pet_tre"]) if self._pet(so)[1] else self.cho_thoat
++            # C1 chỉ nói về lượt đang nhốt. Sau khi nhả phải giữ Kim
++            # đến hết cửa sửa nhãn nếu đối thủ có thể có pet.
++            cho = max(self.cho_thoat, self.ts["thoat"]["sua_muon"]) if self._pet(so)[1] else self.cho_thoat
+             self._hen(t + cho, self._xep_thoat, (so, w))
+ 
+@@ -663,5 +740,5 @@ class SoDich:
+         if w["chet"]: loai = "chet"
+         elif w["pet"]: loai = "pet"
+-        elif w["bt"]: loai = "kim" if w["du"] else "nghi_kim"
++        elif w["bt"]: loai = "kim" if w["du"] and not w.get("mo") else "nghi_kim"
+         elif w["ban"] <= self.ban_px: loai = "ban_cuu"
+         else: loai = "khac"
+@@ -685,9 +762,10 @@ class SoDich:
+         cong(loai, 1)
+         w["e"]["nho"] = loai
++        w["e"]["tu_thoat"] = w["bt"] and not w["chet"]
+         if self._kim(so)[1]: so.t_het_kim = None
+         elif loai == "kim" and so.t_het_kim is None: so.t_het_kim = t
+         if not w["chet"]:
+             self._sk("sua_thoat" if cu else "thoat", so, gio=w["gio"], nho=loai, nhot_s=w["e"]["s"],
+-                     lan=w["lan"], het_kim=self._kim(so)[1] == 0)
++                     lan=w["lan"], tu_thoat=w["e"]["tu_thoat"], het_kim=self.het_kim(so))
+ 
+     def _pet_cuu(self, so, t, gio_hieu_ung):
+@@ -726,5 +804,9 @@ class SoDich:
+             chua_ro = loai == "khien" and (lai or kms < self.ts["khien"]["tay_ms"] - self.ts["khien"]["tre_ms"])      # thấy muộn (đứt mẫu / nối liền khiên trước): không còn biết lúc bật thân có chồng tia không
+         else: loai = "khien"
+-        if chua_ro:                                                           # không trừ chắc cái nào; ghi 'có thể đã dùng' cho cả Khiên lẫn Khiên tự động
++        if (self.che_do == "rank" and so.may
++                and so.da[loai] >= so.td[loai] + so.nhat.get(loai, 0)):
++            # Có đồng hồ che chắn, chưa đủ dấu để quy món cho người này.
++            loai = "khien_chua_ro"
++        elif chua_ro:                                                           # không trừ chắc cái nào; ghi 'có thể đã dùng' cho cả Khiên lẫn Khiên tự động
+             for k in ("khien", "khien_tu_dong"): so.nghi_dung[k] = so.nghi_dung.get(k, 0) + 1
+             loai = "khien_chua_ro"
+@@ -1032,12 +1114,30 @@ class SoDich:
+     def _do(self, do, t):
+         moi = {(d[0], d[1]): d[2] for d in do}; cu = self.do; self.do = moi
++        for w in self.mat_do[:]:
++            if moi.get(w["o"]) == w["ma"]:
++                for so in list(w["gan"]): self._bo_du_phong(w, so)
++                self.mat_do.remove(w)
+         if not cu: return
+         for o, ma in cu.items():
+             if moi.get(o) == ma: continue
+             mon = self.ma_mon.get(ma, None if ma in self.ma_bo else "kim")
+-            w = dict(o=o, ma=ma, mon=mon, t=t, gan={}, no=False, dut=False)
++            w = dict(o=o, ma=ma, mon=mon, t=t, gan={}, no=False, dut=self.do_thieu,
++                     bo={so for so in self.thu_tu if so.chet is not None})
+             self.mat_do.append(w)
+             self._hen(t + self.ts["nhat"]["cho"], self._mat_do, w)
+ 
++    def _bo_du_phong(self, w, so):
++        del w["gan"][so]
++        if w["mon"] == "kim":
++            so.nghi["kim"] -= 1
++            if not so.nghi["kim"]: del so.nghi["kim"]
++
++    def _huy_nhat(self, so):
++        for w in self.mat_do:
++            w["bo"].add(so)
++            if so in w["gan"]:
++                self._bo_du_phong(w, so)
++                w["dut"] = True
++
+     def _theo_do(self, t):
+         for w in self.mat_do:
+@@ -1045,7 +1145,7 @@ class SoDich:
+             cx, cy = c * 40 + 20, r * 40 + 20
+             w["no"] |= any(y[0] == c and y[1] == r and y[2] > 0 for y in self.tia)
+-            w["dut"] |= t - self.t_cu > self.ts["thoat"]["dut_mau"]
++            w["dut"] |= self.do_thieu or t - self.t_cu > self.ts["thoat"]["dut_mau"]
+             for so in self.thu_tu:
+-                if so.chet is not None: continue
++                if so.chet is not None or so in w["bo"]: continue
+                 d = max(abs(so.x2 - cx), abs(so.y2 - cy))
+                 if t == w["t"]: d = min(d, max(abs(so.truoc[0] - cx), abs(so.truoc[1] - cy)))
+@@ -1065,4 +1165,5 @@ class SoDich:
+ 
+     def _mat_do(self, w, t):
++        if w not in self.mat_do: return
+         self.mat_do.remove(w)
+         c, r = w["o"]
+@@ -1073,8 +1174,6 @@ class SoDich:
+         if not gan and not no: self.dem_la["mat_do_khong_ro"] += 1
+         chu = self._nguoi_sat(w) if not no and not w["dut"] else None
+-        for so, d in gan.items():
+-            if w["mon"] == "kim":
+-                so.nghi["kim"] -= 1
+-                if not so.nghi["kim"]: del so.nghi["kim"]
++        for so, d in list(gan.items()):
++            self._bo_du_phong(w, so)
+             if chu is so or (chu is None and (not no or d <= self.nhat_chac + ts["bien_px"] or w["dut"])):
+                 self._nhat(so, w["ma"], w["t"], chu is so)
+@@ -1109,4 +1208,39 @@ class SoDich:
+         self.bay = moi
+ 
++    def _loi_hieu_ung(self, hu, t):
++        """Chỉ ghép dòng rỗng khi có dấu không cứu rõ ID ở mẫu lân cận.
++        Giữ nghi nếu có tên hình cứu hoặc người có thể mang pet."""
++        loi = {}
++        if not hu: return loi
++        for h in hu:
++            i, hinh, gio, kieu = h
++            if hinh and hinh.endswith(self.hinh_khac) and i and i != "?":
++                self.dau_khac[gio, kieu] = t
++            elif not hinh or hinh == "?" or (i in ("?", "", None) and any(k in hinh for k in self.hinh_cuu)):
++                i = i or "?"
++                # Dòng trống nhưng có ID không được xoá bằng giờ của người khác.
++                k = (gio, kieu) if gio and i == "?" and not hinh else None
++                loi[i] = loi.get(i, ()) + (k,)
++        if hu is not self.hu_cu and hu != self.hu_cu and self.dau_khac:
++            for so in self.thu_tu:
++                for w in reversed(so.luot):
++                    if t - w.get("ra", t) > self.ts["thoat"]["sua_muon"]: break
++                    if not w.get("mo"): continue
++                    for k, luc in list(w["mo"].items()):
++                        if self._khop_dau_khac(so, k, luc): del w["mo"][k]
++                    if not w["mo"] and w.get("e"): self._xep_thoat((so, w), t)
++        return loi
++
++    def _khop_dau_khac(self, so, k, t):
++        return (k in self.dau_khac and so.may and not self._pet(so)[1]
++                and abs(self.dau_khac[k] - t) <= self.ts["thoat"]["ghep_flash"])
++
++    def _nghi_pet(self, so, loi, t):
++        for w in reversed(so.luot):
++            if t - w.get("ra", t) > self.ts["thoat"]["sua_muon"]: break
++            if w["pet"] or w.get("chet"): continue
++            for k in loi: w.setdefault("mo", {})[k] = t
++            if w.get("mo") and w.get("e"): self._xep_thoat((so, w), t)
++
+     def _hieu_ung(self, hu, t, dau=False):
+         roi = set()
+@@ -1144,6 +1278,42 @@ class SoDich:
+         return (it if it > 0 else 0), co + so.nghi.get("kim", 0)
+ 
++    def _du_mau(self, so, t):
++        return (so.du_mau and so.du_hu and not self.do_thieu and so.lan_cu == self.now
++                and not so.sot and so.t_lech < 0 and t - self.now <= self.ts["thoat"]["dut_mau"]
++                and (not so.c_nhot or (so.luot[-1]["du"] and not so.luot[-1].get("mo"))))
++
+     def het_kim(self, so):
+-        return self._kim(so)[1] == 0
++        return self._du_mau(so, self.now) and self._kim(so)[1] == 0
++
++    def _kip_cuu(self, so):
++        """Ước lượng lại từ vị trí hiện tại. Thiếu đội hoặc vị trí thì chưa kết luận."""
++        m = self.minh
++        if so.doi is None or m is None or m.lan_cu != self.now or so.lan_cu != self.now: return None
++        # Đi bốn hướng. Dùng quãng đường ngắn nhất trên sân trống cho đồng đội.
++        def cach(x):
++            return max(0, abs(x.px - so.px) - self.ban_px) + max(0, abs(x.py - so.py) - self.ban_px)
++        toi = INF if m.chet is not None or m.c_nhot else cach(m) / self._v(m)
++        ro = True
++        for x in self.thu_tu:
++            if x is so or x is m: continue
++            if x.doi is not None and x.doi != so.doi: continue
++            if x.doi is None or x.lan_cu != self.now:
++                ro = False
++                continue
++            if x.chet is not None or not x.c_song or x.c_nhot: continue
++            if cach(x) / self._v(x) <= toi + self.ts["thoat"]["bien_cuu"]: return True
++        return False if ro else None
++
++    def co_cuu(self, so, t=None):
++        """Đọc nhanh cả hai cờ cùng nhịp, không cần dựng toàn bộ bảng món."""
++        if t is None: t = self.now
++        du = self._du_mau(so, t)
++        kim = du and self._kim(so)[1] == 0
++        truot = (so.c_nhot and t - so.t_nhot > self.ts["pet"]["pet_tre"]
++                 and not so.luot[-1]["pet"])
++        c1 = bool(kim and so.chet is None and so.c_song and (self._pet(so)[1] <= so.pet_da or truot))
++        kip = self._kip_cuu(so)
++        return dict(du_mau=du, het_kim=kim, het_han_c1=c1, dong_doi_kip_cuu=kip,
++                    het_han=c1 and kip is False)
+ 
+     def xem(self, id, now=None):
+@@ -1162,22 +1332,19 @@ class SoDich:
+         kim_it, kim_nhieu = self._kim(so); ten_pet, luot, chac_pet = self._pet(so); pet_con = max(luot - so.pet_da, 0)
+         mon["kim"]["con"], mon["kim"]["con_toi_da"] = kim_it, kim_nhieu
+-        het_kim = self.het_kim(so)
+-        truot = bool(so.c_nhot) and t - so.t_nhot > self.ts["pet"]["pet_tre"] and bool(so.luot) and so.luot[-1]["du"] and not so.luot[-1]["pet"]
+-        du_mau = so.du_mau and so.du_hu and so.lan_cu == self.now and not so.sot and so.t_lech < 0 and (not so.c_nhot or so.luot[-1]["du"]) and t - self.now <= self.ts["thoat"]["dut_mau"]
++        co = self.co_cuu(so, t)
+         song = so.chet is None and bool(so.c_song)
+-        het_han = song and du_mau and het_kim and (pet_con == 0 or truot)
+         khien_con = sum(mon[k]["con_toi_da"] for k in ("khien", "khien_doi", "khien_tu_dong"))
+         dh = {k: round(v - t, 3) for k, v in so.het.items() if v > t}
+         dh_chac = {k: KHONG_DOC if k in so.thieu else DOC_THANG if k in ("khien", "radar") else GIA_DINH for k in dh}
+         tam, tam_chac = self._tam_cua(so); vd = self.toc_do(so); nac = None if vd is None else round(vd / 33.3, 1)
+-        return {"id": so.id, "ten": so.ten, "loai": "minh" if so.minh else "may" if so.may else "nguoi", "doi": so.doi, "song": song, "du_mau": du_mau,
++        return {"id": so.id, "ten": so.ten, "loai": "minh" if so.minh else "may" if so.may else "nguoi", "doi": so.doi, "song": song, **co,
+                 "pet": {"ten": ten_pet, "ma": so.ma_pet, "da_cuu": so.pet_da, "con_toi_da": pet_con, "chac": chac_pet},
+                 "do_cuu": {k: mon[k] for k in DO_CUU}, "do_danh": {k: mon[k] for k in DO_DANH},
+-                "het_kim": het_kim, "het_khien": khien_con == 0, "het_pet": pet_con == 0,
+-                "het_han": het_han,                                   # C1 "hết hẳn đồ cứu": bị nhốt là không còn gì gỡ (Kim 0 VÀ pet hết lượt / lượt này đã trượt). Khiên không tính: khiên phải bật TRƯỚC khi dính
+-                "het_sach": het_han and pet_con == 0 and khien_con == 0,                          # không còn lớp đỡ nào, kể cả khiên
++                "het_khien": khien_con == 0, "het_pet": pet_con == 0,
++                "het_sach": co["het_han"] and pet_con == 0 and khien_con == 0,
+                 "lop_do": khien_con + kim_nhieu + pet_con + (1 if so.thu else 0),
+                 "nhot": {"lan": so.lan_nhot, "game_dem": so.nhot_game, "dang": bool(so.c_nhot), "da_s": round(t - so.t_nhot, 3) if so.c_nhot else None, "kim": so.da["kim"], "pet": so.pet_da, "ban_cuu": so.ban_cuu,
+-                         "khac": so.khac, "sot": so.sot},      # sot: game đếm nhiều lần nhốt hơn sổ thấy (đứt mẫu)
++                         "khac": so.khac, "sot": so.sot, "lot_mau": [dict(w) for w in so.lot],
++                         "tong": so.lan_nhot + so.sot, "tu_thoat": so.tu_thoat},
+                 "chi_so": {"toc": {"gia_tri": so.toc, "chac": DOC_THANG, "do_px_s": None if vd is None else round(vd, 1), "do_nac": nac, "lech": nac is not None and abs(nac - so.toc) >= 0.6},      # lech: ô nhớ khác tốc đo -> tin tốc đo
+                            "tam": {"gia_tri": tam, "chac": tam_chac},
+@@ -1200,6 +1367,8 @@ class SoDich:
+             ra.append(f"{x['ten']} ({x['loai']}{'' if x['song'] else ', ĐÃ GỤC'}) · tốc {c['toc']['gia_tri']}" + (f" (ĐO {c['toc']['do_nac']})" if c["toc"]["lech"] else "") + f" · tầm {c['tam']['gia_tri']} [{c['tam']['chac']}] · bom {c['bom']['gia_tri']} [{c['bom']['chac']}]"
+                       f"{' · cưỡi ' + c['thu']['gia_tri'] if c['thu']['gia_tri'] else ''} · pet {x['pet']['ten']}: cứu {x['pet']['da_cuu']}, còn ≤ {x['pet']['con_toi_da']} [{x['pet']['chac']}]")
++            kim = "HẾT KIM" if x["het_kim"] else "có thể còn Kim" if x["du_mau"] else "thiếu mẫu Kim"
++            kip = {True: "kịp", False: "không kịp", None: "chưa rõ"}[x["dong_doi_kip_cuu"]]
+             ra.append("    đồ cứu: " + " · ".join(f"{TEN_MON[k]} dùng {v['da']}, còn {v['con']}" + (f"–{v['con_toi_da']}" if v["con_toi_da"] != v["con"] else "") + f" [{v['chac']}]" for k, v in x["do_cuu"].items())
+-                      + f" → {'HẾT KIM' if x['het_kim'] else 'còn Kim'}{', NHỐT LÀ HẾT CỨU (C1)' if x['het_han'] else ''}{', HẾT SẠCH LỚP ĐỠ' if x['het_sach'] else ''}, lớp đỡ ≤ {x['lop_do']}")
++                      + f" → {kim}, C1 {x['het_han_c1']}, đồng đội cứu {kip}, hết hẳn {x['het_han']}, hết sạch {x['het_sach']}")
+             ra.append(f"    nhốt {n['lan']} lần (game đếm {n['game_dem']}): Kim {n['kim']}, pet {n['pet']}, bạn cứu {n['ban_cuu']}, khác {n['khac']}" + (f", SÓT {n['sot']}" if n["sot"] else ""))
+             ra.append("    đồ đánh / chạy: " + " · ".join(f"{TEN_MON[k]} " + (f"nghi {v['nghi_dung']}" if v["da"] is None else f"{v['da']}") + f" (còn {v['con']}" + (f"–{v['con_toi_da']}" if v["con_toi_da"] != v["con"] else "") + ")"
+diff --git a/Bot_auto/mon/thong_so_so_dich.json b/Bot_auto/mon/thong_so_so_dich.json
+index 9d7ed41..4b8f337 100644
+--- a/Bot_auto/mon/thong_so_so_dich.json
++++ b/Bot_auto/mon/thong_so_so_dich.json
+@@ -3,4 +3,5 @@
+ 
+   "che_do": "may",
++  "ghi": {"sai_so_gio": 0.000005, "sai_so_gui": 0.0005, "_": "[ĐO] Bản ghi t làm tròn 5 số lẻ. [ĐOÁN] Cho lệch 0,5 ms khi quy giờ từ lúc gửi sang giờ tương đối của file."},
+   "_che_do": "may = đối thủ là máy Đấu trường (mình còn Khiên tự động); rank = đấu người: KHÔNG có khiên tự động, hết giờ là hoà (người dùng 20/12)",
+ 
+@@ -37,6 +38,10 @@
+ 
+   "thoat": {
++    "hinh_khac": ["ShieldFlash", "GinsengEffectOff"],
++    "_hinh_khac": "[ĐO] 160154, 160821 có dòng trống lặp đúng giờ và trường thứ tư của hiệu ứng khiên hoặc hết Sâm. [ĐOÁN] Chỉ ghép cho máy không có pet.",
++    "ghep_flash": 0.1, "bien_cuu": 0.042, "cho_sot": 0.2,
++    "_v2": "[ĐOÁN] 21/12. Ghép ShieldFlash với dòng rỗng theo giờ, trường thứ tư và mẫu gần. Đồng đội được thêm một gói khi so giờ tới. Đợi sườn nhốt trước khi ghi lượt lọt mẫu. [ĐO] Gói 091251 khoảng 42 ms.",
+     "cho": 0.12, "ban_px": 40, "dut_mau": 0.1, "sua_muon": 1.0,
+-    "_cho": "[ĐOÁN] Chờ ít nhất pet_tre sau nhả nếu có thể có pet. Cho sửa nhãn trong sua_muon giây. [LUẬT] C1 đứt mẫu quá dut_mau thì không trừ chắc.",
++    "_cho": "[ĐOÁN] Chờ hết sua_muon sau nhả nếu có thể có pet. [LUẬT] C1 đứt mẫu quá dut_mau thì không trừ chắc.",
+     "_": "[ĐO] 4 trận lô 4-5: 48 lần máy tự thoát đều có cờ bất tử ngay mẫu vừa nhả; 4 lần được bạn chạm cứu thì KHÔNG có bất tử, bạn cách <= 25 px mỗi trục; 13 lần chết. Khớp 29 lần Codex đã đếm ở review lô 4. cho: đợi ngần này sau khi nhả để thấy hiệu ứng pet / cờ bất tử rồi mới xếp loại (máy thấy bất tử là xếp ngay)"
+   },
+@@ -79,4 +84,5 @@
+   "kiem": {"kim_de": 3, "so_tran": 6, "so_may": 4, "khop_s": 0.02, "ghep_tieu": 0.75, "ghep_tui": 0.55, "tb_ms": 0.2, "p99_ms": 1.0, "toc_mau": 40,
+     "mau_phan_xa": 20, "_mau_phan_xa": "[ĐOÁN] Giữ ngưỡng của bộ kiểm cũ, áp dụng riêng từng ID cùng chế độ và nguồn.",
++    "lech_nao": 0.01, "_lech_nao": "[ĐOÁN] Giữ cửa ghép 10 ms của vòng 1 cho da_cuu.",
+     "_": "[LUẬT] đề bước 1, 6 trận và trần 3. [ĐOÁN] cửa ghép giờ nhốt, tiêu và túi, số mẫu tốc.",
+     "kim_soi": {"20261219_232433": {"Zom Kang": [10.934]}, "20261219_232748": {"Zom Kang": [18.534]}},
+"""BỘ KIỂM sổ địch (mon/so_dich.py). Chỉ đọc file bản ghi của HLM36, không đụng game, không gửi phím.
+
+    python kiem_so_dich.py                        # bàn giả + 4 bản ghi lô 4, 5 -> bảng "SỐ PHẢI ĐẠT"
+    python kiem_so_dich.py 20261220_091251 ...    # thêm bản ghi (tên hoặc đường dẫn; --chi: CHỈ chạy các bản ghi nêu ra)
+    --bang     in sổ từng người lúc hết trận          --luu      cộng hồ sơ phản xạ theo ID và chế độ vào nao_pro/ho_so/
+    --su-kien  in mọi sự kiện sổ bắt được             --khong-gia  bỏ phần bàn giả
+    python kiem_so_dich.py --doi-chieu BAN_GHI_A BAN_GHI_B [--che-do rank]     # 2 bot đấu nhau: sổ của A viết về B so với túi + log bấm của chính B (và ngược lại). CHƯA có bản ghi nào để chạy thật
+Dấu đối chiếu (cờ dùng chung chỉ kiểm bắt sự kiện): byte thô của người (+0xa1 nhốt, +0xa6 bất tử, +0xa7 khiên, +0xdc ms khiên, +0xb4 tốc, +0x8c nhảy), túi món của mình (0x7bcb30, khoá "tui"),
+log bấm món (sk pro_bam), sổ tay của não (sk pro_cham: da_cuu, da_khien), tầm thật từng quả (pw lúc có Radar), và các lần Codex đã đếm ở review lô 4, 5 (bảng CODEX dưới đây).
+Chạy qua do_dac/nang.sh, từng cái một."""
+import argparse, os, struct, sys, time, zlib
+D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D); sys.path.insert(0, os.path.join(D, "..", "do_dac"))
+from so_dich import TS, SoDich, HoSo, phat_lai, tom_tat, DO_CUU, DO_DANH, TEN_MON
+from ghi import doc_ban_ghi
+
+BG = os.path.join(D, "..", "do_dac", "ban_ghi")
+MAC_DINH = ["20261219_232433", "20261219_232748", "20261220_060434", "20261220_060749"]
+TUI = {"kim": ("needle",), "khien": ("shield", "shieldplus"), "khien_doi": ("tshield",), "khien_tu_dong": ("autoshield", "cautoshield"), "lo_xo": ("spring",), "dinh": ("pin",), "phi_tieu": ("dart",),
+       "bong_dk": ("remote",), "bay_chuot": ("trap",), "keo": ("glue",), "vo_chuoi": ("banana",), "tang_hinh": ("hbomb",), "khoan": ("drill",), "sam": ("ginseng",), "radar": ("radar",)}
+BAT_BUOC = ("kim", "khien", "khien_doi", "lo_xo")          # 4 món đề bài đòi đúng 100 %
+# Codex đã đếm (tai_lieu/phan_tich/20261219_pro_lo4.md mục "Chốt mạng", 20261220_pro_lo5.md mục 2, 3). Giây trận.
+CODEX = {
+    "20261219_232433": {"tu": 16.38, "nhot": 14, "chet": [("Kong Kong", 38.509), ("Go Ril", 148.351)], "ban_cuu": [("Ghost", 64.376), ("Zom Kang", 160.417)]},
+    "20261219_232748": {"tu": 25.94, "nhot": 15, "chet": [("Go Ril", 44.811), ("Ghost", 116.858), ("Zom Kang", 142.792), ("Kong Kong", 165.217)], "ban_cuu": []},
+    "20261220_060434": {"khien": [("Zom Kang", 102.47 + 0.122), ("Go Ril", 102.47 + 0.159)], "chet": [("Zom Kang", 147.351), ("Go Ril", 147.511), ("Kong Kong", 162.685)], "ban_cuu": [("Ghost", 45.802)],
+                        "kim": [("Ghost", 57.553 + 0.325)], "nhot_rieng": {"Ghost": 2}},
+}
+CODEX_LO4 = {"thoat": 23, "bat_tu": 21, "ban_cuu": 2, "chet": 6}        # "6/29 ... 23 thoát gồm 21 bật bất tử ..., 2 có bạn sát"
+HONG = []; BANG = {}
+K = TS["kiem"]
+
+
+def thieu(ly_do):
+    print("THIẾU MẪU", ly_do)
+    HONG.append(ly_do)
+
+
+
+def xem(ten, dung, *them): print(("  ĐẠT " if dung else "  KHÔNG ") + ten, *(() if dung else them)); HONG.append(ten) if not dung else None
+
+
+def pv(ds, q):
+    ds = sorted(ds)
+    return ds[min(int(len(ds) * q), len(ds) - 1)] if ds else float("nan")
+
+
+# ---------------------------------------------------------------------------------------------------- sự thật từ bản ghi (độc lập với so_dich)
+def su_that(file):
+    """-> dict: khien [(tên, giờ bật theo ms đếm ngược, gio, ms)], nhot [(tên, t vào, t ra, gio ra, bất tử lúc ra / 3 mẫu sau, sống)], tui (dùng, nhặt), bam, cham, toc [(t, tên, tốc)], nhay, ten, het"""
+    ra = {"khien": [], "nhot": [], "bam": {}, "cham": [], "toc": [], "nhay": [], "so_nhot": {}, "gio_cuoi": 0.0, "t_gio": [], "doi_o_nhat": []}
+    ra.update(bam_tieu=[], giam_tieu=[], pet={}, cuu=set(), id={}, mau_tui=0, tho=set(), hu=False,
+              dem_tang={}, bat_tu={}, co_do=False)
+    lan = {}
+    tn_cu = None; tui_cu = None; ten = {}; cu = {}; dang = {}; cho_bt = []; tui0 = None; tui = None; dung = {}; nhat = {}; minh = None
+    for s, ev in doc_ban_ghi(file):
+        if ev is not None:
+            k = ev.get("sk")
+            if k == "vao_tran": tui0 = dict(ev.get("tui") or {}); tui = dict(tui0); dung = {}; nhat = {}
+            elif k == "o_them": ra["pet"].update(ev.get("pet", {}))
+            elif k == "o_them_loi": thieu("lỗi đọc o_them")
+            elif k == "pro_bam":
+                ra["bam"][ev["mon"]] = ra["bam"].get(ev["mon"], 0) + 1
+                if ev["mon"] == "dart": ra["bam_tieu"].append(ev["t"])
+            elif k == "pro_cham": ra["cham"].append(ev)
+            continue
+        if s["man"] != 4 or not s["nguoi"]: continue
+        t = s["t"]; gio = s["gio"]; ra["gio_cuoi"] = gio
+        if s.get("do") is not None: ra["co_do"] = True
+        if not ra["t_gio"] or t - ra["t_gio"][-1][0] > 0.25: ra["t_gio"].append((t, gio))
+        for i, n in enumerate(s["nguoi"]):
+            ten[i] = n["ten"]
+            ra["id"][i] = n["id"]
+            if n["minh"]:
+                minh = n["ten"]
+                ra["id_minh"] = n["id"]
+        if s.get("hieu_ung") is not None:
+            ra["hu"] = True
+            for ai, hinh, tg, _ in s["hieu_ung"]:
+                if hinh and "Pet_EffectSave" in hinh: ra["cuu"].add((ai, tg))
+        z = s.get("tui")
+        if tui is not None and z and z is not tui_cu:
+            ra["mau_tui"] += 1
+            tui_cu = z; tang = [k for k, v in z.items() if v is not None and tui.get(k) is not None and v > tui[k]]
+            for k, v in z.items():
+                c = tui.get(k)
+33:def thieu(ly_do):
+39:def xem(ten, dung, *them): print(("  ĐẠT " if dung else "  KHÔNG ") + ten, *(() if dung else them)); HONG.append(ten) if not dung else None
+42:def pv(ds, q):
+48:def su_that(file):
+141:def song_moi(s):
+151:def che_pw(s):
+157:def chay(file, in_sk=False, st=None):
+194:                        co_nay = sd.co_cuu(so)
+219:def cong(k, dat, tong=1, **them):
+224:def cham_tieu(st, sd):
+243:def kiem_tran(ten, file, o):
+303:            for k in ("het_kim", "het_han_c1", "het_han"):
+309:                print(f"   Sau cờ {ai} nhả {g:.3f} không bất tử, hết hẳn từng bật {'het_han' in v['tung']}, "
+310:                      f"trước nhả {v['cuoi']['het_han']}, đồng đội kịp lúc nhả {v['kip_ra']}")
+416:def phan_xa(ds_sd, luu):
+435:def _nguoi(i, ten, ma, x, y, minh=False, **kw):
+441:def _tho(nhay=(0.0, 0.0), doi=0, khoan=0, sam=0):
+447:    def __init__(self, che_do="rank", ma="C20", **kw):
+452:    def nhip(self, dt=0.02, **doi):
+463:    def chay(self, giay, **doi):
+467:    def xem(self): return self.sd.xem("pB")
+470:def thu_pet():
+484:        xem(f"A1 pet trễ {tre} s", not som and x["pet"]["da_cuu"] == 1 and not x["het_han"] and
+514:def thu_vong_hai():
+528:        and x["lot_mau"][0]["bat_tu"] and x["kim"] == 0 and not b.xem()["het_han"])
+544:        xem(f"V2 đồng đội {thay} kịp cứu {kip}", x.get("dong_doi_kip_cuu") is kip and x.get("het_han_c1")
+545:            and x["het_kim"] and x["het_han"] != kip and x["het_sach"] != kip)
+590:        xem(f"V2 pet lúc +0,18 s, ID {ai}, hình {hinh or 'trống'}", not x["het_kim"] and not x["het_han"]
+605:    xem("V2 thiếu nguồn đồ không kết luận hết", not any(b.xem()[k] for k in ("du_mau", "het_kim", "het_han", "het_sach")))
+622:def thu_nhat():
+662:def thu_doi():
+669:    xem("A3 vào giữa nhốt, hở 0,645 s", x["nhot"]["da_s"] == 0 and not x["het_han"]
+682:def thu_rank():
+692:    xem("A4 hở mẫu không bật C1", not b.xem()["het_han"])
+695:    xem("A4 chết không bật C1", not b.xem()["het_han"])
+698:    xem("A4 nhốt kể cả Bẫy chuột, còn Kim", not b.xem()["het_han"])
+701:def thu_dem():
+736:def thu_lay():
+748:def thu_phan_xa():
+786:def ban_gia():
+816:    b.chay(0.1, khien=0, khien_ms=0); xem("rank: chưa bị nhốt lần nào → chưa hết Kim, chưa hết hẳn đồ cứu", not b.xem()["het_kim"] and not b.xem()["het_han"])
+818:    xem("rank: bị nhốt rồi thoát có bất tử, không hiệu ứng pet → Kim dùng 1, HẾT KIM, pet còn ≤ 2 nên chưa 'hết hẳn'", x["do_cuu"]["kim"]["da"] == 1 and x["het_kim"] and not x["het_han"] and x["pet"]["con_toi_da"] == 2, x["do_cuu"]["kim"], x["pet"])
+820:    xem("rank: hết Kim, đang bị nhốt 0,1 s → chưa chắc (pet còn có thể cứu); quá 0,3 s không có hiệu ứng pet → HẾT HẲN ĐỒ CỨU", not x1["het_han"] and x2["het_han"], x1["het_han"], x2["het_han"])
+825:    xem("pet hút vàng (0 lượt cứu): hết Kim là HẾT HẲN ngay lúc vừa bị nhốt", b.xem()["het_han"] and b.xem()["pet"]["con_toi_da"] == 0, b.xem()["pet"])
+833:    def bay(c, r, loai, chu): z = bytearray(0x50); struct.pack_into("<2i", z, 0, c, r); z[8:8 + len(loai)] = loai.encode(); z[8 + 23] = len(loai); z[0x20:0x20 + len(chu)] = chu.encode(); z[0x20 + 23] = len(chu); return bytes(z)
+839:    xem("biết túi thật của địch (toi_da_rieng: không Kim, không pet, không khiên) → hết hẳn đồ cứu ngay, hết sạch, lớp đỡ 0", x["het_han"] and x["het_sach"] and x["lop_do"] == 0 and x["do_cuu"]["kim"]["chac_con"] == "dem_duoc", x["lop_do"])
+850:def doi_chieu(fa, fb, che_do):
+871:def bang_cuoi(n_tran):
+877:    def dem(k): return f"{g(k, 'dat')} / {g(k, 'tong')}"
+878:    def du(k): return 0 < g(k, "tong") == g(k, "dat")
+879:    def tong(k, truong): return sum(g(k, truong, []))
+888:    for k in ("het_kim", "het_han_c1", "het_han"):
+916:def main(a):
+925:    def duong(x):
+
+exec
+/bin/zsh -lc "cd Bot_auto && sed -n '91,136p;184,205p;435,470p' mon/kiem_so_dich.py; sed -n '190,246p;701,769p' mon/so_dich.py; rg -n 'def _v\\(|def _pet\\(' mon/so_dich.py; git diff -U2 fbbc6f8 0487c3f -- nao_pro/vong_pro.py tai_lieu/ban_giao/so_dich.md; git show 0487c3f:Bot_auto/nao_pro/thong_so_pro.json | head -5" in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+                        if k == "dart": ra["giam_tieu"].extend([t] * (c - v))
+                        dung[k] = dung.get(k, 0) + c - v       # dòng trên: món này giảm ĐÚNG LÚC món khác tăng = nhặt món mới đè lên món nhặt trước (ô nhặt chỉ giữ 1 món), không phải dùng
+                if v is not None: tui[k] = v
+        if s.get("so_nhot"):
+            for i, v in s["so_nhot"].items():
+                if v > ra["so_nhot"].get(i, 0):
+                    ra["dem_tang"][i, v] = (t, gio)
+                ra["so_nhot"][i] = v
+        tn = s.get("tho_nguoi")
+        if tn is not None and tn is not tn_cu:
+            tn_cu = tn
+            for i, h in tn.items():
+                i = int(i)
+                b = bytes.fromhex(h)
+                if len(b) < 0x158: raise ValueError(f"tho_nguoi cụt ở {gio} s, người {i}")
+                ra["tho"].add(i)
+                c = cu.get(i); nhot, song, bt, kh = b[0xa1], b[0xa2], b[0xa6], b[0xa7]; ms = struct.unpack_from("<i", b, 0xdc)[0]; toc = struct.unpack_from("<i", b, 0xb4)[0]
+                tg = struct.unpack_from("<f", b, 0x8c)[0]
+                if c is not None and i in ten:
+                    if bt and not c[2]: ra["bat_tu"].setdefault(ra["id"][i], []).append(t)
+                    if kh and not c[3]: day = 4967 if ms > 3200 else 2967; ra["khien"].append((ten[i], t - max(day - ms, 0) / 1000.0, gio, ms, ra["id"][i]))
+                    if nhot and not c[0]:
+                        dang[i] = t
+                        lan[i] = lan.get(i, 0) + 1
+                    if c[0] and not nhot:
+                        e = [ten[i], dang.pop(i, t), t, gio, bool(bt), bool(song), ra["id"][i], lan.get(i, 0)]; ra["nhot"].append(e)
+                        if not bt and song: cho_bt.append((i, e, 3))
+                    if tg > 0 and c[5] <= 0: ra["nhay"].append((ten[i], t, gio, round(tg, 2)))
+                    if toc != c[4]: ra["toc"].append((t, ten[i], toc))
+                elif i in ten: ra["toc"].append((t, ten[i], toc))
+                cu[i] = (nhot, song, bt, kh, toc, tg)
+            con = []
+            for i, e, k in cho_bt:                                           # "bật bất tử lúc nhả hoặc trong ba mẫu sau" (cách Codex đếm ở lô 4)
+                b = cu.get(i)
+                if b and b[2]: e[4] = True
+                elif k > 1: con.append((i, e, k - 1))
+            cho_bt = con
+    if not minh or not ra["t_gio"]: raise ValueError("thiếu mẫu trong trận hoặc thiếu mình")
+    if not tui0 or ra["mau_tui"] < 2: raise ValueError("thiếu mẫu túi trước / sau")
+    for k in BAT_BUOC:
+        if any(tui0.get(a) is None or tui.get(a) is None for a in TUI[k]):
+            raise ValueError("thiếu số tồn trong túi " + k)
+    if not ra["hu"]: thieu("không có khoá hieu_ung")
+    if not ra["co_do"]: thieu("không có nguồn đồ trên sàn")
+    if not ra["tho"] or set(ten) - ra["tho"]: raise ValueError("thiếu tho_nguoi")
+    ra["tui_dung"], ra["tui_nhat"], ra["tui0"], ra["minh"] = dung, nhat, tui0 or {}, minh
+                    ds["dung"] += 1
+                nhat = sum(g <= s["gio"] for g in K["kim_soi"].get(ten, {}).get(so.ten, ()))
+                bat = sd.het_kim(so)
+                hang = luot.get(so.id, ())
+                if ds["lan"] < len(hang):
+                    e = hang[ds["lan"]]
+                    if s["t"] >= e[1]:
+                        # Cờ lúc nhả có thể vừa bật do tiêu Kim ở chính nhịp đó.
+                        # Chỉ xét trước nhả cho tự thoát, kiểm bạn cứu cả lúc nhả.
+                        v = vet.setdefault((so.id, e[7]), dict(tung=set(), cuoi={}, kip_ra=None))
+                        co_nay = sd.co_cuu(so)
+                        if co_nay["het_kim"] != bat: raise ValueError("hai đường đọc cờ Kim lệch")
+                        if s["t"] < e[2]:
+                            v["cuoi"] = co_nay
+                            v["tung"].update(k for k, dung in co_nay.items() if dung)
+                        else:
+                            v["kip_ra"] = co_nay["dong_doi_kip_cuu"]
+                            ds["lan"] += 1
+                ds["n"] += 1
+                ds["sai"] += bat != (ds["dung"] >= K["kim_de"])
+                ds["sai_nhat"] += bat != (ds["dung"] >= K["kim_de"] + nhat)
+                if bat and ds["dung"] < K["kim_de"] + nhat and ds["som"] is None: ds["som"] = s["gio"]
+def _nguoi(i, ten, ma, x, y, minh=False, **kw):
+    n = {"minh": minh, "ten": ten, "ma": ma, "huong": "Down", "thu": "", "x": x, "y": y, "x2": x, "y2": y, "di": 0, "nhot": 0, "song": 1, "guc": 0, "bat_tu": 0, "khien": 0, "bong": 0, "suc": 0, "toc": 8, "hu": 0, "toi_da": 0,
+         "radar": 0, "khien_ms": 0, "nguyen": "", "id": i}
+    n.update(kw); return n
+
+
+def _tho(nhay=(0.0, 0.0), doi=0, khoan=0, sam=0):
+    b = bytearray(0x158); struct.pack_into("<2f", b, 0x88, *nhay); struct.pack_into("<i", b, 0xa8, doi); struct.pack_into("<i", b, 0xf0, khoan); b[0xd5] = sam; return bytes(b)
+
+
+class Ban:
+    """bàn giả 2 người: mình (A) và đối thủ B. b = thay đổi trường của B ở nhịp này"""
+    def __init__(self, che_do="rank", ma="C20", **kw):
+        self.ma = ma
+        self.sd = SoDich(che_do, **kw); self.t = 100.0; self.goi = 5000; self.a = {}; self.b = {}; self.tho_b = {}; self.tia = []; self.hu = []; self.bong = []; self.tb = []; self.do = []; self.bay = []; self.sk = []
+        self.nhip(0.0)
+
+    def nhip(self, dt=0.02, **doi):
+        self.t += dt; self.goi += int(dt * 1000); self.b.update(doi)
+        s = {"t": self.t, "gio": self.t - 100.0, "con": 100, "man": 4, "xong": 0, "luoi": "0" * 195, "goi": self.goi, "nguoi": [dict(_nguoi("pA", "Minh", "C18", 100, 100, True), **self.a), dict(_nguoi("pB", "DoiThu", self.ma, 300, 100), **self.b)],
+             "bong": list(self.bong), "tia": list(self.tia), "do": list(self.do), "soi": [], "hieu_ung": list(self.hu or ()), "so_nhot": {}, "tho": {"nguoi": [_tho(), _tho(doi=1, **self.tho_b)], "bong": list(self.tb), "bay": list(self.bay)}}
+        if self.hu is None: s.pop("hieu_ung")
+        s.update(getattr(self, "them", {}))
+        if getattr(self, "dao", False):
+            s["nguoi"].reverse()
+            s["tho"]["nguoi"].reverse()
+        e = self.sd.nhip(s); self.sk += e; return e
+
+    def chay(self, giay, **doi):
+        self.nhip(0.02, **doi)
+        for _ in range(int(giay / 0.02)): self.nhip()
+
+    def xem(self): return self.sd.xem("pB")
+
+
+def thu_pet():
+
+class SoDich:
+    def __init__(self, che_do=None, pet=None, toi_da_rieng=None, ts=None, ghi_kiem=False):
+        self.ts = ts or TS; self.che_do = che_do or self.ts["che_do"]; self.pet = dict(pet or {}); self.rieng = dict(toi_da_rieng or {}); self.ghi_kiem = ghi_kiem
+        t = self.ts; self.td = t["toi_da"][self.che_do]; self.ma_may = t["may"]["ma_dau"]
+        k = t["khien"]; self.doi_ms, self.bam_lai, self.chong_min = k["doi_tu_ms"], k["bam_lai_ms"], k["chong_px2"]
+        self.cho_thoat, self.ban_px = t["thoat"]["cho"], t["thoat"]["ban_px"]
+        self.moc_lx = t["lo_xo"]["moc"]; n = t["nhat"]; self.nhat_chac, self.nhat_nghi = n["chac_px"], n["nghi_px"]
+        self.ma_mon = {int(a): b for a, b in n["ma"].items()}; self.ma_bo = frozenset(n["ma_khong_tinh"]); self.ma_nuoc, self.ma_ultra = n["nuoc"], n["ultra"]
+        self.t_no, self.chu_px, self.no_som, self.cum = t["bom"]["no"], t["bom"]["chu_px"], t["bom"]["no_som"], t["bom"]["cum"]
+        self.loai_bay = {a: b for a, b in t["bay"].items() if a != "_"}; self.dh = t["dong_ho"]; self.px_ts = t["phan_xa"]; self.pt = t["phi_tieu"]
+        self.hinh_cuu = tuple(t["pet"]["hinh_cuu"]); self.hinh_sm = tuple(t["pet"]["hinh_superman"])
+        self._xoa()
+
+    # ------------------------------------------------------------------ trận mới
+    def _xoa(self):
+        self.so = {}; self.thu_tu = []; self.minh = None; self.now = 0.0; self.gio = 0.0; self.t_dau = None; self.giua_tran = False
+        self.bom = {}; self.id_bom = frozenset(); self.o_bom = set(); self.bong_cu = None
+        self.tia_o = frozenset()
+        self.goi = 0
+        self.goi_s = self.px_ts["goi_s"]
+        self.tich_tia = []
+        self.phat_tieu = []
+        self.tieu_cu = None
+        self.mat_do = []; self.do = {}; self.do_cu = None; self.bay = {}; self.bay_cu = None; self.hu_cu = None; self.hu_roi = set()
+        self.dau_khac = {}
+        self.hinh_khac = tuple(self.ts["thoat"]["hinh_khac"])
+        self.do_thieu = False
+        self.tia_cu = self.tia = (); self.luoi = self.luoi_cu = None; self.luoi_t = -INF; self.mat_ls = []; self.cum_het = -INF; self.no_vung = []
+        self.hen = []; self.stt = 0; self.cho_sot = False; self.cho_tia = []; self.no_ls = []; self.dinh_gan = {}; self.doi_gan = {}
+        self.nk = []; self.nk_tam = []; self.dem_la = {"no_som_khong_ro": 0, "mat_do_khong_ro": 0, "bom_khong_chu": 0, "bom_chu_chua_chac": 0, "dut_mau": 0}; self.dut_lon = 0.0; self.t_cu = 0.0; self.nh_cu = None      # nk: nhật ký sự kiện (ghi_kiem); nk_tam: tầm ước lúc đặt từng quả
+
+    def _so_moi(self, n):
+        ma = n["ma"]; la_may = bool(ma) and ma.startswith(self.ma_may)
+        rieng = self.rieng.get(n["id"]) or self.rieng.get(n["ten"]) or {}
+        td = dict(self.td["may" if la_may else "nguoi"])
+        td.update(rieng)
+        if self.che_do == "may":
+            td["khien"] += td.get("khien_plus", 0)
+        if self.che_do == "rank":
+            td["khien_tu_dong"] = 0
+            td["khien_plus"] = 0
+        so = self.so[n["id"]] = So(n, la_may, td); self.thu_tu.append(so)
+        so.biet.update(rieng)
+        if self.che_do == "may" and td.get("khien_plus") and "khien_plus" not in rieng:
+            so.biet.discard("khien")
+        so.ma_pet = self.pet.get(n["id"]) or self.pet.get(n["ten"])
+        if not self.giua_tran: so.dem_bst = 0
+        v = self.ts["tam"]["dau"]["may" if la_may else "nguoi"]
+        if v is not None and not self.giua_tran: so.tam_moc = (v, -INF, DEM_DUOC)
+        if n["minh"]: self.minh = so
+        so.du_mau = not self.giua_tran
+        self._khoi_tao_doi(so, n)
+        self._ghi_vt(so, self.now)
+        return so
+
+    def _khoi_tao_doi(self, so, n):
+
+    def _nhot(self, so, n, t, du):
+        so.lan_nhot += 1
+        so.t_nhot = t
+        m = self.minh
+        so.px_nhot = None if m is None or m is so else round(max(abs(so.px - m.px), abs(so.py - m.py)))
+        so.luot.append(dict(lan=so.lan_nhot, vao=t, mp=so.px_nhot, du=du, pet=False, bt=False))
+        self._sk("nhot", so, gio=self.gio, lan=so.lan_nhot)
+
+    def _dau_tu_thoat(self, so, w):
+        if w["bt"] or w["chet"]: return
+        w["bt"] = True
+        if w.get("e"): w["e"]["tu_thoat"] = True
+        so.tu_thoat += 1
+        self._sk("tu_thoat", so, lan=w["lan"], gio=w["gio"])
+
+    def _nha(self, so, n, t):
+        if not so.luot or "ra" in so.luot[-1]: return
+        w = so.luot[-1]
+        w.update(ra=t, gio=self.gio, chet=not n["song"] or bool(n["guc"]))
+        if n["bat_tu"]: self._dau_tu_thoat(so, w)
+        w["ban"] = min((max(abs(x.px - so.px), abs(x.py - so.py)) for x in self.thu_tu
+                        if x is not so and x.doi is not None and x.doi == so.doi and x.chet is None and not x.c_nhot), default=INF)
+        so.t_thoat = t
+        if w["chet"] or w["pet"] or (so.may and w["bt"] and not self._pet(so)[1]):
+            self._xep_thoat((so, w), t)
+        else:
+            # C1 chỉ nói về lượt đang nhốt. Sau khi nhả phải giữ Kim
+            # đến hết cửa sửa nhãn nếu đối thủ có thể có pet.
+            cho = max(self.cho_thoat, self.ts["thoat"]["sua_muon"]) if self._pet(so)[1] else self.cho_thoat
+            self._hen(t + cho, self._xep_thoat, (so, w))
+
+    def _xep_thoat(self, du, t):
+        """Giữ riêng dấu và giờ nhả của từng lượt, kể cả khi đã nhốt lại."""
+        so, w = du
+        if not any(x is w for x in so.luot): return
+        cu = w.get("e")
+        # Hẹn giờ có thể đến hạn khi chỉ còn người khác trong vector.
+        if not cu and so.lan_cu != t: w["du"] = False
+        if w["chet"]: loai = "chet"
+        elif w["pet"]: loai = "pet"
+        elif w["bt"]: loai = "kim" if w["du"] and not w.get("mo") else "nghi_kim"
+        elif w["ban"] <= self.ban_px: loai = "ban_cuu"
+        else: loai = "khac"
+        if cu and cu["nho"] == loai: return
+        def cong(nhan, d):
+            if nhan == "kim": so.da["kim"] += d
+            elif nhan == "pet": so.pet_da += d
+            elif nhan == "ban_cuu": so.ban_cuu += d
+            elif nhan == "khac": so.khac += d
+            elif nhan == "nghi_kim":
+                so.nghi_dung["kim"] = so.nghi_dung.get("kim", 0) + d
+                if not so.nghi_dung["kim"]: del so.nghi_dung["kim"]
+        if cu: cong(cu["nho"], -1)
+        else:
+            e = w["e"] = dict(g=round(w["gio"], 3), t=w["ra"], s=round(w["ra"] - w["vao"], 3),
+                              mp=w["mp"], lan=w["lan"], sau=None)
+            so.mau["kim"].append(e)
+            m = self.minh
+            if m is not None and m is not so and not w["chet"]:
+                self._hen(w["ra"] + 1.0, self._sau_thoat, (so, e, abs(so.px - m.px) + abs(so.py - m.py)))
+        cong(loai, 1)
+        w["e"]["nho"] = loai
+        w["e"]["tu_thoat"] = w["bt"] and not w["chet"]
+        if self._kim(so)[1]: so.t_het_kim = None
+        elif loai == "kim" and so.t_het_kim is None: so.t_het_kim = t
+        if not w["chet"]:
+            self._sk("sua_thoat" if cu else "thoat", so, gio=w["gio"], nho=loai, nhot_s=w["e"]["s"],
+                     lan=w["lan"], tu_thoat=w["e"]["tu_thoat"], het_kim=self.het_kim(so))
+508:    def _v(self, so):
+1260:    def _pet(self, so):
+diff --git a/Bot_auto/nao_pro/vong_pro.py b/Bot_auto/nao_pro/vong_pro.py
+index 52cab4a..b4da636 100644
+--- a/Bot_auto/nao_pro/vong_pro.py
++++ b/Bot_auto/nao_pro/vong_pro.py
+@@ -29,14 +29,45 @@ def doc_tsp():
+ 
+ class GhiOThem:
+-    """Chỉ chạy trong luồng đọc của BoGhi. Không đưa các ô mới vào mẫu của não."""
++    """Tách việc đọc và ghi khỏi đường giao mẫu. Không dùng socket của não.
++
++    Cần doc_nhieu_rieng(ds, han=...) trên kênh độc lập, hạn tuyệt đối
++    perf_counter, đóng kênh nếu nhận dở. Thiếu giao diện này thì dừng.
++    """
+     def __init__(self, sk, ts):
++        import queue, weakref
+         self.sk, self.ts = sk, ts
+         self.dau = None
+         self.hong = False
++        self.hang = queue.SimpleQueue()
++        self.han_s = ts["han_ms"] / 1000
++        self.trong = False
++        self.ids = set()
++        weakref.finalize(self, self.hang.put, None)
++        threading.Thread(target=GhiOThem._chay, args=(weakref.ref(self), self.hang),
++                         daemon=True, name="ghi-o-them").start()
+ 
+     @staticmethod
+-    def _doc(doc, ds):
++    def _chay(ref, hang):
++        while True:
++            viec = hang.get()
++            self = ref()
++            if self is None or viec is None: return
++            try:
++                if isinstance(viec, Exception): raise viec
++                if self.hong: continue
++                self._ghi(*viec)
++            except Exception as e:
++                self.hong = True
++                try: self.sk("o_them_loi", loi=type(e).__name__, ly_do=str(e))
++                except Exception: pass
++                return
++            finally:
++                del self, viec
++
++    def _doc(self, doc, ds):
+         if any(a <= 0x10000 or n <= 0 for a, n in ds): raise ValueError("địa chỉ")
+-        ra = doc.doc_nhieu(ds)
++        if time.perf_counter() >= self.han: raise TimeoutError("hết hạn trước khi đọc")
++        ra = doc.doc_nhieu_rieng(ds, han=self.han)
++        if time.perf_counter() >= self.han: raise TimeoutError("hết hạn khi đọc")
+         if len(ra) != len(ds) or any(not b or len(b) != n for b, (_, n) in zip(ra, ds)):
+             raise ValueError("thiếu byte")
+@@ -83,10 +114,13 @@ class GhiOThem:
+ 
+     def _thua(self, doc, t):
+-        pet = not self.cu.get("pet") and t - self.dau <= self.ts["thu_pet"]
++        da_co = self.cu.get("pet", {})
++        pet = (not self.ids or any(not da_co.get(i) for i in self.ids)) and t >= self.pet_tiep
+         ds = [(doc.goc + 0x7bd1f0, 72)]
+         if pet: ds.append((doc.goc + 0x7bd040, 24))
+         b, *p = self._doc(doc, ds)
+         dau = {"khien_doi": b[:24], "thoat": b[48:]}
+-        if p: dau["pet"] = p[0]
++        if p:
++            dau["pet"] = p[0]
++            if t - self.dau >= self.ts["thu_pet"]: self.pet_tiep = t + self.ts["thu_pet"]
+         a, z = struct.unpack_from("<QQ", b, 24)
+         n, du = divmod(z - a, 0x10)
+@@ -95,26 +129,40 @@ class GhiOThem:
+ 
+     def nhip(self, doc, s, phi):
++        if self.hong: return
+         try:
+-            if s["man"] != 4:
+-                self.dau = None
+-                self.hong = False
+-                return
+-            if self.hong: return
+-            t = s["t"]
+-            if self.dau is None:
+-                self.dau = self.tiep = t
+-                self.cu = {}
+-            moi = {} if phi is None else {"phi_tieu": phi}
+-            if t >= self.tiep:
+-                self.tiep = t + self.ts["chu_ky"]
+-                moi.update(self._thua(doc, t))
+-            doi = {k: v for k, v in moi.items() if self.cu.get(k) != v}
+-            if doi:
+-                self.sk("o_them", **doi)
+-                self.cu.update(doi)
++            # Không đợi luồng phụ, không giữ đối tượng mẫu có thể bị dùng lại.
++            trong = s["man"] == 4
++            if not trong and not self.trong: return
++            self.trong = trong
++            if self.hang.qsize() >= self.ts["hang_max"]: raise BufferError("hàng ghi đầy")
++            ids = tuple(n["id"] for n in s.get("nguoi") or ())
++            self.hang.put((doc, s["t"], trong, ids, phi, time.perf_counter() + self.han_s))
+         except Exception as e:
+             self.hong = True
+-            try: self.sk("o_them_loi", loi=type(e).__name__)
+-            except Exception: pass
++            self.hang.put(e)
++
++    def _ghi(self, doc, t, trong, ids, phi, han):
++        if not trong:
++            self.dau = None
++            return
++        if self.dau is None:
++            if not callable(getattr(doc, "doc_nhieu_rieng", None)):
++                raise RuntimeError("thiếu kênh đọc riêng có hạn")
++            self.dau = self.tiep = self.pet_tiep = t
++            self.cu = {}
++            self.ids.clear()
++        self.ids.update(ids)
++        self.han = han
++        if time.perf_counter() >= han: return
++        moi = {} if phi is None else {"phi_tieu": phi}
++        if t >= self.tiep:
++            self.tiep = t + self.ts["chu_ky"]
++            moi.update(self._thua(doc, t))
++        doi = {k: v for k, v in moi.items() if self.cu.get(k) != v}
++        gui = time.perf_counter()
++        if doi and not self.hong and gui < han:
++            # Giữ cả hai mốc để quy về giờ file nếu bộ ghi trừ gốc ở trường t.
++            self.sk("o_them", t_mau=t, t_gui=gui, **doi)
++            self.cu.update(doi)
+ 
+ 
+diff --git a/Bot_auto/tai_lieu/ban_giao/so_dich.md b/Bot_auto/tai_lieu/ban_giao/so_dich.md
+index 709a0e1..511425e 100644
+--- a/Bot_auto/tai_lieu/ban_giao/so_dich.md
++++ b/Bot_auto/tai_lieu/ban_giao/so_dich.md
+@@ -1,9 +1,10 @@
+-# Sổ địch · bước 1, vòng sửa 1 · 20/12/2026
++# Sổ địch · bước 1, vòng sửa 2 · 21/12/2026
+ 
+ [Đề gốc](../thiet_ke/de_bai_buoc1.md) · [Báo cáo soi](../phan_tich/20261220_buoc1_so_dich.md) · [Kết quả vòng 1](../phan_tich/20261220_buoc1_sua1.md)
++· [Soi lần 2](../phan_tich/20261220_buoc1_soi2.md) · [Kết quả vòng 2](../phan_tich/20261220_buoc1_sua2.md)
+ 
+ **Chỉ phân tích.** Chưa dùng cờ để lao chạm. Chưa thay mốc 0,15 s. Rank hết giờ hoà. Sổ không xử kết quả.
+ 
+-**Vòng 1 chưa đạt.** Bàn giả qua 57/57. Bốn trận mốc giữ 32/32 khiên, 65/65 lượt thoát và 16/16 ô đồ. Cờ hết Kim theo đề khớp mọi nhịp ở 13/16 lượt máy. Nhóm 14 trận khác có 11 lượt máy nghi Kim và lệch 1 ô đồ của mình. Chưa có bản ghi thật chứa mã pet. Ngưỡng 20 mẫu quan sát được xét riêng từng ID.
++**Vòng 2 qua 77/77 ca giả.** Bốn trận mốc giữ 32/32 khiên, 65/65 lượt thoát và 16/16 ô đồ. Nhóm 14 trận đạt 223/226 lượt, còn 3 lượt máy nghi Kim và lệch 1 ô đồ của mình. Lô 10 đạt 117/117 lượt. Cả ba nhóm vẫn trượt cờ Kim theo trần 3 và thiếu mã pet. Ngưỡng 20 mẫu quan sát được xét riêng từng ID.
+ 
+ ## Gọi từ Bot_auto
+@@ -34,7 +35,10 @@ Mặc định chạy bốn trận mốc. `--chi` chạy đúng danh sách. Chạ
+ - `doc_thang` là trường có sẵn. `dem_duoc` là đếm dấu. `gia_dinh` và `khong_doc_duoc` báo giới hạn. `thieu` liệt kê các món thiếu dấu. `chac_dong_ho` đi cùng `dong_ho`. Khiên và Radar có ms. Bất tử, Sâm, Superman, keo, nguyền và tàng hình dùng thời lượng ước tính.
+ - `da` đếm lượt quy được. `nghi_dung` không trừ khỏi mức trên. `con` là cận dưới bảo thủ, thường bằng 0. `con_toi_da` dựa trên trần cấu hình và cả món nghi nhặt. Không thấy túi địch. `biet_ton_dau` chỉ áp dụng cho từng món có khai báo.
+-- Mỗi lần nhốt có một số lượt. `mau["kim"]` giữ nhãn cuối. Nhật ký có thể có `sua_thoat` cùng số lượt. Máy nhả có bất tử là Kim theo quy ước. Người có thể có pet nên chờ 0,3 s sau nhả. Mất dấu thì giữ Kim và ghi `nghi_kim`. Thoát không bất tử và đồng đội sát là nghi bạn cứu. Hiệu ứng pet cho biết có cứu, mã loại lấy riêng.
++- `tu_thoat` ghi dấu nhả sống có bất tử. `mau["kim"]` giữ nhãn cuối từng lượt. Nhật ký có thể có `sua_thoat` cùng số lượt. Nếu có thể có pet, chờ hết cửa sửa 1 s sau nhả. Mất ID pet, tên hình hoặc đứt mẫu thì giữ Kim và ghi `nghi_kim`. Chỉ gỡ nghi cho máy không có pet khi dòng trống khớp thêm dấu của ShieldFlash hoặc GinsengEffectOff.
++- `nhot.lan` đếm lượt quan sát được. `nhot.lot_mau` ghi khi bộ đếm tăng mà thiếu sườn nhốt. `nhot.tong` cộng hai nguồn. Lượt lọt mẫu không có giờ vào, ra chắc chắn. Không chấm chung với lần thấy đủ sườn.
+ - Kim 41 hoặc món lạ như 42 mất gần ai thì dự phòng ngay cho người đó. Sau 0,15 s kiểm tia và vị trí. Hai người cùng sát vẫn nghi. Không coi người chỉ cầm được hai Kim là luật. Chưa trừ món nhặt bị thay khi đổi ô.
+-- `het_kim` chỉ nhìn mức trên. `het_han` đòi đang sống, đủ mẫu, mức trên Kim bằng 0 và một trong hai điều kiện. Pet hết lượt hoặc lượt nhốt hiện tại quá 0,3 s chưa thấy pet. Bẫy chuột theo cùng luật. Dữ liệu thiếu có thể khoá cờ suốt phần còn lại của trận.
++- Thiếu nguồn đồ không tính là mất món. Món hiện lại khi còn chờ thì bỏ dự phòng. Chết hoặc hồi sinh thì huỷ phần của người đó. Rank mã N có khiên ngoài trần vẫn ghi đồng hồ, không trừ khiên tay.
++- `het_kim` cần đủ mẫu và mức trên bằng 0. `het_han_c1` còn cần đang sống và pet hết lượt hoặc đang nhốt quá 0,3 s chưa thấy pet. Bẫy chuột theo cùng luật. Thiếu dữ liệu có thể khoá cờ suốt trận.
++- `dong_doi_kip_cuu` xét người cùng đội còn sống, không nhốt. So giờ đi bốn hướng tới vùng chạm với mình, cộng biên một gói cho đồng đội. Chưa xét đường vòng qua vật cản. Thiếu vị trí hay đội thì trả `None`. Chỉ khi trường này là `False` mới cho bật `het_han` và `het_sach`. Kiểm lại từng nhịp tới lúc nhả.
+ - Tốc ô nhớ có thể lệch khi máy nhặt Giày. Xem thêm `chi_so.toc.do_nac` đo bằng dịch chuyển. Tầm lấy từ sức, Radar hoặc Nước, Ultra và cánh tia mới có tâm. `tam_duoi` là cận dưới. Chưa xử lý Quỷ xanh lá giảm tầm. `chi_so.bom` tách `suc_chua` và `dinh_quan_sat`.
+ - Lò xo suy số cái từ thời gian bay. Đinh, Bẫy, Keo, Vỏ chuối dựa vào ID bẫy. Chủ Bóng điều khiển suy từ vị trí, bst và kiểu bóng. Nếu chưa phân được, giữ `ung_vien` và không cộng đỉnh. Phi tiêu dùng đường bay nếu có, nếu thiếu thì đoán từ nổ sớm. Chưa xác nhận ID người ném. Thiếu dấu khi ném hụt trên file cũ, Khoan hụt, tàng hình mà không đặt bom, Kính, Bình oxy và Thuốc.
+@@ -43,5 +47,7 @@ Mặc định chạy bốn trận mốc. `--chi` chạy đúng danh sách. Chạ
+ ## Bản ghi bổ sung
+ 
+-`nao_pro/thong_so_pro.json` có `o_them.bat=false`. Khi bật, ghi phần đổi qua sự kiện `o_them`. Các trường gồm `pet`, `thoat`, `thoat_vt`, `khien_doi`, `phi_tieu`. Đọc map pet khi vào trận, rỗng thì thử lại trong 5 s. Hai map giờ và vector thoát đọc cách 0,1 s. Dùng lại Phi tiêu có sẵn. Lỗi đọc thêm ghi một `o_them_loi` rồi dừng phần thêm tới hết trận. Kết nối dùng chung nên vẫn có rủi ro chờ socket. Chưa thử trận thật.
++`nao_pro/thong_so_pro.json` giữ `o_them.bat=false`. **Chưa bật thử trận thật.** Nếu bật trên hạ tầng hiện tại, thiếu kênh riêng sẽ báo `o_them_loi` và dừng. Cần bổ sung `doc_nhieu_rieng(ds, han=...)` trên kết nối độc lập, đóng khi lỗi giữa phản hồi. Hạn tuyệt đối theo `perf_counter`. Không đổi hạn socket của não.
+ 
+-`phat_lai` ghép các thay đổi vào mẫu kế tiếp. Giữ cả đường tiêu xuất hiện rồi biến mất giữa hai mẫu. Hai map giờ và vector dùng để đối chiếu sau, không xác định người bấm hay món đã dùng. Không thêm `ma_nv`. Mọi phép mới **chưa thẩm định**.
++Luồng phụ có 3 ms từ lúc nhận việc để đọc và giải cả đợt. Lỗi thì dừng tới khi tạo nguồn mới. Dò pet thiếu ID mỗi 0,1 s trong 5 s đầu, sau đó mỗi 5 s. Dùng lại Phi tiêu. Chỉ ghi thay đổi. Việc ghi vẫn có thể tranh khoá với bộ ghi mẫu.
++
++`phat_lai` lập chỉ mục `t_mau` trước khi phát. Dòng cũ thiếu giờ nguồn ghép vào mẫu kế tiếp. Giữ cả đường tiêu xuất hiện rồi biến mất giữa hai mẫu. `thoat`, `thoat_vt`, `khien_doi` dùng để đối chiếu sau. Chưa xác minh kiểu vector trên trận thật. Mọi phép mới **chưa thẩm định**.
+{
+  "o_them": {"bat": false, "chu_ky": 0.1, "thu_pet": 5, "han_ms": 3, "hang_max": 8, "toi_da": 16, "chuoi_max": 128, "_": "[LUẬT] Tắt mặc định. Cần kênh đọc riêng có hạn. Chỉ ghi phần đổi, đọc thưa 0,1 s. [ĐOÁN] Nếu thiếu ID pet sau 5 s, tiếp tục dò mỗi 5 s tới khi đủ. Ngân sách cả đợt 3 ms tính từ khi giao việc. Giới hạn hàng đợi, số phần tử và byte chuỗi."},
+  "_ghi_chu": "Thông số NÃO CHUYÊN NGHIỆP. Chỉ ghi phần THÊM / ĐỔI so với nao/thong_so_choi.json. danh = false: quyết định giống hệt não né.",
+  "danh": true, "doi_thu": "tu_nhan", "_doi_thu": "tu_nhan (từng đối thủ, theo mã N.. / C..) | may | nguoi. Với người: chỉ chạm khi hết hẳn đồ cứu (người dùng 19/12/2026)",
+  "farm": {"tua": [7, 6, 8], "dinh": [9, 8, 10], "dai": 3.5, "qua_tua": 0.15, "lau": [20, 25], "thung_nua": 8, "sau": 0.4, "mon": 1.5, "so": 0.3, "so_chia": 6, "gio": [0.35, 90], "tang": 0.6, "tron": 1.5, "_": "độ muốn farm (người dùng 19/12/2026): tua = điểm tựa bóng / tầm / tốc, dinh = tối đa; thiếu >= dai bậc thì muốn hết cỡ, qua tựa còn muốn qua_tua; lau: sau [s] không rơi món đó thì nguội dần; thung_nua: số thùng tới được làm yếu tố `còn gì` = 0,63; sau: thùng phải phá thùng khác mới tới tính bằng mấy; mon: 1 món nằm sàn = mấy thùng; so: mình yếu hơn máy gần nhất thì cộng; gio: hệ số cuối trận, bắt đầu giảm khi còn [s]; tang: đang có Sâm / Superman (sau giây 20); tron: s trượt mượt. ĐOÁN BAN ĐẦU, chỉnh theo bản ghi"},
+
+exec
+/bin/zsh -lc "cd Bot_auto && sed -n '125,153p;285,307p;504,519p;1256,1278p' mon/so_dich.py; sed -n '157,167p;577,621p' mon/kiem_so_dich.py; sed -n '165,223p' nao_pro/vong_pro.py; head -36 mon/thong_so_so_dich.json; rg '\"file\"' do_dac/ban_ghi/lo_lo{8,9,10}.json" in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+            while doi_gio is not None:
+                sai_so = TS["ghi"]["sai_so_gui" if doi_gio.get("quy_gio") else "sai_so_gio"]
+                if doi_gio["t_mau"] > d["t"] + sai_so: break
+                if "phi_tieu" in doi_gio: phat.append((doi_gio["t_mau"], doi_gio["phi_tieu"]))
+                s = {**s, **{k: doi_gio[k] for k in truong if k in doi_gio}}
+                doi_gio = next(them, None)
+            doi = False
+            if "nguoi" in d:
+                d["nguoi"] = [dict(zip(TRUONG, n)) for n in d["nguoi"]]
+                if len(d["nguoi"]) != len(tn): tn = (tn + [None] * 16)[:len(d["nguoi"])]; doi = True
+            v = d.pop("tho_nguoi", None)
+            if v:
+                tn = list(tn)
+                for i, h in v.items():
+                    i = int(i)
+                    if 0 <= i < len(tn): tn[i] = _byte(h)
+                doi = True
+            v = d.pop("tho_bong", None)
+            if v:
+                for i, h in v.items(): tb[int(i)] = _byte(h)
+            if v or "bong" in d:
+                tbl = [tb.get(b[0]) for b in (d.get("bong") if "bong" in d else s["bong"]) or ()]; doi = True
+                if len(tb) > 400: tb = {b[0]: tb[b[0]] for b in (d.get("bong") if "bong" in d else s["bong"]) or () if b[0] in tb}
+            v = d.pop("tho_bay", None)
+            if v is not None: bay = [_byte(h) for h in v]; doi = True
+            s = {**s, **d}
+            if doi or "tho" not in s: s["tho"] = {"nguoi": tn, "bong": tbl, "bay": bay}
+            if phat:
+                yield {**s, "phat_tieu": phat}, None
+    # ------------------------------------------------------------------ mỗi nhịp
+    def nhip(self, s):
+        ng = s.get("nguoi")
+        if s.get("man") != 4 or not ng:
+            if s.get("man") == 4:
+                for so in self.thu_tu:
+                    so.du_mau = False
+                    for w in so.luot:
+                        if not w.get("e"): w["du"] = False
+            return ()                             # ngoài trận, hoặc 1 mẫu đọc lỗi (vector người rỗng): bỏ qua, KHÔNG xoá sổ
+        t = s["t"]; gio = s["gio"]
+        if not self.so or gio < self.gio - 1.0 or (ng[0]["id"] not in self.so and not any(n["id"] in self.so for n in ng)):      # trận mới: giờ trận lùi về 0 hoặc đổi hết người
+            self._xoa(); self.t_dau = t; self.giua_tran = gio > 2.0
+        if gio > 0 and t - self.now > self.ts["thoat"]["dut_mau"] and self.so and t != self.t_dau: self.dem_la["dut_mau"] += 1; self.dut_lon = max(self.dut_lon, t - self.now)      # đứt mẫu: việc xảy ra trong khe này có thể sót
+        self.t_cu = self.now if self.so else t; self.now = t; self.gio = gio; self.sk = sk = []
+        goi = s.get("goi") or 0; tia = self.tia = s.get("tia") or ()
+        if goi and goi > self.goi:
+            if self.goi: self.goi_s = (goi - self.goi) / 1000
+            self.goi = goi
+        self.bom_hien = self.id_bom if s.get("bong") is self.bong_cu else frozenset(b[0] for b in s.get("bong") or ())
+        luoi = s.get("luoi")
+        if luoi is not None and luoi is not self.luoi and luoi != self.luoi: self.luoi_cu, self.luoi, self.luoi_t = (self.luoi if self.luoi is not None else luoi), luoi, t
+        tho = s.get("tho") or {}; tn = tho.get("nguoi") or ()
+        """tốc ĐO từ quãng đi thật (px/s) | None khi chưa đủ 9 gói. Ô nhớ tốc của MÁY chỉ nhảy theo nấc chẵn: máy nhặt 1 Giày chạy 230 px/s (tốc 7) mà ô nhớ vẫn 6 (đo 4 trận)"""
+        v = so.v_ls
+        return sorted(v)[len(v) // 2] if len(v) >= 9 else None
+
+    def _v(self, so):
+        v = self.toc_do(so)
+        return v if v is not None and v > 30 else max(so.toc, 1) * 33.3
+
+    # ------------------------------------------------------------------ byte thô của người
+    def _tho(self, so, b, t, dau):
+        con, tg = _2F.unpack_from(b, 0x88)
+        if tg != so.nhay_tg:
+            if tg > 0 and so.nhay_tg <= 0 and not dau:
+                k = 1 if tg < self.moc_lx[0] else 2 if tg < self.moc_lx[1] else 3; so.da["lo_xo"] += k; so.lan_nhay += 1; so.het["nhay"] = t + con
+                m = self.minh; so.mau["nhay"].append({"g": round(self.gio, 2), "tg": round(tg, 2), "k": k, "mp": round(abs(so.px - m.px) + abs(so.py - m.py)) if m is not None and m is not so else None,
+                                                      "kt": round(t - so.kt_dau, 3) if so.kt and so.kt_dau > 0 else None})
+            elif "Ginseng" not in h[1]: so.hu_la.add(h[1])
+        self.hu_roi.update(roi)
+
+    # ------------------------------------------------------------------ xuất
+    def _pet(self, so):
+        """-> (tên pet, lượt tối đa, độ chắc)"""
+        p = self.ts["pet"]; tran = so.td.get("pet_luot", 0)                    # trần lượt theo chế độ / túi riêng (máy: 0)
+        if tran <= 0 and not so.ma_pet: return "không có / không cứu", 0, DEM_DUOC if "pet_luot" in so.biet else GIA_DINH
+        if so.ma_pet == "?cuu": return "pet cứu (thấy hiệu ứng cứu)", max(tran, p["chua_ro"]["luot"]), DEM_DUOC
+        if so.ma_pet:
+            for ma, z in p["ma"].items():
+                if ma in so.ma_pet: return z["ten"], min(z["luot"], tran), DOC_THANG
+            return "pet lạ " + so.ma_pet, min(p["chua_ro"]["luot"], tran), GIA_DINH
+        return p["chua_ro"]["ten"], min(p["chua_ro"]["luot"], tran), GIA_DINH
+
+    def _kim(self, so):
+        """-> (còn ít nhất, còn tối đa)"""
+        co = so.td.get("kim", 0) + so.nhat.get("kim", 0) - so.da["kim"]
+        if co < 0: co = 0
+        # Trần mang và món nhặt suy đoán không tạo ra cận dưới.
+        it = so.td["kim"] - so.da["kim"] - so.nghi_dung.get("kim", 0) if "kim" in so.biet and so.du_mau else 0
+        if it and (so.c_nhot or so.sot or any("ra" in w and not w.get("e") for w in so.luot)): it = 0
+        return (it if it > 0 else 0), co + so.nghi.get("kim", 0)
+def chay(file, in_sk=False, st=None):
+    ten = os.path.basename(file)[:15]
+    co = {}
+    moc = {}
+    luot = {}
+    for e in (st or {}).get("nhot", []):
+        if e[4] and e[5]: moc.setdefault(e[6], []).append(e[2])
+        luot.setdefault(e[6], []).append(e)
+    vet = {}
+    sd = SoDich("may", ghi_kiem=True); sd2 = SoDich("may", ghi_kiem=True); sd3 = SoDich("may")
+    gio1 = []; gio3 = []; toc_sai = 0; toc_n = 0; cham = []; ns = time.perf_counter_ns; nhip = 0; toc_do = {}; vt = {}; bong_cu = None; s2b = None; do_minh = [0, 0]; vls_cu = None
+        x["nhot"].get("tu_thoat") == 1 and x["nhot"]["kim"] == 0 and not x["het_kim"])
+    for ai, hinh in (("?", "Pet_EffectSave"), ("pB", ""), ("?", "")):
+        b = Ban(pet={"pB": "Pet051"})
+        b.chay(.1, nhot=1)
+        b.nhip(nhot=0, bat_tu=1)
+        gio = b.goi
+        b.chay(.14)
+        b.hu = [(ai, hinh, gio, 4)]
+        b.nhip()
+        b.hu = []
+        b.chay(TS["thoat"]["sua_muon"])
+        b.chay(.36, nhot=1, bat_tu=0)
+        x = b.xem()
+        xem(f"V2 pet lúc +0,18 s, ID {ai}, hình {hinh or 'trống'}", not x["het_kim"] and not x["het_han"]
+            and x["do_cuu"]["kim"]["con_toi_da"] == 1 and x["pet"]["da_cuu"] == 0
+            and b.sd.so["pB"].mau["kim"][0]["nho"] == "nghi_kim")
+    for mat in (None, []):
+        b = Ban()
+        b.do = [(7, 2, 41, 0)]
+        b.nhip()
+        b.them = {"do": mat}
+        b.nhip()
+        b.them.clear()
+        b.chay(.3)
+        xem(f"V2 41 hiện lại sau do={mat}", not b.xem()["nhat"] and not b.xem()["nghi"])
+    b = Ban(toi_da_rieng={"pB": {"kim": 0, "pet_luot": 0}})
+    b.them = {"do": None}
+    b.chay(.4, nhot=1)
+    xem("V2 thiếu nguồn đồ không kết luận hết", not any(b.xem()[k] for k in ("du_mau", "het_kim", "het_han", "het_sach")))
+    b = Ban()
+    b.do = [(7, 2, 41, 0)]
+    b.nhip()
+    b.do = []
+    b.nhip()
+    b.nhip(song=0, guc=1)
+    b.nhip(song=1, guc=0)
+    b.chay(.25)
+    xem("V2 huỷ hẹn nhặt qua hồi sinh", not b.xem()["nhat"] and not b.xem()["nghi"])
+    b = Ban(ma="N01")
+    b.nhip(khien=1, khien_ms=2967)
+    x = b.xem()
+    xem("V2 rank N có khiên nhưng trần tay bằng 0", x["do_cuu"]["khien"]["da"] == 0
+        and x["do_cuu"]["khien"]["con_toi_da"] == 0 and x["dong_ho"]["khien"] > 0)
+
+
+            self.sk("o_them", t_mau=t, t_gui=gui, **doi)
+            self.cu.update(doi)
+
+
+class NguonMauPro(choi.NguonMau):
+    """luồng đọc giao mẫu xong thì ĐỢI não tính + gửi phím rồi mới nén / ghi file: hai luồng không tranh GIL (p99 mẫu -> phím). Não rảnh hoặc quá 12 ms thì không đợi"""
+    def __init__(self, g):
+        super().__init__(g); truoc = g.doc.doc; self.xong = threading.Event(); self.xong.set()
+
+        them = None
+        try:
+            opt = doc_tsp().get("o_them")
+            if opt and opt.get("bat"): them = GhiOThem(g.su_kien, opt)
+        except Exception as e:
+            try: g.su_kien("o_them_loi", loi=type(e).__name__)
+            except Exception: pass
+
+        def doc():
+            s = truoc(); NguonMauPro.xong_that = bool(s and s.get("xong")) or NguonMauPro.xong_that and bool(s and s.get("man") == 4)
+            phi = None
+            if s is not None and s["man"] == 4 and self.s is not None:
+                phi = self._phi_tieu(g.doc)
+                self.s = {**self.s, "phi_tieu": phi, "ctrl": self._ctrl(g.doc)}
+            if s is not None and self.cho_mau: self.cho_mau = False; self.xong.clear(); self.xong.wait(0.012)
+            if them is not None and s is not None: them.nhip(g.doc, s, phi)
+            return s
+        g.doc.doc = doc
+
+    xong_that = False                                                      # mẫu cuối của trận có cờ xong (nao/choi.py bỏ qua mẫu đó nên não không thấy)
+    cho_mau = False; pt_tho = None; ten_mon = None
+    def _ctrl(self, doc):
+        """tên món đang ở ô Ctrl (0x7b5804: số thứ hai; -1 thì số thứ nhất). CHỈ ĐỌC"""
+        if self.ten_mon is None:
+            q = doc.doc_nhieu([(doc.goc + 0x7b5b18, 39 * 8)])[0]; self.ten_mon = []
+            for a in struct.unpack("<39Q", q) if q else (): b = doc.doc_nhieu([(a, 24)])[0] if a > 0x10000 else None; self.ten_mon.append(b.split(b"\0")[0].decode("ascii", "replace") if b else "?")
+        b = doc.doc_nhieu([(doc.goc + 0x7b5804, 8)])[0]
+        if not b: return None
+        x, y = struct.unpack("<2i", b); k = y if y >= 0 else x; return self.ten_mon[k] if 0 <= k < len(self.ten_mon) else None
+
+    def _phi_tieu(self, doc):
+        """PHI TIÊU đang bay (0x7bd448, TOAN_BO.md): [(cột, hàng đầu, cột, hàng cuối, ms)]. CHỈ ĐỌC, cùng kết nối"""
+        b = doc.doc_nhieu([(doc.goc + 0x7bd448, 16)])[0]; a, z = struct.unpack("<2Q", b) if b else (0, 0); n, du = divmod(z - a, 0x1c) if z > a > 0x10000 else (0, 0)
+        if du or not 0 < n <= 16: return ()
+        e = doc.doc_nhieu([(a, n * 0x1c)])[0]; ra = []
+        if not e: return ()
+        for k in range(n):
+            v = struct.unpack_from("<4i", e, k * 0x1c); v = v if all(-1 <= q <= 700 for q in v) else struct.unpack_from("<4f", e, k * 0x1c); ms = struct.unpack_from("<i", e, k * 0x1c + 0x14)[0]
+            if max(map(abs, v)) > 16: v = tuple(q / 40.0 - 0.5 for q in v)
+            if all(-2 <= q <= 16 for q in v): ra.append((*v, ms))
+        self.pt_tho = e[:0x1c].hex(); return tuple(ra)
+
+    def cho(self, t, gioi_han=1.0):
+        self.cho_mau = True; self.xong.set(); s = super().cho(t, gioi_han); self.cho_mau = False; return s
+
+
+class VatPhamPro(VatPham):
+    """Sâm -> Khoan (não lo) -> Radar nối suốt trận; bị nhốt thì chờ pet ~0,12 s mới Kim. Món nằm ô nào cũng được: trả TÊN món, BamMon lo phím số / Ctrl / bảng V"""
+    nao = None
+    def _muon(self, mon, o_do, tui, now, nghi):
+{
+  "_": "THÔNG SỐ SỔ ĐỊCH (mon/so_dich.py). Bản đầu 20/12/2026, game 3.0.1. Số nào [ĐO] là đo trên bản ghi HLM36 đấu 4 máy Cực khó (do_dac/ban_ghi/*_pro.jsonl.gz); [LUẬT] là luật game / lời người dùng; [ĐOÁN] chưa kiểm. Đổi số thì ghi ngày + nguồn.",
+
+  "che_do": "may",
+  "ghi": {"sai_so_gio": 0.000005, "sai_so_gui": 0.0005, "_": "[ĐO] Bản ghi t làm tròn 5 số lẻ. [ĐOÁN] Cho lệch 0,5 ms khi quy giờ từ lúc gửi sang giờ tương đối của file."},
+  "_che_do": "may = đối thủ là máy Đấu trường (mình còn Khiên tự động); rank = đấu người: KHÔNG có khiên tự động, hết giờ là hoà (người dùng 20/12)",
+
+  "toi_da": {
+    "_": "số TỐI ĐA mỗi món một người mang vào trận. 'nguoi' = người chơi (kể cả mình), 'may' = máy Đấu trường. Món nhặt trên sàn được cộng thêm. Biết túi thật của ai thì truyền toi_da_rieng cho SoDich",
+    "may": {
+      "nguoi": {"kim": 1, "khien": 2, "khien_plus": 3, "khien_doi": 1, "khien_tu_dong": 2, "pet_luot": 2, "lo_xo": 3, "dinh": 3, "phi_tieu": 3, "bong_dk": 3, "bay_chuot": 2, "keo": 3, "vo_chuoi": 1, "tang_hinh": 3, "khoan": 3, "sam": 1, "radar": 6},
+      "may": {"kim": 3, "khien": 0, "khien_doi": 0, "khien_tu_dong": 3, "pet_luot": 0, "lo_xo": 3, "dinh": 0, "phi_tieu": 0, "bong_dk": 0, "bay_chuot": 0, "keo": 0, "vo_chuoi": 0, "tang_hinh": 0, "khoan": 0, "sam": 0, "radar": 0},
+      "_nguoi": "[LUẬT] ITEMS.md cột Tối đa; khien = Khiên 2 (cộng trần Khiên Plus khi được phép mang. Truyền khien_plus=0 nếu biết không mang)",
+      "_may": "[ĐO] 46 bản ghi HLM36 (184 lượt máy, kiem_so_dich.py 20/12): 302 lần máy bật khiên, mỗi máy nhiều nhất 3 lần / trận; 710 lần bị nhốt, tự thoát (có bất tử) không lượt nào quá 3 + số Kim nhặt trên sàn (11 lượt thoát 4 lần, đều có nhặt Kim trước đó). Máy có nhảy Lò xo (30 lần / 45 trận), chưa biết mang mấy cái: để 3. Đề bài gọi khiên của máy là 'khiên tự động' nên đếm vào khien_tu_dong; thật ra máy BẬT TRƯỚC khi tia tới (trung vị 0,14-0,24 s)"
+    },
+    "rank": {
+      "nguoi": {"kim": 1, "khien": 2, "khien_doi": 1, "khien_tu_dong": 0, "pet_luot": 2, "lo_xo": 3, "dinh": 3, "phi_tieu": 3, "bong_dk": 3, "bay_chuot": 2, "keo": 3, "vo_chuoi": 1, "tang_hinh": 3, "khoan": 3, "sam": 1, "radar": 6},
+      "may": {"kim": 3, "khien": 0, "khien_doi": 0, "khien_tu_dong": 0, "pet_luot": 0, "lo_xo": 3, "dinh": 0, "phi_tieu": 0, "bong_dk": 0, "bay_chuot": 0, "keo": 0, "vo_chuoi": 0, "tang_hinh": 0, "khoan": 0, "sam": 0, "radar": 0},
+      "_nguoi": "[LUẬT] người dùng 20/12: rank không có khiên tự động, không mang được Khiên Plus"
+    }
+  },
+
+  "may": {"ma_dau": "N", "_": "[ĐO] máy Đấu trường có mã nhân vật N01..N40 (NHAN_VAT.md); người là C.. hoặc chuỗi dài"},
+
+  "pet": {
+    "ma": {"Pet051": {"ten": "Thủy Long", "luot": 2, "ti_le": 0.6}, "Pet054": {"ten": "pet hút vàng", "luot": 0, "ti_le": 0}, "Pet023": {"ten": "pet cũ của xyztt (chưa rõ tên)", "luot": 0, "ti_le": 0}},
+    "chua_ro": {"ten": "chưa rõ (coi như Thủy Long)", "luot": 2, "ti_le": 0.6},
+    "hinh_cuu": ["Pet_EffectSave"], "hinh_superman": ["LuckyEffectSuperMan"],
+    "pet_tre": 0.3,
+    "_": "[LUẬT] PETS.md: Thủy Long cứu 60 %, tối đa 2 lượt, cứu xong 60 % bật Superman. Mã pet từ o_them.pet hoặc tham số pet. Không truyền thì coi như Thủy Long cho an toàn; thấy hiệu ứng Pet_EffectSave thì chắc là pet cứu. pet_tre: bị nhốt quá ngần này mà chưa có hiệu ứng pet thì lượt đó trượt (C1; đo mình: pet cứu sau 0,01-0,10 s)"
+  },
+
+  "khien": {
+    "tre_ms": 150, "ghep_doi": 0.12, "_tre": "[ĐOÁN] Ngưỡng khiên thấy muộn và ghép cùng đội.",
+    "doi_tu_ms": 3200, "bam_lai_ms": 300, "chong_px2": 316, "tay_ms": 2967, "doi_ms": 4967,
+    "_": "[ĐO] khiên 3 s bật lên đọc được 2955-2982 ms, Khiên đội 4932-4967 ms; game coi > 3,2 s là Khiên đội (TOAN_BO 0x7bd1f0). Khiên tự động của NGƯỜI (đo trên mình, 8 trận): 9 / 9 lần bật đúng lúc thân chồng tia >= 339 px² (ngưỡng dính của game 316); 32 lần bấm tay thì lúc bật chồng lớn nhất 142. bam_lai_ms: đang bật mà ms nhảy LÊN quá ngần này = có khiên mới nối liền khiên cũ (gặp 1 lần ở 091251: khiên tự động bật ngay lúc khiên trước vừa hết, chưa rõ nguồn, mẫu trước cách 0,017 s). Thấy khiên muộn hơn 150 ms ở chế độ may thì không phân được tay / tự động"
+do_dac/ban_ghi/lo_lo10.json:   "file": "20261221_020535_pro.jsonl.gz",
+do_dac/ban_ghi/lo_lo10.json:   "file": "20261221_020846_pro.jsonl.gz",
+do_dac/ban_ghi/lo_lo10.json:   "file": "20261221_021053_pro.jsonl.gz",
+do_dac/ban_ghi/lo_lo10.json:   "file": "20261221_021408_pro.jsonl.gz",
+do_dac/ban_ghi/lo_lo10.json:   "file": "20261221_021722_pro.jsonl.gz",
+do_dac/ban_ghi/lo_lo10.json:   "file": "20261221_022028_pro.jsonl.gz",
+do_dac/ban_ghi/lo_lo9.json:   "file": "20261220_163130_pro.jsonl.gz",
+do_dac/ban_ghi/lo_lo9.json:   "file": "20261220_163443_pro.jsonl.gz",
+do_dac/ban_ghi/lo_lo9.json:   "file": "20261220_163707_pro.jsonl.gz",
+do_dac/ban_ghi/lo_lo9.json:   "file": "20261220_164001_pro.jsonl.gz",
+do_dac/ban_ghi/lo_lo9.json:   "file": "20261220_164315_pro.jsonl.gz",
+do_dac/ban_ghi/lo_lo9.json:   "file": "20261220_164629_pro.jsonl.gz",
+do_dac/ban_ghi/lo_lo8.json:   "file": "20261220_160154_pro.jsonl.gz",
+do_dac/ban_ghi/lo_lo8.json:   "file": "20261220_160507_pro.jsonl.gz",
+do_dac/ban_ghi/lo_lo8.json:   "file": "20261220_160821_pro.jsonl.gz",
+do_dac/ban_ghi/lo_lo8.json:   "file": "20261220_161135_pro.jsonl.gz",
+do_dac/ban_ghi/lo_lo8.json:   "file": "20261220_161448_pro.jsonl.gz",
+do_dac/ban_ghi/lo_lo8.json:   "file": "20261220_161802_pro.jsonl.gz",
+
+exec
+/bin/zsh -lc "cd Bot_auto && do_dac/nang.sh ~/SacNuocAutoClick/.venv/bin/python -I -B -u - <<'PY'
+import os,sys,json,collections,struct
+sys.path.insert(0,os.path.abspath('mon'))
+import so_dich as S
+bg='do_dac/ban_ghi/'
+files=[a+'_pro.jsonl.gz' for a in ['20261219_232433','20261219_232748','20261220_060434','20261220_060749','20261220_091251','20261220_153556']]
+for lo in [8,9,10]: files += [e['file'] for e in json.load(open(bg+'lo_lo%d.json'%lo))['tran']]
+for j,f in enumerate(files):
+ if j in (0,4,18): stats=collections.Counter()
+ tag=f[9:15]; sd=S.SoDich('may'); ins={}; out=[]; seen=set()
+ for s,ev in S.phat_lai(bg+f):
+  if ev is not None: continue
+  sd.nhip(s)
+  if s.get('man')"'!=4 or not s.get('"'nguoi'):continue
+  t=s['t']; g=s['gio']
+  for n,b in zip(s['nguoi'],s['tho']['nguoi']):
+   if not n['ma'].startswith(\"N\") or not b:continue
+   i=n['id']; so=sd.so[i]; trapped=b[0xa1]
+   if trapped:
+    w=ins.setdefault(i,{'start':t,'ever':{},'name':so.ten,'i':i})
+    a=sd.xem(i); w['last']=a;w['prev']=t
+    for k in ['het_kim','het_han','het_sach','het_han_c1']:
+     if a[k]:w['ever'][k]=t
+   elif i in ins:
+    w=ins.pop(i); w.update(t=t,g=g,song=b[0xa2],bt=b[0xa6],kip_ra=sd.xem(i)['dong_doi_kip_cuu']);out.append(w)
+   elif b[0xa6]:
+    for w in out[-5:]:
+     if w['i']==i and t-w['t']<=.04:w['bt']=1
+ for w in out:
+  a=w['last']; ever=w['ever']; name=w['name']; g=w['g']; i=w['i']
+  lab='chet' if not w['song'] else 'kim' if w['bt'] else 'ban_cuu'
+  stats[lab]+=1
+  hit=[e['nho'] for e in sd.so[i].mau['kim'] if abs(e['t']-w['t'])<.02]
+  if hit==[lab]:stats['ok']+=1
+  if hit"'!=[lab] or round(g,3) in [32.098,32.173,31.580,27.712,52.871,30.225,33.648,35.590]:
+   print('"'label',tag,name,g,lab,hit)
+  if lab=='chet':continue
+  for k in ['het_han','het_sach','het_kim','het_han_c1']:
+   if a[k]: stats['last_'+k]+=1
+   if k in ever:stats['ever_'+k]+=1
+  if 'het_kim' in ever:
+   stats['kip_last_'+str(a['dong_doi_kip_cuu'])]+=1
+   stats['kip_ra_'+str(w['kip_ra'])]+=1
+   if lab=='kim' or 'het_han' in ever or not a['dong_doi_kip_cuu']:
+    print('flag',tag,name,round(g,3),lab,'last K/H/S/Kip',a['het_kim'],a['het_han'],a['het_sach'],a['dong_doi_kip_cuu'],'ms_ago', {k:round((w['t']-v)*1e3) for k,v in ever.items()})
+ print(tag,len(out),end=' | ')
+ if j in (3,17,23):print('TOTAL',stats)
+
+PY" in /Users/mai.ngx/BomberTool
+ exited 1 in 45ms:
+nice: setpriority: Operation not permitted
+Traceback (most recent call last):
+  File "<stdin>", line 16, in <module>
+AttributeError: 'NoneType' object has no attribute 'startswith'
+
+exec
+/bin/zsh -lc "cd Bot_auto && do_dac/nang.sh ~/SacNuocAutoClick/.venv/bin/python -I -B -u - <<'PY'
+import os,sys,json,collections,struct
+sys.path.insert(0,os.path.abspath('mon'))
+import so_dich as S
+bg='do_dac/ban_ghi/'
+files=[a+'_pro.jsonl.gz' for a in ['20261219_232433','20261219_232748','20261220_060434','20261220_060749','20261220_091251','20261220_153556']]
+for lo in [8,9,10]: files += [e['file'] for e in json.load(open(bg+'lo_lo%d.json'%lo))['tran']]
+for j,f in enumerate(files):
+ if j in (0,4,18): stats=collections.Counter()
+ tag=f[9:15]; sd=S.SoDich('may'); ins={}; out=[]; seen=set()
+ for s,ev in S.phat_lai(bg+f):
+  if ev is not None: continue
+  sd.nhip(s)
+  if s.get('man')"'!=4 or not s.get('"'nguoi'):continue
+  t=s['t']; g=s['gio']
+  for n,b in zip(s['nguoi'],s['tho']['nguoi']):
+   if not sd.so[n['id']].may or not b:continue
+   i=n['id']; so=sd.so[i]; trapped=b[0xa1]
+   if trapped:
+    w=ins.setdefault(i,{'start':t,'ever':{},'name':so.ten,'i':i})
+    a=sd.xem(i); w['last']=a;w['prev']=t
+    for k in ['het_kim','het_han','het_sach','het_han_c1']:
+     if a[k]:w['ever'][k]=t
+   elif i in ins:
+    w=ins.pop(i); w.update(t=t,g=g,song=b[0xa2],bt=b[0xa6],kip_ra=sd.xem(i)['dong_doi_kip_cuu']);out.append(w)
+   elif b[0xa6]:
+    for w in out[-5:]:
+     if w['i']==i and t-w['t']<=.04:w['bt']=1
+ for w in out:
+  a=w['last']; ever=w['ever']; name=w['name']; g=w['g']; i=w['i']
+  lab='chet' if not w['song'] else 'kim' if w['bt'] else 'ban_cuu'
+  stats[lab]+=1
+  hit=[e['nho'] for e in sd.so[i].mau['kim'] if abs(e['t']-w['t'])<.02]
+  if hit==[lab]:stats['ok']+=1
+  if hit"'!=[lab] or round(g,3) in [32.098,32.173,31.580,27.712,52.871,30.225,33.648,35.590]:
+   print('"'label',tag,name,g,lab,hit)
+  if lab=='chet':continue
+  for k in ['het_han','het_sach','het_kim','het_han_c1']:
+   if a[k]: stats['last_'+k]+=1
+   if k in ever:stats['ever_'+k]+=1
+  if 'het_kim' in ever:
+   stats['kip_last_'+str(a['dong_doi_kip_cuu'])]+=1
+   stats['kip_ra_'+str(w['kip_ra'])]+=1
+   if lab=='kim' or 'het_han' in ever or not a['dong_doi_kip_cuu']:
+    print('flag',tag,name,round(g,3),lab,'last K/H/S/Kip',a['het_kim'],a['het_han'],a['het_sach'],a['dong_doi_kip_cuu'],'ms_ago', {k:round((w['t']-v)*1e3) for k,v in ever.items()})
+ print(tag,len(out),end=' | ')
+ if j in (3,17,23):print('TOTAL',stats)
+
+PY" in /Users/mai.ngx/BomberTool
+exec
+/bin/zsh -lc "cd Bot_auto && nl -ba mon/so_dich.py | sed -n '311,361p;769,819p;1208,1273p'; nl -ba nao_pro/vong_pro.py | sed -n '29,71p;128,191p'; git diff -U0 fbbc6f8 0487c3f -- mon/kiem_so_dich.py | grep -E '("'^@@|''^'"\\+.*(het_han|het_sach|kip_ra|het_kim|ban_cuu|het_co|c1))'" in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+   311	        hu_loi = self._loi_hieu_ung(hu, t)
+   312	        mat_do = s.get("do") is None
+   313	        so_d = self.so
+   314	        for i, n in enumerate(ng):
+   315	            so = so_d.get(n["id"])
+   316	            if so is None: so = self._so_moi(n)
+   317	            elif so.chet is not None and n["song"] and not n["guc"]:
+   318	                self._khoi_tao_doi(so, n)
+   319	                self._ghi_vt(so, t)
+   320	                self._sk("song_lai", so, gio=gio)
+   321	            if pet and pet.get(so.id):
+   322	                so.ma_pet = pet[so.id]
+   323	                if "pet_luot" not in so.biet and not so.td["pet_luot"]:
+   324	                    so.td["pet_luot"] = self.ts["pet"]["chua_ro"]["luot"]
+   325	            lien = so.lan_cu is None or (so.lan_cu == self.t_cu and t - so.lan_cu <= self.ts["thoat"]["dut_mau"])
+   326	            if mat_do and (gio > 0 or n["nhot"]):
+   327	                so.du_mau = False
+   328	                so.thieu.add("kim")
+   329	            loi = hu_loi.get(so.id, ()) + hu_loi.get("?", ())
+   330	            if loi: loi = tuple(k for k in loi if not self._khop_dau_khac(so, k, t))
+   331	            so.du_hu = hu_ok and not loi
+   332	            so.lan_cu = t
+   333	            if (not lien or not hu_ok) and (gio > 0 or n["nhot"] or so.c_nhot):
+   334	                # Khe mất mẫu có thể che một lần nhặt.
+   335	                so.du_mau = False
+   336	                so.thieu.add("kim")
+   337	                for w in so.luot:
+   338	                    if not w.get("e"): w["du"] = False
+   339	            # ---- vị trí + hướng đi theo gói server
+   340	            so.truoc = (so.x2, so.y2)
+   341	            x2 = n["x2"]; y2 = n["y2"]
+   342	            if x2 != so.x2 or y2 != so.y2:
+   343	                dx = x2 - so.x2; dy = y2 - so.y2; so.x2 = x2; so.y2 = y2; dt = goi - so.goi_di; so.goi_di = goi
+   344	                if -60 < dx < 60 and -60 < dy < 60: hd = (3 if dx > 0 else 1) if (dx if dx > 0 else -dx) >= (dy if dy > 0 else -dy) else (4 if dy > 0 else 2)
+   345	                else: hd = so.hd                                              # nhảy Lò xo / bị kéo về chỗ khác: không tính là đổi hướng
+   346	                if hd == so.hd and 25 <= dt <= 45 and (dx == 0 or dy == 0) and not so.c_nhot:      # tốc ĐO: quãng đi thật giữa 2 gói server liền nhau trên đoạn thẳng
+   347	                    v = so.v_ls; v.append((dx + dy if dx + dy > 0 else -dx - dy) * 1000.0 / dt)
+   348	                    if len(v) > 15: del v[0]
+   349	                if so.minh: px = n["x"]; py = n["y"]
+   350	                else: px = x2; py = y2
+   351	                so.px = px; so.py = py; o = int(py // 40) * COT + int(px // 40)
+   352	                if o != so.o: self._doi_o(so, o, t)
+   353	                if hd != so.hd: self._doi_hd(so, hd, t, goi)
+   354	            else:
+   355	                if so.minh and (n["x"] != so.px or n["y"] != so.py):
+   356	                    so.px = n["x"]; so.py = n["y"]; o = int(so.py // 40) * COT + int(so.px // 40)
+   357	                    if o != so.o: self._doi_o(so, o, t)
+   358	                if so.hd and goi != so.goi_cu and goi - so.goi_di >= 25: self._doi_hd(so, 0, t, goi)      # có gói mới mà không nhích: đã dừng
+   359	            if so.kt and goi != so.goi_cu:
+   360	                for k in so.kt:
+   361	                    if "tn" in k or k["b"] not in self.bom_hien or k["sv"]: continue
+   769	                     lan=w["lan"], tu_thoat=w["e"]["tu_thoat"], het_kim=self.het_kim(so))
+   770	
+   771	    def _pet_cuu(self, so, t, gio_hieu_ung):
+   772	        # Giờ hiệu ứng và goi cùng tính bằng ms. Nếu không phân biệt được
+   773	        # hai lượt sát nhau thì cả hai đều không được trừ Kim chắc.
+   774	        tre = self.ts["thoat"]["sua_muon"]
+   775	        ds = [w for w in so.luot if not w["pet"] and not w.get("chet") and t - w.get("ra", t) <= tre]
+   776	        moc = t - (so.goi_cu - gio_hieu_ung) / 1000 if so.goi_cu and gio_hieu_ung else None
+   777	        trung = [w for w in so.luot if not w["pet"] and not w.get("chet") and moc is not None
+   778	                 and round(w["vao"], 3) <= round(moc, 3) <= round(w.get("ra", t), 3)]
+   779	        if not ds and not trung: return
+   780	        if len(trung) == 1: w = trung[0]
+   781	        elif len(ds) == 1: w = ds[0]
+   782	        else:
+   783	            w = next((x for x in reversed(ds) if "ra" in x), ds[-1])
+   784	            for x in ds:
+   785	                x["du"] = False
+   786	                if x.get("e"): self._xep_thoat((so, x), t)
+   787	        w["pet"] = True
+   788	        if so.ma_pet is None: so.ma_pet = "?cuu"
+   789	        self._sk("pet_cuu", so, gio=self.gio, lan=w["lan"])
+   790	        if "ra" in w: self._xep_thoat((so, w), t)
+   791	
+   792	    def _sau_thoat(self, du, t):
+   793	        so, e, d0 = du; m = self.minh
+   794	        if m is not None and so.chet is None and any(w.get("e") is e for w in so.luot): e["sau"] = round(abs(so.px - m.px) + abs(so.py - m.py) - d0)      # âm = 1 giây sau khi thoát họ lại gần mình hơn
+   795	
+   796	    # ------------------------------------------------------------------ khiên
+   797	    def _khien(self, so, n, t, kms, lai=False):
+   798	        if t - self.t_dau < 0.05 and not lai and self.giua_tran: so.het["khien"] = t + kms / 1000.0; return       # vào giữa trận thấy khiên đang bật sẵn: không đếm
+   799	        a = None; chua_ro = False
+   800	        if kms > self.doi_ms: loai = "khien_doi"
+   801	        elif so.may and self.che_do != "rank": loai = "khien_tu_dong"                                   # máy: mọi lần bật gom vào đây (đề bài bước 1)
+   802	        elif so.td.get("khien_tu_dong", 0) > 0 and not n["bat_tu"]:
+   803	            a = chong(so.px, so.py, self.tia); loai = "khien_tu_dong" if a >= self.chong_min else "khien"
+   804	            chua_ro = loai == "khien" and (lai or kms < self.ts["khien"]["tay_ms"] - self.ts["khien"]["tre_ms"])      # thấy muộn (đứt mẫu / nối liền khiên trước): không còn biết lúc bật thân có chồng tia không
+   805	        else: loai = "khien"
+   806	        if (self.che_do == "rank" and so.may
+   807	                and so.da[loai] >= so.td[loai] + so.nhat.get(loai, 0)):
+   808	            # Có đồng hồ che chắn, chưa đủ dấu để quy món cho người này.
+   809	            loai = "khien_chua_ro"
+   810	        elif chua_ro:                                                           # không trừ chắc cái nào; ghi 'có thể đã dùng' cho cả Khiên lẫn Khiên tự động
+   811	            for k in ("khien", "khien_tu_dong"): so.nghi_dung[k] = so.nghi_dung.get(k, 0) + 1
+   812	            loai = "khien_chua_ro"
+   813	        else: so.da[loai] += 1
+   814	        so.kh_loai = loai; so.het["khien"] = t + kms / 1000.0; so.t_khien = t
+   815	        if loai == "khien_doi":                                               # Khiên đội che cả đội: nhiều người cùng đội bật cùng lúc thì không biết ai bấm
+   816	            g = self.doi_gan.get(so.doi)
+   817	            if g is not None and t - g[0] < self.ts["khien"]["ghep_doi"] and g[1] is not so:
+   818	                if not g[2]: g[1].da["khien_doi"] -= 1; g[1].nghi_dung["khien_doi"] = g[1].nghi_dung.get("khien_doi", 0) + 1; g[2] = True
+   819	                so.da["khien_doi"] -= 1; so.nghi_dung["khien_doi"] = so.nghi_dung.get("khien_doi", 0) + 1
+  1208	        self.bay = moi
+  1209	
+  1210	    def _loi_hieu_ung(self, hu, t):
+  1211	        """Chỉ ghép dòng rỗng khi có dấu không cứu rõ ID ở mẫu lân cận.
+  1212	        Giữ nghi nếu có tên hình cứu hoặc người có thể mang pet."""
+  1213	        loi = {}
+  1214	        if not hu: return loi
+  1215	        for h in hu:
+  1216	            i, hinh, gio, kieu = h
+  1217	            if hinh and hinh.endswith(self.hinh_khac) and i and i != "?":
+  1218	                self.dau_khac[gio, kieu] = t
+  1219	            elif not hinh or hinh == "?" or (i in ("?", "", None) and any(k in hinh for k in self.hinh_cuu)):
+  1220	                i = i or "?"
+  1221	                # Dòng trống nhưng có ID không được xoá bằng giờ của người khác.
+  1222	                k = (gio, kieu) if gio and i == "?" and not hinh else None
+  1223	                loi[i] = loi.get(i, ()) + (k,)
+  1224	        if hu is not self.hu_cu and hu != self.hu_cu and self.dau_khac:
+  1225	            for so in self.thu_tu:
+  1226	                for w in reversed(so.luot):
+  1227	                    if t - w.get("ra", t) > self.ts["thoat"]["sua_muon"]: break
+  1228	                    if not w.get("mo"): continue
+  1229	                    for k, luc in list(w["mo"].items()):
+  1230	                        if self._khop_dau_khac(so, k, luc): del w["mo"][k]
+  1231	                    if not w["mo"] and w.get("e"): self._xep_thoat((so, w), t)
+  1232	        return loi
+  1233	
+  1234	    def _khop_dau_khac(self, so, k, t):
+  1235	        return (k in self.dau_khac and so.may and not self._pet(so)[1]
+  1236	                and abs(self.dau_khac[k] - t) <= self.ts["thoat"]["ghep_flash"])
+  1237	
+  1238	    def _nghi_pet(self, so, loi, t):
+  1239	        for w in reversed(so.luot):
+  1240	            if t - w.get("ra", t) > self.ts["thoat"]["sua_muon"]: break
+  1241	            if w["pet"] or w.get("chet"): continue
+  1242	            for k in loi: w.setdefault("mo", {})[k] = t
+  1243	            if w.get("mo") and w.get("e"): self._xep_thoat((so, w), t)
+  1244	
+  1245	    def _hieu_ung(self, hu, t, dau=False):
+  1246	        roi = set()
+  1247	        for h in hu:
+  1248	            k = (h[0], h[1], h[2]); roi.add(k)
+  1249	            if dau or k in self.hu_roi or not h[1] or "ShieldFlash" in h[1]: continue
+  1250	            self.hu_roi.add(k)
+  1251	            so = self.so.get(h[0])
+  1252	            if so is None: continue
+  1253	            if any(x in h[1] for x in self.hinh_cuu):
+  1254	                self._pet_cuu(so, t, h[2])
+  1255	            elif any(x in h[1] for x in self.hinh_sm): so.het["superman"] = t + self.dh["superman"]
+  1256	            elif "Ginseng" not in h[1]: so.hu_la.add(h[1])
+  1257	        self.hu_roi.update(roi)
+  1258	
+  1259	    # ------------------------------------------------------------------ xuất
+  1260	    def _pet(self, so):
+  1261	        """-> (tên pet, lượt tối đa, độ chắc)"""
+  1262	        p = self.ts["pet"]; tran = so.td.get("pet_luot", 0)                    # trần lượt theo chế độ / túi riêng (máy: 0)
+  1263	        if tran <= 0 and not so.ma_pet: return "không có / không cứu", 0, DEM_DUOC if "pet_luot" in so.biet else GIA_DINH
+  1264	        if so.ma_pet == "?cuu": return "pet cứu (thấy hiệu ứng cứu)", max(tran, p["chua_ro"]["luot"]), DEM_DUOC
+  1265	        if so.ma_pet:
+  1266	            for ma, z in p["ma"].items():
+  1267	                if ma in so.ma_pet: return z["ten"], min(z["luot"], tran), DOC_THANG
+  1268	            return "pet lạ " + so.ma_pet, min(p["chua_ro"]["luot"], tran), GIA_DINH
+  1269	        return p["chua_ro"]["ten"], min(p["chua_ro"]["luot"], tran), GIA_DINH
+  1270	
+  1271	    def _kim(self, so):
+  1272	        """-> (còn ít nhất, còn tối đa)"""
+  1273	        co = so.td.get("kim", 0) + so.nhat.get("kim", 0) - so.da["kim"]
+    29	
+    30	class GhiOThem:
+    31	    """Tách việc đọc và ghi khỏi đường giao mẫu. Không dùng socket của não.
+    32	
+    33	    Cần doc_nhieu_rieng(ds, han=...) trên kênh độc lập, hạn tuyệt đối
+    34	    perf_counter, đóng kênh nếu nhận dở. Thiếu giao diện này thì dừng.
+    35	    """
+    36	    def __init__(self, sk, ts):
+    37	        import queue, weakref
+    38	        self.sk, self.ts = sk, ts
+    39	        self.dau = None
+    40	        self.hong = False
+    41	        self.hang = queue.SimpleQueue()
+    42	        self.han_s = ts["han_ms"] / 1000
+    43	        self.trong = False
+    44	        self.ids = set()
+    45	        weakref.finalize(self, self.hang.put, None)
+    46	        threading.Thread(target=GhiOThem._chay, args=(weakref.ref(self), self.hang),
+    47	                         daemon=True, name="ghi-o-them").start()
+    48	
+    49	    @staticmethod
+    50	    def _chay(ref, hang):
+    51	        while True:
+    52	            viec = hang.get()
+    53	            self = ref()
+    54	            if self is None or viec is None: return
+    55	            try:
+    56	                if isinstance(viec, Exception): raise viec
+    57	                if self.hong: continue
+    58	                self._ghi(*viec)
+    59	            except Exception as e:
+    60	                self.hong = True
+    61	                try: self.sk("o_them_loi", loi=type(e).__name__, ly_do=str(e))
+    62	                except Exception: pass
+    63	                return
+    64	            finally:
+    65	                del self, viec
+    66	
+    67	    def _doc(self, doc, ds):
+    68	        if any(a <= 0x10000 or n <= 0 for a, n in ds): raise ValueError("địa chỉ")
+    69	        if time.perf_counter() >= self.han: raise TimeoutError("hết hạn trước khi đọc")
+    70	        ra = doc.doc_nhieu_rieng(ds, han=self.han)
+    71	        if time.perf_counter() >= self.han: raise TimeoutError("hết hạn khi đọc")
+   128	        return self._map(doc, dau, (a, z - a) if n else None)
+   129	
+   130	    def nhip(self, doc, s, phi):
+   131	        if self.hong: return
+   132	        try:
+   133	            # Không đợi luồng phụ, không giữ đối tượng mẫu có thể bị dùng lại.
+   134	            trong = s["man"] == 4
+   135	            if not trong and not self.trong: return
+   136	            self.trong = trong
+   137	            if self.hang.qsize() >= self.ts["hang_max"]: raise BufferError("hàng ghi đầy")
+   138	            ids = tuple(n["id"] for n in s.get("nguoi") or ())
+   139	            self.hang.put((doc, s["t"], trong, ids, phi, time.perf_counter() + self.han_s))
+   140	        except Exception as e:
+   141	            self.hong = True
+   142	            self.hang.put(e)
+   143	
+   144	    def _ghi(self, doc, t, trong, ids, phi, han):
+   145	        if not trong:
+   146	            self.dau = None
+   147	            return
+   148	        if self.dau is None:
+   149	            if not callable(getattr(doc, "doc_nhieu_rieng", None)):
+   150	                raise RuntimeError("thiếu kênh đọc riêng có hạn")
+   151	            self.dau = self.tiep = self.pet_tiep = t
+   152	            self.cu = {}
+   153	            self.ids.clear()
+   154	        self.ids.update(ids)
+   155	        self.han = han
+   156	        if time.perf_counter() >= han: return
+   157	        moi = {} if phi is None else {"phi_tieu": phi}
+   158	        if t >= self.tiep:
+   159	            self.tiep = t + self.ts["chu_ky"]
+   160	            moi.update(self._thua(doc, t))
+   161	        doi = {k: v for k, v in moi.items() if self.cu.get(k) != v}
+   162	        gui = time.perf_counter()
+   163	        if doi and not self.hong and gui < han:
+   164	            # Giữ cả hai mốc để quy về giờ file nếu bộ ghi trừ gốc ở trường t.
+   165	            self.sk("o_them", t_mau=t, t_gui=gui, **doi)
+   166	            self.cu.update(doi)
+   167	
+   168	
+   169	class NguonMauPro(choi.NguonMau):
+   170	    """luồng đọc giao mẫu xong thì ĐỢI não tính + gửi phím rồi mới nén / ghi file: hai luồng không tranh GIL (p99 mẫu -> phím). Não rảnh hoặc quá 12 ms thì không đợi"""
+   171	    def __init__(self, g):
+   172	        super().__init__(g); truoc = g.doc.doc; self.xong = threading.Event(); self.xong.set()
+   173	
+   174	        them = None
+   175	        try:
+   176	            opt = doc_tsp().get("o_them")
+   177	            if opt and opt.get("bat"): them = GhiOThem(g.su_kien, opt)
+   178	        except Exception as e:
+   179	            try: g.su_kien("o_them_loi", loi=type(e).__name__)
+   180	            except Exception: pass
+   181	
+   182	        def doc():
+   183	            s = truoc(); NguonMauPro.xong_that = bool(s and s.get("xong")) or NguonMauPro.xong_that and bool(s and s.get("man") == 4)
+   184	            phi = None
+   185	            if s is not None and s["man"] == 4 and self.s is not None:
+   186	                phi = self._phi_tieu(g.doc)
+   187	                self.s = {**self.s, "phi_tieu": phi, "ctrl": self._ctrl(g.doc)}
+   188	            if s is not None and self.cho_mau: self.cho_mau = False; self.xong.clear(); self.xong.wait(0.012)
+   189	            if them is not None and s is not None: them.nhip(g.doc, s, phi)
+   190	            return s
+   191	        g.doc.doc = doc
+@@ -51 +51,2 @@ def su_that(file):
+@@ -66,0 +68 @@ def su_that(file):
+@@ -92 +94,5 @@ def su_that(file):
+@@ -103,0 +110 @@ def su_that(file):
+@@ -126,0 +134 @@ def su_that(file):
+@@ -135,0 +144 @@ def song_moi(s):
+@@ -151,0 +161 @@ def chay(file, in_sk=False, st=None):
+@@ -153,0 +164,2 @@ def chay(file, in_sk=False, st=None):
+@@ -170 +182 @@ def chay(file, in_sk=False, st=None):
+@@ -174,0 +187,15 @@ def chay(file, in_sk=False, st=None):
++                        v = vet.setdefault((so.id, e[7]), dict(tung=set(), cuoi={}, kip_ra=None))
++                        if co_nay["het_kim"] != bat: raise ValueError("hai đường đọc cờ Kim lệch")
++                            v["kip_ra"] = co_nay["dong_doi_kip_cuu"]
+@@ -189 +216 @@ def chay(file, in_sk=False, st=None):
+@@ -246 +273,5 @@ def kiem_tran(ten, file, o):
+@@ -252,0 +284 @@ def kiem_tran(ten, file, o):
+@@ -264 +296,16 @@ def kiem_tran(ten, file, o):
++            for k in ("het_kim", "het_han_c1", "het_han"):
++                     cuoi=int(v["cuoi"][k] and song and not bt), kip=int(bat and song and not bt and v["kip_ra"] is True))
++            if song and not bt and "het_kim" in v["tung"]:
++                print(f"   Sau cờ {ai} nhả {g:.3f} không bất tử, hết hẳn từng bật {'het_han' in v['tung']}, "
++                      f"trước nhả {v['cuoi']['het_han']}, đồng đội kịp lúc nhả {v['kip_ra']}")
+@@ -267,0 +315 @@ def kiem_tran(ten, file, o):
+@@ -272 +320,11 @@ def kiem_tran(ten, file, o):
+@@ -273,0 +332 @@ def kiem_tran(ten, file, o):
+@@ -301,0 +361,3 @@ def kiem_tran(ten, file, o):
+@@ -417 +479 @@ def thu_pet():
++            som |= b.xem()["het_kim"]
+@@ -430,2 +492,3 @@ def thu_pet():
+@@ -439 +502 @@ def thu_pet():
+@@ -444 +507 @@ def thu_pet():
+@@ -450,0 +514,108 @@ def thu_pet():
++        not b.xem()["het_kim"] and [d["het_kim"] for k, _, d in sk if k == "thoat"] == [False])
++        and x["lot_mau"][0]["bat_tu"] and x["kim"] == 0 and not b.xem()["het_han"])
++        xem(f"V2 đồng đội {thay} kịp cứu {kip}", x.get("dong_doi_kip_cuu") is kip and x.get("het_han_c1")
++            and x["het_kim"] and x["het_han"] != kip and x["het_sach"] != kip)
++        x["nhot"].get("tu_thoat") == 1 and x["nhot"]["kim"] == 0 and not x["het_kim"])
++        xem(f"V2 pet lúc +0,18 s, ID {ai}, hình {hinh or 'trống'}", not x["het_kim"] and not x["het_han"]
++    xem("V2 thiếu nguồn đồ không kết luận hết", not any(b.xem()[k] for k in ("du_mau", "het_kim", "het_han", "het_sach")))
+@@ -517 +688 @@ def thu_rank():
+@@ -616,0 +788 @@ def ban_gia():
+@@ -645 +817 @@ def ban_gia():
+@@ -658,2 +830,2 @@ def ban_gia():
++    b.chay(0.3, nhot=1); b.chay(TS["thoat"]["sua_muon"] + .02, nhot=0, bat_tu=1); xem("... dùng 1 Kim thì chưa bật cờ hết Kim", not b.xem()["het_kim"] and b.xem()["do_cuu"]["kim"]["con_toi_da"] == 1)
+@@ -707 +879,14 @@ def bang_cuoi(n_tran):
++    for k in ("het_kim", "het_han_c1", "het_han"):
+
+ succeeded in 17948ms:
+nice: setpriority: Operation not permitted
+232433 17 | 232748 17 | 060434 15 | 060749 16 | TOTAL Counter({'ok': 65, 'kim': 48, 'chet': 13, 'ban_cuu': 4, 'last_het_kim': 2, 'ever_het_kim': 2, 'last_het_han_c1': 2, 'ever_het_han_c1': 2, 'kip_last_True': 2, 'kip_ra_True': 2})
+label 091251 Go Ril 11.458 kim ['nghi_kim']
+091251 3 | 153556 20 | label 160154 Kong Kong 32.098 kim ['kim']
+label 160154 Zom Kang 32.173 kim ['kim']
+160154 21 | label 160507 Kong Kong 31.58 kim ['kim']
+flag 160507 Zom Kang 158.567 ban_cuu last K/H/S/Kip True False False True ms_ago {'het_kim': 8, 'het_han_c1': 8, 'het_han': 1164}
+160507 15 | 160821 19 | label 161135 Kong Kong 27.712 kim ['kim']
+161135 13 | flag 161448 Zom Kang 50.655 ban_cuu last K/H/S/Kip True False False True ms_ago {'het_kim': 6, 'het_han_c1': 6, 'het_han': 252}
+label 161448 Go Ril 52.871 kim ['kim']
+161448 20 | label 161802 Go Ril 30.225 kim ['kim']
+flag 161802 Ghost 81.544 ban_cuu last K/H/S/Kip True False False True ms_ago {'het_kim': 9, 'het_han': 869, 'het_han_c1': 9}
+flag 161802 Ghost 158.75 ban_cuu last K/H/S/Kip True False False True ms_ago {'het_kim': 8, 'het_han_c1': 8, 'het_han': 284, 'het_sach': 284}
+161802 17 | label 163130 Go Ril 33.648 kim ['kim']
+label 163130 Go Ril 35.59 kim ['kim']
+163130 13 | 163443 20 | 163707 17 | label 164001 Go Ril 41.733 kim ['nghi_kim']
+label 164001 Zom Kang 44.683 kim ['nghi_kim']
+164001 16 | 164315 16 | 164629 16 | TOTAL Counter({'ok': 223, 'kim': 152, 'ban_cuu': 41, 'chet': 33, 'last_het_kim': 16, 'ever_het_kim': 16, 'last_het_han_c1': 16, 'ever_het_han_c1': 16, 'kip_last_True': 16, 'kip_ra_True': 16, 'ever_het_han': 4, 'ever_het_sach': 1})
+flag 020535 Kong Kong 164.043 ban_cuu last K/H/S/Kip True False False True ms_ago {'het_kim': 19, 'het_han': 503, 'het_han_c1': 19}
+020535 24 | 020846 18 | flag 021053 Ghost 70.45 ban_cuu last K/H/S/Kip True False False True ms_ago {'het_kim': 26, 'het_han_c1': 26, 'het_han': 375}
+021053 16 | 021408 21 | flag 021722 Go Ril 147.966 ban_cuu last K/H/S/Kip True False False True ms_ago {'het_kim': 19, 'het_han_c1': 19, 'het_han': 1329}
+021722 19 | flag 022028 Kong Kong 30.6 ban_cuu last K/H/S/Kip True False False True ms_ago {'het_kim': 19, 'het_han_c1': 19, 'het_han': 1151}
+022028 19 | TOTAL Counter({'ok': 117, 'kim': 75, 'chet': 22, 'ban_cuu': 20, 'last_het_kim': 12, 'ever_het_kim': 12, 'last_het_han_c1': 12, 'ever_het_han_c1': 12, 'kip_last_True': 12, 'kip_ra_True': 12, 'ever_het_han': 4})
+
+codex
+Tám lượt hồi quy đã trở lại nhãn Kim. Ba lượt có khe mẫu vẫn giữ nhãn nghi. Tôi cũng thấy cờ `het_han` từng bật rồi tắt trước khi máy được cứu, nên sẽ báo riêng số từng bật và số còn bật ở nhịp cuối.
+exec
+/bin/zsh -lc "cd Bot_auto && head -65 mon/so_dich.py; nl -ba mon/so_dich.py | sed -n '246,276p;1287,1319p'; sed -n '38,86p' do_dac/doc_game.py; git diff -U0 fbbc6f8 0487c3f -- nao_pro/thong_so_pro.json | grep o_them; ls tai_lieu/phan_tich/20261221_buoc1_soi3.md" in /Users/mai.ngx/BomberTool
+ exited 1 in 0ms:
+"""SỔ ĐỊCH: mỗi người trong trận một cuốn sổ (pet, đồ cứu, đồ đánh / chạy, chỉ số, đồng hồ, phản xạ). CHỈ ĐỌC VÀ GHI: không đọc game, không bấm, không đổi cách đánh.
+
+    sd = SoDich(che_do="may")                  # "may" | "rank"; pet={id: "Pet051"} nếu đọc được map pet 0x7bd040; toi_da_rieng={tên hoặc id: {"kim": 2, ...}}
+    sk = sd.nhip(s)                            # MỖI NHỊP. s = dict của DocGame.doc() (lúc chơi thật: nguon.s) hoặc của phat_lai(file). Trả list sự kiện mới [(tên, id, {...})]
+    x = sd.xem(id)                             # sổ 1 người: {"do_cuu": {"kim": {"da", "con", "con_toi_da", "chac"}, ...}, "het_kim", "het_han", "dong_ho": {...}, ...}
+    print(sd.bang())                           # bảng chữ cho người đọc
+    HoSo().cong_tran(sd, "20261220_060434")    # cộng mẫu phản xạ / thói quen của từng đối thủ vào nao_pro/ho_so/<che_do>_<loai>_<id>.json (gọi 1 lần lúc hết trận)
+    for s, ev in phat_lai(file): ...           # phát lại bản ghi do_dac/ghi.py thành đúng dạng s ở trên (có "tho"); ev = dòng phím / sự kiện hoặc None
+
+Độ chắc từng mục: doc_thang (có ô nhớ ghi thẳng) / dem_duoc (đếm bằng dấu để lại) / gia_dinh (không đọc được: coi như họ CÒN ĐỦ) / khong_doc_duoc.
+Dấu dùng để đếm, cái nào đã kiểm, cái nào chưa: tai_lieu/ban_giao/so_dich.md. Thông số: thong_so_so_dich.json cạnh file này. Kiểm: kiem_so_dich.py.
+Vị trí: người khác lấy x2, y2 (server), mình lấy x, y (SO_DO mục 2). Ô = hàng * 15 + cột. Giờ = s["t"] (giây máy); trễ phản xạ đo theo s["goi"] (ms, giờ gói server).
+"""
+import gzip, heapq, json, os, re, struct, time, unicodedata, zlib
+
+D = os.path.dirname(os.path.abspath(__file__))
+TS = json.load(open(os.path.join(D, "thong_so_so_dich.json"), encoding="utf-8"))
+COT, HANG, INF = 15, 13, 1e9
+DOC_THANG, DEM_DUOC, GIA_DINH, KHONG_DOC = "doc_thang", "dem_duoc", "gia_dinh", "khong_doc_duoc"
+VEC = ((0, 0), (-1, 0), (0, -1), (1, 0), (0, 1))                       # hướng đi: 0 đứng, 1 trái, 2 lên, 3 phải, 4 xuống
+MAT = {"Left": 1, "Up": 2, "Right": 3, "Down": 4}                      # trường "huong" (mặt đang quay)
+LE_THOAT = (0, -5, 9, -5, -14)                                         # px tính từ mép ô tia thì thân hết dính (hộp 32 x 15 ở y + 4, ngưỡng 316 px²; TOAN_BO mục 8)
+DO_CUU = ("kim", "khien", "khien_doi", "khien_tu_dong")
+DO_DANH = ("lo_xo", "dinh", "phi_tieu", "bong_dk", "bay_chuot", "keo", "vo_chuoi", "tang_hinh", "khoan", "sam", "radar")
+# mức chắc của con số ĐÃ DÙNG (dấu gì: xem so_dich.md)
+CHAC_DA = {"kim": DEM_DUOC, "khien": DEM_DUOC, "khien_doi": DEM_DUOC, "khien_tu_dong": DEM_DUOC, "lo_xo": DEM_DUOC, "dinh": DOC_THANG, "phi_tieu": KHONG_DOC, "bong_dk": DEM_DUOC,
+           "bay_chuot": DOC_THANG, "keo": DOC_THANG, "vo_chuoi": DOC_THANG, "tang_hinh": DEM_DUOC, "khoan": DEM_DUOC, "sam": DOC_THANG, "radar": DOC_THANG}
+TEN_MON = {"kim": "Kim", "khien": "Khiên", "khien_doi": "Khiên đội", "khien_tu_dong": "Khiên tự động", "lo_xo": "Lò xo", "dinh": "Đinh", "phi_tieu": "Phi tiêu", "bong_dk": "Bóng điều khiển",
+           "bay_chuot": "Bẫy chuột", "keo": "Keo", "vo_chuoi": "Vỏ chuối", "tang_hinh": "Bóng tàng hình", "khoan": "Khoan", "sam": "Sâm", "radar": "Radar"}
+TRUONG = ("minh", "ten", "ma", "huong", "thu", "x", "y", "x2", "y2", "di", "nhot", "song", "guc", "bat_tu", "khien", "bong", "suc", "toc", "hu", "toi_da", "radar", "khien_ms", "nguyen", "id")   # khớp do_dac/ghi.py
+_2F, _I = struct.Struct("<2f"), struct.Struct("<i")
+
+
+def chuoi(b, o):
+    """std::string ngắn libc++ (byte 23 = độ dài); chuỗi dài nằm ở heap -> None"""
+    n = b[o + 23]
+    return None if n & 0x80 else b[o:o + n].decode("utf-8", "replace")
+
+
+def chong(x, y, tia):
+    """px² hộp thân [x - 16, x + 16] x [y + 4, y + 19] chồng lên các ô đang có tia (mỗi ô tính 1 lần); game coi >= 316 là dính"""
+    a = 0.0; x0 = x - 16; x1 = x + 16; y0 = y + 4; y1 = y + 19; roi = set()
+    for z in tia:
+        if z[2] <= 0: continue
+        cx = z[0] * 40; w = (x1 if x1 < cx + 40 else cx + 40) - (x0 if x0 > cx else cx)
+        if w <= 0: continue
+        cy = z[1] * 40; h = (y1 if y1 < cy + 40 else cy + 40) - (y0 if y0 > cy else cy)
+        if h <= 0 or (z[0], z[1]) in roi: continue
+        roi.add((z[0], z[1])); a += w * h
+    return a
+
+
+def chu_thap(luoi, c, r, tam):
+    """tập ô tia của 1 quả ở (c, r) tầm `tam`: tường / thùng chặn (tia không phủ ô thùng), bom và đồ không chặn. luoi None: coi như trống"""
+    ra = [r * COT + c]
+    for dc, dr in VEC[1:]:
+        cc, rr = c, r
+        for _ in range(tam):
+            cc += dc; rr += dr
+            if not (0 <= cc < COT and 0 <= rr < HANG) or (luoi is not None and luoi[rr * COT + cc] != "0"): break
+            ra.append(rr * COT + cc)
+    return frozenset(ra)
+
+
+def ra_khoi(px, py, hd, v, vung, luoi, o_bom):
+   246	    def _khoi_tao_doi(self, so, n):
+   247	        """Lấy mẫu đầu đời làm mốc, không dựng lại sườn bật hoặc giờ đã mất."""
+   248	        self._huy_nhat(so)
+   249	        for w in so.luot:
+   250	            if not w.get("e") and "ra" in w:
+   251	                w["du"] = False
+   252	                self._xep_thoat((so, w), self.now)
+   253	        so.luot.clear()
+   254	        so.vt.clear()
+   255	        if so in self.cho_tia: self.cho_tia = [x for x in self.cho_tia if x is not so]
+   256	        self.doi_gan = {k: x for k, x in self.doi_gan.items() if x[1] is not so}
+   257	        so.goi_cu = so.goi_di = 0
+   258	        so.x2, so.y2 = n["x2"], n["y2"]
+   259	        so.px, so.py = (n["x"], n["y"]) if so.minh else (so.x2, so.y2)
+   260	        so.o = int(so.py // 40) * COT + int(so.px // 40)
+   261	        so.chet = None if n["song"] and not n["guc"] else self.now
+   262	        so.kt.clear()
+   263	        so.kh_cho = so.kh_loai = so.tho = None
+   264	        so.het.clear()
+   265	        so.t_nhot = so.t_thoat = None
+   266	        so.t_bat_tu = so.t_roi = so.t_an = so.t_khien = so.kt_dau = -INF
+   267	        so.nhay_tg = so.sam = so.keo = so.roi = so.hd = 0
+   268	        so.v_ls.clear()
+   269	        so.c_nhot, so.c_song, so.c_bat_tu = n["nhot"], n["song"], n["bat_tu"]
+   270	        so.c_nguyen, so.c_toi_da, so.c_radar = n["nguyen"], n["toi_da"], n["radar"]
+   271	        so.c_khien, so.c_kms = n["khien"], n["khien_ms"]
+   272	        if n["radar"] > 0: so.het["radar"] = self.now + n["radar"] / 1000
+   273	        if so.c_nhot:
+   274	            self._nhot(so, n, self.now, False)
+   275	            so.du_mau = False
+   276	
+  1287	
+  1288	    def _kip_cuu(self, so):
+  1289	        """Ước lượng lại từ vị trí hiện tại. Thiếu đội hoặc vị trí thì chưa kết luận."""
+  1290	        m = self.minh
+  1291	        if so.doi is None or m is None or m.lan_cu != self.now or so.lan_cu != self.now: return None
+  1292	        # Đi bốn hướng. Dùng quãng đường ngắn nhất trên sân trống cho đồng đội.
+  1293	        def cach(x):
+  1294	            return max(0, abs(x.px - so.px) - self.ban_px) + max(0, abs(x.py - so.py) - self.ban_px)
+  1295	        toi = INF if m.chet is not None or m.c_nhot else cach(m) / self._v(m)
+  1296	        ro = True
+  1297	        for x in self.thu_tu:
+  1298	            if x is so or x is m: continue
+  1299	            if x.doi is not None and x.doi != so.doi: continue
+  1300	            if x.doi is None or x.lan_cu != self.now:
+  1301	                ro = False
+  1302	                continue
+  1303	            if x.chet is not None or not x.c_song or x.c_nhot: continue
+  1304	            if cach(x) / self._v(x) <= toi + self.ts["thoat"]["bien_cuu"]: return True
+  1305	        return False if ro else None
+  1306	
+  1307	    def co_cuu(self, so, t=None):
+  1308	        """Đọc nhanh cả hai cờ cùng nhịp, không cần dựng toàn bộ bảng món."""
+  1309	        if t is None: t = self.now
+  1310	        du = self._du_mau(so, t)
+  1311	        kim = du and self._kim(so)[1] == 0
+  1312	        truot = (so.c_nhot and t - so.t_nhot > self.ts["pet"]["pet_tre"]
+  1313	                 and not so.luot[-1]["pet"])
+  1314	        c1 = bool(kim and so.chet is None and so.c_song and (self._pet(so)[1] <= so.pet_da or truot))
+  1315	        kip = self._kip_cuu(so)
+  1316	        return dict(du_mau=du, het_kim=kim, het_han_c1=c1, dong_doi_kip_cuu=kip,
+  1317	                    het_han=c1 and kip is False)
+  1318	
+  1319	    def xem(self, id, now=None):
+    n = b[o + 23]
+    return None if n & 0x80 else b[o:o + n].decode("utf-8", "replace")
+
+
+def giai_nguoi(e, id_minh):
+    x, y, x2, y2 = struct.unpack_from("<4f", e, 0x78)
+    bong, suc, toc = struct.unpack_from("<3i", e, 0xac)
+    return {"minh": chuoi(e, 0) == id_minh, "ten": chuoi(e, 0x18), "ma": chuoi(e, 0x30), "huong": chuoi(e, 0x48), "thu": chuoi(e, 0x60),
+            "x": x, "y": y, "x2": x2, "y2": y2, "di": e[0xa0], "nhot": e[0xa1], "song": e[0xa2], "guc": e[0xa3],
+            "bat_tu": e[0xa6], "khien": e[0xa7], "bong": bong, "suc": suc, "toc": toc, "hu": e[0xd0], "toi_da": e[0xd7],
+            "radar": struct.unpack_from("<i", e, 0xd8)[0], "khien_ms": struct.unpack_from("<i", e, 0xdc)[0], "nguyen": chuoi(e, 0xb8), "id": chuoi(e, 0)}
+
+
+class DocGame:
+    def __init__(self, pid, cho=5.0):
+        self.pid = int(pid)
+        self.s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM); self.s.settimeout(cho)
+        self.s.connect(f"/tmp/sacnuoc_bonho_{pid}.sock")
+        self.f = self.s.makefile("rb", buffering=1 << 16)
+        self.s.sendall(b"anh\n"); self.goc = None
+        while True:
+            d = self.f.readline().decode(errors="replace").rstrip("\n")
+            if d in ("het", ""): break
+            a, _, ten = d.split(" ", 2)
+            if ten.endswith("/SacNuocOnline"): self.goc = int(a, 16)
+        if self.goc is None: raise RuntimeError("không thấy gốc game SacNuocOnline")
+        self.id_minh = None
+        self.luoi_truoc = None  # lưới thô lượt trước: chỉ nhận lưới khi 2 lượt đọc liền giống hệt (game xoá rồi dựng lại lưới, đọc giữa chừng ra rác)
+        self.nut = (b"", [])  # (tiêu đề map số lần nhốt, địa chỉ các nút) của lượt trước: nút map không dời chỗ nên đọc gộp được
+        self.nhot, self.t_nhot = {}, -1.0      # số lần nhốt: đọc mỗi 30 ms là đủ
+        self.chu_dai = {}     # byte thô hiệu ứng -> tên hình dài (nằm ở heap)
+        self.hang = None      # con trỏ 13 hàng lưới của lượt trước (đọc cùng lượt với bóng)
+
+    def dong(self):
+        try: self.f.close(); self.s.close()
+        except OSError: pass
+
+    def doc_nhieu(self, ds):
+        """[(địa chỉ, n)] -> [bytes | None], gửi 1 lượt"""
+        self.s.sendall(b"".join(b"doc %x %d\n" % (a, n) for a, n in ds))
+        out = []
+        for _ in ds:
+            k = struct.unpack("<q", self.f.read(8))[0]
+            out.append(self.f.read(k) if k > 0 else None)
+        return out
+
+    @staticmethod
+    def _vec(b, o, co, toi_da):
+        dau, cuoi = struct.unpack_from("<2Q", b, o)
+-  "o_them": {"bat": false, "chu_ky": 0.1, "thu_pet": 5, "toi_da": 16, "chuoi_max": 128, "_": "[LUẬT] chỉ ghi phần đổi, thử pet rỗng tối đa 5 s, đọc thưa 0,1 s. [ĐOÁN] giới hạn số phần tử và byte chuỗi."},
++  "o_them": {"bat": false, "chu_ky": 0.1, "thu_pet": 5, "han_ms": 3, "hang_max": 8, "toi_da": 16, "chuoi_max": 128, "_": "[LUẬT] Tắt mặc định. Cần kênh đọc riêng có hạn. Chỉ ghi phần đổi, đọc thưa 0,1 s. [ĐOÁN] Nếu thiếu ID pet sau 5 s, tiếp tục dò mỗi 5 s tới khi đủ. Ngân sách cả đợt 3 ms tính từ khi giao việc. Giới hạn hàng đợi, số phần tử và byte chuỗi."},
+ls: tai_lieu/phan_tich/20261221_buoc1_soi3.md: No such file or directory
+
+exec
+/bin/zsh -lc "cd Bot_auto && do_dac/nang.sh ~/SacNuocAutoClick/.venv/bin/python -I -B -u - <<'PY'
+import os,sys,json,collections,struct
+sys.path.insert(0,os.path.abspath('mon'))
+import so_dich as S
+import subprocess,types
+def load(ver,path):
+ return subprocess.check_output(['git','show',ver+':Bot_auto/'+path]).decode()
+old=types.ModuleType('old');old.__file__=S.__file__
+exec(load('fbbc6f8','mon/so_dich.py'),vars(old))
+old.TS=json.loads(load('fbbc6f8','mon/thong_so_so_dich.json'))
+def actor(key,code,x,**kw):
+ p=dict.fromkeys(S.TRUONG,0); p.update(minh=key=='A',ten=key,ma=code,huong='Right',thu='',x=x,y=180,x2=x,y2=180,song=1,toc=6,nguyen='',id=key);p.update(kw);return p
+def raw(team):
+ b=bytearray(344);struct.pack_into('<i',b,168,team);return bytes(b)
+class Table:
+ def __init__(self,M,code='C18',**opt):
+  self.sd=M.SoDich('rank',**opt); self.code=code;self.clock=0;self.log=[];self.frame()
+ def frame(self,hu=(),floor=(),**attrs):
+  n=[actor('A','C15',60),actor('B',self.code,340,**attrs)]
+  p=dict(t=28+self.clock/1000,gio=self.clock/1000,goi=9000+self.clock,man=4,con=162,nguoi=n,do=floor,hieu_ung=hu,luoi='0'*195,tho=dict(nguoi=[raw(1),raw(2)],bay=[],bong=[]),bong=[],tia=[],soi=[],so_nhot={})
+  self.sd.nhip(p)
+  z=self.sd.xem('B');self.log.append(z);self.clock+=20;return z
+for M in [old,S]:
+ print('model',M.__name__)
+ for pid,delay in [('?',180),('B',400)]:
+  a=Table(M,pet={'B':'Pet051'})
+  for _ in range(8): a.frame(nhot=1)
+  h=9000+a.clock
+  for t in range(0,1640,20):
+   z=a.frame(hu=[(pid,'Pet_EffectSave',h,4)] if t==delay else [],bat_tu=int(t<600),nhot=int(t>=1120))
+  print('pet',pid,delay,'first K from release',next(((idx-9)*20 for idx,x in enumerate(a.log) if x['het_kim']),None),z['het_han'],z['pet']['da_cuu'],a.sd.so['B'].mau['kim'][0]['nho'])
+ for case in ['null','return','revive','normal']:
+  a=Table(M);item=[(8,4,41,0)];a.frame(floor=item);a.frame(floor=None if case=='null' else [])
+  for k in range(1,17):
+   dead=case=='revive' and k in (2,3)
+   z=a.frame(floor=item if case=='null' or (case=='return' and k>=7) else [],song=int(not dead),guc=int(dead))
+  print(case,z['nhat'],z['nghi'],z['du_mau'])
+ a=Table(M,'N08')
+ for ms in [2941,0,2967]:
+  z=a.frame(khien=int(bool(ms)),khien_ms=ms)
+ print('rank N',z['do_cuu']['khien'],z['dong_ho'],a.sd.so['B'].kh_loai)
+for typ in ['ShieldFlash','GinsengEffectOff']:
+ for code,p,extra in [('N11',{},{}),('C11',{},{}),('N11',{'B':'Pet051'},{}),('N11',{}, {'pet_luot':2})]:
+  a=Table(S,code,pet=p,toi_da_rieng={'B':dict(kim=1,**extra)})
+  a.frame(nhot=1)
+  a.frame(nhot=1,hu=[('?','',9040,4),('?','',9040,4)])
+  a.frame(bat_tu=1)
+  a.frame(bat_tu=1,hu=[('A',typ,9040,4)])
+  for u in range(65):z=a.frame()
+  print('collision',typ,code,p,extra,z['pet']['con_toi_da'],a.sd.so['B'].mau['kim'][0]['nho'],z['het_kim'])
+
+PY" in /Users/mai.ngx/BomberTool
+ succeeded in 102ms:
+nice: setpriority: Operation not permitted
+model old
+pet ? 180 first K from release 300 True 0 kim
+pet B 400 first K from release 300 False 1 pet
+null {'kim': 1} {} True
+return {'kim': 1} {} True
+revive {'kim': 1} {} True
+normal {'kim': 1} {} True
+rank N {'da': 2, 'nghi_dung': 0, 'con': 0, 'con_toi_da': 0, 'toi_da': 0, 'nghi_nhat': 0, 'chac': 'dem_duoc', 'biet_ton_dau': False, 'chac_con': 'gia_dinh'} {'khien': 2.967} khien
+model so_dich
+pet ? 180 first K from release None False 0 nghi_kim
+pet B 400 first K from release None False 1 pet
+null {} {} False
+return {} {} True
+revive {} {} True
+normal {'kim': 1} {} True
+rank N {'da': 0, 'nghi_dung': 0, 'con': 0, 'con_toi_da': 0, 'toi_da': 0, 'nghi_nhat': 0, 'chac': 'dem_duoc', 'biet_ton_dau': False, 'chac_con': 'gia_dinh'} {'khien': 2.967} khien_chua_ro
+collision ShieldFlash N11 {} {} 0 kim True
+collision ShieldFlash C11 {} {} 2 nghi_kim False
+collision ShieldFlash N11 {'B': 'Pet051'} {} 0 kim True
+collision ShieldFlash N11 {} {'pet_luot': 2} 2 nghi_kim False
+collision GinsengEffectOff N11 {} {} 0 kim True
+collision GinsengEffectOff C11 {} {} 2 nghi_kim False
+collision GinsengEffectOff N11 {'B': 'Pet051'} {} 0 kim True
+collision GinsengEffectOff N11 {} {'pet_luot': 2} 2 nghi_kim False
+
+exec
+/bin/zsh -lc "cd Bot_auto && do_dac/nang.sh ~/SacNuocAutoClick/.venv/bin/python -I -B -u - <<'PY'
+import os,sys,json,collections,struct
+sys.path.insert(0,os.path.abspath('mon'))
+import so_dich as S
+import threading, time, types,subprocess,ast
+def load(ver,path):
+ return subprocess.check_output(['git','show',ver+':Bot_auto/'+path]).decode()
+class Fake:
+ def __init__(self,g): self.s={}
+class Reader:
+ goc=0x400000
+ def __init__(self):self.calls=[];self.idx=0
+ def doc(self):
+  self.idx+=1
+  return dict(t=self.idx/100,man=4,nguoi=[])
+ def doc_nhieu(self,ds):
+  self.calls.append(ds)
+  return [bytes(n) for a,n in ds]
+results=[]
+for version in ('fbbc6f8','0487c3f'):
+ src=ast.parse(load(version,'nao_pro/vong_pro.py'))
+ src.body=[c for c in src.body if isinstance(c,ast.ClassDef) and c.name in ['GhiOThem','NguonMauPro']]
+ cfg=json.loads(load(version,'nao_pro/thong_so_pro.json'))['o_them']
+ starts=[]
+ def spy(*args,**kw):starts.append(kw);raise Exception('unexpected thread')
+ env=dict(threading=types.SimpleNamespace(Event=threading.Event,Thread=spy),struct=struct,time=time,choi=types.SimpleNamespace(NguonMau=Fake),doc_tsp=lambda:{'o_them':cfg})
+ exec(compile(src,'mock','exec'),env)
+ evt=[];doc=Reader();g=types.SimpleNamespace(doc=doc,su_kien=lambda *a,**kw:evt.append((a,kw)))
+ source=env['NguonMauPro'](g)
+ frames=[(doc.doc(),source.s) for _ in range(100)]
+ results.append((frames,doc.calls,evt))
+ print(version,cfg['bat'],'extra threads',len(starts),'reads',len(doc.calls),'events',evt)
+print('identical',results[0]==results[1])
+
+PY" in /Users/mai.ngx/BomberTool
+ succeeded in 96ms:
+nice: setpriority: Operation not permitted
+fbbc6f8 False extra threads 0 reads 201 events []
+0487c3f False extra threads 0 reads 201 events []
+identical True
+
+exec
+/bin/zsh -lc "cd Bot_auto && do_dac/nang.sh ~/SacNuocAutoClick/.venv/bin/python -I -B -u - <<'PY'
+import os,sys,json,collections,struct
+sys.path.insert(0,os.path.abspath('mon'))
+import so_dich as S
+bg='do_dac/ban_ghi/'
+files=[a+'_pro.jsonl.gz' for a in ['20261219_232433','20261219_232748','20261220_060434','20261220_060749','20261220_091251','20261220_153556']]
+for lo in [8,9,10]: files += [e['file'] for e in json.load(open(bg+'lo_lo%d.json'%lo))['tran']]
+for f in files:
+ tag=f[9:15]
+ if tag not in ['160507','161448','161802','020535','021053','021722','022028']: continue
+ sd=S.SoDich('may'); buf={}
+ for s,ev in S.phat_lai(bg+f):
+  if ev is not None:continue
+  sd.nhip(s)
+  if s.get('man')"'!=4 or not s.get('"'nguoi'):continue
+  for n in s['nguoi']:
+   i=n['id']; a=sd.so[i]
+   if not a.may:continue
+   if n['nhot']:
+    if not sd.co_cuu(a)['het_han']:continue
+    def eta(x):return round(1000*(max(0,abs(x.px-a.px)-40)+max(0,abs(x.py-a.py)-40))/sd._v(x))
+    k=eta(sd.minh)
+    r=min([eta(x) for x in sd.thu_tu if x.doi==a.doi and x is not a and x.c_song and not x.c_nhot and x.chet is None],default=100000)
+    buf.setdefault(i,[]).append((s['t'],s['gio'],r-k,k,r))
+   elif i in buf:
+    z=buf.pop(i)
+    if n['song']:
+     print(tag,a.ten,s['gio'],'last dt ms',round((s['t']-z[-1][0])*1000),'max delta',max(q[2] for q in z),'last delta/self/ally ms',z[-1][2:],'max last 500ms',max((q[2] for q in z if s['t']-q[0]<.5),default=None),'self<=250',max((q[2] for q in z if q[3]<=250),default=None))
+
+PY" in /Users/mai.ngx/BomberTool
+ succeeded in 5246ms:
+nice: setpriority: Operation not permitted
+160507 Zom Kang 158.567 last dt ms 1164 max delta 55 last delta/self/ally ms (55, 913, 968) max last 500ms None self<=250 None
+161448 Zom Kang 50.655 last dt ms 252 max delta 367 last delta/self/ally ms (56, 109, 165) max last 500ms 319 self<=250 367
+161802 Ghost 81.544 last dt ms 869 max delta 190 last delta/self/ally ms (50, 434, 484) max last 500ms None self<=250 None
+161802 Ghost 158.75 last dt ms 284 max delta 109 last delta/self/ally ms (51, 131, 182) max last 500ms 109 self<=250 109
+020535 Kong Kong 164.043 last dt ms 503 max delta 99434 last delta/self/ally ms (99434, 566, 100000) max last 500ms None self<=250 None
+021053 Ghost 70.45 last dt ms 375 max delta 429 last delta/self/ally ms (43, 0, 43) max last 500ms 155 self<=250 429
+021722 Go Ril 147.966 last dt ms 1329 max delta 77 last delta/self/ally ms (53, 1099, 1152) max last 500ms None self<=250 None
+022028 Kong Kong 30.6 last dt ms 1151 max delta 1441 last delta/self/ally ms (44, 693, 737) max last 500ms None self<=250 761
+
+codex
+Trên 340 lượt nhả sống, cả hai cờ đều tắt ở mẫu cuối. Có 8 lượt `het_han` từng bật khi còn nhốt. Tôi sẽ kiểm thêm hai tình huống dễ đánh giá sai giờ chạm và đối chiếu cách sổ nhận mã pet.
+exec
+/bin/zsh -lc "cd Bot_auto && do_dac/nang.sh ~/SacNuocAutoClick/.venv/bin/python -I -B -u - <<'PY'
+import os,sys,json,collections,struct
+sys.path.insert(0,os.path.abspath('mon'))
+import so_dich as S
+bg='do_dac/ban_ghi/'
+files=[a+'_pro.jsonl.gz' for a in ['20261219_232433','20261219_232748','20261220_060434','20261220_060749','20261220_091251','20261220_153556']]
+for lo in [8,9,10]: files += [e['file'] for e in json.load(open(bg+'lo_lo%d.json'%lo))['tran']]
+for idx,fin,name in [(18,164.043,'Kong Kong'),(20,70.450,'Ghost')]:
+ sd=S.SoDich();prev=None
+ for s,ev in S.phat_lai(bg+files[idx]):
+  if ev is not None: continue
+  sd.nhip(s)
+  if s.get('man')"'!=4 or not s.get('"'nguoi'):continue
+  g=s['gio']
+  if g<fin-.65:continue
+  if g>fin+.025:break
+  so=next(x for x in sd.thu_tu if x.ten==name)
+  c=sd.co_cuu(so); now=(c['dong_doi_kip_cuu'],c['het_han'],so.c_nhot)
+  if prev"'!=now or g>=fin-.025 or prevt+.13<g:
+   prev=now;prevt=g
+   print(g,now,[(x.ten,round(x.px-so.px),round(x.py-so.py),x.c_song,x.c_nhot) for x in sd.thu_tu],[(round(n['"'x2']-so.px),round(n['y2']-so.py)) for n in s['nguoi'] if n['minh']])
+
+PY" in /Users/mai.ngx/BomberTool
+ succeeded in 1020ms:
+nice: setpriority: Operation not permitted
+163.393 (False, True, 1) [('xHyo', -120, -150, 1, 0), ('Zom Kang', 0, 4, 1, 1), ('Go Ril', -174, -235, 0, 0), ('Kong Kong', 0, 0, 1, 1), ('Ghost', -475, -72, 0, 0)] [(-120, -163)]
+163.534 (False, True, 1) [('xHyo', -96, -137, 1, 0), ('Zom Kang', 0, 4, 1, 1), ('Go Ril', -174, -235, 0, 0), ('Kong Kong', 0, 0, 1, 1), ('Ghost', -475, -72, 0, 0)] [(-111, -137)]
+163.559 (True, False, 1) [('xHyo', -89, -137, 1, 0), ('Zom Kang', 0, 4, 1, 0), ('Go Ril', -174, -235, 0, 0), ('Kong Kong', 0, 0, 1, 1), ('Ghost', -475, -72, 0, 0)] [(-102, -137)]
+163.693 (True, False, 1) [('xHyo', -54, -137, 1, 0), ('Zom Kang', 0, 4, 1, 0), ('Go Ril', -174, -235, 0, 0), ('Kong Kong', 0, 0, 1, 1), ('Ghost', -475, -72, 0, 0)] [(-76, -137)]
+163.826 (True, False, 1) [('xHyo', -42, -112, 1, 0), ('Zom Kang', 0, 4, 1, 0), ('Go Ril', -174, -235, 0, 0), ('Kong Kong', 0, 0, 1, 1), ('Ghost', -475, -72, 0, 0)] [(-42, -126)]
+163.959 (True, False, 1) [('xHyo', -38, -117, 1, 0), ('Zom Kang', 0, 4, 1, 0), ('Go Ril', -174, -235, 0, 0), ('Kong Kong', 0, 0, 1, 1), ('Ghost', -475, -72, 0, 0)] [(-38, -104)]
+164.018 (True, False, 1) [('xHyo', -32, -126, 1, 0), ('Zom Kang', 0, 4, 1, 0), ('Go Ril', -174, -235, 0, 0), ('Kong Kong', 0, 0, 1, 1), ('Ghost', -475, -72, 0, 0)] [(-38, -113)]
+164.026 (True, False, 1) [('xHyo', -30, -126, 1, 0), ('Zom Kang', 0, 4, 1, 0), ('Go Ril', -174, -235, 0, 0), ('Kong Kong', 0, 0, 1, 1), ('Ghost', -475, -72, 0, 0)] [(-38, -113)]
+164.043 (True, False, 0) [('xHyo', -25, -126, 1, 0), ('Zom Kang', 0, 4, 1, 0), ('Go Ril', -174, -235, 0, 0), ('Kong Kong', 0, 0, 1, 0), ('Ghost', -475, -72, 0, 0)] [(-38, -121)]
+164.052 (True, False, 0) [('xHyo', -23, -126, 1, 0), ('Zom Kang', 0, 4, 1, 0), ('Go Ril', -174, -235, 0, 0), ('Kong Kong', 0, 0, 1, 0), ('Ghost', -475, -72, 0, 0)] [(-38, -121)]
+164.068 (True, False, 0) [('xHyo', -18, -126, 1, 0), ('Zom Kang', 0, 4, 1, 0), ('Go Ril', -174, -235, 0, 0), ('Kong Kong', 0, 0, 1, 0), ('Ghost', -475, -72, 0, 0)] [(-38, -121)]
+69.8 (False, True, 1) [('xHyo', 34, -18, 1, 0), ('Zom Kang', 174, -136, 1, 0), ('Go Ril', 59, 155, 1, 0), ('Kong Kong', 91, -68, 1, 0), ('Ghost', 0, 0, 1, 1)] [(34, -34)]
+69.941 (False, True, 1) [('xHyo', 39, -42, 1, 0), ('Zom Kang', 138, -136, 1, 0), ('Go Ril', 80, 149, 1, 0), ('Kong Kong', 60, -68, 1, 0), ('Ghost', 0, 0, 1, 1)] [(44, -18)]
+70.075 (False, True, 1) [('xHyo', 40, -14, 1, 0), ('Zom Kang', 103, -136, 1, 0), ('Go Ril', 94, 136, 1, 0), ('Kong Kong', 40, -57, 1, 0), ('Ghost', 0, 0, 1, 1)] [(40, -45)]
+70.1 (True, False, 1) [('xHyo', 45, -11, 1, 0), ('Zom Kang', 95, -136, 1, 0), ('Go Ril', 100, 136, 1, 0), ('Kong Kong', 40, -50, 1, 0), ('Ghost', 0, 0, 1, 1)] [(40, -34)]
+70.233 (True, False, 1) [('xHyo', 49, -42, 1, 0), ('Zom Kang', 60, -136, 1, 0), ('Go Ril', 87, 136, 1, 0), ('Kong Kong', 14, -45, 1, 0), ('Ghost', 0, 0, 1, 1)] [(43, -20)]
+70.375 (True, False, 1) [('xHyo', 71, -17, 1, 0), ('Zom Kang', 77, -136, 1, 0), ('Go Ril', 100, 136, 1, 0), ('Kong Kong', 0, -45, 1, 0), ('Ghost', 0, 0, 1, 1)] [(66, -42)]
+70.426 (True, False, 1) [('xHyo', 80, -20, 1, 0), ('Zom Kang', 86, -145, 1, 0), ('Go Ril', 100, 123, 1, 0), ('Kong Kong', 0, -37, 1, 0), ('Ghost', 0, 0, 1, 1)] [(71, -25)]
+70.433 (True, False, 1) [('xHyo', 80, -22, 1, 0), ('Zom Kang', 86, -145, 1, 0), ('Go Ril', 100, 123, 1, 0), ('Kong Kong', 0, -37, 1, 0), ('Ghost', 0, 0, 1, 1)] [(71, -25)]
+70.45 (True, False, 0) [('xHyo', 80, -31, 1, 0), ('Zom Kang', 86, -154, 1, 0), ('Go Ril', 100, 116, 1, 0), ('Kong Kong', 0, -30, 1, 0), ('Ghost', 0, 0, 1, 0)] [(71, -14)]
+70.467 (True, False, 0) [('xHyo', 80, -33, 1, 0), ('Zom Kang', 86, -154, 1, 0), ('Go Ril', 100, 116, 1, 0), ('Kong Kong', 0, -30, 1, 0), ('Ghost', 0, 0, 1, 0)] [(71, -14)]
+
+exec
+/bin/zsh -lc "cd Bot_auto && do_dac/nang.sh ~/SacNuocAutoClick/.venv/bin/python -I -B -u - <<'PY'
+import os,sys,json,collections,struct
+sys.path.insert(0,os.path.abspath('mon'))
+import so_dich as S
+import subprocess,types
+def load(ver,path):
+ return subprocess.check_output(['git','show',ver+':Bot_auto/'+path]).decode()
+old=types.ModuleType('old');old.__file__=S.__file__
+exec(load('fbbc6f8','mon/so_dich.py'),vars(old))
+old.TS=json.loads(load('fbbc6f8','mon/thong_so_so_dich.json'))
+def actor(key,code,x,**kw):
+ p=dict.fromkeys(S.TRUONG,0); p.update(minh=key=='A',ten=key,ma=code,huong='Right',thu='',x=x,y=180,x2=x,y2=180,song=1,toc=6,nguyen='',id=key);p.update(kw);return p
+def raw(team):
+ b=bytearray(344);struct.pack_into('<i',b,168,team);return bytes(b)
+class Table:
+ def __init__(self,M,code='C18',**opt):
+  self.sd=M.SoDich('rank',**opt); self.code=code;self.clock=0;self.log=[];self.frame()
+ def frame(self,hu=(),floor=(),pets=None,**attrs):
+  n=[actor('A','C15',60),actor('B',self.code,340,**attrs)]
+  p=dict(t=28+self.clock/1000,gio=self.clock/1000,goi=9000+self.clock,man=4,con=162,nguoi=n,do=floor,hieu_ung=hu,luoi='0'*195,tho=dict(nguoi=[raw(1),raw(2)],bay=[],bong=[]),bong=[],tia=[],soi=[],so_nhot={})
+  p['pet']=pets; self.sd.nhip(p)
+  z=self.sd.xem('B');self.log.append(z);self.clock+=20;return z
+
+for mode in ['init','frame','none','late']:
+ for hinh in ['ShieldFlash','GinsengEffectOff','no']:
+  a=Table(S,'N11',pet={'B':'Pet051'} if mode=='init' else {},toi_da_rieng={'B':{'kim':1}})
+  a.frame(nhot=1,pets={'B':'Pet051'} if mode=='frame' else None)
+  a.frame(nhot=1,hu=[('?','',9040,4),('?','',9040,4)])
+  a.frame(bat_tu=1)
+  z=a.frame(bat_tu=1,hu=[('A',hinh,9040,4)])
+  for u in range(65):z=a.frame(pets={'B':'Pet051'} if mode=='late' else None)
+  print(mode,hinh,z['pet'],a.sd.so['B'].mau['kim'][0]['nho'],z['het_kim'])
+
+PY" in /Users/mai.ngx/BomberTool
+ succeeded in 89ms:
+nice: setpriority: Operation not permitted
+init ShieldFlash {'ten': 'Thủy Long', 'ma': 'Pet051', 'da_cuu': 0, 'con_toi_da': 0, 'chac': 'doc_thang'} kim True
+init GinsengEffectOff {'ten': 'Thủy Long', 'ma': 'Pet051', 'da_cuu': 0, 'con_toi_da': 0, 'chac': 'doc_thang'} kim True
+init no {'ten': 'Thủy Long', 'ma': 'Pet051', 'da_cuu': 0, 'con_toi_da': 0, 'chac': 'doc_thang'} nghi_kim False
+frame ShieldFlash {'ten': 'Thủy Long', 'ma': 'Pet051', 'da_cuu': 0, 'con_toi_da': 2, 'chac': 'doc_thang'} nghi_kim False
+frame GinsengEffectOff {'ten': 'Thủy Long', 'ma': 'Pet051', 'da_cuu': 0, 'con_toi_da': 2, 'chac': 'doc_thang'} nghi_kim False
+frame no {'ten': 'Thủy Long', 'ma': 'Pet051', 'da_cuu': 0, 'con_toi_da': 2, 'chac': 'doc_thang'} nghi_kim False
+none ShieldFlash {'ten': 'không có / không cứu', 'ma': None, 'da_cuu': 0, 'con_toi_da': 0, 'chac': 'gia_dinh'} kim True
+none GinsengEffectOff {'ten': 'không có / không cứu', 'ma': None, 'da_cuu': 0, 'con_toi_da': 0, 'chac': 'gia_dinh'} kim True
+none no {'ten': 'không có / không cứu', 'ma': None, 'da_cuu': 0, 'con_toi_da': 0, 'chac': 'gia_dinh'} nghi_kim False
+late ShieldFlash {'ten': 'Thủy Long', 'ma': 'Pet051', 'da_cuu': 0, 'con_toi_da': 2, 'chac': 'doc_thang'} kim True
+late GinsengEffectOff {'ten': 'Thủy Long', 'ma': 'Pet051', 'da_cuu': 0, 'con_toi_da': 2, 'chac': 'doc_thang'} kim True
+late no {'ten': 'Thủy Long', 'ma': 'Pet051', 'da_cuu': 0, 'con_toi_da': 2, 'chac': 'doc_thang'} nghi_kim False
+
+exec
+/bin/zsh -lc "cd Bot_auto && nl -ba mon/so_dich.py | sed -n '228,245p;1333,1347p'; nl -ba mon/kiem_so_dich.py | sed -n '290,312p'; git --no-optional-locks diff --stat 0487c3f -- mon/so_dich.py mon/kiem_so_dich.py mon/thong_so_so_dich.json nao_pro/vong_pro.py" in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+   228	            td["khien"] += td.get("khien_plus", 0)
+   229	        if self.che_do == "rank":
+   230	            td["khien_tu_dong"] = 0
+   231	            td["khien_plus"] = 0
+   232	        so = self.so[n["id"]] = So(n, la_may, td); self.thu_tu.append(so)
+   233	        so.biet.update(rieng)
+   234	        if self.che_do == "may" and td.get("khien_plus") and "khien_plus" not in rieng:
+   235	            so.biet.discard("khien")
+   236	        so.ma_pet = self.pet.get(n["id"]) or self.pet.get(n["ten"])
+   237	        if not self.giua_tran: so.dem_bst = 0
+   238	        v = self.ts["tam"]["dau"]["may" if la_may else "nguoi"]
+   239	        if v is not None and not self.giua_tran: so.tam_moc = (v, -INF, DEM_DUOC)
+   240	        if n["minh"]: self.minh = so
+   241	        so.du_mau = not self.giua_tran
+   242	        self._khoi_tao_doi(so, n)
+   243	        self._ghi_vt(so, self.now)
+   244	        return so
+   245	
+  1333	        mon["kim"]["con"], mon["kim"]["con_toi_da"] = kim_it, kim_nhieu
+  1334	        co = self.co_cuu(so, t)
+  1335	        song = so.chet is None and bool(so.c_song)
+  1336	        khien_con = sum(mon[k]["con_toi_da"] for k in ("khien", "khien_doi", "khien_tu_dong"))
+  1337	        dh = {k: round(v - t, 3) for k, v in so.het.items() if v > t}
+  1338	        dh_chac = {k: KHONG_DOC if k in so.thieu else DOC_THANG if k in ("khien", "radar") else GIA_DINH for k in dh}
+  1339	        tam, tam_chac = self._tam_cua(so); vd = self.toc_do(so); nac = None if vd is None else round(vd / 33.3, 1)
+  1340	        return {"id": so.id, "ten": so.ten, "loai": "minh" if so.minh else "may" if so.may else "nguoi", "doi": so.doi, "song": song, **co,
+  1341	                "pet": {"ten": ten_pet, "ma": so.ma_pet, "da_cuu": so.pet_da, "con_toi_da": pet_con, "chac": chac_pet},
+  1342	                "do_cuu": {k: mon[k] for k in DO_CUU}, "do_danh": {k: mon[k] for k in DO_DANH},
+  1343	                "het_khien": khien_con == 0, "het_pet": pet_con == 0,
+  1344	                "het_sach": co["het_han"] and pet_con == 0 and khien_con == 0,
+  1345	                "lop_do": khien_con + kim_nhieu + pet_con + (1 if so.thu else 0),
+  1346	                "nhot": {"lan": so.lan_nhot, "game_dem": so.nhot_game, "dang": bool(so.c_nhot), "da_s": round(t - so.t_nhot, 3) if so.c_nhot else None, "kim": so.da["kim"], "pet": so.pet_da, "ban_cuu": so.ban_cuu,
+  1347	                         "khac": so.khac, "sot": so.sot, "lot_mau": [dict(w) for w in so.lot],
+   290	    for ai, t_vao, t_ra, g, bt, song, i, lan in that:
+   291	        dung_ = "chet" if not song else "kim" if bt else "ban_cuu"
+   292	        n_that[dung_] += 1
+   293	        uv = [(abs(e["t"] - t_ra), j) for j, (id_, e) in enumerate(con)
+   294	              if id_ == i and e["lan"] == lan and abs(e["s"] - (t_ra - t_vao)) <= K["khop_s"]
+   295	              and abs(e["t"] - t_ra) <= K["khop_s"]]
+   296	        mau = con.pop(min(uv)[1])[1] if uv else {}
+   297	        thay = mau.get("nho")
+   298	        cong("dau_thoat", mau.get("tu_thoat") == bool(song and bt))
+   299	        v = them["vet"].get((i, lan))
+   300	        if not v or not v["cuoi"]:
+   301	            thieu(f"{ten} {ai} lượt {lan} thiếu cờ trước nhả")
+   302	        else:
+   303	            for k in ("het_kim", "het_han_c1", "het_han"):
+   304	                bat = k in v["tung"]
+   305	                cong(k, bat, 1, tu=int(bat and song and bt), ban=int(bat and song and not bt),
+   306	                     cuoi=int(v["cuoi"][k] and song and not bt), kip=int(bat and song and not bt and v["kip_ra"] is True))
+   307	                if bat and song and bt: xem(f"{ten} {ai} tự thoát sau {k} lúc {g}", False)
+   308	            if song and not bt and "het_kim" in v["tung"]:
+   309	                print(f"   Sau cờ {ai} nhả {g:.3f} không bất tử, hết hẳn từng bật {'het_han' in v['tung']}, "
+   310	                      f"trước nhả {v['cuoi']['het_han']}, đồng đội kịp lúc nhả {v['kip_ra']}")
+   311	        if thay == "nghi_kim": print(f"   Giữ nghi Kim {ai} lượt {lan}, nhả {g:.3f}")
+   312	        loai[thay] = loai.get(thay, 0) + 1; lech_x += thay != dung_; khac += thay == "khac"
+
+exec
+/bin/zsh -lc "cd Bot_auto && do_dac/nang.sh ~/SacNuocAutoClick/.venv/bin/python -I -B -u - <<'PY'
+import os,sys,json,collections,struct
+sys.path.insert(0,os.path.abspath('mon'))
+import so_dich as S
+bg='do_dac/ban_ghi/'
+files=[a+'_pro.jsonl.gz' for a in ['20261219_232433','20261219_232748','20261220_060434','20261220_060749','20261220_091251','20261220_153556']]
+for lo in [8,9,10]: files += [e['file'] for e in json.load(open(bg+'lo_lo%d.json'%lo))['tran']]
+for f in files:
+ tag=f[9:15]
+ if tag not in ['160507','161448','161802','020535','021053','021722','022028']: continue
+ sd=S.SoDich('may'); buf={}
+ for s,ev in S.phat_lai(bg+f):
+  if ev is not None:continue
+  sd.nhip(s)
+  if s.get('man')"'!=4 or not s.get('"'nguoi'):continue
+  for n in s['nguoi']:
+   i=n['id']; a=sd.so[i]
+   if not a.may:continue
+   if n['nhot']:
+    if not sd.co_cuu(a)['het_han']:continue
+    def eta(x):return round(1000*(max(0,abs(x.px-a.px)-40)+max(0,abs(x.py-a.py)-40))/sd._v(x))
+    k=eta(sd.minh)
+    r=min([eta(x) for x in sd.thu_tu if x.doi==a.doi and x is not a and x.c_song and not x.c_nhot and x.chet is None],default=100000)
+    buf.setdefault(i,[]).append((s['t'],s['gio'],r-k,k,r))
+   elif i in buf:
+    z=buf.pop(i)
+    if n['song']:
+     print(tag,a.ten,s['gio'],'last dt ms',round((s['t']-z[-1][0])*1000),'max delta',max(q[2] for q in z),'last delta/self/ally ms',z[-1][2:],'max last 500ms',max((q[2] for q in z if s['t']-q[0]<.5),default=None),'self<=250',max((q[2] for q in z if q[3]<=250),default=None))
+
+PY" in /Users/mai.ngx/BomberTool
+ succeeded in 5231ms:
+nice: setpriority: Operation not permitted
+160507 Zom Kang 158.567 last dt ms 1164 max delta 55 last delta/self/ally ms (55, 913, 968) max last 500ms None self<=250 None
+161448 Zom Kang 50.655 last dt ms 252 max delta 367 last delta/self/ally ms (56, 109, 165) max last 500ms 319 self<=250 367
+161802 Ghost 81.544 last dt ms 869 max delta 190 last delta/self/ally ms (50, 434, 484) max last 500ms None self<=250 None
+161802 Ghost 158.75 last dt ms 284 max delta 109 last delta/self/ally ms (51, 131, 182) max last 500ms 109 self<=250 109
+020535 Kong Kong 164.043 last dt ms 503 max delta 99434 last delta/self/ally ms (99434, 566, 100000) max last 500ms None self<=250 None
+021053 Ghost 70.45 last dt ms 375 max delta 429 last delta/self/ally ms (43, 0, 43) max last 500ms 155 self<=250 429
+021722 Go Ril 147.966 last dt ms 1329 max delta 77 last delta/self/ally ms (53, 1099, 1152) max last 500ms None self<=250 None
+022028 Kong Kong 30.6 last dt ms 1151 max delta 1441 last delta/self/ally ms (44, 693, 737) max last 500ms None self<=250 761
+
+exec
+/bin/zsh -lc "cd Bot_auto && do_dac/nang.sh ~/SacNuocAutoClick/.venv/bin/python -I -B -u - <<'PY'
+import os,sys,json,collections,struct
+sys.path.insert(0,os.path.abspath('mon'))
+import so_dich as S
+S.TS[\"thoat\"][\"bien_cuu\"]=.350
+bg='do_dac/ban_ghi/'
+files=[a+'_pro.jsonl.gz' for a in ['20261219_232433','20261219_232748','20261220_060434','20261220_060749','20261220_091251','20261220_153556']]
+for lo in [8,9,10]: files += [e['file'] for e in json.load(open(bg+'lo_lo%d.json'%lo))['tran']]
+for f in files:
+ tag=f[9:15]
+ if tag not in ['160507','161448','161802','020535','021053','021722','022028']: continue
+ sd=S.SoDich('may'); buf={}
+ for s,ev in S.phat_lai(bg+f):
+  if ev is not None:continue
+  sd.nhip(s)
+  if s.get('man')"'!=4 or not s.get('"'nguoi'):continue
+  for n in s['nguoi']:
+   i=n['id']; a=sd.so[i]
+   if not a.may:continue
+   if n['nhot']:
+    if not sd.co_cuu(a)['het_han']:continue
+    def eta(x):return round(1000*(max(0,abs(x.px-a.px)-40)+max(0,abs(x.py-a.py)-40))/sd._v(x))
+    k=eta(sd.minh)
+    r=min([eta(x) for x in sd.thu_tu if x.doi==a.doi and x is not a and x.c_song and not x.c_nhot and x.chet is None],default=100000)
+    buf.setdefault(i,[]).append((s['t'],s['gio'],r-k,k,r))
+   elif i in buf:
+    z=buf.pop(i)
+    if n['song']:
+     print(tag,a.ten,s['gio'],'last dt ms',round((s['t']-z[-1][0])*1000),'max delta',max(q[2] for q in z),'last delta/self/ally ms',z[-1][2:],'max last 500ms',max((q[2] for q in z if s['t']-q[0]<.5),default=None),'self<=250',max((q[2] for q in z if q[3]<=250),default=None))
+
+PY" in /Users/mai.ngx/BomberTool
+ succeeded in 5257ms:
+nice: setpriority: Operation not permitted
+161448 Zom Kang 50.655 last dt ms 1151 max delta 367 last delta/self/ally ms (356, 11, 367) max last 500ms None self<=250 367
+020535 Kong Kong 164.043 last dt ms 503 max delta 99434 last delta/self/ally ms (99434, 566, 100000) max last 500ms None self<=250 None
+021053 Ghost 70.45 last dt ms 684 max delta 429 last delta/self/ally ms (379, 0, 379) max last 500ms None self<=250 429
+022028 Kong Kong 30.6 last dt ms 1399 max delta 1441 last delta/self/ally ms (937, 575, 1512) max last 500ms None self<=250 761
+
+codex
+Nguồn giả cho kết quả giống nhau ở hai bản khi B tắt, với 201 lượt đọc trên 100 mẫu và không tạo luồng phụ. Tôi cũng tìm được một ca giả mà cùng mã `Pet051` cho hai kết quả khác nhau tùy cách truyền vào sổ. Tôi sẽ ghi rõ giới hạn này trong báo cáo.
+apply patch
+patch: completed
+/Users/mai.ngx/BomberTool/Bot_auto/tai_lieu/phan_tich/20261221_buoc1_soi3.md
+diff --git a/Bot_auto/tai_lieu/phan_tich/20261221_buoc1_soi3.md b/Bot_auto/tai_lieu/phan_tich/20261221_buoc1_soi3.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..690b7af5e0ef012e95b4db73be05551a3ab1a347
+--- /dev/null
++++ b/Bot_auto/tai_lieu/phan_tich/20261221_buoc1_soi3.md
+@@ -0,0 +1,36 @@
++# Soi bước 1 · Vòng sửa 2 · 21/12/2026
++
++So `fbbc6f8 → 0487c3f`. S = `mon/so_dich.py`, V = `nao_pro/vong_pro.py`. Tự dựng mẫu 20 ms trên cả hai bản. Phát lại 24 trận HLM36, không nối game.
++
++## 1. Năm ca P0
++
++|Ca|Kết quả thử riêng|
++|---|---|
++|Pet mất ID|**ĐẠT**. ID `?` sau 0,18 s chuyển từ Kim sang nghi. Giữ tối đa 1 Kim, nhốt lại không bật hết hẳn (S:1219–1243).|
++|Pet trễ 0,40 s|**ĐẠT**. Bản cũ bật hết Kim sau 0,30 s. Bản mới không bật nhịp nào, ghi 1 pet (S:725–732,771–790).|
++|41 hiện lại|**ĐẠT**. Thiếu `do` một nhịp hoặc sàn trống 0,14 s rồi hiện lại đều không cộng. Mất thật vẫn cộng 1 (S:459–465,1114–1120,1166–1168).|
++|Hẹn qua hồi sinh|**ĐẠT**. Chết sau khi mất 41 đúng 40 ms, sống lại sau 40 ms nữa. Bản cũ cộng 1, mới không cộng cả chắc lẫn nghi (S:248,398,1135–1149).|
++|Rank N08|**ĐẠT**. Hai lần bật khiên, số dùng tay từ 2 xuống 0. Đồng hồ vẫn còn 2,967 s (S:806–814).|
++
++## 2. Tám lượt hồi quy và rủi ro ghép nhầm
++
++Đúng lại 8/8 theo dấu nhả có bất tử. 160154 giây 32,098 và 32,173 · 160507 31,580 · 161135 27,712 · 161448 52,871 · 161802 30,225 · 163130 33,648 và 35,590.
++Tổng 65/65, 223/226, lô 10 đạt 117/117. Ba lượt còn nghi đúng do khe mẫu ở 091251 11,458 và 164001 41,733 / 44,683. Không có túi máy để chứng minh tiêu Kim.
++**Có thể gỡ nhầm.** S:1216–1236 ghép theo giờ và trường thứ tư trong 100 ms, không ghép một đối một. Thử hai dòng trống, một ShieldFlash của người khác xoá cả hai nghi trên N11. GinsengEffectOff cũng vậy. Không xoá dấu pet có tên hay nghi của C11.
++Ca giả N11 truyền `Pet051` lúc khởi tạo vẫn có trần pet 0, nên sổ trừ Kim. Truyền cùng mã qua mẫu trước nhốt thì trần 2, giữ nghi. Mã đến muộn không sửa nhãn cũ (S:236,321–324,1260–1269). Nên thống nhất hai đường và chỉ gỡ khi ghép duy nhất.
++
++## 3. Cờ ngay trước khi nhả
++
++Đọc byte nhốt, sống, bất tử và lưu `xem` từng nhịp nhốt. 408 lượt đủ sườn, 68 chết. **Cả `het_han` và `het_sach` đều bật 0/340 ở mẫu cuối trước nhả sống** (275 có bất tử, 65 không). Không suy cho lượt lọt mẫu.
++Không thấy tự thoát có bất tử sau cờ Kim trong cùng lượt. Cả 30 lượt nhả sống sau cờ Kim đều có `dong_doi_kip_cuu=True` ngay trước nhả. Trong đó 8 từng bật hết hẳn, 1 từng bật hết sạch (161802 Ghost nhả 158,750, cờ còn bật trước đó 284 ms).
++S:1288–1317,1344 tính cả đường mình trên sân trống nên quá lạc quan. 021053 lúc 70,075 tính mình tới ngay, bạn của Ghost cần 43 ms, vượt biên 42 ms. Ghost vẫn thoát lúc 70,450. 020535 Zom đang nhốt cách Kong 4 px, được nhả 163,559 rồi Kong thoát 164,043.
++Thử biên **350 ms** trên 7 trận chứa 8 lượt trên. Số từng bật giảm 8 → 4, trong 0,5 s cuối giảm 3 → 0. Chỉ là mốc thử trên cùng mẫu. Cần tính đường thật của mình, xét bạn sắp thoát và kiểm lại từng nhịp.
++
++## 4. Ghi thêm B
++
++`bat=false` ở `nao_pro/thong_so_pro.json:2`. Nguồn giả 100 mẫu cho cùng 201 lượt gọi đọc, cùng dữ liệu và sự kiện, 0 luồng phụ ở cả hai bản (V:46–47,174–189). Chưa đo độ trễ thật.
++Tách luồng và dùng chung hạn 3 ms từ lúc giao việc là đúng hướng. Thiếu kênh thì B báo lỗi và dừng. Hạn không ngắt được hàm đọc đang chờ hoặc khoá ghi (V:55–71,139–165). Giữ tắt.
++Đặt `doc_nhieu_rieng` trong lớp riêng tại `nao_pro/doc_o_them.py`, giao cho luồng B sở hữu. Dùng kết nối riêng, áp thời gian còn lại khi gửi và nhận, đóng nếu dở phản hồi. Không sửa `do_dac/doc_game.py`.
++
++**5. ĐẠT cho GHI + PHÂN TÍCH với B tắt. Chuyển bước 2. Kiểm tiếp cờ ở bước 3–5 trước khi dùng để đánh.**
++<!-- DU -->
+
+exec
+/bin/zsh -lc 'cd Bot_auto && wc -l tai_lieu/phan_tich/20261221_buoc1_soi3.md; tail -2 tai_lieu/phan_tich/20261221_buoc1_soi3.md; git --no-optional-locks status --short -- tai_lieu/phan_tich/20261221_buoc1_soi3.md' in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+      36 tai_lieu/phan_tich/20261221_buoc1_soi3.md
+**5. ĐẠT cho GHI + PHÂN TÍCH với B tắt. Chuyển bước 2. Kiểm tiếp cờ ở bước 3–5 trước khi dùng để đánh.**
+<!-- DU -->
+?? tai_lieu/phan_tich/20261221_buoc1_soi3.md
+
+apply patch
+patch: completed
+/Users/mai.ngx/BomberTool/Bot_auto/tai_lieu/phan_tich/20261221_buoc1_soi3.md
+diff --git a/Bot_auto/tai_lieu/phan_tich/20261221_buoc1_soi3.md b/Bot_auto/tai_lieu/phan_tich/20261221_buoc1_soi3.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..f675b4d40498f4d23a0e58347edfac188bdf1f3f
+--- /dev/null
++++ b/Bot_auto/tai_lieu/phan_tich/20261221_buoc1_soi3.md
+@@ -0,0 +1,35 @@
++# Soi bước 1 · Vòng sửa 2 · 21/12/2026
++So `fbbc6f8 → 0487c3f`. S = `mon/so_dich.py`, V = `nao_pro/vong_pro.py`. Tự dựng mẫu 20 ms trên cả hai bản. Phát lại 24 trận HLM36, không nối game.
++
++## 1. Năm ca P0
++
++|Ca|Kết quả thử riêng|
++|---|---|
++|Pet mất ID|**ĐẠT**. ID `?` sau 0,18 s chuyển từ Kim sang nghi. Giữ tối đa 1 Kim, nhốt lại không bật hết hẳn (S:1219–1243).|
++|Pet trễ 0,40 s|**ĐẠT**. Bản cũ bật hết Kim sau 0,30 s. Bản mới không bật nhịp nào, ghi 1 pet (S:725–732,771–790).|
++|41 hiện lại|**ĐẠT**. Thiếu `do` một nhịp hoặc sàn trống 0,14 s rồi hiện lại đều không cộng. Mất thật vẫn cộng 1 (S:459–465,1114–1120,1166–1168).|
++|Hẹn qua hồi sinh|**ĐẠT**. Chết sau khi mất 41 đúng 40 ms, sống lại sau 40 ms nữa. Bản cũ cộng 1, mới không cộng cả chắc lẫn nghi (S:248,398,1135–1149).|
++|Rank N08|**ĐẠT**. Hai lần bật khiên, số dùng tay từ 2 xuống 0. Đồng hồ vẫn còn 2,967 s (S:806–814).|
++
++## 2. Tám lượt hồi quy và rủi ro ghép nhầm
++
++Đúng lại 8/8 theo dấu nhả có bất tử. 160154 giây 32,098 và 32,173 · 160507 31,580 · 161135 27,712 · 161448 52,871 · 161802 30,225 · 163130 33,648 và 35,590.
++Tổng 65/65, 223/226, lô 10 đạt 117/117. Ba lượt còn nghi đúng do khe mẫu ở 091251 11,458 và 164001 41,733 / 44,683. Không có túi máy để chứng minh tiêu Kim.
++**Có thể gỡ nhầm.** S:1216–1236 ghép theo giờ và trường thứ tư trong 100 ms, không ghép một đối một. Thử hai dòng trống, một ShieldFlash của người khác xoá cả hai nghi trên N11. GinsengEffectOff cũng vậy. Không xoá dấu pet có tên hay nghi của C11.
++Ca giả N11 truyền `Pet051` lúc khởi tạo vẫn có trần pet 0, nên sổ trừ Kim. Truyền cùng mã qua mẫu trước nhốt thì trần 2, giữ nghi. Mã đến muộn không sửa nhãn cũ (S:236,321–324,1260–1269). Nên thống nhất hai đường và chỉ gỡ khi ghép duy nhất.
++
++## 3. Cờ ngay trước khi nhả
++
++Đọc byte nhốt, sống, bất tử và lưu `xem` từng nhịp nhốt. 408 lượt đủ sườn, 68 chết. **Không cờ nào trong hai cờ `het_han` và `het_sach` còn bật ngay trước khi máy thoát (0/340)**. Trong đó 275 lượt có bất tử, 65 không. Không suy cho lượt lọt mẫu.
++Không thấy tự thoát có bất tử sau cờ Kim trong cùng lượt. Cả 30 lượt nhả sống sau cờ Kim đều có `dong_doi_kip_cuu=True` ngay trước nhả. Trong đó 8 từng bật hết hẳn, 1 từng bật hết sạch (161802 Ghost nhả 158,750, cờ còn bật trước đó 284 ms).
++S:1288–1317,1344 tính cả đường mình trên sân trống nên quá lạc quan. 021053 lúc 70,075 tính mình tới ngay, bạn của Ghost cần 43 ms, vượt biên 42 ms. Ghost vẫn thoát lúc 70,450. 020535 Zom đang nhốt cách Kong 4 px, được nhả 163,559 rồi Kong thoát 164,043.
++Thử biên **350 ms** trên 7 trận chứa 8 lượt trên. Số từng bật giảm 8 → 4, trong 0,5 s cuối giảm 3 → 0. Chỉ là mốc thử trên cùng mẫu. Cần tính đường thật của mình, xét bạn sắp thoát và kiểm lại từng nhịp.
++
++## 4. Ghi thêm B
++
++`bat=false` ở `nao_pro/thong_so_pro.json:2`. Nguồn giả 100 mẫu cho cùng 201 lượt gọi đọc, cùng dữ liệu và sự kiện, 0 luồng phụ ở cả hai bản (V:46–47,174–189). Chưa đo độ trễ thật.
++Tách luồng và dùng chung hạn 3 ms từ lúc giao việc là đúng hướng. Thiếu kênh thì B báo lỗi và dừng. Hạn không ngắt được hàm đọc đang chờ hoặc khoá ghi (V:55–71,139–165). Giữ tắt.
++Đặt `doc_nhieu_rieng` trong lớp riêng tại `nao_pro/doc_o_them.py`, giao cho luồng B sở hữu. Dùng kết nối riêng, áp thời gian còn lại khi gửi và nhận, đóng nếu dở phản hồi. Không sửa `do_dac/doc_game.py`.
++
++**5. ĐẠT cho GHI + PHÂN TÍCH với B tắt. Chuyển bước 2. Kiểm tiếp cờ ở bước 3–5 trước khi dùng để đánh.**
++<!-- DU -->
+
+exec
+/bin/zsh -lc 'cd Bot_auto && wc -l tai_lieu/phan_tich/20261221_buoc1_soi3.md; tail -1 tai_lieu/phan_tich/20261221_buoc1_soi3.md' in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+      35 tai_lieu/phan_tich/20261221_buoc1_soi3.md
+<!-- DU -->
+
+codex
+**ĐẠT cho GHI + PHÂN TÍCH. Có thể chuyển bước 2.**
+
+- Năm ca P0 đều đạt. Tám lượt hồi quy đã sửa đúng.
+- Cả hai cờ hết hẳn và hết sạch đều còn bật **0/340** ngay trước khi máy thoát.
+- Còn nguy cơ ghép nhầm hiệu ứng pet. Ước giờ chạm vẫn quá lạc quan.
+- B tắt đúng, không tăng lượt đọc, không tạo luồng phụ. Giữ tắt.
+
+[Báo cáo kiểm vòng sửa 2 — 35 dòng](./Bot_auto/tai_lieu/phan_tich/20261221_buoc1_soi3.md)
+
+Chỉ ghi báo cáo, không sửa code hay chạy game.
+tokens used
+751,384
+**ĐẠT cho GHI + PHÂN TÍCH. Có thể chuyển bước 2.**
+
+- Năm ca P0 đều đạt. Tám lượt hồi quy đã sửa đúng.
+- Cả hai cờ hết hẳn và hết sạch đều còn bật **0/340** ngay trước khi máy thoát.
+- Còn nguy cơ ghép nhầm hiệu ứng pet. Ước giờ chạm vẫn quá lạc quan.
+- B tắt đúng, không tăng lượt đọc, không tạo luồng phụ. Giữ tắt.
+
+[Báo cáo kiểm vòng sửa 2 — 35 dòng](./Bot_auto/tai_lieu/phan_tich/20261221_buoc1_soi3.md)
+
+Chỉ ghi báo cáo, không sửa code hay chạy game.
+HET ma 0

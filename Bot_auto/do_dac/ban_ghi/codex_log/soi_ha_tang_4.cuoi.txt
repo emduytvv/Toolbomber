@@ -1,0 +1,10 @@
+Đã viết [báo cáo soi hạ tầng vòng 4](Bot_auto/tai_lieu/phan_tich/20261221_soi_ha_tang_4.md), 32 dòng.
+
+**Kết luận: CHƯA dùng cho lô kế.** Còn hai việc cần sửa.
+
+- **P0:** Kiểm lại trạng thái sau ảnh cuối. Mô phỏng cho thấy tool vẫn gửi VỀ khi đã chuyển sang sảnh.
+- **Đo đếm:** Khoảng mất mẫu đúng 1 giây vẫn có thể lọt do sai số số thực.
+
+Cả 12 bản ghi đều sạch. Phát lại 1.799 lần Space đều qua.
+
+Không chạy vào game. Chỉ ghi file báo cáo.

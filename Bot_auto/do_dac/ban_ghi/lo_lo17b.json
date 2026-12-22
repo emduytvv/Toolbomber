@@ -1,0 +1,26 @@
+{
+ "ten": "lo17b",
+ "bat_dau": "2026-12-21 16:17:58",
+ "cu": "ee8f5d7224",
+ "moi": "cf33657e45",
+ "pid": 4339,
+ "tran": [
+  {
+   "ban": "moi",
+   "dau_ban": null,
+   "commit": "cf33657e45",
+   "ma": 7,
+   "tai_dau": 5.0,
+   "tai_cuoi": 3.0,
+   "sach": false,
+   "mang": null,
+   "danh_bu": false
+  }
+ ],
+ "bo_kiem_may": true,
+ "thu_xem": false,
+ "ma_ra": 7,
+ "ma_phong": "R449",
+ "xong": "2026-12-21 16:20:16",
+ "don": "can_nguoi"
+}

@@ -1,0 +1,16 @@
+Đã làm đủ **A–F**, phân tích 86 bản ghi với 1.093.426 mẫu. Báo cáo đúng 80 dòng.
+
+- [Báo cáo nửa ô](Bot_auto/tai_lieu/phan_tich/20261221_so_nua_o_tu_ban_ghi.md)
+- [Bảng số thô JSON](Bot_auto/do_dac/ban_ghi/so_nua_o_tu_ban_ghi.json)
+
+**Ba kết quả quan trọng nhất**
+
+| Phép đo | Kết quả |
+|---|---|
+| N3 · Ô đặt bom | `(x, y+4)` đúng 11.536/11.563 lần |
+| N8 · Nối trễ | Tuổi hiện 200–<300 ms, nối được 219/219 cặp |
+| N7 · Bóng điều khiển | Bấm kích sau đặt ≥120 ms, 0/110 lần phải bấm lại |
+
+Chưa đủ mẫu để chốt chính xác biên thả lướt theo từng tốc và giới hạn lệch khi ném Phi tiêu. Báo cáo đã ghi rõ các ngoại lệ và độ chắc.
+
+Không sửa code, không đụng game.

@@ -1,0 +1,19 @@
+Đã sửa xong vòng 2. Đã tắt `co_vong` cho lô 21. Giữ `tru` tắt.
+
+- Bàn tay **256/256 đạt**. Cả 12 ca mới đều sai trên `445d98e`.
+- Chờ vượt ranh giảm từ 21/42 xuống **0/42**.
+- Trận 232433, cả 49 cảnh đều sạch khi bật và tắt `co_vong`.
+- Hai cảnh 060749 sạch.
+- Tắt `diem_nua_o`, mã băm 7.746 quyết định trùng `94bdb85`.
+
+**Điều còn lo** trong trận giả, cùng tắt `co_vong`:
+
+| Chỉ số | Trước | Sau |
+|---|---:|---:|
+| Đi nửa ô | 30,61% | 25,71% |
+| Bom | 125 | 118 |
+| Vòng xong | 12 | 9 |
+
+Đã ghi [báo cáo đầy đủ](Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_sua2.md), gồm nguyên nhân dính tại nhịp 92,987 s và các phép kiểm.
+
+Không chạy game, không chạy bộ lọc dài, không commit.

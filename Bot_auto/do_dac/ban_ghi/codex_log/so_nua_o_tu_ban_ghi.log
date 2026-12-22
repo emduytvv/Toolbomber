@@ -1,0 +1,2821 @@
+OpenAI Codex v0.177.4
+--------
+workdir: /Users/mai.ngx/BomberTool
+model: gpt-6.3-astra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a2913b-6e8d-72e0-869d-0ef6acf7de26
+--------
+user
+Bạn là PHIÊN CODEX SOI não + lô của dự án bot "Sặc Nước Online" (bạn đã soi lô 6, 8, 9, 10). Việc lần này là PHÂN TÍCH SỐ LIỆU (không soi code): rút các số "nửa ô" còn thiếu từ những BẢN GHI TRẬN ĐÃ CÓ, thay cho việc đo trực tiếp trong trận (đo trực tiếp quá chậm: 13 trận mới xong 11 lượt, vì máy yếu tự chết sớm còn máy Cực khó thì bom quét khắp sân). ~30–40 phút. Viết tiếng Việt có dấu, câu ngắn. Đường dẫn tính từ ~/BomberTool/Bot_auto.
+
+DỮ LIỆU (chỉ đọc)
+- Bản ghi trận của HLM36: do_dac/ban_ghi/*_pro.jsonl.gz (các lô 5–10: xem do_dac/ban_ghi/lo_lo*.json để biết trận nào thuộc lô nào) và do_dac/ban_ghi/*_luot.jsonl.gz (trận đo 19/12 và 21/12). Phát lại bằng `mon/so_dich.py: phat_lai(file)` (cho đúng dạng mẫu: người có x, y = vị trí hình và x2, y2 = vị trí máy chủ; bóng; tia; lưới; túi; sự kiện phím `dat`, `qd`, ...). Số game đã biết: do_dac/SO_DO.md. Thiết kế nửa ô + bảng phép đo N1–N9: tai_lieu/thiet_ke/pro_nen_tang.md mục A1–A7 và 3.1. Thân nhân vật: hộp 32 × 15 px (y + 4 tới y + 19); dính khi ≥ 316 / 480 px² nằm trên ô có tia; ô 40 px.
+- Kết quả đo trực tiếp đã có (đọc bằng `PY do_dac/doc_do_luot.py do_dac/ban_ghi/20261221_*_luot.jsonl.gz`): tia ngang ở hàng mình, lệch xuống 6,8 / 6,9 / 8,6 / 11,7 px: 0/4 dính (chồng 294 → 138); tia dọc ở cột mình, lệch ngang 16,5 / 20,9 px: 0/2 dính (chồng 292, 227); đặt bom lúc đứng lệch xuống tới 15,8 px: bom vào ô đang đứng (3 lượt), lệch 19,8 px: rơi xuống ô dưới (1 lượt); đặt bom lúc đang chạy ngang, lệch ngang thật 15,5 px: bom vào ô KỀ theo hướng chạy (1 lượt).
+
+CÂU HỎI (mỗi câu: số mẫu, bảng theo mức, một dòng kết luận, độ chắc)
+A. N3 · Bom rơi vào ô nào. Với MỌI lần mình bấm Space đặt bom thường trong các bản ghi: vị trí lúc bấm (x, y và x2, y2), hướng + tốc đang chạy, ô bom xuất hiện, trễ Space → bom hiện. Ô bom được quyết định bởi điểm nào của thân (tâm hình, tâm máy chủ, có cộng theo hướng chạy không), ranh giới chính xác theo px ở mỗi trục, đứng yên so với đang chạy (theo từng tốc), có lần nào bom rơi vào ô SAU lưng không. Đây là số cho "thả bom kiểu lướt".
+B. N1 / N2 mở rộng · Luật một phần ba trên dữ liệu lớn. Mọi lúc thân mình (và thân máy, nếu đọc được dính của máy) chồng MỘT PHẦN lên ô đang có tia: diện tích chồng (px²) theo cả hai vị trí, có dính hay không. Bảng dính theo khoảng chồng (0–200, 200–280, 280–316, 316–350, > 350). Ngưỡng 316 có ca nào trái không; nên giữ biên an toàn bao nhiêu px khi đứng lệch sẵn. Tách riêng: tia ngang (lệch dọc) và tia dọc (lệch ngang); đứng yên và đang chạy.
+C. N7 · Bóng điều khiển. Mọi lần mình đặt + kích: trễ đặt → bóng hiện, trễ Space kích → nổ (phân bố: nhỏ nhất, p50, p90, lớn nhất), số lần Space đầu KHÔNG kích và điều kiện lúc đó (bấm sớm sau khi bóng hiện bao nhiêu ms, đang chạy hay đứng), vị trí mình lúc nổ so với vùng nổ (có lần nào đứng lệch trong vùng mà không dính).
+D. N8 · Quả nối trễ. Mọi cặp bom của mình mà quả B nằm trong vùng nổ của quả A: tuổi của B lúc A nổ; B có nổ cùng A không (trễ dây chuyền bao nhiêu ms). Có ca B còn rất non (< 0,30 s, < 0,20 s, < 0,15 s) không, kết quả thế nào. Bom vừa bấm nhưng CHƯA hiện lúc A nổ thì sao.
+E. N6 · Phi tiêu. Mọi lần mình ném: lệch của mình so với tâm làn lúc bấm (hai trục), mặt quay, khoảng cách tới bom đích, trúng hay hụt, trễ bấm → nổ, sau khi bấm mình đứng yên / rẽ lúc nào, có dính không. Rút được gì về "đứng lệch vẫn ném trúng" (mẫu ít thì nói rõ là ít).
+F. Hai việc phụ nếu còn giờ: (1) trận đo 20261221_063435 giây 35,1 mình dính ở ô (2,1) khi não chỉ né + phá thùng (không đánh): dính vì gì; (2) trong các lô có đoạn nào não ĐỨNG IM lâu vì đặt bom bị bác do `sat_ranh` như trận đo 054445 (đứng im 140 s ở ô (10,6) lệch lên 13,8 px) không, bao nhiêu giây mỗi trận.
+
+LUẬT: CHỈ ĐỌC. Không sửa .py / .json nào của dự án, không commit. Không chạy tool đụng game, không gửi phím / chuột, không mở socket /tmp/sacnuoc_*, không đụng san_boss/ và các nick cày vàng. Script phân tích của bạn để ở thư mục con mới dưới /private/tmp, chạy `~/SacNuocAutoClick/.venv/bin/python -I`; lệnh nặng chạy từng cái một qua do_dac/nang.sh. Đừng in nguyên văn bản ghi ra màn hình.
+GHI ĐÚNG 2 FILE: tai_lieu/phan_tich/20261221_so_nua_o_tu_ban_ghi.md (báo cáo, tối đa ~80 dòng, có bảng; cuối cùng một bảng "SỐ DÙNG CHO GÓI B VÀ C" mỗi dòng một số + độ chắc + số mẫu) và do_dac/ban_ghi/so_nua_o_tu_ban_ghi.json (các bảng số thô để tra lại). Dòng cuối file .md: <!-- DU -->
+
+warning: clamping SessionEnd hook timeout to 3s in /Users/mai.ngx/.codex/plugins/cache/openai-codex/codex/1.0.6/hooks/hooks.json
+codex
+Tôi sẽ kiểm kê bản ghi HLM36, đối chiếu cách đọc mẫu với thiết kế N1–N9 rồi đo từng nhóm. Tôi sẽ tách số quan sát trực tiếp khỏi số suy ra, nhất là vị trí lúc bấm và các pha có khiên.
+exec
+/bin/zsh -lc "cd Bot_auto
+date; mktemp -d /private/tmp/hlm36so.XXXXXX; ls do_dac/ban_ghi/{*_pro.jsonl.gz,*_luot.jsonl.gz,lo_lo*.json} | cut -d/ -f3; rg -n 'def phat_lai|class Mau|dataclass|tia|Bong' mon/so_dich.py | head -36; rg -n '"'^#|N[1-9] '"' tai_lieu/thiet_ke/pro_nen_tang.md | head -66; rg -n '"'^#'"' do_dac/SO_DO.md; ls tai_lieu/phan_tich/20261221_so_nua_o_tu_ban_ghi.md do_dac/ban_ghi/so_nua_o_tu_ban_ghi.json" in /Users/mai.ngx/BomberTool
+ exited 1 in 0ms:
+Mon Dec 21 06:40:38 +07 2026
+/private/tmp/hlm36so.x35sT4
+20261219_070251_pro.jsonl.gz
+20261219_070605_pro.jsonl.gz
+20261219_072606_pro.jsonl.gz
+20261219_072921_pro.jsonl.gz
+20261219_073510_pro.jsonl.gz
+20261219_073827_pro.jsonl.gz
+20261219_074635_pro.jsonl.gz
+20261219_074949_pro.jsonl.gz
+20261219_092944_pro.jsonl.gz
+20261219_093258_pro.jsonl.gz
+20261219_094239_pro.jsonl.gz
+20261219_094626_pro.jsonl.gz
+20261219_094941_pro.jsonl.gz
+20261219_101333_pro.jsonl.gz
+20261219_101648_pro.jsonl.gz
+20261219_104934_pro.jsonl.gz
+20261219_105248_pro.jsonl.gz
+20261219_111312_pro.jsonl.gz
+20261219_111626_pro.jsonl.gz
+20261219_113057_pro.jsonl.gz
+20261219_113400_pro.jsonl.gz
+20261219_114418_pro.jsonl.gz
+20261219_114733_pro.jsonl.gz
+20261219_115048_pro.jsonl.gz
+20261219_120700_pro.jsonl.gz
+20261219_121015_pro.jsonl.gz
+20261219_123313_pro.jsonl.gz
+20261219_123628_pro.jsonl.gz
+20261219_124255_pro.jsonl.gz
+20261219_124610_pro.jsonl.gz
+20261219_130044_pro.jsonl.gz
+20261219_130312_pro.jsonl.gz
+20261219_131158_pro.jsonl.gz
+20261219_132145_pro.jsonl.gz
+20261219_132359_pro.jsonl.gz
+20261219_144738_pro.jsonl.gz
+20261219_145019_pro.jsonl.gz
+20261219_150437_pro.jsonl.gz
+20261219_150751_pro.jsonl.gz
+20261219_153410_luot.jsonl.gz
+20261219_154642_luot.jsonl.gz
+20261219_155115_luot.jsonl.gz
+20261219_155450_luot.jsonl.gz
+20261219_220634_luot.jsonl.gz
+20261219_220947_luot.jsonl.gz
+20261219_221300_luot.jsonl.gz
+20261219_221612_luot.jsonl.gz
+20261219_224349_pro.jsonl.gz
+20261219_224704_pro.jsonl.gz
+20261219_232433_pro.jsonl.gz
+20261219_232748_pro.jsonl.gz
+20261220_060434_pro.jsonl.gz
+20261220_060749_pro.jsonl.gz
+20261220_091251_pro.jsonl.gz
+20261220_153556_pro.jsonl.gz
+20261220_154443_pro.jsonl.gz
+20261220_160154_pro.jsonl.gz
+20261220_160507_pro.jsonl.gz
+20261220_160821_pro.jsonl.gz
+20261220_161135_pro.jsonl.gz
+20261220_161448_pro.jsonl.gz
+20261220_161802_pro.jsonl.gz
+20261220_163130_pro.jsonl.gz
+20261220_163443_pro.jsonl.gz
+20261220_163707_pro.jsonl.gz
+20261220_164001_pro.jsonl.gz
+20261220_164315_pro.jsonl.gz
+20261220_164629_pro.jsonl.gz
+20261221_020535_pro.jsonl.gz
+20261221_020846_pro.jsonl.gz
+20261221_021053_pro.jsonl.gz
+20261221_021408_pro.jsonl.gz
+20261221_021722_pro.jsonl.gz
+20261221_022028_pro.jsonl.gz
+20261221_053823_luot.jsonl.gz
+20261221_054240_luot.jsonl.gz
+20261221_054335_luot.jsonl.gz
+20261221_054445_luot.jsonl.gz
+20261221_060040_luot.jsonl.gz
+20261221_060122_luot.jsonl.gz
+20261221_060231_luot.jsonl.gz
+20261221_060338_luot.jsonl.gz
+20261221_060652_luot.jsonl.gz
+20261221_060913_luot.jsonl.gz
+20261221_063435_luot.jsonl.gz
+20261221_063748_luot.jsonl.gz
+lo_lo10.json
+lo_lo8.json
+lo_lo9.json
+22:LE_THOAT = (0, -5, 9, -5, -14)                                         # px tính từ mép ô tia thì thân hết dính (hộp 32 x 15 ở y + 4, ngưỡng 316 px²; TOAN_BO mục 8)
+40:def chong(x, y, tia):
+41:    """px² hộp thân [x - 16, x + 16] x [y + 4, y + 19] chồng lên các ô đang có tia (mỗi ô tính 1 lần); game coi >= 316 là dính"""
+43:    for z in tia:
+54:    """tập ô tia của 1 quả ở (c, r) tầm `tam`: tường / thùng chặn (tia không phủ ô thùng), bom và đồ không chặn. luoi None: coi như trống"""
+106:def phat_lai(file):
+108:    s = {k: None for k in ("nguoi", "bong", "tia", "do", "soi", "luoi", "con", "xong", "man", "soi_con", "tui", "huong_nhan", "gio_sv", "tre_mang", "so_nhot", "bong_cho", "mon_nhat", "het_dem", "sua_vt", "hieu_ung", "goi")}
+208:        self.tia_o = frozenset()
+211:        self.tich_tia = []
+218:        self.tia_cu = self.tia = (); self.luoi = self.luoi_cu = None; self.luoi_t = -INF; self.mat_ls = []; self.cum_het = -INF; self.no_vung = []
+219:        self.hen = []; self.stt = 0; self.cho_sot = False; self.cho_tia = []; self.no_ls = []; self.dinh_gan = {}; self.doi_gan = {}
+255:        if so in self.cho_tia: self.cho_tia = [x for x in self.cho_tia if x is not so]
+300:        goi = s.get("goi") or 0; tia = self.tia = s.get("tia") or ()
+450:        if tia is not self.tia_cu:
+451:            if self.tich_tia: self._tich_tia(tia)
+452:            o_tia = frozenset(r * COT + c for c, r, con, *_ in tia if con > 0)
+453:            moi = o_tia - self.tia_o
+455:                self._tia_moi(moi, t, goi)
+456:            self.tia_o = o_tia
+490:        # ---- việc chờ: khiên chờ tia tới, việc hẹn giờ
+491:        if self.cho_tia: self._xem_tia(t, tia)
+500:        self.tia_cu = tia
+556:        tia = ((c, r, 1) for c in range(c0, c1 + 1) for r in range(r0, r1 + 1)
+558:        return chong(x, y, tia) >= self.chong_min
+603:            if k["l"] != "tia" and k["b"] not in self.bom_hien: continue
+607:            if k["l"] == "tia": con = 0
+625:    def _tia_moi(self, moi, t, goi):
+627:        # đường ngay trước mặt, thời hạn là lúc thân dự kiến chạm tia.
+636:            self._kich_thich(z, t, goi, "tia", rieng=so)
+638:    def _het_tia(self, du, t):
+652:        chan = self.o_bom - {z["o"]} if loai not in ("tieu", "tia") else self.o_bom
+661:            if self.tia_o and self._nguy(so, so.hd, self.tia_o, chan, 0): continue
+673:            if loai == "tia": self._hen(tn, self._het_tia, (so, so.kt[-1]))
+803:            a = chong(so.px, so.py, self.tia); loai = "khien_tu_dong" if a >= self.chong_min else "khien"
+804:            chua_ro = loai == "khien" and (lai or kms < self.ts["khien"]["tay_ms"] - self.ts["khien"]["tre_ms"])      # thấy muộn (đứt mẫu / nối liền khiên trước): không còn biết lúc bật thân có chồng tia không
+823:        if a is not None and a >= self.chong_min or (so.may and chong(so.px, so.py, self.tia) >= self.chong_min): e["tt"] = 0.0
+1:# Tư duy NỀN TẢNG cho não chuyên nghiệp (HLM36) · bản đề xuất 20/12/2026
+9:## 1. Tóm tắt một trang
+20:## 2. Từng nguyên tắc
+24:### A. Nửa ô là nền của mọi thứ
+26:#### A1. Luật một phần ba (bản đồ vị trí an toàn)
+59:- **Phải đo.** N1 (hai cột kề cùng nổ: công thức báo dính, chưa đo riêng), N2 (lệch xuống 7 / 8 / 10 / 13 px với tia ngang chỉ ở hàng mình: mới có 2 điểm +7,2 và +9,7 cùng 33 lượt lệch 17–19 px).
+63:#### A2. Đứng lệch có chủ đích (tư thế mặc định)
+68:- **Phải đo.** N5 (lắc giữ chỗ sai lệch bao nhiêu; ép phím ngang vào chỗ cả ô bên lẫn ô chéo đều bị chặn có giữ được lệch dọc không).
+72:#### A3. Chạy trên đường ranh
+76:- **Phải đo.** N4 (chạy 6 ô trên ranh: độ lệch trôi bao nhiêu; gặp chỗ một làn bị chặn thì bị kéo về đâu, mất bao lâu; chạy ngang với lệch xuống 8–12 px có giữ được không).
+78:- **Rủi ro.** Chạy ngang trên ranh hai hàng là vùng 4,6 px: **không dùng ở tốc 10.** Chỉ dùng kiểu "lệch xuống 8–15 để né tia của hàng trên". Hai ca trượt chưa rõ lý do trong 11 lần đo → phải đo N4 trước.
+80:#### A4. Thả lướt: thả bom từ góc dưới rồi đi luôn
+84:- **Phải đo.** N3 (bom rơi ô nào theo từng px lệch xuống 12–19 và lệch ngang 13–19, tách đứng yên / đang đi; hai công thức `y // 40` và `(y + 4) // 40` đang cho kết quả trái nhau ở vùng này), N8 (bom hiện trước cụm nổ 0,15 / 0,20 / 0,25 s thì có nổ cùng không, mỗi mốc 10 lượt).
+88:#### A5. Món kích nổ từ tư thế lệch (Phi tiêu, Bóng điều khiển, Đinh)
+96:- **Phải đo.** N6 (ném ngang ở lệch xuống 0 / 8 / 12 / 15 / 17 / 19 px và ném dọc ở lệch ngang 0 / 10 / 15 / 17 / 19 px, bom cách 3 ô: tiêu có trúng bom không, mình có dính không; đây là phép đo người dùng hỏi tới), N7 (Space → nổ của Bóng điều khiển: cần cả phân bố, nhất là lần nhanh nhất; đặt Bóng điều khiển lúc đang lướt thì rơi ô nào).
+100:#### A6. Sai số và tốc độ
+105:- **Phải đo.** Không cần phép mới; N5 cho ra sai số dừng thật.
+109:#### A7. Bài tập theo bậc ("train kỹ")
+122:### B. Lò xo dùng tự do cả 3 cái
+126:#### B1. Lò xo là một bước đi đặc biệt trong tìm đường
+134:#### B2. Nhảy để nối: nhảy qua VẬT CHE, không phải lúc nào cũng qua quả vừa thả
+143:#### B3. Quy tắc ô đáp (một danh sách dùng chung)
+151:#### B4. Còn 0 Lò xo thì chơi khác đi
+157:### C. Đồng hồ tài nguyên của cả hai bên
+159:#### C1. Sổ "địch còn gì" (bảng cho mảng tấn công dùng)
+189:#### C2. Đồng hồ khiên hai bên
+199:#### C3. Độ liều từng lúc
+214:#### C4. Một bảng đồng hồ cho mọi hiệu ứng có giờ
+217:### D. Giữ mạng kiểu pro
+219:#### D1. Năm câu hỏi trước mỗi lần bấm
+237:#### D2. Luôn giữ lối ra: "địch cần mấy nước để khoá mình"
+243:#### D3. Khi nào được liều
+246:### E. Bẫy chuột và các món ít dùng
+248:#### E1. Bẫy chuột: rải sớm, ở cổ chai, nhớ mãi
+256:- **Phải đo.** B1 (hai thùng trái–phải có đặt được không; thùng đẩy được có tính không), S2 (bẫy địch có trong danh sách của mình không; người có nhìn thấy bẫy mình không: câu 6), N9 (đứng lệch thì giẫm bẫy tính theo ô nào), L5 (bay Lò xo qua bẫy có dính không).
+260:#### E2. Keo: món chống bị bám, bấm được ngay
+266:#### E3. Bóng tàng hình, Vỏ chuối
+270:### F. Đọc người; mở trận, giữa trận, cuối trận
+272:#### F1. Người khác máy ở đâu
+283:#### F2. Hồ sơ đối thủ: con số phản xạ là số TẠM, cập nhật theo trận thật
+311:#### F3. Mở trận
+319:#### F4. Giữa trận: làm hai việc cùng lúc
+328:#### F5. Cuối trận và khi vừa thoát nhốt
+338:### G. Tập 2 bot đấu 1 đấu 1 trong phòng khoá (chỉ đề xuất, chưa dựng gì)
+340:#### G1. Tập để kiểm những gì máy không cho kiểm
+343:#### G2. Ba kiểu cặp đấu, mỗi kiểu trả lời một câu hỏi
+350:#### G3. Bot "giả người": cách xử lý việc bot không có trễ phản xạ
+360:#### G4. Chống học thói xấu của nhau
+366:#### G5. Thứ tự tập và số đo mỗi trận
+378:#### G6. Cái gì vẫn kiểm bằng 4 máy Cực khó; cần gì ở nick thứ hai
+383:### H. Mở rộng: những tư duy còn thiếu ở mảng nền
+385:#### H1. Chọn chỗ đứng: an toàn VÀ đe doạ
+390:#### H2. Khoảng cách đẹp
+395:#### H3. Đọc map lạ thành "ngõ cụt, hành lang, cổ chai, vật che"
+402:#### H4. Thú cưỡi
+406:#### H5. Đi sát đuôi tia
+411:#### H6. Chống bị đối thủ dùng đúng các đòn này lên mình
+424:### Điều KHÔNG đáng làm (nói thẳng)
+435:## 3. Phép đo cần làm trước, và thứ tự đưa vào HLM36
+437:### 3.1 Bảng phép đo
+442:| N1 | Hai cột kề cùng có tia, đứng đúng giữa (lệch 20 px): dính không. Một cột thì thoát không | 2 bom ở 2 cột kề nổ cùng lúc, rồi từng quả; 5 lượt mỗi kiểu | T | A1 |
+443:| N2 | Tia ngang chỉ ở hàng mình, lệch xuống 7 / 8 / 10 / 13 px | bom cùng hàng khác cột; 5 lượt mỗi mốc | T | A1, A5 |
+444:| N3 | Bom rơi vào ô nào theo từng px: lệch xuống 12–19, lệch ngang 13–19; đứng yên và đang đi | kiểu `dat` đã có, quét dày | T | A4 |
+445:| N4 | Chạy trên ranh 6 ô: lệch trôi bao nhiêu; gặp chỗ một làn bị chặn thì bị kéo về đâu, mất bao lâu | chạy dọc và ngang, có / không vật cản bên | T | A3 |
+446:| N5 | Giữ chỗ lệch: lắc ±3 px sai bao nhiêu; ép ngang khi ô bên và ô chéo đều chặn có giữ được lệch dọc không | đứng 2 s mỗi kiểu | T | A2, A6 |
+447:| N6 | **Phi tiêu từ tư thế lệch:** ném ngang ở lệch xuống 0 / 8 / 12 / 15 / 17 / 19; ném dọc ở lệch ngang 0 / 10 / 15 / 17 / 19; bom cách 3 ô | mỗi mốc 3 lượt: tiêu có làm bom nổ không, mình có dính không | T | A5 |
+1:# Số đo thật trong game (cho não bot)
+7:## Tóm tắt cho não
+21:## 1. Tốc độ
+32:## 2. Trễ phím
+39:## 3. Rẽ góc, hai phím
+53:## 4. Vật cản
+63:## 5. Đặt bóng
+68:## 6. Bóng và tia
+76:## 7. Vùng trúng tia
+88:## 8. Tầm bóng máy Cực khó
+103:## 9 / B. Kính soi, đồ trong thùng
+110:## A. Radar: `pw` = tầm thật của mọi bóng
+127:## F. Chủ bóng máy (`bst`) và tầm theo đồ nhặt
+138:## G. Trường khác của người (byte thô, 2 trận)
+145:## C, D, E
+153:## Số phụ
+159:## H. Bảng V, ô Ctrl, Lò xo, bẫy (19/12/2026 10:03–10:06, HLM36, 3 trận 1 máy Rất dễ, `do_dac/do_bang_v.py`)
+179:## I. Phi tiêu, Bóng điều khiển, máy rời vùng nổ (19/12/2026, HLM36, trận thật)
+203:## K. Đá bóng: lần đầu gặp (19/12/2026, trận 101333, giây 32–180, 32 cú)
+208:## Cách đo
+215:## Đã vấp
+ls: do_dac/ban_ghi/so_nua_o_tu_ban_ghi.json: No such file or directory
+ls: tai_lieu/phan_tich/20261221_so_nua_o_tu_ban_ghi.md: No such file or directory
+
+exec
+/bin/zsh -lc "cd Bot_auto
+sed -n '1,118p;437,453p' tai_lieu/thiet_ke/pro_nen_tang.md; sed -n '21,38p;63,87p;179,202p' do_dac/SO_DO.md; sed -n '1,21p;40,68p;106,149p' mon/so_dich.py" in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+# Tư duy NỀN TẢNG cho não chuyên nghiệp (HLM36) · bản đề xuất 20/12/2026
+
+> **Người dùng đã trả lời các câu hỏi cuối file (20/12/2026 ~08:10): xem [thao_luan_slide_20261220.md](thao_luan_slide_20261220.md) mục 5. Chỗ nào file này khác mục đó thì THEO MỤC ĐÓ** (ví dụ: 2 bot đấu bình thường, không làm chậm; không để dành Đinh, đan xen bom và món; giẫm bẫy không được chạm ngay; hộp Bóng điều khiển hiện là địch đã biết; không nhặt thú; rank không có khiên tự động).
+
+**Trạng thái: CHỜ NGƯỜI DÙNG DUYỆT. Chưa có dòng nào ở đây được đưa vào code.** Đề bài: [thao_luan_slide_20261220.md](thao_luan_slide_20261220.md). Mảng tấn công (dồn địch, nối nhiều tầng, phép tính trúng / hụt) ở `pro_tan_cong.md`; file này chỉ lo phần nền: di chuyển, giữ mạng, tài nguyên, đọc đối thủ, cách tập.
+Nhãn nguồn: **[ĐO]** số đo trong game của mình · **[MÃ]** đọc từ mã game (`bo_nho/TOAN_BO.md`) · **[VIDEO]** 38 trận pro (`phan_tich/video/TONG_HOP_38.md`, số hai chữ số là trận) · **[SUY]** suy luận của người viết, chưa kiểm.
+Từ dùng trong file: **gốc** = quả bom đặt trước; **nối** = thả thêm quả nằm trong tia của gốc để nó nổ theo; **nhốt** = bị bọc trong bóng nước; **dư** = số giây còn thừa trước khi tia tới thân; **lớp đỡ** = thứ cứu được một lần dính (khiên, Kim, pet, thú); **dx, dy** = vị trí mình trừ tâm ô đang xét, tính bằng px, dy dương là thấp hơn tâm ô (xuống phía dưới màn hình).
+
+## 1. Tóm tắt một trang
+
+1. **Nửa ô thật ra là "luật một phần ba".** Game chỉ tính dính khi hơn 2/3 thân nằm trên ô có tia. Thân lại nằm thấp so với điểm đứng. Nên muốn thoát một đường tia, không cần đi hết một ô (40 px): **xuống 7 px, sang ngang 15 px, hoặc lên 30 px là đủ.** Ở tốc 10 đó là 0,02 / 0,045 / 0,09 giây thay cho 0,12 giây.
+2. **Một chỗ ghi chú cũ nói quá:** đứng vắt giữa hai cột chỉ thoát khi MỘT trong hai cột có tia. Hai cột kề cùng nổ thì dính chắc. Người chỉ đoán được, còn bot biết trước cột nào, hàng nào sẽ nổ nên chọn được đúng phía để lệch. Đây là chỗ mình hơn người.
+3. **Thả bom, ném Phi tiêu, kích Bóng điều khiển, giẫm Đinh đều làm từ "tư thế lệch sẵn"**: bấm xong gần như đã an toàn, không cần rẽ, không cần khiên. Nhờ vậy quả nối cuối có thể sát hơn nữa (hiện 0,28–0,35 giây, có thể xuống khoảng 0,20–0,25 giây ở chỗ đủ rộng). Phải đo mấy phép trước khi tin, và tập theo 7 bậc từ dễ tới khó.
+4. **Giữ mạng: 73 lần pro tự dính quy về 5 câu hỏi bot tự trả lời trước MỖI lần bấm** (lúc nổ thân mình ở đâu; nổ xong còn đường không; địch thả hoặc kích ngay thì sao; khiên / Lò xo có còn tới lúc ra khỏi tia không; ô sắp tới có bẫy không). Không thêm luật cấm lẻ.
+5. **Sổ "địch còn gì".** Túi đồ của địch không đọc được, nhưng mọi lần họ dùng món đều để lại dấu trong bộ nhớ. Bot đếm: khiên, Khiên đội, Kim, lượt pet cứu, thú, Lò xo, Phi tiêu, Bóng điều khiển, Đinh. Chưa chắc thì coi như họ còn đủ. Sổ này quyết định mình được liều tới đâu và khi nào được lao tới chạm.
+6. **Lò xo là một "bước đi đặc biệt"** trong tìm đường: 0,39 giây không tia nào chạm, qua một vật cản. Thoát thân, đổi bên để nối, vượt tường bom đều là cùng một phép tính. Dùng tự do cả 3 cái; cái cuối chỉ "đắt" hơn khi mình đã hết khiên.
+7. **Đọc người bằng số đo, không bằng đoán.** Con số phản xạ 0,15 giây là số tạm. Mỗi trận với người thật, một script tự rút ra hồ sơ từng đối thủ (phản xạ, hay rẽ phía nào, bị ép chạy về đâu, khi nào bật khiên, bấm Kim sau bao lâu). Đủ mẫu mới đổi số.
+8. **Tập 2 bot:** bot đóng vai địch phải cố ý "nhìn chậm như người", nếu không kết quả tập sẽ sai. Bản mới luôn đấu bản cũ đã đóng băng. Bốn máy Cực khó vẫn là bài kiểm an toàn bắt buộc.
+
+## 2. Từng nguyên tắc
+
+Mỗi nguyên tắc ghi 6 ý: **Nói gì · Vì sao · Tính thế nào · Phải đo · Kiểm · Rủi ro.** Mã phép đo (N1, L2, S3…) xem bảng ở mục 3.
+
+### A. Nửa ô là nền của mọi thứ
+
+#### A1. Luật một phần ba (bản đồ vị trí an toàn)
+- **Nói gì.** Thân mình là một hộp rộng 32 px, cao 15 px, nằm THẤP hơn điểm đứng (từ y + 4 tới y + 19). Dính khi tổng phần hộp nằm trên các ô có tia từ 316 px² trở lên (hộp 480 px²). Nói ngược lại: **chỉ cần hơn 164 px², tức hơn 1/3 thân, nằm trên ô sạch là không dính.**
+- **Vì sao.** [MÃ] hàm 0x1001b69e0; [ĐO] 22 / 23 lần mình dính có diện tích ≥ 316; ngang trúng xa nhất 14,8 px, thoát gần nhất 15–16 px; dưới tia trúng +5,5, thoát +7,2; trên tia trúng tới −29,3 (SO_DO mục 7). Đinh lướt 10 / 10 không dính là ứng dụng đầu tiên của luật này.
+- **Tính thế nào.** Với một điểm đứng (x, y) và tập ô sẽ có tia: cộng diện tích chồng của hộp thân với từng ô có tia, so với 316. Hàm đã có sẵn: `nao/nguy.py` `dien_tich_chong`, `trung_hop`. Bảng dưới đây là kết quả tính sẵn (tính lại bằng công thức, khớp số đo):
+
+| Tia nào đang / sẽ cháy | Đứng ở đâu thì KHÔNG dính | Quãng ngắn nhất từ tâm ô |
+|---|---|---|
+| Tia DỌC, chỉ ở cột mình | lệch ngang ≥ 15 px về phía cột sạch | 15 px |
+| Tia DỌC, chỉ ở cột bên | đứng trong cột mình, lệch về phía đó không quá 25 px | 0 |
+| Tia NGANG, chỉ ở hàng mình | lệch XUỐNG ≥ 6,2 px (nhắm 8–13), hàng dưới sạch | 7 px |
+| Tia NGANG, chỉ ở hàng mình, muốn né LÊN | lên ≥ 29,2 px (nhắm 31) | 30 px |
+| Tia NGANG, chỉ ở hàng dưới | lệch xuống không quá 10,8 px | 0 |
+| HAI CỘT kề cùng có tia | **không có chỗ nào ở giữa.** Phải ra ngoài 15 px về phía cột thứ ba còn sạch | 15 px tính từ tâm cột ngoài |
+| HAI HÀNG kề cùng có tia | **không có khe.** Lên trên hàng trên 29,2 px hoặc xuống dưới hàng dưới 6,2 px | – |
+| Chữ thập tại ô mình (bom dưới chân) | **góc dưới:** (\|dx\| − 4) × (dy − 1) > 164. Ví dụ (16 ; 14,7), (18,6 ; 14,6), (20 ; 12). Hoặc dy ≥ 16 và \|dx\| ≥ 15 | 31 px, đi 2 đoạn |
+| Chữ thập tại ô mình, muốn né lên | (16 ; −38) | 54 px |
+
+  Thời gian tương ứng: 
+
+| Quãng | Tốc 6 | Tốc 8 | Tốc 10 |
+|---|---|---|---|
+| Xuống 7 px | 0,035 s | 0,026 s | 0,021 s |
+| Ngang 15 px | 0,075 s | 0,056 s | 0,045 s |
+| Lên 30 px | 0,150 s | 0,112 s | 0,090 s |
+| Góc dưới 31 px | 0,155 s | 0,116 s | 0,093 s |
+| Cả ô 40 px (cách tính cũ) | 0,200 s | 0,150 s | 0,120 s |
+| Sang ô bên rồi xuống 7 px (47 px) | 0,235 s | 0,176 s | 0,140 s |
+
+- **Ba điều rút ra, lời thường:**
+  1. **Né tia ngang thì đi XUỐNG, đừng đi lên** (7 px so với 30 px). Né tia dọc thì trái phải như nhau (15 px).
+  2. **"Nửa ô đúng nghĩa"** (thân nằm đúng trên ranh hai ô) là vùng an toàn với tia của TỪNG bên riêng lẻ: theo chiều ngang vùng này rộng 10 px (dx 15–25), theo chiều dọc chỉ rộng 4,6 px (dy 6,2–10,8). Hai bên cùng nổ là dính.
+  3. **Đứng vắt phải VUÔNG GÓC với đường tia.** Tia chạy ngang qua cả hai ô mình đang vắt (vắt trái–phải trên một hàng đang nổ) thì vắt cũng vô ích [ĐO 153410: dính 2 / 2 ở lệch ngang 19,5 và 17,4 px].
+- **Sửa ghi chú cũ.** `nao_chuyen_nghiep.md` dòng 38 và đề bài ghi "vắt giữa 2 cột thì thoát tia dọc của cả 2 cột": chỉ đúng khi mỗi lần một cột nổ. CHOT mục 4 còn dòng "nửa ô chỉ dùng làm chỗ trú CUỐI CÙNG" (viết 15–18/12 lúc chưa có số): người dùng đã đổi ý ngày 19 và 20/12, main nên sửa dòng đó sau khi duyệt.
+- **Phải đo.** N1 (hai cột kề cùng nổ: công thức báo dính, chưa đo riêng), N2 (lệch xuống 7 / 8 / 10 / 13 px với tia ngang chỉ ở hàng mình: mới có 2 điểm +7,2 và +9,7 cùng 33 lượt lệch 17–19 px).
+- **Kiểm.** Phát lại mọi lần dính đã ghi (HLM36 13 lần, BLUEE 60 lần): công thức phải báo ≥ 316 ở đúng những lần đó. Trong trận: mỗi lần dính script in diện tích chồng và điểm đứng. Đạt: không lần dính nào mà công thức báo < 316.
+- **Rủi ro.** Mã game ghi tia còn ≤ 0,25 s thì không tính, nhưng mới 1 ca [ĐO]: **không dựa vào**, giữ luật "chờ tia tắt hẳn" (CHOT mục 4). Công thức là của bản 3.0.1: game cập nhật thì chạy lại bài kiểm này trước.
+
+#### A2. Đứng lệch có chủ đích (tư thế mặc định)
+- **Nói gì.** Mỗi khi đứng chờ, rình, múa gần bom, bot không chọn "ô" mà chọn "điểm trong ô": điểm mà mọi đợt nổ có thể tới trong 1 giây tới đều không đạt 316 px².
+- **Vì sao.** Người dùng: "nhân vật nên thường xuyên ở trạng thái nửa ô", "move 1/2 ô rất quan trọng". Đo 2 trận lô 4b (232433, 232748) [ĐO sơ bộ]: HLM36 hiện ở sát tâm ô chỉ 15–16 % thời gian, nhưng các lần lệch là tình cờ; mỗi trận có 51–67 đợt thân chạm một phần vào tia mà không dính, hầu hết dưới 120 px², tức là chưa cố ý dùng.
+- **Tính thế nào.** Đầu vào: lịch nguy theo ô (đã có), các "kịch bản nổ" trong 1 s tới = từng cụm bom nổ một mình + cụm bị kích sớm nếu địch còn món kích (xem sổ ở C1). Với ô đang đứng, xét 9 điểm ứng viên: tâm; lệch ngang ±20; lệch xuống 10; góc dưới trái / phải (±20 ; 14); và ba điểm tương ứng ở ô đang định tới. Loại điểm có kịch bản nào ≥ 316 − 60 (biên 60 px² ≈ 2–4 px). Trong số còn lại chọn điểm tới nhanh nhất và từ đó tới việc kế tiếp ngắn nhất. Không còn điểm nào thì mới coi ô đó là nguy như cách cũ.
+- **Giữ chỗ lệch mà vẫn "luôn giữ một phím hướng"** (CHOT mục 5): lắc qua lại trong vùng an toàn (mỗi lần đổi phím đi ít nhất 1 khung hình = 1,7 px ở tốc 6, 2,8 px ở tốc 10, nên vùng ngang 10 px lắc được, vùng dọc 4,6 px thì không). Khi biết trước chỉ một bên nổ thì không cần vùng hẹp: lệch xuống 8–15 px là vùng rộng 8 px.
+- **Phải đo.** N5 (lắc giữ chỗ sai lệch bao nhiêu; ép phím ngang vào chỗ cả ô bên lẫn ô chéo đều bị chặn có giữ được lệch dọc không).
+- **Kiểm.** Bậc 1–2 của bài tập (A7), rồi 4 máy Cực khó: đếm "đợt tia đi qua lúc đang dựa vào tư thế lệch" và số dính. Đạt: 0 dính trong 200 đợt đầu; số lần "hết đường" giảm so với bản trước.
+- **Rủi ro.** Trượt làn: ép phím ngang mà lệch xuống dù 0,5 px, ô bên bị chặn và ô chéo trống thì game tự kéo mình xuống hàng dưới [ĐO 82 / 83]. Tư thế lệch xuống đúng là tư thế dễ bị trượt nhất: trước khi lệch phải kiểm hàng dưới sạch, và dùng `mon/di_dung.py` để đoán trượt. Không dùng khi tốc vừa đổi (Sâm hết, dính Keo, Superman vừa bật) trong 0,3 s đầu.
+
+#### A3. Chạy trên đường ranh
+- **Nói gì.** Ở chỗ rộng từ hai làn trở lên, chạy đúng trên ranh giữa hai làn (lệch ngang 20 px khi chạy dọc). Tia chạy dọc theo MỘT trong hai làn đó không trúng được mình. Tia cắt ngang đường chạy thì vẫn trúng.
+- **Vì sao.** [ĐO] hai làn cùng trống thì game giữ nguyên độ lệch khi đi (9 / 11). [SUY] đây là cái pro gọi là "đi nửa ô": video thấy họ đứng trong khe giữa hai dải tia nhiều lần (21 10,3–10,7 "đứng lọt cột trống giữa tia") nhưng video không đủ nét để đo px.
+- **Tính thế nào.** Tìm đường như cũ theo ô, thêm một lựa chọn cho mỗi đoạn thẳng: đi giữa làn hay đi trên ranh với làn bên (cần cả hai làn trống suốt đoạn). Chọn ranh khi trong lịch nguy có tia song song trên đúng một trong hai làn vào lúc mình đi qua. **Bắt buộc đoán trước chỗ một làn bị chặn:** tới đó game tự kéo về tâm làn còn trống (mất 25–78 ms [ĐO khi rẽ]); nếu làn còn trống chính là làn có tia thì đoạn này cấm.
+- **Phải đo.** N4 (chạy 6 ô trên ranh: độ lệch trôi bao nhiêu; gặp chỗ một làn bị chặn thì bị kéo về đâu, mất bao lâu; chạy ngang với lệch xuống 8–12 px có giữ được không).
+- **Kiểm.** Bậc 3 bài tập; đạt 20 / 20 không dính. Trong trận: ghi mỗi lần dùng, kết quả.
+- **Rủi ro.** Chạy ngang trên ranh hai hàng là vùng 4,6 px: **không dùng ở tốc 10.** Chỉ dùng kiểu "lệch xuống 8–15 để né tia của hàng trên". Hai ca trượt chưa rõ lý do trong 11 lần đo → phải đo N4 trước.
+
+#### A4. Thả lướt: thả bom từ góc dưới rồi đi luôn
+- **Nói gì.** Thay vì thả bom ở giữa ô rồi chạy cả ô, thả lúc thân đang ở góc dưới của ô và đang lướt ngang ra. Bom vẫn rơi vào ô đó, còn mình chỉ cần lướt thêm vài px là ra khỏi cả tia ngang lẫn tia dọc của nó.
+- **Vì sao.** [ĐO] Đinh lướt: Space lúc lệch ngang 9,4–14,6, lệch xuống 12,6–15 px, 10 / 10 đúng ô, không dính. Bom vào ô đang đứng khi lệch xuống ≤ 15 px và còn cách ranh ngang ≥ 5 px. Từ lệch (13 ; 14,7) tới điểm an toàn (16 ; 14,7) chỉ 3 px = 0,01–0,02 s. So với cửa hiện tại: quả nối cuối chỉ thả được khi gốc còn ≥ 0,32–0,37 s (tốc 10).
+- **Tính thế nào.** Điều kiện ô: khối 2 × 2 gồm ô thả, ô bên, ô dưới, ô chéo đều đi được; ô chéo không có tia nào trong 0,8 s sau lúc nổ. Kiểu thứ hai khi ô bên bị chặn: thả ở mép dưới (dy 14–15) rồi rẽ ngang vào ô chéo, cần ô dưới và ô chéo trống (16 px, 0,05 s ở tốc 10). Giới hạn còn lại không phải giờ mình thoát mà là **bom phải hiện trước lúc cụm nổ đủ lâu mới nổ theo**: dưới 0,15 s là 0 / 4 nổ cùng [ĐO lô 3], nên nhắm quả cuối HIỆN lúc gốc còn 0,20–0,25 s (bấm trước đó 0,083 s). Ô không đủ điều kiện thì giữ cửa cũ 0,28–0,35 s.
+- **Phải đo.** N3 (bom rơi ô nào theo từng px lệch xuống 12–19 và lệch ngang 13–19, tách đứng yên / đang đi; hai công thức `y // 40` và `(y + 4) // 40` đang cho kết quả trái nhau ở vùng này), N8 (bom hiện trước cụm nổ 0,15 / 0,20 / 0,25 s thì có nổ cùng không, mỗi mốc 10 lượt).
+- **Kiểm.** Bậc 4 bài tập (30 / 30 đúng ô, 0 dính), rồi 4 máy: tỉ lệ quả cuối hiện ≤ 0,25 s, máy dính / quả, mình dính. Đạt: dính không tăng, tỉ lệ nổ cùng gốc ≥ 95 %.
+- **Rủi ro.** Tốc thấp thì vùng bấm hẹp (lô 4a: tốc 6 bấm ở 16,6 px, bom rơi sang ô bên; đã có `dx_max(v)`). Ô chéo bị địch thả bom chặn ngay sau Space: phải có đường dự phòng "dừng ở góc dưới ô bên" như Đinh lướt đã làm. Không thay cửa an toàn hiện có, chỉ thêm một nhánh.
+
+#### A5. Món kích nổ từ tư thế lệch (Phi tiêu, Bóng điều khiển, Đinh)
+- **Nói gì.** Người dùng: "chỉ cần đứng 1/2 ô rồi tiêu là nó nổ mình cũng không ăn dame, không phải rẽ". Hình học ủng hộ: 
+  - **Phi tiêu ném NGANG** vào bom cùng hàng: đứng lệch xuống 8–13 px. Tia ngang của quả đó quét qua hàng mình mà không trúng. Điều kiện: hàng dưới sạch, và mình cách cột của mọi quả sẽ nổ theo ít nhất 1 ô (vì tia dọc của nó thắp ô chéo dưới).
+  - **Phi tiêu ném DỌC** vào bom cùng cột: đứng lệch ngang 15–19 px về phía cột sạch. Vùng này hẹp (5 px) nếu game tính cột của tiêu theo ô đứng.
+  - **Bóng điều khiển:** đặt lúc đang lướt góc dưới như A4, bóng vừa hiện (0,06–0,08 s) là Space ngay vì lúc đó thân đã ra ngoài; nổ sau 0,12–0,18 s. Cả đòn còn khoảng 0,20–0,26 s (hiện 0,28–0,44 s) và địch chỉ nhìn thấy quả đó 0,12–0,18 s. Hiện địch thấy quả 0,26–0,4 s nên chạy kịp, nhốt chỉ 10–25 % [ĐO `mon_chung.md`].
+  - **Đinh:** giữ kiểu lướt đã có.
+- **Vì sao.** [VIDEO] pro hụt hơn nửa số món (Bóng điều khiển 22 / 77 ăn, Đinh 17 / 68, Phi tiêu 16 / 100); 18 lần tự dính vì kích khi thân còn trên đường tia (08, 14, 22, 28, 29, 33, 42…). Tư thế lệch cắt được cả hai: không tự dính, và không mất thời gian rẽ nên bấm được sát lúc tính ra trúng.
+- **Tính thế nào.** Trước khi bấm: (1) dựng tập ô sẽ nổ nếu quả đích nổ ngay (cả nổ lây, cả Bóng điều khiển bị lây); (2) lấy vị trí thân tại lúc nổ sớm nhất (Phi tiêu 0,16 s + 0,04 s mỗi ô; Bóng điều khiển 0,12 s; Đinh 0,04 s) nếu giữ nguyên phím; (3) diện tích chồng < 316 − 60 thì được bấm. Phi tiêu: giữ nguyên hướng mặt ≥ 0,05 s sau khi bấm [ĐO]. Phần "có trúng địch không" là của mảng tấn công.
+- **Phải đo.** N6 (ném ngang ở lệch xuống 0 / 8 / 12 / 15 / 17 / 19 px và ném dọc ở lệch ngang 0 / 10 / 15 / 17 / 19 px, bom cách 3 ô: tiêu có trúng bom không, mình có dính không; đây là phép đo người dùng hỏi tới), N7 (Space → nổ của Bóng điều khiển: cần cả phân bố, nhất là lần nhanh nhất; đặt Bóng điều khiển lúc đang lướt thì rơi ô nào).
+- **Kiểm.** Bậc 5 bài tập: mỗi món 20 lượt, nổ đúng 20 / 20, dính 0. Trong trận: món nổ mà mình dính = 0.
+- **Rủi ro.** Bóng điều khiển còn trên sân thì Space là kích chứ không đặt bom: nhịp nối phải biết điều đó. Một lần Space đầu không kích, 0,36 s sau mới nổ [ĐO]: không đứng chờ trong tư thế hẹp, kích xong đi tiếp.
+
+#### A6. Sai số và tốc độ
+- **Nói gì.** Tư thế nào cũng phải chừa biên bằng đúng sai số của mình ở tốc đang chạy.
+- **Số.** Vị trí đổi mỗi 8,3 ms: 1,7 px mỗi khung ở tốc 6, 2,2 ở tốc 8, 2,8 ở tốc 10. Nhả phím dừng sau 1 ms nhưng trôi thêm ~2 px. Phím tới màn mình 10 ms (6–16). Game chấm dính theo vị trí trên máy MÌNH [ĐO Đinh, 202 lần], nên số bot đọc được chính là số bị chấm, không có sai số mạng cho thân mình. Sai số gộp khi dừng: khoảng ±2 px (tốc 6) tới ±3 px (tốc 10); khi bấm lúc đang chạy: 3 ± 2 px ở tốc 10.
+- **Biên đề xuất.** Ngang: nhắm 20 px (biên ±5). Xuống: nhắm 10–13 px (biên trên ≥ 4 px). Góc khi bom đã nằm sẵn: nhắm (22 ; 16) trở ra, vùng rộng. Góc khi phải thả bom từ đó: theo số Đinh lướt. Diện tích: đòi < 256 px² thay cho < 316.
+- **Tốc đổi đột ngột.** Sâm hết ở giây 15: tốc tụt 1–4 nấc ngay [ĐO]; Keo: tốc 2 (67 px/s, 7 px mất 0,10 s, 15 px mất 0,22 s); Superman: lên 10. Mọi phép tính dùng tốc đọc được ở nhịp đó, và 2–3 s trước khi Sâm hết thì tính bằng tốc gốc.
+- **Phải đo.** Không cần phép mới; N5 cho ra sai số dừng thật.
+- **Kiểm.** Bậc 1 bài tập: tới điểm cho trước, sai ≤ 2 px, 50 / 50 lần ở tốc 6, 8, 10.
+- **Rủi ro.** Máy bận thì nhịp não dài ra (p99 từng lên 25 ms lúc chạy việc nặng, dính 1 lần): nhịp vừa rồi dài hơn 12 ms thì không vào tư thế hẹp.
+
+#### A7. Bài tập theo bậc ("train kỹ")
+Phòng tập khoá, máy Rất dễ, còn Khiên tự động làm lưới đỡ, dùng lại khung `do_dac/do_dinh_luot.py` (giữ phím của não, làm một lượt thử rồi trả). Bậc sau chỉ mở khi bậc trước đạt.
+
+| Bậc | Tập gì | Đạt là |
+|---|---|---|
+| 1 | Tới một điểm (dx, dy) cho trước và giữ 1 giây, ở tốc 6 / 8 / 10 | sai ≤ 2 px, 50 / 50 |
+| 2 | Bom đơn của mình nổ, đứng ở từng vị trí trong bảng A1 (xuống 8 / 10 / 13; ngang 16 / 20 / 24; góc dưới) | 0 dính, 30 / 30 mỗi kiểu; ca đối chứng (hai cột kề, lệch 5 px) phải dính |
+| 3 | Chạy trên ranh 6 ô, bom nổ dọc một làn | 0 dính, 20 / 20 |
+| 4 | Thả lướt bom thường; rồi nối thật vào gốc còn 0,30 → 0,25 → 0,20 s | đúng ô ≥ 98 %, 0 dính 30 / 30, nổ cùng gốc ≥ 95 % |
+| 5 | Phi tiêu ngang / dọc, Bóng điều khiển lướt, Đinh lướt ở mọi tốc | mỗi món 20 / 20 nổ đúng, 0 dính |
+### 3.1 Bảng phép đo
+Nơi đo: **T** = phòng tập khoá, máy Rất dễ, còn Khiên tự động (khung `do_dac/do_dinh_luot.py`); **2B** = cần hai bot trong một phòng; **R** = chỉ đo được khi đánh người thật. Mọi phép đo chỉ đọc bộ nhớ.
+
+| Mã | Đo cái gì | Cách đo | Nơi | Cần cho |
+|---|---|---|---|---|
+| N1 | Hai cột kề cùng có tia, đứng đúng giữa (lệch 20 px): dính không. Một cột thì thoát không | 2 bom ở 2 cột kề nổ cùng lúc, rồi từng quả; 5 lượt mỗi kiểu | T | A1 |
+| N2 | Tia ngang chỉ ở hàng mình, lệch xuống 7 / 8 / 10 / 13 px | bom cùng hàng khác cột; 5 lượt mỗi mốc | T | A1, A5 |
+| N3 | Bom rơi vào ô nào theo từng px: lệch xuống 12–19, lệch ngang 13–19; đứng yên và đang đi | kiểu `dat` đã có, quét dày | T | A4 |
+| N4 | Chạy trên ranh 6 ô: lệch trôi bao nhiêu; gặp chỗ một làn bị chặn thì bị kéo về đâu, mất bao lâu | chạy dọc và ngang, có / không vật cản bên | T | A3 |
+| N5 | Giữ chỗ lệch: lắc ±3 px sai bao nhiêu; ép ngang khi ô bên và ô chéo đều chặn có giữ được lệch dọc không | đứng 2 s mỗi kiểu | T | A2, A6 |
+| N6 | **Phi tiêu từ tư thế lệch:** ném ngang ở lệch xuống 0 / 8 / 12 / 15 / 17 / 19; ném dọc ở lệch ngang 0 / 10 / 15 / 17 / 19; bom cách 3 ô | mỗi mốc 3 lượt: tiêu có làm bom nổ không, mình có dính không | T | A5 |
+| N7 | Bóng điều khiển: Space → nổ nhanh nhất là bao lâu; đặt lúc đang lướt góc thì rơi ô nào | 30 lần kích lấy phân bố; 10 lượt "đặt lướt rồi kích ngay" | T | A5 |
+| N8 | Bom phải hiện trước cụm nổ bao lâu thì mới nổ cùng: 0,15 / 0,20 / 0,25 s | 10 lượt mỗi mốc | T | A4, B2 |
+| N9 | Đứng lệch thì giẫm bẫy, nhặt đồ tính theo ô nào | bẫy / đồ ở ô dưới, đứng lệch xuống 8 / 12 / 15 | T | E1 |
+| L1 | Lò xo qua vật cản dày 2 và 3 ô: có nhảy không, tốn mấy cái, bay bao lâu | 3 lượt mỗi kiểu | T | B1, C1 |
+| L2 | Lò xo qua khối cứng, thùng đẩy được, sát mép bàn | 2 lượt mỗi loại | T | B2, H3 |
+| L3 | Ô đáp bị chặn: game báo gì, có mất Lò xo không | 3 lượt | T | B3 |
+## 1. Tốc độ
+| Tốc | px/s | n đoạn |
+|---|---|---|
+| 6 | 199,9 (194–202) | 55 |
+| 7 | 233,2 (225–235) | 119 |
+| 8 | 264,8 (255–267) | 171 |
+| 9 | 300,1 (298–302) | 49 |
+| 10 | 333,8 (330–337) | 141 |
+
+Không có tăng tốc: 50 ms đầu không chậm hơn lúc chạy đều. Vị trí đổi mỗi ~8,3 ms (theo khung hình).
+
+## 2. Trễ phím
+- Nhấn → vị trí mình vẽ (x, y) đổi: **10 ms (6–16, n 612)**. Nhả → dừng: **1 ms (0–5, n 465)**, trôi thêm ~2 px.
+- Nhấn → vị trí server báo lại (x2, y2) đổi: **86 ms (67–108, n 441)**. Đây là khứ hồi, nên vị trí thật ở server trễ hơn màn mình
+  một phần của 86 ms (chưa tách được chiều đi / về).
+- **Với MÁY thì ngược lại**: (x2, y2) là vị trí mới, (x, y) là hình đang đuổi theo, chậm 15,6 px (4–21). Não phải dùng
+  **x2, y2 cho máy**, x, y cho mình.
+
+## 5. Đặt bóng
+- Space → bóng hiện: **83 ms (70–104, n 144)**.
+- Ô bóng = ô của **vị trí mình vẽ (x // 40, y // 40) lúc bấm**: 138 / 144. 6 ca lệch đều ở sát ranh (cách tâm 20–25 px):
+  bấm Space khi còn cách ranh ≥ 5 px thì chắc ô.
+
+## 6. Bóng và tia
+- Nằm tới nổ: mình **2,975 s (2,960–3,009, n 137)**, máy **2,974 s (2,959–3,001, n 504)**. Số cũ 2,93 s hơi ngắn (đọc thưa hơn).
+- Dây chuyền: nổ **cùng nhịp** (0 ms, n 24).
+- Tia tới ô cách k: 33 × (k − 1) ms (k = 5: 132 ms, k = 9: 262 ms). Ô có tia **0,758 s (0,72–0,79, n 7.022)**; số "giây còn" bắt đầu 0,64.
+- **Bóng và đồ KHÔNG chặn tia** (tia đi xuyên). Tường / thùng chặn, tia không phủ lên ô thùng. Thùng vỡ 3 ms sau khi nổ, đồ hiện ngay.
+- Mọi tia kết thúc bằng ô **loại 2**: thấy loại 2 mà sau nó là sàn thì khoảng cách đó = tầm thật của quả bóng.
+- **Nhặt Nước KHÔNG làm dài bóng đã đặt**: 26 / 26 ca máy nhặt giữa lúc đặt và lúc nổ; `pw` bóng mình cũng không đổi.
+
+## 7. Vùng trúng tia
+Từ 29 lần mình trúng và các lần đứng yên mà thoát:
+| Phía | Trúng xa nhất | Thoát gần nhất |
+|---|---|---|
+| Ngang (trái / phải) | 14,8 px | 15–16 px, rồi 18 |
+| Mình ở TRÊN tia | **dy = −29,3** (lấn ra ngoài ô tia 9 px) | −29, −35 |
+| Mình ở DƯỚI tia | dy = +5,5 | **+7,2**, +9,7 (vẫn trong ô tia 10–13 px) |
+
+→ Đứng ô ngay **trên** một ô tia phải ở nửa trên của ô; đứng **dưới** thì rất thoáng. Luật "ô x // 40" là sai theo chiều dọc.
+- Cuối đời tia: máy còn trúng khi tia còn 0,05–0,06 s (2 ca); vào lúc còn ≤ 0,05 s thì thoát 5 / 5. Coi như chết tới khi tắt hẳn.
+- Máy: 26 / 30 lần trúng là lúc hình vẽ còn ở ô bên, 15 lần trong đó cả x2 cũng chưa vào ô tia (một phần do vùng trúng lấn lên trên): đừng đoán máy theo hình.
+
+## I. Phi tiêu, Bóng điều khiển, máy rời vùng nổ (19/12/2026, HLM36, trận thật)
+- **Phi tiêu:** bấm → bom nổ 0,16 s (cách 2 ô), 0,37 s (cách 7 ô) → ước ~0,08 s + 0,042 s / ô (2 điểm, chưa chắc); kéo nổ theo cả chuỗi (1 lần, 3 quả). 1 lần ném cách 1 ô mà bom không nổ.
+  Vector phi tiêu đang bay 0x7bd448 chưa bắt được mẫu nào.
+- **Bóng điều khiển:** bấm → hiện 0,06–0,08 s; Space → nổ 0,12–0,18 s; cả đòn 0,25–0,34 s (4 đòn). 1 lần Space đầu không kích, bấm lại sau 0,36 s mới nổ.
+- **Máy Cực khó rời vùng nổ của bom mình sau khi bóng hiện:** p25 0,17 / **trung vị 0,23** / p75 0,33 / p90 0,53 s (2.718 lượt, 14 trận; đo theo ô của x2, y2). Còn trong vùng lúc nổ: báo trước < 0,5 s 9 / 46,
+  0,5–0,8 s 3 / 48, 0,8–2 s 17 / 179.
+
+- **Phi tiêu, thêm số (19/12, 4 trận 104934 / 105248 / 111312 / 111626):** bấm → bom nổ 0,20 s (cách 2), 0,21 s (cách 3), 0,29 s (cách 4), 0,33 s (cách 5), 0,36 s (cách 6), 0,36 và 0,45 s (cách 7). 1 lần bom không nổ theo
+  (cách 4), 1 lần ném xong bom tự nổ đúng giờ (0,82 s). Chưa rõ vì sao.
+- **Bóng điều khiển:** 12 đòn / 4 trận: cả đòn 0,28–0,44 s, kích → nổ 0,14–0,19 s.
+- **Bóng điều khiển BỊ BOM KHÁC LÂY NỔ** (19/12, `mon/do_lay.py`, 209 bản ghi, 352 quả của mình): 3 quả nằm trong chữ thập của bom khác lúc bom đó nổ (cách 1, 2 và 3 ô, tầm bom 8–10), **cả 3 nổ theo ngay trong cùng mẫu**,
+  mình không bấm Space (121026 giây 7,29; 130544 giây 17,39; 133011 giây 14,68). 0 quả nằm trong tia mà không nổ. Mẫu chỉ 3 vì não tránh đặt chỗ sắp nổ và kích trong ~0,3 s. → Mọi chỗ tính coi như BỊ LÂY
+  (`nen_mon.vung`, `loi_thoat.lich` đã sửa; cửa an toàn 2 não còn coi là không lây).
+- **Phi tiêu bay theo hướng MẶT lúc game nhận món, không phải lúc bấm** (soi 6 lần ném ở 114733, 120700, 121015): 2 lần đổi phím hướng 6 và 10 ms sau khi bấm → bom nhắm tới KHÔNG nổ; 4 lần đổi sau 13–55 ms →
+  nổ đúng. → Giữ nguyên hướng ≥ 50 ms sau khi bấm ném (chưa thử riêng từng mốc, mẫu ít). Không cần đứng yên.
+- **Phi tiêu trúng ít với máy là do NGƯỠNG XẢ:** 12 lần ném / 4 trận, 4 lần ném khi xác suất ăn ~0 (chỉ vì phủ nhiều ô).
+- **Bẫy chuột của MÌNH nhốt được chính mình** (121015: đặt ô 162 giây 26,4, giẫm lại giây 27,9 → nhốt, Khiên tự động KHÔNG bật). Với máy: 0 / 3. Vỏ chuối: lên sàn vài lần, chưa thấy máy nào trượt.
+- **Keo, đặt qua bảng V:** 9 lần lên sàn (0,28–0,30 s từ lúc mở bảng), máy dính 6 (0,1–1,1 s sau). Các lần hụt trước đó là bot tự đóng bảng, chưa tốn món. Keo làm máy chậm bao nhiêu: CHƯA đo.
+- **Bẫy chuột:** lên sàn 2, máy dính 0. **Bóng tàng hình:** tác dụng chưa đo được. **Vỏ chuối:** chưa dùng.
+- **Bảng V đang mở thì phím số bị nuốt** (trận 105248 giây 43,9: khiên không lên).
+
+- **MÁY CỰC KHÓ CHỈ TỰ THOÁT NHỐT ĐÚNG 3 LẦN** (19/12, 18 trận HLM36, 293 lần nhốt): đã thoát 0 / 1 / 2 lần → còn nhốt sau 0,7 s chỉ 4 / 2 / 3 %, chết 1 / 193. Đã thoát ≥ 3 lần → sau 0,7 s còn 65–100 %, sau 1 s 42–75 %,
+  chết 39 / 100; phần còn lại thoát chủ yếu nhờ MÁY KHÁC TỚI CHẠM (34). → Lần nhốt thứ 4 trở đi: lao tới chạm ngay, chọn con ở xa đồng đội nó.
+
+"""SỔ ĐỊCH: mỗi người trong trận một cuốn sổ (pet, đồ cứu, đồ đánh / chạy, chỉ số, đồng hồ, phản xạ). CHỈ ĐỌC VÀ GHI: không đọc game, không bấm, không đổi cách đánh.
+
+    sd = SoDich(che_do="may")                  # "may" | "rank"; pet={id: "Pet051"} nếu đọc được map pet 0x7bd040; toi_da_rieng={tên hoặc id: {"kim": 2, ...}}
+    sk = sd.nhip(s)                            # MỖI NHỊP. s = dict của DocGame.doc() (lúc chơi thật: nguon.s) hoặc của phat_lai(file). Trả list sự kiện mới [(tên, id, {...})]
+    x = sd.xem(id)                             # sổ 1 người: {"do_cuu": {"kim": {"da", "con", "con_toi_da", "chac"}, ...}, "het_kim", "het_han", "dong_ho": {...}, ...}
+    print(sd.bang())                           # bảng chữ cho người đọc
+    HoSo().cong_tran(sd, "20261220_060434")    # cộng mẫu phản xạ / thói quen của từng đối thủ vào nao_pro/ho_so/<che_do>_<loai>_<id>.json (gọi 1 lần lúc hết trận)
+    for s, ev in phat_lai(file): ...           # phát lại bản ghi do_dac/ghi.py thành đúng dạng s ở trên (có "tho"); ev = dòng phím / sự kiện hoặc None
+
+Độ chắc từng mục: doc_thang (có ô nhớ ghi thẳng) / dem_duoc (đếm bằng dấu để lại) / gia_dinh (không đọc được: coi như họ CÒN ĐỦ) / khong_doc_duoc.
+Dấu dùng để đếm, cái nào đã kiểm, cái nào chưa: tai_lieu/ban_giao/so_dich.md. Thông số: thong_so_so_dich.json cạnh file này. Kiểm: kiem_so_dich.py.
+Vị trí: người khác lấy x2, y2 (server), mình lấy x, y (SO_DO mục 2). Ô = hàng * 15 + cột. Giờ = s["t"] (giây máy); trễ phản xạ đo theo s["goi"] (ms, giờ gói server).
+"""
+import gzip, heapq, json, os, re, struct, time, unicodedata, zlib
+
+D = os.path.dirname(os.path.abspath(__file__))
+TS = json.load(open(os.path.join(D, "thong_so_so_dich.json"), encoding="utf-8"))
+COT, HANG, INF = 15, 13, 1e9
+DOC_THANG, DEM_DUOC, GIA_DINH, KHONG_DOC = "doc_thang", "dem_duoc", "gia_dinh", "khong_doc_duoc"
+VEC = ((0, 0), (-1, 0), (0, -1), (1, 0), (0, 1))                       # hướng đi: 0 đứng, 1 trái, 2 lên, 3 phải, 4 xuống
+MAT = {"Left": 1, "Up": 2, "Right": 3, "Down": 4}                      # trường "huong" (mặt đang quay)
+def chong(x, y, tia):
+    """px² hộp thân [x - 16, x + 16] x [y + 4, y + 19] chồng lên các ô đang có tia (mỗi ô tính 1 lần); game coi >= 316 là dính"""
+    a = 0.0; x0 = x - 16; x1 = x + 16; y0 = y + 4; y1 = y + 19; roi = set()
+    for z in tia:
+        if z[2] <= 0: continue
+        cx = z[0] * 40; w = (x1 if x1 < cx + 40 else cx + 40) - (x0 if x0 > cx else cx)
+        if w <= 0: continue
+        cy = z[1] * 40; h = (y1 if y1 < cy + 40 else cy + 40) - (y0 if y0 > cy else cy)
+        if h <= 0 or (z[0], z[1]) in roi: continue
+        roi.add((z[0], z[1])); a += w * h
+    return a
+
+
+def chu_thap(luoi, c, r, tam):
+    """tập ô tia của 1 quả ở (c, r) tầm `tam`: tường / thùng chặn (tia không phủ ô thùng), bom và đồ không chặn. luoi None: coi như trống"""
+    ra = [r * COT + c]
+    for dc, dr in VEC[1:]:
+        cc, rr = c, r
+        for _ in range(tam):
+            cc += dc; rr += dr
+            if not (0 <= cc < COT and 0 <= rr < HANG) or (luoi is not None and luoi[rr * COT + cc] != "0"): break
+            ra.append(rr * COT + cc)
+    return frozenset(ra)
+
+
+def ra_khoi(px, py, hd, v, vung, luoi, o_bom):
+    """giây để thân ra hẳn khỏi vùng `vung` nếu cứ đi thẳng hướng hd với tốc v px/s. Đang ngoài vùng: 0. Đứng yên, hoặc bị chặn trước khi ra: INF"""
+    c = int(px // 40); r = int(py // 40)
+    if r * COT + c not in vung: return 0.0
+def phat_lai(file):
+    """bản ghi do_dac/ghi.py -> (s, ev) từng dòng. s cùng dạng DocGame.doc(): nguoi = list dict, có s["tho"] = {"nguoi": [bytes], "bong": [bytes | None] xếp theo s["bong"], "bay": [bytes]}"""
+    s = {k: None for k in ("nguoi", "bong", "tia", "do", "soi", "luoi", "con", "xong", "man", "soi_con", "tui", "huong_nhan", "gio_sv", "tre_mang", "so_nhot", "bong_cho", "mon_nhat", "het_dem", "sua_vt", "hieu_ung", "goi")}
+    tn = []; tb = {}; bay = []; tbl = []; phat = []
+    truong = ("pet", "thoat", "thoat_vt", "khien_doi", "phi_tieu")
+    them = _o_them_theo_gio(file)
+    doi_gio = next(them, None)
+    with gzip.open(file, "rt") as f:
+        while True:
+            try: l = f.readline()
+            except (EOFError, OSError, UnicodeError, zlib.error) as e:
+                raise ValueError(f"Bản ghi cụt hoặc hỏng {file}") from e
+            if not l: return
+            try: d = json.loads(l)
+            except ValueError as e: raise ValueError(f"Dòng JSON cụt trong {file}") from e
+            if d.get("sk") == "o_them" and "t_mau" not in d:
+                if "phi_tieu" in d: phat.append((d["t"], d["phi_tieu"]))
+                s = {**s, **{k: d[k] for k in truong if k in d}}
+            if "phim" in d or "sk" in d: yield s, d; continue
+            while doi_gio is not None:
+                sai_so = TS["ghi"]["sai_so_gui" if doi_gio.get("quy_gio") else "sai_so_gio"]
+                if doi_gio["t_mau"] > d["t"] + sai_so: break
+                if "phi_tieu" in doi_gio: phat.append((doi_gio["t_mau"], doi_gio["phi_tieu"]))
+                s = {**s, **{k: doi_gio[k] for k in truong if k in doi_gio}}
+                doi_gio = next(them, None)
+            doi = False
+            if "nguoi" in d:
+                d["nguoi"] = [dict(zip(TRUONG, n)) for n in d["nguoi"]]
+                if len(d["nguoi"]) != len(tn): tn = (tn + [None] * 16)[:len(d["nguoi"])]; doi = True
+            v = d.pop("tho_nguoi", None)
+            if v:
+                tn = list(tn)
+                for i, h in v.items():
+                    i = int(i)
+                    if 0 <= i < len(tn): tn[i] = _byte(h)
+                doi = True
+            v = d.pop("tho_bong", None)
+            if v:
+                for i, h in v.items(): tb[int(i)] = _byte(h)
+            if v or "bong" in d:
+                tbl = [tb.get(b[0]) for b in (d.get("bong") if "bong" in d else s["bong"]) or ()]; doi = True
+                if len(tb) > 400: tb = {b[0]: tb[b[0]] for b in (d.get("bong") if "bong" in d else s["bong"]) or () if b[0] in tb}
+            v = d.pop("tho_bay", None)
+            if v is not None: bay = [_byte(h) for h in v]; doi = True
+
+exec
+/bin/zsh -lc "cd Bot_auto
+sed -n '149,162p' mon/so_dich.py; sed -n '63,122p;447,451p' tai_lieu/thiet_ke/pro_nen_tang.md | cut -c1-265; sed -n '21,38p;63,76p' do_dac/SO_DO.md; head -85 do_dac/doc_do_luot.py; ls do_dac/ban_ghi/lo_*.json | head -30" in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+            if v is not None: bay = [_byte(h) for h in v]; doi = True
+            s = {**s, **d}
+            if doi or "tho" not in s: s["tho"] = {"nguoi": tn, "bong": tbl, "bay": bay}
+            if phat:
+                yield {**s, "phat_tieu": phat}, None
+                phat = []
+            else: yield s, None
+
+
+class So:
+    """sổ của 1 người. Phần 'c_' là trạng thái nhịp trước (để bắt sườn lên / xuống)"""
+    __slots__ = ("id", "ten", "ma", "minh", "may", "doi", "td", "c_nhot", "c_khien", "c_kms", "c_bat_tu", "c_song", "c_toi_da", "c_thu", "c_nguyen", "c_radar", "c_mat", "tho",
+                 "x2", "y2", "px", "py", "o", "hd", "goi_di", "goi_cu", "toc", "suc", "bong", "thu", "da", "nhat", "nghi", "lan_nhot", "nhot_game", "pet_da", "ban_cuu", "khac", "chet",
+                 "t_nhot", "px_nhot", "t_thoat", "luot", "du_mau", "lan_cu", "t_bat_tu", "bt_dai", "het", "kh_loai", "dem_bst", "bom_song", "bom_max", "tam_moc", "nuoc", "ultra",
+#### A2. Đứng lệch có chủ đích (tư thế mặc định)
+- **Nói gì.** Mỗi khi đứng chờ, rình, múa gần bom, bot không chọn "ô" mà chọn "điểm trong ô": điểm mà mọi đợt nổ có thể tới trong 1 giây tới đều không đạt 316 px².
+- **Vì sao.** Người dùng: "nhân vật nên thường xuyên ở trạng thái nửa ô", "move 1/2 ô rất quan trọng". Đo 2 trận lô 4b (232433, 232748) [ĐO sơ bộ]: HLM36 hiện ở sát tâm ô chỉ 15–16 % thời gian, nhưng các lần lệch là tình cờ; mỗi trận có 51–67 đợt thân chạm một phần
+- **Tính thế nào.** Đầu vào: lịch nguy theo ô (đã có), các "kịch bản nổ" trong 1 s tới = từng cụm bom nổ một mình + cụm bị kích sớm nếu địch còn món kích (xem sổ ở C1). Với ô đang đứng, xét 9 điểm ứng viên: tâm; lệch ngang ±20; lệch xuống 10; góc dưới trái / phải (
+- **Giữ chỗ lệch mà vẫn "luôn giữ một phím hướng"** (CHOT mục 5): lắc qua lại trong vùng an toàn (mỗi lần đổi phím đi ít nhất 1 khung hình = 1,7 px ở tốc 6, 2,8 px ở tốc 10, nên vùng ngang 10 px lắc được, vùng dọc 4,6 px thì không). Khi biết trước chỉ một bên nổ th
+- **Phải đo.** N5 (lắc giữ chỗ sai lệch bao nhiêu; ép phím ngang vào chỗ cả ô bên lẫn ô chéo đều bị chặn có giữ được lệch dọc không).
+- **Kiểm.** Bậc 1–2 của bài tập (A7), rồi 4 máy Cực khó: đếm "đợt tia đi qua lúc đang dựa vào tư thế lệch" và số dính. Đạt: 0 dính trong 200 đợt đầu; số lần "hết đường" giảm so với bản trước.
+- **Rủi ro.** Trượt làn: ép phím ngang mà lệch xuống dù 0,5 px, ô bên bị chặn và ô chéo trống thì game tự kéo mình xuống hàng dưới [ĐO 82 / 83]. Tư thế lệch xuống đúng là tư thế dễ bị trượt nhất: trước khi lệch phải kiểm hàng dưới sạch, và dùng `mon/di_dung.py` để 
+
+#### A3. Chạy trên đường ranh
+- **Nói gì.** Ở chỗ rộng từ hai làn trở lên, chạy đúng trên ranh giữa hai làn (lệch ngang 20 px khi chạy dọc). Tia chạy dọc theo MỘT trong hai làn đó không trúng được mình. Tia cắt ngang đường chạy thì vẫn trúng.
+- **Vì sao.** [ĐO] hai làn cùng trống thì game giữ nguyên độ lệch khi đi (9 / 11). [SUY] đây là cái pro gọi là "đi nửa ô": video thấy họ đứng trong khe giữa hai dải tia nhiều lần (21 10,3–10,7 "đứng lọt cột trống giữa tia") nhưng video không đủ nét để đo px.
+- **Tính thế nào.** Tìm đường như cũ theo ô, thêm một lựa chọn cho mỗi đoạn thẳng: đi giữa làn hay đi trên ranh với làn bên (cần cả hai làn trống suốt đoạn). Chọn ranh khi trong lịch nguy có tia song song trên đúng một trong hai làn vào lúc mình đi qua. **Bắt buộc 
+- **Phải đo.** N4 (chạy 6 ô trên ranh: độ lệch trôi bao nhiêu; gặp chỗ một làn bị chặn thì bị kéo về đâu, mất bao lâu; chạy ngang với lệch xuống 8–12 px có giữ được không).
+- **Kiểm.** Bậc 3 bài tập; đạt 20 / 20 không dính. Trong trận: ghi mỗi lần dùng, kết quả.
+- **Rủi ro.** Chạy ngang trên ranh hai hàng là vùng 4,6 px: **không dùng ở tốc 10.** Chỉ dùng kiểu "lệch xuống 8–15 để né tia của hàng trên". Hai ca trượt chưa rõ lý do trong 11 lần đo → phải đo N4 trước.
+
+#### A4. Thả lướt: thả bom từ góc dưới rồi đi luôn
+- **Nói gì.** Thay vì thả bom ở giữa ô rồi chạy cả ô, thả lúc thân đang ở góc dưới của ô và đang lướt ngang ra. Bom vẫn rơi vào ô đó, còn mình chỉ cần lướt thêm vài px là ra khỏi cả tia ngang lẫn tia dọc của nó.
+- **Vì sao.** [ĐO] Đinh lướt: Space lúc lệch ngang 9,4–14,6, lệch xuống 12,6–15 px, 10 / 10 đúng ô, không dính. Bom vào ô đang đứng khi lệch xuống ≤ 15 px và còn cách ranh ngang ≥ 5 px. Từ lệch (13 ; 14,7) tới điểm an toàn (16 ; 14,7) chỉ 3 px = 0,01–0,02 s. So với
+- **Tính thế nào.** Điều kiện ô: khối 2 × 2 gồm ô thả, ô bên, ô dưới, ô chéo đều đi được; ô chéo không có tia nào trong 0,8 s sau lúc nổ. Kiểu thứ hai khi ô bên bị chặn: thả ở mép dưới (dy 14–15) rồi rẽ ngang vào ô chéo, cần ô dưới và ô chéo trống (16 px, 0,05 s ở 
+- **Phải đo.** N3 (bom rơi ô nào theo từng px lệch xuống 12–19 và lệch ngang 13–19, tách đứng yên / đang đi; hai công thức `y // 40` và `(y + 4) // 40` đang cho kết quả trái nhau ở vùng này), N8 (bom hiện trước cụm nổ 0,15 / 0,20 / 0,25 s thì có nổ cùng không, mỗi 
+- **Kiểm.** Bậc 4 bài tập (30 / 30 đúng ô, 0 dính), rồi 4 máy: tỉ lệ quả cuối hiện ≤ 0,25 s, máy dính / quả, mình dính. Đạt: dính không tăng, tỉ lệ nổ cùng gốc ≥ 95 %.
+- **Rủi ro.** Tốc thấp thì vùng bấm hẹp (lô 4a: tốc 6 bấm ở 16,6 px, bom rơi sang ô bên; đã có `dx_max(v)`). Ô chéo bị địch thả bom chặn ngay sau Space: phải có đường dự phòng "dừng ở góc dưới ô bên" như Đinh lướt đã làm. Không thay cửa an toàn hiện có, chỉ thêm mộ
+
+#### A5. Món kích nổ từ tư thế lệch (Phi tiêu, Bóng điều khiển, Đinh)
+- **Nói gì.** Người dùng: "chỉ cần đứng 1/2 ô rồi tiêu là nó nổ mình cũng không ăn dame, không phải rẽ". Hình học ủng hộ: 
+  - **Phi tiêu ném NGANG** vào bom cùng hàng: đứng lệch xuống 8–13 px. Tia ngang của quả đó quét qua hàng mình mà không trúng. Điều kiện: hàng dưới sạch, và mình cách cột của mọi quả sẽ nổ theo ít nhất 1 ô (vì tia dọc của nó thắp ô chéo dưới).
+  - **Phi tiêu ném DỌC** vào bom cùng cột: đứng lệch ngang 15–19 px về phía cột sạch. Vùng này hẹp (5 px) nếu game tính cột của tiêu theo ô đứng.
+  - **Bóng điều khiển:** đặt lúc đang lướt góc dưới như A4, bóng vừa hiện (0,06–0,08 s) là Space ngay vì lúc đó thân đã ra ngoài; nổ sau 0,12–0,18 s. Cả đòn còn khoảng 0,20–0,26 s (hiện 0,28–0,44 s) và địch chỉ nhìn thấy quả đó 0,12–0,18 s. Hiện địch thấy quả 0,26–
+  - **Đinh:** giữ kiểu lướt đã có.
+- **Vì sao.** [VIDEO] pro hụt hơn nửa số món (Bóng điều khiển 22 / 77 ăn, Đinh 17 / 68, Phi tiêu 16 / 100); 18 lần tự dính vì kích khi thân còn trên đường tia (08, 14, 22, 28, 29, 33, 42…). Tư thế lệch cắt được cả hai: không tự dính, và không mất thời gian rẽ nên b
+- **Tính thế nào.** Trước khi bấm: (1) dựng tập ô sẽ nổ nếu quả đích nổ ngay (cả nổ lây, cả Bóng điều khiển bị lây); (2) lấy vị trí thân tại lúc nổ sớm nhất (Phi tiêu 0,16 s + 0,04 s mỗi ô; Bóng điều khiển 0,12 s; Đinh 0,04 s) nếu giữ nguyên phím; (3) diện tích chồ
+- **Phải đo.** N6 (ném ngang ở lệch xuống 0 / 8 / 12 / 15 / 17 / 19 px và ném dọc ở lệch ngang 0 / 10 / 15 / 17 / 19 px, bom cách 3 ô: tiêu có trúng bom không, mình có dính không; đây là phép đo người dùng hỏi tới), N7 (Space → nổ của Bóng điều khiển: cần cả phân b
+- **Kiểm.** Bậc 5 bài tập: mỗi món 20 lượt, nổ đúng 20 / 20, dính 0. Trong trận: món nổ mà mình dính = 0.
+- **Rủi ro.** Bóng điều khiển còn trên sân thì Space là kích chứ không đặt bom: nhịp nối phải biết điều đó. Một lần Space đầu không kích, 0,36 s sau mới nổ [ĐO]: không đứng chờ trong tư thế hẹp, kích xong đi tiếp.
+
+#### A6. Sai số và tốc độ
+- **Nói gì.** Tư thế nào cũng phải chừa biên bằng đúng sai số của mình ở tốc đang chạy.
+- **Số.** Vị trí đổi mỗi 8,3 ms: 1,7 px mỗi khung ở tốc 6, 2,2 ở tốc 8, 2,8 ở tốc 10. Nhả phím dừng sau 1 ms nhưng trôi thêm ~2 px. Phím tới màn mình 10 ms (6–16). Game chấm dính theo vị trí trên máy MÌNH [ĐO Đinh, 202 lần], nên số bot đọc được chính là số bị chấm,
+- **Biên đề xuất.** Ngang: nhắm 20 px (biên ±5). Xuống: nhắm 10–13 px (biên trên ≥ 4 px). Góc khi bom đã nằm sẵn: nhắm (22 ; 16) trở ra, vùng rộng. Góc khi phải thả bom từ đó: theo số Đinh lướt. Diện tích: đòi < 256 px² thay cho < 316.
+- **Tốc đổi đột ngột.** Sâm hết ở giây 15: tốc tụt 1–4 nấc ngay [ĐO]; Keo: tốc 2 (67 px/s, 7 px mất 0,10 s, 15 px mất 0,22 s); Superman: lên 10. Mọi phép tính dùng tốc đọc được ở nhịp đó, và 2–3 s trước khi Sâm hết thì tính bằng tốc gốc.
+- **Phải đo.** Không cần phép mới; N5 cho ra sai số dừng thật.
+- **Kiểm.** Bậc 1 bài tập: tới điểm cho trước, sai ≤ 2 px, 50 / 50 lần ở tốc 6, 8, 10.
+- **Rủi ro.** Máy bận thì nhịp não dài ra (p99 từng lên 25 ms lúc chạy việc nặng, dính 1 lần): nhịp vừa rồi dài hơn 12 ms thì không vào tư thế hẹp.
+
+#### A7. Bài tập theo bậc ("train kỹ")
+Phòng tập khoá, máy Rất dễ, còn Khiên tự động làm lưới đỡ, dùng lại khung `do_dac/do_dinh_luot.py` (giữ phím của não, làm một lượt thử rồi trả). Bậc sau chỉ mở khi bậc trước đạt.
+
+| Bậc | Tập gì | Đạt là |
+|---|---|---|
+| 1 | Tới một điểm (dx, dy) cho trước và giữ 1 giây, ở tốc 6 / 8 / 10 | sai ≤ 2 px, 50 / 50 |
+| 2 | Bom đơn của mình nổ, đứng ở từng vị trí trong bảng A1 (xuống 8 / 10 / 13; ngang 16 / 20 / 24; góc dưới) | 0 dính, 30 / 30 mỗi kiểu; ca đối chứng (hai cột kề, lệch 5 px) phải dính |
+| 3 | Chạy trên ranh 6 ô, bom nổ dọc một làn | 0 dính, 20 / 20 |
+| 4 | Thả lướt bom thường; rồi nối thật vào gốc còn 0,30 → 0,25 → 0,20 s | đúng ô ≥ 98 %, 0 dính 30 / 30, nổ cùng gốc ≥ 95 % |
+| 5 | Phi tiêu ngang / dọc, Bóng điều khiển lướt, Đinh lướt ở mọi tốc | mỗi món 20 / 20 nổ đúng, 0 dính |
+| 6 | 4 máy Cực khó, bật từng kỹ năng một, mỗi lô 2 trận | 0 dính do tư thế lệch; nối sát không lùi |
+| 7 | 2 bot đấu nhau (mục G) | như G |
+
+### B. Lò xo dùng tự do cả 3 cái
+| N6 | **Phi tiêu từ tư thế lệch:** ném ngang ở lệch xuống 0 / 8 / 12 / 15 / 17 / 19; ném dọc ở lệch ngang 0 / 10 / 15 / 17 / 19; bom cách 3 ô | mỗi mốc 3 lượt: tiêu có làm bom nổ không, mình có dính không | T | A5 |
+| N7 | Bóng điều khiển: Space → nổ nhanh nhất là bao lâu; đặt lúc đang lướt góc thì rơi ô nào | 30 lần kích lấy phân bố; 10 lượt "đặt lướt rồi kích ngay" | T | A5 |
+| N8 | Bom phải hiện trước cụm nổ bao lâu thì mới nổ cùng: 0,15 / 0,20 / 0,25 s | 10 lượt mỗi mốc | T | A4, B2 |
+| N9 | Đứng lệch thì giẫm bẫy, nhặt đồ tính theo ô nào | bẫy / đồ ở ô dưới, đứng lệch xuống 8 / 12 / 15 | T | E1 |
+| L1 | Lò xo qua vật cản dày 2 và 3 ô: có nhảy không, tốn mấy cái, bay bao lâu | 3 lượt mỗi kiểu | T | B1, C1 |
+## 1. Tốc độ
+| Tốc | px/s | n đoạn |
+|---|---|---|
+| 6 | 199,9 (194–202) | 55 |
+| 7 | 233,2 (225–235) | 119 |
+| 8 | 264,8 (255–267) | 171 |
+| 9 | 300,1 (298–302) | 49 |
+| 10 | 333,8 (330–337) | 141 |
+
+Không có tăng tốc: 50 ms đầu không chậm hơn lúc chạy đều. Vị trí đổi mỗi ~8,3 ms (theo khung hình).
+
+## 2. Trễ phím
+- Nhấn → vị trí mình vẽ (x, y) đổi: **10 ms (6–16, n 612)**. Nhả → dừng: **1 ms (0–5, n 465)**, trôi thêm ~2 px.
+- Nhấn → vị trí server báo lại (x2, y2) đổi: **86 ms (67–108, n 441)**. Đây là khứ hồi, nên vị trí thật ở server trễ hơn màn mình
+  một phần của 86 ms (chưa tách được chiều đi / về).
+- **Với MÁY thì ngược lại**: (x2, y2) là vị trí mới, (x, y) là hình đang đuổi theo, chậm 15,6 px (4–21). Não phải dùng
+  **x2, y2 cho máy**, x, y cho mình.
+
+## 5. Đặt bóng
+- Space → bóng hiện: **83 ms (70–104, n 144)**.
+- Ô bóng = ô của **vị trí mình vẽ (x // 40, y // 40) lúc bấm**: 138 / 144. 6 ca lệch đều ở sát ranh (cách tâm 20–25 px):
+  bấm Space khi còn cách ranh ≥ 5 px thì chắc ô.
+
+## 6. Bóng và tia
+- Nằm tới nổ: mình **2,975 s (2,960–3,009, n 137)**, máy **2,974 s (2,959–3,001, n 504)**. Số cũ 2,93 s hơi ngắn (đọc thưa hơn).
+- Dây chuyền: nổ **cùng nhịp** (0 ms, n 24).
+- Tia tới ô cách k: 33 × (k − 1) ms (k = 5: 132 ms, k = 9: 262 ms). Ô có tia **0,758 s (0,72–0,79, n 7.022)**; số "giây còn" bắt đầu 0,64.
+- **Bóng và đồ KHÔNG chặn tia** (tia đi xuyên). Tường / thùng chặn, tia không phủ lên ô thùng. Thùng vỡ 3 ms sau khi nổ, đồ hiện ngay.
+- Mọi tia kết thúc bằng ô **loại 2**: thấy loại 2 mà sau nó là sàn thì khoảng cách đó = tầm thật của quả bóng.
+- **Nhặt Nước KHÔNG làm dài bóng đã đặt**: 26 / 26 ca máy nhặt giữa lúc đặt và lúc nổ; `pw` bóng mình cũng không đổi.
+
+## 7. Vùng trúng tia
+"""ĐỌC KẾT QUẢ ĐO của do_dac/do_dinh_luot.py (21/12/2026). CHỈ ĐỌC các bản ghi _luot, không nối game, không nạp não.
+
+    python do_dac/doc_do_luot.py do_dac/ban_ghi/<giờ>_luot.jsonl.gz [file khác ...] [--chi-tiet]
+Gom sự kiện "do_luot" (kết quả), "do_luot_mo" (mở lượt, có tên phép đo), "do_luot_bo" (bỏ giữa chừng), "do_luot_cho" (chưa mở được vì sao), "do_luot_sau" (túi trừ món trễ, quả nối nổ riêng lúc nào) thành:
+  1. mỗi file 1 dòng: mở / xong / bỏ (lý do) / lý do chờ nhiều nhất;
+  2. mỗi PHÉP ĐO + KIỂU 1 bảng theo MỨC (số của lượt; riêng `noi` theo khoảng "hiện trước" THẬT, bước 0,05 s): số lượt, dính / không, độ lệch thật, diện tích chồng lớn nhất, thời gian (nhỏ nhất, p50, lớn nhất);
+  3. mỗi bảng 1 dòng KẾT LUẬN. Lượt mà quả đích nổ lúc chưa đứng tới nơi (den_noi = false) bị loại khỏi bảng, đếm riêng.
+--chi-tiet: in thêm từng lượt.
+"""
+import gzip, json, os, sys
+
+MUC_TG = {"hang": ("tuoi_no", "bom nằm → nổ"), "cot": ("tuoi_no", "bom nằm → nổ"), "nemn": ("no_sau", "ném → đích nổ"), "nemd": ("no_sau", "ném → đích nổ"), "dk": ("no_sau", "Space → nổ"), "dkl": ("hien_no", "bóng hiện → nổ"),
+          "noi": ("hien_truoc", "quả hai hiện → gốc nổ"), "dat": ("bom_len", "Space → bom hiện"), "datl": ("bom_len", "Space → bom hiện")}
+
+
+def doc(f):
+    """-> [sự kiện do_luot* của 1 file, theo thứ tự], mỗi cái thêm khoá "sk" và "file\""""
+    ra = []; ten = os.path.basename(f)[:15]
+    with gzip.open(f, "rt") as g:
+        while True:
+            try: d = g.readline()
+            except (EOFError, OSError): break                                # file cắt giữa chừng: dùng phần đã có
+            if not d: break
+            if "do_luot" not in d: continue
+            try: e = json.loads(d)
+            except ValueError: continue
+            if not str(e.get("sk", "")).startswith("do_luot"): continue
+            e["file"] = ten; ra.append(e)
+    return ra
+
+
+def ghep(ds):
+    """gắn tên phép đo (từ do_luot_mo ngay trước) + việc theo dõi sau lượt vào từng kết quả -> (kết quả, bỏ, mở, chờ)"""
+    kq, bo, mo, cho = [], [], [], {}; phep = ""
+    for e in ds:
+        k = e["sk"]
+        if k == "do_luot_mo": mo.append(e); phep = e.get("phep", "")
+        elif k == "do_luot": e.setdefault("phep", phep); kq.append(e)
+        elif k == "do_luot_bo": e.setdefault("phep", phep); bo.append(e)
+        elif k == "do_luot_cho": cho[e.get("vi")] = cho.get(e.get("vi"), 0) + 1
+        elif k == "do_luot_sau":
+            goc = next((z for z in reversed(kq) if z["kieu"] == e.get("kieu") and z.get("so") == e.get("so") and z["file"] == e["file"] and abs(z.get("gio", 0) - e.get("gio", -99)) < 3.0), None)
+            if goc is None: continue
+            if e.get("viec") == "tui" and e.get("con") is not None: goc["tui_tru"] = e["truoc"] - e["con"]; goc["tui_tru_sau"] = e.get("sau")
+            if e.get("viec") == "qua_noi": goc["no_rieng_sau"] = e.get("no_rieng_sau") if not e.get("con") else None
+    return kq, bo, mo, cho
+
+
+def pt(ds, p):
+    ds = sorted(ds); return ds[min(int(len(ds) * p), len(ds) - 1)] if ds else None
+
+
+def tg(ds):
+    ds = [x for x in ds if x is not None]
+    return "–" if not ds else f"{min(ds):.3f} / {pt(ds, .5):.3f} / {max(ds):.3f}"
+
+
+def muc_cua(e):
+    """mức của 1 lượt (hàng trong bảng) + số để xếp"""
+    k = e["kieu"]; so = e.get("so", e.get("d")); so = [x for x in (so if isinstance(so, (list, tuple)) else [so]) if isinstance(x, (int, float))]      # bản ghi đầu 19/12: số nằm ở khoá "d", hoặc không có
+    if not so and k != "noi": return ("(mặc định)" if k in ("dk", "dkl", "datl") else "(không ghi số)"), 0.0
+    if k == "noi":
+        h = e.get("hien_truoc")
+        if h is None: return "quả hai không hiện", 9.0
+        b = round(h / 0.05) * 0.05; return f"hiện trước {b:.2f} s (nhắm {so[0]:.2f})" if so else f"{b:.2f}", b
+    if k in ("nemn", "nemd") and len(so) > 1: return f"lệch {so[0]:g}, giữ mặt {so[1]:.2f} s", so[0] + so[1] / 10
+    if k in ("hang", "cot", "nemn", "nemd", "dai", "bang", "dinh"): return f"lệch {so[0]:g} px", so[0]
+    return ":".join(f"{x:g}" for x in so), so[0] * 1000 + (so[1] if len(so) > 1 else 0)
+
+
+def nguong(ds, khoa):
+    """mức nhỏ nhất X sao cho mọi lượt có khoa >= X đều KHÔNG dính -> (X, số lượt >= X, dính dưới X, số lượt dưới X); None nếu lượt lệch nhiều nhất cũng dính / không có lượt"""
+    ds = sorted((e[khoa], bool(e.get("dinh"))) for e in ds if e.get(khoa) is not None)
+    if not ds or ds[-1][1]: return None
+    i = len(ds)
+    while i > 0 and not ds[i - 1][1]: i -= 1
+    return ds[i][0], len(ds) - i, sum(d for _, d in ds[:i]), i
+
+
+def bang(phep, kieu, ds, bo, chi_tiet):
+    nhieu = [e for e in ds if e.get("nhieu")]
+    hop = [e for e in ds if not e.get("nhieu") and e.get("den_noi") is not False and not e.get("khong_tha") and not e.get("sai_o")]
+    loai = len(ds) - len(hop) - len(nhieu)
+    tk, ten_tg = MUC_TG.get(kieu, ("no_sau", "bấm → nổ"))
+    print(f"\n== {phep or '(không tên)'} · kiểu {kieu}: {len(ds)} lượt xong" + (f" · loại {len(nhieu)} lượt NHIỄU" if nhieu else "") + (f" ({loai} lượt loại: nổ lúc chưa tới nơi / không thả / sai ô)" if loai else "") + f", {len(bo)} lượt bỏ giữa chừng"
+do_dac/ban_ghi/lo_lo10.json
+do_dac/ban_ghi/lo_lo8.json
+do_dac/ban_ghi/lo_lo9.json
+
+exec
+/bin/zsh -lc "cd Bot_auto
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+do_dac/nang.sh ~/SacNuocAutoClick/.venv/bin/python -I -B -u - <<'PY'
+import os,sys,math,gzip,json,collections,statistics,bisect,time,hashlib,glob,struct
+from collections import defaultdict,Counter
+from pathlib import Path
+from statistics import median
+from bisect import bisect_left as bl,bisect_right as br
+sys.path.insert(0,str(Path('mon').resolve()))
+import so_dich as sd
+D=Path('do_dac/ban_ghi')
+files=sorted([*D.glob('2026121[9]_*_luot.jsonl.gz'),*D.glob('20261221_*_luot.jsonl.gz'),*D.glob('202612[12][901]_*_pro.jsonl.gz')])
+files=[f for f in files if f.name[:15]<='20261221_063748']
+def name(f):return f.name[:15]
+def pct(v,p):
+ v=sorted(x for x in v if x"'!=None)
+ return round(v[min(len(v)-1,int(p*len(v)))],3) if v else None
+def stats(v):return [len(v)]+[pct(v,p) for p in [0,.5,.9,.99,1]]
+print(len(files),sum(f.stat().st_size for f in files)//1000000)
+for f in files:
+ if name(f)[-6:] not in '"'070251 105248 153410 060434 021408 054445 063435 063748 154443'.split():continue
+ count=Counter();z=Counter();cols={};types=Counter();t0=None
+ for s,e in sd.phat_lai(f):
+  if e:
+   k=e.get('sk','phim');count[k]+=1
+   if k=='pro_mon':types[e.get('kieu')]+=1
+   if k=='phim' and e['phim']==[49,1]:count[\"space\"]+=1
+   if k in ['pro_mon','pro_bam','dat','do_luot','vao_tran','pro_kip_bam','pro_kip_hien','do_luot_mo']:cols.setdefault(k,list(e))
+  elif s['man']==4 and not s['xong'] and s['nguoi']:
+   if t0 is None:t0=s[\"gio\"]
+   for n in s['nguoi']:
+    if n['minh']:z[n['ten']]+=1
+   end=s['gio']
+ print(name(f),t0,end,z,count['space'],count['dat'],types,{k:v for k,v in count.items() if 'kip' in k or 'luot' in k or 'bam' in k})
+ if name(f)[-6:] in ('070251','063748','021408'): print(cols)
+PY" in /Users/mai.ngx/BomberTool
+ exited 1 in 1293ms:
+nice: setpriority: Operation not permitted
+86 128
+20261219_070251 0.0 180.003 Counter({'xHyo': 21663}) 174 174 Counter() {}
+{'vao_tran': ['t', 'sk', 'o_do', 'kieu_bong', 'tui'], 'dat': ['t', 'sk', 'o', 'thung']}
+20261219_105248 0.0 167.35 Counter({'xHyo': 12530}) 148 149 Counter({'kip': 3, 'nem': 3, 'dinh': 2}) {'pro_bam': 34, 'pro_kip_bam': 3, 'pro_kip_hien': 3, 'pro_kip_xong': 3}
+20261219_153410 0.0 37.783 Counter({'xHyo': 2660}) 57 55 Counter() {'do_luot_cho': 33, 'do_luot_mo': 2, 'do_luot': 2}
+20261220_060434 0.0 180.002 Counter({'xHyo': 14858}) 162 162 Counter({'dinh': 3, 'kip': 3, 'nem': 3}) {'pro_bam': 29, 'pro_luot_mo': 2, 'pro_luot_xong': 2, 'pro_kip_bam': 3, 'pro_kip_hien': 3, 'pro_kip_xong': 3}
+Traceback (most recent call last):
+  File "/Users/mai.ngx/BomberTool/Bot_auto/mon/so_dich.py", line 91, in _o_them_theo_gio
+    for l in f:
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/gzip.py", line 398, in readline
+    return self._buffer.readline(size)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/_compression.py", line 68, in readinto
+    data = self.read(len(byte_view))
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/gzip.py", line 506, in read
+    raise EOFError("Compressed file ended before the "
+EOFError: Compressed file ended before the end-of-stream marker was reached
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<stdin>", line 20, in <module>
+  File "/Users/mai.ngx/BomberTool/Bot_auto/mon/so_dich.py", line 111, in phat_lai
+    them = _o_them_theo_gio(file)
+  File "/Users/mai.ngx/BomberTool/Bot_auto/mon/so_dich.py", line 102, in _o_them_theo_gio
+    raise ValueError(f"Bản ghi cụt hoặc hỏng {file}") from e
+ValueError: Bản ghi cụt hoặc hỏng do_dac/ban_ghi/20261220_154443_pro.jsonl.gz
+
+exec
+/bin/zsh -lc "cd Bot_auto
+sed -n '21,38p;63,75p' do_dac/SO_DO.md; sed -n '95,116p;447,450p' tai_lieu/thiet_ke/pro_nen_tang.md | cut -c1-192; sed -n '86,105p' mon/so_dich.py; ls -lh do_dac/ban_ghi/*154443*; rg -n 'tia.*h|h.*tia|hướng' do_dac/doc_game.py | head -10; ls do_dac/ban_ghi/*_luot.jsonl.gz | tail -4" in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+## 1. Tốc độ
+| Tốc | px/s | n đoạn |
+|---|---|---|
+| 6 | 199,9 (194–202) | 55 |
+| 7 | 233,2 (225–235) | 119 |
+| 8 | 264,8 (255–267) | 171 |
+| 9 | 300,1 (298–302) | 49 |
+| 10 | 333,8 (330–337) | 141 |
+
+Không có tăng tốc: 50 ms đầu không chậm hơn lúc chạy đều. Vị trí đổi mỗi ~8,3 ms (theo khung hình).
+
+## 2. Trễ phím
+- Nhấn → vị trí mình vẽ (x, y) đổi: **10 ms (6–16, n 612)**. Nhả → dừng: **1 ms (0–5, n 465)**, trôi thêm ~2 px.
+- Nhấn → vị trí server báo lại (x2, y2) đổi: **86 ms (67–108, n 441)**. Đây là khứ hồi, nên vị trí thật ở server trễ hơn màn mình
+  một phần của 86 ms (chưa tách được chiều đi / về).
+- **Với MÁY thì ngược lại**: (x2, y2) là vị trí mới, (x, y) là hình đang đuổi theo, chậm 15,6 px (4–21). Não phải dùng
+  **x2, y2 cho máy**, x, y cho mình.
+
+## 5. Đặt bóng
+- Space → bóng hiện: **83 ms (70–104, n 144)**.
+- Ô bóng = ô của **vị trí mình vẽ (x // 40, y // 40) lúc bấm**: 138 / 144. 6 ca lệch đều ở sát ranh (cách tâm 20–25 px):
+  bấm Space khi còn cách ranh ≥ 5 px thì chắc ô.
+
+## 6. Bóng và tia
+- Nằm tới nổ: mình **2,975 s (2,960–3,009, n 137)**, máy **2,974 s (2,959–3,001, n 504)**. Số cũ 2,93 s hơi ngắn (đọc thưa hơn).
+- Dây chuyền: nổ **cùng nhịp** (0 ms, n 24).
+- Tia tới ô cách k: 33 × (k − 1) ms (k = 5: 132 ms, k = 9: 262 ms). Ô có tia **0,758 s (0,72–0,79, n 7.022)**; số "giây còn" bắt đầu 0,64.
+- **Bóng và đồ KHÔNG chặn tia** (tia đi xuyên). Tường / thùng chặn, tia không phủ lên ô thùng. Thùng vỡ 3 ms sau khi nổ, đồ hiện ngay.
+- Mọi tia kết thúc bằng ô **loại 2**: thấy loại 2 mà sau nó là sàn thì khoảng cách đó = tầm thật của quả bóng.
+- **Nhặt Nước KHÔNG làm dài bóng đã đặt**: 26 / 26 ca máy nhặt giữa lúc đặt và lúc nổ; `pw` bóng mình cũng không đổi.
+
+- **Tính thế nào.** Trước khi bấm: (1) dựng tập ô sẽ nổ nếu quả đích nổ ngay (cả nổ lây, cả Bóng điều khiển bị lây); (2) lấy vị trí thân tại lúc nổ sớm nhất (Phi tiêu 0,16 s + 0,04 s mỗi ô; Bó
+- **Phải đo.** N6 (ném ngang ở lệch xuống 0 / 8 / 12 / 15 / 17 / 19 px và ném dọc ở lệch ngang 0 / 10 / 15 / 17 / 19 px, bom cách 3 ô: tiêu có trúng bom không, mình có dính không; đây là phép 
+- **Kiểm.** Bậc 5 bài tập: mỗi món 20 lượt, nổ đúng 20 / 20, dính 0. Trong trận: món nổ mà mình dính = 0.
+- **Rủi ro.** Bóng điều khiển còn trên sân thì Space là kích chứ không đặt bom: nhịp nối phải biết điều đó. Một lần Space đầu không kích, 0,36 s sau mới nổ [ĐO]: không đứng chờ trong tư thế hẹ
+
+#### A6. Sai số và tốc độ
+- **Nói gì.** Tư thế nào cũng phải chừa biên bằng đúng sai số của mình ở tốc đang chạy.
+- **Số.** Vị trí đổi mỗi 8,3 ms: 1,7 px mỗi khung ở tốc 6, 2,2 ở tốc 8, 2,8 ở tốc 10. Nhả phím dừng sau 1 ms nhưng trôi thêm ~2 px. Phím tới màn mình 10 ms (6–16). Game chấm dính theo vị trí t
+- **Biên đề xuất.** Ngang: nhắm 20 px (biên ±5). Xuống: nhắm 10–13 px (biên trên ≥ 4 px). Góc khi bom đã nằm sẵn: nhắm (22 ; 16) trở ra, vùng rộng. Góc khi phải thả bom từ đó: theo số Đinh lướ
+- **Tốc đổi đột ngột.** Sâm hết ở giây 15: tốc tụt 1–4 nấc ngay [ĐO]; Keo: tốc 2 (67 px/s, 7 px mất 0,10 s, 15 px mất 0,22 s); Superman: lên 10. Mọi phép tính dùng tốc đọc được ở nhịp đó, và 2
+- **Phải đo.** Không cần phép mới; N5 cho ra sai số dừng thật.
+- **Kiểm.** Bậc 1 bài tập: tới điểm cho trước, sai ≤ 2 px, 50 / 50 lần ở tốc 6, 8, 10.
+- **Rủi ro.** Máy bận thì nhịp não dài ra (p99 từng lên 25 ms lúc chạy việc nặng, dính 1 lần): nhịp vừa rồi dài hơn 12 ms thì không vào tư thế hẹp.
+
+#### A7. Bài tập theo bậc ("train kỹ")
+Phòng tập khoá, máy Rất dễ, còn Khiên tự động làm lưới đỡ, dùng lại khung `do_dac/do_dinh_luot.py` (giữ phím của não, làm một lượt thử rồi trả). Bậc sau chỉ mở khi bậc trước đạt.
+
+| Bậc | Tập gì | Đạt là |
+|---|---|---|
+| 1 | Tới một điểm (dx, dy) cho trước và giữ 1 giây, ở tốc 6 / 8 / 10 | sai ≤ 2 px, 50 / 50 |
+| 2 | Bom đơn của mình nổ, đứng ở từng vị trí trong bảng A1 (xuống 8 / 10 / 13; ngang 16 / 20 / 24; góc dưới) | 0 dính, 30 / 30 mỗi kiểu; ca đối chứng (hai cột kề, lệch 5 px) phải dính |
+| 3 | Chạy trên ranh 6 ô, bom nổ dọc một làn | 0 dính, 20 / 20 |
+| N6 | **Phi tiêu từ tư thế lệch:** ném ngang ở lệch xuống 0 / 8 / 12 / 15 / 17 / 19; ném dọc ở lệch ngang 0 / 10 / 15 / 17 / 19; bom cách 3 ô | mỗi mốc 3 lượt: tiêu có làm bom nổ không, mình 
+| N7 | Bóng điều khiển: Space → nổ nhanh nhất là bao lâu; đặt lúc đang lướt góc thì rơi ô nào | 30 lần kích lấy phân bố; 10 lượt "đặt lướt rồi kích ngay" | T | A5 |
+| N8 | Bom phải hiện trước cụm nổ bao lâu thì mới nổ cùng: 0,15 / 0,20 / 0,25 s | 10 lượt mỗi mốc | T | A4, B2 |
+| N9 | Đứng lệch thì giẫm bẫy, nhặt đồ tính theo ô nào | bẫy / đồ ở ô dưới, đứng lệch xuống 8 / 12 / 15 | T | E1 |
+def _o_them_theo_gio(file):
+    """Luồng ghi có thể đến sau nhiều nhịp. Lập chỉ mục nhỏ trước khi phát."""
+    them = []
+    try:
+        with gzip.open(file, "rb") as f:
+            for l in f:
+                if b'"o_them"' not in l or b'"t_mau"' not in l: continue
+                d = json.loads(l)
+                if d.get("sk") == "o_them" and "t_mau" in d:
+                    # t của file có thể tính từ khi bắt đầu ghi trong khi
+                    # t_mau và t_gui là hai số perf_counter chưa trừ gốc.
+                    if d["t_mau"] > d["t"] + TS["ghi"]["sai_so_gio"] and "t_gui" in d:
+                        d["t_mau"] = d["t"] - (d["t_gui"] - d["t_mau"])
+                        d["quy_gio"] = True
+                    them.append(d)
+    except (EOFError, OSError, ValueError, zlib.error) as e:
+        raise ValueError(f"Bản ghi cụt hoặc hỏng {file}") from e
+    return iter(sorted(them, key=lambda d: d["t_mau"]))
+
+
+-rw-r--r--@ 1 mai.ngx  staff   540K Dec 20 15:45 do_dac/ban_ghi/20261220_154443_pro.jsonl.gz
+10:     "nguoi": [dict ...], "bong": [(id, c, r, minh_dung, bay, pw, kiểu, x, y)], "tia": [(c, r, con, loai, huong)],
+12:     "goi": giờ game (ms) lúc nhận gói server gần nhất, "tho": {"nguoi" | "bong" | "tia" | "do" | "bay": [byte thô từng phần tử]},   # bay = bẫy
+14:     "huong_nhan": (dx, dy) hướng game đang nhận, "gio_sv": giờ server (s), "tre_mang": độ trễ khứ hồi (s), "so_nhot": {id người: số lần bị nhốt},
+23:DAU_TINH, CO_TINH = 0x7bb3f0, 0x7bb568 - 0x7bb3f0      # gộp: lưới, người, bóng, tia, đồ, giờ trận, map số lần nhốt (1 lần đọc)
+131:             "tia": self._vec(tinh, O_TIA, CO_TIA, 600), "do": self._vec(tinh, O_DO, CO_DO, 600), "soi": self._vec(bs, VEC_SOI - MON_NHAT, CO_SOI, 195), "bay": self._vec(tinh, O_BAY, CO_BAY, 195)}
+168:                "soi": [struct.unpack("<3i", e) for e in d["soi"]], "goi": goi, "tho": {k: d[k] for k in ("nguoi", "bong", "tia", "do", "bay")},
+do_dac/ban_ghi/20261221_060652_luot.jsonl.gz
+do_dac/ban_ghi/20261221_060913_luot.jsonl.gz
+do_dac/ban_ghi/20261221_063435_luot.jsonl.gz
+do_dac/ban_ghi/20261221_063748_luot.jsonl.gz
+
+exec
+/bin/zsh -lc "cd Bot_auto
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+do_dac/nang.sh ~/SacNuocAutoClick/.venv/bin/python -I -B -u - <<'PY'
+import os,sys,math,gzip,json,collections,statistics,bisect,time,hashlib,glob,struct
+from collections import defaultdict,Counter
+from pathlib import Path
+from statistics import median
+from bisect import bisect_left as bl,bisect_right as br
+sys.path.insert(0,str(Path('mon').resolve()))
+import so_dich as sd
+D=Path('do_dac/ban_ghi')
+files=sorted([*D.glob('2026121[9]_*_luot.jsonl.gz'),*D.glob('20261221_*_luot.jsonl.gz'),*D.glob('202612[12][901]_*_pro.jsonl.gz')])
+files=[f for f in files if f.name[:15]<='20261221_063748']
+def name(f):return f.name[:15]
+def pct(v,p):
+ v=sorted(x for x in v if x"'!=None)
+ return round(v[min(len(v)-1,int(p*len(v)))],3) if v else None
+def stats(v):return [len(v)]+[pct(v,p) for p in [0,.5,.9,.99,1]]
+import io,zlib
+class Prefix(io.BytesIO):
+ def read(self,*a,**k):return super().read(*a,**k)
+def loadmatch(f):
+ try:
+  return list(sd.phat_lai(f)),False
+ except ValueError:
+  mem=zlib.decompressobj(31).decompress(f.read_bytes());mem=mem[:mem.rfind(b'"'\\n')+1]
+  gz=gzip.compress(mem,1)
+  def a():
+   for e in sd.phat_lai(io.BytesIO(gz)):yield e
+  old=sd._o_them_theo_gio
+  def clean(file):
+   q=old(file);file.seek(0);return q
+  sd._o_them_theo_gio=clean
+  try:return list(a()),True
+  finally:sd._o_them_theo_gio=old
+for f in files:
+ if name(f)[-6:] not in '070251 094626 105248 153410 060434 021408 054445 063435 063748 154443 053823 221300 060652'.split():continue
+ data,cut=loadmatch(f)
+ S=[s for s,e in data if not e and s['man']==4 and s['nguoi'] and not s['xong']]
+ E=[e for s,e in data if e];cnt=Counter(e.get('sk','phim') for e in E)
+ print(name(f)[-6:],cut,len(S),round(S[-1]['gio'],2) if S else 0,Counter(e['phim'][0] for e in E if e.get(\"phim\",[0,0])[1] and e['phim'][0] not in (123,124,125,126)),cnt['dat'],[(k,v) for k,v in cnt.items() if any(x in k for x in ['bam','luot','kip','nem','no_','phi','mon','thu','thao'])])
+ if name(f)[-6:] in ['053823','063435','021408','070251']:
+  print(Counter((n[\"di\"],n[\"huong\"]) for s in S for n in s[\"nguoi\"] if n['minh']).most_common(10))
+  print(Counter((q[3],q[4]) for s in S for q in s['tia']).most_common(10),sum(bool(s.get(\"tho_tia\")) for s in S),Counter(len(b) for s in S for b in s['bong']))
+  for k in ['do_luot','pro_kip_hien','pro_bam','pro_kip_xong','dat','qd']:
+   e=next((e for e in E if e.get('sk')==k),None)
+   if e:print(k,list(e)[:23])
+PY" in /Users/mai.ngx/BomberTool
+ succeeded in 5372ms:
+nice: setpriority: Operation not permitted
+070251 False 21663 180.0 Counter({49: 174, 83: 6, 96: 1, 91: 1}) 174 [('phim', 3746), ('dung_mon', 7), ('nuot_phim', 1)]
+[((1, 'Left'), 5893), ((1, 'Right'), 5645), ((1, 'Down'), 5319), ((1, 'Up'), 4707), ((0, 'Down'), 97), ((0, 'Right'), 1), ((0, 'Left'), 1)]
+[((1, 2), 90271), ((1, 1), 89884), ((1, 0), 87297), ((1, 3), 77469), ((2, 1), 24994), ((2, 0), 24698), ((2, 2), 24637), ((2, 3), 23601), ((0, 0), 23360)] 21339 Counter({7: 105656})
+dat ['t', 'sk', 'o', 'thung']
+qd ['t', 'sk', 'viec', 'dich', 'huong', 'muc', 'du', 'duong', 'bac']
+094626 False 21233 180.01 Counter({49: 193, 83: 6, 84: 3, 96: 1, 91: 1}) 193 [('phim', 3826), ('dung_mon', 10), ('nuot_phim', 1)]
+105248 False 12530 167.35 Counter({49: 148, 9: 23, 59: 16, 88: 3, 87: 3, 89: 3, 84: 2, 85: 2, 96: 1, 91: 1}) 149 [('phim', 3509), ('pro_bam', 34), ('pro_mon', 8), ('nuot_phim', 1), ('pro_kip_bam', 3), ('pro_kip_hien', 3), ('pro_kip_xong', 3), ('pro_nem_no', 3)]
+153410 False 2660 37.78 Counter({49: 57, 96: 1}) 55 [('phim', 375), ('pro_phim_lai', 1), ('do_luot_cho', 33), ('do_luot_mo', 2), ('nuot_phim', 21), ('do_luot', 2)]
+221300 False 13355 180.14 Counter({49: 77, 88: 3, 96: 1}) 75 [('phim', 2431), ('do_luot_cho', 84), ('do_luot_mo', 3), ('do_luot_bo', 1), ('nuot_phim', 2), ('do_luot', 2)]
+060434 False 14858 180.0 Counter({49: 162, 59: 15, 9: 10, 88: 3, 87: 3, 86: 3, 89: 3, 96: 1, 91: 1, 84: 1}) 162 [('phim', 4281), ('pro_bam', 29), ('pro_luot_mo', 2), ('pro_mon', 9), ('pro_luot_xong', 2), ('pro_kip_bam', 3), ('pro_kip_hien', 3), ('pro_kip_xong', 3), ('pro_nem_no', 3)]
+154443 True 4095 56.44 Counter({49: 59, 9: 7, 59: 7, 86: 3, 88: 3, 87: 2, 96: 1, 91: 1, 84: 1, 85: 1, 89: 1}) 59 [('phim', 1177), ('pro_bam', 19), ('pro_kip_bam', 2), ('pro_kip_hien', 2), ('pro_mon', 6), ('pro_kip_xong', 2), ('pro_luot_khong', 3), ('pro_luot_mo', 3), ('pro_luot_xong', 3), ('pro_nem_no', 1)]
+021408 False 14626 180.01 Counter({49: 168, 9: 10, 59: 10, 88: 3, 87: 3, 86: 3, 89: 2, 96: 1, 91: 1, 84: 1, 85: 1}) 168 [('phim', 4520), ('pro_bam', 24), ('pro_luot_mo', 2), ('pro_luot_xong', 2), ('pro_luot_khong', 1), ('pro_mon', 8), ('pro_kip_bam', 3), ('pro_kip_hien', 3), ('pro_kip_xong', 3), ('pro_nem_khong', 4), ('pro_nem_hut', 1), ('pro_nem_no', 1)]
+[((1, 'Right'), 4303), ((1, 'Left'), 4056), ((1, 'Down'), 3054), ((1, 'Up'), 2944), ((0, 'Down'), 149), ((0, 'Right'), 53), ((0, 'Left'), 51), ((0, 'Up'), 16)]
+[((1, 0), 66375), ((1, 1), 51636), ((1, 2), 44046), ((1, 3), 35446), ((2, 0), 17776), ((2, 1), 17514), ((2, 3), 16571), ((2, 2), 16498), ((0, 0), 15059)] 14324 Counter({7: 62059})
+pro_kip_hien ['t', 'sk', 'tre']
+pro_bam ['t', 'sk', 'mon', 'cach', 'gio']
+pro_kip_xong ['t', 'sk', 'co_hien', 'sau_kich', 'tong']
+dat ['t', 'sk', 'o', 'thung']
+qd ['t', 'sk', 'viec', 'dich', 'huong', 'muc', 'du', 'duong', 'bac']
+053823 False 12103 179.97 Counter({49: 83, 96: 1}) 75 [('phim', 2106), ('do_luot_cho', 133), ('do_luot_mo', 8), ('nuot_phim', 54), ('do_luot_bo', 3), ('do_luot', 5)]
+[((1, 'Right'), 3195), ((1, 'Left'), 2998), ((1, 'Down'), 2189), ((1, 'Up'), 2119), ((0, 'Down'), 820), ((0, 'Left'), 370), ((0, 'Up'), 277), ((0, 'Right'), 135)]
+[((1, 3), 15229), ((1, 0), 11883), ((1, 2), 9491), ((1, 1), 5220), ((2, 3), 4870), ((2, 2), 4670), ((2, 0), 4667), ((0, 0), 4425), ((2, 1), 3810)] 11880 Counter({7: 21896})
+do_luot ['t', 'sk', 'kieu', 'so', 'P', 'N', 'toc', 'gio', 'bam', 'luc_no', 'no_sau', 'tuoi_no', 'den_noi', 'tia', 'dinh', 'vet', 'chong', 'chong_sv', 'mat', 'phep', 'lech', 'lech_sv']
+dat ['t', 'sk', 'o', 'thung']
+qd ['t', 'sk', 'viec', 'dich', 'huong', 'muc', 'du', 'duong', 'bac']
+054445 False 6647 179.95 Counter({49: 28, 96: 1}) 28 [('phim', 468), ('do_luot_cho', 45)]
+060652 False 3798 56.69 Counter({49: 64, 96: 1}) 64 [('phim', 552), ('do_luot_cho', 71), ('do_luot_mo', 1), ('do_luot_bo', 1)]
+063435 False 12743 179.97 Counter({49: 71, 96: 1}) 65 [('phim', 2514), ('do_luot_cho', 179), ('do_luot_mo', 10), ('do_luot_bo', 5), ('do_luot', 5)]
+[((1, 'Left'), 3570), ((1, 'Right'), 3362), ((1, 'Down'), 2800), ((1, 'Up'), 2648), ((0, 'Down'), 182), ((0, 'Right'), 68), ((0, 'Up'), 59), ((0, 'Left'), 54)]
+[((1, 0), 16599), ((1, 1), 16534), ((1, 2), 13793), ((1, 3), 12633), ((2, 0), 7422), ((2, 1), 7350), ((2, 2), 7238), ((2, 3), 6897), ((0, 0), 6321)] 12509 Counter({7: 32382})
+do_luot ['t', 'sk', 'kieu', 'so', 'P', 'N', 'toc', 'gio', 'bam', 'luc_no', 'no_sau', 'tuoi_no', 'den_noi', 'tia', 'dinh', 'vet', 'chong', 'chong_sv', 'mat', 'phep', 'o_bom', 'lech_o', 'bom_len']
+dat ['t', 'sk', 'o', 'thung']
+qd ['t', 'sk', 'viec', 'dich', 'huong', 'muc', 'du', 'duong', 'bac']
+063748 False 3567 50.56 Counter({49: 61, 96: 1}) 61 [('phim', 660), ('do_luot_cho', 62)]
+
+exec
+/bin/zsh -lc "cd Bot_auto
+sed -n '165,201p' cham/bang_diem.py; sed -n '447,450p' tai_lieu/thiet_ke/pro_nen_tang.md; rg -n 'lo 7|lô 7|Lô 7|LÔ 7|154443|153556' tai_lieu/ban_giao/hlm36.md | tail -7 | cut -c1-225; ls do_dac/ban_ghi/*_luot.jsonl.gz | tail -3; ls -l /private/tmp/hlm36so.x35sT4" in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+                ht[k] = self.tia[k]
+            else:
+                i, loai, h = k
+                ht[k] = []
+                uv = []
+                for a in reversed(self.tam):
+                    if t - a["t"] > .65:
+                        break
+                    j = a["o"]
+                    if not loai:
+                        if j != i or a["t"] != t:
+                            continue
+                    else:
+                        dc, dr = HUONG[h]
+                        n = cach(i, j)
+                        if not n or (i % 15 - j % 15, i // 15 - j // 15) != (dc*n, dr*n):
+                            continue
+                        if n > a["het"][h] or i not in a["vung"] or abs(t - a["t"] - (n-1)/30) > .15:
+                            continue
+                    uv.append(a)
+                if loai == 2 and uv:
+                    # Tia cùng hướng có thể chồng nhau. Một đầu mút chỉ thuộc
+                    # đợt lan tới đây, không cắt các tia khác đi qua sau đó.
+                    def lech(a):
+                        return abs(t - a["t"] - (cach(i, a["o"])-1)/30)
+                    gan = min(map(lech, uv))
+                    uv = [a for a in uv if lech(a) <= gan + 1/60]
+                    if len(uv) == 1:
+                        a = uv[0]
+                        if a["id"] is None or not self.bong[a["id"]]["pw"]:
+                            a["het"][h] = min(cach(i, a["o"]), a["het"][h])
+                for a in uv:
+                    khoang = [t, t]
+                    a["tia"][i] = khoang
+                    ht[k].append(khoang)
+            for khoang in ht[k]:
+                khoang[1] = t
+| N6 | **Phi tiêu từ tư thế lệch:** ném ngang ở lệch xuống 0 / 8 / 12 / 15 / 17 / 19; ném dọc ở lệch ngang 0 / 10 / 15 / 17 / 19; bom cách 3 ô | mỗi mốc 3 lượt: tiêu có làm bom nổ không, mình có dính không | T | A5 |
+| N7 | Bóng điều khiển: Space → nổ nhanh nhất là bao lâu; đặt lúc đang lướt góc thì rơi ô nào | 30 lần kích lấy phân bố; 10 lượt "đặt lướt rồi kích ngay" | T | A5 |
+| N8 | Bom phải hiện trước cụm nổ bao lâu thì mới nổ cùng: 0,15 / 0,20 / 0,25 s | 10 lượt mỗi mốc | T | A4, B2 |
+| N9 | Đứng lệch thì giẫm bẫy, nhặt đồ tính theo ô nào | bẫy / đồ ở ô dưới, đứng lệch xuống 8 / 12 / 15 | T | E1 |
+231:**Lệnh đánh lô 7 (3 trận) và chấm** (từ `Bot_auto/`; kiểm game + ô đồ như mục 11 a)
+do_dac/ban_ghi/20261221_060913_luot.jsonl.gz
+do_dac/ban_ghi/20261221_063435_luot.jsonl.gz
+do_dac/ban_ghi/20261221_063748_luot.jsonl.gz
+total 0
+
+exec
+/bin/zsh -lc "cd Bot_auto
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+do_dac/nang.sh ~/SacNuocAutoClick/.venv/bin/python -I -B -u - <<'PY'
+import os,sys,math,gzip,json,collections,statistics,bisect,time,hashlib,glob,struct
+from collections import defaultdict,Counter
+from pathlib import Path
+from statistics import median
+from bisect import bisect_left as bl,bisect_right as br
+sys.path.insert(0,str(Path('mon').resolve()))
+import so_dich as sd
+D=Path('do_dac/ban_ghi')
+files=sorted([*D.glob('2026121[9]_*_luot.jsonl.gz'),*D.glob('20261221_*_luot.jsonl.gz'),*D.glob('202612[12][901]_*_pro.jsonl.gz')])
+files=[f for f in files if f.name[:15]<='20261221_063748']
+def name(f):return f.name[:15]
+def pct(v,p):
+ v=sorted(x for x in v if x"'!=None)
+ return round(v[min(len(v)-1,int(p*len(v)))],3) if v else None
+def stats(v):return [len(v)]+[pct(v,p) for p in [0,.5,.9,.99,1]]
+import io,zlib
+class Prefix(io.BytesIO):
+ def read(self,*a,**k):return super().read(*a,**k)
+def loadmatch(f):
+ try:
+  return list(sd.phat_lai(f)),False
+ except ValueError:
+  mem=zlib.decompressobj(31).decompress(f.read_bytes());mem=mem[:mem.rfind(b'"'\\n')+1]
+  gz=gzip.compress(mem,1)
+  def a():
+   for e in sd.phat_lai(io.BytesIO(gz)):yield e
+  old=sd._o_them_theo_gio
+  def clean(file):
+   q=old(file);file.seek(0);return q
+  sd._o_them_theo_gio=clean
+  try:return list(a()),True
+  finally:sd._o_them_theo_gio=old
+for f in files:
+ if name(f)[-6:] not in ('021408','063435','105248','070251','053823','054445'):continue
+ data,_=loadmatch(f);S=[s for s,e in data if not e and s['man']==4 and not s['xong'] and s['nguoi']]
+ print(name(f)[-6:],Counter(b[6][:10] for s in S for b in s['bong']),Counter((int(b[5]>0),bool(b[6])) for s in S for b in s['bong']),Counter(q[0x5c] if q and len(q)>92 else None for s in S for q in s['tho']['bong']),Counter(str(s['huong_nhan']) for s in S).most_common(5))
+ if name(f)[-6:]=='021408':
+  for s,e in data:
+   if 66.2<s.get('gio',0)<66.75 and e and e.get('sk') in ['dat','pro_mon','pro_bam']:print(e['sk'],e.get('kieu'),e['t'],s['gio'])
+ if name(f)[-6:]=='054445':
+  print([(s['gio'],e['viec'],e.get('bac')) for s,e in data if e and e.get('sk')=='qd'][-6:])
+ if name(f)[-6:]=='063435':
+  for s,e in data:
+   if 34.5<s.get('gio',0)<35.48 and e and e.get('sk') in ['dat','qd','dinh','do_luot_mo','do_luot']:print(s['gio'],e['sk'],e.get('duong'),e.get('viec'),e.get('bac'))
+
+PY" in /Users/mai.ngx/BomberTool
+ succeeded in 2870ms:
+nice: setpriority: Operation not permitted
+070251 Counter({'BombDeco/B': 56709, '': 48947}) Counter({(1, True): 56709, (1, False): 48841, (0, False): 106}) Counter({0: 105656}) [('[-1, 0]', 5896), ('[1, 0]', 5650), ('[0, 1]', 5309), ('[0, -1]', 4711), ('[0, 0]', 97)]
+105248 Counter({'': 31444, 'BombDeco/B': 28350}) Counter({(1, False): 28596, (1, True): 28350, (0, False): 2848}) Counter({0: 59731, 1: 63}) [('[1, 0]', 3633), ('[-1, 0]', 3297), ('[0, 1]', 2657), ('[0, -1]', 2559), ('[0, 0]', 384)]
+021408 Counter({'': 32506, 'BombDeco/B': 29553}) Counter({(1, False): 32404, (1, True): 29553, (0, False): 102}) Counter({0: 61995, 1: 64}) [('[1, 0]', 4306), ('[-1, 0]', 4058), ('[0, 1]', 3049), ('[0, -1]', 2943), ('[0, 0]', 270)]
+dat None 71.51817 66.567
+pro_mon nem 71.5968 66.641
+pro_bam None 71.59689 66.641
+053823 Counter({'BombDeco/B': 16498, '': 5398}) Counter({(1, True): 16498, (0, False): 5398}) Counter({0: 21896}) [('[1, 0]', 3199), ('[-1, 0]', 2999), ('[0, 1]', 2181), ('[0, -1]', 2122), ('[0, 0]', 1602)]
+054445 Counter({'BombDeco/B': 4870, '': 152}) Counter({(1, True): 4870, (0, False): 152}) Counter({0: 5022}) [('[-1, 0]', 5254), ('[1, 0]', 620), ('[0, 1]', 418), ('[0, -1]', 262), ('[0, 0]', 93)]
+[(28.576, 'farm', ''), (29.051, 'farm', ''), (31.392, 'farm', ''), (31.727, 'farm', ''), (32.226, 'nhat', ''), (33.301, 'farm', 'sat_ranh')]
+063435 Counter({'': 17666, 'BombDeco/B': 14716}) Counter({(0, False): 17666, (1, True): 14716}) Counter({0: 32382}) [('[-1, 0]', 3565), ('[1, 0]', 3363), ('[0, 1]', 2800), ('[0, -1]', 2653), ('[0, 0]', 362)]
+35.017 qd [17, 32, 47, 48, 49, 64, 79, 94, 109] farm 
+35.025 qd [17, 17] cuu_nguy het_duong
+35.067 dinh None None None
+
+codex
+Tôi tìm thấy 86 tệp trong phạm vi lúc bắt đầu. Bản ghi 154443 bị cắt ở khoảng giây 56,44. Tôi sẽ dùng các dòng còn nguyên, đánh dấu phần bị cắt và loại các pha thiếu kết quả khỏi mẫu tính tỷ lệ.
+exec
+/bin/zsh -lc "cd Bot_auto
+cat > /private/tmp/hlm36so.x35sT4/nua_hlm.py <<'PY'
+import os,sys,math,gzip,json,collections,statistics,bisect,time,hashlib,glob,struct
+from collections import defaultdict,Counter
+from pathlib import Path
+from statistics import median
+from bisect import bisect_left as bl,bisect_right as br
+sys.path.insert(0,str(Path('mon').resolve()))
+import so_dich as sd
+D=Path('do_dac/ban_ghi')
+files=sorted([*D.glob('2026121[9]_*_luot.jsonl.gz'),*D.glob('20261221_*_luot.jsonl.gz'),*D.glob('202612[12][901]_*_pro.jsonl.gz')])
+files=[f for f in files if f.name[:15]<='20261221_063748']
+def name(f):return f.name[:15]
+def pct(v,p):
+ v=sorted(x for x in v if x"'!=None)
+ return round(v[min(len(v)-1,int(p*len(v)))],3) if v else None
+def stats(v):return [len(v)]+[pct(v,p) for p in [0,.5,.9,.99,1]]
+import io,zlib
+class Prefix(io.BytesIO):
+ def read(self,*a,**k):return super().read(*a,**k)
+def loadmatch(f):
+ try:
+  return list(sd.phat_lai(f)),False
+ except ValueError:
+  mem=zlib.decompressobj(31).decompress(f.read_bytes());mem=mem[:mem.rfind(b'"'\\n')+1]
+  gz=gzip.compress(mem,1)
+  def a():
+   for e in sd.phat_lai(io.BytesIO(gz)):yield e
+  old=sd._o_them_theo_gio
+  def clean(file):
+   q=old(file);file.seek(0);return q
+  sd._o_them_theo_gio=clean
+  try:return list(a()),True
+  finally:sd._o_them_theo_gio=old
+def cell(x,y):return int(y//40)*15+int(x//40)
+def dx(x):return round(x%40-20,3)
+def dd(i,j):return abs(i%15-j%15)+abs(i//15-j//15)
+def mat(n):return sd.MAT.get(n['huong'],0)
+def xy(n):return [n[k] for k in ['x','y','x2','y2']]
+def dist(p,q):return abs(p[0]-q[0])+abs(p[1]-q[1])
+def hd(p,q):
+ a,b=q[0]-p[0],q[1]-p[1]
+ if abs(a)+abs(b)<.25:return 0
+ if abs(a)>=abs(b):return 3 if a>0 else 1
+ return 4 if b>0 else 2
+def ms(d):return round(d*1000,2)
+def keys(e):return e.get('phim',[-1,0])
+def nn(t,L,tol):
+ i=bl(L,t)
+ z=min([j for j in (i-1,i) if j>=0 and j<len(L)],key=lambda j:abs(L[j]-t),default=None)
+ return z if z"'!=None and abs(L[z]-t)<=tol else None
+def go(m):
+ global a,S,E,M,X,T,G,B,cut,ev,live,fire,cent,NAMES
+ a=name(m);data,cut=loadmatch(m)
+ E=sorted((e for s,e in data if e),key=lambda z:z['"'t']);ev=defaultdict(list)
+ for e in E:ev[e.get('sk','phim')].append(e)
+ S=[s for s,e in data if not e and s['man']==4 and s['nguoi'] and s['luoi'] and s['gio']>=0 and s['xong']==0 and any(n['minh'] for n in s['nguoi'])]
+ if not S:return
+ T=[s['t'] for s in S];G=[s['gio'] for s in S];M=[next(n for n in s['nguoi'] if n['minh']) for s in S]
+ assert all(n['ten']=='xHyo' for n in M),a
+ X=[xy(n) for n in M]
+ B={};fire=[];cent=[];prev={};nt={};oldnt=None;live=[]
+ for i,s in enumerate(S):
+  braw=s['tho']['bong']
+  cs={}
+  for k,b in enumerate(s['bong']):
+   j=b[0];o=b[1]+15*b[2];cs[j]=o
+   if j not in B:
+    raw=braw[k] if k<len(braw) else None
+    B[j]=dict(id=j,i=i,o=o,p=b[5],me=bool(b[6]),r=bool(raw and raw[0x5c]),end=None,last=o,moved=False)
+   if o"'!=B[j]['"'last']:B[j].update(last=o,moved=True)
+   if b[5]:B[j]['p']=b[5]
+  for j in prev.keys()-cs.keys():B[j]['end']=i
+  prev=cs
+  if oldnt is not s.get('tho_tia'):
+   oldnt=s.get('tho_tia')
+   for k,v in (oldnt or {}).items():nt[tuple(map(int,k.split(',')))]=bytes.fromhex(v)[0x31]
+  active={}
+  for c,r,w,l,h in s['tia']:
+   if w>.25 and nt.get((c,r,l,h),0)==0:
+    o=r*15+c;axis=4 if l==0 else 1 if h%2==0 else 2
+    active[o]=active.get(o,0)|axis
+  for o,z in active.items():
+   if z&4 and (not i or not live[-1].get(o,0)&4):cent.append((i,o))
+  live.append(active)
+def index(t):return max(0,br(T,t)-1)
+def motion(i,k=0,window=.034):
+ j=max(0,br(T,T[i]-window)-1)
+ return hd(X[j][k:k+2],X[i][k:k+2])
+def pos(t):
+ i=index(t);n=M[i];x,y,x2,y2=X[i];o=cell(x,y);h=motion(i)
+ return dict(f=a,g=G[i],t=t,dt=ms(t-T[i]),x=x,y=y,x2=x2,y2=y2,dx=dx(x),dy=dx(y),o=o,sv=cell(x2,y2),speed=n['toc'],face=mat(n),di=n['di'],h=h,hn=sd.VEC.index(tuple(S[i]['huong_nhan'] or [0,0])) if tuple(S[i]['huong_nhan'] or [0,0]) in sd.VEC else -1)
+def att(i):
+ j=max(0,i-1);n=M[i]
+ return [n['nhot'] and not M[j]['nhot'],n['khien'] and not M[j]['khien']]
+def area(i,reg,k=0):
+ return round(sd.chong(*X[i][k:k+2],[(o%15,o//15,1) for o in reg]),2)
+def spatial(b,i):return sd.chu_thap(S[max(0,i-1)]['luoi'],b['last']%15,b['last']//15,b['p'])
+def group(b):
+ i=b['end'];other=[u for u in B.values() if u['end']==i]
+ zone=set(spatial(b,i));z=set()
+ while len(z)<len(other):
+  n=len(z)
+  for u in other:
+   if u['last'] in zone and u['id'] not in z:
+    zone.update(spatial(u,i));z.add(u['id'])
+  if n==len(z):break
+ return zone,sorted(z)
+def outcome(b):
+ i=b['end']
+ if i==None:return {}
+ R,groupids=group(b);z=spatial(b,i)
+ u=br(T,T[i]+.85);v=bl(T,T[i]-.05)
+ hit=[G[j] for j in range(max(1,v),u) if att(j)[0]]
+ shield=[G[j] for j in range(max(1,v),u) if att(j)[1]]
+ return dict(no=G[i],t_no=T[i],age=ms(T[i]-T[b['i']]),center=bool(live[i].get(b['last'],0)&4),x_no=X[i],kh=M[i]['khien'],bt=M[i]['bat_tu'],o_no=cell(*X[i][:2]),A=area(i,z),A2=area(i,z,2),A_cum=area(i,R),A2_cum=area(i,R,2),trong=cell(*X[i][:2]) in z,nhot=hit,bat=shield,cum=groupids,peak=max([area(w,live[w].keys()&R) for w in range(i,u)] or [0]))
+def battle():
+ global SP,dirs
+ ks=[e for e in ev['phim'] if T[0]<=e['t']<=T[-1]+.03 and keys(e)[1]]
+ dirs=[(e['t'],{123:1,126:2,124:3,125:4}[keys(e)[0]]) for e in ks if 123<=keys(e)[0]<=126]
+ SP=[e['t'] for e in ks if keys(e)[0]==49]
+ dat=ev['dat'];datT=[e['t'] for e in dat]
+ # active remote
+ rem=[b for b in B.values() if b['me'] and b['r']]
+ ts_bam=[e for e in ev['pro_bam'] if e['mon']=='remote']
+ pt=[e for e in ev['pro_bam'] if e['mon']=='dart']
+ shots=[e for e in ev['pro_mon'] if e['kieu']=='nem']
+ keysD=[e[\"t\"] for e in ks if keys(e)[0]==89];keysR=[e[\"t\"] for e in ks if keys(e)[0]==87]
+ Z=dict(f=a,n=len(S),truncated=cut,end=G[-1],space=len(SP),dat=len(dat),B=sum(b[\"me\"] for b in B.values()),R=len(rem),r_bam=len(ts_bam),r_key=len(keysR),d_bam=len(pt),d_key=len(keysD),nem=len(shots),ctrl=sum(e.get(\"kieu\")==\"kip\" for e in ev[\"pro_mon\"]),dinh=sum(e.get('kieu')=='dinh' for e in ev['pro_mon']),sat=0,stuck=0,tre95=pct([s.get(\"tre_mang\") for s in S],.95))
+ meta.append(Z)
+ for b in rem:
+  i=b['i'];j=b['end'] or len(T)-1
+  pl=[k for k in keysR if T[i]-.95<k<T[i]];rt=max(pl) if pl else None
+  use=[k for k in SP if T[i]<=k<T[j]]
+  z=pos(rt) if rt"'!=None else dict(f=a,g=None)
+  z.update(id=b['"'id'],o_b=b['o'],hien=G[i],t_hien=T[i],dat_ms=ms(T[i]-rt) if rt"'!=None else None,**outcome(b))
+  z['"'kick']=[dict(**pos(k),delay=ms(k-T[i]),lat=ms(T[j]-k)) for k in use]
+  z['end']=b['end']"'!=None
+  if b['"'end']"'!=None:z['"'foreign']=[p['id'] for p in B.values() if p['end']==j and p"'!=b and b['"'last'] in spatial(p,j)]
+  C.append(z)
+ for k in keysR:
+  if not any(0<T[b['i']]-k<.95 for b in rem):lostR.append(pos(k))
+ for k in keysD:
+  e=min(shots,key=lambda z:abs(z['t']-k),default=None)
+  if not e or abs(e['t']-k)>.1:e={}
+  z=pos(k);p=index(k);face=z['face'];h=z['hn'] or face
+  tg=e.get('o')
+  if tg is None:
+   cells=[b[1]+15*b[2] for b in S[p]['bong']]
+   dc,dr=sd.VEC[h]
+   for step in range(1,16):
+    c=z['o']%15+dc*step;r=z['o']//15+dr*step
+    if not (0<=c<15 and 0<=r<13) or S[p]['luoi'][r*15+c]"'!='"'0':break
+    if r*15+c in cells:tg=r*15+c;break
+  bid=next((b[0] for b in S[p]['bong'] if b[1]+b[2]*15==tg),None)
+  z.update(o_b=tg,id=bid,d=e.get('d',dd(tg,z['o']) if tg"'!=None else None),hint=bool(e),turn=next((ms(t-k) for t,h1 in dirs if t>=k and h1!=h and t<k+1.5),None),change=next((ms(T[j]-k) for j in range(p+1,br(T,k+1.5)) if mat(M[j])!=face),None),still=next((ms(T[j]-k) for j in range(p+1,br(T,k+1.5)) if not motion(j)),None),bag=next((ms(T[j]-k) for j in range(p+1,br(T,k+1.0)) if (S[j].get('"'tui') or {}).get('dart',0)<(S[p].get('tui') or {}).get('dart',0)),None))
+  if bid"'!=None:
+   b=B[bid];z.update(**outcome(b),me=b['"'me'],moved=b['moved'])
+   if b['end']"'!=None:
+    j=b['"'end'];z.update(lat=ms(T[j]-k),other=[p['id'] for p in B.values() if p['end']==j and p"'!=b and b['"'last'] in spatial(p,j)],lay=[p['id'] for p in B.values() if p['end']==j and p"'!=b and b['"'last'] in spatial(p,j) and T[j]-T[p['i']]>2.85])
+  E6.append(z)
+ old={};pairs={};allA=[]
+ for k in SP:
+  p=index(k);z=pos(k);i=nn(k,datT,.012);d=dat[i] if i"'!=None else {}
+  z.update(dtDat=ms(d['"'t']-k) if d else None,dat=d.get('o'),kind='space',case=None)
+  if any(T[b['i']]<=k<T[b['end'] or -1] for b in rem):z['kind']='kick'
+  e=min((e for e in ev['pro_mon'] if e.get('kieu')=='dinh'),key=lambda e:abs(e['t']-k),default=None)
+  if e and abs(e['t']-k)<.04:z['kind']='pin'
+  z['prev_gap']=ms(T[p]-T[p-1]) if p else None
+  z['ahead']=[[round(T[j]-k,5),*X[j][:2]] for j in range(p+1,min(len(T),p+5))]
+  z['lenh']=next((h for t,h in reversed(dirs) if t<=k),0)
+  allA.append(z)
+ edges=[]
+ for b in B.values():
+  if not b['me'] or b['r']:continue
+  i=b['i']
+  for m in range(bl(SP,T[i]-.99),bl(SP,T[i])):
+   z=allA[m];dt=T[i]-z['t'];di=dd(z['o'],b['o'])
+   if z['kind']"'!='"'space' or di>3:continue
+   aim=(S[index(z['t'])].get('tre_mang') or .04)+.038
+   edges.append((abs(dt-aim)+.028*di,m,b['id']))
+ used=set()
+ for _,m,id in sorted(edges):
+  z=allA[m];b=B[id]
+  if 'id' in z or id in used:continue
+  used.add(id);i=b['i'];z.update(id=id,o_b=b['o'],hien=G[i],lat=ms(T[i]-z['t']),x_hien=X[i],gap=ms(T[i]-T[i-1]),no=G[b['end']] if b['end']"'!=None else None)
+  pairs[id]=z
+ for b in B.values():
+  if b['"'me'] and not b['r'] and b['id'] not in used:lostA.append([a,b['id'],G[b['i']],b['o']])
+ for z in allA:
+  if z['kind']=='space' and 'id' not in z:
+   z['instant']=[(G[i],o,ms(T[i]-z['t'])) for i,o in cent if 0<T[i]-z['t']<.24 and dd(z['o'],o)<=1 and not any(b['last']==o and b['end']==i for b in B.values())]
+  A.append(z)
+ # ordered A->B. B younger at same sample or before. Use previous map, only real centers.
+ own=[b for b in B.values() if b['me']]
+ for b in own:
+  j=b['end']
+  if j==None:continue
+  zone=spatial(b,j)
+  for c in own:
+   if c==b or c['i']<b['i'] or c['end']"'!=None and c['"'end']<j:continue
+   l=c['i'];q=pairs.get(c['id']);o2=c['o'] if l>=j else c['last'] if not c['moved'] else next(x[1]+x[2]*15 for x in S[j-1]['bong'] if x[0]==c['id'])
+   if o2 not in zone:continue
+   if l>=j and (not q or q['t']>=T[j]):continue
+   f=c['end']
+   P.append(dict(f=a,g=G[j],A=b['id'],B=c['id'],oa=b['last'],ob=o2,d=dd(o2,b['last']),pw=b['p'],age=ms(T[j]-T[l]),A_age=ms(T[j]-T[b['i']]),B_press=ms(T[j]-q['t']) if q else None,lag=ms(T[f]-T[j]) if f"'!=None else None,first=bool(live[j].get(b['"'last'],0)&4),center=bool(live[f].get(c['last'],0)&4) if f"'!=None else False,move=c['"'moved'] or b['moved'],r=b['r'] or c['r'],prev=ms(T[j]-T[j-1]),next_bomb=G[l]))
+  for z in allA[bl(SP,T[j]-1):bl(SP,T[j])]:
+   if z['kind']"'!='"'space' or z.get('id') or z['o'] not in zone or T[j]-z['t']>(S[j]['tre_mang'] or .05)+.115:continue
+   PN.append(dict(f=a,g=G[j],A=b['id'],oa=b['last'],ob=z['o'],cmd=z['g'],ms=ms(T[j]-z['t']),instant=z['instant'],dat=z['dat']))
+ # segment fixed position vs last qd
+ qd=ev['qd'];qi=0;bac='';start=0;runs=[];sat=0
+ for i,t in enumerate(T):
+  while qi<len(qd) and qd[qi]['t']<=t:bac=qd[qi].get('bac');qi+=1
+  valid=bac=='sat_ranh' and not M[i]['nhot'] and not M[i]['guc'] and G[i]>.1
+  if not valid or dist(X[start],X[i])>1 or i==len(T)-1:
+   if T[i]-T[start]>=.25 and i-start>1:
+    runs.append([G[start],G[i],round(t-T[start],3),cell(*X[start][:2]),dx(X[start][0]),dx(X[start][1])])
+   start=i if valid else min(i+1,len(T)-1)
+ Z['runs']=runs;Z['sat']=round(sum(q[2] for q in runs if q[2]>=1),3);Z['stuck']=max((q[2] for q in runs),default=0)
+ Z['sat_count']=sum(e.get('bac')=='sat_ranh' for e in qd)
+ if a.endswith('063435'):
+  for i,t in enumerate(T):
+   if not 34.5<G[i]<35.5:continue
+   n=M[i]
+   if not i or X[i]"'!=X[i-1] or att(i)!=[0,0]:
+    debug.append((G[i],X[i],mat(n),n['"'khien'],n['nhot'],[o for o in live[i] if dd(o,17)<=2],area(i,live[i]),area(i,live[i],2)))
+  for b in B.values():
+   if b['end'] and abs(G[b['end']]-35.08)<1.5:print('F',b['id'],b['me'],b['last'],b['p'],G[b['i']],G[b['end']],17 in spatial(b,b['end']))
+  for e in E:
+   if T[index(e['t'])]<T[0] or not 33.9<G[index(e['t'])]<35.2:continue
+   if e.get('sk') in ('dat','qd','do_luot','do_luot_bo','do_luot_mo'):print('F',G[index(e['t'])],e['sk'],e.get('viec'),e.get('bac'),e.get('duong'),e.get('o'))
+A=[];P=[];PN=[];C=[];E6=[];meta=[];lostA=[];lostR=[];debug=[]
+def run():
+ for f in files:
+  go(f)
+  if S:battle()
+  else:print('no match',name(f))
+  if len(meta)%20==0:print('processed',len(meta))
+run()
+print('DONE',len(A),len(P),len(C),len(E6))
+PY" in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+exec
+/bin/zsh -lc 'cd Bot_auto; export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1; do_dac/nang.sh ~/SacNuocAutoClick/.venv/bin/python -I -B -u -i /private/tmp/hlm36so.x35sT4/nua_hlm.py' in /Users/mai.ngx/BomberTool
+codex
+Tôi đang ghép từng lần nhấn Space với ID bóng và tách riêng lệnh kích, Đinh và lần bấm không thấy bóng. Với tia, tôi sẽ đếm cả số mẫu và số đợt tiếp xúc để một lần đứng yên lâu không làm lệch tỷ lệ.
+exec
+/bin/zsh -lc "cd Bot_auto
+date; sed -n '99,115p' tai_lieu/thiet_ke/pro_nen_tang.md | cut -c1-148; rg -n 'huong|thang|bat_tu|khien' mon/so_dich.py | grep -E 'bat_tu|tu_dong|khien_ms' | head -10 | cut -c1-165; ls do_dac/ban_ghi/*_luot.jsonl.gz | tail -3" in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+Mon Dec 21 06:44:38 +07 2026
+
+#### A6. Sai số và tốc độ
+- **Nói gì.** Tư thế nào cũng phải chừa biên bằng đúng sai số của mình ở tốc đang chạy.
+- **Số.** Vị trí đổi mỗi 8,3 ms: 1,7 px mỗi khung ở tốc 6, 2,2 ở tốc 8, 2,8 ở tốc 10. Nhả phím dừng sau 1 ms nhưng trôi thêm ~2 px. Phím tới màn mìn
+- **Biên đề xuất.** Ngang: nhắm 20 px (biên ±5). Xuống: nhắm 10–13 px (biên trên ≥ 4 px). Góc khi bom đã nằm sẵn: nhắm (22 ; 16) trở ra, vùng rộng. 
+- **Tốc đổi đột ngột.** Sâm hết ở giây 15: tốc tụt 1–4 nấc ngay [ĐO]; Keo: tốc 2 (67 px/s, 7 px mất 0,10 s, 15 px mất 0,22 s); Superman: lên 10. Mọi
+- **Phải đo.** Không cần phép mới; N5 cho ra sai số dừng thật.
+- **Kiểm.** Bậc 1 bài tập: tới điểm cho trước, sai ≤ 2 px, 50 / 50 lần ở tốc 6, 8, 10.
+- **Rủi ro.** Máy bận thì nhịp não dài ra (p99 từng lên 25 ms lúc chạy việc nặng, dính 1 lần): nhịp vừa rồi dài hơn 12 ms thì không vào tư thế hẹp.
+
+#### A7. Bài tập theo bậc ("train kỹ")
+Phòng tập khoá, máy Rất dễ, còn Khiên tự động làm lưới đỡ, dùng lại khung `do_dac/do_dinh_luot.py` (giữ phím của não, làm một lượt thử rồi trả). Bậc
+
+| Bậc | Tập gì | Đạt là |
+|---|---|---|
+| 1 | Tới một điểm (dx, dy) cho trước và giữ 1 giây, ở tốc 6 / 8 / 10 | sai ≤ 2 px, 50 / 50 |
+| 2 | Bom đơn của mình nổ, đứng ở từng vị trí trong bảng A1 (xuống 8 / 10 / 13; ngang 16 / 20 / 24; góc dưới) | 0 dính, 30 / 30 mỗi kiểu; ca đối chứ
+23:DO_CUU = ("kim", "khien", "khien_doi", "khien_tu_dong")
+26:CHAC_DA = {"kim": DEM_DUOC, "khien": DEM_DUOC, "khien_doi": DEM_DUOC, "khien_tu_dong": DEM_DUOC, "lo_xo": DEM_DUOC, "dinh": DOC_THANG, "phi_tieu": KHONG_DOC, "bon
+28:TEN_MON = {"kim": "Kim", "khien": "Khiên", "khien_doi": "Khiên đội", "khien_tu_dong": "Khiên tự động", "lo_xo": "Lò xo", "dinh": "Đinh", "phi_tieu": "Phi tiêu", "
+30:TRUONG = ("minh", "ten", "ma", "huong", "thu", "x", "y", "x2", "y2", "di", "nhot", "song", "guc", "bat_tu", "khien", "bong", "suc", "toc", "hu", "toi_da", "radar"
+160:    __slots__ = ("id", "ten", "ma", "minh", "may", "doi", "td", "c_nhot", "c_khien", "c_kms", "c_bat_tu", "c_song", "c_toi_da", "c_thu", "c_nguyen", "c_radar", "
+162:                 "t_nhot", "px_nhot", "t_thoat", "luot", "du_mau", "lan_cu", "t_bat_tu", "bt_dai", "het", "kh_loai", "dem_bst", "bom_song", "bom_max", "tam_moc",
+170:        self.c_nhot, self.c_khien, self.c_kms, self.c_bat_tu, self.c_song, self.c_toi_da = n["nhot"], n["khien"], n["khien_ms"], n["bat_tu"], n["song"], n["toi_d
+177:        self.t_nhot = self.t_thoat = None; self.t_bat_tu = self.t_roi = self.t_an = self.t_khien = -INF; self.px_nhot = None; self.luot = []; self.du_mau = True;
+230:            td["khien_tu_dong"] = 0
+266:        so.t_bat_tu = so.t_roi = so.t_an = so.t_khien = so.kt_dau = -INF
+do_dac/ban_ghi/20261221_060913_luot.jsonl.gz
+do_dac/ban_ghi/20261221_063435_luot.jsonl.gz
+do_dac/ban_ghi/20261221_063748_luot.jsonl.gz
+
+exec
+/bin/zsh -lc "cd Bot_auto
+cat > /private/tmp/hlm36so.x35sT4/giaotiah.py <<'PY'
+hitrows=[];frames=Counter();eps=[];duals=[];grids=Counter()
+def band(x):
+ return 0 if x<200 else 1 if x<280 else 2 if x<316 else 3 if x<=350 else 4
+def overlap(x,y,live):
+ c0=int((x-16)//40);c1=int((x+16-.00001)//40);r0=int((y+4)//40);r1=int((y+19-.00001)//40)
+ D=[];a=0;mask=0
+ for c in range(c0,c1+1):
+  if not 0<=c<15:continue
+  for r in range(r0,r1+1):
+   o=r*15+c
+   if o in live:
+    u=(min(x+16,c*40+40)-max(x-16,c*40))*(min(y+19,r*40+40)-max(y+4,r*40))
+    if u>0:D.append((o,round(u,3)));a+=u;mask|=live[o]
+ return round(a,3),mask,D
+def prepB():
+ man=[e['t'] for e in E if (e.get('sk') in ['pro_bam','dung_mon'] and e.get('mon') in ['tshield','shield','shieldplus']) or keys(e)[0] in [84,85] and keys(e)[1]]
+ fly=[e['t'] for e in E if e.get('sk')=='pro_lo_xo' or keys(e)==[83,1]]
+ ds=[{} for _ in S]
+ for i,s in enumerate(S):
+  ds[i]={z['id']:z for z in s['nguoi']}
+ for id in set().union(*(set(d) for d in ds)):
+  N=[d.get(id) for d in ds];me=next(n for n in N if n)['minh']
+  who='minh' if me else 'may'
+  hlist=[];u=[];p=None
+  for i,n in enumerate(N):
+   if not (p and n and p['song'] and not p['guc'] and not p['nhot']):
+    p=n;u.append(False);continue
+   hit='nhot' if n['nhot'] else 'khien' if n['khien'] and not p['khien'] else None
+   if hit=='khien' and me and man and br(man,T[i]+.025)>bl(man,T[i]-.65):hit='tay'
+   able=not p['khien'] and not p['bat_tu'] and not (me and fly and br(fly,T[i]-.04)>bl(fly,T[i]-.5))
+   if hit and able:hlist.append((i,hit))
+   u.append(able and hit"'!='"'tay')
+   p=n
+  windows={0:[],2:[]}
+  for k,(xx,yy) in enumerate((('x','y'),('x2','y2'))):
+   traj=windows[2*k];records=[]
+   for i,n in enumerate(N):
+    if not n or not live[i]:continue
+    x,y=n[xx],n[yy];v,mask,cells=overlap(x,y,live[i])
+    if not v:continue
+    j=max(0,br(T,T[i]-.05)-1);p=N[j] or n
+    mv=int(abs(x-p[xx])+abs(y-p[yy])>1)
+    if v<480:frames[who,2*k,mask,mv,band(v),int(u[i])]+=1
+    if not u[i]:continue
+    if len(cells)>1 and max(q[1] for q in cells)<316 and v>=316:
+     duals.append([a,G[i],who,id,2*k,x,y,v,mask,cells])
+    if not traj or T[i]-T[traj[-1][-1][0]]>.085:traj.append([])
+    traj[-1].append((i,v,mask,mv,cells))
+   byhit={}
+   for w,h in hlist:
+    choices=[(max(0,T[w]-T[g[-1][0]],T[g[0][0]]-T[w]),j) for j,g in enumerate(traj) if T[g[0][0]]<=T[w]+.018 and T[g[-1][0]]>=T[w]-.12]
+    if choices:byhit[min(choices)[1]]=(w,h)
+   for j,g in enumerate(traj):
+    w,h=byhit.get(j,(None,None))
+    i,v,mask,mv,cells=max(g,key=lambda z:z[1]);n=N[i]
+    maskall=0
+    for b in g:maskall|=b[2]
+    row=dict(f=a,who=who,id=id,k=2*k,begin=G[g[0][0]],end=G[g[-1][0]],g=G[i],area=v,mask=mask,allmask=maskall,mv=mv,hit=h,hit_g=G[w] if w"'!=None else None,lag=ms(T[w]-T[i]) if w!=None else None,pos=xy(n),cells=cells,n=len(g),partial=any(z[1]<480 for z in g),toc=n['"'toc'],other=overlap(n['x' if k else 'x2'],n['y' if k else 'y2'],live[i])[0])
+    eps.append(row)
+  for w,h in hlist:
+   n=N[w]
+   vals=[]
+   for xx,yy in [('x','y'),('x2','y2')]:
+    def ar(i):return overlap(N[i][xx],N[i][yy],live[i])[0] if N[i] else 0
+    vals.append([ar(w),max(ar(i) for i in range(bl(T,T[w]-.1),br(T,T[w]+.05)))])
+   hitrows.append(dict(f=a,g=G[w],who=who,id=id,kieu=h,area=vals,pos=xy(n)))
+def runB():
+ for m,f in enumerate(files):
+  go(f)
+  if S:prepB()
+  if m%20==19:print('doneB',m+1)
+ print(len(eps),len(hitrows),len(duals))
+
+PY" in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+exec
+/bin/zsh -lc "cd Bot_auto
+date; rg -n 'thứ tự|N8|trước khi.*hiện|chưa hiện|vừa thả|mới hiện|0,15 s' do_dac/SO_DO.md tai_lieu/thiet_ke/pro_nen_tang.md | head -11 | cut -c1-180; sed -n '40,59p' do_dac/doc_game.py; rg -n 'Dinh|pin|remote|phi_tieu|0x5c' mon/so_dich.py | head -15 | cut -c1-162; ls do_dac/ban_ghi/*_luot* | tail -3" in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+Mon Dec 21 06:46:29 +07 2026
+do_dac/SO_DO.md:129:- **`bst` (+0x88) = số thứ tự bóng của riêng người đó**, +1 mỗi quả, không nhảy số: cả 4 máy và mình đều liền mạch 1..n ở cả 2 trận.
+tai_lieu/thiet_ke/pro_nen_tang.md:83:- **Tính thế nào.** Điều kiện ô: khối 2 × 2 gồm ô thả, ô bên, ô dưới, ô chéo đều đi được; ô chéo không có tia nào trong 0,8 s sau lúc nổ. Kiểu 
+tai_lieu/thiet_ke/pro_nen_tang.md:84:- **Phải đo.** N3 (bom rơi ô nào theo từng px lệch xuống 12–19 và lệch ngang 13–19, tách đứng yên / đang đi; hai công thức `y // 40` và `(y + 4
+tai_lieu/thiet_ke/pro_nen_tang.md:134:#### B2. Nhảy để nối: nhảy qua VẬT CHE, không phải lúc nào cũng qua quả vừa thả
+tai_lieu/thiet_ke/pro_nen_tang.md:137:- **Tính thế nào.** Bấm Space, 0,03 s sau bấm Lò xo. Bay từ khoảng +0,09 s tới +0,42 s tính từ Space. Cụm nổ phải rơi trong khoảng đó, và bom 
+tai_lieu/thiet_ke/pro_nen_tang.md:193:  - Khiên mình: trước mọi việc dựa vào khiên, tính `t_ra` = lúc diện tích chồng của thân với mọi tia còn cháy (kể cả đợt nổ lây kế tiếp, mỗi ô
+tai_lieu/thiet_ke/pro_nen_tang.md:275:| Phản ứng với bom mới | rời vùng sau trung vị 0,23 s | số tạm 0,15 s; mắt không kịp với đòn nổ tức thì | tham số theo đối thủ (F2) |
+tai_lieu/thiet_ke/pro_nen_tang.md:284:- **Nói gì.** 0,15 s chỉ để khởi động. Bản ghi mỗi trận đã chứa toàn bộ trạng thái từng nhịp, nên không phải ghi thêm gì lúc đánh: một script 
+tai_lieu/thiet_ke/pro_nen_tang.md:285:- **Vì sao.** Người dùng 20/12: "mắt người không phản ứng nhanh kịp… cái thông số 0,15 sau này cho đi đánh rank để train với người thật sẽ phả
+tai_lieu/thiet_ke/pro_nen_tang.md:301:  1. Vào trận: đọc tên địch (danh sách phòng đọc được từ bộ nhớ), nạp hồ sơ riêng; chưa có thì dùng số chung của người; chưa có nữa thì 0,15 s
+tai_lieu/thiet_ke/pro_nen_tang.md:352:  1. **Nhìn chậm:** mọi thứ MỚI do đối phương gây ra (bom mới, tia nổ sớm, đối phương đổi hướng, món đặt sàn) tới não nó sau một độ trễ rút ng
+
+
+def giai_nguoi(e, id_minh):
+    x, y, x2, y2 = struct.unpack_from("<4f", e, 0x78)
+    bong, suc, toc = struct.unpack_from("<3i", e, 0xac)
+    return {"minh": chuoi(e, 0) == id_minh, "ten": chuoi(e, 0x18), "ma": chuoi(e, 0x30), "huong": chuoi(e, 0x48), "thu": chuoi(e, 0x60),
+            "x": x, "y": y, "x2": x2, "y2": y2, "di": e[0xa0], "nhot": e[0xa1], "song": e[0xa2], "guc": e[0xa3],
+            "bat_tu": e[0xa6], "khien": e[0xa7], "bong": bong, "suc": suc, "toc": toc, "hu": e[0xd0], "toi_da": e[0xd7],
+            "radar": struct.unpack_from("<i", e, 0xd8)[0], "khien_ms": struct.unpack_from("<i", e, 0xdc)[0], "nguyen": chuoi(e, 0xb8), "id": chuoi(e, 0)}
+
+
+class DocGame:
+    def __init__(self, pid, cho=5.0):
+        self.pid = int(pid)
+        self.s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM); self.s.settimeout(cho)
+        self.s.connect(f"/tmp/sacnuoc_bonho_{pid}.sock")
+        self.f = self.s.makefile("rb", buffering=1 << 16)
+        self.s.sendall(b"anh\n"); self.goc = None
+        while True:
+            d = self.f.readline().decode(errors="replace").rstrip("\n")
+24:DO_DANH = ("lo_xo", "dinh", "phi_tieu", "bong_dk", "bay_chuot", "keo", "vo_chuoi", "tang_hinh", "khoan", "sam", "radar")
+26:CHAC_DA = {"kim": DEM_DUOC, "khien": DEM_DUOC, "khien_doi": DEM_DUOC, "khien_tu_dong": DEM_DUOC, "lo_xo": DEM_DUOC, "dinh": DOC_THANG, "phi_tieu": KHONG_DOC, "
+28:TEN_MON = {"kim": "Kim", "khien": "Khiên", "khien_doi": "Khiên đội", "khien_tu_dong": "Khiên tự động", "lo_xo": "Lò xo", "dinh": "Đinh", "phi_tieu": "Phi tiêu"
+110:    truong = ("pet", "thoat", "thoat_vt", "khien_doi", "phi_tieu")
+122:                if "phi_tieu" in d: phat.append((d["t"], d["phi_tieu"]))
+128:                if "phi_tieu" in doi_gio: phat.append((doi_gio["t_mau"], doi_gio["phi_tieu"]))
+200:        self.loai_bay = {a: b for a, b in t["bay"].items() if a != "_"}; self.dh = t["dong_ho"]; self.px_ts = t["phan_xa"]; self.pt = t["phi_tieu"]
+458:        if s.get("phi_tieu") is not None: self._tieu_bay(s["phi_tieu"], t)
+856:        if tho is not None and len(tho) >= 0x90: bst = _I.unpack_from(tho, 0x88)[0]; dk = tho[0x5c]; hb = chuoi(tho, 0x60) or ""
+928:        elif any(r1 * COT + c1 == o and loai == "pin" for c1, r1, loai, _ in self.bay): self._kich_thich(z, t, goi, "dinh", tn=t)
+1010:        if self.tieu_cu is None and not any(z["tam_an"] for z in ds): self._phi_tieu(ds, t0)
+1026:            if so: so.nghi_dung["phi_tieu"] = so.nghi_dung.get("phi_tieu", 0) + 1
+1032:            self._sk("phi_tieu_bay", so, **phat)
+1037:        self._sk("phi_tieu_kq", None, **phat)
+1040:    def _phi_tieu(self, ds, t0):
+do_dac/ban_ghi/20261221_060913_luot.jsonl.gz
+do_dac/ban_ghi/20261221_063435_luot.jsonl.gz
+do_dac/ban_ghi/20261221_063748_luot.jsonl.gz
+
+exec
+/bin/zsh -lc "cd Bot_auto
+cat > /private/tmp/hlm36so.x35sT4/latehlm.py <<'PY'
+def checkD(f):
+ global ZP
+ go(f)
+ if not S:return
+ bmap=defaultdict(list)
+ for b in B.values():
+  if b['me']:bmap[b['end']].append(b)
+ R=[p for p in P if p['f']==a]
+ ids={(z['A'],z['B']) for z in R}
+ for j,bb in bmap.items():
+  if j==None:continue
+  for b in bb:
+   zone=spatial(b,j)
+   for u in bb:
+    if u==b or u['last'] not in zone or (b['id'],u['id']) in ids:continue
+    REV.append(dict(f=a,g=G[j],A=b['id'],B=u['id'],oa=b['last'],ob=u['last'],age=ms(T[j]-T[u['i']]),A_age=ms(T[j]-T[b['i']]),first=bool(live[j].get(b['last'],0)&4),center=bool(live[j].get(u['last'],0)&4),move=b['moved'] or u['moved'],lag=0))
+ for p in R:
+  b=B[p['A']];c=B[p['B']];j=b['end'];k=c['i'];l=c['end'];o=p['oa'];x=p['ob']
+  signs=(o%15-x%15,o//15-x//15);h=[(p['d'],0),(0,p['d']),(-p['d'],0),(0,-p['d'])].index(signs)
+  near=range(j,br(T,T[j]+.48))
+  def ray(i):return any(15*r+cc==x and lh and hh==h and time>.25 for cc,r,time,lh,hh in S[i]['tia'])
+  p['ray_at_B']=next((ms(T[i]-T[j]) for i in near if ray(i)),None)
+  p['simultaneous']=len(bb) if False else len(bmap[j])
+  p['A_start']=G[b['i']];p['B_start']=G[k]
+  p['real_t']=T[j]
+  p['B_prev']=ms(T[k]-T[k-1])
+  p['B_solid']=bool(c['me'] and not c['moved'])
+  p['ia']=bool(b['r']);p['ib']=bool(c['r'])
+  p['fuse_A']=round((S[j]['gio']-S[b['i']]['gio'])*1000)
+  if p['lag']"'!=0:
+   p['"'B_here_during_ray']=any(k<=i<(l or 999999) and ray(i) for i in near)
+   p['B_bay']=sorted(set(q[4] for i in range(max(j-2,k),min(j+3,len(T))) for q in S[i]['bong'] if q[0]==p['B']))
+   p['B_toi']=round((G[j]-G[k])*1000);p['B_tuoi']=round((G[l]-G[k])*1000) if l else None
+   p['Bstatus']=next(([q[3],q[4],q[5]] for q in S[max(j,k)]['bong'] if q[0]==p['B']),None)
+ if a.endswith('063435'):
+  for i,t in enumerate(T):
+   if not 33.94<G[i]<35.16:continue
+   if i==0 or X[i]"'!=X[i-1] or att(i)!=[0,0] or live[i]!=live[i-1]:
+    fault.append([G[i],X[i],mat(M[i]),M[i]['"'khien'],M[i]['nhot'],[(r*15+c,hh,l,w) for c,r,w,l,hh in S[i]['tia'] if dd(17,r*15+c)<3 and w>.25],area(i,live[i]),area(i,live[i],2)])
+  for i,t in enumerate(T):
+   if 35.015<=G[i]<35.024:print('Fboard',S[i]['luoi'][:75],[(b[0],b[1]+15*b[2]) for b in S[i]['bong']])
+  print('Fkeys',[(G[index(e['t'])],keys(e)[0]) for e in ev['phim'] if 33.94<G[index(e['t'])]<35.16 and keys(e)[1]][-16:])
+ for z in C:
+  if z['f']"'!=a:continue
+  z['"'died']=any(u for u in z['foreign'] if T[B[u]['end']]-T[B[u]['i']]>2.84)
+  z['last_hit']=ms(T[B[z['id']]['end']]-z['kick'][-1]['t'])
+  z['turn1']=M[index(z['kick'][0]['t'])]['di']
+  z['before']=[(round(G[index(e['t'])],3),e.get('kieu')) for e in ev['pro_mon'] if z['t']<e['t']<z['t_no']+.02]
+ for z in E6:
+  if z['f']"'!=a:continue
+  z['"'nhan']=next((ms(T[i]-z['t']) for i in range(index(z['t'])+1,br(T,z['t']+1.)) if list(sd.VEC[z['hn']])"'!=S[i]['"'huong_nhan']),None)
+  z['still_ms']=sum(ms(T[i]-T[i-1]) for i in range(index(z['t'])+1,br(T,min(z['t']+.12,z['t_no']))) if dist(X[i],X[i-1])<.1)
+  z['no_dinh']=any(u for u in ev['pro_mon'] if u['kieu']=='dinh' and 0<=z['t_no']-u['t']<.4)
+def after():
+ global REV,fault
+ REV=[];fault=[]
+ for f in files:
+  if any(d['f']==name(f) for d in P) or name(f).endswith('063435'):checkD(f)
+ print('doneD',len(REV))
+
+PY" in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+exec
+/bin/zsh -lc "cd Bot_auto
+cat > /private/tmp/hlm36so.x35sT4/tabhlm.py <<'PY'
+def move(z,k='h'):
+ h=z[k];return sd.VEC[h] if h else (0,0)
+def rel(z,k='h'):
+ dc,dr=move(z,k);return round(z['dx']*dc+z['dy']*dr,2)
+def delta(z):
+ return z['o_b']%15-z['o']%15,z['o_b']//15-z['o']//15
+def classify(z):
+ dc,dr=move(z);a,b=delta(z)
+ if a==b==0:return '='
+ if not z['h']:return 'im'
+ if (a,b)==(dc,dr):return '+'
+ if (a,b)==(-dc,-dr):return '-'
+ return 'side'
+def ahead(z,k):
+ pts=[[0,z['x'],z['y']]]+z['ahead']
+ j=min(range(len(pts)),key=lambda j:abs(pts[j][0]-.001*k))
+ return cell(*pts[j][1:])
+def proj(z,d,sv=False,k='h',xshift=0,yshift=0):
+ dc,dr=move(z,k);r=z['speed']*d/30
+ return cell(z['x2' if sv else 'x']+dc*r+xshift,z['y2' if sv else 'y']+dr*r+yshift)
+def ag(zs):
+ return [len(zs),sum(z['o']==z['o_b'] for z in zs),sum(z['sv']==z['o_b'] for z in zs),dict(Counter(classify(z) for z in zs))]
+AA=[z for z in A if z.get('id')"'!=None]
+def clean(z):return 35<=z['"'lat']<=130 and 0<=z['dt']<=15 and z['gap']<=25 and z['prev_gap']<=25
+AC=list(filter(clean,AA))
+AT=[z for z in AC if z['h'] and z['h']==z['hn']==z['face'] and z['di']]
+AZ=[z for z in AC if not z['h']]
+def status():
+ print(len(AA),stats([z['dt'] for z in AA]),ag(AA),ag(AC),ag(AT),ag(AZ))
+ for zs in [AA,AC,AT,AZ]:
+  if not zs:continue
+  print('acc',len(zs),[(k,sum(proj(z,k)==z['o_b'] for z in zs)) for k in [0,5,8,10,12,14,16,18,20]],'sv',[(k,sum(proj(z,k,True)==z['o_b'] for z in zs)) for k in [40,60,75,85,100]],'y4',sum(proj(z,0,yshift=4)==z['o_b'] for z in zs),'tt',[(k,sum(ahead(z,k)==z['o_b'] for z in zs)) for k in [5,10,15,20,25]])
+ print('toc')
+ for sp in [2,6,7,8,9,10]:
+  zs=[z for z in AC if z['speed']==sp];fs=[z for z in AT if z['speed']==sp]
+  print(sp,ag(zs),ag(fs),stats([rel(z) for z in fs if classify(z)=='+']))
+ print('back',[(z['f'][-6:],z['g'],z['h'],z['hn'],z['face'],z['dx'],z['dy'],z['dt'],z['lat'],z['o'],z['o_b']) for z in AA if classify(z)=='-'][:12])
+ print('still',[(z['f'][-6:],z['g'],z['hn'],z['dx'],z['dy'],z['dt'],z['lat'],z['o'],z['o_b']) for z in AZ if z['o']"'!=z['"'o_b']][:12])
+ print('edge',[(z['f'][-6:],z['g'],z['dx'],z['dy'],z['speed'],z['h'],z['hn'],z['o'],z['o_b']) for z in AA if z['f'].endswith('luot') or z['f']>='20261221_05' and not z.get('dat')][:18])
+status()
+def epstat(ds):
+ return [(sum(z['hit'] in ('nhot','khien') for z in ds if band(z['area'])==b),sum(1 for z in ds if band(z['area'])==b)) for b in range(5)]
+def bstat():
+ for who in ['minh','may']:
+  for k in [0,2]:
+   v=[z for z in eps if z['who']==who and z['k']==k]
+   print(who,k,len(v),Counter(z['hit'] for z in v),epstat([z for z in v if z['area']<480]),'full',epstat([z for z in v if z['area']==480])[-1])
+   for mask in [1,2,'else']:
+    print(mask,*[epstat([z for z in v if z['area']<480 and z['mv']==mv and (z['mask']==mask if mask"'!='"'else' else z['mask']>2)]) for mv in [0,1]])
+   for ht in ['nhot','khien','tay']:
+    q=[z for z in hitrows if z['who']==who and z['kieu']==ht];print(ht,len(q),[sum(z['area'][k//2][j]>=316 for z in q) for j in [0,1]])
+ print('odd',[(z['f'][-6:],z['g'],z['area'],z['mask'],z['hit'],z['hit_g'],z['pos'][:2]) for z in eps if z['who']=='minh' and z['k']==0 and (z['area']>=316 and not z['hit'] or z['area']<316 and z['hit'] and z['hit']"'!='"'tay')][:23])
+ print('N1',Counter((z[2],z[4],z[8]) for z in duals))
+bstat()
+PY" in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+codex
+Số đứng yên đang ủng hộ cách lấy ô theo `(x, y + 4)`. Trong nhóm có mẫu sát lúc bấm, cách này khớp 515/515 lần đứng yên. Khi đang chạy vẫn có ngoại lệ, nên tôi đang kiểm các lần đặt sau lưng và những pha vừa đổi hướng.
+exec
+/bin/zsh -lc "cd Bot_auto
+date; ps -Ao pid,etime,pcpu,rss,comm | grep -E 'Python|python3' | head -10; ls do_dac/ban_ghi/*_luot.jsonl.gz | tail -3" in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+Mon Dec 21 06:48:45 +07 2026
+zsh:2: operation not permitted: ps
+do_dac/ban_ghi/20261221_060913_luot.jsonl.gz
+do_dac/ban_ghi/20261221_063435_luot.jsonl.gz
+do_dac/ban_ghi/20261221_063748_luot.jsonl.gz
+
+exec
+/bin/zsh -lc "cd Bot_auto
+cat > /private/tmp/hlm36so.x35sT4/qhlm.py <<'PY'
+def pre(z,k=0):
+ return cell(z['x'],z['y']+k)
+def aerr(z):
+ return pre(z,4)"'!=z['"'o_b']
+def summarizeA():
+ print('all',Counter((not z['h'],aerr(z),classify(z)) for z in AA))
+ for ss in [AA,AZ,AC,AT]:
+  print('g',len(ss),'dy',[(k,sum(pre(z,k)"'!=z['"'o_b'] for z in ss)) for k in [-1,0,1,2,3,4,5,6,7,8,11.5]],'xbound',stats([abs(z['dx']) for z in ss]),'ybound',stats([z['dy'] for z in ss]))
+  for k in [0,5,8,10,12,15,20]:
+   print(k,sum(proj(z,k,yshift=4)"'!=z['"'o_b'] for z in ss),end=',')
+  print()
+ print('AZ+',[(z['dy'],z['o_b']-z['o']) for z in AZ if z['dy']>=14.5])
+ print('odd',[(z['f'][-6:],z['g'],z['speed'],z['face'],z['h'],z['lenh'],z['dx'],z['dy'],z['o'],z['o_b'],z['lat'],z['sv']) for z in AC if aerr(z)])
+ print('groups',[(d['f'][-6:],d['g'],d['id'],d['h'],d['turn1'],d['kick'][0]['h'],d['kick'][0]['delay']) for d in C if len(d['kick'])>1])
+ print('E',[(d['f'][-6:],d['g'],d['d'],d['lat'],d['turn'],d['age'],d['lay']) for d in E6 if d['lat']>550 or d['age']>2850 or d['lay']])
+ print('hit',[(z['f'][-6:],z['g'],z['who'],z['area']) for z in hitrows if z['kieu']=='nhot' and (z['who']=='minh' or z['area'][1][0]<316)])
+summarizeA()
+PY" in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+exec
+/bin/zsh -lc "cd Bot_auto
+cat > /private/tmp/hlm36so.x35sT4/qhlm.py <<'PY'
+for p in P:
+ if p['lag']"'!=0 or p['"'age']<=0:print(p['f'][-6:],p['g'],p['A'],p['B'],p['oa'],p['ob'],p['age'],p['B_toi'],p['d'],p['ray_at_B'],p['B_here_during_ray'],p['B_bay'],p['A_age'],p['B_prev'],p['prev'])
+print('fault',[(z[0],z[1][:2],z[2],z[5]) for z in fault if 34.94<z[0]<35.12][:9])
+print('n',len([d for d in P if d['age']<=0]),'lag',stats([z['lag'] for z in P if z['lag']"'!=None]))
+print('"'t',[(z['f'],z['g'],z['age'],z['lat'],z['nhot'],z['bat']) for z in E6 if z['nhot'] or z['bat']])
+print('ext',[(z['f'][-6:],z['g'],z['h'],z['dy'],z['dx'],z['o'],z['o_b'],z['lat']) for z in AA if not z['h'] and aerr(z)])
+PY" in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+exec
+/bin/zsh -lc "cd Bot_auto
+cat > /private/tmp/hlm36so.x35sT4/qhlm.py <<'PY'
+for z in C:
+ if len(z['kick'])>1:
+  print(z['f'][-6:],z['id'],z['o_b'],z['kick'][0]['o'],z['cum'],z['before'],[b[1:] for b in lostA if b[0]==z['f'] and abs(b[2]-z['hien'])<.4])
+print('lost',Counter(f[0] for f in lostA))
+for z in A:
+ if z.get('id') and classify(z)"'!='"'=' and z['h'] and z['o_b']"'!=pre(z,4):
+  print(z['"'f'][-6:],z['g'],z['id'],z['h'],z['face'],z['o'],z['sv'],z['o_b'],z['lat'],z['dt'])
+print('inv',sum(z['hien']>u['hien'] for z,u in zip(AA,AA[1:]) if z['f']==u['f']))
+PY" in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+exec
+/bin/zsh -lc "cd Bot_auto
+cat > /private/tmp/hlm36so.x35sT4/qhlm.py <<'PY'
+print('bad',[(z['f'][-6:],z['g'],z['dy'],z['dx'],z['lat'],z['o'],z['o_b']) for z in AA if z['dy']>=14 and z['h']][:16])
+for z in [z for z in AA if z['f'].endswith('072921') and classify(z)=='-']:print(z)
+print('mini',[(d['f'][-6:],d['g'],d['kieu'],d['area']) for d in hitrows if d['who']=='minh' and d['kieu']"'!='"'tay'])
+print('minh high',[(z['f'][-6:],z['g'],z['area'],z['hit'],z['pos'][:2]) for z in eps if z['who']=='minh' and z['k']==0 and z['area']>=316])
+print('earliest',[(z['f'][-6:],z['g'],z['A'],z['B'],z['age'],z['lag']) for z in sorted(P,key=lambda z:z['age'])[:18]])
+print([(z['f'][-6:],z['g'],z['age'],z['lag']) for z in P if z['age']>0 and not z['first']])
+PY" in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+exec
+/bin/zsh -lc "cd Bot_auto
+cat > /private/tmp/hlm36so.x35sT4/qhlm.py <<'PY'
+def inspect_hits():
+ for f in files:
+  zz=[z for z in eps if z['f']==name(f) and z['who']=='minh' and z['k']==0 and z['area']>=316 and z['hit'] not in ['nhot','khien']]
+  qs=[z for z in hitrows if z['f']==name(f) and z['who']=='minh' and z['kieu']=='tay' and z['area'][0][1]>=316]
+  if not zz and not qs and not name(f).endswith('091251'):continue
+  go(f)
+  print(a[-6:],'other',[(u['g'],u['area']) for u in qs])
+  for z in zz:
+   g=z['g'];k=bl(G,g);t=T[k]
+   print(g,z['area'],z['hit'],z['hit_g'],[(G[index(e['t'])],e.get('mon'),e.get('sk')) for e in E if -.75<e['t']-t<.65 and e.get('sk') in ('pro_bam','pro_khien_cuu','dinh','pro_khien_lao','dung_mon')])
+   print('flag',[(G[j],M[j]['khien'],M[j]['bat_tu'],M[j]['khien_ms']) for j in range(bl(T,t-.1),br(T,t+1.4)) if (M[j]['khien'],M[j]['bat_tu'])"'!=(M[j-1]['"'khien'],M[j-1]['bat_tu'])])
+   print('tui',[(G[j],[(m,S[j]['tui'].get(m)) for m in ['tshield','shield','shieldplus','autoshield','cautoshield'] if S[j]['tui'].get(m)"'!=S[j-1]['"'tui'].get(m)]) for j in range(bl(T,t-.36),br(T,t+2)) if S[j].get('tui') and S[j]['tui']"'!=S[j-1]['"'tui']])
+  if a.endswith('091251'):
+   print('lag',[(z['g'],z['kieu'],z['area'][0]) for z in hitrows if z['f']==a and z['who']=='minh'])
+inspect_hits()
+PY" in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+exec
+/bin/zsh -lc "cd Bot_auto
+cat > /private/tmp/hlm36so.x35sT4/qhlm.py <<'PY'
+for f in files:
+ if name(f)[-6:] not in ('114733','130312','091251','063435','132145','123628'):continue
+ go(f)
+ print(a,[(G[index(e['t'])],e.get('vi'),e.get('loai')) for e in ev['dinh']][:16])
+ print('auto',[(G[i],s['tui'].get('autoshield'),s['tui'].get('cautoshield')) for i,s in enumerate(S) if i and s.get('tui') and s.get('tui')"'!=S[i-1].get('"'tui') and any(s['tui'].get(k)"'!=S[i-1]['"'tui'].get(k) for k in ['autoshield','cautoshield'])])
+ print('rises',[(G[i],n['khien'],n['nhot'],n['bat_tu'],area(i,live[i]),n['thu']) for i,n in enumerate(M) if i and any(n[k] and not M[i-1][k] for k in ['khien','nhot','bat_tu'])][:16])
+ if a.endswith('063435'):
+  print('around',[(G[i],X[i][:2],M[i]['huong'],s['huong_nhan']) for i,s in enumerate(S) if 34.55<G[i]<35.046 and (X[i]"'!=X[i-1] or s['"'huong_nhan']"'!=S[i-1]['"'huong_nhan'])])
+  print('cmd',[(G[index(e['t'])],e['viec'],e['dich'],e['bac'],e['duong'][:4]) for e in ev['qd'] if 32<G[index(e['t'])]<35.2][-8:])
+PY" in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+exec
+/bin/zsh -lc "cd Bot_auto
+cat > /private/tmp/hlm36so.x35sT4/qhlm.py <<'PY'
+go(next(f for f in files if '101333' in name(f)))
+print('101333',[(e['mon'],G[index(e['t'])]) for e in ev['pro_bam']][:20])
+print('B',[(u['id'],u['o'],G[u['i']],u['r']) for u in B.values() if u['me']][:23])
+print('sp',[(z['g'],z['o'],z.get('id'),z['kind']) for z in A if z['f']==a][:25])
+print('Fnear',[(z['f'][-6:],z['g'],z.get('o'),z.get('kind'),z.get('instant')) for z in A if z.get('instant')])
+print('invalid',[(z['f'][-6:],z['g'],z['h'],z['dy'],z['dat']) for z in A if z['kind']=='space' and 'id' not in z and z['f'].startswith('20261221_0')][:9])
+print('rt',[(z['f'][-6:],z['g'],z['age'],z['d'],z['lat'],z['A'],z['bag'],z['turn']) for z in E6 if z['age']>2400 and z['lat']<=560])
+PY" in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+exec
+/bin/zsh -lc "cd Bot_auto
+cat > /private/tmp/hlm36so.x35sT4/do2hlm.py <<'PY'
+hitrows=[];frames=Counter();eps=[];duals=[];grids=Counter()
+def band(x):
+ return 0 if x<200 else 1 if x<280 else 2 if x<316 else 3 if x<=350 else 4
+def overlap(x,y,live):
+ c0=int((x-16)//40);c1=int((x+16-.00001)//40);r0=int((y+4)//40);r1=int((y+19-.00001)//40)
+ D=[];a=0;mask=0
+ for c in range(c0,c1+1):
+  if not 0<=c<15:continue
+  for r in range(r0,r1+1):
+   o=r*15+c
+   if o in live:
+    u=(min(x+16,c*40+40)-max(x-16,c*40))*(min(y+19,r*40+40)-max(y+4,r*40))
+    if u>0:D.append((o,round(u,3)));a+=u;mask|=live[o]
+ return round(a,3),mask,D
+def prepB():
+ man=[e['t'] for e in E if (e.get('sk') in ['pro_bam','dung_mon'] and e.get('mon') in ['tshield','shield','shieldplus']) or keys(e)[0] in [84,85] and keys(e)[1]]
+ fly=[e['t'] for e in E if e.get('sk')=='pro_lo_xo' or keys(e)==[83,1]]
+ ds=[{} for _ in S]
+ bags=[];auto=[];prevbag={}
+ for i,s in enumerate(S):
+  if s.get('tui') and s['tui']"'!=prevbag:
+   for k in ('"'autoshield','cautoshield','tshield','shield','shieldplus'):
+    l=s['tui'].get(k)
+    if l"'!=None and l<prevbag.get(k,l):
+     (auto if '"'auto' in k else bags).append(T[i])
+   prevbag=s['tui']
+  ds[i]={z['id']:z for z in s['nguoi']}
+ for id in set().union(*(set(d) for d in ds)):
+  N=[d.get(id) for d in ds];me=next(n for n in N if n)['minh']
+  who='minh' if me else 'may'
+  hlist=[];u=[];p=None
+  for i,n in enumerate(N):
+   if not (p and n and p['song'] and not p['guc'] and not p['nhot']):
+    p=n;u.append(False);continue
+   hit='nhot' if n['nhot'] else 'khien' if n['khien'] and not p['khien'] else None
+   if hit=='khien' and me and man and br(man,T[i]+.025)>bl(man,T[i]-.65) and not (br(auto,T[i]+.65)>bl(auto,T[i]-.08)):hit='tay'
+   if not hit and me and p['thu'] and not n['thu'] and n['bat_tu'] and not p['bat_tu']:hit='mat_thu'
+   if me and ((hit and hit"'!='"'tay') or (n['khien'] and not p['khien']) or n['khien_ms']>p['khien_ms']+500):
+    ky.append([a,G[i],hit,round(n['khien_ms']),area(i,live[i]),any(abs(T[i]-k)<.65 for k in auto),any(abs(T[i]-k)<.65 for k in bags)])
+   able=not p['khien'] and not p['bat_tu'] and not (me and not hit and fly and br(fly,T[i]-.07)>bl(fly,T[i]-.45))
+   if hit and able:hlist.append((i,hit))
+   u.append(able and hit"'!='"'tay')
+   p=n
+  windows={0:[],2:[]}
+  for k,(xx,yy) in enumerate((('x','y'),('x2','y2'))):
+   traj=windows[2*k];records=[]
+   for i,n in enumerate(N):
+    if not n or not live[i]:continue
+    x,y=n[xx],n[yy];v,mask,cells=overlap(x,y,live[i])
+    if not v:continue
+    j=max(0,br(T,T[i]-.05)-1);p=N[j] or n
+    mv=int(abs(x-p[xx])+abs(y-p[yy])>1)
+    if v<480:frames[who,2*k,mask,mv,band(v),int(u[i])]+=1
+    if not u[i]:continue
+    if len(cells)>1 and max(q[1] for q in cells)<316 and v>=316:
+     duals.append([a,G[i],who,id,2*k,x,y,v,mask,cells])
+    if not traj or T[i]-T[traj[-1][-1][0]]>.085:traj.append([])
+    traj[-1].append((i,v,mask,mv,cells))
+   byhit={}
+   for w,h in hlist:
+    choices=[(max(0,T[w]-T[g[-1][0]],T[g[0][0]]-T[w]),j) for j,g in enumerate(traj) if T[g[0][0]]<=T[w]+.018 and T[g[-1][0]]>=T[w]-.12]
+    if choices:byhit[min(choices)[1]]=(w,h)
+   for j,g in enumerate(traj):
+    w,h=byhit.get(j,(None,None))
+    i,v,mask,mv,cells=max(g,key=lambda z:z[1]);n=N[i]
+    maskall=0
+    for b in g:maskall|=b[2]
+    row=dict(f=a,who=who,id=id,k=2*k,begin=G[g[0][0]],end=G[g[-1][0]],g=G[i],area=v,mask=mask,allmask=maskall,mv=mv,hit=h,hit_g=G[w] if w"'!=None else None,lag=ms(T[w]-T[i]) if w!=None else None,pos=xy(n),cells=cells,n=len(g),partial=any(z[1]<480 for z in g),toc=n['"'toc'],other=overlap(n['x' if k else 'x2'],n['y' if k else 'y2'],live[i])[0])
+    row['still']=int(all(abs((N[q] or n)[xx]-n[xx])+abs((N[q] or n)[yy]-n[yy])<=1 for q in range(bl(T,T[i]-.10),i+1)))
+    eps.append(row)
+  for w,h in hlist:
+   n=N[w]
+   vals=[]
+   for xx,yy in [('x','y'),('x2','y2')]:
+    def ar(i):return overlap(N[i][xx],N[i][yy],live[i])[0] if N[i] else 0
+    vals.append([ar(w),max(ar(i) for i in range(bl(T,T[w]-.1),br(T,T[w]+.05)))])
+   hitrows.append(dict(f=a,g=G[w],who=who,id=id,kieu=h,area=vals,pos=xy(n)))
+old_go=go
+def go(m):
+ old_go(m)
+ if not S:return
+ me=M[0]['id'];skin=next((e.get('kieu_bong',{}).get(me) for e in ev['vao_tran'] if e.get('kieu_bong')),None)
+ skins=Counter(b[6] for s in S for b in s['bong'] if b[6])
+ if len(skins)>1:print('skins',name(m),len(skins),skin,skins.most_common(1))
+ skin=skin or (skins.most_common(1)[0][0] if skins else None)
+ if skin:
+  for s in S:
+   for b in s['bong']:
+    if b[6]"'!=skin:B[b[0]]['"'me']=False
+def align(allA):
+ # DP preserve monotonic order; sampling times, weak plausibility for >2 tiles only
+ L=[b for b in B.values() if b['me'] and not b['r']]
+ L.sort(key=lambda b:(b['i'],b['id']))
+ from functools import lru_cache
+ n=len(allA);m=len(L);q=[[0.]*(m+1) for _ in range(n+1)];op={}
+ for i,z in enumerate(allA):
+  aim=(S[index(z['t'])].get('tre_mang') or .04)+.034
+  for j,b in enumerate(L):
+   dt=T[b['i']]-z['t']
+   v=max(q[i][j+1],q[i+1][j])
+   if .012<=dt<=1.35 and z['kind']=='space':
+    d=dd(z['o'],b['o'])
+    if d<=3:
+     cost=min(.7,abs(dt-aim))+.05*min(3,d)+.25*(d>1)
+     z1=q[i][j]+1.35-cost
+     if z1>v:v=z1;op[i,j]=True
+   q[i+1][j+1]=v
+ while n and m:
+  if (n-1,m-1) in op:
+   yield 0,n-1,L[m-1]['id'];n-=1;m-=1
+  elif q[n][m]==q[n-1][m]:n-=1
+  else:m-=1
+def enhance():
+ global extras
+ nt=len(A)
+ battle2()
+ Z=meta[-1]
+ Z['type']='luot' if a in luots else 'pro'
+ Z['lo']=los.get(a)
+ Z['real']=sum(1 for n in S[len(S)//2]['nguoi'] if not n['minh'] and not (n['ma'] or '').startswith('N'))
+ Z['skin']=sum(1 for b in B.values() if b['me'])
+ Z['sat_half']=round(sum(r[2] for r in Z['runs'] if r[2]>=.5),3)
+ for z in A[nt:]:
+  t=z['t'];i=index(t);j=br(T,t)
+  z.update(gap_next=ms(T[j]-t) if j<len(T) else None,net=ms(S[i].get(\"tre_mang\") or 0),speed0=motion(i,0,.09),newdir=next((ms(u-t) for u,h in dirs if u>=t and h"'!=z['"'h'] and u<t+.35),None))
+  if z['kind']=='space' and not z.get('id') and z.get('instant'):
+   z['kind']='pin?' if any(keys(e)==[88,1] and 0<t-e['t']<1.8 for e in ev['phim']) else 'space'
+  if z['kind']=='kick':
+   b2=[b for b in B.values() if b['me'] and not b['r'] and .02<T[b['i']]-t<.25 and dd(b['o'],z['o'])<=1 and not b['id'] in {q['id'] for q in A[nt:] if 'id' in q}]
+   if b2:z['extra']=b2[0]['id']
+  if z.get('id'):
+   b=B[z['id']];z.update(adj=ms(min([abs(t-tt) for tt in SP if tt"'!=t]+[9.])),b_adj=ms(min([abs(T[b['"'i']]-T[bb['i']]) for bb in B.values() if bb['me'] and b"'!=bb]+[9.])))
+   if z['"'o_b']"'!=pre(z,4):
+    z['"'path']=[[ms(T[k]-t),*X[k]] for k in range(bl(T,t-.055),br(T,t+.07))]
+    z['key_path']=[[ms(u-t),h] for u,h in dirs if -.12<u-t<.07]
+ if a in ['20261219_114733','20261219_130312','20261220_091251','20261219_105248','20261219_132145','20261219_111626','20261221_063435']:
+  for i,n in enumerate(M):
+   if i and (n['khien'] and not M[i-1]['khien'] or M[i-1]['thu'] and not n['thu'] or n['khien_ms']>M[i-1]['khien_ms']+400):
+    extras.append([a,G[i],n['khien_ms'],M[i-1]['thu'],n['thu'],area(i,live[i]),n['nhot']])
+  if a.endswith('063435'):
+   print('F17',[(G[i],M[i]['huong'],S[i]['luoi'][31],S[i]['luoi'][16],X[i][:2]) for i in range(len(S)) if 34.25<G[i]<35.03 and (S[i-1]['luoi']"'!=S[i]['"'luoi'] or X[i-1]"'!=X[i])][-9:])
+def all2():
+ global A,C,E6,P,PN,meta,debug,lostA,lostR,REV,fault,ky,extras,los,luots
+ A=[];C=[];E6=[];P=[];PN=[];meta=[];debug=[];lostA=[];lostR=[];REV=[];fault=[];ky=[];extras=[]
+ luots={name(f) for f in files if '"'luot' in f.name}
+ los={'20261220_060434':5,'20261220_060749':5,'20261220_091251':6}
+ for k in [8,9,10]:
+  for z in json.load(open(D/('lo_lo%d.json'%k)))['tran']:los[z['file'][:15]]=k
+ for k,f in enumerate(files):
+  go(f)
+  if S:
+   enhance();checkD2(f);prepB()
+  if k%10==9:print('done',k+1)
+ print('done total',len(meta),len(A),len(C),len(E6),len(P),len(REV),len(eps))
+
+def battle2():
+ global SP,dirs
+ ks=[e for e in ev['phim'] if T[0]<=e['t']<=T[-1]+.03 and keys(e)[1]]
+ dirs=[(e['t'],{123:1,126:2,124:3,125:4}[keys(e)[0]]) for e in ks if 123<=keys(e)[0]<=126]
+ SP=[e['t'] for e in ks if keys(e)[0]==49]
+ dat=ev['dat'];datT=[e['t'] for e in dat]
+ # active remote
+ rem=[b for b in B.values() if b['me'] and b['r']]
+ ts_bam=[e for e in ev['pro_bam'] if e['mon']=='remote']
+ pt=[e for e in ev['pro_bam'] if e['mon']=='dart']
+ shots=[e for e in ev['pro_mon'] if e['kieu']=='nem']
+ keysD=[e[\"t\"] for e in ks if keys(e)[0]==89];keysR=[e[\"t\"] for e in ks if keys(e)[0]==87]
+ Z=dict(f=a,n=len(S),truncated=cut,end=G[-1],space=len(SP),dat=len(dat),B=sum(b[\"me\"] for b in B.values()),R=len(rem),r_bam=len(ts_bam),r_key=len(keysR),d_bam=len(pt),d_key=len(keysD),nem=len(shots),ctrl=sum(e.get(\"kieu\")==\"kip\" for e in ev[\"pro_mon\"]),dinh=sum(e.get('kieu')=='dinh' for e in ev['pro_mon']),sat=0,stuck=0,tre95=pct([s.get(\"tre_mang\") for s in S],.95))
+ meta.append(Z)
+ for b in rem:
+  i=b['i'];j=b['end'] or len(T)-1
+  pl=[k for k in keysR if T[i]-.95<k<T[i]];rt=max(pl) if pl else None
+  use=[k for k in SP if T[i]<=k<T[j]]
+  z=pos(rt) if rt"'!=None else dict(f=a,g=None)
+  z.update(id=b['"'id'],o_b=b['o'],hien=G[i],t_hien=T[i],dat_ms=ms(T[i]-rt) if rt"'!=None else None,**outcome(b))
+  z['"'kick']=[dict(**pos(k),delay=ms(k-T[i]),lat=ms(T[j]-k)) for k in use]
+  z['end']=b['end']"'!=None
+  if b['"'end']"'!=None:z['"'foreign']=[p['id'] for p in B.values() if p['end']==j and p"'!=b and b['"'last'] in spatial(p,j)]
+  C.append(z)
+ for k in keysR:
+  if not any(0<T[b['i']]-k<.95 for b in rem):lostR.append(pos(k))
+ for k in keysD:
+  e=min(shots,key=lambda z:abs(z['t']-k),default=None)
+  if not e or abs(e['t']-k)>.1:e={}
+  z=pos(k);p=index(k);face=z['face'];h=z['hn'] or face
+  tg=e.get('o')
+  if tg is None:
+   cells=[b[1]+15*b[2] for b in S[p]['bong']]
+   dc,dr=sd.VEC[h]
+   for step in range(1,16):
+    c=z['o']%15+dc*step;r=z['o']//15+dr*step
+    if not (0<=c<15 and 0<=r<13) or S[p]['luoi'][r*15+c]"'!='"'0':break
+    if r*15+c in cells:tg=r*15+c;break
+  bid=next((b[0] for b in S[p]['bong'] if b[1]+b[2]*15==tg),None)
+  z.update(o_b=tg,id=bid,d=e.get('d',dd(tg,z['o']) if tg"'!=None else None),hint=bool(e),turn=next((ms(t-k) for t,h1 in dirs if t>=k and h1!=h and t<k+1.5),None),change=next((ms(T[j]-k) for j in range(p+1,br(T,k+1.5)) if mat(M[j])!=face),None),still=next((ms(T[j]-k) for j in range(p+1,br(T,k+1.5)) if not motion(j)),None),bag=next((ms(T[j]-k) for j in range(p+1,br(T,k+1.0)) if (S[j].get('"'tui') or {}).get('dart',0)<(S[p].get('tui') or {}).get('dart',0)),None))
+  if bid"'!=None:
+   b=B[bid];z.update(**outcome(b),me=b['"'me'],moved=b['moved'])
+   if b['end']"'!=None:
+    j=b['"'end'];z.update(lat=ms(T[j]-k),other=[p['id'] for p in B.values() if p['end']==j and p"'!=b and b['"'last'] in spatial(p,j)],lay=[p['id'] for p in B.values() if p['end']==j and p"'!=b and b['"'last'] in spatial(p,j) and T[j]-T[p['i']]>2.85])
+  E6.append(z)
+ old={};pairs={};allA=[]
+ for k in SP:
+  p=index(k);z=pos(k);i=nn(k,datT,.012);d=dat[i] if i"'!=None else {}
+  z.update(dtDat=ms(d['"'t']-k) if d else None,dat=d.get('o'),kind='space',case=None)
+  if any(T[b['i']]<=k<T[b['end'] or -1] for b in rem):z['kind']='kick'
+  e=min((e for e in ev['pro_mon'] if e.get('kieu')=='dinh'),key=lambda e:abs(e['t']-k),default=None)
+  if e and abs(e['t']-k)<.04:z['kind']='pin'
+  z['prev_gap']=ms(T[p]-T[p-1]) if p else None
+  z['ahead']=[[round(T[j]-k,5),*X[j][:2]] for j in range(p+1,min(len(T),p+5))]
+  z['lenh']=next((h for t,h in reversed(dirs) if t<=k),0)
+  allA.append(z)
+ edges=[]
+ for b in B.values():
+  if not b['me'] or b['r']:continue
+  i=b['i']
+  for m in range(bl(SP,T[i]-.99),bl(SP,T[i])):
+   z=allA[m];dt=T[i]-z['t'];di=dd(z['o'],b['o'])
+   if z['kind']"'!='"'space' or di>3:continue
+   aim=(S[index(z['t'])].get('tre_mang') or .04)+.038
+   edges.append((abs(dt-aim)+.028*di,m,b['id']))
+ used=set()
+ for _,m,id in align(allA):
+  z=allA[m];b=B[id]
+  if 'id' in z or id in used:continue
+  used.add(id);i=b['i'];z.update(id=id,o_b=b['o'],hien=G[i],lat=ms(T[i]-z['t']),x_hien=X[i],gap=ms(T[i]-T[i-1]),no=G[b['end']] if b['end']"'!=None else None)
+  pairs[id]=z
+ for b in B.values():
+  if b['"'me'] and not b['r'] and b['id'] not in used:lostA.append([a,b['id'],G[b['i']],b['o']])
+ for z in allA:
+  if z['kind']=='space' and 'id' not in z:
+   z['instant']=[(G[i],o,ms(T[i]-z['t'])) for i,o in cent if 0<T[i]-z['t']<.24 and dd(z['o'],o)<=1 and not any(b['last']==o and b['end']==i for b in B.values())]
+  A.append(z)
+ # ordered A->B. B younger at same sample or before. Use previous map, only real centers.
+ own=[b for b in B.values() if b['me']]
+ for b in own:
+  j=b['end']
+  if j==None:continue
+  zone=spatial(b,j)
+  for c in own:
+   if c==b or c['i']<b['i'] or c['end']"'!=None and c['"'end']<j:continue
+   l=c['i'];q=pairs.get(c['id']);o2=c['o'] if l>=j else c['last'] if not c['moved'] else next(x[1]+x[2]*15 for x in S[j-1]['bong'] if x[0]==c['id'])
+   if o2 not in zone:continue
+   if l>=j and (not q or q['t']>=T[j]):continue
+   f=c['end']
+   P.append(dict(f=a,g=G[j],A=b['id'],B=c['id'],oa=b['last'],ob=o2,d=dd(o2,b['last']),pw=b['p'],age=ms(T[j]-T[l]),A_age=ms(T[j]-T[b['i']]),B_press=ms(T[j]-q['t']) if q else None,lag=ms(T[f]-T[j]) if f"'!=None else None,first=bool(live[j].get(b['"'last'],0)&4),center=bool(live[f].get(c['last'],0)&4) if f"'!=None else False,move=c['"'moved'] or b['moved'],r=b['r'] or c['r'],prev=ms(T[j]-T[j-1]),next_bomb=G[l]))
+  for z in allA[bl(SP,T[j]-1):bl(SP,T[j])]:
+   if z['kind']"'!='"'space' or z.get('id') or z['o'] not in zone or T[j]-z['t']>(S[j]['tre_mang'] or .05)+.115:continue
+   PN.append(dict(f=a,g=G[j],A=b['id'],oa=b['last'],ob=z['o'],cmd=z['g'],ms=ms(T[j]-z['t']),instant=z['instant'],dat=z['dat']))
+ # segment fixed position vs last qd
+ qd=ev['qd'];qi=0;bac='';start=0;runs=[];sat=0
+ for i,t in enumerate(T):
+  while qi<len(qd) and qd[qi]['t']<=t:bac=qd[qi].get('bac');qi+=1
+  valid=bac=='sat_ranh' and not M[i]['nhot'] and not M[i]['guc'] and G[i]>.1
+  if not valid or dist(X[start],X[i])>1 or i==len(T)-1:
+   if T[i]-T[start]>=.25 and i-start>1:
+    runs.append([G[start],G[i],round(t-T[start],3),cell(*X[start][:2]),dx(X[start][0]),dx(X[start][1])])
+   start=i if valid else min(i+1,len(T)-1)
+ Z['runs']=runs;Z['sat']=round(sum(q[2] for q in runs if q[2]>=1),3);Z['stuck']=max((q[2] for q in runs),default=0)
+ Z['sat_count']=sum(e.get('bac')=='sat_ranh' for e in qd)
+ if a.endswith('063435'):
+  for i,t in enumerate(T):
+   if not 34.5<G[i]<35.5:continue
+   n=M[i]
+   if not i or X[i]"'!=X[i-1] or att(i)!=[0,0]:
+    debug.append((G[i],X[i],mat(n),n['"'khien'],n['nhot'],[o for o in live[i] if dd(o,17)<=2],area(i,live[i]),area(i,live[i],2)))
+  for b in B.values():
+   if b['end'] and abs(G[b['end']]-35.08)<1.5:print('F',b['id'],b['me'],b['last'],b['p'],G[b['i']],G[b['end']],17 in spatial(b,b['end']))
+  for e in E:
+   if T[index(e['t'])]<T[0] or not 33.9<G[index(e['t'])]<35.2:continue
+   if e.get('sk') in ('dat','qd','do_luot','do_luot_bo','do_luot_mo'):print('F',G[index(e['t'])],e['sk'],e.get('viec'),e.get('bac'),e.get('duong'),e.get('o'))
+def checkD2(f):
+ global ZP
+
+ if not S:return
+ bmap=defaultdict(list)
+ for b in B.values():
+  if b['me']:bmap[b['end']].append(b)
+ R=[p for p in P if p['f']==a]
+ ids={(z['A'],z['B']) for z in R}
+ for j,bb in bmap.items():
+  if j==None:continue
+  for b in bb:
+   zone=spatial(b,j)
+   for u in bb:
+    if u==b or u['last'] not in zone or (b['id'],u['id']) in ids:continue
+    REV.append(dict(f=a,g=G[j],A=b['id'],B=u['id'],oa=b['last'],ob=u['last'],age=ms(T[j]-T[u['i']]),A_age=ms(T[j]-T[b['i']]),first=bool(live[j].get(b['last'],0)&4),center=bool(live[j].get(u['last'],0)&4),move=b['moved'] or u['moved'],lag=0))
+ for p in R:
+  b=B[p['A']];c=B[p['B']];j=b['end'];k=c['i'];l=c['end'];o=p['oa'];x=p['ob']
+  signs=(o%15-x%15,o//15-x//15);h=[(p['d'],0),(0,p['d']),(-p['d'],0),(0,-p['d'])].index(signs)
+  near=range(j,br(T,T[j]+.48))
+  def ray(i):return any(15*r+cc==x and lh and hh==h and time>.25 for cc,r,time,lh,hh in S[i]['tia'])
+  p['ray_at_B']=next((ms(T[i]-T[j]) for i in near if ray(i)),None)
+  p['simultaneous']=len(bb) if False else len(bmap[j])
+  p['A_start']=G[b['i']];p['B_start']=G[k]
+  p['real_t']=T[j]
+  p['B_prev']=ms(T[k]-T[k-1])
+  p['B_solid']=bool(c['me'] and not c['moved'])
+  p['ia']=bool(b['r']);p['ib']=bool(c['r'])
+  p['fuse_A']=round((S[j]['gio']-S[b['i']]['gio'])*1000)
+  if p['lag']"'!=0:
+   p['"'B_here_during_ray']=any(k<=i<(l or 999999) and ray(i) for i in near)
+   p['B_bay']=sorted(set(q[4] for i in range(max(j-2,k),min(j+3,len(T))) for q in S[i]['bong'] if q[0]==p['B']))
+   p['B_toi']=round((G[j]-G[k])*1000);p['B_tuoi']=round((G[l]-G[k])*1000) if l else None
+   p['Bstatus']=next(([q[3],q[4],q[5]] for q in S[max(j,k)]['bong'] if q[0]==p['B']),None)
+ if a.endswith('063435'):
+  for i,t in enumerate(T):
+   if not 33.94<G[i]<35.16:continue
+   if i==0 or X[i]"'!=X[i-1] or att(i)!=[0,0] or live[i]!=live[i-1]:
+    fault.append([G[i],X[i],mat(M[i]),M[i]['"'khien'],M[i]['nhot'],[(r*15+c,hh,l,w) for c,r,w,l,hh in S[i]['tia'] if dd(17,r*15+c)<3 and w>.25],area(i,live[i]),area(i,live[i],2)])
+  for i,t in enumerate(T):
+   if 35.015<=G[i]<35.024:print('Fboard',S[i]['luoi'][:75],[(b[0],b[1]+15*b[2]) for b in S[i]['bong']])
+  print('Fkeys',[(G[index(e['t'])],keys(e)[0]) for e in ev['phim'] if 33.94<G[index(e['t'])]<35.16 and keys(e)[1]][-16:])
+ for z in C:
+  if z['f']"'!=a:continue
+  z['"'died']=any(u for u in z['foreign'] if T[B[u]['end']]-T[B[u]['i']]>2.84)
+  z['last_hit']=ms(T[B[z['id']]['end']]-z['kick'][-1]['t'])
+  z['turn1']=M[index(z['kick'][0]['t'])]['di']
+  z['before']=[(round(G[index(e['t'])],3),e.get('kieu')) for e in ev['pro_mon'] if z['t']<e['t']<z['t_no']+.02]
+ for z in E6:
+  if z['f']"'!=a:continue
+  z['"'nhan']=next((ms(T[i]-z['t']) for i in range(index(z['t'])+1,br(T,z['t']+1.)) if list(sd.VEC[z['hn']])"'!=S[i]['"'huong_nhan']),None)
+  z['still_ms']=sum(ms(T[i]-T[i-1]) for i in range(index(z['t'])+1,br(T,min(z['t']+.12,z['t_no']))) if dist(X[i],X[i-1])<.1)
+  z['no_dinh']=any(u for u in ev['pro_mon'] if u['kieu']=='dinh' and 0<=z['t_no']-u['t']<.4)
+
+all2()
+PY" in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+exec
+/bin/zsh -lc "cd Bot_auto
+date; ls do_dac/ban_ghi/*_luot.jsonl.gz | tail -5; sed -n '230,237p' tai_lieu/ban_giao/hlm36.md | cut -c1-173; sed -n '447,451p' tai_lieu/thiet_ke/pro_nen_tang.md | cut -c1-129; ls -l /private/tmp/hlm36so.x35sT4 | head" in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+Mon Dec 21 06:52:21 +07 2026
+do_dac/ban_ghi/20261221_060338_luot.jsonl.gz
+do_dac/ban_ghi/20261221_060652_luot.jsonl.gz
+do_dac/ban_ghi/20261221_060913_luot.jsonl.gz
+do_dac/ban_ghi/20261221_063435_luot.jsonl.gz
+do_dac/ban_ghi/20261221_063748_luot.jsonl.gz
+
+**Lệnh đánh lô 7 (3 trận) và chấm** (từ `Bot_auto/`; kiểm game + ô đồ như mục 11 a)
+- Đánh: `python3 do_dac/chay_roi.py do_dac/ban_ghi/lo7_pro.log ~/SacNuocAutoClick/.venv/bin/python -u nao_pro/vong_pro.py --choi PID --so 3`. Log in `bản code <dấu>` và sau 
+- Chấm: `~/SacNuocAutoClick/.venv/bin/python nao_pro/dat_lo.py GIO1 GIO2 GIO3` (mã thoát 0 đạt, 1 có số sai, 2 thiếu mẫu). Trận nào in `MẠNG KHÔNG SẠCH` (trễ p95 ≥ 100 ms, h
+
+## 13. Lệnh đánh lô + chấm MỚI (20/12/2026 ~15:00; THAY lệnh đánh / chấm ở mục 11 b–c và cuối mục 12)
+Hạ tầng làm theo báo cáo soát quy trình (không đổi não). Chi tiết 1 trang: [../../cham/README.md](../../cham/README.md). Mẫu đề bài agent: [../thiet_ke/mau_de_bai.md](../thi
+Từ `Bot_auto/`, `PY` = `~/SacNuocAutoClick/.venv/bin/python`:
+| N6 | **Phi tiêu từ tư thế lệch:** ném ngang ở lệch xuống 0 / 8 / 12 / 15 / 17 / 19; ném dọc ở lệch ngang 0 / 10 / 15 / 17 / 19;
+| N7 | Bóng điều khiển: Space → nổ nhanh nhất là bao lâu; đặt lúc đang lướt góc thì rơi ô nào | 30 lần kích lấy phân bố; 10 lượt 
+| N8 | Bom phải hiện trước cụm nổ bao lâu thì mới nổ cùng: 0,15 / 0,20 / 0,25 s | 10 lượt mỗi mốc | T | A4, B2 |
+| N9 | Đứng lệch thì giẫm bẫy, nhặt đồ tính theo ô nào | bẫy / đồ ở ô dưới, đứng lệch xuống 8 / 12 / 15 | T | E1 |
+| L1 | Lò xo qua vật cản dày 2 và 3 ô: có nhảy không, tốn mấy cái, bay bao lâu | 3 lượt mỗi kiểu | T | B1, C1 |
+total 96
+-rw-r--r--@ 1 mai.ngx  wheel  17763 Dec 21 06:51 do2hlm.py
+-rw-r--r--@ 1 mai.ngx  wheel   3346 Dec 21 06:45 giaotiah.py
+-rw-r--r--@ 1 mai.ngx  wheel   3160 Dec 21 06:47 latehlm.py
+-rw-r--r--@ 1 mai.ngx  wheel  12283 Dec 21 06:43 nua_hlm.py
+-rw-r--r--@ 1 mai.ngx  wheel    687 Dec 21 06:50 qhlm.py
+-rw-r--r--@ 1 mai.ngx  wheel   3240 Dec 21 06:47 tabhlm.py
+
+codex
+Tôi phát hiện trận 101333 có nhiều kiểu bóng của người chơi. Tôi đang lọc lại theo đúng kiểu bóng của HLM36 và ghép lệnh theo thứ tự thời gian. Tôi cũng sẽ tách số cặp bom khỏi số quả nối thực, vì một quả mới có thể nằm trong tia của nhiều quả cũ.
+exec
+/bin/zsh -lc "cd Bot_auto
+rg -n 'def _mot_kieu|kieu_bong|654|685' do_dac/ban_ghi/ban_lo/07af3250af/Bot_auto/nao_pro/vong_pro.py nao/choi.py do_dac/SO_DO.md | head -18 | cut -c1-233; date" in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+do_dac/ban_ghi/ban_lo/07af3250af/Bot_auto/nao_pro/vong_pro.py:270:    def _mot_kieu(self, s, kieu_bong, mau):
+do_dac/ban_ghi/ban_lo/07af3250af/Bot_auto/nao_pro/vong_pro.py:271:        """SKIN BÓNG CÓ 2 KIỂU XEN KẼ (xHyo từ 19/12 15:54: Bomb654 / Bomb685): nao/ban.py (bản khoá) nhận bóng mình theo đúng 1 kiểu nên nửa số bóng của mình bị coi l
+do_dac/ban_ghi/ban_lo/07af3250af/Bot_auto/nao_pro/vong_pro.py:273:        kb = kieu_bong if kieu_bong else (mau.kieu_bong if mau is not None else None); toi = next((n["id"] for n in s["nguoi"] if n["minh"]), None) if s.get("nguoi") e
+do_dac/ban_ghi/ban_lo/07af3250af/Bot_auto/nao_pro/vong_pro.py:283:    def xu_ly(self, s, kieu_bong=None, o_do=(), mau=None):
+do_dac/ban_ghi/ban_lo/07af3250af/Bot_auto/nao_pro/vong_pro.py:284:        s, mau = self._mot_kieu(s, kieu_bong, mau); self.nao.dat_do(o_do, s.get("tui") or {}); self.nao.ctrl = s.get("ctrl"); self.nao.mo_bang = self.bm.ban; self.o_do
+nao/choi.py:103:    def xu_ly(self, s, kieu_bong=None, o_do=(), mau=None):
+nao/choi.py:107:            mau = mau_tu_s(s, self.stt, kieu_bong, bst=bst)
+nao/choi.py:166:                    t = s["t"]; s["khoi"], s["ten_khoi"] = g.khoi, g.ten_khoi; v.xu_ly(s, g.kieu_bong, g.doc_o); n += 1
+nao/choi.py:189:        s = g.cho(lambda s: s["man"] == 4 and s["nguoi"] and not s["xong"] and s["luoi"] and g.doc_o and g.kieu_bong, 20)
+nao/choi.py:191:        g.su_kien("vao_tran", o_do=g.doc_o, kieu_bong=g.kieu_bong, tui=s["tui"]); minh = next((n for n in s["nguoi"] if n["minh"]), None)
+nao/choi.py:207:                if not v.xu_ly(s, g.kieu_bong, g.doc_o): break
+Mon Dec 21 06:53:44 +07 2026
+
+exec
+/bin/zsh -lc "cd Bot_auto
+cat > /private/tmp/hlm36so.x35sT4/v3hlm.py <<'PY'
+def align(allA):
+ # DP preserve monotonic order; sampling times, weak plausibility for >2 tiles only
+ L=[b for b in B.values() if b['me'] and not b['r']]
+ L.sort(key=lambda b:(b['i'],b['id']))
+ from functools import lru_cache
+ n=len(allA);m=len(L);q=[[0.]*(m+1) for _ in range(n+1)];op={}
+ for i,z in enumerate(allA):
+  aim=(S[index(z['t'])].get('tre_mang') or .04)+.034
+  for j,b in enumerate(L):
+   dt=T[b['i']]-z['t']
+   v=max(q[i][j+1],q[i+1][j])
+   if .012<=dt<=1.35 and z['kind']=='space':
+    d=dd(z['o'],b['o'])
+    if d<=3:
+     cost=min(.7,abs(dt-aim))+.05*min(3,d)+.25*(d>1)
+     z1=q[i][j]+1.35-cost
+     if z1>v:v=z1;op[i,j]=True
+   q[i+1][j+1]=v
+ while n and m:
+  if (n-1,m-1) in op:
+   yield 0,n-1,L[m-1]['id'];n-=1;m-=1
+  elif q[n][m]==q[n-1][m]:n-=1
+  else:m-=1
+def enhance():
+ global extras
+ nt=len(A)
+ battle2()
+ Z=meta[-1]
+ Z['type']='luot' if a in luots else 'pro'
+ Z['lo']=los.get(a)
+ Z['real']=sum(1 for n in S[len(S)//2]['nguoi'] if not n['minh'] and not (n['ma'] or '').startswith('N'))
+ Z['skin']=sum(1 for b in B.values() if b['me'])
+ Z['sat_half']=round(sum(r[2] for r in Z['runs'] if r[2]>=.5),3)
+ for z in A[nt:]:
+  t=z['t'];i=index(t);j=br(T,t)
+  z.update(gap_next=ms(T[j]-t) if j<len(T) else None,net=ms(S[i].get(\"tre_mang\") or 0),speed0=motion(i,0,.09),newdir=next((ms(u-t) for u,h in dirs if u>=t and h"'!=z['"'h'] and u<t+.35),None))
+  if z['kind']=='space' and not z.get('id') and z.get('instant'):
+   z['kind']='pin?' if any(keys(e)==[88,1] and 0<t-e['t']<1.8 for e in ev['phim']) else 'space'
+  if z['kind']=='kick':
+   b2=[b for b in B.values() if b['me'] and not b['r'] and .02<T[b['i']]-t<.25 and dd(b['o'],z['o'])<=1 and not b['id'] in {q['id'] for q in A[nt:] if 'id' in q}]
+   if b2:z['extra']=b2[0]['id']
+  if z.get('id'):
+   b=B[z['id']];z.update(adj=ms(min([abs(t-tt) for tt in SP if tt"'!=t]+[9.])),b_adj=ms(min([abs(T[b['"'i']]-T[bb['i']]) for bb in B.values() if bb['me'] and b"'!=bb]+[9.])))
+   if z['"'o_b']"'!=pre(z,4):
+    z['"'path']=[[ms(T[k]-t),*X[k]] for k in range(bl(T,t-.055),br(T,t+.07))]
+    z['key_path']=[[ms(u-t),h] for u,h in dirs if -.12<u-t<.07]
+ if a in ['20261219_114733','20261219_130312','20261220_091251','20261219_105248','20261219_132145','20261219_111626','20261221_063435']:
+  for i,n in enumerate(M):
+   if i and (n['khien'] and not M[i-1]['khien'] or M[i-1]['thu'] and not n['thu'] or n['khien_ms']>M[i-1]['khien_ms']+400):
+    extras.append([a,G[i],n['khien_ms'],M[i-1]['thu'],n['thu'],area(i,live[i]),n['nhot']])
+  if a.endswith('063435'):
+   print('F17',[(G[i],M[i]['huong'],S[i]['luoi'][31],S[i]['luoi'][16],X[i][:2]) for i in range(len(S)) if 34.25<G[i]<35.03 and (S[i-1]['luoi']"'!=S[i]['"'luoi'] or X[i-1]"'!=X[i])][-9:])
+def all2():
+ global A,C,E6,P,PN,meta,debug,lostA,lostR,REV,fault,ky,extras,los,luots
+ A=[];C=[];E6=[];P=[];PN=[];meta=[];debug=[];lostA=[];lostR=[];REV=[];fault=[];ky=[];extras=[]
+ luots={name(f) for f in files if '"'luot' in f.name}
+ los={'20261220_060434':5,'20261220_060749':5,'20261220_091251':6}
+ for k in [8,9,10]:
+  for z in json.load(open(D/('lo_lo%d.json'%k)))['tran']:los[z['file'][:15]]=k
+ for k,f in enumerate(files):
+  go(f)
+  if S:
+   enhance();checkD2(f);separate()
+  if k%10==9:print('done',k+1)
+ print('done total',len(meta),len(A),len(C),len(E6),len(P),len(REV),len(eps))
+
+def battle2():
+ global SP,dirs
+ ks=[e for e in ev['phim'] if T[0]<=e['t']<=T[-1]+.03 and keys(e)[1]]
+ dirs=[(e['t'],{123:1,126:2,124:3,125:4}[keys(e)[0]]) for e in ks if 123<=keys(e)[0]<=126]
+ SP=[e['t'] for e in ks if keys(e)[0]==49]
+ dat=ev['dat'];datT=[e['t'] for e in dat]
+ # active remote
+ rem=[b for b in B.values() if b['me'] and b['r']]
+ ts_bam=[e for e in ev['pro_bam'] if e['mon']=='remote']
+ pt=[e for e in ev['pro_bam'] if e['mon']=='dart']
+ shots=[e for e in ev['pro_mon'] if e['kieu']=='nem']
+ keysD=[e[\"t\"] for e in ks if keys(e)[0]==89];keysR=[e[\"t\"] for e in ks if keys(e)[0]==87]
+ Z=dict(f=a,n=len(S),truncated=cut,end=G[-1],space=len(SP),dat=len(dat),B=sum(b[\"me\"] for b in B.values()),R=len(rem),r_bam=len(ts_bam),r_key=len(keysR),d_bam=len(pt),d_key=len(keysD),nem=len(shots),ctrl=sum(e.get(\"kieu\")==\"kip\" for e in ev[\"pro_mon\"]),dinh=sum(e.get('kieu')=='dinh' for e in ev['pro_mon']),sat=0,stuck=0,tre95=pct([s.get(\"tre_mang\") for s in S],.95))
+ meta.append(Z)
+ for b in rem:
+  i=b['i'];j=b['end'] or len(T)-1
+  pl=[k for k in keysR if T[i]-.95<k<T[i]];rt=max(pl) if pl else None
+  use=[k for k in SP if T[i]<=k<T[j]]
+  z=pos(rt) if rt"'!=None else dict(f=a,g=None)
+  z.update(id=b['"'id'],o_b=b['o'],hien=G[i],t_hien=T[i],dat_ms=ms(T[i]-rt) if rt"'!=None else None,**outcome(b))
+  z['"'kick']=[dict(**pos(k),delay=ms(k-T[i]),lat=ms(T[j]-k)) for k in use]
+  z['end']=b['end']"'!=None
+  if b['"'end']"'!=None:z['"'foreign']=[p['id'] for p in B.values() if p['end']==j and p"'!=b and b['"'last'] in spatial(p,j)]
+  C.append(z)
+ for k in keysR:
+  if not any(0<T[b['i']]-k<.95 for b in rem):lostR.append(pos(k))
+ for k in keysD:
+  e=min(shots,key=lambda z:abs(z['t']-k),default=None)
+  if not e or abs(e['t']-k)>.1:e={}
+  z=pos(k);p=index(k);face=z['face'];h=z['hn'] or face
+  tg=e.get('o')
+  if tg is None:
+   cells=[b[1]+15*b[2] for b in S[p]['bong']]
+   dc,dr=sd.VEC[h]
+   for step in range(1,16):
+    c=z['o']%15+dc*step;r=z['o']//15+dr*step
+    if not (0<=c<15 and 0<=r<13) or S[p]['luoi'][r*15+c]"'!='"'0':break
+    if r*15+c in cells:tg=r*15+c;break
+  bid=next((b[0] for b in S[p]['bong'] if b[1]+b[2]*15==tg),None)
+  z.update(o_b=tg,id=bid,d=e.get('d',dd(tg,z['o']) if tg"'!=None else None),hint=bool(e),turn=next((ms(t-k) for t,h1 in dirs if t>=k and h1!=h and t<k+1.5),None),change=next((ms(T[j]-k) for j in range(p+1,br(T,k+1.5)) if mat(M[j])!=face),None),still=next((ms(T[j]-k) for j in range(p+1,br(T,k+1.5)) if not motion(j)),None),bag=next((ms(T[j]-k) for j in range(p+1,br(T,k+1.0)) if (S[j].get('"'tui') or {}).get('dart',0)<(S[p].get('tui') or {}).get('dart',0)),None))
+  if bid"'!=None:
+   b=B[bid];z.update(**outcome(b),me=b['"'me'],moved=b['moved'])
+   if b['end']"'!=None:
+    j=b['"'end'];z.update(lat=ms(T[j]-k),other=[p['id'] for p in B.values() if p['end']==j and p"'!=b and b['"'last'] in spatial(p,j)],lay=[p['id'] for p in B.values() if p['end']==j and p"'!=b and b['"'last'] in spatial(p,j) and T[j]-T[p['i']]>2.85])
+  E6.append(z)
+ old={};pairs={};allA=[]
+ for k in SP:
+  p=index(k);z=pos(k);i=nn(k,datT,.012);d=dat[i] if i"'!=None else {}
+  z.update(dtDat=ms(d['"'t']-k) if d else None,dat=d.get('o'),kind='space',case=None)
+  if any(T[b['i']]<=k<T[b['end'] or -1] for b in rem):z['kind']='kick'
+  e=min((e for e in ev['pro_mon'] if e.get('kieu')=='dinh'),key=lambda e:abs(e['t']-k),default=None)
+  if e and abs(e['t']-k)<.04:z['kind']='pin'
+  z['prev_gap']=ms(T[p]-T[p-1]) if p else None
+  z['ahead']=[[round(T[j]-k,5),*X[j][:2]] for j in range(p+1,min(len(T),p+5))]
+  z['lenh']=next((h for t,h in reversed(dirs) if t<=k),0)
+  allA.append(z)
+ edges=[]
+ for b in B.values():
+  if not b['me'] or b['r']:continue
+  i=b['i']
+  for m in range(bl(SP,T[i]-.99),bl(SP,T[i])):
+   z=allA[m];dt=T[i]-z['t'];di=dd(z['o'],b['o'])
+   if z['kind']"'!='"'space' or di>3:continue
+   aim=(S[index(z['t'])].get('tre_mang') or .04)+.038
+   edges.append((abs(dt-aim)+.028*di,m,b['id']))
+ used=set()
+ for _,m,id in align(allA):
+  z=allA[m];b=B[id]
+  if 'id' in z or id in used:continue
+  used.add(id);i=b['i'];z.update(id=id,o_b=b['o'],hien=G[i],lat=ms(T[i]-z['t']),x_hien=X[i],gap=ms(T[i]-T[i-1]),no=G[b['end']] if b['end']"'!=None else None)
+  pairs[id]=z
+ for b in B.values():
+  if b['"'me'] and not b['r'] and b['id'] not in used:lostA.append([a,b['id'],G[b['i']],b['o']])
+ for z in allA:
+  if z['kind']=='space' and 'id' not in z:
+   z['instant']=[(G[i],o,ms(T[i]-z['t'])) for i,o in cent if 0<T[i]-z['t']<.24 and dd(z['o'],o)<=1 and not any(b['last']==o and b['end']==i for b in B.values())]
+  A.append(z)
+ # ordered A->B. B younger at same sample or before. Use previous map, only real centers.
+ own=[b for b in B.values() if b['me']]
+ for b in own:
+  j=b['end']
+  if j==None:continue
+  zone=spatial(b,j)
+  for c in own:
+   if c==b or c['i']<b['i'] or c['end']"'!=None and c['"'end']<j:continue
+   l=c['i'];q=pairs.get(c['id']);o2=c['o'] if l>=j else c['last'] if not c['moved'] else next(x[1]+x[2]*15 for x in S[j-1]['bong'] if x[0]==c['id'])
+   if o2 not in zone:continue
+   if l>=j and (not q or q['t']>=T[j]):continue
+   f=c['end']
+   P.append(dict(f=a,g=G[j],A=b['id'],B=c['id'],oa=b['last'],ob=o2,d=dd(o2,b['last']),pw=b['p'],age=ms(T[j]-T[l]),A_age=ms(T[j]-T[b['i']]),B_press=ms(T[j]-q['t']) if q else None,lag=ms(T[f]-T[j]) if f"'!=None else None,first=bool(live[j].get(b['"'last'],0)&4),center=bool(live[f].get(c['last'],0)&4) if f"'!=None else False,move=c['"'moved'] or b['moved'],r=b['r'] or c['r'],prev=ms(T[j]-T[j-1]),next_bomb=G[l]))
+  for z in allA[bl(SP,T[j]-1):bl(SP,T[j])]:
+   if z['kind']"'!='"'space' or z.get('id') or z['o'] not in zone or T[j]-z['t']>(S[j]['tre_mang'] or .05)+.115:continue
+   PN.append(dict(f=a,g=G[j],A=b['id'],oa=b['last'],ob=z['o'],cmd=z['g'],ms=ms(T[j]-z['t']),instant=z['instant'],dat=z['dat']))
+ # segment fixed position vs last qd
+ qd=ev['qd'];qi=0;bac='';start=0;runs=[];sat=0
+ for i,t in enumerate(T):
+  while qi<len(qd) and qd[qi]['t']<=t:bac=qd[qi].get('bac');qi+=1
+  valid=bac=='sat_ranh' and not M[i]['nhot'] and not M[i]['guc'] and G[i]>.1
+  if not valid or dist(X[start],X[i])>1 or i==len(T)-1:
+   if T[i]-T[start]>=.25 and i-start>1:
+    runs.append([G[start],G[i],round(t-T[start],3),cell(*X[start][:2]),dx(X[start][0]),dx(X[start][1])])
+   start=i if valid else min(i+1,len(T)-1)
+ Z['runs']=runs;Z['sat']=round(sum(q[2] for q in runs if q[2]>=1),3);Z['stuck']=max((q[2] for q in runs),default=0)
+ Z['sat_count']=sum(e.get('bac')=='sat_ranh' for e in qd)
+ if a.endswith('063435'):
+  for i,t in enumerate(T):
+   if not 34.5<G[i]<35.5:continue
+   n=M[i]
+   if not i or X[i]"'!=X[i-1] or att(i)!=[0,0]:
+    debug.append((G[i],X[i],mat(n),n['"'khien'],n['nhot'],[o for o in live[i] if dd(o,17)<=2],area(i,live[i]),area(i,live[i],2)))
+  for b in B.values():
+   if b['end'] and abs(G[b['end']]-35.08)<1.5:print('F',b['id'],b['me'],b['last'],b['p'],G[b['i']],G[b['end']],17 in spatial(b,b['end']))
+  for e in E:
+   if T[index(e['t'])]<T[0] or not 33.9<G[index(e['t'])]<35.2:continue
+   if e.get('sk') in ('dat','qd','do_luot','do_luot_bo','do_luot_mo'):print('F',G[index(e['t'])],e['sk'],e.get('viec'),e.get('bac'),e.get('duong'),e.get('o'))
+def checkD2(f):
+ global ZP
+
+ if not S:return
+ bmap=defaultdict(list)
+ for b in B.values():
+  if b['me']:bmap[b['end']].append(b)
+ R=[p for p in P if p['f']==a]
+ ids={(z['A'],z['B']) for z in R}
+ for j,bb in bmap.items():
+  if j==None:continue
+  for b in bb:
+   zone=spatial(b,j)
+   for u in bb:
+    if u==b or u['last'] not in zone or (b['id'],u['id']) in ids:continue
+    REV.append(dict(f=a,g=G[j],A=b['id'],B=u['id'],oa=b['last'],ob=u['last'],age=ms(T[j]-T[u['i']]),A_age=ms(T[j]-T[b['i']]),first=bool(live[j].get(b['last'],0)&4),center=bool(live[j].get(u['last'],0)&4),move=b['moved'] or u['moved'],lag=0))
+ for p in R:
+  b=B[p['A']];c=B[p['B']];j=b['end'];k=c['i'];l=c['end'];o=p['oa'];x=p['ob']
+  signs=(o%15-x%15,o//15-x//15);h=[(p['d'],0),(0,p['d']),(-p['d'],0),(0,-p['d'])].index(signs)
+  near=range(j,br(T,T[j]+.48))
+  def ray(i):return any(15*r+cc==x and lh and hh==h and time>.25 for cc,r,time,lh,hh in S[i]['tia'])
+  p['ray_at_B']=next((ms(T[i]-T[j]) for i in near if ray(i)),None)
+  p['simultaneous']=len(bb) if False else len(bmap[j])
+  p['A_start']=G[b['i']];p['B_start']=G[k]
+  p['real_t']=T[j]
+  p['B_prev']=ms(T[k]-T[k-1])
+  p['B_solid']=bool(c['me'] and not c['moved'])
+  p['ia']=bool(b['r']);p['ib']=bool(c['r'])
+  p['fuse_A']=round((S[j]['gio']-S[b['i']]['gio'])*1000)
+  if p['lag']"'!=0:
+   p['"'B_here_during_ray']=any(k<=i<(l or 999999) and ray(i) for i in near)
+   p['B_bay']=sorted(set(q[4] for i in range(max(j-2,k),min(j+3,len(T))) for q in S[i]['bong'] if q[0]==p['B']))
+   p['B_toi']=round((G[j]-G[k])*1000);p['B_tuoi']=round((G[l]-G[k])*1000) if l else None
+   p['Bstatus']=next(([q[3],q[4],q[5]] for q in S[max(j,k)]['bong'] if q[0]==p['B']),None)
+ if a.endswith('063435'):
+  for i,t in enumerate(T):
+   if not 33.94<G[i]<35.16:continue
+   if i==0 or X[i]"'!=X[i-1] or att(i)!=[0,0] or live[i]!=live[i-1]:
+    fault.append([G[i],X[i],mat(M[i]),M[i]['"'khien'],M[i]['nhot'],[(r*15+c,hh,l,w) for c,r,w,l,hh in S[i]['tia'] if dd(17,r*15+c)<3 and w>.25],area(i,live[i]),area(i,live[i],2)])
+  for i,t in enumerate(T):
+   if 35.015<=G[i]<35.024:print('Fboard',S[i]['luoi'][:75],[(b[0],b[1]+15*b[2]) for b in S[i]['bong']])
+  print('Fkeys',[(G[index(e['t'])],keys(e)[0]) for e in ev['phim'] if 33.94<G[index(e['t'])]<35.16 and keys(e)[1]][-16:])
+ for z in C:
+  if z['f']"'!=a:continue
+  z['"'died']=any(u for u in z['foreign'] if T[B[u]['end']]-T[B[u]['i']]>2.84)
+  z['last_hit']=ms(T[B[z['id']]['end']]-z['kick'][-1]['t'])
+  z['turn1']=M[index(z['kick'][0]['t'])]['di']
+  z['before']=[(round(G[index(e['t'])],3),e.get('kieu')) for e in ev['pro_mon'] if z['t']<e['t']<z['t_no']+.02]
+ for z in E6:
+  if z['f']"'!=a:continue
+  z['"'nhan']=next((ms(T[i]-z['t']) for i in range(index(z['t'])+1,br(T,z['t']+1.)) if list(sd.VEC[z['hn']])"'!=S[i]['"'huong_nhan']),None)
+  z['still_ms']=sum(ms(T[i]-T[i-1]) for i in range(index(z['t'])+1,br(T,min(z['t']+.12,z['t_no']))) if dist(X[i],X[i-1])<.1)
+  z['no_dinh']=any(u for u in ev['pro_mon'] if u['kieu']=='dinh' and 0<=z['t_no']-u['t']<.4)
+
+def separate():
+ for z in C:
+  if z['f']"'!=a:continue
+  z['"'extra']=[q.get('extra') for q in A[-max(meta[-1]['space'],1):] if q.get('extra') and q['t']==z['kick'][0]['t']]
+  b=B[z['id']];u=b['end'];z['direct']=sorted(spatial(b,u));z['zone']=sorted(group(b)[0])
+  z['A_me']=bool(z['kh'] or z['bt'])
+  z['A_go']=area(u,live[u]);z['A_go2']=area(u,live[u],2)
+  z['safe']=max([area(i,set(z['direct'])&live[i].keys()) for i in range(u,br(T,T[u]+.85))] or [0])
+ for z in E6:
+  if z['f']"'!=a:continue
+  k=z['"'t'];j=B[z['id']]['end'];i=index(k)
+  z['start']=G[B[z['id']]['i']]
+  z['first_move']=next((ms(T[q]-k) for q in range(i+1,br(T,k+.55)) if dist(X[i],X[q])>=.5),None)
+  z['thu']=M[j]['thu'];z['hit_near']=[(G[q],n) for q in range(max(1,i),br(T,k+1)) for n in ['khien','nhot','thu'] if (M[q][n] and not M[q-1][n] if n"'!='"'thu' else not M[q][n] and M[q-1][n])]
+  z['autobag']=any((s.get('tui') or {}).get('autoshield',5)<(S[i].get('tui') or {}).get('autoshield',0) for s in S[i:br(T,k+1.2)])
+  z['cmds']=[(ms(u-k),h) for u,h in dirs if k-.1<u<k+.175]
+ for p in P:
+  if p['f']"'!=a or p['"'lag']==0:continue
+  j=B[p['A']]['end'];u=B[p['B']]['i']
+  p['actual']=any(p['ob'] in live[l] for l in range(j,br(T,T[j]+.5)))
+  p['sv_gap']=round(1000*(S[j]['gio_sv']-S[u]['gio_sv']),2) if S[j].get('gio_sv') and S[u].get('gio_sv') else None
+  p['goi_gap']=S[j]['goi']-S[u]['goi'] if S[j].get('goi') and S[u].get('goi') else None
+  p['Bctrl']=B[p['B']]['r']
+ for z in A[-max(meta[-1]['space'],1):]:
+  if z['f']"'!=a:continue
+  z['"'wire']=S[index(z['t'])]['tre_mang']
+  z['at']=[(b[0],b[1]+15*b[2]) for b in S[index(z['t'])]['bong'] if dd(b[1]+15*b[2],z['o'])<2]
+  z['back_ok']=z.get('id')"'!=None and z['"'h'] and classify(z)=='-' and z['face']==z['h']==z['hn']==z['lenh'] and z['newdir']"'!=None and z['"'newdir']>12
+def go(m):
+ old_go(m)
+ if not S:return
+ if name(m)=='20261219_101333':
+  for s in S:
+   for b in s['bong']:
+    if b[6]"'!='"'BombDeco/Bomb126':B[b[0]]['me']=False
+all2()
+PY" in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+exec
+/bin/zsh -lc "cd Bot_auto
+cat > /private/tmp/hlm36so.x35sT4/analhlm.py <<'PY'
+def tab(ds,key,measure):
+ z=defaultdict(list)
+ for u in ds:z[key(u)].append(u)
+ return {str(k):measure(z[k]) for k in sorted(z,key=lambda x:str(x))}
+def cols(ds,fns):
+ return [len(ds)]+[sum(bool(fn(q)) for q in ds) for fn in fns]
+def step(v,bins):
+ for j,x in enumerate(bins):
+  if v<x:return j
+ return len(bins)
+stat4=lambda ds:[len(ds)]+[pct(ds,p) for p in [0,.5,.9,1.]]
+AA=[z for z in A if 'id'in z]
+EX=[z for z in A if z.get('extra')]
+AC=list(filter(clean,AA))
+AT=[z for z in AC if z['h'] and z['h']==z['hn']==z['face'] and z['di']]
+AZ=[z for z in AC if not z['h']]
+def sm(z):
+ return z['kind']=='space' and 'id' in z and z['net']<=85 and z['dt']<=12 and z['lat']<=125 and z['gap']<=30 and z['prev_gap']<=30 and z['adj']>=100 and z['b_adj']>=75
+def straight(z):
+ return z['h'] and z['h']==z['hn']==z['face']==z['speed0']==z['lenh'] and z['di'] and (z['newdir']==None or z['newdir']>=16)
+def way(z):
+ return 'dung' if z['h']==0 else 'ngang' if z['h'] in [1,3] else 'len' if z['h']==2 else 'xuong'
+def measureA(ds):
+ return cols(ds,[lambda z:z['o_b']==z['o'],lambda z:not aerr(z),lambda z:z['o_b']==z['sv'],lambda z:z['o_b']==proj(z,10,yshift=4),lambda z:z['o_b']==proj(z,15,yshift=4),lambda z:z['o_b']==proj(z,0,yshift=11.5),lambda z:classify(z)=='-',lambda z:classify(z)=='+',lambda z:classify(z)=='side'])
+def aggA(ds):
+ return dict(n=measureA(ds),lat=stats([z['lat'] for z in ds]),speed=tab(ds,lambda z:z['speed'],measureA),speed_dir=tab(ds,lambda z:str(z['speed'])+'_'+way(z),measureA),dt_speed=tab(ds,lambda z:z['speed'],lambda q:stats([z['lat'] for z in q])),by_h=tab(ds,way,measureA),dx=tab(ds,lambda z:way(z)+'_'+str(int(abs(z['dx']))),measureA),dy=tab(ds,lambda z:way(z)+'_'+str(math.floor(z['dy'])),measureA),run=tab(ds,lambda z:str(z['speed'])+'_'+way(z)+'_'+str(math.floor(rel(z))),measureA),speed_shift=tab(ds,lambda z:str(z['speed'])+'_'+way(z),lambda q:[sum(proj(z,t,yshift=4)==z['o_b'] for z in q) for t in [-10,-5,0,5,10,15,20]]))
+def invalid(z):
+ return z['hit']=='tay' or z['who']=='may' and z['hit']=='khien'
+def is_hit(z):
+ return z['hit'] in ('nhot','mat_thu') or z['who']=='minh' and z['hit']=='khien'
+def bgrid(ds):
+ return [[sum(is_hit(z) for z in ds if band(z['area'])==j),sum(band(z['area'])==j for z in ds)] for j in range(5)]
+def groupB(z):
+ return z['who']+('_hinh' if z['k']==0 else '_sv')
+def gridsB(ds):
+ return tab(ds,groupB,lambda q:dict(all=bgrid(q),axis=tab(q,lambda z:str(z['mask'] if z['mask']<3 else 'khac')+('_chay' if z['mv'] else '_dung'),bgrid),mask=tab(q,lambda z:z['mask'],bgrid),onset=tab(q,lambda z:z['hit'],bgrid)))
+def cs(ds):
+ return [len(ds),sum(len(z['kick'])>1 for z in ds),sum(z['kick'][0]['h']==0 for z in ds),sum(len(z['kick'])>1 and z['kick'][0]['h']==0 for z in ds)]
+def aggC(ds):
+ return dict(n=cs(ds),dat=stat4([z['dat_ms'] for z in ds]),first=stat4([z['kick'][0]['lat'] for z in ds]),last=stat4([z['kick'][-1]['lat'] for z in ds]),one=stat4([z['kick'][0]['lat'] for z in ds if len(z['kick'])==1]),retry=stat4([z['kick'][1]['lat'] for z in ds if len(z['kick'])==2]),gap=tab(ds,lambda z:step(z['kick'][0]['delay'],[10,20,50,100,150]),cs),press=tab(ds,lambda z:step(z['dat_ms']+z['kick'][0]['delay'],[70,80,90,100,120,150]),cs),trong=tab(ds,lambda z:(z['trong'],bool(z['kh']),bool(z['bt'])),lambda u:cols(u,[lambda z:z['A']<316,lambda z:z['A_cum']<316,lambda z:z['nhot'],lambda z:z['bat']])))
+def dstat(u):
+ return [sum(z['lag']==0 for z in u),len(u),len(set((z['f'],z['B']) for z in u if z['lag']==0)),len(set((z['f'],z['B']) for z in u)),sum(z.get('ray_at_B')"'!=None and z['"'lag']"'!=0 for z in u)]
+def aggD(v):
+ return {'"'all':dstat(v),'cum':{str(t):dstat([z for z in v if z['age']<t]) for t in [100,150,175,200,250,300,350,400,500]},'bins':tab(v,lambda z:step(z['age'],[100,150,175,200,250,300,350,400,500,1000]),dstat),'press':tab([z for z in v if z.get('B_press')],lambda z:step(z['B_press'],[150,200,250,300,350,400,450,500]),dstat),'d':tab(v,lambda z:z['d'],dstat)}
+def ed(z):
+ return 'ngang' if z['hn'] in [1,3] else 'doc'
+def et(z):
+ if not z.get(\"center\") or not z[\"bag\"]:return \"?\"
+ if z['lat']>.60*1000:return \"hut\"
+ if z['age']>=2850 or z['lay'] or z.get('no_dinh') or z['moved']:return \"?\"
+ return \"trung\"
+def es(ds):
+ return [len(ds),sum(et(z)=='trung' for z in ds),sum(et(z)=='hut' for z in ds),sum(et(z)=='?' for z in ds),stat4([z['lat'] for z in ds if et(z)=='trung'])]
+def e_lech(z):return z['dy'] if ed(z)=='ngang' else z['dx']
+def aggE(v):
+ return dict(all=es(v),d=tab(v,lambda z:z['d'],es),axis=tab(v,ed,es),lane=tab(v,lambda z:ed(z)+'_'+str(step(abs(e_lech(z)),[4,8,10,12,15,17,19])),es),signed=tab(v,lambda z:ed(z)+'_'+str(math.floor(e_lech(z))),es),turn=tab(v,lambda z:step(z['turn'] if z['turn']"'!=None else 9999,[10,20,30,50,100]),es),face=tab(v,lambda z:z['"'face'],es),move=tab(v,way,es))
+AS=[z for z in AA if sm(z)]
+AR=[z for z in AS if straight(z)]
+AZ0=[z for z in AA if not z['h']]
+EP=[z for z in eps if not invalid(z) and z['area']<480]
+DP=[z for z in P if z['age']>0 and z['first'] and not z['move']]
+D0=[z for z in DP if z['lag']==0 or z['ray_at_B']"'!=None]
+Y=tab(EP,groupB,bgrid)
+def head():
+ print('"'trials',len(A),len(AA),len(EX),len(lostA),Counter(z['kind'] for z in A),len(REV))
+ for aa in [AA,AS,AR,AZ0,AZ]:print(measureA(aa),stats([z['lat'] for z in aa]))
+ print('B',Y)
+ print('C',aggC(C))
+ print('D',aggD(DP)['cum'],aggD(DP)['bins'])
+ print('E',aggE(E6)['all'],aggE(E6)['turn'])
+head()
+PY" in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+codex
+Tôi đã lần ra pha 063435. Khi hai bom của mình nổ, nhân vật vẫn giữ trái vào tường. Đường chéo vừa mở, thân trượt xuống và phần chồng tia tăng từ 272 lên 358,4 px² trong một nhịp. Đây là ca cần tính cả trượt làn khi chọn chỗ đứng lệch.
+exec
+/bin/zsh -lc "cd Bot_auto
+cat > /private/tmp/hlm36so.x35sT4/qhlm.py <<'PY'
+def shortA():
+ print('A',len(A),len(AA),len(AC),len(AS),len(AR),len(AZ0),len(AZ))
+ print('extra',len(EX),Counter(z['kind'] for z in A),len(lostA),lostA[:13])
+ print('A h',tab(AA,way,measureA))
+ for s in [AZ0,AZ,AR,AS,AA]:
+  print('az',stats([z['dy'] for z in s if z['o']==z['o_b']]),stats([z['dy'] for z in s if z['o_b']==z['o']+15]),stats([abs(z['dx']) for z in s if z['o']==z['o_b']]))
+ print('A shifts',tab(AA,lambda z:str(z['speed'])+'_'+str(int(z['h']"'!=0)),measureA))
+ print('"'back',[(z['f'][-6:],z['g'],z['o'],z['o_b'],z['h'],z['hn'],z['lenh'],z['lat'],z['newdir'],z['speed0']) for z in AA if classify(z)=='-'])
+ print('AT mismatches',[(z['f'][-6:],z['g'],z['o'],z['o_b'],z['dx'],z['dy'],z['h'],z['lat']) for z in AR if aerr(z)])
+ print('hinfo',[(z['f'][-6:],z['g'],z['o'],z['o_b'],z['dx'],z['dy'],z['h'],z['lat']) for z in AA if aerr(z) and z['h']==0])
+ print('zero',Counter((z['f'][-6:],z['kind']) for z in A if not z.get('id') and z['kind']=='space'))
+ print('du',[(z['f'][-6:],z['g'],z['dx'],z['dy'],z['h'],z['o_b']-z['o']) for z in AA if z['f']>='20261221_05' and (z['dy']>=14 or abs(z['dx'])>=14)])
+shortA()
+def shortB():
+ print('grid',gridsB(EP)['minh_hinh']['axis'],gridsB(EP)['may_sv']['axis'])
+ print('ctrl',[(z['f'][-6:],z['g'],z['area'],z['mask'],z['hit'],z['still']) for z in eps if z['who']=='minh' and z['k']==0 and z['area']>=280 and z['area']<316])
+ print('nhot',[(z['f'][-6:],z['g'],z['kieu'],z['area'])for z in hitrows if z['who']=='minh' and z['kieu']"'!='"'tay' and z['area'][0][0]<316])
+ print('n1',Counter((j[2],j[4],j[8],len(j[9])) for j in duals if len(j[9])==2 and abs(j[9][1][0]-j[9][0][0])==1))
+ print('open',[(z['f'][-6:],z['g'],z['area'],z['hit']) for z in eps if z['k']==0 and z['who']=='minh' and z['hit']"'!='"'tay' and z['area']>=316])
+ print('may',[(z['f'][-6:],z['g'],z['area'][1]) for z in hitrows if z['who']=='may' and z['kieu']=='nhot' and z['area'][1][0]<316])
+ print('peak',[(k,len(u),sum(z['area']>=316 and not is_hit(z) for z in u),sum(is_hit(z) for z in u)) for k in (0,2) for u in [[z for z in eps if not invalid(z) and z['k']==k and z['who']=='minh']]])
+shortB()
+PY" in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+exec
+/bin/zsh -lc "cd Bot_auto
+cat > /private/tmp/hlm36so.x35sT4/qhlm.py <<'PY'
+print('E',aggE(E6)['lane'],aggE(E6)['d'],aggE(E6)['axis'],aggE(E6)['move'])
+print('hits',[(z['f'][-6:],z['g'],z['lat'],z['hit_near'],z['autobag'],z['other']) for z in E6 if z['hit_near'] or z['autobag']])
+print('direction',Counter((z['face'],z['hn'])for z in E6),'only',[(z['f'],z['g'],z['face'],z['hn'],z['dx'],z['dy'],et(z))for z in E6 if abs(e_lech(z))>=10])
+print('C',[(z['f'][-6:],z['g'],z['id'],z['no'],z['A'],z['A_cum'],z['x_no'], z['kh'],z['peak'],z['safe'],z['o_no'],z['o_b'],z['bat']) for z in C if (z['trong'] and not z['kh']) or z['bat'] or z['died']])
+print('C shift',[(z['f'][-6:],z['g'],z['o'],z['o_b'],z['h'],z['dx'],z['dy']) for z in C if z['o_b']"'!=z['"'o']][:16])
+print('C delay',[(z['f'][-6:],z['g'],z['kick'][0]['delay'],z['kick'][0]['h'],z['extra']) for z in C if len(z['kick'])>1])
+print('P',len(P),len(DP),len(D0),len(PN),len(REV),[(p['f'][-6:],p['A'],p['B'],p['age'],p['lag'],p['actual'],p['sv_gap'],p['goi_gap']) for p in P if p['lag']"'!=0 and (p['"'age']<=0 or p['age']>170)])
+print('unseen',[(p['f'][-6:],p['A'],p['B'],p['B_press'],p['age']) for p in P if p['age']<=0])
+PY" in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+exec
+/bin/zsh -lc "cd Bot_auto
+cat > /private/tmp/hlm36so.x35sT4/qhlm.py <<'PY'
+print('C',[(z['f'][-6:],z['g'],z['o_b'],z['kick'][0]['g'],z['kick'][0]['lat'])for z in C if z['trong'] and not z['kh']]);print('E',[(z['f'][-6:],z['g'],z['lat'],z['d'],et(z),z['other'],z['A_cum'],z['peak'],z['autobag']) for z in E6 if z['hit_near'] or z['lat']<130 or z['autobag'] or z['no_dinh'] or z['lay']])
+print('ps',[(z['f'][-6:],z['g'],z['A'],z['B'],z['age'],z['lag'],z['B_prev'],z['prev'],z['goi_gap'],z['sv_gap']) for z in DP if z['lag']"'!=0 and z['"'age']<175])
+print('D0',dstat(D0),[(z['f'][-6:],z['age'],z['lag'],z['d']) for z in P if z['move'] and z['lag']])
+print('moving',[(z['f'][-6:],z['g'],z['d'],z['A'],z['B'],z['age']) for z in P if z['move'] and z['age']<400])
+print('F',[(z['f'][-6:],z['stuck'],z['sat'],z['sat_half'])for z in meta if z['lo'] or z['f'][-6:] in ('153556','154443','054445')])
+PY" in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+exec
+/bin/zsh -lc "cd Bot_auto
+cat > /private/tmp/hlm36so.x35sT4/qhlm.py <<'PY'
+print('last',[(z['f'][-6:],z['runs']) for z in meta if z['stuck']>=1 and (z['lo'] or z['f'].endswith('054445'))])
+print('C',[(z['f'][-6:],z['g'],z['id'],z['o_b'],z['kick'][0]['delay'],z['kick'][0]['h'],z['kick'][0]['di'],z['kick'][0]['lat'],z['kick'][1]['lat']) for z in C if len(z['kick'])>1])
+print('C_one', Counter((z['h']==0,z['kick'][0]['h']==0,z['kick'][0]['di']) for z in C))
+print('Astill',[(z['f'][-6:],z['g'],z['dx'],z['dy'],z['h'],z['lat'],z['hn']) for z in AZ0 if z['dy']>=15 and z['dy']<=16.3])
+print('AQ',[(z['f'][-6:],z['g'],z['mask'],z['area'],z['hit'],z['lag']) for z in eps if z['who']=='may' and z['k']==2 and z['hit']=='nhot' and z['area']<316])
+print('n',tab([z for z in E6 if et(z)=='trung'],ed,lambda u:[min(e_lech(z)for z in u),max(e_lech(z)for z in u)]))
+print('Q',[(z['f'][-6:],z['g'],z['lat'],z['turn'],z['d'],z['bag'],z['age']) for z in E6 if z['lat']<140 or z['lat']>450])
+print('ages', [(z['f'][-6:],z['age'],z['lag'],z['B_press'],z['ib'],z['r']) for z in DP if z['age']<175 and z['lag']==0][:17])
+PY" in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+exec
+/bin/zsh -lc "cd Bot_auto
+cat > /private/tmp/hlm36so.x35sT4/qhlm.py <<'PY'
+Dord=[p for p in D0 if not p['ib'] and p['B_press']"'!=None]
+print('"'D',aggD(Dord)['cum'],aggD(Dord)['press'])
+print('dt',[(p['f'][-6:],p['g'],p['age'],p['B_press'],p['lag'],p['ia']) for p in sorted(Dord,key=lambda z:z['B_press'])[:26]])
+print('min press ok',min(p['B_press'] for p in Dord if p['lag']==0),'max late',max(p['B_press'] for p in Dord if p['lag']))
+print('ord',[(q,dstat([p for p in Dord if lo<=p['age']<hi])) for q,lo,hi in [('150',0,150),('175',150,175),('200',175,200),('225',200,225),('250',225,250),('300',250,300),('300+',300,10000)]])
+print('Pvis',[(p['f'][-6:],p['g'],p['A'],p['B'],p['age'],p['B_press'],p['lag']) for p in Dord if p['age']<200 and p['lag']==0])
+print('raw',Counter((p['lag']==0,p['age']>0,p['move']) for p in P),len(PN))
+print('skin',[(z['f'],z['R'])for z in meta if z['R']"'!=z['"'r_key']])
+PY" in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+exec
+/bin/zsh -lc "cd Bot_auto
+cat > /private/tmp/hlm36so.x35sT4/qhlm.py <<'PY'
+print(\"R\",len(AR),tab(AR,way,measureA))
+print('AZ x',[(w, len([z for z in AZ0 if abs(z['dx'])>=w])) for w in (12,15,16,17,18,19)])
+print('AZd',[(w,len([z for z in AZ0 if w<=z['dy']<w+1])) for w in range(12,20)])
+print('AR',[(k,stats([rel(z) for z in AR if way(z)==k])) for k in ('len','xuong','ngang')])
+print('SSR',tab(AR,lambda z:z['speed'],measureA))
+print('exact',[(z['f'][-6:],z['g'],z['dx'],z['dy'],z['h'],z['lenh'],z['newdir'],z['speed'],z['lat']) for z in AT if z['o_b']"'!=z['"'o']])
+print('guard', [(i,measureA([z for z in AR if 0<=rel(z)<i])) for i in [10,12,13,14,15,15.5,16]])
+print(\"220\",tab([z for z in E6 if ed(z)=='ngang' and z['dy']>=0],lambda z:step(z['dy'],[4,8,10]),es))
+print('n1',[(who,k,len(set((j[0],j[3],j[1])for j in duals if j[2]==who and j[4]==k and j[8]==2 and len(j[9])==2 and abs(j[9][0][0]-j[9][1][0])==1)))for who in ('minh','may')for k in (0,2)])
+print('dual',[(j[0][-6:],j[1],j[3],j[7],j[9])for j in duals if j[2]=='may' and j[4]==2 and j[8]==2 and len(j[9])==2 and abs(j[9][0][0]-j[9][1][0])==1])
+print('E',Counter((u['f'][-6:],u['id'])for u in E6 if u['moved']),[(u['f'],u['g'],u['lat'],u['A_cum'],u['kh'],u['bat']) for u in E6 if u['peak']>=316])
+PY" in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+exec
+/bin/zsh -lc "cd Bot_auto
+cat > /private/tmp/hlm36so.x35sT4/qhlm.py <<'PY'
+K2=[]
+for j in duals:
+ if j[2]=='may' and j[4]==2 and j[8]==2 and len(j[9])==2 and abs(j[9][0][0]-j[9][1][0])==1:
+  e=next((z for z in eps if z['f']==j[0] and z['k']==2 and z['id']==j[3] and z['begin']<=j[1]<=z['end']),None)
+  print(j[0][-6:],j[1],j[5]%40-20,e['hit'],e['hit_g'],e['begin'],e['end'])
+  K2.append([j,e['hit'],e['hit_g']])
+print('E',[(z['f'][-6:],z['g'],z['nhan'],z['turn'],z['face'],z['d'],z['dx'],z['dy'],z['still_ms'],z['lat'])for z in E6 if et(z)"'!='"'trung'])
+print('D ok',[(n,dstat([z for z in DP if not z['ib'] and z['age']<n])) for n in (150,175,200,300)])
+print('D',len([z for z in DP if not z['ib']]),[(p['f'][-6:],p['g'],p['B'],p['age'],p['B_press'])for p in DP if not p['ib'] and not p['B_press']][:12])
+print('B',[(z['f'][-6:],z['g'],z['area'],z['pos'],z['cells'])for z in eps if z['k']==0 and z['who']=='minh' and z['f']>='20261221_05' and not z['mv'] and z['area']>=110])
+print('avg',sum(m['space']for m in meta if m.get('lo')),sum(m['n'] for m in meta),Counter(m['type']for m in meta))
+PY" in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+exec
+/bin/zsh -lc "cd Bot_auto
+cat > /private/tmp/hlm36so.x35sT4/qhlm.py <<'PY'
+print('Aass',tab(AA,lambda z:int(bool(z['h'])),measureA))
+print('Dunique',dstat([p for p in DP if not p['ib'] and p['age']>=175]),dstat([p for p in DP if not p['ib'] and p['age']>=200]),dstat(Dord))
+print('Dtime',[(lo,hi,dstat([p for p in DP if not p['ib'] and lo<=p['age']<hi])) for lo,hi in [(0,150),(150,175),(175,200),(200,250),(250,300),(300,1000),(1000,10000)]])
+print('Eturn',[(z['f'][-6:],z['g'],z['turn']) for z in E6 if z['turn']==None],Counter(et(z)for z in E6 if z['turn']==None))
+print('Etime',stats([z['turn'] for z in E6]),stats([z['nhan'] for z in E6]),stats([z['still'] for z in E6]),sum(z['turn']==None for z in E6))
+print('B',[(z['f'][-6:],z['g'],z['hit'],z['hit_g'],z['area'])for z in eps if z['who']=='minh' and z['k']==0 and z['hit']=='tay' and z['area']>=150])
+print('Dact',len([z for z in D0 if not z['ib']]),'Dord',len(Dord))
+print('lateother',[(z['f'][-6:],z['g'],z['age'],z['lag'],z['move']) for z in P if z['age']>=175 and z['lag']"'!=0])
+print('"'Amax',[(z['f'][-6:],z['g'],z['dx'],z['dy']) for z in AZ0 if abs(z['dx'])>=19])
+print('quest',[(z['f'][-6:],z['g'],z.get('extra'))for z in EX])
+PY" in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+exec
+/bin/zsh -lc "cd Bot_auto
+cat > /private/tmp/hlm36so.x35sT4/qhlm.py <<'PY'
+print('frames',sum(frames.values()))
+print('E near',[(z['f'],z['g'],z['lat'],z['id'],z['cum'],z['d'],z['face'],z['o'],z['o_b'],z['bag'],z['age'],z['turn'],z['cmds'])for z in E6 if z['lat']<140 or z['f'].endswith('105248') and z['g']>110])
+print('C', [(z['f'][-6:],z['g'],z['id'],z['kick'][0]['delay'],z['kick'][0]['lat'],z['extra'],z['foreign']) for z in C if z['extra']])
+print('aut',[(z['f'][-6:],z['g'],z['no'],z['o_b'],z['hit_near'])for z in E6 if z['hit_near']])
+print('Dslow',[(p['f'][-6:],p['A'],p['B'],p['age'],p['A_age'],p['ray_at_B'],p['actual'],p['move']) for p in P if p['lag'] and p['age']>=175])
+print('D4',sum(z['f'].endswith('101333') for z in P))
+print('D5',sum(z['f'].endswith('101333') for z in AA))
+print('Aback',[(z['f'][-6:],z['g'],z['speed'],z.get(\"key_path\")) for z in AA if classify(z)=='-'])
+PY" in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+exec
+/bin/zsh -lc "cd Bot_auto
+cat > /private/tmp/hlm36so.x35sT4/qhlm.py <<'PY'
+def lastpass():
+ global missing,inv,tmatch,skind,axisB,orphan
+ missing=[];inv=[];tmatch=[];skind=[];axisB=[];orphan=[]
+ for f in files:
+  go(f)
+  if not S:continue
+  own=[b for b in B.values() if b['me']]
+  al=[z for z in A if z['f']==a]
+  for b in own:
+   if b['end']==None:continue
+   j=b['end'];zone=spatial(b,j)
+   for u in own:
+    if u==b or u['i']>=b['i'] or u['end'] and u['end']<=j:continue
+    o=next((p[1]+p[2]*15 for p in S[j-1]['bong'] if p[0]==u['id']),None)
+    if o in zone:
+     missing.append(dict(f=a,g=G[j],A=b['id'],B=u['id'],oa=b['last'],ob=o,age=ms(T[j]-T[u['i']]),A_age=ms(T[j]-T[b['i']]),lag=ms(T[u['end']]-T[j]) if u['end'] else None,move=u['moved'] or b['moved']))
+  # compare nearest picture at +dt; actual local unit
+  for z in al:
+   if z.get('id'):
+    k=z['t'];j=index(k);l=B[z['id']]['i'];x,y=X[j][:2]
+    z['sv_at_hien']=cell(X[l][2],X[l][3]+4)
+    z['cmd_delta']=ms(T[j+1]-T[j]) if j+1<len(T) else 0
+    z['instant_h']=hd(X[max(j-1,0)],X[j])
+    z['nearby']=sum(1 for u in own if not u['r'] and .012<T[u['i']]-k<.16 and dd(u['o'],z['o'])<=2)
+    z['match_n']=sum(1 for p in al if .012<T[l]-p['t']<.16 and dd(p['o'],z['o_b'])<=2)
+    z['after']= [cell(X[idx][0],X[idx][1]+4) for idx in (index(k+d/1000) for d in [5,10,15,20,25,30,40,50])]
+    z['before']=[cell(X[index(k-d/1000)][0],X[index(k-d/1000)][1]+4) for d in [5,10,15])]
+  for l in lostA:
+   if l[0]==a:
+    b=B[l[1]];tt=T[b['i']]
+    orphan.append(dict(f=a,id=l[1],o=l[3],g=l[2],near=[[z['g'],z['kind'],z['o'],z.get('id'),ms(tt-z['t'])] for z in al if 0<tt-z['t']<.36]))
+  for z in E6:
+   if z['f']"'!=a:continue
+   i=index(z['"'t']);j=B[z['id']]['end']
+   z['kh_before']=M[i]['khien'];z['me_o']=M[i]['thu']
+   z['obstacles']=[u['id'] for u in B.values() if u['id']"'!=z['"'id'] and u['end']==j and T[j]-T[u['i']]>2.85]
+   z['me_press']=next((e['mon'] for e in ev['pro_bam'] if 'shield' in e['mon'] and -.4<e['t']-z['t']<.7),None)
+   z['immobile120']=max((ms(T[k]-T[index(T[k]-.032)]) if not motion(k) else 0 for k in range(i,br(T,z['t']+.12))),default=0)
+   z['facing_target']=int(sd.VEC[z['face']][0]*z['d']+sd.VEC[z['face']][1]*15*z['d']+z['o']==z['o_b'])
+   z['other_events']=[(e['kieu'],ms(e['t']-z['t'])) for e in ev['pro_mon'] if -.35<e['t']-z['t']<.65 and e['kieu']"'!='"'nem']
+  for z in C:
+   if z['f']"'!=a:continue
+   t=z['"'t'];t1=z['kick'][0]['t'];te=z['t_no']
+   z['first_data']=[(e['kieu'],ms(e['t']-t)) for e in ev['pro_mon'] if t-.02<e['t']<te+.1]
+   z['me_press']=next((e['mon'] for e in ev['pro_bam'] if 'shield' in e['mon'] and -.35<e['t']-te<.85),None)
+   z['cart']=[(G[index(e['t'])],ms(e['t']-t1)) for e in ev['phim'] if keys(e)[0]==49 and keys(e)[1] and t-.24<e['t']<te]
+   z['extra2']=[b['id'] for b in own if not b['r'] and .02<T[b['i']]-t1<.24 and T[b['i']]<=te and dd(z['kick'][0]['o'],b['o'])<=1]
+   z['trigger_ms']=ms(t1-t);z['cmd_ms']=ms(z['kick'][-1]['t']-t)
+   z['old_other']=[b['id'] for b in B.values() if b['end']==B[z['id']]['end'] and T[b['end']]-T[b['i']]>2.85]
+  for z in P:
+   if z['f']"'!=a:continue
+   j=B[z['"'A']]['end'];k=B[z['B']]['i'];u=B[z['B']]
+   z['goi_gap']=S[j]['goi']-S[k]['goi'] if S[j].get('goi') and S[k].get('goi') else None
+   z['pre_sv']=round((G[j]-G[k])*1000)
+   if z['lag']:
+    z['moveB']=[(G[q],p[1]+p[2]*15,p[4])for q in range(max(k,j-1),min(j+45,len(T))) for p in S[q]['bong'] if p[0]==z['B'] and (q==j or p[1]+p[2]*15"'!=z['"'ob'])][:6]
+    z['rel_id']=sorted(b['id'] for b in B.values() if b['end']==j)
+    z['tho_A']=next((b[5] for b in S[j-1]['bong'] if b[0]==z['A']),None)
+    z['status_A']=S[j-1]['luoi'][z['oa']]
+  if a.endswith(\"063435\"):
+   print('board keys',[(G[i],M[i]['di'],S[i]['huong_nhan'],S[i]['luoi'][16],S[i]['luoi'][31],X[i][:2]) for i in range(1,len(S)) if 34.98<G[i]<35.04])
+  if a.endswith('091251'):
+   print('lag',[(G[i],M[i]['khien'],M[i]['khien_ms'],M[i]['nhot'],area(i,live[i]),area(i,live[i],2)) for i in range(1,len(S)) if 11.35<G[i]<12.0 and (M[i]['khien']"'!=M[i-1]['"'khien'] or G[i]<11.58)])
+  for z in [q for q in K2 if q[0][0]==a]:
+   jj=z[0];i=bl(G,jj[1]);i=next((q for q in range(i,min(i+6,len(T))) if any(n['id']==jj[3] and n['x2']==jj[5] and n['y2']==jj[6] for n in S[q]['nguoi'])),i)
+   n=next(p for p in S[i]['nguoi'] if p['id']==jj[3]);z.append([n['nhot'],n['khien'],n['bat_tu'],n['thu'],[G[k] for k in range(i,br(T,T[i]+.2)) if next(p for p in S[k]['nguoi'] if p['id']==jj[3])['nhot']][:1]])
+  if len(tmatch)%20==0:print('match',a)
+  tmatch.append(a)
+ print('done',len(missing),len(tmatch))
+lastpass()
+PY" in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+exec
+/bin/zsh -lc "cd Bot_auto
+cat > /private/tmp/hlm36so.x35sT4/qhlm.py <<'PY'
+def lastpass():
+ global missing,inv,tmatch,skind,axisB,orphan
+ missing=[];inv=[];tmatch=[];skind=[];axisB=[];orphan=[]
+ for f in files:
+  go(f)
+  if not S:continue
+  own=[b for b in B.values() if b['me']]
+  al=[z for z in A if z['f']==a]
+  for b in own:
+   if b['end']==None:continue
+   j=b['end'];zone=spatial(b,j)
+   for u in own:
+    if u==b or u['i']>=b['i'] or u['end'] and u['end']<=j:continue
+    o=next((p[1]+p[2]*15 for p in S[j-1]['bong'] if p[0]==u['id']),None)
+    if o in zone:
+     missing.append(dict(f=a,g=G[j],A=b['id'],B=u['id'],oa=b['last'],ob=o,age=ms(T[j]-T[u['i']]),A_age=ms(T[j]-T[b['i']]),lag=ms(T[u['end']]-T[j]) if u['end'] else None,move=u['moved'] or b['moved']))
+  # compare nearest picture at +dt; actual local unit
+  for z in al:
+   if z.get('id'):
+    k=z['t'];j=index(k);l=B[z['id']]['i'];x,y=X[j][:2]
+    z['sv_at_hien']=cell(X[l][2],X[l][3]+4)
+    z['cmd_delta']=ms(T[j+1]-T[j]) if j+1<len(T) else 0
+    z['instant_h']=hd(X[max(j-1,0)],X[j])
+    z['nearby']=sum(1 for u in own if not u['r'] and .012<T[u['i']]-k<.16 and dd(u['o'],z['o'])<=2)
+    z['match_n']=sum(1 for p in al if .012<T[l]-p['t']<.16 and dd(p['o'],z['o_b'])<=2)
+    z['after']= [cell(X[idx][0],X[idx][1]+4) for idx in (index(k+d/1000) for d in [5,10,15,20,25,30,40,50])]
+    z['before']=[cell(X[index(k-d/1000)][0],X[index(k-d/1000)][1]+4) for d in [5,10,15]]
+  for l in lostA:
+   if l[0]==a:
+    b=B[l[1]];tt=T[b['i']]
+    orphan.append(dict(f=a,id=l[1],o=l[3],g=l[2],near=[[z['g'],z['kind'],z['o'],z.get('id'),ms(tt-z['t'])] for z in al if 0<tt-z['t']<.36]))
+  for z in E6:
+   if z['f']"'!=a:continue
+   i=index(z['"'t']);j=B[z['id']]['end']
+   z['kh_before']=M[i]['khien'];z['me_o']=M[i]['thu']
+   z['obstacles']=[u['id'] for u in B.values() if u['id']"'!=z['"'id'] and u['end']==j and T[j]-T[u['i']]>2.85]
+   z['me_press']=next((e['mon'] for e in ev['pro_bam'] if 'shield' in e['mon'] and -.4<e['t']-z['t']<.7),None)
+   z['immobile120']=max((ms(T[k]-T[index(T[k]-.032)]) if not motion(k) else 0 for k in range(i,br(T,z['t']+.12))),default=0)
+   z['facing_target']=int(sd.VEC[z['face']][0]*z['d']+sd.VEC[z['face']][1]*15*z['d']+z['o']==z['o_b'])
+   z['other_events']=[(e['kieu'],ms(e['t']-z['t'])) for e in ev['pro_mon'] if -.35<e['t']-z['t']<.65 and e['kieu']"'!='"'nem']
+  for z in C:
+   if z['f']"'!=a:continue
+   t=z['"'t'];t1=z['kick'][0]['t'];te=z['t_no']
+   z['first_data']=[(e['kieu'],ms(e['t']-t)) for e in ev['pro_mon'] if t-.02<e['t']<te+.1]
+   z['me_press']=next((e['mon'] for e in ev['pro_bam'] if 'shield' in e['mon'] and -.35<e['t']-te<.85),None)
+   z['cart']=[(G[index(e['t'])],ms(e['t']-t1)) for e in ev['phim'] if keys(e)[0]==49 and keys(e)[1] and t-.24<e['t']<te]
+   z['extra2']=[b['id'] for b in own if not b['r'] and .02<T[b['i']]-t1<.24 and T[b['i']]<=te and dd(z['kick'][0]['o'],b['o'])<=1]
+   z['trigger_ms']=ms(t1-t);z['cmd_ms']=ms(z['kick'][-1]['t']-t)
+   z['old_other']=[b['id'] for b in B.values() if b['end']==B[z['id']]['end'] and T[b['end']]-T[b['i']]>2.85]
+  for z in P:
+   if z['f']"'!=a:continue
+   j=B[z['"'A']]['end'];k=B[z['B']]['i'];u=B[z['B']]
+   z['goi_gap']=S[j]['goi']-S[k]['goi'] if S[j].get('goi') and S[k].get('goi') else None
+   z['pre_sv']=round((G[j]-G[k])*1000)
+   if z['lag']:
+    z['moveB']=[(G[q],p[1]+p[2]*15,p[4])for q in range(max(k,j-1),min(j+45,len(T))) for p in S[q]['bong'] if p[0]==z['B'] and (q==j or p[1]+p[2]*15"'!=z['"'ob'])][:6]
+    z['rel_id']=sorted(b['id'] for b in B.values() if b['end']==j)
+    z['tho_A']=next((b[5] for b in S[j-1]['bong'] if b[0]==z['A']),None)
+    z['status_A']=S[j-1]['luoi'][z['oa']]
+  if a.endswith(\"063435\"):
+   print('board keys',[(G[i],M[i]['di'],S[i]['huong_nhan'],S[i]['luoi'][16],S[i]['luoi'][31],X[i][:2]) for i in range(1,len(S)) if 34.98<G[i]<35.04])
+  if a.endswith('091251'):
+   print('lag',[(G[i],M[i]['khien'],M[i]['khien_ms'],M[i]['nhot'],area(i,live[i]),area(i,live[i],2)) for i in range(1,len(S)) if 11.35<G[i]<12.0 and (M[i]['khien']"'!=M[i-1]['"'khien'] or G[i]<11.58)])
+  for z in [q for q in K2 if q[0][0]==a]:
+   jj=z[0];i=bl(G,jj[1]);i=next((q for q in range(i,min(i+6,len(T))) if any(n['id']==jj[3] and n['x2']==jj[5] and n['y2']==jj[6] for n in S[q]['nguoi'])),i)
+   n=next(p for p in S[i]['nguoi'] if p['id']==jj[3]);z.append([n['nhot'],n['khien'],n['bat_tu'],n['thu'],[G[k] for k in range(i,br(T,T[i]+.2)) if next(p for p in S[k]['nguoi'] if p['id']==jj[3])['nhot']][:1]])
+  if len(tmatch)%20==0:print('match',a)
+  tmatch.append(a)
+ print('done',len(missing),len(tmatch))
+lastpass()
+PY" in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+codex
+Với Bóng điều khiển, tôi thấy 13/148 lần phải bấm Space lần hai. Cả 13 đều đang chạy, 12 lần bấm trong 10 ms đầu sau khi bóng hiện. Tôi đang kiểm thêm việc Space đầu có đặt nhầm bom thường hay không.
+exec
+/bin/zsh -lc "cd Bot_auto
+cat > /private/tmp/hlm36so.x35sT4/qhlm.py <<'PY'
+def post():
+ print('orphans',[z for z in orphan if not any(q[1]=='kick' for q in z['near'])])
+ print('R',[(z['f'][-6:],z['g'],z['id'],z['extra'],z['extra2']) for z in C if z['extra2']"'!=z['"'extra']])
+ print('R old',[(z['f'][-6:],z['g'],z['old_other'],z['me_press']) for z in C if z['old_other'] or z['bat']])
+ print('E',[(z['f'][-6:],z['g'],z['d'],z['id'],z['obstacles'],z['me_press'],z['other_events']) for z in E6 if z['obstacles'] or z['me_press'] or z['other_events'] or not z['facing_target']])
+ print('Dmiss',len(missing),missing[:1])
+ print('P wrong',[(z['A'],z['B'],z['moveB'],z['rel_id']) for z in P if z[\"lag\"] and z['age']>175])
+ print('K2',[(j[0][0][-6:],j[-1]) for j in K2])
+ print('after',[(len(ds),[sum(z[\"o_b\"]==z[\"after\"][i] for z in ds)for i in range(8)],sum(z['o_b']==z['sv_at_hien'] for z in ds),sum(z['o_b']==pre(z,4) for z in ds))for ds in (AA,AR,AS)])
+ print('CS',sum(1 for z in E6 if not z['facing_target']))
+post()
+PY" in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+context compacted
+ERROR: Your workspace is out of credits. Ask your workspace owner to refill in order to continue.
+ERROR: Your workspace is out of credits. Ask your workspace owner to refill in order to continue.
+tokens used
+1,539,646
+XONG_CODEX_SO ma 1

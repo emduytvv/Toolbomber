@@ -1,0 +1,14 @@
+Đã sửa lỗi văng `_doi_chieu` khi chưa có `tam`. Đã thêm ca bàn tay.
+
+| Phép kiểm | Kết quả |
+|---|---|
+| Bàn tay | 168/168 đạt |
+| Hạt 1002 | 0 dính, 0 hết đường |
+| 5 ca trễ | Không văng, dính 0/0/0/0/5 |
+| 060434 | 51 cảnh, 0 dính, 1 hết đường |
+
+**Cảnh 060434 là trường hợp rẽ nhánh.** Bản nền tái hiện đúng chỗ bí lúc 65,593 giây khi tính đủ ba nhịp rút. Khớp bản sửa 603/603 nhịp. Giữ nguyên luật rút theo đề.
+
+Đã cập nhật [báo cáo](Bot_auto/tai_lieu/phan_tich/20261221_buoc3_goi_b_sua1.md), gồm số hiệu năng người điều phối cung cấp.
+
+Không đổi thông số. Không chạy bộ lọc chung. Không commit.

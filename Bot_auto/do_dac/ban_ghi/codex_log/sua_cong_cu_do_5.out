@@ -1,0 +1,17 @@
+**Vòng 5 đã sửa xong cả hai việc.**
+
+- Bom xa khác hàng, khác cột và không đe doạ lượt được bỏ qua. Kết quả ghi số bom đã bỏ qua.
+- `--dot` nhận `cuc_kho` và `rat_de`. Đã cập nhật khuyến nghị **1 máy Cực khó** cùng lệnh chạy ba đợt.
+
+**Phát hiện quan trọng:** Cả 9 lần bỏ lượt trong trận 060913 vẫn đúng theo luật mới. Có 5 bom cùng hàng và 4 bom cùng cột. Riêng `cot:24`, bom (8,12) cùng cột với ô lệch (8,7), nên vẫn phải bỏ. Chưa có bằng chứng tăng năng suất trên trận này.
+
+| Bộ thử | Kết quả |
+|---|---:|
+| `--tu-thu` | 3.922/3.922 |
+| `--kho` | 104 lượt |
+| `kiem_ha_tang.py` | 84/84 |
+| `--ban-tay` | 91/91 |
+
+Đã ghi nối [báo cáo Vòng 5 và lệnh chạy mới](Bot_auto/tai_lieu/phan_tich/20261221_sua_cong_cu_do_4.md).
+
+Không chạy game, không đổi não, không commit.

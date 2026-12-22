@@ -1,0 +1,7 @@
+060434 giây 40.33 #85: 10 lượt, dính 0, hết đường 0, huỷ vòng vì máy khoá 28 (nhánh rẽ 12)
+060434 giây 40.87 #89: 10 lượt, dính 0, hết đường 0, huỷ vòng vì máy khoá 5 (nhánh rẽ 5)
+060434 giây 71.15 #148: 10 lượt, dính 0, hết đường 0, huỷ vòng vì máy khoá 0 (nhánh rẽ 0)
+060434 giây 117.42 #231: 10 lượt, dính 0, hết đường 0, huỷ vòng vì máy khoá 5 (nhánh rẽ 0)
+060749 giây 65.9 #135: 10 lượt, dính 0, hết đường 0, huỷ vòng vì máy khoá 0 (nhánh rẽ 0)
+060434 giây 120.58 #237: 10 lượt, dính 0, hết đường 0, huỷ vòng vì máy khoá 15 (nhánh rẽ 15)
+TỔNG 6 ca khoá lô 5: 60 lượt, dính 0, hết đường 0

@@ -1,0 +1,10 @@
+**ĐẠT cho GHI + PHÂN TÍCH. Có thể chuyển bước 2.**
+
+- Năm ca P0 đều đạt. Tám lượt hồi quy đã sửa đúng.
+- Cả hai cờ hết hẳn và hết sạch đều còn bật **0/340** ngay trước khi máy thoát.
+- Còn nguy cơ ghép nhầm hiệu ứng pet. Ước giờ chạm vẫn quá lạc quan.
+- B tắt đúng, không tăng lượt đọc, không tạo luồng phụ. Giữ tắt.
+
+[Báo cáo kiểm vòng sửa 2 — 35 dòng](./Bot_auto/tai_lieu/phan_tich/20261221_buoc1_soi3.md)
+
+Chỉ ghi báo cáo, không sửa code hay chạy game.

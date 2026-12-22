@@ -1,0 +1,4 @@
+  [ 32.90] pro_lo_xo {'gio': 32.9, 'tu': 143, 'den': 141, 'qua': 'thung', 'gap': False, 'tia_luc_bay': False}
+  [ 34.04] pro_lo_xo_xong {'dung': False, 'o': 128, 'nhot': 0, 'khien': 0, 'tia_luc_bay': False, 'tui_tru': True, 'sau': 1.138}
+  [ 46.48] pro_thoat {'sau': 1.928, 'nho': 'kim', 'pet_da_cuu': 0, 'pet_hieu_ung': False, 'kim_tru': 1}
+  [ 50.21] pro_thoat {'sau': 0.9, 'nho': 'kim', 'pet_da_cuu': 0, 'pet_hieu_ung': False, 'kim_tru': 1}

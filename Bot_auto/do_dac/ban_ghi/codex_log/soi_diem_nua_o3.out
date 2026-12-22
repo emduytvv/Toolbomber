@@ -1,0 +1,7 @@
+**Kết luận B — Giữ bản gộp, phải sửa trước lô 21.**
+
+Còn một lỗi NẶNG. Bom mới bịt đường giữa hai mẫu có thể làm thân trượt vào tia, chồng **336,95 px²**, vượt ngưỡng 316 px².
+
+Đề nghị giữ `tru` bật và `co_vong` tắt. Trong mô phỏng, trú cứu thêm 47 ca, không làm dính thêm ca nào.
+
+[Báo cáo vòng 3 đầy đủ](Bot_auto/tai_lieu/phan_tich/20261222_diem_nua_o_soi3.md) — 33 dòng. Không sửa code, không đụng game.

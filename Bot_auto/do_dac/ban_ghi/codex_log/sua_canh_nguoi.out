@@ -1,0 +1,27 @@
+**Đã sửa lỗi click vào game để xem làm bot tự dừng.**
+
+- Game lên trước hoặc không xác định được tiêu điểm đều không làm khoá cổng.
+- Mỗi lần đổi tiêu điểm chỉ ghi một dòng log.
+- Giữ nguyên cơ chế phát hiện người thật giữ phím hướng, các chốt phòng và mã thoát.
+- Có thể bật lại cách cũ bằng `KHOA_KHI_GAME_TRUOC = True`.
+
+**Đối chiếu hai trận thật**
+
+| Trận | Mẫu `(0, 0)` trong giây cuối | Nhấn lại |
+|---|---:|---:|
+| 160747 | 1/71, sau khi đã nhả phím | 0 |
+| 161828 | 0/81 mẫu đã xác thực | 0 |
+
+Trận 161828 có lỗi CRC. Đã ghi chi tiết trong báo cáo.
+
+**Kiểm thử ngoại tuyến**
+
+- Trước sửa: 83/91.
+- Sau sửa: **91/91 ĐẠT**.
+- `py_compile`: **3/3 ĐẠT**.
+
+Ca giả xác nhận bot nhấn lại hướng ở 70 ms. Chưa đo được thời gian mất phím khi click thật. Người dùng nên tránh gõ phím khi xem.
+
+Đã viết [báo cáo và lệnh kiểm thử](Bot_auto/tai_lieu/phan_tich/20261221_sua_canh_nguoi.md).
+
+Không chạy game. Không sửa não. Không commit.

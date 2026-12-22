@@ -1,0 +1,11 @@
+Đã viết [báo cáo soi 53fd1f3](./Bot_auto/tai_lieu/phan_tich/20261220_buoc0_vong2_soi.md), 46 dòng.
+
+**Kết luận: PHẢI SỬA TRƯỚC lô 10.**
+
+- **P0:** Cả hai bản vẫn có thể thả nối khi mạng trễ 160 ms, dù cờ ngừng nối đã bật.
+- **Lỗi A:** Hai gốc lệch 80 ms bị cấm chung. Có thể bỏ nối oan.
+- **Lỗi B:** Đã chặn đúng cú Phi tiêu 77,451. Vẫn còn ca suýt dính ở trận 164315.
+
+Tám ca bàn tay mới đều đạt. Chưa thấy p99 tăng đáng lo trên mẫu thử ngắn.
+
+Chỉ ghi file báo cáo. Không sửa code hay cấu hình.

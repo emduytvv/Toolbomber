@@ -1,0 +1,33 @@
+[ WARN:0@0.015] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.015] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.025] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.026] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.026] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.026] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+06:09:01 ô mật khẩu: mực trước 0.077 sau 0.306 (cần tăng >= 0.04)
+06:09:03 ô nhập mật khẩu: điểm tối trước 0 sau 44 (cần tăng >= 36)
+06:09:03 nhận phòng vừa tạo R132
+06:09:04 đã tạo phòng Đấu trường CÓ KHOÁ (bộ nhớ: locked = true)
+06:09:13 phòng đo: 1 máy cuc_kho
+06:09:13 PHÒNG CỦA LÔ: phòng R132 khoá, mình + 1 máy, Cực khó, Thuyền Chiến 15
+06:09:13 xác minh trước trận: phòng R132 khoá, mình + 1 máy, Cực khó, Thuyền Chiến 15
+06:09:13 trận: bản code 08137030, bản ghi 20261221_060913_luot.jsonl.gz
+06:09:14 vào trận, bản ghi 20261221_060913_luot.jsonl.gz; ô đồ 1-8 ['spring', 'tshield', 'shield', 'glue', 'remote', 'pin', 'dart', 'ginseng'], Radar 6, Kính 1
+06:10:07   [đo] bỏ lượt cot:[17.0] ở bước 0 toi: co_bom_la {'bom': [(14, 7)], 'may': []}
+06:10:39   [đo] cot:[17.0]  giây 82.6 P(8, 4) N(8, 1) tốc 10: lech 16.5, luc_no (16.5, 1.0, 16.5, 1.0), tuoi_no 2.966, chong 292 -> KHÔNG dính
+06:10:49   [đo] bỏ lượt cot:[24.0] ở bước 5 cho_no: co_bom_la {'bom': [(8, 12)], 'may': []}
+06:10:52   [đo] bỏ lượt cot:[24.0] ở bước 3 toi: co_bom_la {'bom': [(14, 9)], 'may': []}
+06:11:00   [đo] bỏ lượt cot:[24.0] ở bước 0 toi: co_bom_la {'bom': [(9, 11)], 'may': []}
+06:11:13   [đo] bỏ lượt cot:[24.0] ở bước 5 cho_no: co_bom_la {'bom': [(5, 8)], 'may': []}
+06:11:23   [đo] bỏ lượt cot:[24.0] ở bước 5 cho_no: co_bom_la {'bom': [(3, 9)], 'may': []}
+06:11:33   [đo] bỏ lượt cot:[24.0] ở bước 3 toi: co_bom_la {'bom': [(12, 7)], 'may': []}
+06:11:53   [đo] bỏ lượt cot:[24.0] ở bước 5 cho_no: co_bom_la {'bom': [(10, 12)], 'may': []}
+06:12:00   [đo] bỏ lượt cot:[24.0] ở bước 5 cho_no: co_bom_la {'bom': [(11, 8)], 'may': []}
+06:12:17 hết trận giờ 180.0: dính 0, nuốt phím 22, 13375 nhịp, mẫu→phím p50 2.4 p99 4.2 lớn nhất 15 ms, tính p50 2.2 ms; món ở ô góc chưa dùng được: ['radar', 'scanner']
+06:12:18 [đo] cuối trận mở 10 / xong 1 / bỏ 9 | chờ nhiều nhất: co_tia × 40, bom_cung_hang_cot × 31, chua_ngay_lan × 23
+06:12:25 về phòng: True
+06:12:25 Khiên tự động mất 0 (= dính thật), bị nhốt 0
+06:12:27 ĐÃ VỀ SẢNH (bộ nhớ: sảnh, không hộp thoại)
+06:12:27 [đo] xong 1 / 31 lượt
+    cot [17.0] toc 10 bam None luc_no (16.5, 1.0, 16.5, 1.0) no_sau None khong 
+XONG_DO_1D ma 0

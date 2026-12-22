@@ -1,0 +1,23 @@
+**Vòng sửa 2 đã đạt các mốc yêu cầu trên bản ghi.** Bộ kiểm gốc vẫn chưa đạt toàn bộ.
+
+| Phép kiểm | Trước → Sau |
+|---|---|
+| Bàn giả | 57/57 → 77/77 |
+| Khiên máy | 32/32 → 32/32 |
+| Phân loại bốn trận gốc | 65/65 → 65/65 |
+| Đồ của mình | 16/16 → 16/16 |
+| Phân loại 14 trận bổ sung | 215/226 → 223/226 |
+| Phân loại lô 10 | 114/117 → 117/117 |
+| Tự thoát sau cờ hết Kim | 0 → 0 |
+
+Đã khôi phục tám lượt hồi quy. Ba lượt mất mẫu vẫn giữ nghi Kim. Cả 18 lượt đồng đội cứu đều tắt `het_han` trước khi nhả.
+
+Thời gian trung bình cao nhất 0,0308 ms. P99 cao nhất 0,149 ms.
+
+**Phần B giữ `false`.** Khi tắt vẫn đúng 201 lượt đọc/100 mẫu. Đã tách luồng và đặt hạn 3 ms. Chưa thể bật thật vì cần kênh đọc riêng trong file cấm sửa.
+
+Điểm cờ Kim theo trần cố định còn giảm do khoá cờ khi thiếu mẫu. Chưa dùng cờ để lao chạm. Các phép mới chưa thẩm định.
+
+[Báo cáo vòng sửa 2 — 48 dòng](./Bot_auto/tai_lieu/phan_tich/20261220_buoc1_sua2.md) · [Bàn giao](./Bot_auto/tai_lieu/ban_giao/so_dich.md)
+
+Không chạy game. Không commit.

@@ -1,0 +1,21 @@
+Đã hoàn tất cả 3 việc. Đã viết [báo cáo sửa công cụ đo](tai_lieu/phan_tich/20261221_sua_cong_cu_do.md).
+
+- **Việc 2:** Đã tách quyền đo, nhả đủ phím và chặn tranh Space.
+- **Việc 3:** Đã kiểm khiên, đường rút, thời gian còn lại và cả hai vị trí thân. Sửa thêm ca xử lý trễ khi gốc chỉ còn 80 ms.
+- **Việc 1:** Đã canh người suốt trận, xử lý TERM, mã 11 và xác minh cấp máy.
+
+**Kết quả kiểm lại**
+
+| Bộ thử | Kết quả |
+|---|---:|
+| `--tu-thu` | 3.805/3.805 |
+| `--kho` | Đủ 107 lượt |
+| `kiem_ha_tang.py` | 74/74 |
+| `--ban-tay` | 91/91 |
+| Phát lại 022028 | ĐẠT |
+
+R344 và R156 đều đi hết 6 lượt giả.
+
+**Điều chưa chắc:** Rất dễ được xác minh gián tiếp qua máy mới và hai lần đổi biểu tượng cấp. Chưa có mẫu ảnh chuẩn. Thiếu bằng chứng thì chặn đánh.
+
+Chưa chạy thật. Không sửa não. Không commit.

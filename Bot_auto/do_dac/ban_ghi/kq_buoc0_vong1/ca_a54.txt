@@ -1,0 +1,24 @@
+=== /Users/mai.ngx/BomberTool/Bot_auto/do_dac/ban_ghi/nao_dong_bang/pro_a54fd192 · trận 091251, tắt đồ cứu
+5,96 s: farm #4 hiện trễ 349 ms, nổ sớm hơn lịch (chưa bật mô hình trễ: lỗi là LỊCH NỔ): 4 cảnh, dính 4
+     từ giây 4.0 DÍNH [(5.958, (2, 6))] hết đường [] nối lúc cũ 0
+     từ giây 5.0 DÍNH [(5.957, (2, 6))] hết đường [] nối lúc cũ 0
+     từ giây 5.5 DÍNH [(5.957, (2, 6))] hết đường [] nối lúc cũ 0
+     từ giây 5.8 DÍNH [(5.954, (2, 6))] hết đường [] nối lúc cũ 0
+5,96 s: như trên + mô hình trễ: 4 cảnh, dính 3
+     từ giây 4.0 DÍNH [(6.043, (2, 6))] hết đường [5.994] nối lúc cũ 0
+     từ giây 5.0 DÍNH [(5.995, (2, 6))] hết đường [] nối lúc cũ 0
+     từ giây 5.5 thoát [] hết đường [] nối lúc cũ 0
+     từ giây 5.8 DÍNH [(6.039, (2, 6))] hết đường [5.954] nối lúc cũ 0
+44,38 s: farm #92 thấy muộn 2,8 s; máy chủ còn thấy mình ở (0,4): 4 cảnh, dính 4
+     từ giây 43.2 DÍNH [(44.402, (0, 4))] hết đường [] nối lúc cũ 0
+     từ giây 43.3 DÍNH [(44.407, (0, 4))] hết đường [] nối lúc cũ 0
+     từ giây 43.48 DÍNH [(44.363, (0, 4))] hết đường [] nối lúc cũ 0
+     từ giây 43.6 DÍNH [(44.357, (0, 4))] hết đường [] nối lúc cũ 0
+51,95 s: #112 / #113 + #114 nổ, máy chủ còn thấy mình ở (5,6) rồi (4,6). Từ 50,3 (vừa thoát nhốt, còn bất tử): 7 cảnh, dính 7
+     từ giây 50.3 DÍNH [(51.711, (5, 6))] hết đường [] nối lúc cũ 0
+     từ giây 50.45 DÍNH [(51.777, (5, 4))] hết đường [] nối lúc cũ 1
+     từ giây 50.6 DÍNH [(51.748, (5, 5))] hết đường [] nối lúc cũ 1
+     từ giây 50.75 DÍNH [(51.717, (5, 5))] hết đường [] nối lúc cũ 1
+     từ giây 50.95 DÍNH [(51.648, (5, 6))] hết đường [] nối lúc cũ 0
+     từ giây 51.05 DÍNH [(51.648, (5, 6))] hết đường [] nối lúc cũ 0
+     từ giây 51.25 DÍNH [(51.644, (5, 6))] hết đường [] nối lúc cũ 0

@@ -1,0 +1,46 @@
+06:00:23 [đo] --da do_dac/ban_ghi/20261221_*_luot.jsonl.gz: bỏ 5 lượt đã xong
+06:00:23 [đo] đợt 1: N1 + N2 + N3 bằng bom thường (không tốn món); 36 lượt từ lượt 0: cot:17,cot:24,dat:13:12,dat:13:14,dat:13:15,dat:13:16,dat:13:17,dat:13:19,dat:16:12,dat:16:14,dat:16:15,dat:16:16,dat:16:17,dat:16:19,dat:19:12,dat:19:14,dat:19:15,dat:19:16,dat:19:17,dat:19:19,datl:13.5:8,datl:13.5:11,datl:13.5:14,datl:15:8,datl:15:11,datl:15:14,datl:12:11,hang:8,hang:10,hang:13,hang:7,cot:20,cot:17,cot:24,cot:15,cot:15
+[ WARN:0@0.015] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.015] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.026] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.026] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.026] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.026] global loadsave.cpp:279 findDecoder imread_('/Users/mai.ngx/BomberTool/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+06:00:25 ô mật khẩu: mực trước 0.077 sau 0.312 (cần tăng >= 0.04)
+06:00:27 ô nhập mật khẩu: điểm tối trước 0 sau 44 (cần tăng >= 36)
+06:00:27 nhận phòng vừa tạo R280
+06:00:28 đã tạo phòng Đấu trường CÓ KHOÁ (bộ nhớ: locked = true)
+06:00:40 phòng đo: 2 máy rat_de
+06:00:40 PHÒNG CỦA LÔ: phòng R280 khoá, mình + 2 máy, Rất dễ, Thuyền Chiến 15
+06:00:40 xác minh trước trận: phòng R280 khoá, mình + 2 máy, Rất dễ, Thuyền Chiến 15
+06:00:40 trận: bản code 08137030, bản ghi 20261221_060040_luot.jsonl.gz
+06:00:41 vào trận, bản ghi 20261221_060040_luot.jsonl.gz; ô đồ 1-8 ['spring', 'tshield', 'shield', 'glue', 'remote', 'pin', 'dart', 'ginseng'], Radar 6, Kính 1
+06:01:14 hết trận giờ 29.8: dính 0, nuốt phím 0, 2047 nhịp, mẫu→phím p50 2.0 p99 4.0 lớn nhất 14 ms, tính p50 1.9 ms; món ở ô góc chưa dùng được: ['radar', 'scanner']
+06:01:15 [đo] cuối trận mở 0 / xong 0 / bỏ 0 | chờ nhiều nhất: vua_space × 7, het_suat × 5, co_tia × 5
+06:01:22 về phòng: True
+06:01:22 Khiên tự động mất 0 (= dính thật), bị nhốt 0
+06:01:22 xác minh trước trận: phòng R280 khoá, mình + 2 máy, Rất dễ, Thuyền Chiến 15
+06:01:22 trận: bản code 08137030, bản ghi 20261221_060122_luot.jsonl.gz
+06:01:24 vào trận, bản ghi 20261221_060122_luot.jsonl.gz; ô đồ 1-8 ['spring', 'tshield', 'shield', 'glue', 'remote', 'pin', 'dart', 'ginseng'], Radar 6, Kính 1
+06:02:08   [đo] bỏ lượt cot:[17.0] ở bước 5 cho_no: co_bom_la {'bom': [(12, 3)], 'may': []}
+06:02:22 hết trận giờ 55.7: dính 0, nuốt phím 0, 4014 nhịp, mẫu→phím p50 2.4 p99 5.0 lớn nhất 16 ms, tính p50 2.7 ms; món ở ô góc chưa dùng được: ['radar', 'scanner']
+06:02:24 [đo] cuối trận mở 1 / xong 0 / bỏ 1 | chờ nhiều nhất: co_tia × 19, vua_space × 19, ban_phim × 10
+06:02:31 về phòng: True
+06:02:31 Khiên tự động mất 0 (= dính thật), bị nhốt 0
+06:02:31 xác minh trước trận: phòng R280 khoá, mình + 2 máy, Rất dễ, Thuyền Chiến 15
+06:02:31 trận: bản code 08137030, bản ghi 20261221_060231_luot.jsonl.gz
+06:02:32 vào trận, bản ghi 20261221_060231_luot.jsonl.gz; ô đồ 1-8 ['spring', 'tshield', 'shield', 'glue', 'remote', 'pin', 'dart', 'ginseng'], Radar 6, Kính 1
+06:03:30 hết trận giờ 54.5: dính 0, nuốt phím 0, 3919 nhịp, mẫu→phím p50 2.5 p99 4.7 lớn nhất 15 ms, tính p50 3.0 ms; món ở ô góc chưa dùng được: ['radar', 'scanner']
+06:03:31 [đo] cuối trận mở 0 / xong 0 / bỏ 0 | chờ nhiều nhất: vua_space × 19, co_tia × 16, het_suat × 14
+06:03:38 về phòng: True
+06:03:38 Khiên tự động mất 0 (= dính thật), bị nhốt 0
+06:03:38 xác minh trước trận: phòng R280 khoá, mình + 2 máy, Rất dễ, Thuyền Chiến 15
+06:03:38 trận: bản code 08137030, bản ghi 20261221_060338_luot.jsonl.gz
+06:03:39 vào trận, bản ghi 20261221_060338_luot.jsonl.gz; ô đồ 1-8 ['spring', 'tshield', 'shield', 'glue', 'remote', 'pin', 'dart', 'ginseng'], Radar 6, Kính 1
+06:04:52 hết trận giờ 69.6: dính 0, nuốt phím 3, 5065 nhịp, mẫu→phím p50 2.5 p99 4.9 lớn nhất 17 ms, tính p50 2.3 ms; món ở ô góc chưa dùng được: ['radar', 'scanner']
+06:04:53 [đo] cuối trận mở 1 / xong 0 / bỏ 1 | chờ nhiều nhất: co_tia × 29, vua_space × 23, ban_phim × 17
+06:05:01 về phòng: True
+06:05:01 Khiên tự động mất 0 (= dính thật), bị nhốt 0
+06:05:02 ĐÃ VỀ SẢNH (bộ nhớ: sảnh, không hộp thoại)
+06:05:02 [đo] xong 0 / 36 lượt
+XONG_DO_1B ma 0

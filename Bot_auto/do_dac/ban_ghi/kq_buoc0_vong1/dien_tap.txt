@@ -1,0 +1,6 @@
+XONG 1000 1160 dinh 0 het duong 0 vang 0
+
+real	98m38.392s
+user	79m26.378s
+sys	3m14.531s
+XONG_DT

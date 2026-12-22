@@ -1,0 +1,17 @@
+**Vòng 6 đã sửa xong cả hai việc.**
+
+- Lượt bị bom, tia hoặc máy phá được đưa về cuối hàng. Ưu tiên `dat` và `datl`. Giữ nguyên điều kiện bậc và số lần hỏng.
+- Bom lạ được xét theo vùng nổ, vật chắn và dây chuyền. Lượt dính có nguy cơ nhiễu được loại khỏi bảng điểm.
+
+**Phát lại 060913:** vẫn bỏ 9/9 lượt. Cả chín bom đều có tầm né 14, tầm ước 9. Việc xoay hàng đã đạt thử giả. Chưa xác nhận mức tăng năng suất thực tế.
+
+| Bộ thử | Kết quả |
+|---|---:|
+| `--tu-thu` | 3.979/3.979 |
+| `--kho` | 104/104 lượt |
+| `kiem_ha_tang.py` | 84/84 |
+| `--ban-tay` | 91/91 |
+
+Đã ghi [báo cáo Vòng 6](Bot_auto/tai_lieu/phan_tich/20261221_sua_cong_cu_do_4.md), gồm bảng đối chiếu chín lượt.
+
+Không chạy game. Không sửa não. Không commit.

@@ -1,0 +1,7 @@
+**07af325 ĐƯỢC ĐÁNH lô 10**, 6 trận xen kẽ với `fbbc6f8`.
+
+- P0 mạng trễ đã hết lỗi thả nối. Sáu trận sạch không tụt số vòng nhận.
+- Nhớ gốc khoá đạt 3/3 ca dựng.
+- Phi tiêu vẫn còn rủi ro dư mỏng và tốn Lò xo oan. Giữ `du_nem = 0,0` theo chốt.
+
+Đã ghi [báo cáo 35 dòng](Bot_auto/tai_lieu/phan_tich/20261221_buoc0_vong3_soi.md). Chỉ kiểm ngoại tuyến, không sửa code.

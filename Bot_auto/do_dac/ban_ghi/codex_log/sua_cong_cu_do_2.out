@@ -1,0 +1,24 @@
+Đã sửa đủ 4 việc vòng 2. Đã viết [báo cáo](tai_lieu/phan_tich/20261221_sua_cong_cu_do_2.md).
+
+| Phép kiểm | Kết quả |
+|---|---:|
+| `--tu-thu` | 3.824/3.824 |
+| `--kho` | Đủ 104 lượt |
+| `kiem_ha_tang.py` | 79/79 |
+| `--ban-tay` | 91/91 |
+
+**Chưa chạy thật.** Cần người điều phối lấy và duyệt mẫu cấp máy trước khi đo.
+
+Lệnh lấy mẫu từ `Bot_auto/`, thay `<PID>` bằng PID của HLM36.
+
+```bash
+~/SacNuocAutoClick/.venv/bin/python do_dac/do_dinh_luot.py <PID> --lay-mau-cap
+```
+
+Ba mẫu đã duyệt đặt trong `nao_pro/mau/`, tên `level_thuong.png`, `level_de.png`, `level_rat_de.png`.
+
+Ngưỡng tạm 0,93 và biên 0,05 nằm trong `nao_pro/nguong_cap_may.json`.
+
+Ca `noi:0.15` bị chặn muộn đã trả quyền ngay. Chưa xác minh được khả năng né tiếp của não trên game thật.
+
+Không sửa não. Không commit.

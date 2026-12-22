@@ -1,0 +1,9 @@
+hat 1002 dinh 0 het duong 1
+   31.03 pro_xet_mon {'mon': 'remote', 'o': 111, 'gio': 35.9, 'dai': 0.05, 'n': 3, 'n_dat': 0, 'bam': False, 'ly_do': 'p_thap', 'p_cu': 0.0, 'luc_cao': 0.05, 'bat': True, 'ly_do_cao': 'p_thap', 'tong_cao': 0.23, 'luc_dinh': 0.05, 'P': {'m0': 0.05, 'm2': 0.19}, 'tong': 0.23, 'nhanh': ('m2', 0.56, 126, 1, 0.092), 'P_vi': {}}
+   31.29 pro_xet_mon {'mon': 'remote', 'o': 110, 'gio': 36.03, 'dai': 0.075, 'n': 2, 'n_dat': 0, 'bam': False, 'ly_do': 'p_thap', 'p_cu': 0.0, 'luc_cao': 0.075, 'bat': True, 'ly_do_cao': 'p_thap', 'tong_cao': 0.19, 'luc_dinh': 0.075, 'P': {'m0': 0.04, 'm1': 0.05, 'm2': 0.11}, 'tong': 0.19, 'nhanh': ('m2', 0.3, 125, 1, 0.075), 'P_vi
+   31.42 pro_xet_mon {'mon': 'remote', 'o': 94, 'gio': 36.29, 'dai': 0.025, 'n': 2, 'n_dat': 0, 'bam': False, 'ly_do': 'p_thap', 'p_cu': 0.0, 'luc_cao': 0.025, 'bat': True, 'ly_do_cao': 'p_thap', 'tong_cao': 0.07, 'luc_dinh': 0.025, 'P': {'m1': 0.02, 'm2': 0.05, 'm3': 0.01}, 'tong': 0.07, 'nhanh': ('m2', 0.48, 124, 1, 0.262), 'P_vi
+   31.54 pro_tha_lech_khong {'gio': 36.54, 'goc': 82, 'id_goc': 38, 'tao': 1030.9423999998617, 'o': 78, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'doi_goc'}
+   31.75 pro_xet_mon {'mon': 'remote', 'o': 93, 'gio': 36.42, 'dai': 0.075, 'n': 4, 'n_dat': 0, 'bam': False, 'ly_do': 'p_thap', 'p_cu': 0.0, 'luc_cao': 0.025, 'bat': True, 'ly_do_cao': 'p_thap', 'tong_cao': 0.08, 'luc_dinh': 0.025, 'P': {'m1': 0.05, 'm2': 0.03}, 'tong': 0.08, 'nhanh': ('m1', 0.48, 48, 1, 0.259), 'P_vi': {}}
+   32.12 pro_rut_chac {'gio': 37.12, 'tu': 77, 'toi': 92, 'bo': ('noi', 49), 'cu': [62, 47, 48, 49], 'huy': None, 'goc': 64, 'may': ['m1']}
+   32.25 pro_het_duong {'gio': 37.25}
+XONG 1002 1003 dinh 0 het duong 1 vang 0

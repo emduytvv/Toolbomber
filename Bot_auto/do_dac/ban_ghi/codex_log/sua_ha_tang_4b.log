@@ -1,0 +1,1258 @@
+OpenAI Codex v0.177.4
+--------
+workdir: /Users/mai.ngx/BomberTool
+model: gpt-6.3-astra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a292e2-fd33-7122-b30c-357fbf6e34c5
+--------
+user
+Phiên soi đã kiểm ngắn bản "hạ tầng vòng 4" của bạn: Bot_auto/tai_lieu/phan_tich/20261221_soi_ha_tang_4.md. Bảy mục ĐẠT (mục 5 còn hở đúng biên). Còn ĐÚNG HAI việc nhỏ ở mục 3 của báo cáo đó, sửa nốt (mục tiêu ~15 phút), không làm gì khác:
+1. P0 · VỀ có thể bấm sai màn (nao_pro/dieu_phong.py quanh dòng 236–253 và 341–344): hiện đọc phòng rồi mới chụp ảnh cuối, sau đó kiểm lại trên dữ liệu CŨ và gửi (116, 615) ngay. Sửa: SAU ảnh cuối phải đọc MỚI PID, nick, kênh, màn, hộp, phòng, chủ và cờ dừng rồi mới quyết; nếu đã về sảnh thì chỉ xác nhận, KHÔNG gửi VỀ; màn / hộp / mã phòng đã đổi thì không bấm, báo lỗi. Thêm vào nao_pro/kiem_ha_tang.py ba ca "đổi muộn" của phiên soi (đổi sang sảnh ngay khi chụp ảnh cuối; đổi sang hộp 11; đổi sang phòng R123): yêu cầu KHÔNG có lệnh VỀ nào được gửi.
+2. Biên mất mẫu (cham/sach_mang.py quanh dòng 45–63, 80–85): khoảng trống 0,501 → 1,501 s bị tính thành 0,9999999999999999 s nên lọt. So bằng mili giây NGUYÊN (như do_dac/ghi.py:87); đúng 1.000 ms trở lên là THIẾU DỮ LIỆU. Thêm ca biên vào cham/kiem_bang_diem.py (hoặc bộ thử phù hợp).
+Giữ nguyên mọi thứ khác; đường chạy bình thường không đổi (lịch giả R344 / R156 vẫn đi hết 6 lượt). Người điều phối vừa thử thật bản 0bb6fc5: thử khô đạt, dựng phòng R093 rồi rời đạt.
+RÀNG BUỘC như đề bài vòng 4 (Bot_auto/tai_lieu/de_bai/codex_sua_ha_tang_4.txt): chỉ sửa nao_pro/dieu_phong.py, nao_pro/kiem_ha_tang.py, cham/sach_mang.py, cham/kiem_bang_diem.py (và cham/README.md nếu cần); CẤM đụng file não (một phiên khác đang sửa nao_pro/nao_pro.py, mon_danh.py, cua_pro.py, kiem_pro.py, thong_so_pro.json), vong_pro.py, mon/, nao/, do_dac/, san_boss/; KHÔNG chạy vào game, không gửi phím / chuột, không commit, không .bak; lệnh nặng qua do_dac/nang.sh.
+BÁO LẠI: ghi NỐI THÊM một mục "Vòng 4b" (tối đa 12 dòng) vào cuối Bot_auto/tai_lieu/phan_tich/20261221_sua_ha_tang_4.md (trước dòng <!-- DU -->): đã sửa ở file : hàm nào, kết quả hai bộ thử (số ĐẠT / tổng), điều chưa chắc.
+
+warning: clamping SessionEnd hook timeout to 3s in /Users/mai.ngx/.codex/plugins/cache/openai-codex/codex/1.0.6/hooks/hooks.json
+codex
+Mình sẽ đọc mục 3, tái hiện ba ca đổi muộn và biên 1.000 ms bằng dữ liệu giả. Sau đó mình chỉ sửa hai chỗ này, chạy lại hai bộ thử và nối báo cáo vòng 4b.
+exec
+/bin/zsh -lc 'cd Bot_auto && cat tai_lieu/phan_tich/20261221_soi_ha_tang_4.md; cat tai_lieu/de_bai/codex_sua_ha_tang_4.txt; git status --short -- nao_pro/{dieu_phong,kiem_ha_tang}.py cham/{sach_mang,kiem_bang_diem}.py tai_lieu/phan_tich/20261221_sua_ha_tang_4.md; tail -6 tai_lieu/phan_tich/20261221_sua_ha_tang_4.md; mktemp -d /private/tmp/ht4b.XXXXXX' in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+# Soi ngắn hạ tầng vòng 4 · 21/12/2026 · fbbc6f8 → 0bb6fc5
+Thử độc lập trong RAM và đọc 12 bản ghi qua do_dac/nang.sh. Hệ thống từ chối hạ ưu tiên nice. Không chạm game hay phần não.
+Trong nao_pro/, P = dieu_phong.py, L = danh_lo.py, A = an_toan.py, C = choi_lo.py, F = phong_lo.py. Trong cham/, S = sach_mang.py, B = bang_diem.py.
+
+## 1. Bảy mục sửa
+| Mục | Kết quả | Bằng chứng |
+|---|---|---|
+| 1. Bản đồ + TERM | ĐẠT ca cũ | P:177–217,236–248,347–352,535–543. Giả phòng R512, hộp 0 còn ảnh bảng chỉ HUỶ một lần. Hộp 33 chưa nhận diện không HUỶ. Cả hai báo còn bảng, không VỀ. Bảng đóng thật trong mô phỏng mới VỀ một lần. Xem lỗi mới ở mục 3. |
+| 2. Phòng mở | ĐẠT | P:18,116–135. Giả locked=false kèm người lạ. Báo to đúng R512, không nhận quyền, không bấm. L:194–199 lưu mã phòng cảnh báo và trả 11. F:47–49 cũng trả 11. |
+| 3. Chủ, F5, Space | ĐẠT | P:269–280,293–314,151–175,396–398. Giả host=False và id=0 bị chặn. Bốn người không F5, đủ năm thì qua. Thiếu máy chặn Space, trừ đúng ID đã gục và hết sống. Thấy sống lại rồi vắng thì chặn. |
+| 4. Cây bộ nhớ | ĐẠT | A:49–75,86–106,116–149. Nút tự trỏ khai hai khoá bị chặn sau 4 lần đọc. Có hạn chung 3 s, 2.048 vùng và hạn chờ luồng của cha. |
+| 5. Mất đoạn | CHƯA ở đúng biên | S:45–63,80–85. Giả ba mẫu 0,6/0,7/0,8 s rồi xong 180 s, báo thiếu 178,2 s. L:229–231 dừng trước lượt kế. B:620–625 từ chối chấm. Còn ca lọt đúng 1 s ở mục 3. |
+| 6. Cảnh báo V | ĐẠT | P:315–320. Giả ngắt sau V, Ctrl bị chặn, cờ V còn bật. C:136–140,155–160 ghi cảnh báo trong log và KQ_TRAN mã 7. L:217–223 lưu theo trận. Cờ phản ánh lệnh gửi, chưa xác nhận bằng ảnh. |
+| 7. Dấu bản và não | ĐẠT | B:389,861–867,873–882,910–912,932–945,1057–1059. Giả lô 9 đủ dấu ra GIỮ hoặc BỎ theo số liệu. Lần lượt bỏ từng dấu bên JSON và bản ghi ở trận 5. Cả 8 ca trả 2, thiếu dấu. Log không thay dấu gốc. |
+
+## 2. Dừng oan trên đường thường
+- lo8.log:95–180 và lo9.log:27–112 ghi R344/R156, đủ mình và 4 máy ở cả 12 lần xác minh, cuối lô về sảnh. Không có ảnh đúng lúc F5. Chốt đếm năm người lặp lại điều kiện một người + bốn máy đã có.
+- Phát lại Space qua chốt mới, qua 926/926 và 873/873. Có 755 lần sau khi đã ghi nhận máy bị loại. Cả 1.799 lần vẫn có đủ năm người trong mẫu.
+- **Có thể dừng oan sau trận.** Giả một máy đã gục, song=0 rồi mất khỏi danh sách. Space qua nhưng L:63–69 vẫn bác mẫu bốn người, L:242–245 dừng lô. Đây là chốt cũ. Chưa gặp ở hai lô.
+- 12/12 sạch. Khoảng trống lớn nhất 0,190 s ở trận 164001 từ 41,992 đến 42,182 s. Ít nguy cơ chạm 1 s ở tải đã thấy.
+- Hai log không ghi số vùng hay thời gian đọc phòng. P:50–59,402–407 có thể dừng khi cây đang đổi, thiếu byte hoặc chờ mẫu quá 1 s dù hạn đọc là 3 s. Chưa đủ dữ liệu để ước lượng tần suất.
+- P:180–217,517–543 dừng nếu mất ảnh, đợi đóng bảng 26 lượt cách 0,1 s. VỀ bị nuốt thì chỉ chờ, không gửi lại. Đây là lựa chọn an toàn.
+
+## 3. Lỗi tái hiện ngoài ca cũ
+- **P0 · VỀ có thể bấm sai màn.** P:238–240 đọc phòng rồi mới chụp ảnh cuối. Ảnh này chỉ xét có bản đồ không. P:253 kiểm lại trên dữ liệu cũ. P:341–344 gửi ngay.
+- Giả R512, màn 3, hộp 0. Đổi sang sảnh ngay khi chụp ảnh cuối. Tool gửi (116,615) tại sảnh rồi báo dọn xong. Đổi sang hộp 11 hoặc phòng R123 thì bấm một lần rồi mới báo lỗi. Đổi sớm từ ảnh đầu hoặc hiện bản đồ ở ảnh cuối đều chặn đúng. Đây là mô phỏng, chưa thấy trong log thật.
+- **Sửa trước khi bấm** · Sau ảnh cuối, đọc mới PID, nick, kênh, màn, hộp, phòng, chủ và cờ. Đã về sảnh thì chỉ xác nhận. Thử lại ba ca đổi muộn, yêu cầu không có lệnh VỀ. Chưa thấy đường mới gây treo hoặc bỏ im cảnh báo phòng mở.
+- **Biên mất mẫu** · Giả trận 180 s, khoảng 0,501 → 1,501 s bị tính thành 0,9999999999999999 s, vẫn đủ và sạch. Tăng lên 1,502 s thì bị loại. So bằng mili giây nguyên theo do_dac/ghi.py:87.
+
+## 4. Kết luận
+**Tool đánh lô CHƯA ĐƯỢC DÙNG.** Sửa kiểm lại sau ảnh cuối và so ngưỡng 1.000 ms. Khi thử giả đạt, thử khô → dựng rồi rời → lô 6 trận. Đọc log sau từng nấc, dừng nếu không đạt.
+<!-- DU -->
+Bạn là PHIÊN CODEX SỬA hạ tầng đánh lô (bạn đã làm "hạ tầng vòng 3", báo cáo Bot_auto/tai_lieu/phan_tich/20261220_sua_ha_tang_3.md). Phiên soi đã kiểm lần cuối: Bot_auto/tai_lieu/phan_tich/20261220_soi_ha_tang_3.md, kết luận tool đánh lô CHƯA, còn các lỗ ở mục 3 và 1 mục P1 ở mục 4. Việc lần này: "hạ tầng vòng 4": sửa ĐÚNG các lỗ đó, không làm gì khác. Trả lời tiếng Việt có dấu, câu ngắn. Đường dẫn tính từ ~/BomberTool/Bot_auto.
+
+VIỆC (theo mục 3 của báo cáo soi, đọc hết mục đó trước)
+1. P0 · Lệnh rời khi bảng bản đồ còn mở: don() đang gửi 6 lần (116, 615) rồi trả False. Chặn lệnh VỀ khi còn cờ / ảnh bảng; chỉ huỷ bảng khi chắc lô đã mở bảng đó; đợi cả ảnh lẫn bộ nhớ hết bảng rồi mới rời; không rời được thì DỪNG và báo rõ "còn ở trong phòng <mã>, bảng đang mở", không bấm lặp. Thêm hai ca hộp phiên soi nêu.
+2. P0 · Nhánh nhận phòng mới có thể để sót phòng MỞ (xác nhận xong, locked = false, người lạ vừa vào): vẫn ngừng gửi như hiện tại, nhưng phải báo to trong log + mã thoát riêng: "PHÒNG CÓ THỂ ĐANG MỞ KHÔNG KHOÁ, mã <mã vừa đọc>, cần người xử lý". Không tự rời khi chưa chắc chủ.
+3. P0 · Nhận sai chủ: host = False, id = 0 đang lọt vì False == 0. Loại kiểu bool khi so ID; kiểm đủ 5 người trước F5; trong trận phân biệt "mẫu thiếu" với "máy đã bị loại" trước khi gửi Space.
+4. P0 · Nguy cơ treo khi duyệt cây bộ nhớ (an_toan.py:54–58): chặn địa chỉ lặp, giới hạn số lần đọc và tổng thời gian cho một lần đọc phòng; quá hạn = coi như đọc lỗi (khoá cổng), không treo tiến trình cha.
+5. P0 · Bản ghi mất đoạn vẫn được coi là sạch (cham/sach_mang.py:51–73; ca giả: chỉ ba mẫu mạng 0,6 / 0,7 / 0,8 s rồi xong ở 180 s): đo khoảng trống tới biên cửa sổ thật của trận; thiếu thì báo THIẾU DỮ LIỆU, không mở lượt kế, không chấm.
+6. Ngắt đúng lúc bảng V mở: đã chặn gửi; thêm cảnh báo rõ "bảng V có thể còn mở" trong log và trong kết quả trận.
+7. P1 · Bảng điểm (mục 4 báo cáo soi): thiếu dấu nhúng trong bản ghi và dấu não mà vẫn có thể ra GIỮ (cham/bang_diem.py:900–903, 956–962 nhận hai giá trị trống khớp nhau): muốn kết luận GIỮ / BỎ phải đủ hai dấu ở cả bản ghi lẫn JSON lô; thiếu thì chỉ in bảng + "CHƯA KẾT LUẬN (thiếu dấu)".
+Mỗi mục thêm ca thử giả vào nao_pro/kiem_ha_tang.py hoặc cham/kiem_bang_diem.py (SAI trước sửa → ĐẠT sau sửa). ĐƯỜNG CHẠY BÌNH THƯỜNG không được đổi và không được thêm điểm dừng oan mới: lịch giả 6 lượt của lô 8 (R344) và lô 9 (R156) vẫn phải đi hết.
+
+RÀNG BUỘC
+- ĐƯỢC sửa: nao_pro/an_toan.py, dieu_phong.py, choi_lo.py, danh_lo.py, phong_lo.py, phong_khoa.py, truoc_tran.py, kiem_ha_tang.py; cham/sach_mang.py, cham/bang_diem.py, cham/kiem_bang_diem.py, cham/README.md, cham/quy_tac.json (KHÔNG đổi khối "truoc_tran"). Ngoài danh sách = KHÔNG đụng.
+- CẤM: mọi file não (nao_pro/nao_pro.py, mon_danh.py, cua_pro.py, kiem_pro.py, vong_noi.py, tin_pro.py, dich_pro.py, thong_so_pro.json: một phiên khác đang sửa), nao_pro/vong_pro.py, mon/, nao/, do_dac/, san_boss/, ../cap/, ../treo/, CLAUDE.md, CHOT.md, TIEN_DO.md, NOI_TIEP.md. Không commit, không tạo .bak.
+- KHÔNG chạy vào game: không chạy danh_lo.py (kể cả --thu-kho), phong_lo.py, truoc_tran.py, vong_pro.py --choi, choi_lo.py; không gửi phím / chuột; không mở socket /tmp/sacnuoc_*; không đọc ../treo/tai_khoan.json; không đụng các nick cày vàng. Mọi phép thử là thử GIẢ.
+- Lệnh nặng chạy từng cái một qua do_dac/nang.sh (đứng chờ quá 2 phút = đang có trận thật: đợi hoặc làm phần sửa code). Script tạm để thư mục con mới dưới /private/tmp, chạy python -I.
+- Ngân sách ~45 phút. Hết giờ: dừng ở trạng thái CHẠY ĐƯỢC (cú pháp đúng, hai bộ thử chạy), bàn giao chỗ dở theo thứ tự 1 → 3 → 2 → 4 → 5 → 7 → 6.
+
+BÁO LẠI (ghi vào file tai_lieu/phan_tich/20261221_sua_ha_tang_4.md, tối đa ~45 dòng, và in tóm tắt cuối): từng mục xong / dở; diff theo file : hàm; kết quả hai bộ thử; chỗ có thể ảnh hưởng đường chạy bình thường; điều chưa chắc. Dòng cuối file: <!-- DU -->
+- Lịch giả R344 cũ trước và R156 mới trước đều đủ 6 lượt, về sảnh. Chốt Space qua 926/926 và 873/873 lần trong dữ liệu cũ.
+- Đối chiếu ngoại tuyến 12/12 sạch. Nhốt cũ → mới vẫn 19 → 18 và 22 → 18. Chấm riêng mã 2 vì thiếu dấu và thông tin lô. Gộp có điều kiện 6 cặp, mã 2.
+- Chọn mã 11, hạn 3 giây và 2.048 vùng nhớ cho một lượt đọc. Dùng lại ngưỡng im gói 1 giây cho khoảng trống mẫu. Trong 12 bản ghi, khoảng trống lớn nhất theo giờ trận là 0,19 giây.
+- Kiểm ảnh và bộ nhớ có thể tăng thời gian dọn. Nếu VỀ bị nuốt, chỉ chờ xác nhận rồi báo lỗi. Chưa đo mã hộp bản đồ thật hay tỷ lệ dừng oan trên game. Cảnh báo V dựa trên lệnh gửi, chưa xác nhận bằng ảnh.
+- Lệnh nặng chạy tuần tự qua `do_dac/nang.sh`. Hệ thống từ chối hạ ưu tiên nice. Khoá chung vẫn hoạt động.
+<!-- DU -->
+/private/tmp/ht4b.WvuB7L
+
+exec
+/bin/zsh -lc "cd Bot_auto && sed -n '59,112p;217,261p;329,366p;504,553p' nao_pro/dieu_phong.py; sed -n '39,96p' cham/sach_mang.py; sed -n '65,125p;209,250p;690,760p' nao_pro/kiem_ha_tang.py; sed -n '280,310p' cham/kiem_bang_diem.py" in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+            return None
+        return an_toan.doc_sanh(self.pid, phong=True)
+
+    def co(self):
+        if self.hong: raise CanNguoi(self.hong)
+        c = an_toan.co_nhuong(self.pid)
+        if c: self._khoa(f"người dùng đã cầm game ({c})")
+        if self.hong: raise CanNguoi(self.hong)
+        if self.dung and not self.don: raise SystemExit(143)
+
+    def kiem_gan(self, ph):
+        if ph is not self.ph or ph.t is not self.tab:
+            self._khoa("phòng chưa gắn đúng cổng")
+
+    def kiem(self, viec, man=(2, 3), hop=0, gui=False, nhan=None):
+        """Mỗi lệnh ngoài trận phải đi qua đây sau khi kiểm ảnh."""
+        self.co()
+        if gui and self.tab is not None:
+            if self.canh: self.canh.kiem()
+            pid, ly = an_toan.tim_pid(self.hs["lenh"], self.pid, self.tab.cmd)
+            if pid != self.pid or self.tab.pid != self.pid: self._khoa(ly)
+        x = self.doc()
+        self.so_lan += 1
+        if not x or x.get("ten") != self.hs["ten"] or x.get("kenh") != self.hs["kenh"]:
+            self._khoa(f"mất phiên, sai nick/kênh hoặc không đọc được lúc {viec}")
+        if x.get("man") not in man or (hop is not None and x.get("hop") != hop):
+            self._khoa(f"sai màn {x.get('man')} hoặc hộp {x.get('hop')} lúc {viec}")
+        # Chỉ ghi nhận, chưa bấm. TERM trong lúc đọc không được làm mất mã vừa thấy.
+        if nhan is not None: nhan(x)
+        self.co()
+        return x
+
+    def phong(self, x, du=False, roi=False):
+        ly, ma, _ = kiem_phong(x.get("phong"), self, self.phong_lo, du, roi)
+        if ly or not self.phong_lo: self._khoa(ly or "chưa có mã phòng")
+        self.co()
+        return ma
+
+    def anh_sanh(self):
+        import phong
+        a = self.tab.chup()
+        if (a is None or not phong.co_sanh(a) or phong.co_tao_phong(a)
+                or phong.co_ban_do(a) or phong.co_moi_chu(a) or phong.co_moi_phu(a)):
+            self._khoa("ảnh không phải sảnh sạch")
+
+    def sanh_sach(self):
+        self.anh_sanh()
+        self.kiem("mở bảng tạo", (2,), gui=True)
+        return True
+
+    def bang(self):
+        import phong
+        a = self.tab.chup()
+        if not self.bang_tao or a is None or not phong.co_tao_phong(a):
+        self.con_bang()
+
+    def chuot(self, xy):
+        import phong
+        if xy in ((764, 615), (717, 609)): self._khoa("nút cấm")
+        if xy == phong.VE and not self.phong_lo: self._khoa("chưa nhận phòng để rời")
+        if xy == phong.TAO_PHONG:
+            if self.phong_lo or self.bang_tao or self.cho_tao or self.cho_xn: self._khoa("mở bảng sai lúc")
+            self.sanh_sach()
+            self.cho_tao = True
+            return
+        elif not self.phong_lo:
+            self.bang()
+            if self.cho_xn: self._khoa("đã gửi xác nhận, phải chờ phòng")
+            if xy == phong.XN_TAO:
+                self.cho_xn = True
+                return
+        else:
+            roi = xy == phong.VE
+            if roi:
+                if not self.don: self._khoa("rời ngoài bước dọn")
+                if self.bang_map or self.cho_dong_map or self.anh_map(): self.con_bang()
+                x = self.kiem("rời phòng", (3,), None, gui=True)
+                if x["hop"] != 0 or self.anh_map(): self.con_bang()
+            elif self.bang_map and xy != phong.CHON_BAN_DO:
+                if not self.anh_map(): self.con_bang()
+                x = self.kiem("chọn bản đồ", (3,), None, gui=True)
+                if self.hop_map is not None and x["hop"] != self.hop_map: self.con_bang()
+                if self.don and (xy != phong.HUY_BAN_DO or self.cho_dong_map
+                                 or x["hop"] != (self.hop_map or 0)): self.con_bang()
+                if x["hop"] in an_toan.TEN_HOP and x["hop"] != 0: self._khoa("hộp lạ trên bản đồ")
+                self.hop_map = x["hop"]
+            else:
+                if xy in (phong.HUY_BAN_DO, phong.XN_BAN_DO): self._khoa("bảng bản đồ lạ")
+                if xy == phong.CHON_BAN_DO and self.anh_map(): self.con_bang()
+                x = self.kiem("thao tác phòng", (3,), gui=True)
+            self.phong(x, du=self.dang_choi and not roi, roi=roi)
+        self.co()
+
+
+def kiem_phong(p, cong, ma_phong, du=True, roi=False):
+    """Dựng cho phép chưa đủ máy. Chỉ rời phòng mở khi đọc rõ locked=False và đúng chủ."""
+    if not isinstance(p, dict) or not isinstance(p.get("room"), dict) or not isinstance(p.get("players"), list):
+        return "không đọc được room / players", None, []
+    r, ng = p["room"], p["players"]
+def gan(ph, cong):
+    """gắn cổng vào PhongDo: mọi Tab.bam (kể cả bấm lại trong bam_den, ve_sanh, chọn nhân vật) và phím F5 của vao_tran; bộ ghi trận đọc hộ cổng.
+    Kiểm thêm: tệp lệnh chuột của Tab là của RIÊNG PID này (không game nào dùng chung)."""
+    import phong
+    from dieu_khien import nhan_vat
+    t = cong.tab = ph.t
+    goc = t.bam
+    pid, ly = an_toan.tim_pid(cong.hs["lenh"], cong.pid, t.cmd)
+    if pid != cong.pid or t.pid != cong.pid: cong._khoa(ly)
+
+    def bam(x, y, dep=True):
+        xy = (x, y)
+        cong.chuot(xy)
+        # Không để Tab gửi thêm lệnh di sau khi đổi màn.
+        try:
+            goc(x, y, dep=False)
+        except Exception as e:
+            cong._khoa(f"không xác nhận được lệnh chuột: {e}")
+        if xy == phong.CHON_BAN_DO:
+            # Chỉ có quyền sau khi lệnh mở thực sự đã qua Tab.bam.
+            cong.bang_map, cong.cho_dong_map, cong.hop_map = True, False, None
+        if xy in (phong.HUY_BAN_DO, phong.XN_BAN_DO):
+            cong.cho_dong_map = True
+            if xy == phong.HUY_BAN_DO: cong.doi_dong_map()
+        if t.lon and t.co_di and t.dep and dep and xy not in (
+                phong.TAO_PHONG, phong.XN_TAO, phong.HUY_TAO, phong.VE,
+                phong.CHON_BAN_DO, phong.XN_BAN_DO, phong.HUY_BAN_DO):
+            time.sleep(.1)
+            cong.chuot(xy)
+            phong.chuot.di(t.cmd, *phong.cua_so.CHO_CHUOT)
+
+    def di(tab, x, y, lon=False):
+        if tab is not t: cong._khoa("sai cửa sổ")
+        cong.phong(cong.kiem("rê trong phòng", (3,), gui=True), du=cong.dang_choi)
+        return phong.chuot.di(t.cmd, x, y, lon=lon)
+
+    if hasattr(t, "bam_den"):
+        bam_den = t.bam_den
+
+def don(ph, cong, log, ma_phong=None, mo_bang=False):
+    """rời ĐÚNG phòng của lô / đóng bảng TẠO PHÒNG do lô mở, rồi XÁC NHẬN bằng bộ nhớ: sảnh + không hộp thoại. -> True | False. Không bao giờ ném."""
+    cong.don = True; ma_phong = ma_phong or cong.phong_lo
+    try:
+        if cong.hong: log(f"không dọn: cổng đã khoá ({cong.hong})"); return False
+        cong.kiem_gan(ph)
+        import phong as cp
+        # mo_bang cũ không cấp quyền. Chỉ lệnh do cổng vừa phát mới có quyền.
+        if cong.cho_xn or cong.cho_tao:
+            cong.doi_tao()
+        ma_phong = ma_phong or cong.phong_lo
+        if ma_phong != cong.phong_lo: cong._khoa("mã phòng dọn không khớp")
+        da_roi = False
+        for lan in range(7):
+            x = cong.kiem("dọn", (2, 3, 4), None)
+            if x["man"] == 4:
+                if not ma_phong or not cho_het_tran(cong, log): return False
+                time.sleep(1.5)
+                continue
+            if x["man"] == 2 and x["hop"] == 0:
+                cong.anh_sanh()
+                cong.kiem("xác nhận sảnh sạch", (2,))
+                cong.phong_mo = None
+                log("ĐÃ VỀ SẢNH (bộ nhớ: sảnh, không hộp thoại)")
+                return True
+            if lan == 6: return False
+            if x["man"] == 2 and x["hop"] == 7 and cong.bang_tao:
+                ph.t.bam(*cp.HUY_TAO)
+                cong.bang_tao = False
+                time.sleep(.8)
+            elif x["man"] == 3:
+                cong.phong(x, roi=True)
+                cong.don_map(x)
+                if not da_roi:
+                    ph.t.bam(*cp.VE)
+                    da_roi = True
+                elif cong.anh_map():
+                    cong.con_bang()
+                time.sleep(1.5)
+            else:
+                cong._khoa("bảng lạ lúc dọn")
+        return False
+    except CanNguoi as e: log(f"dọn dừng: {e}"); return False
+    except Exception as e: log(f"dọn lỗi {e!r}"); return False
+
+
+class CanhNguoi:
+    """Suốt lô, kể cả khi game đã ở trước ngay từ đầu."""
+    def __init__(self, pid, cong=None):
+
+def mot(f, qt=None):
+    c = (qt or quy_tac())["sach"]; tre = []; lech = []; goi = t_goi = None; so_goi = 0; im = 0.0; sua0 = sua1 = None; t_cu = None; dut = []
+    ly = []
+    dau = xong = False
+    vao = het = 0
+    # Cửa sổ theo đồng hồ trận. Trận kết thúc sớm không cần đủ 179 giây.
+    moc = .5
+    trong = 0.
+    try:
+        for s, ev in doc(f):
+            if ev is not None:
+                vao += ev.get("sk") == "vao_tran"
+                het += ev.get("sk") == "het_tran"
+                continue
+            if s.get("man") != 4 or xong: continue
+            if not dau and s.get("nguoi") and s["gio"] <= .5: dau = True
+            if not math.isfinite(s["gio"]): raise ValueError("thiếu giờ trận")
+            if s["xong"]:
+                xong = True
+                trong = max(trong, min(s["gio"], 179.) - moc)
+                continue
+            if not 0.5 < s["gio"] < 179: continue
+            trong = max(trong, s["gio"] - moc)
+            moc = max(moc, s["gio"])
+            t = s["t"]; me = next((n for n in s["nguoi"] if n["minh"]), None)
+            if (not me or not all(math.isfinite(v) for v in
+                    (t, s["gio"], s["goi"], s["tre_mang"], me["x"], me["x2"], me["y"], me["y2"]))):
+                raise ValueError("thiếu mẫu mạng hoặc vị trí")
+            if t_cu is not None and t - t_cu > 0.06: dut.append(t - t_cu)
+            t_cu = t
+            if s.get("tre_mang") is not None: tre.append(s["tre_mang"])
+            if me and not me["nhot"] and not me["guc"]: lech.append(abs(me["x"] - me["x2"]) + abs(me["y"] - me["y2"]))
+            if s.get("goi") != goi:
+                if t_goi is not None: im = max(im, t - t_goi)
+                goi = s.get("goi"); t_goi = t; so_goi += 1
+            z = (s.get("sua_vt") or [0, 0])[1]; sua0 = z if sua0 is None else sua0; sua1 = z
+    except (OSError, EOFError, ValueError, KeyError, TypeError, IndexError, AttributeError, OverflowError, zlib.error) as e:
+        ly.append(f"bản ghi lỗi hoặc cụt ({e})")
+    if not dau or not xong or vao != 1 or het != 1: ly.append("thiếu đầu/cuối hoặc sai số trận")
+    if not tre or not lech or so_goi < 3: ly.append("thiếu mẫu mạng, vị trí hoặc gói")
+    if trong >= c["im_goi_max_s"]:
+        ly.append(f"THIẾU DỮ LIỆU · khoảng trống {trong:.3f} s trong cửa sổ đo")
+    if t_goi is not None: im = max(im, t_cu - t_goi)
+    r = {"tre_p50": pt(tre, .5), "tre_p95": pt(tre, .95), "lech_p95": pt(lech, .95), "im_goi": im, "sua_vt": (sua1 or 0) - (sua0 or 0), "dut_60": len(dut), "dut_max": max(dut, default=0.0), "n": len(tre)}
+    r["trong_max"] = trong
+    r["du"] = not ly
+    if r["tre_p95"] >= c["tre_p95_s"]: ly.append(f"trễ p95 {r['tre_p95'] * 1e3:.0f} ms >= {c['tre_p95_s'] * 1e3:.0f}")
+    if r["lech_p95"] >= c["lech_p95_px"]: ly.append(f"lệch vị trí p95 {r['lech_p95']:.0f} px >= {c['lech_p95_px']}")
+    if r["im_goi"] >= c["im_goi_max_s"]: ly.append(f"im gói {r['im_goi']:.2f} s >= {c['im_goi_max_s']}")
+    r["ly_do"] = ly; r["sach"] = not ly; return r
+
+
+def chu(r):
+    return (("SẠCH" if r["sach"] else "KHÔNG SẠCH (" + "; ".join(r["ly_do"]) + ")") + f": trễ p50 / p95 {r['tre_p50'] * 1e3:.0f} / {r['tre_p95'] * 1e3:.0f} ms, lệch p95 {r['lech_p95']:.0f} px, "
+            f"im gói lâu nhất {r['im_goi']:.2f} s, máy chủ sửa vị trí {r['sua_vt']} lần, đứt mẫu > 60 ms {r['dut_60']} lần (lâu nhất {r['dut_max'] * 1e3:.0f} ms)")
+
+
+                         nguoi=[[n.get(k) for k in TRUONG] for n in ns]))
+    if loi == "mat_doan":
+        dong = dong[:4] + [dict(dong[4], gio=t, t=10+t, goi=i) for i,t in enumerate((.6,.7,.8))]
+        dong.append(dict(dong[-1],gio=180,t=190,xong=True))
+    dong.append(dict(sk="het_tran"))
+    data = gzip.compress(b"".join(json.dumps(d).encode()+b"\n" for d in dong))
+    return data[:-5] if loi=="cut" else data
+
+
+class Thu(unittest.TestCase):
+    def setUp(self):
+        st = ExitStack()
+        self.addCleanup(st.close)
+        self.x = dict(man=2, hop=0, ten="xHyo", kenh="free6")
+        self.gui, self.phim = [], []
+        self.nhuong = None
+        self.cong = p.Cong(PID, log=Mock())
+        self.doc = st.enter_context(patch.object(a,"doc_sanh",side_effect=lambda *args, **kw: self.x.copy()))
+        self.pid = st.enter_context(patch.object(a,"tim_pid",return_value=(PID, "giả")))
+        st.enter_context(patch.object(a,"co_nhuong",side_effect=lambda pid:self.nhuong))
+        st.enter_context(patch.object(a,"nhuong"))
+        st.enter_context(patch.object(l,"log"))
+        st.enter_context(patch.object(l.signal,"signal"))
+        st.enter_context(patch.object(subprocess,"Popen",side_effect=AssertionError("cấm chạy tiến trình")))
+        st.enter_context(patch("socket.socket",side_effect=AssertionError("cấm mở socket")))
+        st.enter_context(patch.dict(os.environ, ANH_PHONG=""))
+        dp = NS(the_dau_truong=lambda a:True,SLOT_X=range(4),co_may=lambda *args:True,diem_ck=lambda *args:1.)
+        st.enter_context(patch.dict(sys.modules,phong=CP,phong_do=NS(phong=CP,dung_phong=dp),
+            dieu_khien=NS(nhan_vat=NS(),dung_phong=dp),ghi=NS(BoGhi=object,TRUONG=TRUONG),
+            phim=NS(Phim=lambda pid: PhimGia(self.phim))))
+        st.enter_context(patch.object(h,"muc",side_effect=[.07,.31,.31]))
+        st.enter_context(patch.object(h,"muc_o_nhap",side_effect=[0,44]))
+        st.enter_context(patch.object(time,"sleep",return_value=None))
+        self.apres = lambda xy:None
+
+        def bam(x,y,dep):
+            xy = x,y
+            self.gui.append(xy)
+            if xy == CP.TAO_PHONG: self.x.update(hop=7)
+            if xy == CP.XN_TAO: self.x.update(man=3,hop=0,phong=phong())
+            if xy in (CP.VE,CP.HUY_TAO): self.x.update(man=2,hop=0,phong=None)
+            self.apres(xy)
+
+        t = NS(pid=PID,cmd="/gia/command3.txt",lon=False,bam=bam,chup=lambda:self.x["hop"],
+               trong_phong=lambda:self.x["man"]==3,cho=lambda dk,n:1 if dk(self.x["hop"]) else None)
+        d = NS(CK=.85,ten_map="Thuyền Chiến 15",phong_dung=lambda x:True)
+        self.ph = NS(t=t,d=d,dung=lambda *args,moi:moi and t.ve_sanh() and d.tao_dau_truong())
+        self.lo = l.Lo(NS(ten="gia",so=6,dao=False,pid=PID))
+        self.lo.cong = self.cong
+
+    def gan(self, cong):
+        p.gan(self.ph, cong)
+        return h.khoa(self.ph, l.log, cong)
+
+    def dung(self):
+        return p.dung_phong(self.gan(self.cong),self.cong,l.log)
+
+    def don(self):
+        return p.don(self.ph,self.cong,l.log,mo_bang=True)
+
+    def test_chua_gan(self):
+
+    def test_khong_doc(self):
+        """Phòng None sau xác nhận, không bấm rời"""
+        self.apres = lambda xy:self.x.update(phong=None) if xy==CP.XN_TAO else None
+        with self.assertRaises(p.CanNguoi): self.dung()
+        self.assertFalse(self.don())
+        self.assertNotIn(CP.VE,self.gui)
+
+    def test_doi_phong(self):
+        """Đổi mã sau khi đã thấy phòng, trước lúc bấm rời"""
+        self.assertEqual(self.dung(),"R344")
+        self.doc.side_effect = [self.x,dict(self.x,phong=phong("R156"))]
+        self.assertFalse(self.don())
+        self.assertNotIn(CP.VE,self.gui)
+
+    def mo_map(self, hop):
+        self.dung()
+        self.anh_map = False
+        self.ph.t.chup = lambda: 6 if self.anh_map else 0
+        def mo(xy):
+            if xy == CP.CHON_BAN_DO:
+                self.anh_map = True
+                self.x["hop"] = hop
+                self.lo._sigterm()
+        self.apres = mo
+        self.ph.t.bam(*CP.CHON_BAN_DO)
+
+    def bao_map(self):
+        self.assertFalse(self.don())
+        self.assertNotIn(CP.VE,self.gui)
+        self.assertIn("còn ở trong phòng R344, bảng đang mở",
+                      str(l.log.call_args_list)+str(self.cong.log.call_args_list))
+
+    def test_map_0(self):
+        """TERM sau mở bản đồ, hộp 0, ảnh còn bảng. Chỉ huỷ một lần"""
+        self.mo_map(0)
+        self.bao_map()
+        self.assertEqual(self.gui.count(CP.HUY_BAN_DO),1)
+
+    def test_map_33(self):
+        """TERM sau mở bản đồ, hộp 33 chưa nhận diện. Không huỷ hay rời"""
+        self.mo_map(33)
+        self.assertEqual(self.danh("mat_doan"),(3,1))
+        self.assertIn("THIẾU DỮ LIỆU",str(l.log.call_args_list))
+
+    def test_moc_mang(self):
+        """Mất đầu, khoảng giữa, đuôi và trận kết thúc sớm đủ mẫu"""
+        def do(gio):
+            ds=[json.loads(d) for d in gzip.decompress(ban_ghi("cu")).splitlines()]
+            ds=ds[:2]+[dict(ds[1],t=10+g,gio=g,goi=i,xong=i==len(gio)-1) for i,g in enumerate(gio)]+ds[-1:]
+            return l.sach_mang.mot(io.BytesIO(gzip.compress(b"".join(json.dumps(d).encode()+b"\n" for d in ds))))
+        self.assertTrue(do([.6,.7,.8,.9])["sach"])
+        for ds in ([.6,.7,.8,180],[5,5.1,5.2,5.3],[.6,5,5.1,5.2]):
+            r=do(ds)
+            self.assertFalse(r["du"] or r["sach"])
+            self.assertIn("THIẾU DỮ LIỆU",l.sach_mang.chu(r))
+
+    def test_lo8(self):
+        """Lô 8 đi hết 6 lượt cũ trước, 4 số và về sảnh"""
+        self.assertEqual(self.danh(),(0,6))
+
+    def test_lo9(self):
+        """Lô 9 đi hết 6 lượt mới trước"""
+        self.assertEqual(self.danh(dao=True),(0,6))
+
+    def test_con_7(self):
+        """Con mã 7, cha không dọn"""
+        self.assertEqual(self.danh("7"),(7,1))
+        self.assertEqual(self.gui[-1],CP.XN_TAO)
+
+    def test_con_v(self):
+        """Con trả 7 khi ngắt V, cha lưu cảnh báo vào lô, không bấm dọn"""
+        self.assertEqual(self.danh("v"),(7,1))
+        self.assertEqual(self.gui[-1],CP.XN_TAO)
+
+    def test_nhot(self):
+        """Bị nhốt hai lần"""
+        self.assertEqual(self.danh("nhot"),(3,1))
+
+    def test_nguoi_la(self):
+        """Kết quả có người thật"""
+        self.assertEqual(self.danh("la"),(3,1))
+
+    def test_thieu(self):
+        """Thiếu tệp"""
+        self.assertEqual(self.danh("thieu"),(3,1))
+
+    def test_cut(self):
+        """Cụt gzip giữa lô, không đánh bù"""
+        self.assertEqual(self.danh("cut"),(3,2))
+
+    def test_im_goi(self):
+        """Không bỏ sót đoạn im gói đầu hoặc đuôi bản ghi"""
+        for goi in ([1,1,1,2,3],[1,2,3,3,3]):
+            ds = [json.loads(d) for d in gzip.decompress(ban_ghi("cu")).splitlines()]
+            for i,ma in enumerate(goi):
+                ds[4+i].update(goi=ma,t=10.6+.6*i,gio=.6+.6*i)
+            ds[8]["xong"] = False
+            ds.insert(9,dict(ds[8],xong=True))
+            sm = l.sach_mang.mot(io.BytesIO(gzip.compress(b"".join(json.dumps(d).encode()+b"\n" for d in ds))))
+            self.assertTrue(sm["du"])
+            self.assertGreater(sm["im_goi"],1.19)
+            self.assertFalse(sm["sach"])
+
+    def test_thieu_goi(self):
+        """Có dòng hết trận nhưng thiếu gói"""
+        self.assertEqual(self.danh("goi"),(3,1))
+
+    def test_thieu_xong(self):
+        """Gzip lành nhưng thiếu cờ xong"""
+        self.assertEqual(self.danh("xong"),(3,1))
+
+    def test_nhot_ghi(self):
+                b.file_("060749")
+            except ValueError:
+                return b.file_(doc("060749")) == doc("060749")
+            return False
+    thu("giả · trùng giờ khác ngày, dùng đúng đường dẫn", chan_gio)
+    thu("giả · bỏ nt, giây còn ≤0,25 và gộp ô", lambda: set(b.tia_song(
+        [(0,0,.25,0,0),(1,0,.5,1,1),(2,0,.251,2,2)],{(0,0,0,0):0,(1,0,1,1):1,(2,0,2,2):0}))=={(2,2,2)})
+    def cuu():
+        r = dict(khien=[dict(t=1,gio=1,minh=True,do=True,het_trong=False)],
+                 dung=[dict(t=1.1,gio=1.1,mon="cautoshield"),dict(t=2,gio=2,mon="cneedle")],
+                 ds=[dict(t=1.3,gio=1.3,minh=True,het=2,kq="thoat")])
+        b.cuu(r)
+        return len(r["ds"])==1 and r["ds"][0]["kim"]=="cneedle" and r["khien"][0]["mon"]=="cautoshield"
+    thu("giả · khiên đôi rồi nhốt trong 0,5 s chỉ một vụ, đúng Kim đôi", cuu)
+
+
+def bien():
+    def mat_doan():
+        with patch.object(b.sach_mang,"mot",return_value={"du":False,"ly_do":["mất đoạn"]}), \
+                patch.object(b,"doc_tho",side_effect=AssertionError("đã chấm tệp thiếu")) as doc_tho:
+            try: b.mot_tran(None, QT)
+            except ValueError as e: return "THIẾU DỮ LIỆU" in str(e) and not doc_tho.called
+        return False
+    thu("giả · không chấm khi mất đoạn",mat_doan)
+
+    def dinh(nhot, tru):
+        dem = b.DinhCu()
+        for t in (.2, 1., 1.1, 1.3, 5.):
+            dem.them(dict(gio=t,t=t,tui={"autoshield":int(t<tru)}),
+                     dict(guc=0,nhot=nhot and t==1.3,khien=1<=t<1.3,khien_ms=0))
+        return sum(dem.dem())
+
+apply patch
+patch: completed
+/Users/mai.ngx/BomberTool/Bot_auto/cham/kiem_bang_diem.py
+/Users/mai.ngx/BomberTool/Bot_auto/nao_pro/kiem_ha_tang.py
+diff --git a/Bot_auto/cham/kiem_bang_diem.py b/Bot_auto/cham/kiem_bang_diem.py
+index fba0663a056906e3c81ff8bf9dd72972f6f29ae5..090896d021f39b71116a7e916483d2043ef14958
+--- a/Bot_auto/cham/kiem_bang_diem.py
++++ b/Bot_auto/cham/kiem_bang_diem.py
+@@ -294,6 +294,23 @@
+ 
+ 
+ def bien():
++    def trong_mau(ms):
++        me = dict(minh=True, nhot=0, guc=0, x=0, y=0, x2=0, y2=0)
++        gio = [0, .501, (501 + ms)/1000] + [i/2 for i in range(4, 361)]
++        def doc_gia(f):
++            yield {}, {"sk":"vao_tran"}
++            for i, g in enumerate(gio):
++                yield dict(man=4, nguoi=[me], gio=g, t=g, xong=g==180,
++                           goi=i, tre_mang=.04), None
++            yield {}, {"sk":"het_tran"}
++        with patch.object(b.sach_mang, "doc", doc_gia):
++            r = b.sach_mang.mot(None, QT)
++        if ms < 1000:
++            return r["du"] and r["sach"]
++        return not r["du"] and not r["sach"] and "THIẾU DỮ LIỆU" in b.sach_mang.chu(r)
++    for ms in (999, 1000, 1001):
++        thu(f"giả · khoảng trống từ 0,501 s dài {ms} ms", lambda: trong_mau(ms))
++
+     def mat_doan():
+         with patch.object(b.sach_mang,"mot",return_value={"du":False,"ly_do":["mất đoạn"]}), \
+                 patch.object(b,"doc_tho",side_effect=AssertionError("đã chấm tệp thiếu")) as doc_tho:
+diff --git a/Bot_auto/nao_pro/kiem_ha_tang.py b/Bot_auto/nao_pro/kiem_ha_tang.py
+index f59fda3924d6f47e2d086cbe167fb85d9d366266..46bac0e39d203bd8bc5fa123cec46386126ef00e
+--- a/Bot_auto/nao_pro/kiem_ha_tang.py
++++ b/Bot_auto/nao_pro/kiem_ha_tang.py
+@@ -221,6 +221,37 @@
+         self.assertFalse(self.don())
+         self.assertNotIn(CP.VE,self.gui)
+ 
++    def doi_luc_chup_cuoi(self, **doi):
++        self.dung()
++        chup = self.ph.t.chup
++        def anh():
++            a = chup()
++            if self.ph.t.chup.call_count == 2:
++                self.x.update(doi)
++                self.pid.reset_mock()
++            return a
++        self.ph.t.chup = Mock(side_effect=anh)
++        ok = self.don()
++        self.assertNotIn(CP.VE, self.gui)
++        self.assertGreaterEqual(self.ph.t.chup.call_count, 2)
++        self.pid.assert_called()
++        return ok
++
++    def test_ve_sanh_muon(self):
++        """Ảnh cuối chuyển sang sảnh, chỉ xác nhận sảnh sạch"""
++        self.assertTrue(self.doi_luc_chup_cuoi(man=2, phong=None))
++        self.assertIn("ĐÃ VỀ SẢNH", str(l.log.call_args_list))
++
++    def test_ve_hop_muon(self):
++        """Ảnh cuối chuyển sang hộp 11, không gửi VỀ"""
++        self.assertFalse(self.doi_luc_chup_cuoi(hop=11))
++        self.assertTrue(self.cong.hong)
++
++    def test_ve_phong_muon(self):
++        """Ảnh cuối chuyển sang R123, không gửi VỀ"""
++        self.assertFalse(self.doi_luc_chup_cuoi(phong=phong("R123")))
++        self.assertIn("R123", self.cong.hong)
++
+     def mo_map(self, hop):
+         self.dung()
+         self.anh_map = False
+
+exec
+/bin/zsh -lc 'cd Bot_auto && for x in nao_pro/kiem_ha_tang cham/kiem_bang_diem; do
+t=/private/tmp/ht4b.WvuB7L/truoc_$(basename $x).txt
+do_dac/nang.sh ~/SacNuocAutoClick/.venv/bin/python -I -B $x.py > $t 2>&1
+echo "$x mã $?"; grep -E '"'nice:|"'^KHÔNG|ảnh cuối|Ảnh cuối|Lô [89]|khoảng trống từ|''^[0-9]+/[0-9]+ ĐẠT|''^AssertionError'"' "'$t
+done' in /Users/mai.ngx/BomberTool
+ succeeded in 9875ms:
+nao_pro/kiem_ha_tang mã 1
+nice: setpriority: Operation not permitted
+ĐẠT Lô 8 đi hết 6 lượt cũ trước, 4 số và về sảnh
+ĐẠT Lô 9 đi hết 6 lượt mới trước
+KHÔNG Ảnh cuối chuyển sang hộp 11, không gửi VỀ
+KHÔNG Ảnh cuối chuyển sang R123, không gửi VỀ
+KHÔNG Ảnh cuối chuyển sang sảnh, chỉ xác nhận sảnh sạch
+AssertionError: (116, 615) unexpectedly found in [(285, 113), (272, 456), (615, 456), (340, 510), (116, 615)]
+AssertionError: (116, 615) unexpectedly found in [(285, 113), (272, 456), (615, 456), (340, 510), (116, 615)]
+AssertionError: (116, 615) unexpectedly found in [(285, 113), (272, 456), (615, 456), (340, 510), (116, 615)]
+63/66 ĐẠT
+cham/kiem_bang_diem mã 1
+nice: setpriority: Operation not permitted
+ĐẠT giả · khoảng trống từ 0,501 s dài 999 ms
+KHÔNG giả · khoảng trống từ 0,501 s dài 1000 ms
+ĐẠT giả · khoảng trống từ 0,501 s dài 1001 ms
+149/150 ĐẠT · 1 KHÔNG
+
+exec
+/bin/zsh -lc "cd Bot_auto && rg -n 'chuot\\(|\\btrong\\b|\\bmoc\\b' nao_pro/{dieu_phong,kiem_ha_tang}.py cham/sach_mang.py | head -45" in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+cham/sach_mang.py:6:tre       = s["tre_mang"]: độ trễ khứ hồi game tự đo (0x7b58c8), lấy mọi mẫu trong trận (0,5 s < giờ < 179 s)
+cham/sach_mang.py:46:    moc = .5
+cham/sach_mang.py:47:    trong = 0.
+cham/sach_mang.py:59:                trong = max(trong, min(s["gio"], 179.) - moc)
+cham/sach_mang.py:62:            trong = max(trong, s["gio"] - moc)
+cham/sach_mang.py:63:            moc = max(moc, s["gio"])
+cham/sach_mang.py:80:    if trong >= c["im_goi_max_s"]:
+cham/sach_mang.py:81:        ly.append(f"THIẾU DỮ LIỆU · khoảng trống {trong:.3f} s trong cửa sổ đo")
+cham/sach_mang.py:84:    r["trong_max"] = trong
+nao_pro/dieu_phong.py:6:Trong lúc bộ ghi trận mở (giữ socket đọc duy nhất), cổng đọc qua chính bộ ghi (BoGhiGac, đọc trong luồng của nó, đọc phòng trước F5).
+nao_pro/dieu_phong.py:86:        # Chỉ ghi nhận, chưa bấm. TERM trong lúc đọc không được làm mất mã vừa thấy.
+nao_pro/dieu_phong.py:178:        self._khoa(f"còn ở trong phòng {self.phong_lo}, bảng đang mở")
+nao_pro/dieu_phong.py:183:        if a is None: self._khoa(f"không kiểm được ảnh bảng trong phòng {self.phong_lo}")
+nao_pro/dieu_phong.py:219:    def chuot(self, xy):
+nao_pro/dieu_phong.py:268:        return "thiếu người trong phòng", ma, []
+nao_pro/dieu_phong.py:309:                        cong._khoa("mất mẫu trong trận lúc gửi phím")
+nao_pro/dieu_phong.py:313:                        cong._khoa("mất nick hoặc có người lạ trong trận")
+nao_pro/dieu_phong.py:330:    """gắn cổng vào PhongDo: mọi Tab.bam (kể cả bấm lại trong bam_den, ve_sanh, chọn nhân vật) và phím F5 của vao_tran; bộ ghi trận đọc hộ cổng.
+nao_pro/dieu_phong.py:341:        cong.chuot(xy)
+nao_pro/dieu_phong.py:357:            cong.chuot(xy)
+nao_pro/dieu_phong.py:362:        cong.phong(cong.kiem("rê trong phòng", (3,), gui=True), du=cong.dang_choi)
+nao_pro/dieu_phong.py:401:                    c.hong = c.hong or "mất phiên trong lúc ghi"
+nao_pro/dieu_phong.py:444:    mình là chủ (cần trường chủ trong bộ nhớ), Cực khó, Thuyền Chiến 15; ma_phong (nếu có) phải trùng."""
+nao_pro/dieu_phong.py:495:    """đang trong trận: KHÔNG bấm, chờ game tự về phòng chờ / sảnh -> trạng thái | None"""
+nao_pro/dieu_phong.py:500:        if not bao: log("đang trong trận: chờ hết trận rồi mới dọn (không bấm)"); bao = True
+nao_pro/kiem_ha_tang.py:270:        self.assertIn("còn ở trong phòng R344, bảng đang mở",
+nao_pro/kiem_ha_tang.py:295:        self.cong.chuot(CP.CHON_BAN_DO)
+nao_pro/kiem_ha_tang.py:537:        """TERM trong lúc đọc mã phải giữ mã đầu, không nhận phòng thay thế"""
+nao_pro/kiem_ha_tang.py:568:        """TERM trong lúc đọc trước lần bấm"""
+nao_pro/kiem_ha_tang.py:624:        """TERM sau V, không bấm đóng. Cảnh báo trong log và KQ_TRAN"""
+
+codex
+Đã tái hiện đúng hai lỗi. Cả ba ca đổi muộn đều ghi nhận một lệnh VỀ. Bảng điểm bỏ lọt đúng 1.000 ms, còn 999 và 1.001 ms đã cho kết quả đúng. Mình sẽ giữ hai lần chụp ảnh và đặt lần kiểm quyết định sau ảnh cuối.
+apply patch
+patch: completed
+/Users/mai.ngx/BomberTool/Bot_auto/cham/sach_mang.py
+/Users/mai.ngx/BomberTool/Bot_auto/nao_pro/dieu_phong.py
+diff --git a/Bot_auto/cham/kiem_bang_diem.py b/Bot_auto/cham/kiem_bang_diem.py
+index fba0663a056906e3c81ff8bf9dd72972f6f29ae5..090896d021f39b71116a7e916483d2043ef14958
+--- a/Bot_auto/cham/kiem_bang_diem.py
++++ b/Bot_auto/cham/kiem_bang_diem.py
+@@ -294,6 +294,23 @@
+ 
+ 
+ def bien():
++    def trong_mau(ms):
++        me = dict(minh=True, nhot=0, guc=0, x=0, y=0, x2=0, y2=0)
++        gio = [0, .501, (501 + ms)/1000] + [i/2 for i in range(4, 361)]
++        def doc_gia(f):
++            yield {}, {"sk":"vao_tran"}
++            for i, g in enumerate(gio):
++                yield dict(man=4, nguoi=[me], gio=g, t=g, xong=g==180,
++                           goi=i, tre_mang=.04), None
++            yield {}, {"sk":"het_tran"}
++        with patch.object(b.sach_mang, "doc", doc_gia):
++            r = b.sach_mang.mot(None, QT)
++        if ms < 1000:
++            return r["du"] and r["sach"]
++        return not r["du"] and not r["sach"] and "THIẾU DỮ LIỆU" in b.sach_mang.chu(r)
++    for ms in (999, 1000, 1001):
++        thu(f"giả · khoảng trống từ 0,501 s dài {ms} ms", lambda: trong_mau(ms))
++
+     def mat_doan():
+         with patch.object(b.sach_mang,"mot",return_value={"du":False,"ly_do":["mất đoạn"]}), \
+                 patch.object(b,"doc_tho",side_effect=AssertionError("đã chấm tệp thiếu")) as doc_tho:
+diff --git a/Bot_auto/cham/sach_mang.py b/Bot_auto/cham/sach_mang.py
+index 0f6176df76973a3d6eb17d243a428984484ea03e..964e325e77e70ce72d000551a385dcc792333d23
+--- a/Bot_auto/cham/sach_mang.py
++++ b/Bot_auto/cham/sach_mang.py
+@@ -43,8 +43,9 @@
+     dau = xong = False
+     vao = het = 0
+     # Cửa sổ theo đồng hồ trận. Trận kết thúc sớm không cần đủ 179 giây.
+-    moc = .5
+-    trong = 0.
++    # Ghi.py lưu giờ đến mili giây. Đổi từng mốc sang số nguyên trước khi trừ.
++    moc_ms = 500
++    trong_ms = 0
+     try:
+         for s, ev in doc(f):
+             if ev is not None:
+@@ -54,13 +55,14 @@
+             if s.get("man") != 4 or xong: continue
+             if not dau and s.get("nguoi") and s["gio"] <= .5: dau = True
+             if not math.isfinite(s["gio"]): raise ValueError("thiếu giờ trận")
++            gio_ms = round(s["gio"] * 1000)
+             if s["xong"]:
+                 xong = True
+-                trong = max(trong, min(s["gio"], 179.) - moc)
++                trong_ms = max(trong_ms, min(gio_ms, 179000) - moc_ms)
+                 continue
+-            if not 0.5 < s["gio"] < 179: continue
+-            trong = max(trong, s["gio"] - moc)
+-            moc = max(moc, s["gio"])
++            if not 500 < gio_ms < 179000: continue
++            trong_ms = max(trong_ms, gio_ms - moc_ms)
++            moc_ms = max(moc_ms, gio_ms)
+             t = s["t"]; me = next((n for n in s["nguoi"] if n["minh"]), None)
+             if (not me or not all(math.isfinite(v) for v in
+                     (t, s["gio"], s["goi"], s["tre_mang"], me["x"], me["x2"], me["y"], me["y2"]))):
+@@ -77,11 +79,11 @@
+         ly.append(f"bản ghi lỗi hoặc cụt ({e})")
+     if not dau or not xong or vao != 1 or het != 1: ly.append("thiếu đầu/cuối hoặc sai số trận")
+     if not tre or not lech or so_goi < 3: ly.append("thiếu mẫu mạng, vị trí hoặc gói")
+-    if trong >= c["im_goi_max_s"]:
+-        ly.append(f"THIẾU DỮ LIỆU · khoảng trống {trong:.3f} s trong cửa sổ đo")
++    if trong_ms >= round(c["im_goi_max_s"] * 1000):
++        ly.append(f"THIẾU DỮ LIỆU · khoảng trống {trong_ms / 1000:.3f} s trong cửa sổ đo")
+     if t_goi is not None: im = max(im, t_cu - t_goi)
+     r = {"tre_p50": pt(tre, .5), "tre_p95": pt(tre, .95), "lech_p95": pt(lech, .95), "im_goi": im, "sua_vt": (sua1 or 0) - (sua0 or 0), "dut_60": len(dut), "dut_max": max(dut, default=0.0), "n": len(tre)}
+-    r["trong_max"] = trong
++    r["trong_max"] = trong_ms / 1000
+     r["du"] = not ly
+     if r["tre_p95"] >= c["tre_p95_s"]: ly.append(f"trễ p95 {r['tre_p95'] * 1e3:.0f} ms >= {c['tre_p95_s'] * 1e3:.0f}")
+     if r["lech_p95"] >= c["lech_p95_px"]: ly.append(f"lệch vị trí p95 {r['lech_p95']:.0f} px >= {c['lech_p95_px']}")
+diff --git a/Bot_auto/nao_pro/dieu_phong.py b/Bot_auto/nao_pro/dieu_phong.py
+index 097b53ba92a1dcfb4543b99e6a4078d2e35731b8..b1e6a2b1f2bb99cb3e5efc1919726f107882d551
+--- a/Bot_auto/nao_pro/dieu_phong.py
++++ b/Bot_auto/nao_pro/dieu_phong.py
+@@ -217,6 +217,7 @@
+         self.con_bang()
+ 
+     def chuot(self, xy):
++        """Trả False nếu đã về sảnh, để bước dọn chỉ xác nhận và bỏ lệnh VỀ."""
+         import phong
+         if xy in ((764, 615), (717, 609)): self._khoa("nút cấm")
+         if xy == phong.VE and not self.phong_lo: self._khoa("chưa nhận phòng để rời")
+@@ -224,20 +225,25 @@
+             if self.phong_lo or self.bang_tao or self.cho_tao or self.cho_xn: self._khoa("mở bảng sai lúc")
+             self.sanh_sach()
+             self.cho_tao = True
+-            return
++            return True
+         elif not self.phong_lo:
+             self.bang()
+             if self.cho_xn: self._khoa("đã gửi xác nhận, phải chờ phòng")
+             if xy == phong.XN_TAO:
+                 self.cho_xn = True
+-                return
++                return True
+         else:
+-            roi = xy == phong.VE
+-            if roi:
++            if xy == phong.VE:
+                 if not self.don: self._khoa("rời ngoài bước dọn")
+-                if self.bang_map or self.cho_dong_map or self.anh_map(): self.con_bang()
+-                x = self.kiem("rời phòng", (3,), None, gui=True)
+-                if x["hop"] != 0 or self.anh_map(): self.con_bang()
++                if self.bang_map or self.cho_dong_map: self.con_bang()
++                for cuoi in (False, True):
++                    if self.anh_map(): self.con_bang()
++                    # Đọc lại sau từng ảnh. Lần cuối kiểm cả PID và quyền gửi.
++                    x = self.kiem("rời phòng", (2, 3), None, gui=cuoi)
++                    if x["hop"] != 0: self.con_bang()
++                    if x["man"] == 2: return False
++                    self.phong(x, roi=True)
++                return True
+             elif self.bang_map and xy != phong.CHON_BAN_DO:
+                 if not self.anh_map(): self.con_bang()
+                 x = self.kiem("chọn bản đồ", (3,), None, gui=True)
+@@ -250,8 +256,9 @@
+                 if xy in (phong.HUY_BAN_DO, phong.XN_BAN_DO): self._khoa("bảng bản đồ lạ")
+                 if xy == phong.CHON_BAN_DO and self.anh_map(): self.con_bang()
+                 x = self.kiem("thao tác phòng", (3,), gui=True)
+-            self.phong(x, du=self.dang_choi and not roi, roi=roi)
++            self.phong(x, du=self.dang_choi)
+         self.co()
++        return True
+ 
+ 
+ def kiem_phong(p, cong, ma_phong, du=True, roi=False):
+@@ -338,7 +345,7 @@
+ 
+     def bam(x, y, dep=True):
+         xy = (x, y)
+-        cong.chuot(xy)
++        if not cong.chuot(xy): return
+         # Không để Tab gửi thêm lệnh di sau khi đổi màn.
+         try:
+             goc(x, y, dep=False)
+diff --git a/Bot_auto/nao_pro/kiem_ha_tang.py b/Bot_auto/nao_pro/kiem_ha_tang.py
+index f59fda3924d6f47e2d086cbe167fb85d9d366266..46bac0e39d203bd8bc5fa123cec46386126ef00e
+--- a/Bot_auto/nao_pro/kiem_ha_tang.py
++++ b/Bot_auto/nao_pro/kiem_ha_tang.py
+@@ -221,6 +221,37 @@
+         self.assertFalse(self.don())
+         self.assertNotIn(CP.VE,self.gui)
+ 
++    def doi_luc_chup_cuoi(self, **doi):
++        self.dung()
++        chup = self.ph.t.chup
++        def anh():
++            a = chup()
++            if self.ph.t.chup.call_count == 2:
++                self.x.update(doi)
++                self.pid.reset_mock()
++            return a
++        self.ph.t.chup = Mock(side_effect=anh)
++        ok = self.don()
++        self.assertNotIn(CP.VE, self.gui)
++        self.assertGreaterEqual(self.ph.t.chup.call_count, 2)
++        self.pid.assert_called()
++        return ok
++
++    def test_ve_sanh_muon(self):
++        """Ảnh cuối chuyển sang sảnh, chỉ xác nhận sảnh sạch"""
++        self.assertTrue(self.doi_luc_chup_cuoi(man=2, phong=None))
++        self.assertIn("ĐÃ VỀ SẢNH", str(l.log.call_args_list))
++
++    def test_ve_hop_muon(self):
++        """Ảnh cuối chuyển sang hộp 11, không gửi VỀ"""
++        self.assertFalse(self.doi_luc_chup_cuoi(hop=11))
++        self.assertTrue(self.cong.hong)
++
++    def test_ve_phong_muon(self):
++        """Ảnh cuối chuyển sang R123, không gửi VỀ"""
++        self.assertFalse(self.doi_luc_chup_cuoi(phong=phong("R123")))
++        self.assertIn("R123", self.cong.hong)
++
+     def mo_map(self, hop):
+         self.dung()
+         self.anh_map = False
+
+exec
+/bin/zsh -lc 'cd Bot_auto && for x in nao_pro/kiem_ha_tang cham/kiem_bang_diem; do
+t=/private/tmp/ht4b.WvuB7L/sau_$(basename $x).txt
+do_dac/nang.sh ~/SacNuocAutoClick/.venv/bin/python -I -B $x.py > $t 2>&1
+echo "$x mã $?"; grep -E '"'nice:|"'^KHÔNG|ảnh cuối|Ảnh cuối|Lô [89]|khoảng trống từ|''^[0-9]+/[0-9]+ ĐẠT|''^AssertionError'"' "'$t
+done' in /Users/mai.ngx/BomberTool
+exec
+/bin/zsh -lc 'cd Bot_auto && git diff --check -- nao_pro/{dieu_phong,kiem_ha_tang}.py cham/{sach_mang,kiem_bang_diem}.py; git diff -- nao_pro/dieu_phong.py cham/sach_mang.py; tail -4 /private/tmp/ht4b.WvuB7L/sau_kiem_bang_diem.txt' in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+diff --git a/Bot_auto/cham/sach_mang.py b/Bot_auto/cham/sach_mang.py
+index 0f6176d..964e325 100644
+--- a/Bot_auto/cham/sach_mang.py
++++ b/Bot_auto/cham/sach_mang.py
+@@ -43,8 +43,9 @@ def mot(f, qt=None):
+     dau = xong = False
+     vao = het = 0
+     # Cửa sổ theo đồng hồ trận. Trận kết thúc sớm không cần đủ 179 giây.
+-    moc = .5
+-    trong = 0.
++    # Ghi.py lưu giờ đến mili giây. Đổi từng mốc sang số nguyên trước khi trừ.
++    moc_ms = 500
++    trong_ms = 0
+     try:
+         for s, ev in doc(f):
+             if ev is not None:
+@@ -54,13 +55,14 @@ def mot(f, qt=None):
+             if s.get("man") != 4 or xong: continue
+             if not dau and s.get("nguoi") and s["gio"] <= .5: dau = True
+             if not math.isfinite(s["gio"]): raise ValueError("thiếu giờ trận")
++            gio_ms = round(s["gio"] * 1000)
+             if s["xong"]:
+                 xong = True
+-                trong = max(trong, min(s["gio"], 179.) - moc)
++                trong_ms = max(trong_ms, min(gio_ms, 179000) - moc_ms)
+                 continue
+-            if not 0.5 < s["gio"] < 179: continue
+-            trong = max(trong, s["gio"] - moc)
+-            moc = max(moc, s["gio"])
++            if not 500 < gio_ms < 179000: continue
++            trong_ms = max(trong_ms, gio_ms - moc_ms)
++            moc_ms = max(moc_ms, gio_ms)
+             t = s["t"]; me = next((n for n in s["nguoi"] if n["minh"]), None)
+             if (not me or not all(math.isfinite(v) for v in
+                     (t, s["gio"], s["goi"], s["tre_mang"], me["x"], me["x2"], me["y"], me["y2"]))):
+@@ -77,11 +79,11 @@ def mot(f, qt=None):
+         ly.append(f"bản ghi lỗi hoặc cụt ({e})")
+     if not dau or not xong or vao != 1 or het != 1: ly.append("thiếu đầu/cuối hoặc sai số trận")
+     if not tre or not lech or so_goi < 3: ly.append("thiếu mẫu mạng, vị trí hoặc gói")
+-    if trong >= c["im_goi_max_s"]:
+-        ly.append(f"THIẾU DỮ LIỆU · khoảng trống {trong:.3f} s trong cửa sổ đo")
++    if trong_ms >= round(c["im_goi_max_s"] * 1000):
++        ly.append(f"THIẾU DỮ LIỆU · khoảng trống {trong_ms / 1000:.3f} s trong cửa sổ đo")
+     if t_goi is not None: im = max(im, t_cu - t_goi)
+     r = {"tre_p50": pt(tre, .5), "tre_p95": pt(tre, .95), "lech_p95": pt(lech, .95), "im_goi": im, "sua_vt": (sua1 or 0) - (sua0 or 0), "dut_60": len(dut), "dut_max": max(dut, default=0.0), "n": len(tre)}
+-    r["trong_max"] = trong
++    r["trong_max"] = trong_ms / 1000
+     r["du"] = not ly
+     if r["tre_p95"] >= c["tre_p95_s"]: ly.append(f"trễ p95 {r['tre_p95'] * 1e3:.0f} ms >= {c['tre_p95_s'] * 1e3:.0f}")
+     if r["lech_p95"] >= c["lech_p95_px"]: ly.append(f"lệch vị trí p95 {r['lech_p95']:.0f} px >= {c['lech_p95_px']}")
+diff --git a/Bot_auto/nao_pro/dieu_phong.py b/Bot_auto/nao_pro/dieu_phong.py
+index 097b53b..b1e6a2b 100644
+--- a/Bot_auto/nao_pro/dieu_phong.py
++++ b/Bot_auto/nao_pro/dieu_phong.py
+@@ -217,6 +217,7 @@ class Cong:
+         self.con_bang()
+ 
+     def chuot(self, xy):
++        """Trả False nếu đã về sảnh, để bước dọn chỉ xác nhận và bỏ lệnh VỀ."""
+         import phong
+         if xy in ((764, 615), (717, 609)): self._khoa("nút cấm")
+         if xy == phong.VE and not self.phong_lo: self._khoa("chưa nhận phòng để rời")
+@@ -224,20 +225,25 @@ class Cong:
+             if self.phong_lo or self.bang_tao or self.cho_tao or self.cho_xn: self._khoa("mở bảng sai lúc")
+             self.sanh_sach()
+             self.cho_tao = True
+-            return
++            return True
+         elif not self.phong_lo:
+             self.bang()
+             if self.cho_xn: self._khoa("đã gửi xác nhận, phải chờ phòng")
+             if xy == phong.XN_TAO:
+                 self.cho_xn = True
+-                return
++                return True
+         else:
+-            roi = xy == phong.VE
+-            if roi:
++            if xy == phong.VE:
+                 if not self.don: self._khoa("rời ngoài bước dọn")
+-                if self.bang_map or self.cho_dong_map or self.anh_map(): self.con_bang()
+-                x = self.kiem("rời phòng", (3,), None, gui=True)
+-                if x["hop"] != 0 or self.anh_map(): self.con_bang()
++                if self.bang_map or self.cho_dong_map: self.con_bang()
++                for cuoi in (False, True):
++                    if self.anh_map(): self.con_bang()
++                    # Đọc lại sau từng ảnh. Lần cuối kiểm cả PID và quyền gửi.
++                    x = self.kiem("rời phòng", (2, 3), None, gui=cuoi)
++                    if x["hop"] != 0: self.con_bang()
++                    if x["man"] == 2: return False
++                    self.phong(x, roi=True)
++                return True
+             elif self.bang_map and xy != phong.CHON_BAN_DO:
+                 if not self.anh_map(): self.con_bang()
+                 x = self.kiem("chọn bản đồ", (3,), None, gui=True)
+@@ -250,8 +256,9 @@ class Cong:
+                 if xy in (phong.HUY_BAN_DO, phong.XN_BAN_DO): self._khoa("bảng bản đồ lạ")
+                 if xy == phong.CHON_BAN_DO and self.anh_map(): self.con_bang()
+                 x = self.kiem("thao tác phòng", (3,), gui=True)
+-            self.phong(x, du=self.dang_choi and not roi, roi=roi)
++            self.phong(x, du=self.dang_choi)
+         self.co()
++        return True
+ 
+ 
+ def kiem_phong(p, cong, ma_phong, du=True, roi=False):
+@@ -338,7 +345,7 @@ def gan(ph, cong):
+ 
+     def bam(x, y, dep=True):
+         xy = (x, y)
+-        cong.chuot(xy)
++        if not cong.chuot(xy): return
+         # Không để Tab gửi thêm lệnh di sau khi đổi màn.
+         try:
+             goc(x, y, dep=False)
+ĐẠT 161135 in được mọi món, Keo và bẫy chưa đo
+ĐẠT 161135 mỗi lần dính tối đa một đòn
+ĐẠT 161135 ghép nhốt → chết 1–1 và không dùng lại bóng
+ĐẠT 161135 26,741 báo thiếu túi, không in r d k c
+
+ succeeded in 9825ms:
+nao_pro/kiem_ha_tang mã 0
+nice: setpriority: Operation not permitted
+ĐẠT Lô 8 đi hết 6 lượt cũ trước, 4 số và về sảnh
+ĐẠT Lô 9 đi hết 6 lượt mới trước
+ĐẠT Ảnh cuối chuyển sang hộp 11, không gửi VỀ
+ĐẠT Ảnh cuối chuyển sang R123, không gửi VỀ
+ĐẠT Ảnh cuối chuyển sang sảnh, chỉ xác nhận sảnh sạch
+66/66 ĐẠT
+cham/kiem_bang_diem mã 0
+nice: setpriority: Operation not permitted
+ĐẠT giả · khoảng trống từ 0,501 s dài 999 ms
+ĐẠT giả · khoảng trống từ 0,501 s dài 1000 ms
+ĐẠT giả · khoảng trống từ 0,501 s dài 1001 ms
+150/150 ĐẠT · 0 KHÔNG
+
+apply patch
+patch: completed
+/Users/mai.ngx/BomberTool/Bot_auto/tai_lieu/phan_tich/20261221_sua_ha_tang_4.md
+diff --git a/Bot_auto/cham/kiem_bang_diem.py b/Bot_auto/cham/kiem_bang_diem.py
+index fba0663a056906e3c81ff8bf9dd72972f6f29ae5..090896d021f39b71116a7e916483d2043ef14958
+--- a/Bot_auto/cham/kiem_bang_diem.py
++++ b/Bot_auto/cham/kiem_bang_diem.py
+@@ -294,6 +294,23 @@
+ 
+ 
+ def bien():
++    def trong_mau(ms):
++        me = dict(minh=True, nhot=0, guc=0, x=0, y=0, x2=0, y2=0)
++        gio = [0, .501, (501 + ms)/1000] + [i/2 for i in range(4, 361)]
++        def doc_gia(f):
++            yield {}, {"sk":"vao_tran"}
++            for i, g in enumerate(gio):
++                yield dict(man=4, nguoi=[me], gio=g, t=g, xong=g==180,
++                           goi=i, tre_mang=.04), None
++            yield {}, {"sk":"het_tran"}
++        with patch.object(b.sach_mang, "doc", doc_gia):
++            r = b.sach_mang.mot(None, QT)
++        if ms < 1000:
++            return r["du"] and r["sach"]
++        return not r["du"] and not r["sach"] and "THIẾU DỮ LIỆU" in b.sach_mang.chu(r)
++    for ms in (999, 1000, 1001):
++        thu(f"giả · khoảng trống từ 0,501 s dài {ms} ms", lambda: trong_mau(ms))
++
+     def mat_doan():
+         with patch.object(b.sach_mang,"mot",return_value={"du":False,"ly_do":["mất đoạn"]}), \
+                 patch.object(b,"doc_tho",side_effect=AssertionError("đã chấm tệp thiếu")) as doc_tho:
+diff --git a/Bot_auto/cham/sach_mang.py b/Bot_auto/cham/sach_mang.py
+index 0f6176df76973a3d6eb17d243a428984484ea03e..964e325e77e70ce72d000551a385dcc792333d23
+--- a/Bot_auto/cham/sach_mang.py
++++ b/Bot_auto/cham/sach_mang.py
+@@ -43,8 +43,9 @@
+     dau = xong = False
+     vao = het = 0
+     # Cửa sổ theo đồng hồ trận. Trận kết thúc sớm không cần đủ 179 giây.
+-    moc = .5
+-    trong = 0.
++    # Ghi.py lưu giờ đến mili giây. Đổi từng mốc sang số nguyên trước khi trừ.
++    moc_ms = 500
++    trong_ms = 0
+     try:
+         for s, ev in doc(f):
+             if ev is not None:
+@@ -54,13 +55,14 @@
+             if s.get("man") != 4 or xong: continue
+             if not dau and s.get("nguoi") and s["gio"] <= .5: dau = True
+             if not math.isfinite(s["gio"]): raise ValueError("thiếu giờ trận")
++            gio_ms = round(s["gio"] * 1000)
+             if s["xong"]:
+                 xong = True
+-                trong = max(trong, min(s["gio"], 179.) - moc)
++                trong_ms = max(trong_ms, min(gio_ms, 179000) - moc_ms)
+                 continue
+-            if not 0.5 < s["gio"] < 179: continue
+-            trong = max(trong, s["gio"] - moc)
+-            moc = max(moc, s["gio"])
++            if not 500 < gio_ms < 179000: continue
++            trong_ms = max(trong_ms, gio_ms - moc_ms)
++            moc_ms = max(moc_ms, gio_ms)
+             t = s["t"]; me = next((n for n in s["nguoi"] if n["minh"]), None)
+             if (not me or not all(math.isfinite(v) for v in
+                     (t, s["gio"], s["goi"], s["tre_mang"], me["x"], me["x2"], me["y"], me["y2"]))):
+@@ -77,11 +79,11 @@
+         ly.append(f"bản ghi lỗi hoặc cụt ({e})")
+     if not dau or not xong or vao != 1 or het != 1: ly.append("thiếu đầu/cuối hoặc sai số trận")
+     if not tre or not lech or so_goi < 3: ly.append("thiếu mẫu mạng, vị trí hoặc gói")
+-    if trong >= c["im_goi_max_s"]:
+-        ly.append(f"THIẾU DỮ LIỆU · khoảng trống {trong:.3f} s trong cửa sổ đo")
++    if trong_ms >= round(c["im_goi_max_s"] * 1000):
++        ly.append(f"THIẾU DỮ LIỆU · khoảng trống {trong_ms / 1000:.3f} s trong cửa sổ đo")
+     if t_goi is not None: im = max(im, t_cu - t_goi)
+     r = {"tre_p50": pt(tre, .5), "tre_p95": pt(tre, .95), "lech_p95": pt(lech, .95), "im_goi": im, "sua_vt": (sua1 or 0) - (sua0 or 0), "dut_60": len(dut), "dut_max": max(dut, default=0.0), "n": len(tre)}
+-    r["trong_max"] = trong
++    r["trong_max"] = trong_ms / 1000
+     r["du"] = not ly
+     if r["tre_p95"] >= c["tre_p95_s"]: ly.append(f"trễ p95 {r['tre_p95'] * 1e3:.0f} ms >= {c['tre_p95_s'] * 1e3:.0f}")
+     if r["lech_p95"] >= c["lech_p95_px"]: ly.append(f"lệch vị trí p95 {r['lech_p95']:.0f} px >= {c['lech_p95_px']}")
+diff --git a/Bot_auto/nao_pro/dieu_phong.py b/Bot_auto/nao_pro/dieu_phong.py
+index 097b53ba92a1dcfb4543b99e6a4078d2e35731b8..b1e6a2b1f2bb99cb3e5efc1919726f107882d551
+--- a/Bot_auto/nao_pro/dieu_phong.py
++++ b/Bot_auto/nao_pro/dieu_phong.py
+@@ -217,6 +217,7 @@
+         self.con_bang()
+ 
+     def chuot(self, xy):
++        """Trả False nếu đã về sảnh, để bước dọn chỉ xác nhận và bỏ lệnh VỀ."""
+         import phong
+         if xy in ((764, 615), (717, 609)): self._khoa("nút cấm")
+         if xy == phong.VE and not self.phong_lo: self._khoa("chưa nhận phòng để rời")
+@@ -224,20 +225,25 @@
+             if self.phong_lo or self.bang_tao or self.cho_tao or self.cho_xn: self._khoa("mở bảng sai lúc")
+             self.sanh_sach()
+             self.cho_tao = True
+-            return
++            return True
+         elif not self.phong_lo:
+             self.bang()
+             if self.cho_xn: self._khoa("đã gửi xác nhận, phải chờ phòng")
+             if xy == phong.XN_TAO:
+                 self.cho_xn = True
+-                return
++                return True
+         else:
+-            roi = xy == phong.VE
+-            if roi:
++            if xy == phong.VE:
+                 if not self.don: self._khoa("rời ngoài bước dọn")
+-                if self.bang_map or self.cho_dong_map or self.anh_map(): self.con_bang()
+-                x = self.kiem("rời phòng", (3,), None, gui=True)
+-                if x["hop"] != 0 or self.anh_map(): self.con_bang()
++                if self.bang_map or self.cho_dong_map: self.con_bang()
++                for cuoi in (False, True):
++                    if self.anh_map(): self.con_bang()
++                    # Đọc lại sau từng ảnh. Lần cuối kiểm cả PID và quyền gửi.
++                    x = self.kiem("rời phòng", (2, 3), None, gui=cuoi)
++                    if x["hop"] != 0: self.con_bang()
++                    if x["man"] == 2: return False
++                    self.phong(x, roi=True)
++                return True
+             elif self.bang_map and xy != phong.CHON_BAN_DO:
+                 if not self.anh_map(): self.con_bang()
+                 x = self.kiem("chọn bản đồ", (3,), None, gui=True)
+@@ -250,8 +256,9 @@
+                 if xy in (phong.HUY_BAN_DO, phong.XN_BAN_DO): self._khoa("bảng bản đồ lạ")
+                 if xy == phong.CHON_BAN_DO and self.anh_map(): self.con_bang()
+                 x = self.kiem("thao tác phòng", (3,), gui=True)
+-            self.phong(x, du=self.dang_choi and not roi, roi=roi)
++            self.phong(x, du=self.dang_choi)
+         self.co()
++        return True
+ 
+ 
+ def kiem_phong(p, cong, ma_phong, du=True, roi=False):
+@@ -338,7 +345,7 @@
+ 
+     def bam(x, y, dep=True):
+         xy = (x, y)
+-        cong.chuot(xy)
++        if not cong.chuot(xy): return
+         # Không để Tab gửi thêm lệnh di sau khi đổi màn.
+         try:
+             goc(x, y, dep=False)
+diff --git a/Bot_auto/nao_pro/kiem_ha_tang.py b/Bot_auto/nao_pro/kiem_ha_tang.py
+index f59fda3924d6f47e2d086cbe167fb85d9d366266..46bac0e39d203bd8bc5fa123cec46386126ef00e
+--- a/Bot_auto/nao_pro/kiem_ha_tang.py
++++ b/Bot_auto/nao_pro/kiem_ha_tang.py
+@@ -221,6 +221,37 @@
+         self.assertFalse(self.don())
+         self.assertNotIn(CP.VE,self.gui)
+ 
++    def doi_luc_chup_cuoi(self, **doi):
++        self.dung()
++        chup = self.ph.t.chup
++        def anh():
++            a = chup()
++            if self.ph.t.chup.call_count == 2:
++                self.x.update(doi)
++                self.pid.reset_mock()
++            return a
++        self.ph.t.chup = Mock(side_effect=anh)
++        ok = self.don()
++        self.assertNotIn(CP.VE, self.gui)
++        self.assertGreaterEqual(self.ph.t.chup.call_count, 2)
++        self.pid.assert_called()
++        return ok
++
++    def test_ve_sanh_muon(self):
++        """Ảnh cuối chuyển sang sảnh, chỉ xác nhận sảnh sạch"""
++        self.assertTrue(self.doi_luc_chup_cuoi(man=2, phong=None))
++        self.assertIn("ĐÃ VỀ SẢNH", str(l.log.call_args_list))
++
++    def test_ve_hop_muon(self):
++        """Ảnh cuối chuyển sang hộp 11, không gửi VỀ"""
++        self.assertFalse(self.doi_luc_chup_cuoi(hop=11))
++        self.assertTrue(self.cong.hong)
++
++    def test_ve_phong_muon(self):
++        """Ảnh cuối chuyển sang R123, không gửi VỀ"""
++        self.assertFalse(self.doi_luc_chup_cuoi(phong=phong("R123")))
++        self.assertIn("R123", self.cong.hong)
++
+     def mo_map(self, hop):
+         self.dung()
+         self.anh_map = False
+diff --git a/Bot_auto/tai_lieu/phan_tich/20261221_sua_ha_tang_4.md b/Bot_auto/tai_lieu/phan_tich/20261221_sua_ha_tang_4.md
+index 91b9dd8cb85269d928f163e93583f729790678b2..5dfba9d1caba11eb2c246300704f97efdd2983f6
+--- a/Bot_auto/tai_lieu/phan_tich/20261221_sua_ha_tang_4.md
++++ b/Bot_auto/tai_lieu/phan_tich/20261221_sua_ha_tang_4.md
+@@ -31,4 +31,12 @@
+ - Chọn mã 11, hạn 3 giây và 2.048 vùng nhớ cho một lượt đọc. Dùng lại ngưỡng im gói 1 giây cho khoảng trống mẫu. Trong 12 bản ghi, khoảng trống lớn nhất theo giờ trận là 0,19 giây.
+ - Kiểm ảnh và bộ nhớ có thể tăng thời gian dọn. Nếu VỀ bị nuốt, chỉ chờ xác nhận rồi báo lỗi. Chưa đo mã hộp bản đồ thật hay tỷ lệ dừng oan trên game. Cảnh báo V dựa trên lệnh gửi, chưa xác nhận bằng ảnh.
+ - Lệnh nặng chạy tuần tự qua `do_dac/nang.sh`. Hệ thống từ chối hạ ưu tiên nice. Khoá chung vẫn hoạt động.
++
++## Vòng 4b
++
++- Xong P0. `nao_pro/dieu_phong.py` · `Cong.chuot` đọc mới PID, nick, kênh, màn, hộp, phòng, chủ và cờ sau ảnh cuối. `gan.bam` bỏ lệnh VỀ nếu đã ở sảnh. Bước dọn chỉ xác nhận sảnh sạch.
++- `nao_pro/kiem_ha_tang.py` · `Thu.doi_luc_chup_cuoi` và ba ca đổi muộn. Trước sửa mỗi ca gửi một VỀ. Sau sửa cả ba gửi 0. Về sảnh được xác nhận, hộp 11 và phòng R123 báo lỗi.
++- Xong biên mất mẫu. `cham/sach_mang.py` · `mot` đổi từng mốc sang mili giây nguyên trước khi trừ và so ngưỡng. `cham/kiem_bang_diem.py` · `bien` kiểm từ 0,501 s. 999 ms đạt, 1.000 và 1.001 ms báo THIẾU DỮ LIỆU.
++- Hạ tầng **66/66 ĐẠT**, bảng điểm **150/150 ĐẠT**, đều mã 0. Lịch giả R344 và R156 đều đi hết 6 lượt.
++- Chỉ thử giả. Thêm một lần đọc phòng trước VỀ. Chưa đo độ trễ thực và vẫn có khoảng thời gian giữa lần đọc cuối với lúc gửi.
+ <!-- DU -->
+
+exec
+/bin/zsh -lc 'cd Bot_auto && git diff --check -- nao_pro/{dieu_phong,kiem_ha_tang}.py cham/{sach_mang,kiem_bang_diem}.py tai_lieu/phan_tich/20261221_sua_ha_tang_4.md && tail -8 tai_lieu/phan_tich/20261221_sua_ha_tang_4.md' in /Users/mai.ngx/BomberTool
+ succeeded in 0ms:
+## Vòng 4b
+
+- Xong P0. `nao_pro/dieu_phong.py` · `Cong.chuot` đọc mới PID, nick, kênh, màn, hộp, phòng, chủ và cờ sau ảnh cuối. `gan.bam` bỏ lệnh VỀ nếu đã ở sảnh. Bước dọn chỉ xác nhận sảnh sạch.
+- `nao_pro/kiem_ha_tang.py` · `Thu.doi_luc_chup_cuoi` và ba ca đổi muộn. Trước sửa mỗi ca gửi một VỀ. Sau sửa cả ba gửi 0. Về sảnh được xác nhận, hộp 11 và phòng R123 báo lỗi.
+- Xong biên mất mẫu. `cham/sach_mang.py` · `mot` đổi từng mốc sang mili giây nguyên trước khi trừ và so ngưỡng. `cham/kiem_bang_diem.py` · `bien` kiểm từ 0,501 s. 999 ms đạt, 1.000 và 1.001 ms báo THIẾU DỮ LIỆU.
+- Hạ tầng **66/66 ĐẠT**, bảng điểm **150/150 ĐẠT**, đều mã 0. Lịch giả R344 và R156 đều đi hết 6 lượt.
+- Chỉ thử giả. Thêm một lần đọc phòng trước VỀ. Chưa đo độ trễ thực và vẫn có khoảng thời gian giữa lần đọc cuối với lúc gửi.
+<!-- DU -->
+
+codex
+**Vòng 4b đã sửa xong cả hai lỗi.**
+
+- Sau ảnh cuối, kiểm lại toàn bộ điều kiện trước VỀ. Cả ba ca đổi muộn đều không gửi lệnh VỀ.
+- So khoảng trống bằng mili giây nguyên. 999 ms đạt. Từ 1.000 ms trở lên báo THIẾU DỮ LIỆU.
+
+| Bộ thử | Kết quả |
+|---|---:|
+| Hạ tầng | 66/66 ĐẠT |
+| Bảng điểm | 150/150 ĐẠT |
+
+Lịch giả R344 và R156 đều đi hết sáu lượt. Chưa đo độ trễ thực của lần đọc phòng bổ sung.
+
+Đã [nối báo cáo Vòng 4b](tai_lieu/phan_tich/20261221_sua_ha_tang_4.md#vòng-4b). Không chạy vào game, không commit, không sửa ngoài phạm vi.
+tokens used
+655,140
+**Vòng 4b đã sửa xong cả hai lỗi.**
+
+- Sau ảnh cuối, kiểm lại toàn bộ điều kiện trước VỀ. Cả ba ca đổi muộn đều không gửi lệnh VỀ.
+- So khoảng trống bằng mili giây nguyên. 999 ms đạt. Từ 1.000 ms trở lên báo THIẾU DỮ LIỆU.
+
+| Bộ thử | Kết quả |
+|---|---:|
+| Hạ tầng | 66/66 ĐẠT |
+| Bảng điểm | 150/150 ĐẠT |
+
+Lịch giả R344 và R156 đều đi hết sáu lượt. Chưa đo độ trễ thực của lần đọc phòng bổ sung.
+
+Đã [nối báo cáo Vòng 4b](tai_lieu/phan_tich/20261221_sua_ha_tang_4.md#vòng-4b). Không chạy vào game, không commit, không sửa ngoài phạm vi.
+HET ma 0

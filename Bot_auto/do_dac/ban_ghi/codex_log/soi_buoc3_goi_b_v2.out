@@ -1,0 +1,11 @@
+Đã viết [báo cáo soi vòng 2 gói 3B và lô 18](Bot_auto/tai_lieu/phan_tich/20261221_buoc3_goi_b_soi2.md), đủ 40 dòng.
+
+**Kết luận B — Giữ ec89586, phải sửa thêm.**
+
+- Các ca lỗi cũ đã qua kiểm tra. Hạt 1002 hết đường 1→0.
+- Tính lại 18 cú Đinh, không cú nào đổi trạng thái đạt ngưỡng giữa hai bản.
+- Bóng điều khiển hụt 7/9. Ưu tiên sửa điều kiện đặt và bỏ chờ P.
+- Giữ hai cửa an toàn. Chưa đủ bằng chứng quy mức giảm nối sát cho chúng.
+- Script đo sai hoặc thiếu ở nhiều dòng. Bước 3 còn 6 dòng một phần, 2 dòng chưa làm.
+
+Ba trận mỗi bên chưa đủ tách ảnh hưởng mạng khỏi dao động trận đấu. Tôi không sửa code, không commit, không đụng game.
