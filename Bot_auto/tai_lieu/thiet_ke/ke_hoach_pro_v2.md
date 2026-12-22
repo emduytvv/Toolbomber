@@ -6,7 +6,7 @@ Nguồn: [thao_luan_slide_20261220.md](thao_luan_slide_20261220.md) (mục 5 là
 - **Làm TỪNG BƯỚC, không code thẳng cả 7 bước.** Bước nhiều điều (3, 4) chia thành 2–3 gói nhỏ, mỗi gói chạy đủ vòng dưới.
 - **Agent Claude OPUS, effort high làm CẢ tư duy lẫn code** (người dùng chốt 22/12 ~00:45). **Codex review.**
 - **CHIA VIỆC (người dùng chốt 20/12 ~15:25, sau 2 lần đổi ý):** agent Claude **Fable 5.2 high** = tư duy + code nhiệm vụ chính; **Codex phiên A = soi**; **Codex phiên B (phiên khác) = sửa những gì phiên A tìm ra**, rồi phiên A kiểm lại. Áp dụng sau khi agent Opus vòng 2a xong: vòng 2b (bảng điểm, quy tắc kết luận), vòng sửa bước 1 (sổ địch), sửa sau các lô. Codex hết usage thì báo người dùng và đợi.
-- **Mỗi lúc chỉ 1 việc, KHÔNG chạy nhiều agent song song** (tốn token, usage không hồi kịp).
+- ~~Mỗi lúc chỉ 1 việc~~ → **từ 22/12 ~07:00 (người dùng): được chạy song song 2–3 agent / phiên Codex, không hơn**; không sửa chung file.
 - **Codex hết usage thì BÁO người dùng rồi ĐỢI, không dùng Claude review thay** (người dùng nhắc lại 20/12 ~09:20).
 - **Chỉ tập và test trên HLM36 và xyztt**; 3 nick cày vàng không liên quan.
 - **LUẬT ĐO (người dùng 21/12 ~18:15): bước nào cũng đo SỐ NỀN trước khi code + đo TỪNG DÒNG của bước, báo 2 bảng sau mỗi lô** (chi tiết: [CHOT.md](../../CHOT.md) mục 3). Script đo từng dòng: `cham/do_buoc<N>.py`.
