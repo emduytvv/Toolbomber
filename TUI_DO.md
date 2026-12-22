@@ -105,6 +105,9 @@ không mang vào phòng Đại chiến được. 8 ô giờ: 1 Radar, 2 Keo dín
 **Đổi 19/12/2026 13:05 (người dùng: món bấm gấp ở ô số, Radar ra bảng V):** 1 **Lò xo**, 2 **Khiên đội**, 3 **Khiên**, 4 **Keo**, 5 **Bóng điều khiển**, 6 **Đinh**, 7 **Phi tiêu**, 8 **Kim**. Bảng V (ô góc):
 Radar, Nhân sâm, Khoan, Kính soi, Khiên tự động, Khiên tự động đôi, Khiên Plus, Kim đôi, Thuốc, Cá hộp, Cờ lê, Bình oxy, Bóng tàng hình. `san_boss/xep_boss.py PID bo moi` (8 cú kéo, đúng cả 8, không mất món);
 trả lại: `… bo cu`; thêm `thu` để chạy khô. **Não `5ba59ccd` không biết bấm bảng V: muốn chạy lại nó thì phải trả bộ ô cũ.**
+**19/12/2026 17:26: BLUEE lại bị về bộ BOT 2000** (trong khoảng 14:48–17:15, chưa rõ ai đổi; nhân vật cũng thành **Thiên Sứ**, chỉ số 2-1-6 thay 2-2-6; đúng kiểu tool Windows BOT 2000, mới là đoán).
+Đã trả về bộ `moi` bằng `xep_boss.py 26282 bo moi` (6 cú kéo, đúng cả 6). 17:33 đổi nhân vật về **Siêu Lucy** (người dùng chốt; bấm ô (521, 263) ở phòng chờ, chỉ số về 2-2-6, ô đồ và pet không đổi; mẫu `o_lucy` chỉ khớp 0,69 < 0,75 nên `phong.chon_lucy` không tự nhận ra ô). Ô góc giờ: Khoan, Thuốc, Cá hộp, Cờ lê, Kính soi, Khiên Plus, trống, trống, Khiên tự động đôi, Sâm, Khiên tự động, Kim đôi, Radar, Bình oxy, trống, Bóng tàng hình (thứ tự bộ nhớ).
+Số lúc đó: Lò xo 11.287, Khiên đội 559, Khiên 9.208, Keo 985, Bóng điều khiển 4.890, Đinh 9.063, Phi tiêu 5.465, Kim 675, Radar 491, Sâm 8.063, Khoan 9.209, Kính soi 1.650. Trước mỗi lô nên xem `o_do` của trận đầu.
 Nick **xyztt** (cấp 91): 16 ô góc khoá; 1 Khoan 110, 2 Kim Plus 48, 3 Kim 47, 4 Khiên Plus 53, 5 Khiên 44, 6 Lò xo 153, ô 7–8 trống; không Radar.
 
 ## Bộ não chuyên nghiệp của HLM36 (19/12/2026 06:50, người dùng cho phép)

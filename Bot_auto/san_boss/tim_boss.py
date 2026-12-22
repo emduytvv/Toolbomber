@@ -15,6 +15,11 @@ DUNG = os.path.join(D, "DUNG"); BO_NICK = os.path.join(D, "BO_NICK"); NHAT_KY = 
 def log(*a): print(time.strftime("%H:%M:%S"), *a, flush=True)
 
 
+BO_DH = os.path.join(D, "BO_DARK_HERO")      # có file này thì gặp Dark Hero là thoát ngay như bàn thường, chỉ đánh Super Fighter (người dùng 20/12 ~06:57: tạm thời). Xoá file = đánh lại; xét mỗi vòng, không cần bật lại tool
+
+CHUP = os.path.join(D, "CHUP_ANH")           # có file này mới chụp ảnh trong trận boss (1-1,7 GB / giờ); mặc định TẮT khi cày, chỉ bật khi thử não mới (20/12 14:54, phiên HLM36 chuyển lời người dùng). Xét mỗi trận
+
+
 class Hong(Exception):
     """ai = tên nick gây hỏng (None = không rõ / nhiều nick)"""
     ai = None
@@ -79,7 +84,7 @@ def mot_vong(a, B, n, ar):
         kq = a.goi("tao_phong", 30, giu=len(tc)); mk = tuple(b.nhan(15) for b in B); can(kq, "tạo phòng", (a,)); can(mk, "mở hộp mã", B); moc("tao_phong + mở hộp mã")
         mau = dict(zip([m.ten for m in tc], ar.mau_doi)) if len(ar.mau_doi) >= len(tc) else {}
         if mau: a.gui("mau_doi", o=mau[a.ten])
-        can(tat_ca(B, "vao_ma", 20, ma=kq["ma"]), f"vào {kq['ma']}", B); moc("khách vào phòng")
+        r["vao"] = [kq["ma"], [k.get("lan") for k in can(tat_ca(B, "vao_ma", 20, ma=kq["ma"]), f"vào {kq['ma']}", B)]]; moc("khách vào phòng")
         if mau:
             for b in B: b.gui("mau_doi", o=mau[b.ten])
             r["doi"] = [(k.get("doi"), k.get("dung"), k.get("bam")) for k in (m.nhan(6) for m in tc)]; moc("màu đội")
@@ -92,13 +97,15 @@ def mot_vong(a, B, n, ar):
         if r["loai"] == "thuong" and o_lai:
             O = can(tat_ca(tc, "o_lai", o_lai + 8, giay=o_lai), "ở lại", tc); moc("ở lại"); r["o_lai"] = [(k["o"], k["ly_do"]) for k in O]
             if any(k["ban"] == "boss" for k in O): r["loai"] = "boss"; r["ly_do"] = "boss hiện trễ"
-        if r["loai"] == "thuong":
+        if r["loai"] == "boss" and os.path.exists(BO_DH) and any("DarkKnight" in str((k.get("chu") or {}).get("ma_map")) for k in X): r["loai"] = "bo_dh"
+        if r["loai"] in ("thuong", "bo_dh"):
             r["thoat"] = list(can(tat_ca(tc, "thoat", 20), "thoát", tc)); moc("thoát"); r["mang"] = r["thoat"][0].get("mang"); r["vong_ms"] = round(1000 * (time.perf_counter() - t0)); return r
-        giu = True; ar.mang.append(x["mang"]); log("mạng trước trận boss:", tom_mang(ar.mang)); tat_ca(tc, "dong_hop", 5); anh = subprocess.Popen([sys.executable, os.path.join(D, "chup_anh.py"), goc + "_anh", *(f"{m.pid}:{m.ten}" for m in tc)])
+        giu = True; ar.mang.append(x["mang"]); log("mạng trước trận boss:", tom_mang(ar.mang)); tat_ca(tc, "dong_hop", 5); r["anh"] = os.path.exists(CHUP)
+        if r["anh"]: anh = subprocess.Popen([sys.executable, os.path.join(D, "chup_anh.py"), goc + "_anh", *(f"{m.pid}:{m.ten}" for m in tc)])
         log(f"vòng {n}: {r['loai'].upper()} -> Ở LẠI CHƠI. {x['ly_do']} |", " | ".join(map(str, X)))
         for m in tc: m.tin.clear()
-        vang = None if ar.vang_cho == "phu" else [x for x in ar.vang_cho.split(",") if x]; a.gui("choi", anh=goc + "_anh", vang=vang); r["kq"] = []
-        for b in B: b.gui("choi", vang=vang, vao=dict(zip([x.ten for x in B], ar.vao_danh)).get(b.ten))
+        vang = None if ar.vang_cho == "phu" else [x for x in ar.vang_cho.split(",") if x]; a.gui("choi", anh=goc + "_anh" if r["anh"] else None, vang=vang); r["kq"] = []
+        for b in B: b.gui("choi", vang=vang, vao=dict(zip([x.ten for x in B], ar.vao_danh)).get(b.ten), giu_sam=b.ten in ar.giu_sam, danh_chinh=b.ten in ar.danh_chinh, sam_tre=ar.sam_tre.get(b.ten, 0.0))
         while len(r["kq"]) < len(tc) and time.perf_counter() - t0 < 600:
             if not ar.nd_co: ar.nd_co = (ar.nd and ar.nd.co) or next((m.ten for m in tc if any(x["tin"] == "nguoi_dung" for x in list(m.tin))), None)
             if ar.nd_co and not r.get("nguoi_dung"):
@@ -198,13 +205,13 @@ def main(ar):
                 time.sleep(2)
             r["ban"] = ban; r["nao"] = ar.nao
             with open(NHAT_KY, "a") as f: f.write(json.dumps(r, ensure_ascii=False) + "\n")
-            if r["loai"] == "thuong": log(f"vòng {r['vong']}: thường {r['vong_ms']} ms (nhịp {r['nhip_ms']}) | {r['ms']} đội {r.get('doi')} thoát {[x['ms'] for x in r['thoat']]}"); ar.mang.append(r.get("mang"))
+            if r["loai"] in ("thuong", "bo_dh"): log(f"vòng {r['vong']}: {'thường' if r['loai'] == 'thuong' else 'BỎ DARK HERO'} {r['vong_ms']} ms (nhịp {r['nhip_ms']}) | {r['ms']} đội {r.get('doi')} thoát {[x['ms'] for x in r['thoat']]}"); ar.mang.append(r.get("mang"))
             if so % 10 == 0 and r["loai"] == "thuong": log("mạng 10 vòng:", tom_mang(ar.mang))
             if sum(bool(x) and (x["ho_max"] > 0.5 or (x["tre"] or 0) > 0.3) for x in ar.mang[-6:]) >= 2 and time.time() - t_cb > 60: t_cb = time.time(); log("CẢNH BÁO MẠNG GIẬT:", tom_mang(ar.mang))
             if r["loai"] in ("boss", "chua_ro"):
                 for m, k in list(zip(B, r["kq"][1:])):           # nick phụ trục trặc trong trận: để riêng, lô chạy tiếp
                     if len(phu.may) > 1 and not ar.nd_co and (k.get("bo_do") or not k.get("ok")): phu.cat(m.ten, "rời trận giữa chừng mà bot không bấm (người dùng thoát tay / rớt mạng)" if k.get("bo_do") else f"lỗi trong trận: {k.get('ly_do')}", 1e9 if k.get("bo_do") else phu.THU_LAI); phu._bao_nhom(); k["bo_qua"] = True
-                kq_tot = [k for k in r["kq"] if not k.get("bo_qua")]; log("VÀO ĐÁNH CHUNG:", r["file"], *(f"{m.ten} lúc còn {k['vao_danh']} s, dính {k.get('dinh')}, gục {k.get('guc')};" for m, k in zip(B, r["kq"][1:]) if k.get("vao_danh")), "HẠ ĐƯỢC" if any(k.get("boss_chet") for k in r["kq"]) else "KHÔNG hạ") if any(k.get("vao_danh") for k in r["kq"]) else None; log("túi theo vị trí (2 nick đứng sát nhau thì hay ghi nhầm người, đúng là dòng RƯƠNG):", r["file"], ke_ruong(r) or "không hạ boss"); threading.Thread(target=ruong_anh, args=(r["file"], a.ten, any(k.get("boss_chet") for k in r["kq"])), daemon=True).start()
+                kq_tot = [k for k in r["kq"] if not k.get("bo_qua")]; log("VÀO ĐÁNH CHUNG:", r["file"], *(f"{m.ten} lúc còn {k['vao_danh']} s, dính {k.get('dinh')}, gục {k.get('guc')};" for m, k in zip(B, r["kq"][1:]) if k.get("vao_danh")), "HẠ ĐƯỢC" if any(k.get("boss_chet") for k in r["kq"]) else "KHÔNG hạ") if any(k.get("vao_danh") for k in r["kq"]) else None; log("túi theo vị trí (2 nick đứng sát nhau thì hay ghi nhầm người, đúng là dòng RƯƠNG):", r["file"], ke_ruong(r) or "không hạ boss"); r.get("anh") and threading.Thread(target=ruong_anh, args=(r["file"], a.ten, any(k.get("boss_chet") for k in r["kq"])), daemon=True).start()
                 if any(k.get("bo_do") for k in kq_tot): ly = "rời trận giữa chừng mà bot không bấm (người dùng THOÁT RA tay / rớt mạng): không tính trận này"; break
                 boss += 1; log(f"BOSS {boss}/{ar.boss}: {(r.get('chu') or {}).get('ma_map')} | vòng liền không hỏng {lien}"); guc = guc + 1 if (r["kq"] or [{}])[0].get("guc") is not None else 0
                 for m in (a, *B): subprocess.Popen(f"../do_dac/nang.sh {sys.executable} ../{ar.nao}/mo_don.py {shlex.quote('ban_ghi/' + r['file'] + '_' + m.ten + '.jsonl.gz')} > {shlex.quote('ban_ghi/' + r['file'] + '_' + m.ten + '.don.txt')} 2>&1", shell=True, cwd=D)
@@ -230,13 +237,32 @@ def main(ar):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--chu", type=int, required=True); ap.add_argument("--khach", nargs="+", required=True, metavar="PID[:TÊN]", help="1 tới 3 nick phụ, vd 54943 34889; không ghi tên thì đọc từ bộ nhớ"); ap.add_argument("--ten-chu", default=None, help="mặc định đọc tên từ bộ nhớ game, nick phụ cũng vậy")
-    ap.add_argument("--o-lai", type=khoang, default="4.5-5.5", help="bàn thường: đứng yên ngẫu nhiên chừng này giây, 1 số hoặc khoảng; 0 = thoát ngay"); ap.add_argument("--vao-danh", default="60,30", help="trận boss còn ngần này giây mà boss chưa gục thì nick phụ 1, 2, 3 vào đánh chung (Sâm + xả món); để trống = nick phụ chỉ né"); ap.add_argument("--vang-cho", default="phu", help="nick được ưu tiên vàng lẻ sau khi boss gục (nhóm 3 nick trở lên): phu = mọi nick phụ, hoặc tên cách nhau dấu phẩy; để trống = chia như cũ"); ap.add_argument("--mau-doi", default="0,5,1,3", help="ô màu đội của nick đánh, phụ 1, phụ 2, phụ 3 (0 đỏ, 1 vàng, 2 cam, 3 lá, 4 ngọc, 5 lam, 6 tím, 7 hồng); để trống = không đổi màu")
-    ap.add_argument("--so", type=int, default=60); ap.add_argument("--boss", type=int, default=1); ap.add_argument("--dh", type=int, default=0, help="đánh tiếp quá --boss tới khi có ít nhất ngần này trận Dark Hero"); ap.add_argument("--tran", type=int, default=0, help="trần số trận khi dùng --dh")
-    ap.add_argument("--dung-guc", type=int, default=0, help="dừng khi nick đánh gục tổng cộng ngần này lần"); ap.add_argument("--dung-truot", type=int, default=0, help="dừng khi ngần này trận liền không hạ được boss")
-    ap.add_argument("--nao", default="san_boss/ban_ghi/dong_bang_1ceffab7/moi_1ceffab7", help="thư mục não boss trong Bot_auto; mặc định = nao_boss_moi đóng băng ở commit 0ee0404 (kèm mon/, nao/), CẦN bộ ô mới (xep_boss.py PID bo moi). Lùi: san_boss/ban_ghi/nao_dong_bang/moi_5ba59ccd + xep_boss.py PID bo cu"); ap.add_argument("--ab", default="", help="2 thư mục não cách nhau dấu phẩy: đổi não sau mỗi trận boss để so cùng thời điểm"); ap.add_argument("--giu", action="store_true", help="giữ bản ghi cả bàn thường"); ap.add_argument("--dung-khi-mo-cua-so", action="store_true", help="cửa sổ game lên trước cùng là dừng (mặc định không)"); ap.add_argument("--cho-xem", action="store_true", help="mặc định rồi, giữ cho dễ gọi")
+    ap.add_argument("--chu", type=int, required=True)
+    ap.add_argument("--khach", nargs="+", required=True, metavar="PID[:TÊN]", help="1 tới 3 nick phụ, vd 54943 34889; không ghi tên thì đọc từ bộ nhớ")
+    ap.add_argument("--ten-chu", default=None, help="mặc định đọc tên từ bộ nhớ game, nick phụ cũng vậy")
+    ap.add_argument("--o-lai", type=khoang, default="0", help="bàn thường: đứng yên ngẫu nhiên chừng này giây, 1 số hoặc khoảng; 0 = thoát ngay")
+    ap.add_argument("--danh-chinh", default=".xHL", help="tên nick phụ đánh y như nick đánh chính từ đầu trận, cách nhau dấu phẩy (người dùng 20/12 ~09:40); nick phụ còn lại chỉ né + nhặt")
+    ap.add_argument("--sam-tre", default=".xHL:15", help="TÊN:GIÂY cách nhau dấu phẩy: nick phụ đánh bật Sâm lúc trận được ngần này giây (người dùng 20/12 ~09:45: nối tiếp Sâm 15 s của nick đánh chính)")
+    ap.add_argument("--vao-danh", default="", help="999 = đánh ngay từ đầu trận; trận boss còn ngần này giây mà boss chưa gục thì nick phụ 1, 2, 3 vào đánh chung (Sâm + xả món); để trống = nick phụ chỉ né")
+    ap.add_argument("--giu-sam", default=".Marcelina", help="tên nick phụ vẫn đánh nhưng giữ Sâm tới lúc boss gục mới bấm để chạy nhặt túi, cách nhau dấu phẩy; để trống = ai cũng bấm Sâm đầu trận")
+    ap.add_argument("--vang-cho", default="phu", help="nick được ưu tiên vàng lẻ sau khi boss gục (nhóm 3 nick trở lên): phu = mọi nick phụ, hoặc tên cách nhau dấu phẩy; để trống = chia như cũ")
+    ap.add_argument("--mau-doi", default="0,5,1,3", help="ô màu đội của nick đánh, phụ 1, phụ 2, phụ 3 (0 đỏ, 1 vàng, 2 cam, 3 lá, 4 ngọc, 5 lam, 6 tím, 7 hồng); để trống = không đổi màu")
+    ap.add_argument("--so", type=int, default=60)
+    ap.add_argument("--boss", type=int, default=1)
+    ap.add_argument("--dh", type=int, default=0, help="đánh tiếp quá --boss tới khi có ít nhất ngần này trận Dark Hero")
+    ap.add_argument("--tran", type=int, default=0, help="trần số trận khi dùng --dh")
+    ap.add_argument("--dung-guc", type=int, default=0, help="dừng khi nick đánh gục tổng cộng ngần này lần")
+    ap.add_argument("--dung-truot", type=int, default=0, help="dừng khi ngần này trận liền không hạ được boss")
+    ap.add_argument("--nao", default="san_boss/ban_ghi/dong_bang_1ceffab7/moi_1ceffab7", help="thư mục não boss trong Bot_auto; mặc định = nao_boss_moi đóng băng ở commit 0ee0404 (kèm mon/, nao/), CẦN bộ ô mới (xep_boss.py PID bo moi). Lùi: san_boss/ban_ghi/nao_dong_bang/moi_5ba59ccd + xep_boss.py PID bo cu")
+    ap.add_argument("--ab", default="", help="2 thư mục não cách nhau dấu phẩy: đổi não sau mỗi trận boss để so cùng thời điểm")
+    ap.add_argument("--giu", action="store_true", help="giữ bản ghi cả bàn thường")
+    ap.add_argument("--dung-khi-mo-cua-so", action="store_true", help="cửa sổ game lên trước cùng là dừng (mặc định không)")
+    ap.add_argument("--cho-xem", action="store_true", help="mặc định rồi, giữ cho dễ gọi")
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(143)); ar = ap.parse_args(); ar.khach = [(int(p), t or ten_nick(int(p))) for p, _, t in (x.partition(":") for x in ar.khach)]; ar.ten_chu = ar.ten_chu or ten_nick(ar.chu)
     ar.vao_danh = [float(x) for x in ar.vao_danh.split(",") if x.strip()]
+    ar.danh_chinh = [x.strip() for x in ar.danh_chinh.split(",") if x.strip()]
+    ar.sam_tre = {t.strip(): float(g) for t, _, g in (x.rpartition(":") for x in ar.sam_tre.split(",") if x.strip())}
+    ar.giu_sam = [x.strip() for x in ar.giu_sam.split(",") if x.strip()]
     ar.mau_doi = [int(x) for x in ar.mau_doi.split(",") if x.strip()]
     log("nick:", (ar.chu, ar.ten_chu), *ar.khach)
     if None in [ar.ten_chu, *(t for _, t in ar.khach)] or len({ar.ten_chu, *(t for _, t in ar.khach)}) != len(ar.khach) + 1 or len({ar.chu, *(p for p, _ in ar.khach)}) != len(ar.khach) + 1: sys.exit("không đọc được tên nick (game chưa mở bằng mo_game.sh / chưa đăng nhập / đang có tool khác đọc), hoặc trùng nick; ghi tay được: --khach PID:TÊN")

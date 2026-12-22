@@ -75,7 +75,18 @@ static void Post(NSEventType type, NSWindow *w, NSPoint p) {
     }
     // giao thẳng cho cửa sổ, không qua hàng đợi (qua hàng đợi bị lệch toạ độ);
     // di chuột đưa thẳng vào view vì SDL lấy vị trí bấm từ lần di chuột cuối
-    if (type == NSEventTypeMouseMoved) [w.contentView mouseMoved:e]; else [w sendEvent:e];
+    // Nhấn / thả / kéo cũng đưa thẳng vào view (20/12/2026): [w sendEvent:] với LeftMouseDown làm AppKit kéo cửa sổ game
+    // lên trước mọi cửa sổ khác (đo: 10-45 ms sau mỗi cú bấm), chiếm màn hình. View chuyển tiếp cho bộ nghe của SDL như thường.
+    NSView *v = w.contentView;
+    switch (type) {
+        case NSEventTypeMouseMoved: [v mouseMoved:e]; break;
+        case NSEventTypeLeftMouseDown: [v mouseDown:e]; break;
+        case NSEventTypeLeftMouseUp: [v mouseUp:e]; break;
+        case NSEventTypeLeftMouseDragged: [v mouseDragged:e]; break;
+        case NSEventTypeRightMouseDown: [v rightMouseDown:e]; break;
+        case NSEventTypeRightMouseUp: [v rightMouseUp:e]; break;
+        default: [w sendEvent:e];
+    }
 }
 
 // ô nhận chữ của SDL (SDLTranslatorResponder): có lúc không gắn vào cửa sổ (sau khi đăng nhập hỏng), nên bắt lấy nó mỗi

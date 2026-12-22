@@ -2,7 +2,7 @@
 import argparse, os, queue, sys, tempfile, threading, time, types
 D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D)
 import tim_boss as T
-HONG = []; TM = tempfile.mkdtemp(); T.NHAT_KY, T.DUNG, T.BO_NICK, T.GHI = (os.path.join(TM, x) for x in ("nhat_ky", "DUNG", "BO_NICK", "ghi")); LOG = []; T.log = lambda *a: LOG.append(" ".join(map(str, a)))
+HONG = []; TM = tempfile.mkdtemp(); T.NHAT_KY, T.DUNG, T.BO_NICK, T.GHI, T.BO_DH, T.CHUP = (os.path.join(TM, x) for x in ("nhat_ky", "DUNG", "BO_NICK", "ghi", "BO_DH", "CHUP")); LOG = []; T.log = lambda *a: LOG.append(" ".join(map(str, a)))
 T.ruong_anh = lambda *a: None; T.subprocess = types.SimpleNamespace(Popen=lambda *a, **k: types.SimpleNamespace(terminate=lambda: None, wait=lambda: None)); NGU = time.sleep; T.time = types.SimpleNamespace(**{**{k: getattr(time, k) for k in ("time", "strftime", "perf_counter")}, "sleep": lambda s: NGU(min(s, .002))})
 def xem(ten, dung, *them): print(("ĐÚNG " if dung else "HỎNG ") + ten, *(() if dung else them)); HONG.append(ten) if not dung else None
 
@@ -31,7 +31,7 @@ class May:
 
 T.May = May; GIAY = []
 def lo(phu, kich=None, boss=2, so=30, o_lai=None, mau=()):
-    May.ds = []; May.kich = kich; LOG.clear(); ar = argparse.Namespace(chu=1, ten_chu="MxD", khach=[(k + 2, t) for k, t in enumerate(phu)], so=so, boss=boss, dh=0, tran=0, dung_guc=0, dung_truot=4, nao="nao_boss", ab="", giu=False, o_lai=o_lai, vao_danh=[30, 20], vang_cho="phu", mau_doi=list(mau), dung_khi_mo_cua_so=False); T.main(ar); return next(x for x in LOG if "DỪNG" in x)
+    May.ds = []; May.kich = kich; LOG.clear(); ar = argparse.Namespace(chu=1, ten_chu="MxD", khach=[(k + 2, t) for k, t in enumerate(phu)], so=so, boss=boss, dh=0, tran=0, dung_guc=0, dung_truot=4, nao="nao_boss", ab="", giu=False, o_lai=o_lai, vao_danh=[30, 20], vang_cho="phu", giu_sam=["xHyo"], danh_chinh=["xyztt"], sam_tre={"xyztt": 15.0}, mau_doi=list(mau), dung_khi_mo_cua_so=False); T.main(ar); return next(x for x in LOG if "DỪNG" in x)
 
 
 ten = lambda m: [x for x, _ in m.lenh]
@@ -44,6 +44,15 @@ d = lo(["xyztt", "xHyo"], boss=1, o_lai=T.khoang('5-10')); xem("--o-lai 5-10: b�
 d = lo(["xyztt"], lambda m, l, n: {"ban": "boss"} if l == "o_lai" and m.ten == "MxD" and n == 1 else None, boss=1, o_lai=T.khoang('5-10')); xem("  boss hiện trễ trong lúc đứng: ở lại đánh", "đủ 1 trận" in d and "thoat" not in ten(May.ds[0]), d)
 d = lo(["xyztt", "xHyo"], boss=1, mau=(0, 5, 1)); L = [[k["o"] for x, k in m.lenh if x == "mau_doi"] for m in May.ds]; xem("màu đội: 3 nick 3 màu, chọn trước khi sẵn sàng", L == [[0, 0], [5, 5], [1, 1]] and all(ten(m).index("mau_doi") < ten(m).index("san_sang") for m in May.ds[1:]), L)
 L = [[k.get("vao") for x, k in m.lenh if x == "choi"] for m in May.ds]; xem("còn 30 / 20 s: nick phụ 1 rồi nick phụ 2 vào đánh, nick đánh không đổi", L == [[None], [30], [20]], L)
+open(T.BO_DH, "w").close(); d = lo(["xyztt", "xHyo"], so=6); xem("BO_DARK_HERO: gặp Dark Hero thì mọi nick thoát ngay, không đánh, lô chạy tiếp", "đủ số lần vào" in d and all("choi" not in ten(m) and ten(m).count("thoat") == 6 for m in May.ds) and sum("BỎ DARK HERO" in x for x in LOG) == 3, d, [ten(m) for m in May.ds])
+d = lo(["xyztt", "xHyo"], lambda m, l, n: {"chu": {"ma_map": "FighterOfLegend04"}} if l == "nhan" else None, boss=1); xem("  Super Fighter thì vẫn đánh", "đủ 1 trận" in d and all(ten(m).count("choi") == 1 for m in May.ds), d)
+os.remove(T.BO_DH); d = lo(["xyztt", "xHyo"], boss=1); xem("  xoá file: đánh Dark Hero lại", "đủ 1 trận" in d and all(ten(m).count("choi") == 1 for m in May.ds), d)
+d = lo(["xyztt", "xHyo"], boss=1); L = [[k.get("giu_sam") for x, k in m.lenh if x == "choi"] for m in May.ds]; xem("--giu-sam: chỉ đúng nick phụ được ghi tên giữ Sâm", L == [[None], [False], [True]], L)
+L = [[k.get("danh_chinh") for x, k in m.lenh if x == "choi"] for m in May.ds]; xem("--danh-chinh: chỉ đúng nick được ghi tên đánh chính", L == [[None], [True], [False]], L)
+L = [[k.get("sam_tre") for x, k in m.lenh if x == "choi"] for m in May.ds]; xem("--sam-tre: đúng nick, đúng giây", L == [[None], [15.0], [0.0]], L)
+POP = []; cu_pop = T.subprocess.Popen; T.subprocess.Popen = lambda *a, **k: POP.append(str(a)) or cu_pop()
+d = lo(["xyztt"], boss=1); L1 = [k.get("anh") for x, k in May.ds[0].lenh if x == "choi"]; n1 = sum("chup_anh" in x for x in POP); open(T.CHUP, "w").close(); d = lo(["xyztt"], boss=1); L2 = [k.get("anh") for x, k in May.ds[0].lenh if x == "choi"]; n2 = sum("chup_anh" in x for x in POP) - n1; os.remove(T.CHUP); T.subprocess.Popen = cu_pop
+xem("CHUP_ANH: mặc định không chụp, có file thì chụp", (L1, n1, n2) == ([None], 0, 1) and str(L2[0]).endswith("_anh"), L1, n1, L2, n2)
 xem("khoảng giây đứng lại", (T.khoang("5-10"), T.khoang("10"), T.khoang("0")) == ((5, 10), (10, 10), None))
 h = lambda m, l, n: {"ok": False, "ly_do": "hỏng thử"} if m.ten == "xHyo" and l == "vao_ma" else None
 d = lo(["xyztt", "xHyo"], h); xem("xHyo hỏng 3 vòng liền: bỏ ra, lô chạy tiếp 2 nick", "đủ 2 trận" in d and any("BỎ RA nick phụ xHyo" in x for x in LOG) and May.ds[0].nhom == ["MxD", "xyztt"] and May.ds[1].nhom == ["MxD", "xyztt"] and ten(May.ds[2])[-1] == "DONG", d, LOG[-5:])

@@ -119,3 +119,12 @@ Chạy `~/SacNuocAutoClick/.venv/bin/python Bot_auto/bo_nho/do_them.py PID --the
 `lipo -thin arm64`, `otool -tV`, ghép `adrp` + `add` thành địa chỉ, tìm chuỗi khoá ("scan", "pw", "rad"…). Phần tử dựng trên ngăn xếp
 ở `sp+0x760`: lệnh `str …,[sp,#0x760+off]` ngay sau khoá cho biết offset. Gói nhị phân được đổi sang JSON trước (hàm 0x10036ab90,
 mã gói 0x2001..0x2020; `state` = 0x2003, `scan` = 0x2018) rồi mới vào hàm đọc JSON, nên tra ở hàm đọc JSON là đủ.
+
+## Mở gấu: máy mình không biết trước quà (21/12/2026, đọc mã máy arm64 bản 3.0.2)
+- **Đã bắt gói thô lúc mở bảng, bộ 6 gấu thường mới** (xyztt mở bằng `mo_nick.py 4 xyztt`): lớp ngoài chỉ có `bear`, `ok`, `profile`; `bear` = blood, bpay, cost, freeRegen, gauge, gmax, held, hits, key, keyItem, keys, klist, lcost, lk, lucky, mode, pvLeft, r, regenCost, used, thêm `hot` = 5 món HOT trên bảng (id, tên, giá, grade). **Không có món của con nào.** `lk` rỗng ở gấu thường.
+- Mọi thao tác gửi server `/api/gacha`, `game=bear`, `op` = open / hit (kèm `idx`) / regen / key / bstart / refund / close.
+- Gấu thường: game chỉ lấy số con còn lại `r`, 6 ô để trống. Gấu tím (12 con, `lk`): mỗi con có `open`, và chỉ con đã mở mới lấy món `got`.
+- Món về sau khi đập (`got`) hoặc sau khi mua Xem trước (`preview`, 100 điểm may mắn). Đập gấu thường xong game hiện `others` (món các con khác) rồi xáo lại.
+- Chưa bắt gói lúc đập / Xem trước / gấu tím (tốn chìa, điểm). `hot` đổi mỗi lần mở bảng dù không đập con nào, không gắn với con nào.
+- Bắt gói: quét vùng ghi được ≤ 64 MB tìm `"bear":{` ngay lúc bấm; để vài giây là bị ghi đè. Đang Thách thức thì không đóng được bảng; lượt dở server giữ qua mở lại game.
+- Địa chỉ 3.0.2 (gốc +): số con `r` 0x7c0e08, gấu tím 0x7c0e19, các ô 0x7c0ce0 (mỗi ô 0x18), gói trả lời lần đập 0x7c0e38.

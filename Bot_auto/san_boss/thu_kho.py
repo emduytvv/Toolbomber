@@ -10,12 +10,15 @@ N.gui = lambda **d: print("  TIN", d, file=sys.stderr)
 ng0 = NguonPhatLai(f, 0); sk = collections.Counter(); loi = []
 
 
+def s_gio(): return round(G.s["gio"], 2) if G.s else None
+
+
 class G:
     s = None; doc_o = o_do; kieu_bong = {}
     def cho(self, dk, han): return self.s
     def su_kien(self, t, **k):
         sk[t] += 1
-        if t in ("sam_guc", "dung_mon", "vao_danh", "nao_loi", "boss_chet", "xong", "do_roi"): print("  SK", t, str(k)[:200], file=sys.stderr)
+        if t in ("sam_guc", "dung_mon", "vao_danh", "nao_loi", "boss_chet", "xong", "do_roi"): print("  SK", t, str(k)[:200], "giây", s_gio(), file=sys.stderr)
 
 
 class Ng:      # t = cửa sổ giả ở dưới
@@ -30,7 +33,7 @@ class Ng:      # t = cửa sổ giả ở dưới
 
 g = G(); n = N.Nick.__new__(N.Nick); n.ten = ten; n.t = type("Tab", (), {"chup": lambda s: None})(); n.g = g; n.ng = Ng(); n.dk = N.DieuKhien(); n.q = queue.Queue(); G.s = n.ng.cho(0); tm = tempfile.mkdtemp(); t0 = time.time(); GIO = []; xl = N.VongSan.xu_ly
 def do_gio(v, *a): t = time.process_time(); r = xl(v, *a); GIO.append((bool(n.da_vao), time.process_time() - t)); return r
-N.VongSan.xu_ly = do_gio; kq = n.choi(anh=tm, vao=float(os.environ["VAO"]) if os.environ.get("VAO") else None)      # VAO=30: nick phụ vào đánh lúc còn 30 s
+N.VongSan.xu_ly = do_gio; kq = n.choi(anh=tm, vao=float(os.environ["VAO"]) if os.environ.get("VAO") else None, giu_sam=bool(os.environ.get("GIU_SAM")), danh_chinh=bool(os.environ.get("DANH_CHINH")), sam_tre=float(os.environ.get("SAM_TRE") or 0))      # VAO=30: nick phụ vào đánh lúc còn 30 s
 for k in (False, True):
     L = sorted(t for c, t in GIO if c == k)
     if L: print("đánh chung" if k else "như thường", len(L), "nhịp, p50 %.1f p99 %.1f max %.1f ms" % (L[len(L) // 2] * 1e3, L[int(len(L) * .99)] * 1e3, L[-1] * 1e3), file=sys.stderr)

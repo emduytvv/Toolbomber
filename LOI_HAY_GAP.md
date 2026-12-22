@@ -14,6 +14,7 @@ Chuyển từ CLAUDE.md ngày 15/12/2026. Gặp lỗi mới mà giải được 
 - **Chọn map Thuyền Chiến 15 hỏng (16/12/2026):** game đổi tên hiển thị của map thành "Leo hạng 9" (ô xem trước + khung BẢN ĐỒ), và cú bấm rãnh cuộn
   đầu tiên sau XEM TOÀN BỘ bị nuốt. Không phải bấm trượt dòng. Bài học: mẫu "tên map" dễ cũ khi admin đổi tên, nhận map bằng 2 tên / bằng bàn cờ;
   "trang không đổi" sau 1 cú bấm chưa đủ kết luận cuối rãnh (bấm lại 1 lần). Chi tiết: [SANH.md](SANH.md).
+- **Chọn đúng map mà tool vẫn bỏ phòng (21/12/2026, game 3.0.1, cửa sổ 800):** tên và nhóm map trong bộ nhớ đổi theo admin (`olabel` "Leo hạng 9", `map` army); chỉ mã `omap` (`Patrit14` = Thuyền Chiến 15) là chắc. Nhóm Leo hạng có nhiều dòng 5 sao, và dòng đang tô sáng không khớp mẫu: chọn map phải so HÌNH ô xem trước.
 - **Luôn gửi cả nhấn lẫn nhả.** SDL lọc lệnh nhả lẻ khi nó tưởng phím đã nhả. Gỡ phím kẹt bằng **nhấp nhanh**
   (nhấn 30 ms rồi nhả) từng mũi tên. Từng có lỗi nhân vật đi mãi sang trận sau vì chỉ gửi lệnh nhả.
 - **Bom tự đặt đầu round sau (chưa giải xong):** nick chưa đặt được bom lúc bấm (đứng chung ô, đang bị nhốt bóng)
@@ -140,3 +141,7 @@ Chuyển từ CLAUDE.md ngày 15/12/2026. Gặp lỗi mới mà giải được 
 - V là phím bật / tắt: đừng bấm mù để đóng. `san_boss/nick.py` (`_dong_bang_v`) nhìn ảnh, chắc bảng đang mở (mẫu `mau/bang_v_x.png`: mở ≥ 0,95, 8.300 ảnh khác ≤ 0,62) mới bấm V.
   Mới thử trên bàn giả, chưa gặp lại ngoài trận thật. Bot khác (nao_pro) chưa có phần này.
 
+## Cửa sổ game tự nhảy lên trước, chiếm màn hình (20/12/2026, game 3.0.1)
+- **Gốc:** `dylib/autoclick.m` giao cú nhấn chuột bằng `[w sendEvent:]`; AppKit thấy LeftMouseDown thì tự kéo cửa sổ lên trên cùng. Đo: 10–45 ms sau mỗi lệnh bấm, đúng cửa sổ đó lên trước. 4 nick cày = nhảy liên tục. Phím gửi vào PID và đọc bộ nhớ thì không gây nhảy.
+- **Sửa:** đưa thẳng vào `w.contentView` (`mouseDown:` / `mouseUp:` / `mouseDragged:` / `rightMouseDown:`…). Thử ở màn đăng nhập: bản cũ nhảy 8 / 8 lần bấm, bản mới 0 / 8, cú bấm vẫn ăn. Cày thật 4 nick sau khi thay (14:26): 276 lần bấm, không lần nào nhảy theo cú bấm. Kéo thả xếp đồ: chạy đúng. Chuột phải CHƯA thử. HLM36 chưa mở lại nên vẫn còn bản cũ.
+- dylib chỉ nạp lúc mở game: thay file xong phải tắt và mở lại từng game.

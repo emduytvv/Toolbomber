@@ -392,13 +392,14 @@ class Nick:
                 if a is None: ly = "hộp 8 nhưng không thấy chữ Số phòng"; self._anh_ket("so_phong"); self._lat_the(); self.lam(self._phim(ESC), lambda s: not s["hop"], lambda s: s["hop"], ten="esc"); continue
                 n = so_chu(a)
                 if n > 1: [self.dk.p.bam(51, .02) for _ in range(n + 1)]
-                chuot.go_chu(self.t.cmd, so); self.moc("go_ma", lan=lan)
-                if not self._du_chu(len(so)): ly = "gõ số phòng không vào đủ"; self.lam(self._phim(ESC), lambda s: not s["hop"], lambda s: s["hop"], ten="esc"); continue
+                go = so if ma.startswith("R") or lan == 1 else ma      # phòng "S41" phải gõ cả chữ, gõ "41" thì không vào được (20/12: 5 / 5 lần vào được khi gõ đủ); phòng "R413" gõ số là đủ
+                chuot.go_chu(self.t.cmd, go); self.moc("go_ma", lan=lan, go=go)
+                if not self._du_chu(len(go)): ly = "gõ số phòng không vào đủ"; self.lam(self._phim(ESC), lambda s: not s["hop"], lambda s: s["hop"], ten="esc"); continue
                 self.dk.p.bam(ENTER, .035); self.moc("enter_ma")
                 self.cho(lambda s: s["man"] == 3 or s["hop"] not in (0, 8), 1.5)
                 if self.ng.moi["man"] == 2: ly = f"hộp {self.ng.moi['hop']} sau khi nhập mã"; self.lam(self._phim(ESC), lambda s: not s["hop"], lambda s: s["hop"], ten="esc"); continue
             if self.ng.moi["man"] == 3:
-                if self.cho(lambda s: self.ma_phong()[0] == ma and self.ten in self.ma_phong()[1], 1.0): self.moc("trong_phong"); return {"ok": True, "lan": lan}
+                if self.cho(lambda s: self.ma_phong()[0] == ma and self.ten in self.ma_phong()[1], 1.0): self.moc("trong_phong"); return {"ok": True, "lan": lan, "ma": ma}
                 ly = f"vào nhầm {self.ma_phong()[0]}, cần {ma}: ra"; log(ly); self.ve_sanh()
         return {"ok": False, "ly_do": ly}
 
@@ -420,7 +421,7 @@ class Nick:
         toi = lambda: next((p["team"] for p in (self.ng.phong or {}).get("players") or () if p["name"] == self.ten), None)
         bam = 0; dung = lambda: toi() is not None and toi() == self.GIA_DOI.get(o)
         if not self.cho(lambda s: toi() is not None, 0.5): return {"ok": True, "doi": None, "dung": False, "bam": 0}
-        while not dung() and bam < 2 and self.ng.moi["man"] == 3 and not self.ng.moi["hop"]:
+        while not dung() and bam < 2 and self.ng.moi["man"] == 3 and not self.ng.moi["hop"] and not self.toi_san_sang():      # đã sẵn sàng (ô TỰ ĐỘNG đang bật) thì game không cho đổi màu: bỏ qua, khỏi phí ~0,9 s / vòng (20/12 10:55)
             cu = toi()
             with self.khoa_bam: self.t.bam(505 + 36 * o, 331); bam += 1; self.cho(lambda s: toi() != cu, 0.5)
             if o not in self.GIA_DOI and (toi() != cu or bam == 2): self.GIA_DOI[o] = toi()
@@ -532,10 +533,28 @@ class Nick:
         if con > self.vao: return
         n.danh = True; n.d_boss = {**v.ts["diem"], **v.tsb["diem"]}; self.da_vao = round(con, 1); goc = n._dat
 
+        if self.giu_sam:                                        # đánh mà KHÔNG bấm Sâm (mỗi trận chỉ 1 cái): để dành cho _sam_guc lúc boss gục, chạy nhặt túi (người dùng 20/12 ~09:20)
+            d = n.don; vt = d.vao_tran
+            def vao_tran(now, *a):
+                if d.goc is not None and d.sam is None: d.sam = now      # coi như lượt Sâm đã xong; don.xoa() đặt lại None thì vẫn giữ tiếp
+                return vt(now, *a)
+            d.vao_tran = vao_tran
+
+        if self.sam_tre and not self.giu_sam:                   # bật Sâm muộn: nối tiếp Sâm của nick đánh chính cho lúc nào cũng có 1 nick đủ dame (người dùng 20/12 ~09:45)
+            d2 = n.don; vt2 = d2.vao_tran; moc = []
+            def vao_tran_tre(now, gio, minh, ds):
+                if d2.goc is None or gio < 0.1: return vt2(now, gio, minh, ds)
+                if not moc:
+                    if gio < self.sam_tre or minh.get("nhot"): return True      # chưa tới giờ / đang bị nhốt: coi như xong lượt Sâm, Radar và đòn vẫn chạy
+                    moc.append(gio); d2.goc = tuple(max(a, minh.get(k, 0)) for a, k in zip(d2.goc, ("bong", "suc", "toc")))      # chỉ số đã tăng nhờ nhặt đồ: lấy mốc mới, kẻo tưởng Sâm đã ăn
+                return vt2(now, gio, minh, ds)
+            d2.vao_tran = vao_tran_tre
+
         def dat(x, y, h, i0, *a):
             q = goc(x, y, h, i0, *a)
             return (q[0], False, "bit_dong_doi") if q[1] and self._bit_ban(n, i0) else q
-        n._dat = dat; self.g.su_kien("vao_danh", con=self.da_vao, so_nhot=n.so_nhot, tui=dict(n.don.tui)); gui(tin="vao_danh", con=self.da_vao, boss_nhot=n.so_nhot)
+        if not self.danh_chinh: n._dat = dat                    # nick đánh chính: y hệt MxD, không có lớp chặn này (người dùng 20/12 ~09:40)
+        self.g.su_kien("vao_danh", con=self.da_vao, so_nhot=n.so_nhot, tui=dict(n.don.tui)); gui(tin="vao_danh", con=self.da_vao, boss_nhot=n.so_nhot)
 
     @staticmethod
     def _bit_ban(n, i0):
@@ -585,9 +604,10 @@ class Nick:
             if giua and time.perf_counter() > giua: giua = None; self._anh_ket("thuong")      # ảnh dòng "Bonus: +N vàng · còn K lượt hôm nay"
             time.sleep(0.15)
 
-    vao = None; da_vao = None; vang = None                       # vang: tên các nick được ưu tiên vàng lẻ; None = mọi nick phụ, [] = không ưu tiên ai
-    def choi(self, giay=None, anh=None, vao=None, vang=None, **k):
-        self.vao, self.da_vao, self.vang = vao, None, vang
+    sam_tre = 0.0; danh_chinh = False; giu_sam = False; vao = None; da_vao = None; vang = None                       # vang: tên các nick được ưu tiên vàng lẻ; None = mọi nick phụ, [] = không ưu tiên ai
+    def choi(self, giay=None, anh=None, vao=None, vang=None, giu_sam=False, danh_chinh=False, sam_tre=0.0, **k):
+        self.sam_tre = sam_tre
+        self.vao, self.da_vao, self.vang, self.giu_sam, self.danh_chinh = 999.0 if danh_chinh else vao, None, vang, giu_sam, danh_chinh
         g, ng, dk = self.g, self.ng, self.dk; v = self._vong(); day = False; nt = v0 = nhot0 = None; bo_thuong = False; mon_dau = mon_cuoi = 0; t = 0.0; cu = None; bo = im = lech = 0; roi = xong = False; t0 = time.perf_counter(); guc = None; ly = "hết trận"; canh = CanhPhim(); h_th = luong = None; self.sam_bam = None; self.sam_xong = False; cb = CanhBang(dk, self.t.chup, lambda ten, **kw: (g.su_kien(ten, **kw), gui(tin=ten, **kw))); nguoi_dung = self.het_luot = False
         s = g.cho(lambda s: s["man"] == 4 and s["nguoi"] and s["luoi"] and g.doc_o, 12)
         if s is None: return {"ok": False, "ly_do": "không thấy dữ liệu trận"}

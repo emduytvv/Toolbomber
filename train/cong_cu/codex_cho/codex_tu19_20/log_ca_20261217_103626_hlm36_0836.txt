@@ -1,0 +1,766 @@
+Reading additional input from stdin...
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.177.4
+--------
+workdir: /Users/mai.ngx/BomberTool/train/du_lieu/phan_tich_tu19_20/20261217_103626_hlm36_0836
+model: gpt-6.3-astra
+provider: openai
+approval: on-request
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a28239-6ea4-7af1-b941-231b490b009f
+--------
+user
+Việc: phân tích 1 MỐC DÍNH do bộ chấm báo ở lô tu19 (10:36-10:40) / tu20 (11:10-11:14) ngày 17/12/2026. Thư mục hiện tại: /Users/mai.ngx/BomberTool/train/du_lieu/phan_tich_tu19_20/20261217_103626_hlm36_0836. Đọc trước (CHỈ ĐỌC): ~/BomberTool/CLAUDE.md, ~/BomberTool/train/tai_lieu/NGUOI_DUNG_CHOT.md (nhất là mục 38, 43, 44, 45: né = không bước vào ô nguy; máy CỰC KHÓ; nhân vật; khiên xanh x2 đỡ 2 dame), ~/BomberTool/CO_CHE.md (nổ ~3 s, tia ~0,5 s, đi ~0,5 s/ô), ~/BomberTool/CHARACTERS.md (2 bóng, sức nước 2), ~/BomberTool/ITEMS.md (Kim, Khiên, vòng khiên hiện sau nổ ~0,5 s), ~/BomberTool/PETS.md (pet cứu: bay ra đỡ), ~/BomberTool/LOI_HAY_GAP.md. Game 'Sặc Nước Online' giống Bomberman: bóng nước nổ ~3 s thành tia theo hàng / cột; mình = nhân vật có mũi tên đỏ trên đầu, mũ đỏ. Bot đang thử bản tu19 / tu20 (cửa an toàn NE_GOC theo luật 38). Bàn tc15 15x13 ô (cột 0-14, hàng 0-12; ô (i, j) phủ [i, i+1) x [j, j+1)); map xk6 (Xứ Kẹo 6) kích cỡ tương tự nhưng chưa đo.
+Bối cảnh: game 3.0.0; máy trong phòng là CỰC KHÓ; HLM36 chơi map Thuyền chiến 15 (tc15) bằng Siêu Thiên Sứ; BLUEE chơi map Xứ Kẹo 6 (xk6) bằng Siêu Lucy; 2 bóng, sức nước 2. Khiên bị động chỉ có Khiên tự động xanh lá x2 (đỡ 2 dame), rồi Kim (ô 4), rồi chết; pet cứu hên xui. Bộ chấm MỚI (luật 45) bắt ~16/18 lần dính thật, ít báo nhầm hơn tu18 nhưng mốc trong ca.md VẪN CÓ THỂ NHẦM (khiên vòng răng cưa, pet bọt ngắn + cầu vàng hay là nguồn nhầm); hãy tự xác nhận. Lần này bộ chấm báo mốc bằng 'dính CHẮC' + lúc gục.
+Trong thư mục: ca.md (mốc cần xác nhận, đọc đầu tiên), ~12 ảnh (tên = giây trong trận, vd 0049.27.jpg, từ 6 s trước tới 1 s sau mốc; có file .png thực ra là JPEG), tran_2x.mp4 (CẢ TRẬN tua 2x, 640 px, chữ t=<giây trận> góc dưới trái; dùng khi cần ngữ cảnh ngoài ảnh cắt: khiên thật khác trong trận, lúc gục thật, hành vi dài. Không xem trực tiếp được thì trích khung bằng /opt/homebrew/bin/ffmpeg, ví dụ ffmpeg -ss <giây_video> -i tran_2x.mp4 -frames:v 6 -vf fps=3,scale=480:-2,tile=3x2 k.png, ghi khung tạm TRONG thư mục này và XOÁ sau khi xong; video_giây = giây_trận / 2), quyet_dinh.txt (8 s trước mốc: dòng JSON mỗi khung não: t, toi = vị trí thật (cột, hàng, số lẻ), than = ô thân chiếm, bong = ô bóng đã nhận, dh = ô nguy hiểm, te = giây còn lại tới nổ ở chỗ đứng (null = an toàn), duong, viec, bb = nhốt, goc = cửa an toàn; dòng 'giây tên {json}' và '#' là sự kiện / nhật ký như dat_bong, khong_dat, ne, khiên, pet), lenh.jsonl (phím gửi thật nếu có).
+Ưu tiên XEM từng ảnh theo thứ tự thời gian + đọc quyet_dinh; xem tran_2x.mp4 khi ảnh không đủ. Phân biệt bóng của mình (dat_bong trong quyet_dinh) với bóng máy / bóng nick kia.
+Trả lời trong phan_tich.md, đúng 5 mục:
+(0) MỐC NÀY CÓ PHẢI DÍNH THẬT KHÔNG: kết luận 1 trong THAT / NHAM / KHONG_RO + bằng chứng cụ thể (giây nào): có nước (tia nước / bọt) chạm thân không; khiên XANH LÁ (khiên tự động) tụt x2 -> x1 -> x0 không (số nhỏ cạnh ô khiên trên thanh vật phẩm); pet cứu (pet bay ra đỡ) không; Kim bị dùng / mất không. Nếu NHAM: nhầm với cái gì (vòng khiên răng cưa vốn có quanh thân, pet đứng cạnh, bóng điều khiển / vật vòm xanh, rung vị trí, món rơi...). Ghi giây xác nhận (lúc nước chạm thân, nếu thật).
+Nếu (0) là THAT hoặc KHONG_RO nghiêng về thật, trả lời tiếp (a)-(d); nếu NHAM thì ghi 'bỏ qua (a)-(d)' và nêu 1 dòng đặc điểm ảnh để bộ chấm phân biệt.
+(a) THÂN VÀO VÙNG NGUY BẰNG CÁCH NÀO, giây nào: bước vào lúc ô còn an toàn rồi bị chặn (bóng mới đặt bịt đường: của ai, giây nào) / bóng rơi lên chỗ đang đứng / đứng sẵn trong hốc / vào ô nguy do lệnh / bóng máy chặn đầu ra / bóng mình tự nhốt / khác. Ghi mốc giây: 'đặt bóng X lúc ..., mình vào hốc lúc ..., bóng bịt lúc ..., trúng lúc ...'.
+(b) Lúc đó còn LỐI THOÁT không (nếu còn: đường nào, tới giây nào còn); não có THẤY bóng đó không (nhận diện đúng / muộn bao lâu / sai / bị che; xem trường bong và dh so với ảnh); kế hoạch né (duong) có đích đúng không; lúc đó trong ô thân còn ô an toàn gần không. Đặc điểm bàn / vật cản của map (tc15 buồm che bóng, mép trên; xk6 trụ bánh, nền hồng) có làm khó không.
+(c) Người chơi giỏi làm gì khác: cụ thể giây nào, đi ô nào, SỚM hơn bao nhiêu giây; luật đơn giản nào (hợp luật 38: né = không bước vào ô nguy, đi tự do giữa ô an toàn) đủ để tránh ca này.
+(d) 1-3 NHÃN lỗi ngắn (vd: vao_hoc_roi_bi_bit, bong_may_dat_lenh_chan_dau_ra, bong_minh_tu_nhot, nhan_dien_bong_muon, den_ngo_cut, ne_muon, chon_dich_sai, khong_loi_thoat_tu_dau, may_cuc_kho_ep_goc, bong_khuat_buom_tru, lenh_vao_tia) + 1 dòng độ chắc (cao / vừa / thấp). Thêm 1 dòng: ca này giống đề xuất nào của lô tu18 (xem ~/BomberTool/train/tai_lieu/phan_tich/20261217_tu18_tong_hop.md mục 6, ưu tiên 1-5) nếu có.
+Ghi kết quả vào DUY NHẤT file phan_tich.md trong thư mục này (file khung ffmpeg tạm xoá sau khi xong). LUẬT: chỉ đọc; không sửa .py / .json; không chạy tool game, không gửi phím / chuột; chỉ ghi DUY NHẤT file được giao. Tiếng Việt có dấu, ngắn gọn. Ảnh là ảnh chụp cửa sổ game (xem bằng công cụ xem ảnh nếu có); nếu không xem được ảnh thì nói rõ ở đầu file và chỉ dựa vào quyet_dinh.
+warning: clamping SessionEnd hook timeout to 3s in /Users/mai.ngx/.codex/plugins/cache/openai-codex/codex/1.0.6/hooks/hooks.json
+codex
+Mình sẽ đọc `ca.md` trước, rồi đối chiếu từng ảnh với nhật ký quyết định và lệnh gửi. Mình chỉ ghi kết quả vào `phan_tich.md` trong thư mục này.
+exec
+/bin/zsh -lc 'cat ca.md; ls -lh; cd ~/BomberTool && wc -l CLAUDE.md train/tai_lieu/NGUOI_DUNG_CHOT.md CO_CHE.md CHARACTERS.md ITEMS.md PETS.md LOI_HAY_GAP.md train/tai_lieu/phan_tich/20261217_tu18_tong_hop.md' in /Users/mai.ngx/BomberTool/train/du_lieu/phan_tich_tu19_20/20261217_103626_hlm36_0836
+ succeeded in 0ms:
+# Ca 20261217_103626_hlm36_0836
+
+- Trận: `20261217_103626` nick **HLM36**, map tc15, bản tu19, game 3.0.0, máy CỰC KHÓ. Bộ chấm mới (luật 45) báo lần dính CHẮC (khiên vòng răng cưa / Khiên tự động tụt, pet cứu, Kim, rơi thú, gục) ít nhầm hơn tu18 nhưng VẪN CÓ THỂ NHẦM: hãy xác nhận THẬT / NHẦM.
+- Mốc cần xác nhận: **83.6 s**, loại bộ chấm ghi: **pet (bot ngan + cau vang)**. Bóng gây trúng (nếu thật) đặt ~3-3,5 s trước (80.1-80.6 s).
+- Ảnh cắt: 12 khung từ 77.6 s tới 84.6 s (tên file = giây trong trận, vd 0059.39.jpg; có file .png thực ra là JPEG).
+- VIDEO bổ sung: `tran_2x.mp4` = CẢ TRẬN tua 2x (640 px), mỗi khung có chữ t=<giây trong trận> ở góc dưới trái; video_giây = giây_trận / 2. Xem thêm khi cần ngữ cảnh ngoài cửa sổ ảnh (khiên thật khác trong trận, hành vi cả trận, thấy lúc gục thật).
+- quyet_dinh.txt: 89 dòng từ 75.6 tới 84.2 s (dòng JSON = khung não; dòng `giây tên {...}` + dòng `#` = sự kiện / nhật ký). lenh.jsonl: 84 dòng.
+
+## Tóm tắt lô ghi về trận này
+
+20261217_103626 HLM36  (cũ 92.1, mới 1.3–8.0, sống 124.2/134.8 s, chết gốc: ~may/chua ro: ket (khong co duong), ne muon [bot kim])
+
+## Mọi lần dính CHẮC của trận (tóm tắt tự sinh, bộ chấm có thể sai; không kể mốc NGHI)
+
+10.8s khien (vong rang cua); 24.4s khien (vong rang cua); 83.6s pet (bot ngan + cau vang); 117.8s pet (bot ngan + cau vang); 123.7s Kim
+total 17752
+-rw-r--r--@ 1 mai.ngx  staff   491K Dec 17 10:37 0077.67.png
+-rw-r--r--@ 1 mai.ngx  staff   488K Dec 17 10:37 0078.26.png
+-rw-r--r--@ 1 mai.ngx  staff   531K Dec 17 10:37 0078.78.png
+-rw-r--r--@ 1 mai.ngx  staff   565K Dec 17 10:37 0079.49.png
+-rw-r--r--@ 1 mai.ngx  staff   533K Dec 17 10:37 0080.12.png
+-rw-r--r--@ 1 mai.ngx  staff   569K Dec 17 10:37 0080.71.png
+-rw-r--r--@ 1 mai.ngx  staff   528K Dec 17 10:37 0081.34.png
+-rw-r--r--@ 1 mai.ngx  staff   559K Dec 17 10:37 0081.98.png
+-rw-r--r--@ 1 mai.ngx  staff   461K Dec 17 10:37 0082.51.png
+-rw-r--r--@ 1 mai.ngx  staff   473K Dec 17 10:37 0083.25.png
+-rw-r--r--@ 1 mai.ngx  staff    88K Dec 17 10:37 0083.82.jpg
+-rw-r--r--@ 1 mai.ngx  staff   370K Dec 17 10:37 0084.53.png
+-rw-r--r--@ 1 mai.ngx  staff   1.5K Dec 17 11:17 ca.md
+-rw-r--r--@ 1 mai.ngx  staff    30K Dec 17 11:17 lenh.jsonl
+-rw-r--r--@ 1 mai.ngx  staff    39K Dec 17 11:17 quyet_dinh.txt
+-rw-r--r--@ 1 mai.ngx  staff   3.0M Dec 17 11:17 tran_2x.mp4
+     110 CLAUDE.md
+      66 train/tai_lieu/NGUOI_DUNG_CHOT.md
+     145 CO_CHE.md
+      74 CHARACTERS.md
+      99 ITEMS.md
+      20 PETS.md
+     136 LOI_HAY_GAP.md
+     125 train/tai_lieu/phan_tich/20261217_tu18_tong_hop.md
+     775 total
+
+exec
+/bin/zsh -lc 'cd ~/BomberTool && cat CLAUDE.md train/tai_lieu/NGUOI_DUNG_CHOT.md' in /Users/mai.ngx/BomberTool/train/du_lieu/phan_tich_tu19_20/20261217_103626_hlm36_0836
+ succeeded in 1ms:
+# BomberTool: tool tự động cho game "Sặc Nước Online" (macOS)
+
+Việc đang làm: **train bot né (`train/`)**. Các tool khác (BOT 800, BOT 2000, cặp, treo: đăng nhập / mua đồ / xếp
+đồ / chọn map, shop…) tạm dừng tới khi train xong: xem [CLAUDE_TOOL.md](CLAUDE_TOOL.md). Tool cũ ở `~/SacNuocAutoClick/`:
+chỉ đọc để dùng lại, **không sửa / xoá / di chuyển**; cần code thì chép sang BomberTool. Máy mới: làm theo
+[SETUP.md](SETUP.md) rồi [CHUYEN_MAY.md](CHUYEN_MAY.md).
+
+## Người dùng
+
+- Trả lời **tiếng Việt**. Cần hỏi thì đưa trắc nghiệm 2–4 đáp án. Thích **đơn giản** (một công tắc bật / tắt).
+- **Không tự commit git.** Đã chấp nhận rủi ro bị khoá nick.
+- Vật phẩm rẻ: chọn cách nhanh nhất, không cần tiết kiệm đồ. Món ở phím 1–6 người dùng đổi tuỳ lúc: **không gán cứng**.
+
+## An toàn
+
+- Không tự chạy tool / script / binary khi người dùng chưa đồng ý; thử trên ảnh chụp trước.
+- **Tool không được chiếm chuột / bàn phím / màn hình của máy** (người dùng dặn 15/12/2026): bấm chuột ngầm qua dylib,
+  phím gửi thẳng vào PID game (`postToPid`), chụp cửa sổ kể cả khi bị che. Không di chuột thật, không gửi sự kiện HID,
+  không kéo cửa sổ game lên trước, không đổi bộ gõ của máy. Người dùng vẫn làm việc khác trong lúc tool chạy.
+- Không bấm nút tắt game (764, 615). Không bấm THOÁT RA (717, 609) ở phòng chờ (đó là nút Tin nhắn).
+- Túi đồ: **không bao giờ bấm `XÓA`**. `TRANG BỊ`, kéo thả, nút "+" phải hỏi trước.
+- Mua đồ chỉ bằng **vàng**, không tiêu Xu. Mật khẩu nick không ghi vào .md / log, không gửi ra ngoài.
+
+## Cách làm việc
+
+- **Claude chính chỉ điều phối, việc giao cho agent** (người dùng dặn 15/12/2026): đọc code, sửa, thử, đo, ghi tài liệu
+  đều giao cho agent (chạy nền, việc độc lập thì nhiều agent song song). Claude chính viết đề bài rõ (mục tiêu, file,
+  luật an toàn ở trên, cách kiểm), đọc báo cáo, hỏi người dùng khi cần quyết, rồi báo lại ngắn gọn.
+- **MỌI VIỆC KHÔNG PHẢI CODE giao Codex `gpt-6.3-astra`; Claude CHỈ làm việc liên quan code** (người dùng dặn
+  15/12/2026 tối, thay luật cũ "chỉ phân tích trận mới giao Codex"):
+  - **Codex** (phân tích trận, đọc log / ảnh / quyet_dinh, nghiên cứu, thiết kế / lên kế hoạch tư duy chơi, so bản, ghi
+    tài liệu không phải code: phan_tich/, LO_TRINH, ghi chú game…): chạy nền, việc độc lập thì nhiều lệnh song song,
+    phân tích trận mỗi trận × mỗi nick 1 lệnh. **Codex nhiều usage: dùng tự do**, không cần tiết kiệm.
+    `codex exec -m gpt-6.3-astra -c model_reasoning_effort="high" -s workspace-write -C ~/BomberTool --skip-git-repo-check -o <file_báo_cáo> "<đề bài>"`.
+    Đề bài ghi đủ: chỉ đọc code, không sửa .py / .json, không gửi phím / chuột vào game, chỉ ghi đúng file được giao; chạy
+    song song thì không cho sửa chung 1 file (MUC_LUC: Claude chính thêm sau). Nhiều lệnh: viết script **bash** rồi chạy
+    bằng `bash`, không viết vòng lặp `set -- $x` trong zsh (zsh không tách chữ → biến rỗng, 15/12/2026).
+  - **Claude** (agent) chỉ việc liên quan code: sửa code, thử, đo bằng code, kiem.py, phát lại, chạy trận, ghi tài liệu
+    về code (GHI_CHU, chú thích). Luôn `effort: "high"`; **mặc định `model: "sonnet"`**; chỉ việc code **rất quan trọng**
+    mới `model: "opus"` (lỗi rất khó Sonnet thử không ra, rủi ro cao: mất đồ / khoá nick / hỏng dữ liệu).
+  - **Thiết kế tư duy / thuật toán não** (việc lớn): **1 Claude (opus) + 2 Codex** làm ĐỘC LẬP cùng 1 đề, mỗi bên 1 file
+    trong `train/tai_lieu/thiet_ke/`, rồi **tổng hợp** lại thành 1 bản (người dùng dặn 15/12/2026 tối).
+- **Không tạo file `.bak`** (người dùng dặn 15/12/2026): git giữ bản cũ, xem bằng `git diff`; không tự commit.
+- Thông tin **dùng chung** (giao diện, toạ độ, vật phẩm, máy, map, sảnh, cơ chế…) thì ghi ngay ra file theo chủ đề,
+  không chờ nhắc. Chưa có file thì tạo, thêm vào bảng dưới. Riêng của một tool thì ghi trong thư mục tool đó.
+- **Gặp vấn đề thì tự tìm cách giải quyết** (đọc code, thử, chụp màn, làm thêm công cụ), rồi ghi cách làm (và điều đã
+  thử mà không được) vào file hợp chủ đề để lần sau làm luôn.
+- Admin game hay sửa map / giao diện: ghi kèm ngày đo, bản game, cỡ cửa sổ; thấy lệch thì sửa file.
+- CLAUDE.md chỉ giữ ý chung, ngắn. Chi tiết để file riêng và trỏ tới.
+- **Tool không được đứng im** (người dùng dặn 15/12/2026): cú bấm quan trọng phải kiểm lại và bấm lại
+  (`phong.Tab.bam_den`), hỏng thì thử lại; dừng thì ghi lý do vào log. Phần tự về màn quen (`treo/man_hinh.py`) là của
+  tool treo: CLAUDE_TOOL.md.
+
+## Môi trường, chạy
+
+- macOS 26, Apple Silicon. Game 2.9.9 (SDL; cả 2 nick từ 16/12/2026), cửa sổ gốc **800×632** (gồm thanh tiêu đề 32 px), toạ độ đo từ góc
+  trên-trái cửa sổ. Chi tiết: [GAME.md](GAME.md).
+- **Máy hiện tại (từ 15/12/2026, màn to): game để 1200x900 → cửa sổ 1200×932.** Toạ độ / ngưỡng / mẫu vẫn đo ở 800:
+  `cap/phong.py` `Tab.chup()` thu ảnh về 800×632 (`ve_800`: thu nhỏ + làm nét 0,6), `Tab.bam()` nhân toạ độ ×1,5
+  (y: 32 + (y − 32) × 1,5). Áp cho tool đi qua `phong.Tab` (train, cặp), `treo/dang_nhap.py`, `treo/xep_do.py` (lắp
+  item), chung `dylib/cua_so.py`; thử thật 15/12/2026: tạo phòng + mời + lắp item chạy đúng (SANH.md, TUI_DO.md). Còn
+  đo 800 cứng / chưa thử ở 1200: shop (`mua_do`), `man_hinh.ve_man_quen`, `ban_do`, bot2000, BOT 800 (CLAUDE_TOOL.md).
+- Python: `~/SacNuocAutoClick/.venv/bin/python` (opencv, numpy, pyobjc; không có Pillow).
+- Mở game: `~/BomberTool/dylib/mo_game.sh` (dylib bấm chuột trái + phải ngầm). Game mở ngoài tool không bấm chuột được.
+- **Stage Manager phải tắt** (đã tắt 15/12/2026): bật thì tab game nằm sau bị đẩy ra dải bên, tool không chụp được. Chi tiết: [LOI_HAY_GAP.md](LOI_HAY_GAP.md).
+- Tool phải chạy từ **shell VS Code** (quyền cấp cho VS Code): [QUYEN_MACOS.md](QUYEN_MACOS.md).
+
+## Đang làm: train né (`train/`)
+
+- **Mọi điều người dùng đã chốt về lối chơi / luật game / cách làm: [train/tai_lieu/NGUOI_DUNG_CHOT.md](train/tai_lieu/NGUOI_DUNG_CHOT.md)** (đọc cùng DANG_LAM; điều mới thì thêm vào đó).
+- **Đọc [train/DANG_LAM.md](train/DANG_LAM.md) trước** (bản code hiện tại, điểm, việc tiếp, lệnh chạy + PID: nguồn duy nhất, cập nhật sau mỗi trận). Sổ tay kỹ thuật: [train/GHI_CHU.md](train/GHI_CHU.md).
+- **TƯ DUY TRƯỚC, TRAIN SAU** (người dùng dặn 15/12/2026 tối): trước khi train một kỹ năng mới, hoặc giữa chừng muốn
+  đổi cách làm, việc đầu tiên là có **tư duy chơi** cho kỹ năng đó (người chơi giỏi nghĩ gì, luật cơ bản, chỉ số đo):
+  hỏi người dùng (trắc nghiệm) hoặc cho phân tích tư duy (1 Claude + 2 Codex, mục "Cách làm việc"), người dùng duyệt,
+  ghi vào `train/tai_lieu/TU_DUY_CHOI.md`; rồi mới sửa code / chạy trận. Không vá lỗi lẻ từng trận khi chưa có tư duy.
+  **Chỗ nào chưa rõ về tư duy / cách chơi thì HỎI người dùng** (người dùng là người chơi, biết cách chơi pro), nhưng
+  **đọc file ghi chú trước** (CHARACTERS.md, ITEMS.md, CO_CHE.md…): cái đã ghi thì không hỏi lại (15/12/2026: đã hỏi
+  số bóng / sức nước trong khi CHARACTERS.md ghi sẵn 2 / 2 / tốc 6). Đề bài cho agent / Codex cũng phải bảo đọc các file đó.
+- Mục tiêu lâu dài: bot **đánh người (PvP)**, tập từng kỹ năng: NÉ + di chuyển (đang làm, **không khiên**; xong khi sống hết 10/10 trận) → farm / nhặt đồ → dùng item + gây dame (song song) → Dark Hero → PvP. Từng chặng (mục tiêu, khi nào xong, luật người dùng dặn): **[train/LO_TRINH.md](train/LO_TRINH.md)**; người dùng đổi ý thì sửa file đó.
+- **Chạy trận thật: hỏi người dùng trước**, chạy nền. 2 nick: **BLUEE** (MxD) và **HLM36** (xHyo), chỉ đội **mũ đỏ** Mũ Bóng Chày + nhân vật **Siêu Lucy hoặc Siêu Thiên Sứ** (chỉ số như nhau; BLUEE Siêu Lucy, HLM36 Siêu Thiên Sứ; NGUOI_DUNG_CHOT 44; CHARACTERS.md; tool phải KIỂM trước mỗi trận: 17/12 HLM36 chơi nhầm Tia Chớp vì chưa kiểm); ô vật phẩm bộ "darkhero" (ô 4 = **Kim thường**: Kim Plus không dùng được trong trận).
+- Phòng tập: **Đấu trường**, mỗi nick 1 phòng riêng làm chủ: HLM36 map **Thuyền chiến 15**, BLUEE map **Xứ Kẹo 6** (NGUOI_DUNG_CHOT 42), 4 máy **Cực khó** (người dùng chốt 17/12, NGUOI_DUNG_CHOT 43; trước đó nhầm Siêu khó) (tool tự dựng khi nick ở sảnh: `train/dieu_khien/dung_phong.py`; thêm máy, LEVEL: [SANH.md](SANH.md), [BOTS.md](BOTS.md)).
+- Nhịp mỗi trận (người dùng chốt): `cham_diem.py` → **Codex `gpt-6.3-astra`** phân tích (mỗi trận × mỗi nick 1 lệnh, chỉ đọc, ghi `train/tai_lieu/phan_tich/<ngày>_<giờ>_<nick>.md`) → sửa code → `kiem_tra/kiem.py` không TỆ ĐI → đổi `PHIEN_BAN` (`train/chung/hang_so.py`) → trận tiếp.
+  **Tăng tốc (người dùng chốt 15/12 tối):** mỗi lần chạy **lô 2 trận mỗi nick** (người dùng sửa 16/12 22:4x, NGUOI_DUNG_CHOT 37; `chay.py tap1 PID --so 2`; không chạy lặp nhiều lô khi chưa sửa gì); **cuốn chiếu**:
+  tool đánh lô sau trong lúc Codex phân tích lô trước và Claude sửa code, không chờ nhau; **phân tích tự động bằng
+  script** (cham_diem tự rút nguyên nhân chết / đâm tường / trượt ô / được cứu), Codex chỉ đọc tóm tắt + 10 s cuối, trận
+  lạ mới phân tích sâu.
+- **Sân tập giả lập: ĐANG THẢO LUẬN, CHƯA CHỐT làm hay giữ cách hiện tại** (chỉ trận thật) (người dùng 15/12 tối). Chưa
+  dựng lõi; mới có thiết kế + số đo `train/gia_lap/THIET_KE.md`. Đã chốt: NẾU làm thì **cách 1** = bãi thử cho THUẬT TOÁN
+  (không train model AI / học tăng cường); chạy trên máy này, chạy ngầm nhiều nhân + **cửa sổ XEM** người dùng tự mở
+  (xem trận, xem lại, chậm / dừng / tua, hiện não nghĩ gì). Dữ liệu file game bị MÃ HOÁ: không bẻ khoá (không hack);
+  `train/cong_cu/giai_nen.py` chỉ đọc mục lục gói `~/Library/Application Support/BoomViet/data/*.dat`.
+- Số đo game: [CO_CHE.md](CO_CHE.md). Dark Hero: [DARK_HERO.md](DARK_HERO.md).
+
+## File ghi chú
+
+| File | Nội dung |
+|---|---|
+| [train/DANG_LAM.md](train/DANG_LAM.md), [train/LO_TRINH.md](train/LO_TRINH.md), [train/GHI_CHU.md](train/GHI_CHU.md), [CO_CHE.md](CO_CHE.md), [DARK_HERO.md](DARK_HERO.md) | Tool né: đang làm tới đâu (điểm vào duy nhất) + lộ trình các kỹ năng sẽ train + sổ tay kỹ thuật (cây thư mục, quy trình kiểm, cách chạy, nhận diện bàn, né, ghi hình); cơ chế game ĐO được (nổ ~3 s, tia ~0,5 s, đi ~0,5 s/ô, việc còn phải đo); map Dark Hero |
+| [GAME.md](GAME.md) | App game, cỡ cửa sổ (`window.txt`), toạ độ cũ 1200×932 |
+| [SANH.md](SANH.md), [BOTS.md](BOTS.md) | Kênh, sảnh, tạo phòng Đấu trường, thêm / đá máy, phòng chờ, thoát trận; máy: 6 level, đổi level, số dame để chết |
+| [KEYS.md](KEYS.md), [ITEMS.md](ITEMS.md), [DO_ROI.md](DO_ROI.md), [PETS.md](PETS.md), [CHARACTERS.md](CHARACTERS.md), [TUI_DO.md](TUI_DO.md) | Phím tắt (mã Mac); vật phẩm (Kim, Khiên, Radar…); đồ rơi từ thùng (mẫu ảnh, luật nhặt và tránh, tỷ lệ rơi); chỉ số nhân vật; túi đồ, ô đồ mang vào trận (bộ "darkhero") |
+| [KY_THUAT.md](KY_THUAT.md), [LOI_HAY_GAP.md](LOI_HAY_GAP.md), [QUYEN_MACOS.md](QUYEN_MACOS.md) | Kỹ thuật dùng lại (tìm cửa sổ, chụp, dylib chuột, phím, nhận diện; tool cũ); lỗi đã gặp, bài học; quyền macOS (cấp cho VS Code) |
+| [CLAUDE_TOOL.md](CLAUDE_TOOL.md) | Tool đang tạm dừng: BOT 800 ([BOT800.md](BOT800.md), [TOI_UU.md](TOI_UU.md)), BOT 2000 ([bot2000/GHI_CHU.md](bot2000/GHI_CHU.md)), cặp ([cap/GHI_CHU.md](cap/GHI_CHU.md)), treo + shop ([SHOP.md](SHOP.md), `treo/`), kế hoạch tool treo trọn gói |
+
+## Quy ước
+
+- Tên file, thư mục, khoá JSON, log, chú thích: tiếng Việt không dấu. Chữ hiện cho người dùng: có dấu.
+- Log dạng `HH:MM:SS nội dung`, flush ngay. Dừng bằng SIGTERM / Ctrl+C; `finally` luôn nhả phím, lưu file.
+- Thông số chỉnh được để JSON / biến môi trường cạnh script. Đường dẫn tính theo thư mục script.
+- Tool mới phải có cách thử không bấm (chế độ chỉ nhìn, debug trên ảnh tĩnh) trước khi gửi phím / chuột thật.
+# Người dùng chốt (luật, ưu tiên hơn mọi đề xuất thiết kế / số đo không chắc)
+
+Người dùng là người chơi lâu năm, biết chơi pro. Ghi 15–16/12/2026. Tư duy tổng hợp: [TU_DUY_CHOI.md](TU_DUY_CHOI.md).
+Thêm điều mới ở cuối, ghi ngày.
+
+## Lối chơi (né + farm)
+1. **Chỉ số đầu trận** (CHARACTERS.md): Bóng 2, Sức nước 2, Tốc 6; tối đa 9 / 8 / 10. Không hỏi lại. Tầm cả 2 nick = **2 ô** (người dùng chốt 16/12 08:3x: HLM36 đo được 1 ô là do lỡ đổi nhầm nhân vật, đã đổi lại nhân vật cơ bản); +1 mỗi bình Nước. Không giả định 3 ô.
+2. **Đầu trận**: dùng KÍNH SOI ngay (dùng được từ giây 0), nhớ vị trí thùng có đồ (Kính hiện ~12 s), rồi đục các thùng có Bóng / Nước / Giày. Kính soi chỉ **vài ô quanh người** (sửa 16/12 13:4x, mục 32; trước ghi "cả bản đồ"; mô tả game ghi "bán kính 2 ô", ảnh 15/12 chỉ thấy đồ quanh chỗ đứng → tool quét cả bàn).
+3. **Nhặt đồ**: Bóng, Nước, Giày ngang nhau, có là nhặt; vừa đục đặt bom vừa nhặt, không chạy theo đồ; chỉ số đã MAX thì thôi nhặt món đó.
+4. **Thú cưỡi** (vd đĩa bay, chậm) và món lạ / hại: TRÁNH HẲN, ô cấm. Danh mục đồ rơi: [../../DO_ROI.md](../../DO_ROI.md).
+5. **Bóng của nick bạn** (HLM36 ↔ BLUEE) CÓ gây trúng: né như bóng máy, 2 nick chia sẻ vị trí bóng.
+6. **Máy Siêu khó**: pro đánh rất dễ bằng NỐI BOM, nhưng CHƯA làm; bây giờ chỉ né + farm (kiến trúc chừa chỗ tấn công). Tư duy chặng sau (dame, nối bom, dồn góc, PvP, item, Dark Hero): ghi riêng trong TU_DUY_CHOI.md, chưa làm.
+7. **Lỗi người dùng thấy nhiều nhất**: đâm tường / đứng im; farm chậm, ít đặt bóng; đi vào tia sắp nổ.
+8. **Tầm nhìn**: chơi như người ngày càng pro (né 100% bom, sau này dame hay). Tư duy trước, train sau; chỗ chưa rõ về cách chơi thì HỎI người dùng (sau khi đọc file ghi chú).
+
+## Luật game người dùng xác nhận
+9. **Đứng nửa ô** (thân vắt 2 cột / hàng): tia nổ ở 1 trong 2 ô đó KHÔNG trúng. Ảnh ghi: 4 ca (1 trúng, 1 không, 2 không chắc); web (kỹ thuật 걸치기): hướng đi quyết định ô được xét → bot chỉ dùng đứng lệch làm chỗ trú CUỐI CÙNG, đo thêm (ghi cả hướng đi). CO_CHE.md mục "Luật trúng tia theo vị trí thân".
+10. **Tia còn trên ô sau khi nổ VẪN gây dame** (~0,48 s, 90% ≤ 0,64 s): cấm bước vào ô có tia tới khi tan hẳn. Đi vào tia đang hiện: 4/6 ca trúng.
+11. **Vòng răng cưa hồng / xanh** quanh nhân vật = KHIÊN (tự động, bấm tay, hoặc pet tạo khiên): bị trúng mà khiên cứu.
+12. **Chữ S** (kèm vòng tim) = hiệu ứng **SUPERMAN** do PET kích hoạt, giống Nhân sâm (tăng chỉ số tạm thời, gồm tốc): KHÔNG phải trúng; bot đo lại tốc, phanh sớm hơn, tính tầm dài hơn trong lúc S.
+13. **Nhặt Nước có làm dài tầm bóng ĐÃ đặt không**: chưa rõ → giả định CÓ (biên an toàn), đo sau.
+14. **Pet**: [../../PETS.md](../../PETS.md). MỌI nick (HLM36, BLUEE, nick sau này) dùng Pet Thủy Long 3/3: pet cứu tối đa 2 lần / trận (60% mỗi lần, như Kim); Superman chỉ bật ngay sau 1 lần pet cứu (60%).
+
+## Đo + chấm điểm
+15. Khiên tự động + pet: GIỮ trang bị (không tháo); khiên / pet / Kim cứu = "trúng / lẽ ra chết". Chấm SONG SONG điểm cũ + mới (`cham_diem.py`, cột `diem_moi`); xét xong chặng theo điểm mới.
+
+## Cách làm việc
+16. **Tăng tốc**: lô 5 trận mỗi lần chạy; CUỐN CHIẾU (tool đánh lô sau trong lúc Codex phân tích lô trước + Claude sửa code; tab game không để rảnh) BẮT ĐẦU TỪ LÔ ĐẦU SAU KHI GHÉP ĐỢT 1; phân tích tự động (`cham_diem.py --tom_tat`), Codex chỉ đọc tóm tắt.
+17. **Sân tập giả lập**: ĐANG THẢO LUẬN, chưa chốt làm hay giữ cách hiện tại. Nếu làm: cách 1 (bãi thử cho thuật toán + cửa sổ XEM), KHÔNG train model AI. Phải đo từ game thật trước (train/gia_lap/THIET_KE.md §2, 4 trận đo riêng §5: hỏi người dùng).
+18. **Không hack**: dữ liệu file game bị mã hoá, không bẻ khoá. Web + 2 repo làm lại (nghlong3004, haolam05) không cho luật thật (train/tai_lieu/nghien_cuu/): luật thiếu thì tự đo trong game; không tìm web thêm trừ câu hỏi rất cụ thể.
+19. **Không dùng AI (Claude / ChatGPT) chơi trực tiếp**: quá chậm (1–5 s / lượt) cho game cần ~10 quyết định / s; AI dùng để viết thuật toán. Sau này có thể thêm AI chọn chiến thuật vài giây một lần ở chặng dame / PvP.
+20. **Tự làm, không nhờ người dùng việc lặt vặt** (16/12/2026): tool / Claude tự đưa 2 nick về đúng chỗ (thoát trận, về phòng, dựng phòng, mời BLUEE…), tự chạy lại lô sau khi sửa lỗi; không bắt người dùng xếp nick vào sảnh / phòng. Chỉ hỏi khi cần quyết lối chơi / rủi ro lớn.
+21. **Xuất phát bị kín → ĐẨY THÙNG X mở đường** (16/12/2026, thay luật cũ "không đẩy thùng" của GHI_CHU.md mục lối chơi 4). Thuyền chiến 15 có ô xuất phát bị khối vàng + thùng X bao 4 phía (vd (10,7), hốc hàng 0): không đứng chờ máy dọn, không đặt bóng tự nhốt; đi ép vào thùng X có sàn trống phía sau để đẩy. Cách đẩy (giữ bao lâu, thùng nào đẩy được) phải ĐO trong game (CO_CHE.md "Cần đo").
+22. **DI CHUYỂN LIÊN TỤC, gần như không đứng yên** (16/12/2026, sau khi xem 2 trận tu1): nhân vật luôn move; đứng yên chỉ là NGOẠI LỆ hiếm (phải có lý do ghi trong quyet_dinh). "Đứng vô ích" là lỗi nặng khi chấm. Người dùng đánh giá tu1: **farm chưa ổn, né chưa ổn**.
+23. **Ưu tiên khi rảnh** (16/12/2026): còn thùng thì LUÔN farm; farm xong / hết thùng có item cần (hoặc còn ít thùng) mới tới chặng đánh (chưa làm, giờ chỉ né). Không có lúc "rảnh đứng chờ".
+24. **Ngoại lệ đứng yên** duy nhất: đang dùng Kính / vật phẩm qua bảng V. Phải ĐO: mở bảng V có di chuyển được không; được thì move cả lúc đó (không ngoại lệ nào).
+25. **Farm chậm là lỗi nặng nhất của farm**: ít đặt bóng, đặt chậm, "chậm chậm", đặt bom phải load một hồi mới đặt → quyết đặt nhanh, nối việc liền mạch.
+26. **Né**: vẫn bị chết; phải CHỦ ĐỘNG di chuyển ra CHỖ VẮNG (xa máy / xa bóng, map rộng), không đứng chờ nguy hiểm tới mới chạy.
+27. **Đồ trong 7 ô thì ƯU TIÊN ĂN** (16/12/2026): có item (Bóng / Nước / Giày chưa MAX; KHÔNG gồm thú cưỡi / món hại, mục 4) nằm trong BÁN KÍNH 7 ô quanh nhân vật (khoảng cách thẳng theo ô, √(dx²+dy²) ≤ 7, người dùng sửa 16/12; phải có đường đi an toàn tới) thì ưu tiên đi nhặt trước farm (vẫn sau an toàn: không đi qua vùng sắp nổ / tia). Thay ý "không chạy theo đồ" ở mục 3 cho đồ gần.
+28. **Bóng: có bao nhiêu suất thì đặt hết** (16/12/2026): không giữ suất, không chờ quả trước nổ; còn suất + có chỗ đặt phá thùng + có đường rút thì đặt luôn.
+29. **Chỗ vắng (giai đoạn né)**: chấm CÂN BẰNG (xa máy, ít bóng cùng hàng / cột, nhiều lối thoát, không ngõ cụt). Khi làm dame sẽ chỉnh lại.
+30. **Chỉ còn 1 ô trú**: LẮC NHẸ trong ô (không ra khỏi ô), giữ luật luôn di chuyển.
+31. Câu "1 hốc trú + máy cách bao xa thì vẫn đặt" người dùng chưa hiểu (16/12): ý người dùng là "chủ động đi"; muốn hỏi lại thì KÈM ẢNH minh hoạ. Tạm giữ: chỉ đặt khi có đường rút an toàn.
+32. **[SỬA 16/12 13:4x] Kính soi CHỈ soi vài ô QUANH NGƯỜI** (người dùng: "hình như chỉ soi được vài ô quanh người thôi"; mô tả game ghi "bán kính 2 ô"; cần đo trên ảnh) → thùng TRONG vùng soi mà không hiện đồ = rỗng; thùng NGOÀI vùng soi = CHƯA BIẾT (không coi là rỗng). Bản cũ (16/12 sáng, nay bỏ): ~~Kính soi thấy cả bàn → thùng KHÔNG hiện đồ = thùng RỖNG~~. Không có "thùng chưa soi" sau khi đã soi: ưu tiên đặt phá thùng có món còn cần; thùng rỗng chỉ phá để mở đường / mở bàn. Thiết kế đợt 2 (thiet_ke/20261216_tong_hop.md) được người dùng DUYỆT 16/12, làm theo từng bước.
+33. **Hốc kín: 1 ô an toàn là ĐỦ để đặt** (16/12/2026 13:1x, người dùng gửi ảnh HLM36 kẹt hốc dọc 4 ô, thùng X bên phải, đi qua lại không đặt). Hốc 4 ô, tầm 2: đặt ở 1 đầu hốc → đầu kia cách 3 ô là an toàn → phá thùng mở đường. Không đòi ≥ 2 ô an toàn; chỉ cần tới được ô an toàn kịp trước nổ (có biên) và ô đó không dính bóng khác.
+34. **2 nick TRAIN RIÊNG PHÒNG, KHÔNG bổ sung nhau** (16/12/2026 14:0x): mỗi nick 1 phòng Đấu trường riêng (map + 4 máy như cũ), não mỗi nick chỉ dùng màn của chính nó (không ghép màn nick kia, không chia dữ liệu bóng / bàn / món). Lý do: sau này có thể đánh 1 mình hoặc 2–3–4 người; và 2 màn nhìn CÙNG một bàn với cùng hình vẽ nên chỗ bị che ở màn này cũng bị che ở màn kia — ghép 2 màn không lấp được bóng bị che (ý cũ "dùng màn nick kia" là SAI).
+35. **2 map tập** (16/12/2026 14:1x, sửa 14:2x): 1 nick map cũ **Thuyền Chiến 15**, 1 nick map **Xứ Kẹo 3** (nhóm "Xứ Kẹo (6)", 8 người, độ khó 1 sao; ô xem trước: bàn hồng, khối sô-cô-la nâu ở 4 góc / cạnh, cụm bánh giữa bàn, chậu hoa). Mặc định: HLM36 = Thuyền Chiến 15, BLUEE = Xứ Kẹo 3. (Lúc đầu người dùng chọn Giải đấu 10 rồi đổi sang Xứ Kẹo 3.) Não không được gán cứng theo 1 map.
+36. **Khiên tự động: MỖI KHIÊN CHỈ KÍCH HOẠT ĐƯỢC 1 LẦN mỗi trận** (người dùng 16/12/2026 tối). Ô 5 (Khiên tự động x2) = 2 khiên = tối đa 2 lần hứng; ô 6 (Khiên tự động đôi x1) = 1 khiên (cần người yêu cùng đội, ITEMS.md). Số xN tụt 1 nấc = 1 khiên đã kích hoạt; về x0 thì hết, từ đó số khiên không còn báo được lần trúng nào (dùng `bb` / vòng bọt). Đặc tả `doc_so_khien.TheoDoiKhien` (chưa móc vào não, đề nghị công tắc `NAO_SO_KHIEN=1`, mặc định tắt).
+37. **1 LÔ = 2 TRẬN MỖI NICK, không chạy liên tục** (người dùng 16/12/2026 22:4x, thay "lô 5 trận"): "từ lần sau 1 lô mỗi nick 2 trận thôi là đủ"; thuật toán chỉ cần phân tích 1–5 trận mỗi lần. Nhịp: chạy 1 lô (`chay.py tap1 PID --so 2`) → tóm tắt + Codex phân tích (đọc TÓM TẮT chữ + vài ảnh quanh lúc chết, KHÔNG đọc cả kho: 155k ảnh ≈ 100 triệu token) → sửa code → lô tiếp. KHÔNG để vòng chạy lặp nhiều lô khi không có sửa thuật toán xen giữa (16/12 tối chạy liền 220 lượt vô ích).
+38. **NÉ = CHỈ KHÔNG BƯỚC VÀO Ô NGUY HIỂM, đi tự do giữa các ô an toàn** (người dùng 17/12/2026 ~00h, xem slide 3 câu hỏi `tai_lieu/phan_tich/20261216_duyet_tu_duy_ne.pdf`, bác cả 3 câu vì "phức tạp quá"): "thuật toán đơn giản chỉ né, không move vào những ô nguy hiểm thôi". Ô nguy hiểm = ô có / sẽ có tia từ bóng (bom) đã biết. Máy (vd Ghost) KHÔNG liên quan tới việc né, chỉ quan tâm ô nguy hiểm do bóng. Đổi hướng / đổi đường: tuỳ ý, miễn đi trên ô an toàn. Có cả đống ô an toàn thì cứ di chuyển giữa chúng. KHÔNG thêm luật rắc rối kiểu "khi nào được đổi đường", "thử rẽ 1 nhịp", "khi nào rời ô trú".
+39. **Người dùng xem 2 trận HLM36 tu12 (17/12/2026 ~00h20), đánh giá:**
+    - **FARM QUÁ BỊ ĐỘNG**: còn bóng và còn thùng mà không đặt; thường thường nên **đặt NHIỀU hoặc FULL BÓNG** để farm (miễn né được theo luật 38).
+    - **NHẶT ĐỒ: ưu tiên + nhận diện QUÁ YẾU**: nhiều lúc có món mà chả nhặt gì.
+    - **NÉ chưa ổn**: tự né rồi vẫn dính dame (tự bước vào ô nguy hiểm, xem 38).
+    - **MOVE chưa đạt**: có cải thiện nhưng nhiều lúc vẫn **khựng 1 nhịp nhỏ rồi mới đi**. Né thì **MOVE LIÊN TỤC**; có đầy ô an toàn rộng thì cứ chạy ra đó.
+40. **Farm + nhặt: trả lời trắc nghiệm 17/12/2026 ~00h30:**
+    - **Nhặt: CHỈ 3 món Bóng, Nước, Giày nhưng ƯU TIÊN CAO: thấy là nhặt**, trừ khi món đó đã FULL (Bóng 9 / Nước 8 / Giày 10 theo DO_ROI). Món khác vẫn cấm như DO_ROI.
+    - **Đặt nhiều bóng CHỈ ở chỗ nhiều thùng**; thùng lẻ thì 1 quả.
+    - **Ưu tiên: NÉ > món GẦN > FARM > món XA**; món **xa = bán kính > 7 ô** (gần = ≤ 7 ô).
+41. **Hốc 1 ô bốn mặt đều thùng (đặt bóng là chết vì không chỗ trú): ĐẨY THÙNG nếu được** (người dùng trả lời trắc nghiệm 17/12/2026 ~05h20; bác "chờ máy phá hộ" và "đặt bóng rồi dùng Kim"). Đẩy thùng khi sau thùng có ô trống (code `DAY_THUNG` có sẵn); không đẩy được thì vẫn đứng chờ. Gặp ~3 % lượt, mỗi lần mất ≥ 40 s (GHI_CHU "Hốc 0 ô an toàn (17/12)").
+42. **1 nick train map cũ (Thuyền Chiến 15), 1 nick train XỨ KẸO 6** (người dùng 17/12/2026 ~05h3x: "1 nick train map cũ 1 nick train map xứ kẹo 5", rồi sửa ngay "xứ kẹo 6. mới đúng"; thay Xứ Kẹo 3 ở mục 35). Claude chọn: HLM36 = tc15, BLUEE = xk6 (như cách chia mục 35); người dùng muốn đổi thì sửa dòng này.
+43. **Máy trong phòng tập = CỰC KHÓ (mức cao nhất), KHÔNG phải Siêu khó** (người dùng 17/12/2026 ~05h4x: "trước h chọn nhầm chế độ bot rồi, toàn là siêu khó, lẽ ra phải trên 1 bậc nữa là cực khó nấc cuối"). Áp cho cả 2 phòng (HLM36 tc15, BLUEE xk6). Điểm các bản ≤ tu17 (máy Siêu khó) KHÔNG so thẳng với bản đánh máy Cực khó.
+44. **Nhân vật: SIÊU THIÊN SỨ HOẶC SIÊU LUCY (2 nhân vật chỉ số giống nhau)** — người dùng sửa ngay sau: "dùng siêu thiên sứ hoặc siêu lucy vì 2 nhân vật đó chỉ số giống nhau". BLUEE giữ Siêu Lucy, HLM36 (không có Siêu Lucy) dùng Siêu Thiên Sứ. Câu gốc trước khi sửa: **CẢ 2 NICK dùng SIÊU THIÊN SỨ** (người dùng 17/12/2026 ~10h, sau khi HLM36 không có Siêu Lucy / Lucy Rô kể cả sau khi lên bản 3.0.0): "2 nick đều dùng nv siêu thiên sứ, vẫn 2 bom 2 độ dài". Thay Siêu Lucy (CHARACTERS.md cũ). Tool kiểm + chọn trước mỗi trận (`train/dieu_khien/nhan_vat.py`). HLM36 trước đó chơi nhầm Tia Chớp từ 16/12 00:53 tới 17/12 09:37.
+45. **Khiên bị động: CHỈ Khiên tự động (khiên XANH LÁ) có tác dụng; x2 = đỡ được 2 dame** (người dùng 17/12/2026 ~10h: "giờ khiên bị động chỉ có mỗi khiên xanh xanh có tác dụng thôi nhé, 2 cái là đỡ được 2 dame"). Khiên tự động đôi (đỏ-vàng) KHÔNG tính (cần người yêu cùng đội; đo 16/12 luôn x1). Trả lời luôn câu chờ "ô 6 Khiên tự động đôi giữ hay đổi": không quan trọng, không đổi đồ. Bộ chấm / não: lần dính dame 1–2 = Khiên tự động xanh tụt x2→x1→x0; sau đó tới Kim (ô 4); hết là chết.
+    - Thêm (người dùng ngay sau): "còn có tỷ lệ PET CỨU 2 nữa mà nên hên xui" → ngoài 2 Khiên tự động xanh + Kim, pet có thể cứu thêm (tới 2 lần), theo TỶ LỆ ngẫu nhiên. Hệ quả: thời gian sống / số lần dính trước khi chết bị nhiễu do may rủi; so bản nên dựa vào SỐ LẦN DÍNH DAME (mọi lần: khiên, pet, Kim) và giây trúng đầu, không dựa vào sống bao lâu.
+46. **Codex phân tích bằng VIDEO** (người dùng 17/12/2026 ~10h3x: "từ lần sau gửi video cho codex check luôn, thử không cắt ảnh xem hiệu quả hơn không vì codex xem được video"). Dựng mp4 từ khung ghi (đoạn quanh mốc trúng / gục + cả trận tua nhanh) thay cho cắt ~10 ảnh; lần đầu làm A/B ảnh vs video trên cùng ca, ghi kết quả `train/tai_lieu/codex/VIDEO.md`; tốt hơn thì dùng video mặc định.
+
+exec
+/bin/zsh -lc 'cd ~/BomberTool && cat CO_CHE.md CHARACTERS.md ITEMS.md PETS.md' in /Users/mai.ngx/BomberTool/train/du_lieu/phan_tich_tu19_20/20261217_103626_hlm36_0836
+ succeeded in 0ms:
+# Cơ chế game (bóng, tia nước, đi lại): số ĐO
+
+Game 2.9.6, tọa độ trên ảnh 800×632 (gồm thanh tiêu đề), bàn 15 cột × 13 hàng, ô 40 px (x 20–620, y 70–590).
+
+## Bóng của mình · đo 16/12/2026 · lô tu7l · cửa sổ game 1200×900
+
+- **Tính từ lúc BẤM đặt** (Space, 49) · bóng hiện trên ảnh ~0,4 s sau bấm (bị che thì thấy muộn hơn) →
+  **nổ ~3,3 s sau bấm** → **tia còn tới bấm + 3,8 s** (p90 4,2 s).
+  Tool cũ tính nổ ở bấm + 2,85 s, hết nguy ở bấm + 3,55 s nhưng 24/29 quả vẫn còn tia sau mốc đó.
+  Trận 061236, BLUEE đặt ở (1,12) lúc 4,19 s, bước vào tia của mình lúc 7,9 s.
+- **Tầm nước đầu trận** · BLUEE và HLM36 đều **2 ô mỗi phía**, đếm từ ô kề bóng, +1 ô mỗi bình Nước.
+  HLM36 từng đo được 1 ô do chọn nhầm nhân vật, đã đổi lại. Bỏ giả định cũ 3 ô.
+
+## Đo từ ảnh đã ghi 15/12/2026 (`train/cong_cu/do_co_che.py`, ~10.000 ảnh tập né ở Thuyền chiến 15 + Dark Hero, ~7 khung/s, sai số ~0,15 s)
+
+| Cơ chế | Số đo | Ghi chú |
+|---|---|---|
+| Từ lúc thấy bóng tới lúc nổ | trung vị 2,75 s, 90% ≤ 3,01 s, 99% ≤ 3,11 s | `NO_SAU` 2,85 s tính từ lúc thấy bóng. Tính từ lúc bấm đặt thì xem số đo 16/12 ở trên |
+| Tia nước còn trên ô sau khi nổ | trung vị 0,48 s, 90% ≤ 0,64 s | Cuối đời tia "vỡ" thành mảnh băng: chưa biết còn gây dame không, tool coi như còn |
+| Tầm nước (máy Siêu khó) | 1–4 ô là chính; ~3,5% vụ ≥ 6 ô (có cả nổ dây chuyền) | Tầm tăng khi nhặt bình thuốc |
+| Tốc độ đi | **ĐO LẠI 15/12/2026 chiều** (trận nhin2, 45 đoạn đi thẳng ≥ 1,5 ô, vị trí mũi tên mỗi 0,075 s): BLUEE (MxD) ~5 ô/s (4,4–5,3) = **0,2 s/ô**; HLM36 (xHyo) ~6,5 ô/s (5,9–8,6) = **0,15 s/ô**. Vị trí nhảy ~0,5 ô mỗi khung. | Số cũ "1,6 ô/s, 0,5 s/ô" là trung vị gồm cả lúc đứng yên: SAI. Tool dùng `BUOC` 0,2 + `PHAN_HOI` 0,1 (từ nhin3). Chưa đo bằng giữ phím có kiểm soát (cần chạy game) |
+| Bóng sống | 1.559 vệt bóng, 0 vệt > 3,5 s, 96% kết thúc bằng nước tại ô | Kiểm `train/kiem_tra/kiem_thoi_gian.py` |
+
+## Nhận biết trên ảnh (chi tiết code: `train/nhan_dien/nhin_ban.py`)
+
+- **Bóng**: luôn nằm giữa ô. Lõi ô 32×32 có ≥ 150 điểm xanh (B > 200, G > 160, B − R > 80), R trung bình ≤ 114, điểm trắng ≤ 6%.
+- **Tia nước**: R trung bình 118–126, nhiều vân trắng. Mảnh vỡ cuối đời tia R ≤ 130, nằm thành dãy.
+- **Đồ rơi** (nhặt được), KHÔNG phải bóng: R trung bình 125–141, ít điểm xanh. Cần cho kỹ năng NHẶT ĐỒ.
+  Người dùng (15/12): thùng vỡ rơi **3 món farm được: GIÀY (tốc độ), BOM (thêm bóng), NƯỚC (tầm nước)**; ngoài ra rơi
+  **đồ BẤT LỢI** (không nên nhặt) hoặc món dùng được như **Kim**. Đoán hình (CHƯA kiểm): bóng xanh có mắt = bom,
+  bình thuốc xanh = nước, xe đỏ = giày?, rùa xanh / nhím tím đầu lâu = bất lợi?, phi tiêu đỏ = Kim / Đinh?, quạt xanh = ?
+  Kiểm: nhặt từng món rồi xem tầm / số bóng / tốc độ đổi thế nào (hoặc hỏi người dùng tên từng hình).
+- **Tên máy** (Zom Kang, Go Ril, Kong Kong, Ghost, Dark Hero): chữ đỏ BÁN TRONG SUỐT, trên sàn gỗ R ~180, G ~120 →
+  ngưỡng màu cố định không bắt được; so mẫu dính chi tiết đỏ cố định của map (cột buồm). Chưa giải được (xem dưới).
+
+## Đo thêm 15/12/2026 tối (trận nhin3 18:34, phân tích BLUEE / HLM36)
+
+- **Đứng lệch nửa ô CÓ dính dame**: BLUEE bị nhốt 2/3 lần khi đứng ở y ≈ k+0,0–0,15 (thân giữa 2 ô), tia chạm ô bên kia.
+  Tool nhin4: ô "thân" = các ô mà p ± 0,3 phủ lên, đứng yên chỉ khi cả tập an toàn (còn phải đo nửa bề rộng hit-box).
+- **Tầm nước máy Siêu khó tăng dần theo trận** (máy nhặt bình): đoạn tia dài nhất 5 ô tới 20 s, 8 (20–30 s), 9 (30–40 s),
+  12 (40–50 s), **14 = cả hàng từ ~50 s**. Tool nhin4: tầm = max đo được cả trận (đoạn nước thẳng dài nhất − 1), sàn 4,
+  ≥ 8 từ 30 s, 14 từ 50 s.
+- **Khối Thuyền chiến 15**: gạch vàng 3D + thùng gỗ chữ X, đều có dải đáy tối; màu trung bình đáy ô `a[y+30:y+37, x+4:x+14]`:
+  khối vàng R 120–158 G < 115 B < 50, thùng X R 90–110 B < 40, sàn R 164–190 G 120–145 B 42–58. Tia nước dừng ở khối, khối
+  vỡ khi trúng tia (≥ 100 s gần hết). Vùng tàu giữa (cột 5–9, hàng 3–6) là sàn đi được (bóng đặt được ở (5,5)); cột buồm
+  (7,4)(7,5) chưa rõ.
+- **Bóng giả = mảnh tia đang tan**: số điểm xanh còn lại sau co 5×5 trong lõi 32×32 (`er5`): bóng thật 57–345, mảnh 0–17.
+- Kim: 1 cây / trận Đấu trường (ITEMS.md).
+
+## Cần đo TRONG GAME (chưa làm, cần người dùng cho phép chạy)
+
+- Tốc độ đi chính xác: giữ 1 phím N giây, đo quãng đường; có / không giày.
+- **Đứng lệch nửa ô** (người dùng 15/12): thò nửa chân vào ô bom nổ thì không dính dame; người giỏi hay đứng lệch
+  1/2, 1/4 ô. Đo: lệch bao nhiêu thì an toàn, ngang và dọc, ô "của mình" tính theo tâm hay chân.
+- Thùng đẩy được: đi vào thùng giữ bao lâu thì đẩy; thùng nào đẩy được. **Tool đo sẵn từ 16/12/2026** (`DAY_THUNG`, `train/nao/day_thung.py`: xuất phát bị kín thì đẩy thùng X; quyet_dinh.txt ghi `day_bat_dau` / `day_dich` / `day_xong` / `day_hut` / `day_thay`; đếm: `train/cong_cu/cham_diem.py --day`). Người dùng chốt thùng X đẩy được, khối vàng V thì không. Số đo (giây giữ phím tới khi dịch, tốc độ thùng, thùng thứ hai) điền ở đây sau lô thật đầu tiên.
+- Độ trễ chụp → bấm phím → nhân vật nhúc nhích.
+- Mảnh tia vỡ còn gây dame không.
+
+## Luật trúng tia theo vị trí thân (đứng lệch ô)
+
+15/12/2026 · Sặc Nước Online 2.9.6 · Thuyền chiến 15 · game 1200×900 thu về 800×600 (ảnh 800×632 gồm thanh tiêu đề).
+
+**H1 sai nếu hiểu là cứ đứng vắt hai ô thì an toàn cả hai phía.** Có ca đứng sát ranh vẫn bị nhốt và có ca thoát.
+Riêng **đúng 50/50** thì **chưa đủ dữ liệu**. **H2 đúng theo nghĩa có thể trúng khi đi vào tia đã hiện**.
+Chưa chứng minh cứ chạm phần nước còn vẽ trên màn hình là trúng.
+
+| Tình huống kiểm bằng chuỗi ảnh | Số ca | Trúng | Không thấy trúng | Không chắc |
+|---|---:|---:|---:|---:|
+| A. Đứng sát ranh trước khi tia tới từ một phía | 4 | 1 | 1 | 2 |
+| B. Tia đã hiện ở ảnh trước, sau đó tọa độ thân vượt ranh vào dải tia | 6 | 4 | 1 | 1 |
+| C. Đứng gần tâm ô, tia chỉ ở ô chung cạnh | 8 | 0 | 8 | 0 |
+
+**Cách đếm.** Quét OpenCV trên 13.368 ảnh khớp đúng giây với `toi` dương, không có cờ đoán, trong 19.859 ảnh của 40 thư mục.
+Bảng gồm **18 ca chọn kiểm tay** trong 12 thư mục trận tối kể từ 18:34 (5.515 ảnh khớp). Không suy tỉ lệ trúng toàn trận từ mẫu này.
+Tìm dãy ô có nhiều điểm xanh và vân trắng, rồi xem ảnh trước, lúc tiếp xúc và sau đó cùng các dòng `quyet_dinh.txt` xen giữa.
+Mỗi đợt tia trên một nick tính một lần. Bọt mới, khiên xanh kèm S mới, pet cứu (cầu vàng, vòng tim) hoặc rơi thú đều tính trúng.
+Không suy từ `bb`, lệnh Kim hay sống sót đơn thuần. Loại ca đang được khiên che rõ, đang bị nhốt hoặc chỉ thấy mảnh tan.
+Chữ S có sẵn không tính thêm lần trúng. Ví dụ H ở `0044.90.png` trận 214545 đã có S, bằng chứng trúng sau đó là bọt mới.
+Tên ảnh dưới đây thuộc `train/du_lieu/ghi/20261215_<giờ>_<nick>_tap_boss/`. B = `bluee` (MxD), H = `hlm36` (xHyo).
+
+**Đọc tọa độ.** Ô đếm từ 0. `toi_o` lấy tâm mũi tên đỏ cộng 78 px theo chiều dọc để ước lượng vị trí chân,
+trừ gốc (20, 70) rồi chia 40 px/ô. Tâm ô là `k + 0,5`, ranh là `k`. Vì vậy phần lẻ 0,3–0,7 của cả hai trục
+thuộc nhóm C nếu tia ở ô kề. Để xét 30–70% **quãng đường giữa hai tâm**, lấy khoảng cách tới ranh ≤ 0,2 ô.
+Nhóm A giữ vị trí ít nhất 0,4 s trước tia, bỏ qua dao động mũi tên. Ví dụ đứng yên x = 13,05 mà y vẫn dao động 12,40–12,53.
+
+### A. Đứng sát ranh
+
+- **Trúng** · 201231 B đi lên từ hàng 7 rồi dừng, x = 3,55 và y = 7,03–7,15 từ 119,06 s.
+  `0119.65.png` → `0119.84.png` tia cột 3 từ dưới tới (3,7), y = 7,05 → `0120.05.png` bọt.
+  Góc H `0120.03.png` thấy MxD bắt đầu bị nhốt trước khi tia ngang hàng 7 phủ thêm. Đầu tia bị chân che một phần.
+- **Không thấy trúng** · 183418 H từ x = 13,55 đi trái, dừng x = 13,05 từ `0032.06.png`. Tia dọc cột 12,
+  cột 13 khô ở hàng 12, x giữ nguyên suốt `0034.14.png` → `0034.32.png` → `0034.70.png`. Sau đó đi tiếp.
+- **Không chắc** · 183418 B đứng y = 5,97–6,10, tia hàng 5 ở `0070.97.png`. Hai nick chồng nhau.
+  So B `0071.17.png`, `0071.32.png` với H `0071.00.png`, `0071.44.png` thấy bọt ở xHyo phía trên, MxD còn hiện bên dưới.
+  Kim của B không giảm. Ca B thứ hai trong nhận xét “2/3” phía trên vừa chạy từ y = 4,25 lên 3,88 khi tia hàng 4 tới
+  (`0088.74.png` → `0088.95.png`). **Không dùng con số 2/3 làm bằng chứng đứng yên**.
+- **Không chắc** · 205602 B y ≈ 2,08, tia hàng 2 ở `0098.73.png`, vòng hồng ở `0098.94.png`. Không xác định được hiệu ứng bảo vệ.
+
+Một ca dừng muộn, ngoài bảng, cho thấy vì sao cần xem cả đoạn trước. 214545 B còn đi ngang tới 111,78 s,
+rồi giữ x = 4,30 và y = 4,90–5,03 trong lúc tia hàng 4 hiện (`0111.87.png` → `0112.11.png` → `0112.29.png`).
+Không thấy trúng, nhưng chưa đứng yên đủ lâu trước tia để xếp vào A.
+
+Đối chiếu ngoài bảng ở cỡ 800 gốc cũng cho hai kết quả khác nhau. 113341 B đi lên từ hàng 7, dừng y ≈ 6,90
+(`0053.24.jpg`), tia hàng 7 rồi bọt (`0053.40.jpg` → `0053.56.jpg`). 150204 H đi lên từ hàng 9, dừng y ≈ 8,85,
+tia hàng 8 đi qua mà không thấy trúng (`0061.40.jpg` → `0061.72.jpg`). Các ca này phù hợp với giả thuyết KR13
+về ô xuất phát, nhưng chưa có cặp cùng vị trí, cùng phía tia và đảo hướng tiếp cận để tách ảnh hưởng của hướng đi.
+
+### B. Đi vào tia đang hiện
+
+| Trận, nick | Ảnh trước → tiếp xúc → kết quả | Tọa độ theo trục cắt tia |
+|---|---|---|
+| 214545 H | `0044.90.png` → `0045.12.png` → `0045.32.png` bọt | Cột 1, x 2,70 → 1,90 |
+| 205602 H | `0026.52.png` → `0026.73.png` bọt → `0026.99.png`, `0027.44.png` pet cứu | Cột 1, x 2,50 → 1,80 |
+| 205602 H | `0065.38.png` → `0065.59.png` → `0065.83.png` bọt | Hàng 10, y 11,15 → 10,55 |
+| 214545 H | `0039.37.png` → `0039.59.png` → `0040.03.png` khiên xanh và S mới | Cột 1, x 0,55 → 1,12 → 1,85, có đổi hàng |
+| 192654 H | `0094.35.png` → `0094.57.png` → `0094.99.png` không thấy trúng | Cột 3, x 2,55 → 3,12 rồi dừng, tia tan |
+| 214545 B | `0043.50.png` → `0043.69.png` → `0043.83.png` vòng hồng, không chắc | Cột 2, x 3,70 → 2,88 |
+
+**Ước lượng.** Hai lần đi trái vào cột 1 đã thấy dấu trúng khi điểm đo vào sâu 0,10 và 0,20 ô (4 và 8 px).
+Nếu giả sử thân rộng đúng 1 ô và đối xứng quanh điểm đo thì tương ứng 60% và 70% bề rộng lọt vào cột.
+Đây là mức chồng ở ảnh quan sát, **không phải ngưỡng**. Đi phải vào sâu 0,12 ô vẫn có ca không thấy trúng.
+Ngay cả luật chỉ xét `int(p)` cũng bỏ sót nguy cơ khi tiến sát tia từ trên xuống.
+
+Năm ca đi xuống **chưa thấy điểm đo qua ranh** được tách khỏi B. Mức y lớn nhất ghi được sát lúc trúng còn cách ranh
+0,15–0,22 ô (6–9 px), tương đương chồng khoảng 28–35% nếu giả sử thân cao 1 ô. 205602 H hàng 9, y = 8,82
+(`0038.35.png` → `0038.58.png` → `0038.81.png`), 205602 B hàng 7, y = 6,80 (`0109.19.png` → `0109.42.png`, S mới),
+214805 H hàng 4, y = 3,85 (`0095.56.jpg` → `0095.98.png`, S mới) và hàng 5, y = 4,85 (`0107.58.jpg` → `0107.98.png`, bọt),
+214805 B hàng 7, y = 6,83 (`0076.13.png` → `0076.36.png` → `0076.61.png`, bọt, có tia khác gần bên).
+Các ca này có thể bị lệch mốc chân hoặc thiếu bước giữa hai ảnh. Khoảng cách ảnh trận tối thực đo trung vị 0,20 s
+(10–90% từ 0,16 đến 0,23 s), đủ đi khoảng một ô. Hiệu ứng báo trúng có thể tới muộn.
+
+### C. Đứng trong ô, tia ở ô kề
+
+Không thấy trúng ở 8 ca, cả khi mũ lấn sang tia. 201231 B `0021.43.png`, `0036.85.png`, `0042.56.png` ·
+205602 B `0041.41.png` · 205602 H `0012.72.png` · 214805 B `0020.88.png` · 214805 H `0009.48.jpg`, `0045.59.png`.
+Ca cuối cho đối chứng cùng vụ nổ. H ở (2,6) sát tia vẫn đi tiếp, B ở (4,7) trong tia bật khiên tự động
+(`0045.61.jpg` → `0045.79.jpg`). Huy hiệu S ở cạnh H là của B.
+
+**Cho bot né.** Không coi ranh là chỗ trú. Giữ biên dự phòng `p ± 0,3` trên cả hai trục như hiện tại, xét 1 ô gần tâm,
+2 ô sát cạnh, tối đa 4 ô ở góc. Kiểm cả đoạn sẽ trượt qua và tránh đi vào tia còn hiện. Biên này chưa phải kích thước va chạm đã đo.
+
+**Đề xuất đo thật, chưa chạy.** Dùng một tia đơn, không vật cản, không thú, pet hay khiên. Quay ≥ 60 hình/s, lấy mốc chân
+khi đứng giữa từng ô. Dừng ≥ 1 s tại ranh và cách ranh ±2, ±4, ±6, ±8, ±12 px trên ảnh quy về 800. Giữ vị trí,
+đổi phía tia rồi đổi hướng đi tới, lặp cả ngang và dọc. Thử riêng bước vào sau khi tia hiện 0,1 / 0,2 / 0,3 s và lúc tan.
+Lặp mỗi điều kiện ít nhất 5 lần, ghi khung cuối bình thường và khung đầu bị nhốt để khoanh khoảng chuyển từ né được sang trúng.
+# Nhân vật – Sặc Nước Online
+
+Nhân vật người dùng dùng là **Siêu Lucy**, cả bây giờ lẫn sau này. Với tool, chỉ cần quan tâm **chỉ số** của
+nhân vật này.
+
+Số liệu đọc từ tooltip trong game (bản 2.9.6, 14/12/2026): rê chuột lên ô nhân vật trong phòng chờ sẽ hiện bảng
+chỉ số.
+
+## Cách đọc thanh chỉ số
+
+Có 3 chỉ số: **Bóng nước** (số bóng đặt được cùng lúc), **Sức nước** (độ dài tia nước), **Tốc độ**. Mỗi thanh
+có 10 ô.
+
+- Ô xanh **sáng** = **Mặc định**, chỉ số lúc bắt đầu trận. Game có chú thích riêng cho màu này.
+- Ô xanh **đậm** = phần tăng thêm được tới **Tối đa** bằng cách nhặt đồ trong trận. Game cũng có chú thích riêng.
+- Ô trống = vượt quá mức tối đa của nhân vật.
+- **10 là trần cứng.** Vật phẩm **Nhân sâm** ([ITEMS.md](ITEMS.md)) đẩy cả 3 chỉ số vượt mức tối đa 1 nấc, không
+  quá 10, trong 15 giây.
+
+## Siêu Lucy
+
+| Chỉ số | Mặc định | Tối đa | Có Nhân sâm (15 giây) |
+|---|---|---|---|
+| Bóng nước | 2 | 9 | 10 |
+| Sức nước | 2 | 8 | 9 |
+| Tốc độ | 6 | 10 | 10 (đã chạm trần) |
+
+Đầu trận chỉ đặt được **2 bóng** và tia nước ngắn (sức nước 2; 1 nấc có đúng bằng 1 ô hay không thì chưa kiểm),
+nhưng chạy khá nhanh. Bóng và sức nước phải nhặt đồ
+trong trận mới tăng lên.
+
+## Nhân vật từng nick + chọn trong phòng chờ (đo 17/12/2026, game 2.9.9, cửa sổ 1200×932 thu về 800×632)
+
+- **17/12 09:56, SAU KHI TẮT + MỞ LẠI 2 game (game lên 3.0.0): HLM36 vẫn KHÔNG có Lucy Rô** (`nhan_vat.py` rê cả lưới + cuộn: không thấy; giữ Lucy thường, băng rôn "Lucy"). BLUEE vẫn Siêu Lucy (băng rôn ghi "Siêu Lucy" ở 3.0.0). Ảnh: `/private/tmp/claude-501/s/044821898903/scratchpad/reset/hlm36_phong_cho.png`, `bluee_phong_cho.png`.
+- **Tên mới: người dùng báo bản 2.9.9 Siêu Lucy đổi tên thành "Lucy Rô" (17/12).** Băng rôn phòng chờ của BLUEE (2.9.9) vẫn ghi
+  "Siêu Lucy"; tên "Lucy Rô" có thể hiện ở chỗ khác (shop / CÁ NHÂN), chưa thấy. Tool nhận bằng ảnh băng rôn (mẫu `nv_sieu_lucy_bang`),
+  không đọc chữ, nên đổi tên cũng không sao.
+- **BLUEE (MxD): Siêu Lucy** (ô đầu hàng cuối của lưới). Chơi Siêu Lucy suốt từ 15/12 11:55 (soi chân dung HUD 254 trận).
+- **HLM36 (xHyo): KHÔNG có Siêu Lucy.** Lưới của HLM36 có 13 ô: Ngẫu nhiên, Bé Bỏng, Khò Khò, Tí Điệu / Mắt Biếc, Tí Bảnh,
+  Tia Chớp, Siêu Thiên Sứ / Mọt Sách Sang Trọng, Đầu Đinh Sang Trọng, Mặt Ngọt Sang Trọng, Lei / **Lucy** (ô đầu hàng cuối,
+  phải cuộn xuống 1 nấc), còn lại ô khoá "X". Quét lại 17/12 10:0x (rê cả 24 vị trí, 2 nấc cuộn): **không có ô "Lucy Rô"**,
+  không ô nào khớp mẫu băng rôn Siêu Lucy của BLUEE (cao nhất 0,31; ô "Lucy" -0,13: Lucy của HLM36 là nhân vật khác, tóc đen mắt tím). Sáng 17/12 tool tạm dùng Lucy thường; **từ 17/12 10:0x HLM36 dùng Siêu Thiên Sứ** (mục dưới). Chỉ số Lucy theo nghiên cứu (chưa đo trong game): Bóng 2→9, **Sức 1→7**, Tốc 6→10
+  ([nghiên cứu](train/tai_lieu/nghien_cuu/boom_online_co_che.md)).
+- HLM36 đã chơi **nhầm Tia Chớp từ 16/12 00:53 đến 17/12 09:4x (~240 trận)**; trước đó 15/12 11:40 – 16/12 00:44 là Lucy.
+  Xem LOI_HAY_GAP.md.
+- Phòng chờ, bên phải: **băng rôn** (x 490–770, y 52–138 ở 800) vẽ ảnh + tên nhân vật ĐANG CHỌN ("Siêu Lucy" chữ vàng
+  trên nền tím; "Lucy" chữ vàng; "TIA CHỚP" chữ xanh lá). Dưới là **lưới 4 cột × 3 hàng thấy được**, tâm ô x 521 / 593 /
+  665 / 737, y 169 / 216 / 263; ô đang chọn viền trắng + dấu tick xanh góc trên-phải. Mũi tên cuộn ở mép phải: lên
+  (779, 153), xuống (779, 274). Bấm ô = đổi nhân vật ngay, hiện dòng "Đã đổi sang <tên>" dưới khung chat. Tên phòng tạo
+  mới lấy theo nhân vật ("Phòng của Siêu Lucy", "Phòng của Tia Chớp").
+- **Rê chuột lên một ô thì băng rôn hiện nhân vật của ô đó** (xem trước, cả khi chưa bấm). Ô khoá "X" thì băng rôn giữ
+  nhân vật đang chọn. Bản 2.9.9 **không còn bảng chỉ số** khi rê (rê 3 s, 17/12); số ở bảng trên đo ở 2.9.6.
+- Nút cuộn / ô lưới **chỉ ăn cú bấm khi con trỏ đã rê lên trước** (bấm thẳng bằng `Tab.bam` thì game bỏ qua 2 lần liền,
+  đo 17/12): rê (`chuot.di`) rồi mới bấm.
+- Mẫu `train/mau/nv_<ten>_bang.png` (260×76, cắt `a[56:132, 495:755]` của ảnh 800): `sieu_lucy` (BLUEE), `lucy`, `tia_chop`
+  (HLM36). Đúng nhân vật 1,00; nhân vật khác <= 0,31 (thử 25 ảnh). Tool: `train/dieu_khien/nhan_vat.py` (train/GHI_CHU.md mục
+  "Kiểm nhân vật Siêu Lucy (17/12)").
+- Mẫu cũ `cap/mau/o_lucy.png`, `chu_lucy.png` (`cap/phong.chon_lucy`, đo 2.9.6 cửa sổ 800) **không dùng được ở 2.9.9**:
+  `chu_lucy` (chữ "Siêu Lucy" kiểu cũ) 0,16; `o_lucy` khớp nhầm ô Lucy thường của HLM36 0,85.
+
+## Siêu Thiên Sứ = Siêu Lucy (người dùng chốt 17/12/2026, NGUOI_DUNG_CHOT mục 44; game 3.0.0)
+
+- Người dùng: **Siêu Thiên Sứ chỉ số giống Siêu Lucy** (2 bóng, tầm 2), nên nhân vật ĐÚNG = **Siêu Lucy HOẶC Siêu Thiên Sứ**.
+  BLUEE giữ Siêu Lucy; HLM36 (không có Siêu Lucy) dùng **Siêu Thiên Sứ** (ô cột 4 hàng 2 của lưới: (737, 216) khi lưới ở trên cùng,
+  (737, 169) khi đã cuộn xuống). Tool: `train/dieu_khien/nhan_vat.py` (đúng 1 trong 2 thì không bấm; sai thì chọn Siêu Lucy nếu có,
+  không thì Siêu Thiên Sứ; không có cả hai thì không bắt đầu trận).
+- Mẫu băng rôn `train/mau/nv_sieu_thien_su_bang.png` (cắt 17/12 ở 3.0.0, cửa sổ 1200 thu về 800): khớp 1,00 ở 6 ảnh liền + ảnh rê
+  chuột 2.9.9; nhân vật khác <= 0,31. Mẫu `nv_sieu_lucy_bang` (cắt ở 2.9.9) vẫn khớp 1,00 ở 3.0.0. Bố cục phòng chờ, lưới, nút cuộn
+  ở 3.0.0 như 2.9.9.
+- **Bản 3.0.0 có bảng "CHỌN NHÂN VẬT"** (thấy mở sẵn trên BLUEE 17/12 ~10:00, chưa rõ mở bằng nút nào): ảnh + tên + 3 thanh chỉ số
+  (Bóng / Tia nước / Tốc độ, 10 ô: xanh sáng = mặc định, xanh đậm = tối đa), lưới nhân vật, thẻ lọc Tất cả / Thường / Cao cấp / Siêu / ★,
+  XÁC NHẬN / HUỶ. Siêu Lucy đọc ở đó (3.0.0): **Bóng 2→9, Tia nước 2→8, Tốc độ 6→10**, y như bảng 2.9.6 ở trên. Chỉ số Siêu Thiên Sứ chưa
+  đọc trực tiếp (người dùng nói giống Siêu Lucy).
+- Người dùng báo bản 2.9.9 Siêu Lucy đổi tên thành "Lucy Rô"; ở phòng chờ và bảng CHỌN NHÂN VẬT 3.0.0 vẫn ghi "Siêu Lucy".
+# Vật phẩm dùng trong trận – Sặc Nước Online
+
+Danh sách công dụng của từng vật phẩm. Mọi mô tả đều lấy từ tooltip trong game (bản 2.9.6, đọc ngày 14/12/2026).
+
+## Cách dùng chung
+
+- Muốn mang vật phẩm vào trận thì phải đặt nó lên **ô vật phẩm** (cụm ô quanh nhân vật trong bảng Cá Nhân).
+- Mỗi món có giới hạn **tối đa mỗi trận**. Túi có hàng nghìn cái thì mỗi trận cũng chỉ dùng được bấy nhiêu.
+- Ô có số dùng bằng **phím số**. Người dùng thường dùng 6 món bằng phím **1–6**, và món nào ở phím nào thì đổi
+  tuỳ lúc. Ô không số chọn bằng "x", hiện chưa cần quan tâm.
+- **AUTO**: món tự kích hoạt khi nằm trong ô vật phẩm, không cần bấm phím.
+- Nhãn trong túi: `V` = đang đặt trên ô vật phẩm; `NEW` = mới nhận, chưa xem; `x1234` = số lượng.
+
+## Danh sách (29 món)
+
+Cột **Tối đa** là số cái mang được mỗi trận. Cột **Giá** là giá ghi trong tooltip.
+
+### Thoát / sống sót khi bị nhốt trong bóng nước
+
+| Tên | Icon | Công dụng | Tối đa | Giá |
+|---|---|---|---|---|
+| **Kim** | Ghim/kim xanh nhỏ | Đang bị nhốt trong bóng nước: bấm dùng để **thoát ra ngay**. | 1 | 24 |
+| **Kim Plus** | Kim xanh lớn có lông | Như Kim, nhưng mỗi trận mang được 2 cây. | 2 | 36 |
+| **Bình oxy** | Bình oxy xanh-trắng | Đang bị nhốt: bấm dùng để **thở thêm**. Thời gian đến lúc bóng vỡ được tính lại từ đầu. | 1 | 15 |
+| **Khiên tự động** (AUTO) | Khiên xanh lá, viên đá xanh dương | **Khiên bị động DUY NHẤT có tác dụng (người dùng 17/12, NGUOI_DUNG_CHOT 45): x2 = đỡ 2 dame.** Để trong ô vật phẩm: **tự bật khiên 3 giây khi sắp bị nhốt** (1 lần). **Mỗi khiên chỉ kích hoạt được 1 lần mỗi trận** (người dùng chốt 16/12/2026): ô x2 = 2 khiên = tối đa 2 lần hứng, mỗi lần tụt 1 nấc (x2→x1→x0, ô xám); hết là hết. Đo 20 lượt: 2→1 rồi 1→0 cách ~25–30 s, hoặc 2→0 trong 1 khung (~0,3 s); HUD đọc số xN được (`train/nhan_dien/doc_so_khien.py`, GHI_CHU.md). | 2 | 96 |
+| **Khiên tự động đôi** (AUTO) | Khiên đỏ-vàng | Để trong ô vật phẩm: sắp bị nhốt mà **người yêu (đã kết đôi) đang cùng đội** trong trận thì tự bật khiên 3 giây. Được dùng trước Khiên tự động thường. Cũng chỉ kích hoạt 1 lần/trận. Đo 16/12/2026 (20 lượt tập né, không ai kết đôi): ô 6 LUÔN x1, kể cả sau khi ô 5 đã hết và bị nhốt: hợp mô tả (cần người yêu cùng đội mới kích hoạt). | 1 | 96 |
+| **Kim đôi** | Phi tiêu đầu trái tim đỏ | Người yêu (đã kết đôi) bị nhốt: bấm dùng lúc mình đang tự do để **cứu từ xa**. Nhẫn đôi Kim cho 2 cây mỗi ngày. | 2 | 30 |
+
+### Hồi sinh (chỉ dùng ở chế độ đánh quái hoặc Đấu trường)
+
+| Tên | Icon | Công dụng | Tối đa | Giá |
+|---|---|---|---|---|
+| **Đồng xu giải cứu** | Đồng xu vàng, trái tim đỏ | Chế độ đánh quái (Vượt ải, Boss, Phiêu lưu, Quái vật mùa 2): bấm dùng để **hồi sinh 1 đồng đội đã gục** (người gần nhất). Mua ở cửa hàng hoặc nhặt trên map quái. Còn hạn Thẻ giải cứu thì mỗi ngày được tặng 3 đồng. | 1 | 12 |
+| **Coin hồi sinh** | Đồng xu tím, dấu "+" vàng | Chế độ đánh quái (không dùng ở map Bonus): gục rồi bấm **Ctrl** (hoặc phím số của ô chứa Coin / nút VẬT PHẨM) để **tự hồi sinh tại chỗ sau 3,5 giây**. | 1 | 150 |
+| **Coin hồi sinh Đấu trường** | Đồng xu tím, tim vàng | Chỉ dùng ở **Đấu trường** (đánh với máy): gục rồi bấm Ctrl (hoặc phím số của ô chứa Coin / nút VẬT PHẨM) để hồi sinh tại chỗ sau 3,5 giây, bất tử 2,4 giây. Tối đa 1 lần mỗi trận. Coin hồi sinh thường không dùng được ở đây. | 1 | 500 |
+
+### Phòng thủ chủ động
+
+| Tên | Icon | Công dụng | Tối đa | Giá |
+|---|---|---|---|---|
+| **Khiên** | Khiên nhỏ xanh bạc | Bấm dùng: **chống tia nước trong 3 giây**. | 2 | 50 |
+| **Khiên Plus** | Khiên xanh lớn, viền pha lê | Như Khiên (3 giây), nhưng mỗi trận mang được 3 cái. | 3 | 96 |
+| **Khiên đội** | Khiên đỏ có cánh | Bấm dùng: **bạn và cả đội miễn nước 5 giây**. | 1 | 120 |
+
+### Tấn công / bẫy đối thủ
+
+| Tên | Icon | Công dụng | Tối đa | Giá |
+|---|---|---|---|---|
+| **Phi tiêu** | Vài mũi phi tiêu đỏ | Ném theo hướng đang nhìn. Bay thẳng tới khi gặp tường hoặc hộp; **trúng bóng nước thì bóng nổ ngay**. | 3 | 22 |
+| **Bóng điều khiển** | Hộp kíp nổ có ống đỏ | Đặt bóng **không tự nổ**, bấm lần nữa để kích nổ. Bóng vẫn nổ dây chuyền nếu trúng tia nước khác. | 3 | 48 |
+| **Bóng tàng hình** | Giọt nước xanh | Bấm dùng: trong 16 giây, bóng bạn đặt **đối phương khó nhìn thấy**. | 3 | 100 |
+| **Đinh bẫy** | Cây đinh/ghim tròn xanh | Đặt dưới chân: bóng nước nào nằm trên ô có đinh **nổ ngay**. | 3 | 15 |
+| **Vỏ chuối** | Quả chuối vàng | Đặt dưới chân: đối thủ giẫm phải **trượt dài** tới khi đâm vào vật cản. | 1 | 15 |
+| **Keo dính** | Tuýp keo đỏ-vàng | Đặt dưới chân: đối thủ đi vào vùng keo bị **chậm (tốc 2) trong 12 giây**. Tia nước xoá được keo; Thuốc giải được. | 3 | 15 |
+| **Bẫy chuột** | Bẫy chuột vàng | Đặt dưới chân: đối thủ giẫm phải **bị nhốt như dính bóng nước**. Đang cưỡi thú thì rơi khỏi thú. Tia nước không xoá được bẫy. | 2 | 15 |
+
+### Di chuyển / phá map
+
+| Tên | Icon | Công dụng | Tối đa | Giá |
+|---|---|---|---|---|
+| **Khoan** | Mũi khoan đỏ | **Phá ngay 1 khối** phá được nằm trước mặt. | 3 | 25 |
+| **Lò xo** | Lò xo có nắp xanh-cam | **Nhảy qua** bóng nước và vật cản phía trước. Mỗi ô nhảy qua tốn 1 lò xo, tối đa 3 ô. | 3 | 18 |
+
+### Thông tin
+
+| Tên | Icon | Công dụng | Tối đa | Giá |
+|---|---|---|---|---|
+| **Radar** | Chảo radar xanh | Bấm dùng: **thấy vùng tia nước của mọi bóng** trong 30 giây. | 6 | 25 |
+| **Kính soi** | Ống nhòm/kính xanh-trắng | Bấm dùng: **thấy đồ giấu trong các hộp** trong 12 giây. **Vùng soi = KHỐI VUÔNG 5×5 quanh ô đứng lúc dùng (bán kính 2 ô theo cả 2 trục, kể cả 4 góc (±2, ±2))**. ĐO 16/12/2026 từ 96 lượt log `Kính soi: thấy món` + vị trí thân lúc dùng (`quyet_dinh.txt`): 213 / 216 món nằm trong |dx| ≤ 2 và |dy| ≤ 2 (góc (±2, ±2): 31 món; (±2, 0) 42; …); 3 món ngoài là ca mất vị trí (hàng 0–1 đoán). Người dùng 16/12 13:4x: "chỉ soi vài ô quanh người" (thay ý 15/12 "cả bản đồ"). Thùng ngoài 5×5 = CHƯA BIẾT; thùng trong 5×5 không hiện đồ = rỗng. Code: `nao/kinh_soi.py` `SOI_R` (2), `NhoSoi.vung / rong()`. Dùng được ngay từ giây 0 (người dùng). | 1 | 15 |
+
+### Tăng sức mạnh / giải hiệu ứng
+
+| Tên | Icon | Công dụng | Tối đa | Giá |
+|---|---|---|---|---|
+| **Nhân sâm** | Củ nhân sâm cam có mặt, lá xanh | Bấm dùng: bóng, sức nước và tốc độ **vượt mức tối đa** của nhân vật 1 nấc (không quá 10), trong 15 giây. | 1 | 50 |
+| **Thuốc** | Lọ thuốc tím | **Xoá hiệu ứng xấu** do vật phẩm ác quỷ (nguyền Quỷ tím, chậm do keo…). | 3 | 46 |
+
+### Thú cưỡi / chế độ đặc biệt
+
+| Tên | Icon | Công dụng | Tối đa | Giá |
+|---|---|---|---|---|
+| **Cá hộp** | Lon xanh lá, số "3" | Đang cưỡi rùa chậm: cho rùa ăn để thành **rùa nhanh**. | 1 | 15 |
+| **Cờ lê** | Cờ lê bạc | Đang cưỡi phi thuyền hỏng: sửa thành **phi thuyền bay nhanh**. | 1 | 15 |
+| **Nhím giả** | Con nhím nâu | Chỉ dùng ở kiểu chơi **Con nhím**, khi chưa hoá nhím: **giả làm nhím 15 giây** để đối thủ tưởng bạn đã vỡ bóng. Bấm phím bóng hoặc dính nước thì hết giả. | 10 | 10 |
+| **Siêu nhím** | Lon đỏ-cam | Chỉ dùng khi **đã hoá nhím**: nhím chạy nhanh hơn (tốc 4 lên 6) và xoay tròn một vòng. | 1 | 10 |
+
+## Đo trong trận (15/12/2026)
+
+- **Kính soi**: dùng qua bảng V (V → mũi tên tới ô Kính soi → Space "chọn + dùng"), không cần nằm ở ô 1–6. BLUEE có
+  1 cái (cụm góc), HLM36 không có. Tool: `train/nao/kinh_soi.py` (mẫu `train/mau/v_kinh_soi.png`), dùng 1 lần đầu
+  trận khi yên. Hình đồ trong hộp lúc soi: xem `CO_CHE.md` (chưa có ảnh thì ghi "chưa đo").
+- **Kim** (thường): trận Đấu trường chỉ **1 cây** (ô 4 x1 → x0 sau lần dùng; bấm lúc x0 không có tác dụng, game không
+  báo). Thanh CÁ NHÂN dưới đáy: ô i = x 240+40(i−1)..+40, y 592–632 (cửa sổ 800); ô hết món thì số ô (góc trên-trái)
+  mờ hẳn và biểu tượng xám. Tool đọc bằng `nhin_hud.thanh_vat_pham` (`train/nhan_dien/`) (mẫu `mau/vp_*.png`, chữ số `mau/so_*.png`).
+- **Đồ rơi trên sàn** (Thuyền chiến 15): 3 món farm nhận bằng mẫu ảnh `train/mau/do_{nuoc,giay,bom}.png`:
+  **bình thuốc xanh = Nước** (tầm), **giày trượt đỏ = Giày** (tốc độ), **bóng xanh có mắt = Bom** (thêm bóng) (theo người
+  dùng: 3 món farm GIÀY / BOM / NƯỚC; tên từng hình là ĐOÁN, chưa đo hiệu ứng sau khi nhặt). Món khác thấy trên sàn: rùa
+  xanh, nhím tím đầu lâu (bất lợi?), phi tiêu đỏ (Kim?), quạt xanh.
+
+# Pet đang dùng: Pet Thủy Long cho MỌI nick (pet khác chưa cần)
+
+Nguồn: ảnh tooltip người dùng chụp ngày 16/12/2026 (game 2.9.6). Pet khác: chưa quan tâm (người dùng dặn).
+
+## xHyo (HLM36): **Pet Thủy Long** [Nâng cấp 3/3]
+
+| Dòng tooltip | Nghĩa (cách hiểu, chưa đo) | Ảnh hưởng tới bot |
+|---|---|---|
+| **Cứu 2 - Kim 60%** | Bị nhốt trong bọt: pet cứu như dùng Kim, tỉ lệ 60% mỗi lần, **tối đa 2 lần / trận** (người dùng xác nhận 16/12) | Lần cứu = "trúng / lẽ ra chết" (`cham_diem` cột `cuu_pet`). Không được trông vào pet: 40% không cứu, hết 2 lần là thôi |
+| **Kích Superman 60%** | **Khi pet CỨU thành công**, có 60% kích thêm hiệu ứng **Superman** (chữ S trên đầu), giống Nhân sâm: tăng chỉ số tạm thời, gồm tốc (người dùng xác nhận 16/12) | Lúc S bật: tốc tăng đột ngột → `nao/di_o.py` đo lại tốc, phanh sớm hơn; tính tầm bóng dài hơn. S KHÔNG phải bị trúng |
+| Bonus EXP 200% - 400% · Bonus vàng 150% - 400% | Thưởng sau trận | Không ảnh hưởng né |
+| Yêu thương 10/10, "Đã mở vô hạn! Không cần thức ăn" | Không cần cho ăn | Không có việc gì cho tool |
+
+Hình pet: rồng nhỏ xanh tím, cánh vàng đỏ, đi cạnh nhân vật (ảnh ghi: vòng vàng + tim khi cứu; chữ S khi Superman).
+
+Số đo trên ảnh ghi (đợt 1A, `nhan_dien/cuu.py`): 15/12 4 lượt nhin7 có 8 lần pet cứu (cả 2 nick); Superman B48 bật 45,8–57,6 s (~12 s).
+**Đã rõ** (người dùng 16/12): cứu tối đa 2 lần / trận; Superman chỉ có thể bật NGAY SAU một lần pet cứu (60%) → bot biết trước: vừa được pet cứu thì chuẩn bị tốc tăng. **Chưa biết**: Superman kéo dài bao lâu chắc chắn (ảnh: ~12 s), tăng bao nhiêu nấc.
+
+## Mọi nick (MxD / BLUEE và các nick sau này)
+**Đều dùng Pet Thủy Long 3/3** như trên (người dùng dặn 16/12/2026: từ giờ mọi nick dùng pet này). Tool coi luật pet ở trên là chung cho mọi nick.
+
+exec
+/bin/zsh -lc "cd ~/BomberTool && cat LOI_HAY_GAP.md && sed -n '/"'^## 6/,$p'"' train/tai_lieu/phan_tich/20261217_tu18_tong_hop.md" in /Users/mai.ngx/BomberTool/train/du_lieu/phan_tich_tu19_20/20261217_103626_hlm36_0836
+ succeeded in 0ms:
+# Lỗi đã gặp, bài học
+
+Chuyển từ CLAUDE.md ngày 15/12/2026. Gặp lỗi mới mà giải được thì ghi thêm vào đây (hoặc file chủ đề), kèm ngày.
+
+## Lỗi đã gặp, bài học
+
+- **Tool tập không kiểm nhân vật → HLM36 chơi nhầm Tia Chớp ~240 trận** (phát hiện 17/12/2026, người dùng báo). Soi chân dung
+  HUD (hàng 0 bảng người chơi, `train/du_lieu/ghi/*hlm36*` khung 15): 15/12 11:40 – 16/12 00:44 là Lucy, từ trận `20261216_005302` (lô tu1,
+  16/12 00:53) tới 17/12 09:3x là **Tia Chớp**; BLUEE Siêu Lucy suốt. Đổi giữa 00:45 và 00:52 ngày 16/12 (lúc xử lý sự cố "hết trận giả"
+  lô tu1, game không mở lại: cùng PID), chưa rõ cú bấm nào (có thể một cú bấm hồi phục / bấm tay rơi vào lưới nhân vật). Chế độ tập (`Dung`,
+  `chay_tap`, `chay_tap1`) chưa bao giờ kiểm nhân vật (`phong.chon_lucy` chỉ ở chế độ Dark Hero, mẫu 2.9.6) nên không ai thấy. HLM36 cũng **không có Siêu Lucy** (chỉ Lucy
+  thường). Sửa: `train/dieu_khien/nhan_vat.py` kiểm băng rôn trước MỖI trận, sai thì chọn lại, hỏng thì không F5
+  (CHARACTERS.md, train/GHI_CHU.md). Bài học: điều kiện của trận (nhân vật, đồ, map, máy) phải KIỂM mỗi trận bằng ảnh, không giả định.
+- **Chọn map Thuyền Chiến 15 hỏng (16/12/2026):** game đổi tên hiển thị của map thành "Leo hạng 9" (ô xem trước + khung BẢN ĐỒ), và cú bấm rãnh cuộn
+  đầu tiên sau XEM TOÀN BỘ bị nuốt. Không phải bấm trượt dòng. Bài học: mẫu "tên map" dễ cũ khi admin đổi tên, nhận map bằng 2 tên / bằng bàn cờ;
+  "trang không đổi" sau 1 cú bấm chưa đủ kết luận cuối rãnh (bấm lại 1 lần). Chi tiết: [SANH.md](SANH.md).
+- **Luôn gửi cả nhấn lẫn nhả.** SDL lọc lệnh nhả lẻ khi nó tưởng phím đã nhả. Gỡ phím kẹt bằng **nhấp nhanh**
+  (nhấn 30 ms rồi nhả) từng mũi tên. Từng có lỗi nhân vật đi mãi sang trận sau vì chỉ gửi lệnh nhả.
+- **Bom tự đặt đầu round sau (chưa giải xong):** nick chưa đặt được bom lúc bấm (đứng chung ô, đang bị nhốt bóng)
+  có vẻ bị game **giữ lượt bấm** và tự đặt sau đó. Đây mới là phỏng đoán. HANDOFF bảo bấm Space 2 lần cách
+  0,15 s; `bomb.py` (mới hơn) đổi thành **bấm 1 lần, giữ 120 ms** vì lần thứ 2 cũng bị giữ lượt.
+- Đồng hồ chế độ đặt bom: đứng ở 01:20 lúc đếm ngược rồi mới chạy. Hết round nó đứng yên 1–3 s, rồi round sau lại
+  01:20 mà không về phòng chờ. Hết trận về phòng thì vùng này không còn là đồng hồ.
+- Phát hiện hết round bằng "**số đứng yên > 1,5 s**", đừng dùng "2 lần đọc giống nhau" (chụp nhanh thì 2 lần trong
+  cùng một giây cũng giống nhau). Chỉ hành động khi thấy đồng hồ **đi từ trên mốc xuống** để không bấm lặp. Cho
+  dung sai `AT-2` vì chụp chậm có thể lỡ đúng giây.
+- Không chụp được (thu nhỏ, khoá màn hình): ghi "không chụp được, chờ", chờ 2 s rồi thử lại. Chỉ dừng khi
+  `kill -0 PID` báo game đã tắt.
+- Stage Manager thu nhỏ cửa sổ nằm sau, nên tool không thấy gì. Autobot phải kéo game lên trước. Xem thêm mục Stage Manager cuối file.
+- Toạ độ bấm phải an toàn ở **mọi màn** (phòng chờ lẫn trong trận) nếu tool bấm liên tục.
+- Bấm bằng chuột thật (HID) thì SDL bấm vào chỗ chuột di chuyển tới lần cuối. Nếu người dùng đụng chuột giữa lúc
+  tool di chuột và lúc bấm, cú bấm sẽ trượt chỗ. **Kiểm vị trí con trỏ ngay trước mouseDown.** Cửa sổ game có thể
+  nằm ở màn hình phụ với toạ độ âm, ví dụ x = -1514.
+- Trong túi đồ **không bao giờ bấm `XÓA`**. `TRANG BỊ` / `CHỌN NHIỀU`, kéo thả hay nút túi "+" phải hỏi người dùng
+  trước (riêng tool tự mặc đồ người dùng đã yêu cầu, xem mục "Kế hoạch" trong CLAUDE_TOOL.md). Rê chuột là đủ để đọc tooltip.
+- Bản 1 mở bằng `autoclick.sh start` thì game phải đang tắt. Bản 2 trở đi dùng `open -n`. Bản mở ngoài tool
+  không có dylib nên không bấm chuột được. Hai bản cùng nick thì một bản bị đá ra.
+- HANDOFF nói trong file game có chuỗi `BotBan` (cơ chế khoá nick bot). `strings` trên bản 2.9.6 **không thấy**
+  chuỗi này (có `lg_Macro`), nên vẫn chưa rõ.
+- **Bộ gõ tiếng Việt (Telex) làm sai chữ gõ bằng phím ảo** (15/12/2026): `postToPid` vẫn qua bộ gõ của macOS. Phím đi
+  (mũi tên), Space, F5, số phụ không sao; gõ chữ vào ô nhập thì sai. Dùng lệnh `go` của dylib BomberTool (SANH.md).
+  Không đổi bộ gõ của máy (luật không chiếm máy, CLAUDE.md).
+- Tạo sự kiện chuột phải bằng `mouseEventWithType` có `buttonNumber = 0` → SDL hiểu là chuột trái (KY_THUAT.md).
+- **Nhận nhân vật mình theo màu trang phục là hỏng khi đổi đồ** (15/12/2026, BOT 2000): băng đô đỏ của Siêu Lucy bị
+  thay bằng mũ / áo Noel đỏ, tool nhận nhầm ô rồi tự "chỉnh" đi chỗ sai. Mũi tên đỏ trên đầu chỉ hiện lúc đếm ngược.
+  Cách bền: so với ảnh nền lúc trống ở vùng nhân vật hay đứng (`bot2000/b2k.py` `me_nen`), lấy **mép dưới** của
+  vùng khác nền (đầu chibi to tràn lên ô trên). Con trỏ game (đứng ở cú bấm cuối) cũng che hình: dời bằng lệnh `di`.
+- **Tự học mẫu nhận diện là nguy hiểm** (15/12/2026, `treo/xep_do.py`): sau cú kéo, ô chưa kịp đổi mà tool đã lưu ảnh ô
+  làm mẫu của món mới → lưu ảnh Đinh bẫy thành mẫu "Lò xo ở ô số" và "Khiên tự động đôi ở ô góc", lần sau xếp sai ô
+  (BOT 2000 mang Nhân sâm ở ô 5). Giờ chỉ học khi ảnh ô không giống món nào khác (> 0,8) và ô không trống; mẫu sai
+  cất ở `treo/mau/do_sai_20261215/`. Bài học: thêm mẫu tự động thì phải kiểm nó không trùng mẫu món khác.
+- **Shop / bảng chọn map nhớ trạng thái lần trước** (thẻ shop đang mở, nhóm map đang mở): đừng bấm theo toạ độ cố
+  định mà phải kiểm màn trước (SHOP.md lỗi 6, SANH.md mục chọn map).
+- **Bật tool ở màn lạ là đứng** (15/12/2026): bật BOT 2000 lúc đang trong trận, cú ĐỒNG Ý của bảng hỏi thoát bị nuốt, bot
+  chỉ bấm 1 lần rồi đi mua đồ / xếp ô ở màn sai và tự dừng. Giờ lúc bật luôn gọi `treo/man_hinh.py` `ve_man_quen`: nhận
+  màn (bảng hỏi thoát, bảng quà, trong trận, shop / bảng mua, chọn map, tạo phòng, CÁ NHÂN, chọn kênh, sảnh, phòng)
+  rồi bấm nút thoát của màn đó, lặp tới sảnh / phòng chờ; màn không nhận ra 3 s thì lưu ảnh `/tmp/sacnuoc_man_la_*`
+  và bấm "←". `forfeit` bấm lại ĐỒNG Ý nếu bảng còn sau 1,2 s. Thử thật: shop, CÁ NHÂN, bảng hỏi kẹt đều thoát được.
+  Bài học: tool nào cũng phải đưa game về màn quen trước khi làm, và mọi cú bấm quan trọng phải kiểm lại + bấm lại.
+
+- **`pkill -f` của app giết nhầm shell** (15/12/2026): bật Cặp 2 tab thì app chạy `pkill -f "macro.py cap|cap/cap.py"`;
+  shell nào có chuỗi đó trong dòng lệnh (vd lệnh vừa mở app vừa `pgrep -fl "cap/cap.py"`) bị giết theo (exit 144).
+  Kiểm tiến trình bằng `ps | grep "cap\.py"` ở lệnh riêng, đừng ghép với lệnh mở app.
+
+- **Stage Manager phải TẮT khi treo / train 2 tab** (15/12/2026): Stage Manager chỉ cho mỗi app một chỗ "trên sân khấu" trên
+  mỗi màn; mỗi tab game là một app riêng, nên tab mới mở / vừa được kích hoạt thì tab kia **tự bị đẩy ra dải bên**, người
+  dùng không hề ẩn gì. Cửa sổ trong dải chụp ra chỉ ~120×143 (thu nhỏ), kéo dài hơn 1 phút; tool không được kéo cửa sổ lên
+  trước (luật CLAUDE.md) nên mù tab đó. Đã tắt bằng `defaults write com.apple.WindowManager GloballyEnabled -bool false`
+  (kiểm: giá trị 0, cả 2 cửa sổ chụp lại 1200×932). Tắt rồi thì cửa sổ game bị che bởi cửa sổ khác vẫn chụp được, chỉ
+  đừng thu xuống Dock. Bật lại: Control Center → Stage Manager, hoặc `... GloballyEnabled -bool true`.
+
+- **Ảnh chụp đổi MÀU khi cửa sổ game nằm ở màn hình khác (16/12/2026, sự cố lô `tu1`: "hết trận" giả sau 12 s)**:
+  `CGWindowListCreateImage` trả byte theo hồ sơ màu của màn hình đang chứa cửa sổ. Máy này 2 màn: màn chính (Studio Display,
+  P3) nơi đo mọi mẫu / ngưỡng, màn trái (hồ sơ sRGB). Cửa sổ game kéo sang màn trái thì cả ảnh đậm màu hơn (nút THOÁT RA BGR
+  222,154,88 → 219,147,35; sàn gỗ R 159 → 179) nên `macro.in_match` (±15 mỗi kênh) sai, não thấy "ngoài trận" 12 s, ghi "het"
+  rồi tool dừng giữa trận đang chạy; mẫu ảnh khớp tương quan (sảnh, mời) vẫn đúng nên không ai nghi. Sửa: `dylib/cua_so.py`
+  `chuan_mau` đổi ảnh về hồ sơ màn chính (`dylib/man_hinh_chuan.icc`) ở `chup_tho` và ở `M.grab` (`cap/phong.py`); `in_match`
+  nới kênh R ±25. Không cần kéo cửa sổ về màn chính. Chẩn đoán nhanh: so trung bình vùng nút THOÁT RA `a[597:622, 650:785]`
+  với (222, 154, 88). `CHUAN_MAU=0` tắt. Lần đầu nghi mẫu thiếu hay ảnh 1200: sai (đường chụp luôn đi qua `ve_800`).
+
+- **Game văng ra màn ĐĂNG NHẬP giữa lúc tool tập chạy (16/12/2026 01:40, BLUEE)**: `ve_sanh` không có nhánh cho màn này nên cứ "màn lạ 3 s -> ←"
+  mãi, người dùng phải nhắc. Lần `treo/dang_nhap.py` đầu: điền đủ, bấm ĐĂNG NHẬP nhưng 20 s vẫn ở màn đăng nhập (cú bấm bị nuốt?), chạy lại
+  thì vào ngay. Sửa: tool tự đăng nhập (`Tab.dang_nhap`, xem train/GHI_CHU.md mục hồi phục) và `dang_nhap.py` bấm lại sau 7 s, tối đa 3 lần.
+  Không bấm ← ở màn đăng nhập (vô ích).
+
+- **Game NUỐT PHÍM MŨI TÊN, nhân vật đứng 1 ô cả trận (16/12/2026 01:47–02:32, HLM36)**: Space / numpad (Radar, Kim) vẫn ăn, riêng ←↑→↓ không
+  tác dụng; đường gửi phím của tool đúng (cùng `key stream` với nick kia). Tool không biết, đánh tiếp 6 trận vô ích ("hụt đẩy thùng 17/19",
+  điểm né vô nghĩa). **Cách nhận**: `lenh.jsonl` / log: giữ 1 hướng >= 1 s mà `p` đổi < 0,1 ô trong khi ô kề là sàn trống; số ô khác nhau mà nhân vật
+  đứng qua = 1–2 cả trận (bình thường >= 29). Bộ dò tự động: `nao/phim_chet.py` (công tắc `PHIM_CHET`), log `[nick] PHÍM MŨI TÊN CHẾT ...`.
+  **Cách chữa**: tắt hẳn game bằng **`kill -9 PID`** (`SIGTERM` KHÔNG tắt được game) -> `~/BomberTool/dylib/mo_game.sh N` (HLM36 = bản 1,
+  BLUEE = bản 2; N lấy từ `AUTOCLICK_FILE` của tiến trình: `ps eww -o command= -p PID`) -> `treo/dang_nhap.py PID_MỚI NICK` -> sửa `TEN_PID` (`chay.py`)
+  + `DANG_LAM.md` mục 4. **Mở lại game giữa trận thì máy chủ văng CẢ 2 nick về màn đăng nhập** (phải đăng nhập lại cả hai; `tim.phuc_hoi` tự làm).
+  Tool tự làm hết sau trận đó: `dieu_khien/mo_lai.py` + `tim.xu_ly_phim_chet` (công tắc `TU_MO_LAI_GAME`, thử khô `MO_LAI_KHO=1`; hỏng 2 lần thì dừng lô). Gốc
+  (vì sao game hỏng phím) chưa rõ: giả thuyết trạng thái nhập liệu SDL của tiến trình game sau khi gục / dựng phòng nhiều lần; chỉ chữa bằng mở lại.
+  Kèm: thread né HLM36 trận 014719 chết im sau 2,7 s không dòng lỗi -> `tran.ne` nay bắt `Exception`, ghi traceback vào log (tối đa 10 khung lỗi / trận).
+  Đầu mỗi trận tool gửi nhả cả 4 mũi tên cho PID (chỉ key-up).
+  **Báo nhầm 16/12 11:45 (lô tu10, HLM36 trận 114458)**: log "PHÍM MŨI TÊN CHẾT (36.2s) ... chỉ đứng 2 ô" KHÔNG phải nuốt phím: nick bị thùng nhốt hốc 2 ô (2,2)-(3,2) giây 6–71, vẫn đổi ô 112 lần bằng mũi tên, rồi đi 59 ô sau khi máy phá thùng (BLUEE cùng trận 83 ô). Đã siết bộ dò kiểu B (`PC_SONG`): [train/GHI_CHU.md](train/GHI_CHU.md) mục PHÍM MŨI TÊN CHẾT. Sau trận đó tool kill + mở lại game HLM36 oan (không hại, nhưng lô sau bị gián đoạn). Chưa có lần nuốt phím thứ 2 thật.
+
+---
+
+- **Mở lại game thì hiện hộp "Có bản mới 2.9.9" (16/12/2026 11:48, HLM36)**: game mở mới ở màn chọn kênh nhưng phủ hộp tối "Máy bạn đang dùng
+  bản 2.9.6. Bấm CẬP NHẬT: game tự tải bản mới, cài đè rồi tự mở lại", **chỉ có nút CẬP NHẬT (~(400, 416) ở 800)**; Esc, bấm ra ngoài, bấm Kênh
+  đều không ăn (hộp chặn hết). `dang_nhap.py` cũ thấy màn "chon_kenh" (mẫu chỉ nhìn ô tiêu đề, khớp 0,987 qua hộp), bấm Kênh 6 vô ích rồi
+  thoát mã 1 ("xong: chon_kenh") -> `mo_lai.py` mở lại 2 lần vô ích, dừng lô. Nhận ra: ảnh `/tmp/sacnuoc_cap_man_dang_nhap_PID_*.png`.
+  **Sửa**: `treo/dang_nhap.py` nhận màn `cap_nhat` (mẫu `treo/mau/cap_nhat.png`, tiêu đề hộp, ngưỡng 0,8, kiểm TRƯỚC mọi màn), log lý do rõ,
+  thoát **mã 2** (không thử lại). Tool KHÔNG tự bấm CẬP NHẬT (đổi bản game có thể hỏng dylib / mẫu ảnh / toạ độ, 2.9.6 -> 2.9.9): người dùng quyết.
+  Trong khi chưa cập nhật, game chạy sẵn (BLUEE, bản 2.9.6 đã đăng nhập) vẫn chơi bình thường; **mở lại game nào cũng gặp hộp này** -> đừng
+  `kill -9` game đang sống (xem mục phím mũi tên chết ở trên).
+  **Cập nhật 16/12/2026 13:00:** người dùng tự bấm CẬP NHẬT, game lên 2.9.9, dylib vẫn nạp (ad-hoc, không hardened runtime). **Cách cập nhật an toàn với dylib**:
+  (1) chỉ người dùng (hoặc agent được người dùng đồng ý) bấm CẬP NHẬT trên tab bị hộp chặn; game tải, cài đè `/Applications/SacNuocOnline.app`, tự mở lại
+  KHÔNG qua mo_game.sh (không dylib) hoặc chỉ đóng hẳn (lần này đóng hẳn); (2) kiểm `ps` + `lsof -p PID | grep autoclick`; thiếu dylib thì `kill -9` đúng PID tab đó (không đụng tab kia) rồi
+  `dylib/mo_game.sh N`; (3) `treo/dang_nhap.py PID NICK`; (4) kiểm `Info.plist` = bản mới, tiêu đề cửa sổ có số bản. Tab đang sống (BLUEE 2.9.6) cứ để chạy, đừng tắt (mở lại sẽ gặp bản mới).
+  Tool tự mở lại game (`dieu_khien/mo_lai.py`, `tim.xu_ly_phim_chet`) khi `dang_nhap.py` thoát mã 2 vì hộp cập nhật: **DỪNG hẳn** (cờ `Tab.cap_nhat`, log "game đòi CẬP NHẬT ... DỪNG"), không thử lại / kill tiếp.
+
+- **Codex không đọc / ghi được dữ liệu trên ổ T5** (16/12/2026): `train/du_lieu/ghi`, `nd_bong`, `cache_mon` là symlink
+  sang `/Volumes/Samsung_T5`; sandbox `codex exec -s workspace-write` báo lỗi symlink, chỉ xem được ảnh, không ghi file.
+  Cách làm: chép thư mục cần chấm về máy (vd `train/du_lieu/ca_v2_cham/`) rồi cho Codex `-C` vào bản chép, xong chép
+  kết quả về.
+
+## App báo "can't use this version ... with this version of macOS" (16/12/2026)
+
+- `SacNuocTool.app` chép từ máy khác có binary `minos 27.2`, máy này macOS 26.6.2 (Info.plist ghi 14.0 nên không lộ).
+- Xem: `otool -l <app>/Contents/MacOS/<file> | grep -A4 LC_BUILD_VERSION`.
+- Sửa: build lại trên máy đang dùng: `~/SacNuocAutoClick/build_app.sh` (ghi đè app: hỏi người dùng trước). Binary khác (`key`, `keyrec`, `winid`) gặp tương tự thì `swiftc -O` lại.
+
+## Cờ gán lúc chạy không tới module đã `from ... import` (17/12/2026)
+
+- `chay.py tap1` / `tim.chay_tap1` đặt `hang_so.PHONG_RIENG = True` SAU khi `nhan_dien/nhin_ban.py` đã `from chung.hang_so import PHONG_RIENG` → bản chép trong nhin_ban luôn False → `THAN_RIENG` (nhận mũ đỏ bị mép cắt làm mình ở phòng riêng) **chưa từng chạy trong trận thật**: tu12 vẫn mù 43–78 s đầu trận ở hốc hàng 0–1 (9/10 lượt farm tệ 16/12, lô 00:12 17/12), quả bóng đầu 55–83 s.
+- Sửa: đọc `hang_so.PHONG_RIENG` lúc gọi (`nhin_ban.toi_o_vien`). Phát lại 17 lượt: quả đầu (tính từ 0 s) 10 lượt mù ~60 s → 4–6 s.
+- Bài học: cờ nào gán lúc chạy (không phải env) thì module dùng nó phải đọc `hs.TEN` lúc gọi (như `chan_dung.py`), không `from hang_so import TEN`. Đo phát lại nhớ đặt env `PHONG_RIENG=1` cho lượt tap1.
+
+## BLUEE mang nhầm bộ BOT 2000 từ ~17/12 01h (17/12/2026)
+
+- BLUEE (ô 1 Bóng điều khiển, 2 Đinh, 3 Khiên tự động đôi, 4 Khiên tự động, 5 Khiên, 6 Khiên Plus, 8 Kim; không Radar, Kim nằm ô 8) từ ~17/12 01h (sau lần BOT 2000 / xếp lại) tới 09:51 17/12. Não bấm "Radar" = phím 1 → thực ra là **Bóng điều khiển** → tự nổ (GHI_CHU "Trúng sớm đầu trận"). HLM36 vẫn đúng bộ darkhero nên không bị.
+- Sửa 17/12 09:51: `xep_do.py 29349 darkhero` ngay ở phòng chờ (CÁ NHÂN bấm được ở phòng chờ, không cần về sảnh), 8 lần kéo ~15 s, `--thu` báo "ô đã đúng kiểu darkhero".
+- Bài học: trước mỗi lô nên kiểm thanh vật phẩm / ô 1–8 (`xep_do.py PID darkhero --thu`, không bấm gì ngoài mở bảng): ô 1 phải là Radar, ô 4 Kim. Đề xuất: `chay.py tap1` tự chạy bước này đầu lô, thiếu Radar / Kim thì log cảnh báo.
+## 6. Sửa não theo luật 38, xếp theo lợi/công
+
+Ước tính trên **9 lần trong danh sách**. Số ca là cơ hội tránh, có trùng, chưa kiểm chứng bằng phát lại. Đường dẫn tính từ `train/`.
+
+| Ưu tiên và quy tắc | Ca có thể tránh | Rủi ro | File / hàm |
+|---|---|---|---|
+| 1. Không cho lệnh cuối đưa thân vào ô nguy mới, kể cả khi đang thoát, đổi hướng hay nhấp ngắn. | 2–4 (0229, 0584, có thể 0316, 0654) | Kẹt nếu mọi hướng đều nguy | `nao/cua_goc.py::Cua.an_toan/duyet_lenh` |
+| 2. Chọn đường tới ô sạch không xuyên ô sắp nổ, kể cả khi dự tính còn kịp. | 1–2 (0229, 0488) | Có thể phải chờ tia tan | `nao/nguy_hiem.py::Ban.tim_cho/_bfs` |
+| 3. Lắc chỉ trong phần ô an toàn, tính cả quãng trôi của thân. | 1 (0472) | Ít hướng lắc sát biên | `nao/di_o.py::DiO._lac_nhe/quy_dao`, `nao/cua_goc.py::Cua.danh_gia` |
+| 4. Giữ dải Radar liên tục qua phần bị che tới khi tia tan, dừng ở vật chắn thật. | 1–3 (0654, 0747, 0792) | Nền giả hoặc thùng bị đọc sai làm mất lối | `nhan_dien/nhin_ban.py::lan_radar`, `nao/nguy_hiem.py::Ban.cap_radar/gio_no` |
+| 5. Bỏ đặt nếu đường rút duy nhất phải xuyên tia của bóng khác đã biết. | 0–1 (0488), không bảo đảm 0259 vì máy đặt sau | Giảm farm nếu tầm dự đoán quá dài | `nao/nguy_hiem.py::Ban.thu_dat` |
+
+Vẫn cho đi tự do giữa ô sạch, một ô trú tới kịp là đủ. Không cấm theo khoảng cách tới máy. Khi thân đang nguy, `Cua.an_toan` xét giao tia và đường thoát nhưng bỏ kiểm tra `u.moi`. Nhánh `it_nguy` cũng có thể chọn bước lấn ô nguy. Ví dụ 0229 lúc 22,09 s, `xuyen` đã ghi (12,8) sắp nổ, cửa chỉ rút ngắn lệnh xuống thành xung 0,08 s.
+
+## 7. Chưa chắc và dữ liệu thiếu
+
+- `dh` là vị trí máy từ `ke_dich`, không phải tập ô nguy. `radar` chỉ ghi số ô, `goc.vao` mô tả lệnh trước khi đổi. Không thể suy toàn bộ vùng cấm từ ba trường này.
+- 0447 chưa đủ chứng cứ cho dame mới. Bóng sau buồm, thứ tự kích nổ và thời điểm chạm sát ranh còn sai số giữa khung. Các đợt bổ sung không có thư mục ca riêng. Số đếm phản ánh những đợt có bằng chứng, chưa bảo đảm hết mọi va chạm.
+- Không cộng sự kiện `_bo_lo` thành dame. Hai món HLM36 lúc 81,2 s hiện sau gục. Đoạn BLUEE chậm 58,2–59,4 s trùng lúc bị nhốt. Không lấy cố định 0,5 s/ô để khẳng định kịp né vì `CO_CHE.md` đã đính chính số đó gồm cả đứng yên.
+
+## 8. Câu hỏi
+
+Không cần quyết thêm về lối chơi. Luật 38 đủ để áp dụng các đề xuất trên.
+
+ERROR: Your workspace is out of credits. Ask your workspace owner to refill in order to continue.
+ERROR: Your workspace is out of credits. Ask your workspace owner to refill in order to continue.
+tokens used
+28,630

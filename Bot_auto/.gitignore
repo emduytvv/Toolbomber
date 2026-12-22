@@ -1,8 +1,12 @@
 __pycache__/
 *.pyc
-do_dac/ban_ghi/
-san_boss/ban_ghi/
-san_boss/nhat_ky.jsonl
+# người dùng 22/12/2026: đẩy bản ghi trận (bộ lọc / chấm lô cần) + bản ghi boss; chỉ bỏ ảnh chụp boss (nặng, không dùng lại)
+san_boss/ban_ghi/*_anh/
+# bản não đóng băng (danh_lo.py / dựng lại bằng git archive; có liên kết vòng)
+do_dac/ban_ghi/ban_lo/
+do_dac/ban_ghi/nao_dong_bang/
+san_boss/ban_ghi/dong_bang_*/
+san_boss/*.khoa
 san_boss/DUNG
 bo_nho/do/*.npz
 # video pro 19/12/2026: file nang

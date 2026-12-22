@@ -1,0 +1,1 @@
+LUẬT: chỉ đọc; không sửa .py / .json; không chạy tool game, không gửi phím / chuột; chỉ ghi DUY NHẤT file được giao. Tiếng Việt có dấu, ngắn gọn. Ảnh là ảnh chụp cửa sổ game (xem bằng công cụ xem ảnh nếu có); nếu không xem được ảnh thì nói rõ ở đầu file và chỉ dựa vào quyet_dinh.

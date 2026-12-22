@@ -5,7 +5,7 @@
     python xep_boss.py PID xep      # 3 cú kéo từ bộ cũ: Lò xo ô 2 -> ô góc trống; Khiên Plus (góc 4) -> ô 2; Khiên (góc 5) -> ô 8. Kiểm từng cú
     python xep_boss.py PID bo TÊN [thu]      # xếp 8 ô số theo BO[TÊN]: đọc 24 ô từ BỘ NHỚ, tự tính các cú kéo đổi chỗ, kiểm từng cú bằng ảnh (đúng 2 ô đó đổi); thu = chỉ in, không kéo
                                              # bộ nhớ chỉ cập nhật ô khi VÀO TRẬN: chạy ngay sau 1 trận, và kiểm lại bằng o_do của trận kế
-    python xep_boss.py PID tui MÓN Ô [thu]   # kéo 1 món TỪ TÚI vào ô số đang TRỐNG, vd: 54943 tui nhan_sam 7 (tên theo treo/mau/tui/); thu = chỉ tìm, không kéo. Nick phải ngoài trận và không có nick.py đang chạy
+    python xep_boss.py PID tui MÓN Ô [thu]   # kéo 1 món TỪ TÚI vào ô đang TRỐNG (ô số 1-8 hoặc ô góc g0-g15), vd: 54943 tui nhan_sam 7 (tên theo treo/mau/tui/); thu = chỉ tìm, không kéo. Nick phải ngoài trận và không có nick.py đang chạy
     python xep_boss.py PID doi TỪ TỚI [thu]   # kéo món ở ô TỪ sang ô TỚI (2 ô đổi chỗ); ô số 1-8 hoặc g0-g15 (ô góc, thứ tự O_GOC của treo/xep_do.py); thu = chỉ chụp ảnh ANH_BOSS/doi_truoc.png
 (bộ cũ) Ô 1 Radar, 3 Đinh, 4 Kim, 5 Sâm, 6 Bóng điều khiển, 7 Khiên đội vốn đã đúng nên để nguyên. Ảnh ở $ANH_BOSS. Không bấm XÓA / TRANG BỊ.
 """
@@ -20,6 +20,7 @@ ANH = os.environ.get("ANH_BOSS", "/tmp/san_boss"); os.makedirs(ANH, exist_ok=Tru
 BO = {"cu": ("radar", "glue", "pin", "needle", "ginseng", "remote", "tshield", "shield"),                # tới 19/12/2026 13:00
       "moi": ("spring", "tshield", "shield", "glue", "remote", "pin", "dart", "needle")}                  # người dùng + main 19/12/2026: món bấm gấp ở ô số; Radar, Sâm, Khoan ra bảng V
 BO["moi2"] = BO["moi"] + ("ginseng", None, None, None, "scanner")      # như "moi", thêm Sâm và Kính vào ô góc cách con trỏ 2 mũi tên (Radar đã ở ô 21 cũng 2): mở bảng V nhanh hơn 0,08 + 0,04 s
+BO["phu"] = BO["moi"][:6] + ("ginseng", "needle") + (None,) * 12 + ("radar",)      # nick phụ cày vàng (người dùng 20/12 ~09:30 "đồng bộ"): y bộ "moi" của MxD, riêng ô 7 là Sâm (bấm gấp lúc boss gục), Radar ở ô 21 như MxD
 NHO_MAN = (3, 2, 1, 0, 6, 7, 4, 5, 9, 8, 11, 10, 12, 13, 14, 15)      # ô góc thứ k trong bộ nhớ -> ô góc thứ mấy trên màn túi (đối chiếu hình học với mon/bam.py O_GOC)
 def cho(k): return k + 1 if k < 8 else ("g", NHO_MAN[k - 8])          # chỉ số o_do -> vị trí trên màn
 
@@ -116,7 +117,7 @@ def main(pid, che_do):
 
 if __name__ == "__main__":
     if len(sys.argv) > 4 and sys.argv[2] == "doi": sys.exit(doi_cho(int(sys.argv[1]), sys.argv[3], sys.argv[4], "thu" in sys.argv[5:]))
-    if len(sys.argv) > 4 and sys.argv[2] == "tui": sys.exit(tu_tui(int(sys.argv[1]), sys.argv[3], int(sys.argv[4]), "thu" in sys.argv[5:]))
+    if len(sys.argv) > 4 and sys.argv[2] == "tui": sys.exit(tu_tui(int(sys.argv[1]), sys.argv[3], ("g", int(sys.argv[4][1:])) if sys.argv[4][0] == "g" else int(sys.argv[4]), "thu" in sys.argv[5:]))
     if len(sys.argv) > 3 and sys.argv[2] == "bo" and sys.argv[3] in BO: sys.exit(xep_bo(int(sys.argv[1]), sys.argv[3], "thu" in sys.argv[4:]))
     if len(sys.argv) < 3 or sys.argv[2] not in ("doc", "xep", "keo2"): print(__doc__); sys.exit(2)
     sys.exit(main(int(sys.argv[1]), sys.argv[2]))

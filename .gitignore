@@ -15,3 +15,14 @@ cap/log/
 
 # ảnh sinh lại được (kiem_tra/ve.py)
 train/kiem_tra/ve/
+
+# người dùng 22/12/2026: bot2000 và BOT 800 không đẩy lên nữa (file vẫn ở máy)
+bot2000/
+BOT800.md
+TOI_UU.md
+toi_uu/
+# train/ (bot nhìn ảnh, đã dừng): đẩy code + ghi chú (do_dac/phong_do.py dùng train/dieu_khien), bỏ ảnh / dữ liệu nặng
+train/du_lieu/
+train/kiem_tra/anh/
+train/kiem_tra/nd_bong/
+train/kiem_tra/nd_than/

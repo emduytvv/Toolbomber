@@ -12,6 +12,7 @@ Admin game thỉnh thoảng sửa giao diện: thấy lệch thì đo lại và 
 - Mở game bằng `~/SacNuocAutoClick/autoclick.sh 1 start` (có dylib để bấm chuột ngầm). Hiện game **tự đăng nhập**
   bằng tài khoản đã lưu, rồi tự vào kênh cũ: ngày 15/12/2026 mở xong khoảng 10 s đã ở sảnh "Tự do · Kênh 6", có
   chữ "Đã vào kênh Tự do · Kênh 6".
+- **Đổi từ kênh khác về Tự do – Kênh 6 (đo 20/12/2026, game 3.0.1, HLM36 đang ở "Siêu cấp · Siêu cấp 4"):** ở sảnh bấm ← (116, 615) → màn chọn kênh (thẻ đang chọn là SIÊU CẤP) → bấm thẻ TỰ DO (506, 205) → bấm Kênh 6 (676, 442), ~3 s sau vào sảnh. Ở kênh Siêu cấp nút TẠO PHÒNG mở bảng phòng **Leo hạng** (Đội 1:1 / 2:2 / 3:3, không có thẻ ĐẤU TRƯỜNG; HỦY ở (458, 422)): tool tạo phòng Đấu trường sẽ báo "dựng phòng hỏng".
 - Người dùng chơi ở **Tự do – Kênh 6**. Có lần mở game là vào thẳng sảnh, có lần dừng ở **màn chọn kênh** (2 lần mở
   lại ngày 15/12/2026): bấm Kênh 6 (676, 442), ~2,5 s sau vào sảnh. Màn chọn kênh: thẻ ANH HÙNG, TỰ DO (đang chọn,
   cam), SIÊU CẤP, ĐẶC BIỆT, SỰ KIỆN ở y ~215; danh sách kênh 2 cột: Kênh 1/2 y 336, 3/4 y 392, 5/6 y 442; cột trái
@@ -93,6 +94,7 @@ Admin game thỉnh thoảng sửa giao diện: thấy lệch thì đo lại và 
 
 - **Hộp thoại đang mở: i32 ở 0x7bc3f0** (0 không, 7 TẠO PHÒNG, 8 nhập số phòng, 11 menu CÀI ĐẶT, 24 hỏi thoát trận, 32 LỰA CHỌN); màn ở 0x7bc3fc.
   Phòng đang ở: json 0x7bca58 → mã phòng, chế độ, từng người + `ready` + mã nhân vật (`vung_boss.doc_phong`). Cần ảnh rất ít.
+- **Vào bằng mã:** phòng "R413" gõ số là đủ; phòng "S41" (S + 2 số) phải gõ CẢ CHỮ "S41", gõ "41" thì hộp đóng mà vẫn ở sảnh (20/12: gõ số hỏng hết, gõ đủ vào 5 / 5).
 - **Enter = XÁC NHẬN** ở bảng TẠO PHÒNG, số phòng, hỏi thoát. **Esc = đóng hộp** (ở sảnh; trong trận Esc không mở hộp nào). **F5 ở nick khách = SẴN SÀNG**.
 - Tạo phòng Đại chiến: bấm TẠO PHÒNG → Enter, ~0,25 s (thẻ nhớ lần chọn trước; kiểm `mode` = FFA).
 - **Vào phòng bằng mã, không cần bấm TIN NHẮN, không cần là bạn bè**: CÀI ĐẶT → Cài đặt → "Vào bằng mã" (437, 328) → đưa số (`go`) → Enter.
@@ -272,3 +274,12 @@ Khung chat dưới trái, ô nhập "Nhập tin nhắn rồi bấm Enter…" ~(2
 
 Thỉnh thoảng game đứng hình vài giây (chờ máy chủ), cú bấm bị mất. Sau 1,5 s mà màn của cú bấm trước vẫn còn thì bấm
 lại. Lệnh `1lan` của dylib nằm chờ tới khi game chạy lại, không mất.
+
+## Phòng chờ Đại chiến: màu đội, khoá ô trống (đo 20/12/2026, 3.0.1, toạ độ 800)
+- **CHỌN ĐỘI:** 8 ô màu ở y 331, x = 505 + 36 × k: 0 đỏ, 1 vàng, 2 cam, 3 lá, 4 ngọc, 5 lam, 6 tím, 7 hồng; ô đang chọn có dấu tick. Bấm trái là đổi ngay (~0,1 s), chọn trước khi SẴN SÀNG.
+  Bộ nhớ: json phòng 0x7bca58 `players[].team`: đỏ 1, vàng 2, **lam 0** (màu khác chưa đo). Chủ phòng giữ màu giữa các phòng, khách vào phòng mới thường bị đổi màu.
+- **Ô TỰ ĐỘNG (cạnh nút BẮT ĐẦU / SẴN SÀNG):** bật thì nick vào phòng là sẵn sàng ngay, và **sẵn sàng rồi thì không đổi được màu đội** (20/12 10:55–11:45: 507 vòng sai màu đều có nick tự sẵn sàng [SUY RA từ số đo, chưa chụp ô]). Tỉ lệ ra boss không đổi.
+- **Khoá ô trống (chủ phòng):** bấm TRÁI ô trống = "Khoá ô", bấm lại = "Mở ô"; chuột phải = thêm máy (khác phòng Đấu trường: ở đó bấm trái là thêm máy). Tâm ô x = 75 / 181 / 287 / 393, y 175 (ô 0–3) và 318 (ô 4–7).
+  Bộ nhớ: `room.closed` = mặt nạ bit các ô khoá (khoá ô 3–7 = 248), `room.cap` = số chỗ còn lại.
+- **Màn chọn kênh** (màn 1): mũi tên (285, 112) / (517, 112) đổi trò chơi Boom / Hidden Catch; bấm lạc chỗ nút TẠO PHÒNG lúc đang ở màn này là sang Hidden Catch, bấm (517, 112) để về rồi chọn Kênh 6 (676, 442). Kênh Tự do: "Ai cũng có thể vào".
+- Trận thường thoát sau khi đã bắt đầu: nick còn lại cuối cùng được xử THẮNG (hộp 10), ~9 s sau game tự đưa về phòng. "Trận dưới 30 giây có người bỏ: không tính thưởng."

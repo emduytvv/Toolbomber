@@ -18,7 +18,14 @@ Máy có **6 level**, từ thấp tới cao. **Máy mới thêm vào phòng luô
 | Siêu khó | 1600 | ? | |
 | **Cực khó** (cao nhất) | **2000** | **4–6 dame**, phần lớn 6 | BOT 2000 đánh mức này. Macro BOT 800 không thắng được |
 
-- Từ Thường lên Cực khó: bấm mũi tên lên **3 lần**; xuống Rất dễ: bấm xuống 2 lần (suy từ thứ tự, chưa đếm thử).
+- Từ Thường lên Cực khó: bấm mũi tên lên **3 lần**; xuống Rất dễ: bấm xuống **2 lần** (**đếm thật 21/12/2026**, game 3.0.1, cửa sổ 1200, nick HLM36:
+  sau lần bấm 1 chữ vàng hiện "Dễ", sau lần 2 hiện "Rất dễ"; ảnh ở `Bot_auto/do_dac/ban_ghi/mau_cap/20261221_051716/`).
+- **Biểu tượng 3 cấp thấp (21/12/2026, vùng 20×20 dưới chữ LEVEL):** Thường = nắp XANH DƯƠNG + hình sao; Dễ = nắp CAM / VÀNG + bình tròn hồng nhạt;
+  Rất dễ = nắp XÁM / TRẮNG + cùng bình tròn đó. Dễ và Rất dễ chỉ khác MÀU NẮP nên điểm khớp mẫu rất gần nhau (Dễ–Rất dễ 0,915; Thường–Dễ 0,77;
+  Thường–Rất dễ 0,81): phân biệt phải kèm phép kiểm màu nắp. Tên cấp (chữ vàng) hiện ngay sau cú bấm mũi tên, còn thấy sau 0,1 s; lúc vừa thêm máy thì không có chữ.
+- **Máy Rất dễ / Thường tự chết sớm (đo 21/12/2026, 9 trận phòng khoá 2 máy, HLM36 chỉ né + phá thùng, không đánh):** máy yếu hay tự nhốt mình
+  bằng bom của chính nó (có con bị nhốt ở giây 7,7), bị nhốt mà không ai cứu thì ~6 s sau chết, hết máy là hết trận. 8 / 9 trận hết ở giây 30–70
+  (1 trận đủ 180 s). Cần trận dài (để đo, để tập) thì dùng máy **Cực khó** (có khiên tự động + tự thoát nhốt): 1 máy Cực khó sống đủ 180 s.
 - Lúc thêm máy game hiện dòng "Đấu với máy: không tính thưởng vàng/EXP." nhưng người dùng nói thắng vẫn được vàng như bảng.
 
 "Dame" = một lần làm máy dính đòn. Máy **không có máu**: mỗi lần dính, máy dùng 1 món phòng thân (bật khiên, hoặc bị
