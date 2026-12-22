@@ -8,7 +8,8 @@ Kết quả thô: `o_*.txt` (phát lại), `c_*.txt` (cảnh).
 - **Khâu tụt = VÒNG 2 QUẢ**, ở cả hai bước. Vòng bắt đầu giảm 56 → 38 (`khong_muc_tieu` 82 → 126). Vòng đã bắt đầu ít xong hơn: 54 % → 26 % (bỏ sau quả 1 tăng 46 → 74 %).
   Gốc múa không ít đi (239 → 218). Giờ tới ô cũng không trễ: lỡ giờ 19 → 17, dư lúc bấm như cũ.
 - **Quả cuối ≤ 0,35 s tụt chỉ là hệ quả cơ cấu.** Quả cuối của vòng 2 xong vẫn sát (93 → 80 %). Vòng 2 xong ít đi nên phần lớn quả cuối là k = 1, mà nhóm này vốn chỉ ~20 % sát.
-- **Chưa tìm thấy công tắc nào gây ra.** Đã thử phát lại có hoãn, cảnh 3 s, cảnh 3 s có hoãn và cảnh 15 s. Không công tắc nào làm ít vòng một cách ổn định.
+- **Chưa tìm thấy công tắc nào gây ra.** Đã thử phát lại có hoãn, cảnh 3 s, cảnh 3 s có hoãn và cảnh 15 s. Không công tắc nào làm ít vòng một cách ổn định;
+  tắt cả gói điểm nửa ô ở cảnh 15 s lô 24 vẫn chỉ 23 % gốc nối (mặc định 22 %, 69a8198 33 %).
   Não 3e840e1 so với 69a8198: phát lại ngang nhau; cảnh lô 21 não mới hơn; cảnh lô 24 ngang ở 3 s, kém ở 15 s, nhưng phần kém dồn vào 1 trận (152551).
   Tình huống trận đổi số nối tới ~45 %. Đây là thứ lớn nhất, nhưng chính nó lại sinh ra từ cả trận não đã chơi, nên không tách được bằng cảnh.
 - **Ba lần hết đường của lô 24 đều xảy ra ngay sau một vòng 2 bỏ dở sau quả 1.** Trên cùng quỹ đạo, 69a8198 cũng khai hết đường đúng 3 giây đó.
@@ -55,10 +56,12 @@ Lô 24, cộng 3 trận. Trận thật: vòng 2 bắt đầu 38, xong 10.
 | tắt giu_diem_cuu | 401 | 220 | 9 | 29 / 9 | 41 | 680 | 116 | 3 |
 | tắt ca_duong | 395 | 208 | 9 | 30 / 9 | 39 | 624 | 118 | 3 |
 | re_lan 1 | 403 | 221 | 9 | 30 / 9 | 42 | 627 | 113 | 3 |
+| tắt mot_cot | 398 | 221 | 9 | 29 / 8 | 41 | 679 | 118 | 3 |
+| tắt quet_chung | 404 | 223 | 9 | 29 / 8 | 38 | 683 | 117 | 3 |
 | 3e840e1 trên quỹ đạo LÔ 21 | 477 | 244 | 8 | **46 / 27** | 34 | 709 | 92 | 0 |
 | 69a8198 trên quỹ đạo LÔ 21 | 495 | 256 | 7 | 45 / 26 | 35 | 0 | 87 | 0 |
 
-Chưa chạy (đã cắt để giữ ngân sách): tắt mot_cot, tắt quet_chung, re_lan 0, tắt diem_nua_o (phát lại).
+Chưa chạy (cắt để giữ ngân sách): re_lan 0, tắt diem_nua_o ở phát lại (cảnh có chạy, xem mục 3).
 - Trên cùng quỹ đạo, các bản và công tắc quyết vòng gần như y hệt nhau (±2 vòng). Công tắc chỉ đổi số quả múa: `tren_nhe` thêm 44 Space.
 - Quỹ đạo quyết gần hết: quỹ đạo lô 21 cho 27 / 46 vòng xong, quỹ đạo lô 24 chỉ 9 / 29, dù cùng một não.
 - `noi_giua` ghi 600–700 lần nhưng lỡ giờ không tăng.
@@ -83,11 +86,15 @@ Chưa chạy (đã cắt để giữ ngân sách): tắt mot_cot, tắt quet_chu
 |---|---|---|---|---|---|---|---|---|
 | 3e840e1 mặc định | 24 | 372 | 217 / 48 (22 %) | 54 | 20 / 38 | 12 | 2 | 0 |
 | 69a8198 | 24 | 401 | 208 / 68 (33 %) | 67 | 30 / 47 | 16 | 2 | 0 |
+| tắt ca_duong | 24 | 377 | 205 / 48 (23 %) | 53 | | | 1 | 0 |
+| tắt vong_mem | 24 | 368 | 212 / 45 (21 %) | 54 | | | 2 | 0 |
+| tắt diem_nua_o (cả gói) | 24 | 388 | 219 / 51 (23 %) | 60 | | | 2 | 0 |
 | 3e840e1 mặc định | 21 | 383 | 198 / 62 (31 %) | 74 | 32 / 50 | 20 | 0 | 0 |
 | 69a8198 | 21 | 390 | 205 / 51 (25 %) | 69 | 31 / 48 | 18 | 1 | 0 |
 
 Ở lô 24, phần kém của 3e840e1 dồn vào trận 152551: gốc nối 12 / 75 so với 31 / 69. Hai trận còn lại ngang nhau (23 / 73 so 24 / 70; 13 / 69 so 13 / 69).
-Tắt ca_duong ở 152551 cho 20 / 70, nằm giữa hai bản. Các cảnh 15 s còn lại (tắt vong_mem, tắt diem_nua_o) chưa xong khi viết; xem `c_l24_tat_*_dai.txt`.
+**Tắt từng công tắc, kể cả tắt cả gói điểm nửa ô, đều KHÔNG kéo lô 24 về mức 69a8198** (21–23 % so 33 %). Vậy phần hơn của 69a8198 ở cảnh 15 s lô 24
+không do gói nửa ô. Có thể do những sửa luôn bật (`mon.giu_mat_bo`, `giu_diem_cuu` đọc cả khi tắt diem_nua_o, sửa trong `quyet`), hoặc do cảnh dài phân kỳ (nhiễu).
 - Cộng hai lô ở cảnh 15 s: não mới 110 / 415 gốc nối (26,5 %), 128 quả nối; 69a8198 119 / 413 (28,8 %), 136 quả nối. Tức kém ~6 %, trong khi trận thật kém ~45 %.
 - Cảnh chỉ cho thấy não mới, ĐẶT VÀO CÙNG TÌNH HUỐNG, không nối kém hơn rõ rệt. Cái khác giữa lô 21 và lô 24 là bản thân tình huống.
   Cùng não 3e840e1, cảnh 3 s ở tình huống lô 21 cho 119 quả nối / 36 vòng xong; ở tình huống lô 24 chỉ 81 / 16.
