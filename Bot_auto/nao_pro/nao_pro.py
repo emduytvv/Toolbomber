@@ -1264,7 +1264,7 @@ class NaoPro(VongNoi, BoNao):
     dno = None
     def _huong_diem(self, duong, i0, x, y, v, giu):
         """Thay _huong_nc khi bật nua_o.diem_nua_o. Đường theo ô, việc, đích, cửa: như cũ; chỉ đổi ĐIỂM NHẮM trong ô (trả None = trục đó về tâm như cũ, _huong0 đi tiếp cách cũ).
-        Khác _huong_nc: (1) mọi việc đi bình thường, kể cả đi TỚI ô nối khi đang có vòng (dno.co_vong); (2) chỉ xét làn bên / làn dưới của dno.nhin ô trước mặt, không đòi cả quãng;
+        Khác _huong_nc: (1) mọi việc đi bình thường, kể cả đi TỚI ô nối khi đang có vòng (dno.co_vong); (2) xét dno.nhin ô trước mặt, riêng cột bên có tia phải trống cả quãng;
         (3) đường hàng không bỏ chỉ vì hàng dưới còn đợt tia ở xa (lan_ngang_diem); (4) px được đi thêm như _huong_nc (2 px; việc dno.thong_tha lúc sạch, ngoài farm: dnc.tra_thong_tha), tức đường không dài ra;
         (5) đứng chờ ở điểm nửa ô với các việc dno.dung_viec; (6) món cần nhặt: chỉ trục ngang về tâm (lệch xuống <= 12 px vẫn nhặt: SO_DO M). Mọi thước / quãng trôi / trượt / thoát dùng lại của _huong_nc."""
         c = self.dnc; dm = self.dno; san = self.san; now = self.now; viec, dich = self.dang; cua = self.cua; nl = cua.nl
@@ -1285,8 +1285,8 @@ class NaoPro(VongNoi, BoNao):
         on_cot = giu in (2, 3) and c["dx_giu"][0] <= abs(ex) <= c["dx_giu"][1]
         chan_vao = "toc_doi" if now - self._toc_cu[1] < c["toc_on"] else "may_ban" if self.dt_mau > c["nhip_dai"] else ""
         i, t, roi = duong[0]
-        if i == i0 and (len(duong) == 1 or roi - t > 0.03):                    # ---- đứng chờ: như _huong_nc, thêm việc
-            if not c["dung"] or viec not in dm["dung_viec"] and not dm["luon"] or not sach: return self._dnc_ghi(None, False, i0, "")
+        if i == i0 and (len(duong) == 1 or roi - t > 0.03):                    # ---- đứng chờ: luon chỉ áp khi đi
+            if not c["dung"] or viec not in dm["dung_viec"] or not sach: return self._dnc_ghi(None, False, i0, "")
             if chan_vao and not on_cot: return self._dnc_ghi(None, False, i0, chan_vao)
             X, s, ly = duong_nc.diem_dung(san, c, nl, x, y, i0, now, cho, tra, tt[1] if tt and tt[0] == "cot" else None, giu)
             if X is None: return self._dnc_ghi(None, False, i0, ly)

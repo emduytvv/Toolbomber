@@ -1167,6 +1167,57 @@ def kiem_diem_nua_o():
     xem("(d) tia ở ô mình ĐANG cháy (thân giữa ô đã dính): tới điểm trú không kịp, không chọn; tia sau 0,2 s: chọn; đứng (5,5) đã sạch: không thêm chỗ trú ở ô kề (chỉ thêm khi sớm hơn mọi ô sạch)", khong and khong2, khong, khong2)
     n3, _ = nao(ban(5, 6), bong=[(8, 6, 2.6, 4)], dno={"tru": False}); m3 = n3.ban.minh; kq3 = n3.san.tim2(m3.x, m3.y)
     xem("(e) dno.tru tắt: không có khoá chỗ trú, lớp San như cũ ((5,6) chỉ sạch SAU đợt tia)", kq3.khoa_sach.get(i) != i * 16 + 15 and "Tru" not in type(n3.san).__name__ and kq3.sach.get(i, 9) - n3.now > 0.5, type(n3.san).__name__, kq3.sach.get(i))
+    # Ô 97. Tách chỗ bịt xa khỏi nguy cơ trượt ngay ở bước 97 → 112.
+    import di_dung
+    def sat_cot(chan, tia):
+        n, _ = nao(ban(7, 6, [(8, 9, "x")] if chan else []), lech=(17, -4))
+        n.dang = ("cho", 157)
+        s = n.san
+        # Đã đi làn phải từ nhịp trước. Nếu chưa chọn làn, luon có thể chọn luôn bên trái.
+        n._huong(s.tim2(317, 252).duong(157), 97, 317, 252, s.v, 2)
+        s.khoang[tia] = [(n.now - 0.01, n.now + 0.49)]
+        s.sach_tu[tia] = n.now + 0.49
+        h = n._huong(s.tim2(317, 256).duong(157), 97, 317, 256, s.v, 2)
+        return n, h
+    n, h = sat_cot(True, 158)
+    xem("cột bên có tia ở cuối quãng, ô 143 bịt từ ô thứ tư: về tâm ngay", h == 1, h)
+    for chan in (True, False):
+        n, h = sat_cot(chan, 98)
+        # Nếu tiếp tục xuống, sau 12,5 ms thân ở (317,260). Bom mới xuất hiện ngay lúc đổi phím.
+        s = n.san
+        s.bong.add(112)
+        p = di_dung.diem_truot(s, 317, 260, 2, s.v * n.dnc["tre_p95"], n.now + 0.0125)
+        dt = nua_o.chong(*p, [98])
+        xem(f"tia 98, bom bịt 112 giữa bước (chặn 143 = {chan}): phím xuống cũ trượt 331,66 px², phải rời làn trước",
+            abs(dt - 331.66) < 0.01 and h == 1, p, dt, h)
+    # Nếu bom đã hiện và đường mới đi lên, hướng xuống cũ vẫn có thể trượt phải.
+    n.now += 0.0125
+    s.now = n.cua.now = n.now
+    n.dang = ("cho", 52)
+    doi = s.tim2(317, 260).duong(52)
+    h = n._huong_diem(doi, 97, 317, 260, s.v, 2)
+    xem("bom 112 đã hiện, tìm lại qua 82: không chọn làn khi phím xuống cũ còn trượt vào tia 98",
+        doi[0][0] == 82 and h is None, doi, h)
+    # Ở mép phải 97, thân chỉ chạm một phần tia 112. Đứng ở +8 thì qua thước, trôi khi phanh thì dính.
+    n, _ = nao(ban(7, 6), lech=(14, 6.2))
+    n.dang = ("cho", 100)
+    n.san.khoang[112] = [(n.now + 0.02, n.now + 0.47)]
+    n.san.sach_tu[112] = n.now + 0.47
+    def hang(dy):
+        return n._huong_diem([(j, 0, 0) for j in (98, 99, 100)], 97, 314, 260 + dy, n.san.v, 0)
+    ha, hb = hang(6.2), hang(6.8)
+    phanh = 268 + n.san.v * n.dnc["tre_p95"]
+    xem("tia 112 tới khi phanh: +6,2 phải xét quãng phanh, +6,8 đã trong dải giữ thì đi ngang",
+        nua_o.chong(314, phanh, [112]) >= 316 and ha is None and hb == 0, ha, hb)
+    n, _ = nao(ban(7, 6))
+    def dung(viec):
+        n.dang = (viec, 97)
+        return n._huong_diem([(97, n.now, n.now + 1)], 97, 300, 260, n.san.v, 2)
+    cho, nhat, farm = map(dung, ("cho", "nhat", "farm"))
+    n.dang = ("nhat", 143)
+    di = n._huong_diem([(j, 0, 0) for j in (112, 127, 142, 143)], 97, 300, 260, n.san.v, 2)
+    xem("luon bật: chỉ chờ đứng lệch, nhặt vẫn đi lệch trên đường tới chỗ rẽ",
+        cho is not None and nhat is None and farm is None and di in (0, 1), cho, nhat, farm, di)
     return ok
 
 
