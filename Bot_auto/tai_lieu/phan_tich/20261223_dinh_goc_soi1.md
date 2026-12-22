@@ -21,7 +21,7 @@ Không kiểm được: Đinh góc trên máy cũ / mạng chậm (chưa có cú
 ## KẾT LUẬN (B) · Giữ, sửa thêm 1–3 trước khi đánh với người; đánh tập tiếp được.
 <!-- DU -->
 
-## Phán quyết Claude chính (23/12 ~04:45)
+## Phán quyết Claude chính (23/12 ~04:29)
 - Kết luận (B) nhận: giữ Đinh góc, đánh tập tiếp được. Chưa tự dựng lại các ca "dựng" của người soi.
 - 1, 2, 3: nhận, sửa thành một việc riêng TRƯỚC KHI ĐÁNH NGƯỜI (không gấp hơn phần đi nửa ô + nối). 3: ưu tiên bỏ đòn khi tia chạm THÂN, chấp nhận sót Đinh hơn là dính.
 - 4, 5: ghi nợ.
