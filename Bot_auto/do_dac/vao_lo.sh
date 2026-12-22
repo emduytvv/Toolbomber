@@ -17,6 +17,8 @@ for i in $(seq 1 1200); do
     tha; "$PY" -u nao_pro/danh_lo.py "$@"; m=$?
     if [ $m -ne 10 ] && [ $m -ne 1 ]; then echo "XONG_LO ma $m"; exit $m; fi
     echo "$(date +%H:%M:%S) vao_lo: ma $m, thu lai"; sleep 10
+    # game treo lau o sanh bi vang ve man dang nhap (23/12/2026 ~03:57): dang nhap lai dung nick, toi da 2 lan
+    if [ ${DN:-0} -lt 2 ] && P=$("$PY" nao_pro/truoc_tran.py 2>/dev/null | grep "đang ở màn đăng nhập" | grep -o "PID [0-9]*" | grep -o "[0-9]*"); then DN=$(( ${DN:-0} + 1 )); (cd san_boss && "$PY" mo_nick.py dang_nhap "$P" HLM36 2>&1 | tail -2); fi
   fi
   sleep 3
 done
