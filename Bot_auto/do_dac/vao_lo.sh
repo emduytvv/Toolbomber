@@ -6,7 +6,7 @@ for i in $(seq 1 160); do
   if /usr/bin/python3 -c 'import fcntl,os,sys
 fd=os.open("/tmp/sacnuoc_dang_danh",os.O_RDWR|os.O_CREAT,0o644)
 try: fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
-except OSError: sys.exit(1)' && ! ls /tmp/sacnuoc_nang/*/pid >/dev/null 2>&1; then
+except OSError: sys.exit(1)' && ! { for f in /tmp/sacnuoc_nang/*/pid; do [ -e "$f" ] && kill -0 "$(cat "$f")" 2>/dev/null && echo ban; done | grep -q ban; }; then
     "$PY" -u nao_pro/danh_lo.py "$@"; m=$?
     if [ $m -ne 10 ] && [ $m -ne 1 ]; then echo "XONG_LO ma $m"; exit $m; fi
     echo "$(date +%H:%M:%S) vao_lo: ma $m, thu lai lan $i"; sleep 12

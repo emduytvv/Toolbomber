@@ -16,6 +16,25 @@
 - ~01:30 soi trước lô: không có NẶNG mới; ĐANG ĐÁNH lô 25 (log `do_dac/ban_ghi/lo25.log`).
 - Kế: **lô 25 = `danh_lo.py --cu 48c6bee --moi 99eba43 --so 8 --ten lo25`** (xen kẽ 4 + 4, lấy luôn số nền máy mới) → chấm `bang_diem.py --lo` + `do_buoc2.py` + món → gói 2 xong thì soi → lô 26.
 
+- **LÔ 25 (01:31–01:56, 8/8 sạch, máy mới, xen kẽ; cũ 48c6bee: 013159 013827 014332 014948 · mới 99eba43: 013513 014018 014633 015302):**
+  | Số | Cũ (4) | Mới (4) |
+  |---|---|---|
+  | Đi nửa ô (dòng 0) | 28,3 % | 26,5 % |
+  | Gốc nối | 46/234 = 19,7 % | 71/309 = 23,0 % |
+  | Quả cuối ≤ 0,35 s | 13/62 = 21 % | 34/76 = 45 % |
+  | Vòng 1 / 2 quả | 38 / 24 | 51 / 26 |
+  | Dính / hết đường | 1 / 1 | 3 / 0 |
+  | Nhốt do bom mình / phút | 2,31 | 2,42 |
+  | Nhốt → gục | 18,5 % | 11,3 % |
+  | Máy chết / thắng | 12 / 2 | 8 / 0 |
+  | Sân ≤ 14 thùng (giây) | 40, 28, 38, 36 | 40, 53, 31, 33 |
+  | Đinh dùng · trúng · khiên · hụt | 12·9·0·3 | **12·12·0·0** (toàn lướt) |
+  | Bóng điều khiển | 12·3·1·7 (1 chưa rõ) | 12·3·2·7 |
+  | Phi tiêu | 0 | 2·0 |
+  | Khiên bấm tay (Khiên + Khiên đội) | 9 | 5 |
+  **Cả 4 lần dính đều là ĐINH LƯỚT:** mạng máy mới nhanh, Space → nổ sớm nhất 21 ms (máy cũ 40), code giả định 35. **Nhiễu:** code NỐI hai bên giống hệt mà quả cuối 21 % so 45 %: 4 trận mỗi bên KHÔNG đủ kết luận về nối.
+- ~02:05: agent Đinh `a099c8f3639f616ab` sửa lướt theo mạng thật (đề `tai_lieu/de_bai/agent_dinh_mang_nhanh.md`); gói 2 vẫn chạy. Kế: hai cái xong → gộp → lọc → soi → lô 26. CHƯA có bản sửa Đinh thì không đánh lô.
+
 ## ★ ĐỔI MÁY 22/12/2026 ~16:45 — ĐỌC MỤC NÀY TRƯỚC (người dùng sang máy Mac kia)
 
 **Máy mới (người dùng ~17:15 báo máy mới thiếu ~/SacNuocAutoClick):** dự án clone vào **`~/BomberTool`** (nhiều script ghi cứng đường này; clone chỗ khác thì `ln -s <chỗ clone> ~/BomberTool`). `bash ~/BomberTool/dong_bo_icloud.sh keo` nay kéo cả **`~/SacNuocAutoClick`** (key, file lệnh, tao_phong_mau.npz, mau_map, chon_map.py, spawn_log — không có .venv). Rồi dựng Python: `python3 -m venv ~/SacNuocAutoClick/.venv && ~/SacNuocAutoClick/.venv/bin/pip install numpy==2.0.2 opencv-python==5.1.0.95 pyobjc-framework-Quartz==11.1 pyobjc-framework-Cocoa==11.1 pyobjc-framework-ApplicationServices==11.1 pyobjc-framework-CoreText==11.1` (máy cũ: Python 3.9.6). `key` lỗi thì `swiftc ~/SacNuocAutoClick/key.swift -o ~/SacNuocAutoClick/key`. Game phải là **3.0.2** (code đã đổi địa chỉ, `bo_nho/TOAN_BO.md` mục 17), não pro mở bằng `san_boss/mo_nick.py 3 HLM36`, phím trong game phải là Control + V (KEYS.md mục cuối; trận thử 185332 ngày 22/12 sai phím nên KHÔNG tính vào chuỗi lô), cửa sổ 1200×932 (màn hình chọn "Nhiều không gian hơn"), cấp quyền Ghi màn hình + Trợ năng + Theo dõi đầu vào cho VS Code, gỡ cờ cách ly game (SETUP.md 2.3), mở game bằng `dylib/mo_game.sh N`.
