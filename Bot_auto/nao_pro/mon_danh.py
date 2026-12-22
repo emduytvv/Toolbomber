@@ -58,7 +58,10 @@ class KhiNao:
         return r if isinstance(r, bool) else dg[0] >= self.ts["p_dinh"] and self.duoc("pin", dg, luot)
 
     def du_khien(self):
-        """được dùng khiên để CHỦ ĐỘNG đánh không: bộ 19/12 12:00 chỉ còn 2 Khiên + 1 Khiên đội nên chừa 1 cái để cứu mạng, ~40 s cuối thì xả hết"""
+        """được BẬT khiên để đứng chịu tia Đinh không (chỉ Đinh hỏi: MonDanh._mo và LapDon._p_nhe). Công tắc mon.dinh_khong_khien (người dùng 22/12/2026: "kh dùng khiên để chịu dame như vậy phí khiên"): không bao giờ;
+        Đinh chỉ còn kiểu LƯỚT, hoặc tận dụng khiên ĐANG bật sẵn vì việc khác (nhánh k > khien_can + 0,4, không hỏi hàm này).
+        Tắt = như cũ: bộ 19/12 12:00 chỉ còn 2 Khiên + 1 Khiên đội nên chừa 1 cái để cứu mạng, ~40 s cuối thì xả hết"""
+        if self.ts.get("dinh_khong_khien"): return False
         m = self.m; return m.con("khien") > (self.ts["chua_khien"] if (m.nao.ban.mau.con or 0) > self.ts["xa_khien"] else 0)
 
     def khien_lao(self, can, cho):
