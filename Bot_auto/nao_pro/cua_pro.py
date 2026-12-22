@@ -18,6 +18,48 @@ NGAY = 2.99                                                 # bóng giả địn
 TRE_HIEN = 0.09                                             # bấm Space -> bóng hiện, mạng bình thường (SO_DO.md: 83-90 ms)
 
 
+# ---- CHỖ TRÚ THEO ĐIỂM (gói 2 tư duy nửa ô 23/12/2026, công tắc vong.tron_diem; dùng chung cho cửa thả quả nối và lúc trốn sau khi thả) ----
+TRON = {
+    "dy": 12.0,                       # px lệch XUỐNG của điểm trú kiểu "duoi" (tia ngang hàng mình còn 32 x 4 = 128 px²; hàng dưới phải sạch)
+    "dx": 22.0,                       # px lệch NGANG của điểm trú kiểu "ben" (tia cột mình còn 14 x 15 = 210 px², xê 4 px 270; cột bên phải sạch)
+    "troi": 0.0285,                   # s trôi khi đổi phím (= dnc.tre_p95): vùng đứng chừa hai đầu
+    "lac": 3.0,                       # px thêm cho quãng lắc dọc
+    "han": 0.9,                       # s: các đợt tia bắt đầu trong ngần này giây thuộc "đợt đang trốn"; phải đứng yên được tới khi chúng tắt hẳn
+    "o_ben": 0.6,                     # s: ô bên không có đợt tia nào bắt đầu trong ngần này giây thì được coi là chỗ tới (còn đợt sau thì phải đi tiếp được từ đó)
+    "du_du": 0.2,                   # s: ô sạch kiểu cũ đã dư ngần này thì khỏi tìm điểm
+}
+_NHO_VUNG = {}
+
+
+def _vung_yen(loai, s, nong, v, c, troi, lac):
+    """vùng đứng (px so với tâm ô mốc) của điểm trú có qua thước nua_o.dinh ở mọi điểm không; nong = tập (dc, dr) ô có tia quanh ô mốc. Nhớ theo hình -> (vùng, được)"""
+    k = (loai, s, nong, round(v), round(troi, 1)); r = _NHO_VUNG.get(k)
+    if r is None:
+        from duong_nc import _moc
+        dai = 2 * troi + lac
+        if loai == "duoi": z = (-(troi + 1.5), troi + 1.5, TRON["dy"] - 1.0, TRON["dy"] + dai)
+        else: a, b = TRON["dx"] - 1.0, TRON["dx"] + troi + 1.5; z = (*((a, b) if s > 0 else (-b, -a)), *((1.0 - dai, 1.0) if loai == "ben_tren" else (-1.0, 1.0) if loai == "ben_tuong" else (0.0, dai)))
+        e = nua_o.sai_so(v, c); tia = [(3 + a, 3 + b) for a, b in nong]; X, Y = 140.0, 140.0      # ô mốc giả (3, 3)
+        ok = not any(nua_o.dinh(x, y, tia, v, c) for x in _moc(X + z[0], X + z[1], (-16, 16), e) for y in _moc(Y + z[2], Y + z[3], (4, 19), e))
+        if len(_NHO_VUNG) > 4000: _NHO_VUNG.clear()
+        r = _NHO_VUNG[k] = (z, ok)
+    return r
+
+
+class SanDiem(nua_o.SanLech):
+    """sân THỬ của cửa quả nối (CuaPro.diem_bat): tim() biết thêm chỗ trú theo điểm (CuaPro.diem_tru) như ô sạch, khoá ô * 16 + 14. Bản sao của san_them (thử máy thả thêm 1 quả) giữ lớp này nên điểm trú được xét lại trên sân có quả đó"""
+    cua = None; lech = None; tru = None
+    def tim(self, x, y, cho=None, cam=(), qua=False):
+        kq = nua_o.SanLech.tim(self, x, y, cho, cam, qua)
+        if qua or cam or self.cua is None: return kq
+        if kq.sach and max(kq.du(j) for j in kq.sach) >= TRON["du_du"]: return kq
+        r = self.tru = self.cua.diem_tru(self, x, y)
+        if r is not None:
+            i = r["o"]; k = i * 16 + 14
+            if i not in kq.sach or r["du"] > kq.du(i): kq.nut[k] = (r["t"], None, self.now, r["du"], None if i == kq.i0 else i); kq.sach[i] = r["t"]; kq.khoa_sach[i] = k; kq.o_qua.discard(i)
+        return kq
+
+
 class BanPro(BanThem):
     def __init__(self, ban, them, now, xa, no_som, gio_bam=None): super().__init__(ban, them, now); self.xa, self.no_som, self.gio_bam = xa, no_som, gio_bam or {}
     def du_bao_goc(self, b, now):
@@ -261,6 +303,10 @@ class CuaPro(Cua):
             goc = nua_o.o_goc(o, s)
             if goc and all(san.di[i] and i not in san.bong for i in goc) and not san.khoang[goc[2]]:
                 san.__class__ = nua_o.SanLech; san.lech = self.lech_o; san.nl = self.nl
+        if self.diem_bat and not gap:
+            if type(san) is San: san.__class__ = SanDiem; san.nl = self.nl
+            elif type(san) is nua_o.SanLech: san.__class__ = SanDiem
+            san.cua = self
         tre = self.tre_dung
         if tre > 0:                                                          # MẠNG TRỄ: máy chủ chấm trúng ở chỗ nó còn thấy mình (chỗ mình đứng `tre` giây trước) -> phải ra khỏi tia sớm hơn chừng ấy: mọi đợt nguy bắt đầu sớm lên (đầu kết thúc giữ nguyên = phía an toàn)
             for i, ks in enumerate(san.khoang):
@@ -272,6 +318,92 @@ class CuaPro(Cua):
                     m = [(max(a, e), b) for a, b in ks if b > e]; san.khoang[i] = gop(m) if m else (); san.sach_tu[i] = san.khoang[i][-1][1] if m else -MAI
                     if not m: san.cam_qua.discard(i)
         return san
+
+    diem_bat = False                                        # não bật quanh các lần hỏi cửa của QUẢ NỐI (VongNoi._cua_diem) khi vong.tron_diem: sân thử lúc đó là SanDiem
+    def _doan_diem(self, san, diem, t, het):
+        """đi qua các điểm (tốc san.v, mẫu 4 px) -> (an toàn, giờ tới, dư). Dư = giờ nổ sớm nhất của các ô thân đang chồng (tổng >= 256 px²) trừ lúc thân ở đó: chỉ đếm tới lúc thân RA khỏi tia.
+        Giờ nổ trong san.khoang đã trừ đủ biên một lần (sớm nhất đo được + trễ máy chủ, ~0,2 s), ở đây không trừ thêm"""
+        x, y = diem[0]; v = max(san.v, 60.0); du = 9.0; kh = san.khoang; at = self.nl["dt_an_toan"]
+        def xet(px, py, tt):
+            ch, _ = san.cham(px, py, tt)
+            if ch: return -1.0
+            tong = 0.0; som = 1e18
+            for i in nua_o.o_than(px, py):
+                for a, b in kh[i]:
+                    if b > tt and a < het: tong += nua_o.chong(px, py, (i,)); som = min(som, a); break
+            return som - tt if tong >= at else 9.0
+        du = xet(x, y, t)
+        if du < 0: return False, t, 0.0
+        for x1, y1 in diem[1:]:
+            q = abs(x1 - x) + abs(y1 - y); n = int(q // 4) + 1; dt = q / n / v
+            for k in range(1, n + 1):
+                t += dt; d = xet(x + (x1 - x) * k / n, y + (y1 - y) * k / n, t)
+                if d < 0: return False, t, 0.0
+                du = min(du, d)
+            x, y = x1, y1
+        return True, t, du
+
+    def diem_tru(self, san, x, y, giu=None, dang=None):
+        """CHỖ TRÚ THEO ĐIỂM tới được từ (x, y) lúc san.now -> {o, loai, s, P, vung (x0, x1, y0, y1), t, du, doc, troi} dư lớn nhất | None. Ô mốc = ô đang đứng + 4 ô kề, CÓ tia trong đợt đang trốn (ô sạch thì đường cũ đã biết).
+        Kiểu "duoi": lệch xuống TRON.dy, ô dưới sạch. Kiểu "ben": lệch ngang TRON.dx sang cột bên sạch, lắc dọc ở nửa trên ("ben_tren") hoặc nửa dưới ("ben_duoi"), hay ép vào mép bàn / tường kín phía trên ("ben_tuong", không bị trượt).
+        Phải đủ: (1) cả VÙNG đứng (chỗ lắc + trôi) qua thước nua_o.dinh với MỌI đợt tia tới khi đợt đang trốn tắt hẳn; (2) đường chữ L tới đó không chạm tia, thân không va vật cản; (3) tia tắt rồi từ đó còn đường đi tiếp.
+        Máy thả thêm 1 quả: gọi lại trên sân của san_them (SanDiem tự làm). giu = phím đang giữ thật (lúc trốn): thân còn trôi theo nó. dang = (ô, loại, s) đang trú: ưu tiên giữ nếu vẫn được"""
+        now = san.now; kh = san.khoang; i0 = o_cua(x, y); v = max(san.v, 60.0); troi = v * TRON["troi"]; di, bong = san.di, san.bong
+        dau = [(x, y)]
+        if giu is not None:
+            D0 = self.diem_toi(x, y, giu, TRON["troi"])
+            if abs(D0[0] - x) + abs(D0[1] - y) > 0.01: dau.append(D0)
+        gan = [i0] + [j for _, j in BEN[i0]]; het = now
+        for i in {j for g in gan for j in (g, *(q for _, q in BEN[g]))}:
+            for a, b in kh[i]:
+                if a < now + TRON["han"] and b > now: het = max(het, b)
+        if het <= now: return None
+        nong = lambda i: any(a < het and b > now for a, b in kh[i])
+        mo = lambda c, r, q0=None: 0 <= c < COT and 0 <= r < 13 and di[r * COT + c] and (r * COT + c not in bong or r * COT + c == q0)
+        cung = lambda c, r: r < 0 or san.luoi[r * COT + c] == "1"; ds = []
+        for i in gan:
+            c, r = i % COT, i // COT
+            if not mo(c, r, i0) or not nong(i): continue
+            cx, cy = tam_px(i); quanh = frozenset((a, b) for a in (-1, 0, 1) for b in (-1, 0, 1) if 0 <= c + a < COT and 0 <= r + b < 13 and nong((r + b) * COT + c + a))
+            ung = []
+            if mo(c, r + 1) and (0, 1) not in quanh: ung.append(("duoi", 0, TRON["dy"]))
+            for s in (-1, 1):
+                if not mo(c + s, r): continue
+                if not any(a < now + TRON["o_ben"] and b > now for a, b in kh[i + s]): P = (cx + s * 40, cy); a = dau[-1]; ds.append((abs(P[0] - a[0]) + abs(P[1] - a[1]), i + s, "o_ben", s, P, (P[0] - 6.0, P[0] + 6.0, P[1] - 8.0, P[1] + 1.0)))      # ô bên chưa cháy trong đợt này: đi thẳng chữ L tới đó, đường theo ô thì phải về giữa ô kề trước rồi mới rẽ (tốn ~10 px khi đang ở khe)
+                if (s, 0) in quanh: continue
+                if mo(c, r - 1) and mo(c + s, r - 1): ung.append(("ben_tren", s, None))
+                elif cung(c, r - 1) and cung(c + s, r - 1): ung.append(("ben_tuong", s, 0.0))
+                if mo(c, r + 1) and mo(c + s, r + 1) and (s, 1) not in quanh: ung.append(("ben_duoi", s, None))
+            for loai, s, dy in ung:
+                z, ok = _vung_yen(loai, s, quanh, v, self.nl, troi, TRON["lac"])
+                if not ok: continue
+                a = dau[-1]; P = (cx + s * TRON["dx"], cy + (dy if dy is not None else min(max(a[1] - cy, z[2] + troi), z[3] - troi)))
+                ds.append((abs(P[0] - a[0]) + abs(P[1] - a[1]), i, loai, s, P, (cx + z[0], cx + z[1], cy + z[2], cy + z[3])))
+        ds.sort(); tot = None; a = dau[-1]
+        for q, i, loai, s, P, z in ds:
+            if tot is not None and q > 95: break
+            trong = all(z[0] <= px <= z[1] and z[2] <= py <= z[3] for px, py in dau); r = None
+            for doc in (True, False):
+                g = (a[0], P[1]) if doc else (P[0], a[1])
+                if any(not di[k] or k in bong and k != i0 for k in nua_o.o_than(*g)): continue
+                ok, t, du = self._doan_diem(san, dau if trong else dau + [g, P], now, het)
+                if ok and (r is None or du > r["du"]): r = {"o": i, "loai": loai, "s": s, "P": P, "vung": z, "t": now if trong else t, "du": min(du, 9.0), "doc": doc, "troi": troi, "het": het}
+                if trong: break
+            if r is None: continue
+            uu = r["du"] + (0.03 if dang == (i, loai, s) else 0.0)
+            if tot is None or uu > tot[0] + 1e-9:
+                ben = loai == "o_ben"
+                if any(k and k[-1][1] > het for k in kh) if not ben else kh[i]:      # còn đợt tia SAU đợt đang trốn: tắt rồi (o_ben: tới nơi rồi) phải đi tiếp được
+                    cu = san.now; san.now = r["t"] if ben else het + 0.01
+                    try: sau = San.tim(san, *P); sau = sau if sau.sach else San.tim(san, *P, cho=9.0, qua=True)
+                    finally: san.now = cu
+                    if not sau.sach: continue
+                    if ben:
+                        r["du"] = min(r["du"], max(sau.du(q) for q in sau.sach))
+                        if tot is not None and r["du"] <= tot[0]: continue
+                        uu = r["du"]
+                tot = (uu, r)
+        return tot and tot[1]
 
     def san_them(self, san, p, tp, tam):
         """bản sao nhẹ của `san` có thêm 1 bóng ĐỊCH thả ở ô p lúc tp (chặn đường + vùng nổ; p nằm trong tia sắp nổ thì nổ lây theo)"""
@@ -310,11 +442,12 @@ class CuaPro(Cua):
         for _, _, khac in self.thu_ke: du = min(du, max(khac.du(j) for j in khac.sach))
         return True, "", min(9.0, du)
 
-    def duyet_tai(self, o, t, huong_ra=None, may=(), truoc=()):
+    def duyet_tai(self, o, t, huong_ra=None, may=(), truoc=(), dung=None):
         """hỏi TRƯỚC: lúc t (tương lai) đứng ở ô o (lệch sẵn 9 px về phía ô `huong_ra`) mà thả thì cửa có cho không -> dư giây lớn nhất (< 0: không có chỗ trú). Cùng lịch, cùng biên với duyet_don.
         Lô 4b: 11 / 86 vòng nối đi tới nơi mới biết cửa không bao giờ cho thả dù gốc còn 0,5 s"""
         bt, l = self._lich([(i, g, self.tt.minh["suc"]) for i, g in truoc] + [(o, t, self.tt.minh["suc"])]); san = self._san(bt, l); cu = san.now; san.now = t; x, y = tam_px(o)      # truoc = [(ô, giờ)] quả của vòng sẽ bấm trước quả này (lô 5: hỏi quả hai TRƯỚC khi bấm quả đầu)
-        if huong_ra is not None: x += 9 * (huong_ra % COT - o % COT); y += 9 * (huong_ra // COT - o // COT)
+        if dung is not None: x, y = dung                                     # gói 2: thế bấm thật (khe / góc) thay chỗ lệch 9 px
+        elif huong_ra is not None: x += 9 * (huong_ra % COT - o % COT); y += 9 * (huong_ra // COT - o // COT)
         try: kq = san.tim(x, y)                                              # đang đứng trong vùng sắp nổ thì lượt tìm "băng qua" của tim2 không thêm gì, chỉ tốn gấp đôi
         finally: san.now = cu
         if kq.sach and not all(self.song_neu_may_tha(san, x, y, z, t) for z in may): return -1.0      # may = [kịch bản máy thả bom]
