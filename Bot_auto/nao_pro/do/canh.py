@@ -13,7 +13,7 @@ sys.path[:0] = [NP, os.path.join(NP, "..", "nao") if os.path.isdir(os.path.join(
 sys.path.append(os.path.join(GOC, "do_dac"))                                # bản não đóng băng (NAO_CU) không có do_dac cạnh nó: ghi.py lấy ở bản đang chạy
 import nao_pro as np_, vong_noi, vong_pro
 from doc import NguonPhatLai
-from duong import BEN, VEC, cs, o_, o_cua, o_phu, tam_px
+from duong import BEN, COT, VEC, cs, o_, o_cua, o_phu, tam_px
 from giu_phim import DieuKhien
 from kieu import SoDo
 from nguy import trung_nhieu
@@ -63,8 +63,22 @@ class Canh:
         self.kb = ng.kieu_bong; self.toi = next(n["id"] for n in self.S[0]["nguoi"] if n["minh"]); self.hien = {}; self.mat = {}; self.pw = {}
         for s in self.S:
             for b in s["bong"]: self.hien.setdefault(b[0], s["t"]); self.mat[b[0]] = s["t"]; self.pw[b[0]] = max(self.pw.get(b[0], 0), b[5])
+        self._pw_thieu()
         self.minh = {b[0] for s in self.S for b in s["bong"] if b[6]}; self.v = None; self.k = 0; self.sk = []; self.k_lenh = 0
         self.lenh = [(d["t"], d["o"]) for d in (json.loads(l) for l in gzip.open(f, "rt") if '"sk":"dat"' in l[:60])]; self._moi()      # lệnh Space thật của bản ghi (giờ máy, ô)
+
+    def _pw_thieu(self):
+        """quả KHÔNG có pw trong bản ghi (máy đó không có Radar): đo từ tia THẬT lúc nó nổ = tay ngắn nhất dừng ở ô TRỐNG (quả khác nổ dây chuyền chỉ làm tay dài ra). Không đo được thì 8 như cũ.
+        23/12/2026: ca 060749 g65,92 dính giả vì quả 131 (tầm thật 2) bị gán 8."""
+        for i in [i for i, p in self.pw.items() if not p]:
+            c, r = next((b[1], b[2]) for s in self.S for b in s["bong"] if b[0] == i); m = self.mat[i]; tia = {(z[0], z[1]) for s in self.S if m - 0.05 <= s["t"] <= m + 0.35 for z in s["tia"]}
+            luoi = next(s["luoi"] for s in reversed(self.S) if s["t"] <= m); tay = []
+            for dc, dr in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                k = 0
+                while (c + dc * (k + 1), r + dr * (k + 1)) in tia: k += 1
+                a, b = c + dc * (k + 1), r + dr * (k + 1)
+                if k and 0 <= a < COT and 0 <= b < len(luoi) // COT and luoi[b * COT + a] == "0": tay.append(k)
+            if tay: self.pw[i] = min(tay)
 
     def _moi(self):
         sk = self.sk; tsp = vong_pro.doc_tsp(); self.v = vong_pro.VongPro(Phim(), None, "cảnh", lambda ten, **k: sk.append((ten, k)), xem=True, tsp=tsp); self.k = 0; self.k_lenh = 0
