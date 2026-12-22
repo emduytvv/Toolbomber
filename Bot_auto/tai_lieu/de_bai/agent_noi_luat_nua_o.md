@@ -52,3 +52,8 @@ Người dùng (nguyên văn): "chỉ đơn giản là về thuật toán tìm �
   - Phép tính px (them_px / tra) đổi sang tính trên CẢ ĐƯỜNG (đến hết các quãng đã biết của `duong`), so với đi giữa ô cả đường.
 - Còn tốn thêm (không tránh được) thì vẫn đi nửa ô (điều 1 cũ: bỏ giới hạn), nhưng ưu tiên phương án không tốn. Ghi sự kiện để đo: số px thêm thực tế mỗi chuyến (đặc biệt việc "mua").
 - Điều 2, 3, 4 giữ nguyên như trên. Hình minh hoạ: tai_lieu/luat_2px_nua_o.pdf (slide 3) và CHOT.md mục 4 khối "Bàn tiếp về luật 2 px".
+
+## SỬA ĐIỀU 3 (người dùng ~10:45, nguyên văn): "không phải đứng yên và vẫn coi là an toàn và được move ở đường đó"
+- Chỉ một cột (cột mình) có tia khi thân đang ở đường nửa ô về phía cột KHÔNG có tia: coi là AN TOÀN, được đứng hoặc ĐI DỌC tiếp trên đường đó (đi dọc thì lệch ngang không đổi, phần thân trên cột có tia không đổi), không bắt về tâm, không bắt đứng yên.
+- Cấm: dịch ngang / đổi làn / căn về tâm về phía cột có tia trong lúc tia cháy; quãng trôi khi đổi phím dọc ↔ ngang vẫn phải tính (dnc.tre_p95), chuẩn dính 316 không hạ. Nên chọn lệch ngang có biên (gần 19–20 px về phía cột sạch) khi biết trước cột mình sắp có tia.
+- Đường hàng tương tự (chỉ một hàng có tia, đi ngang dọc theo đường hàng).
