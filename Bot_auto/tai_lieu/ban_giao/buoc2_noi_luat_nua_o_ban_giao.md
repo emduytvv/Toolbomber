@@ -273,3 +273,53 @@ Mã băm tắt ba công tắc không đổi theo cách dựng (đồng hồ cố
 ### 5. Còn lo / việc dở (thứ tự ưu tiên)
 1. Claude chính duyệt + áp `vong2_tren_nhe.patch` (ngoài danh sách hàm), cho Codex soi, đánh lô 23: đo quả múa trên đường cột, bom / phút pha farm và đánh, gốc nối, vòng 2 quả.
 2. Việc 3 (mục 4). 3. Farm chậm: tách thêm sau lô 23 (nếu còn chậm khi đã bấm được trên đường cột).
+
+## SAU LÔ 23 · 22/12 ~13:05–13:35 · agent Opus · chẩn đoán dính 1 + hết đường 4 (não 6e999b3)
+Script: `/private/tmp/claude-501/s/457364351353/scratchpad/agent_l23/` (`xem.py` in cửa sổ bản ghi; `phat.py` phát lại quyết định, quỹ đạo cố định, `TRAN_DAT=-1` có hoãn như trận thật,
+`DBG=giây` in khoảng nguy / lịch quanh thân; `tach.sh` tách công tắc; `canh_l23.py` + `canh.sh` cảnh khép kín theo bản não (`cay_69a8198`, `cay_42370f0` = git archive)).
+**KẾT LUẬN: cả 4 lần hết đường và lần dính đều do cơ chế CŨ, không do gói nới luật / tren_nhe. KHÔNG sửa code (chỗ gây ra nằm ở file cấm). Cây làm việc không đổi.**
+
+### 1. Từng lần
+| Lần | Thân lúc quyết | Nguồn nguy làm hết đường | Gói mới? |
+|---|---|---|---|
+| 125856 g58,14 | ô 169 (4,11), vừa rời tư thế Đinh lướt (−8, +15,3), đang đi LÊN giữa cột 4 (lệch ngang +0,4), việc múa | **Đinh của mình nằm trên sàn ở (4,11)** (Đinh lướt bấm 56,68, Đinh hiện 56,83, không có bóng theo → `xit:qua_lau` 58,00; Đinh nằm tới hết trận). Máy đứng sát Đinh → `cua_pro` thêm khoảng `dinh_ke` (now → now+0,95) trên cả hàng 11 + cột 4 (`mon_danh.doc`: `phu(i)` theo sức MÌNH) → mọi ô với tới đều "nổ ngay" | Không. Việc "dinh" thoát sớm khỏi `_huong_diem`. Dùng khiên cứu (con 0,03) |
+| 125856 g108,14 | ô 173 (8,11), đường cột phía +1 (lệch +16,1), đứng lắc dọc chờ tia hàng 10 (bom 192) tắt để lên 158, việc múa | **cùng Đinh (4,11)**: `dinh_ke` cả hàng 11 (171–175: 0,03 → 0,88 s) + tia thật hàng 10 → hết đường | Không. Bản 69a8198 cũng hết đường ở cảnh khép kín (108,16 / 108,35). Không dính |
+| 125856 g146,15 + **DÍNH 146,28** | ô 175 (10,11) GIỮA ô (nửa ô không bật: hai_tia / lich_no / di_vong), việc chờ 175 `thu_loi` rồi múa 190 `khong_co_o_tru` | **cùng Đinh (4,11)**: `dinh_ke` hàng 11 (174–177). Tia THẬT: hàng 12 (bom 250 = quả nối vòng 1 của mình ở 188, sức 8) tới ~146,6; cột 9 + hàng 10 (bom 247) từ 146,2. `_cuu_nguy` (nao/viec.py) chọn điểm "ít tia nhất" = kẽ dưới (cx, cy+8,5), coi khoảng GIẢ ĐỊNH `dinh_ke` như tia thật → đi XUỐNG vào tia thật hàng 12: lệch +8,3 chồng 234 → trôi tới +11,0 chồng 320 → dính | Không. Đứng yên giữa 175 là sống (máy không thả lên Đinh; S = 0 ở tâm suốt quãng). 69a8198 cảnh khép kín cũng hết đường 146,14 / 146,16 |
+| 125542 g116,32 | ô 104 (14,6) giữa cột 14, sau vòng 2 quả (132, 133), việc chờ / múa lên 89 | Máy thả bom 216 (sức 3) ở 89 (14,5) đúng lúc → túi {104, 119} kín: 103 tia chuỗi của mình (0,04–3,8 s), 119 → 118 / 134 đang cháy, 104 nổ sau 2,88 s. Hết đường THẬT (máy khoá). Lò xo nhảy qua 74 | Không. 69a8198 + tắt 4 công tắc cảnh khép kín từ 114: hết đường 116,32 (phim_tre 2, 3); 6e999b3: 0 |
+
+### 2. Số tách
+- **Phát lại có hoãn** (`TRAN_DAT=-1`, quỹ đạo cố định; Space · hết đường), 125542 / 125856 / 130210:
+  | Bản | Space | hết đường |
+  |---|---|---|
+  | 6e999b3 mặc định | 151 / 127 / 123 | 1 / 3 / 0 (116,32; 58,14 108,14 146,15) — khớp trận thật từng giây |
+  | tắt tren_nhe (= 42370f0, cùng số) | 144 / 115 / 105 | 1 / 3 / 0 |
+  | tắt ca_duong | 153 / 128 / 122 | như trên |
+  | tắt vong_mem | 150 / 127 / 117 | như trên |
+  | tắt mot_cot | 154 / 128 / 122 | như trên |
+  | tắt ba | 156 / 129 / 117 | như trên |
+  | tắt ba + tren_nhe (= 69a8198, cùng số) | 153 / 120 / 110 | như trên |
+  Trận thật bấm Space 149 / 137 / 136. tren_nhe: +7 / +12 / +18 Space so với tắt, không thêm hết đường.
+- **Cảnh khép kín** (`canh.py`, dài 6 s, phim_tre 1–3; 125856 từ 54, 56, 105, 106,5, 142, 144; 125542 từ 112, 114):
+  6e999b3 = tắt tren_nhe = 42370f0 (y hệt): hết đường 56,84 ×2 (Đinh), 108,14 ×1, 146,14 ×3; dính 58,18 ×1 (ô (8,11), cứu nguy, Đinh); 125542: 0.
+  69a8198 = tắt bốn công tắc (y hệt): hết đường 56,84 ×3, 58,87, 108,16, 108,35, 146,14, 146,16, 116,32 ×2; **dính 2** (58,22 ô (9,11); 61,29 ô (4,12)), đều cứu nguy cạnh Đinh.
+  → Bản cũ gặp NHIỀU hơn, không ít hơn.
+
+### 3. Nguyên nhân gốc (bản cũ cũng có) + đề xuất cho Claude chính (file cấm, tôi KHÔNG sửa)
+1. **Đinh lướt bỏ dở sau khi Đinh đã nằm trên sàn** (`mon/don_no.py` ~212 `qua_lau`): 125856 Đinh (4,11) nằm từ 56,83 tới hết trận (~75 s). Mỗi lần máy đứng sát, cả hàng 11 + cột 4 thành "nổ ngay" → cả 3 hết đường + dính của trận này. Đề xuất: đặt Đinh rồi thì không bỏ (hoặc tự thả bóng lên Đinh lúc an toàn để dọn), hoặc nhớ ô Đinh để tránh đứng trong hàng / cột của nó khi có máy gần.
+2. **Thước `dinh_ke`** (`mon_danh.doc` ~487, `cua_pro` 246): khoảng bắt đầu NGAY (không có giờ báo trước), tầm theo sức MÌNH (8) chứ không theo sức máy đứng sát. Đúng là có thể xảy ra, nhưng làm não "hết đường" ở cách 4–6 ô.
+3. **`_cuu_nguy` (nao/viec.py, NaoPro._cuu_nguy) coi nguy GIẢ ĐỊNH ngang tia THẬT**: g146,15 rời chỗ chỉ bị nguy giả định để đi vào tia thật → dính. Đề xuất: khi điểm đang đứng chỉ có khoảng `dinh_ke` (nguồn −3) thì không đổi sang điểm có tia thật; hoặc chấm tia thật nặng hơn.
+4. 125542 g116,32 là máy khoá thật (đã có Lò xo cứu). Không đề xuất.
+"Chắc chắn và rẻ" trong danh sách hàm được sửa: không có (nguồn nằm ở mon/, mon_danh.py, cua_pro.py, nao/viec.py, `NaoPro._cuu_nguy`, đều ngoài danh sách).
+
+### 4. Ca bàn tay mới: KHÔNG thêm (không sửa lỗi nào của gói mới).
+
+### 5. Tự kiểm trên bản cuối (= 6e999b3, cây làm việc không đổi; `agent_l23/kiem.sh`)
+- Bàn tay `do_dac/nang.sh PY -u nao_pro/kiem_pro.py --ban-tay`: **282 ĐẠT, 0 SAI**.
+- Diễn tập `dien_tap_dinh.py` 1004 1005 / 1012 1013 / 1018 1019: dính 0, hết đường 0, văng 0 cả ba.
+- Cảnh (`canh_head.py`, 5 s): 232433 từ 92 phim_tre 1–3: 0 / 0; 060749 từ 152 phim_tre 1–3: 0 / 0; 060749 từ 62 phim_tre 2, 3: 0 / 0; 060749 từ 62 phim_tre 1: dính 65,921 ô (12, 2) = ca biết trước.
+- Mã băm (012959, 7.746 nhịp): tắt ba công tắc + tắt tren_nhe `a4e275d66e667464`; tắt diem_nua_o `7803fbdc1cfb2a72`. Đều trùng.
+- Phát lại có hoãn 3 trận lô 23: mục 2.
+
+### 6. Còn lo
+1. Lô 24 vẫn có thể gặp lại cùng cơ chế (Đinh lướt bỏ dở → Đinh nằm sàn). Lô 22: Đinh lướt xịt 13 / 17 lần (nhiều lần nhip_tho, dich_di_mat); lô 23: 6 / 8 (1 lần qua_lau sau khi Đinh đã nằm sàn). Cần Claude chính quyết mục 3.1–3.3.
+2. Phát lại quỹ đạo cố định không trả lời được "gói mới có đưa thân tới chỗ đó không"; cảnh khép kín trả lời được cho 4 lần này (bản cũ cũng tới), nhưng mỗi cảnh chỉ 6 s.
