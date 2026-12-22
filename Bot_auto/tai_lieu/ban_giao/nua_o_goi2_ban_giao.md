@@ -102,3 +102,35 @@ Biên an toàn của cửa vẫn dùng trễ máy chủ 86 ms ghim sẵn, KHÔNG
 - `nao_pro.py`: `_lac_khe`, `_thang_noi`, `_noi_tiep`, `_huong_diem_tru`, `_tron`; sửa `_chon`, `_rut_chac`, `_huong0`, `_huong_diem` (`ve_noi`), `_tim_tru`, `_them_tru`, `_chon_tru`, `_dat` (nhánh `don`, chỉ `ra_chac`), `_chen_duoc`.
 - `thong_so_pro.json` khối `vong`; `kiem_pro.py` thêm `kiem_goi2_nua_o` (10 ca). KHÔNG đụng `mon/`, `nao/`, `lap_don.py`.
 - Script đo: `do_dac/thu_nua_o/goi2/` (`ks3.py` = `ks2.py` + sự kiện vòng; `so.py` ghép cặp; `ca2`–`ca5.py` lần vết).
+
+# LƯỢT SỬA (23/12/2026 ~06:20) sau bộ lọc 0425 + soi 1
+Nhánh `nua-o-goi2-sua`. Bộ thử nay là BỐN công tắc: `tron_diem` + `tha_khe` + `hen_chac` + `bang_chac` (mới). Tất cả vẫn TẮT. Bảng và kết luận ở các mục trên là của bản CŨ (971c8dd), không dùng để quyết nữa.
+
+## A. Ba ca của bộ lọc
+| Ca | Công tắc gây | Gốc | Sửa |
+|---|---|---|---|
+| 232433 g94,94 bí, g95,05 dính | Không quy được cho một cái: `hen_chac` riêng thì bí, `tha_khe` riêng thì dính, `tron_diem` + `hen_chac` thì sạch | Lúc đó KHÔNG có vòng nối, không trốn ở điểm nửa ô. Não đang yên 1,2 s thì nhận đòn lẻ. Đòn lẻ chấm theo đường "trú chỗ khác, nổ xong quay lại" (dư 1,06 s) nhưng đi thật bằng đường sớm nhất, băng qua ô sắp nổ với dư 0,05 s; máy thả ở lối ra. Lỗi có sẵn trong nền | `bang_chac`: chỗ đứng còn yên > 0,6 s, có máy gần, thì không nhận việc phải băng qua ô sắp nổ với dư < 0,1 s, xét đúng đường sẽ đi |
+| 232748 cảnh giây 62: bí g66,32, dính g66,65 | Bật đủ ba thì dính; bỏ `tha_khe` thì sạch (thử kèm `bang_chac`). Hai cặp còn lại chưa thử | Bấm quả 1 xong bước sang ô quả 2, ở đó lối trốn duy nhất là "túi lửa" (ô sạch, bốn phía cùng cháy), máy đứng cách 2 ô. Lúc bấm quả 1 vẫn còn lối khác dư 0,23 s | Hỏi cửa quả kế: mọi lối trốn đều là túi lửa có máy ≤ 140 px thì không đi tiếp (`_tui_lua`). Thêm: đã bấm quả 1 mà mất mục tiêu, dư < 0,15 s hoặc máy gần thì đi ngay |
+| 060434 g29,81 (30 giây đầu) | Chỉ thử bật cả ba | Sân còn 43 thùng mà làm vòng nối trong hẻm | Mọi công tắc gói 2 chỉ có hiệu lực khi sân còn ≤ 14 thùng |
+
+## B. Soi 1
+1 (mức nhận quả cuối về 0,08), 2 (đưa phím đang giữ vào cửa), 3 (thử máy thả đòi dư ≥ 0,03, chỉ khi cửa đang hỏi cho quả nối), 4 (đè "rút đường chắc" / "rình" phải qua phép thử máy thả): đã làm.
+Gợi ý: bỏ dòng né `_rut_chac` 0,3 s; `do_dang` không cộng khi đang có máy nhốt để chạm; `_bi_bit_cuoi` xét cả ô bên / dưới mà thân lấn sang; ngưỡng giữ điểm trú 0,02 → 0,05 s: đã làm, chưa đo riêng.
+
+## C. Số (quả cuối điểm ≥ 0,08; nền → bản sửa)
+| Mẫu | Vòng đủ 2 quả | Quả cuối ≤ 0,35 s | Gốc nối | Trúng | Dính | Lần hết đường |
+|---|---|---|---|---|---|---|
+| Mốc 0 (155 cảnh) | 32 → 46 (z +2,3) | 47/82 → 64/107 | 49/217 → 69/212 | 122 → 115 | 0 → 0 | 1 → 2 |
+| Mốc +1 s (154) | 27 → 31 (+0,6) | 45/82 → 56/98 | 82/228 → 67/209 | 127 → 128 | 0 → 0 | 3 → 3 |
+| Mốc +2,05 s (149) | 34 → 31 (−0,4) | 52/86 → 49/95 | 63/192 → 72/181 | 98 → 115 | 0 → 0 | 2 → 1 |
+| **Ba mốc gộp (458)** | **93 → 108 (+1,3)** | 144/250 → 169/300 | 194/637 → 208/602 | 347 → 358 | 0 → 0 | 6 → 6 |
+| Máy mới 013159, 014018, 040409, 041037 (105) | 19 → 21 (+0,4) | 36/69 → 39/82 | 53/141 → 65/142 | 94 → 107 | 0 → 0 | 1 → 0 |
+| Bốn trận bộ lọc, lưới dời 1 s (188) | 35 → 43 (mọi điểm) | 48/83 → 64/122 | 70/224 → 97/223 | 137 → 169 | 0 → 0 | 3 → 3 |
+
+- **Lợi về nối còn lại nằm trong nhiễu ở vòng đủ 2 quả.** Bản cũ cùng cách đếm là 93 → 119. Phần mất là giá của các chốt an toàn; chưa tách được chốt nào tốn nhất.
+- Ba mốc: ba cảnh sạch → bí (153220 g137,36; 152905 g95,22; 085603 g54,59), ba cảnh bí → sạch. Chưa lần vết ba cảnh này.
+- 187 cảnh đúng lưới bộ lọc: hết đường 0; **dính 1: 060749 cảnh giây 62, g65,92**. Bản ghi 20/12 không có Radar nên tầm bom 131 ghi là 0; não tính theo luật máy ra 2, `canh.py` lấy mặc định 8. Cho bàn dùng tầm 2 thì không dính. Tầm thật của quả đó chưa rõ. KHÔNG sửa `canh.py` (ngoài quyền): bộ lọc sẽ vẫn báo ca này.
+- Nền trên lưới dời 1 s có hai cảnh hết đường (060434 g25,96; g41,52), bản sửa y hệt: "nền sạch" chỉ đúng trên lưới đã dùng để chỉnh.
+- 30 giây đầu 060434: dính 0, hết đường 0.
+- CHƯA chạy: diễn tập 40 lượt, bàn trễ, kiem_canh, từng công tắc riêng của bản sửa, nhịp p99.
+- Tắt hết: bàn tay 347 đạt, 0 sai; mã băm 152551 + 060434 trùng nền. Bàn tay lúc BẬT chưa chạy lại trên bản sửa.
