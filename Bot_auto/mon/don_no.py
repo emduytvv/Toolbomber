@@ -82,7 +82,12 @@ class Mon:
 class Dinh(Mon):
     """khiên -> Đinh dưới chân -> Space trên Đinh: nổ sau 0,07 s nên địch trong tia gần như không kịp ra (đo: không che thì dính 44/58 boss, 7/11 máy).
     Chờ địch BẰNG KHIÊN chứ không bằng Đinh: Đinh hiện rồi mà địch đi mất thì phí cả hai"""
-    ten, mon = "dinh", "pin"; hut_o = {}
+    ten, mon = "dinh", "pin"; hut_o = {}; sot = {}
+
+    def bo(self, vi):
+        """xịt đòn. Đinh ĐÃ BẤM (t_pin) thì có thể còn nằm sàn: nhớ ô -> sot {ô: giờ bấm} để não dọn sau (nao_pro MonDanh, công tắc mon.dinh_don). Chỉ ghi nhớ, không đổi bước nào của đòn"""
+        if self.dang and self.dang != "len_bom" and self.t_pin is not None: self.sot = {**self.sot, self.o: self.t_pin}
+        return super().bo(vi)
 
     def xet(self, tt, o=None):
         o = tt.o if o is None else o; c = TS["dinh"]; san = tt.bay.get(o) == "pin"
@@ -186,6 +191,10 @@ class Dinh(Mon):
 
     def mo_luot(self, tt, h): self.dang = "luot_vao"; self.o = tt.o; self.h = h; self.t = self.t0 = tt.now; self.t_pin = self.t_no = None; self.cu = (tt.x, tt.y); self.t_x = self.t_y = -9.0; self.t_nh = tt.now; self.dt = 0.0
     h = None; t_pin = t_no = None; cu = (0.0, 0.0); t_x = t_y = t_nh = -9.0; dt = 0.0               # cu = chỗ nhịp trước; t_x, t_y = lần cuối thấy mình nhúc nhích theo chiều chạy / chiều dọc
+
+    def doi_huong(self, h):
+        """đòn lướt đang dở (chưa Space) đổi sang chạy hướng h: hướng cũ bị chặn sau khi đã bấm Đinh. Giữ nguyên giờ bấm Đinh (qua_lau vẫn đếm từ đó); quên mốc 'đang nhúc nhích theo chiều chạy' của hướng cũ"""
+        self.h = h; self.t_x = -9.0
 
     def _ve_vao(self, tt, dx, dy):
         """hướng để về điểm vào (giữa ô, lệch xuống dy); None = đã đúng chỗ / đang trớn tới đúng chỗ. dx tính theo chiều chạy"""

@@ -243,7 +243,9 @@ class CuaPro(Cua):
             tran = max((e[1] for i, e in lich.du_bao.items() if i not in self.xa), default=now + 60.0) - (now + 60.0)
             if tran < 0:
                 for o in list(lich.o): lich.o[o] = [k._replace(muon=k.muon + tran) if k.nguon in lay else k for k in lich.o[o]]
-        for q in self.dinh_ke: lich.them((q % COT, q // COT), Khoang(now, now + 0.95, -3, "dinh_ke", True))      # Đinh có địch đứng sát: nó thả bóng là nổ tức khắc
+        for q in self.dinh_ke:                                                # Đinh có địch đứng sát: nó thả bóng là nổ tức khắc
+            q, a, b = q if isinstance(q, tuple) else (q, 0.0, 0.95)           # (ô, bắt đầu, hết) giây từ bây giờ: thước theo máy (mon.dinh_ke_may, MonDanh._dinh_ke); ô trơn = như cũ
+            lich.them((q % COT, q // COT), Khoang(now + a, now + b, -3, "dinh_ke", True))
         for x in ban.tia:
             hien = now - ((0.48 if x.loai == 0 else self.so.tia_song_con) - x.con)
             lich.them((x.c, x.r), Khoang(now, max(now, hien + self.so.tia_song) + self.so.bien_tan, -1, "tia_that", True))
