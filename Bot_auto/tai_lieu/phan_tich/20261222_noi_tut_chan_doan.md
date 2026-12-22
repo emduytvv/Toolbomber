@@ -129,3 +129,18 @@ Phát lại cùng quỹ đạo: 69a8198 cũng khai hết đường đúng 139,73
 - Cảnh: máy đi theo bản ghi, không phản ứng với mình. Cảnh 3 s không có tác dụng dài hạn. Cảnh 15 s chỉ ~31 cảnh mỗi lô nên nhiễu lớn (một trận đổi được cả kết luận).
 - Phần tụt còn lại có thể do cách chơi cả trận (chỗ đứng, farm, nhịp hạ máy) hoặc do may rủi. Chưa tách được; cần mục 5.1.
 <!-- DU -->
+
+## 7. Bổ sung 22/12 ~19:30 (Claude chính, máy mới): so 8 lô thay vì chỉ so lô 21
+Chấm lại bằng `cham/bang_diem.py`, đếm vòng 2 quả từ `pro_vong_tha`; 24 trận.
+
+| Lô | 17d | 18 | 19 | 20 | 21 | 22 | 23 | 24 |
+|---|---|---|---|---|---|---|---|---|
+| Gốc nối % | 21,2 | 21,2 | 30,7 | 20,9 | 26,8 | 21,5 | 22,7 | **15,1** |
+| Vòng 2 quả bắt đầu / xong | 46 / 19 | 41 / 11 | 44 / 15 | 36 / 13 | **56 / 30** | 43 / 17 | 47 / 15 | 38 / 10 |
+| Quả cuối ≤ 0,35 s % | 54 | 34 | 52 | 58 | 53 | 56 | 40 | 35 |
+
+- Lô 21 là lô CAO bất thường ở vòng 2 quả (xáo ngẫu nhiên 24 trận: ~2 % có một lô cao cỡ đó). Lô 22, 23 ngang các lô trước nửa ô. Câu "khó coi là may rủi thuần" ở mục 1 chỉ so với lô 21 nên yếu đi.
+- Gốc nối lô 24 thấp thật so với cả 7 lô kia (xáo ngẫu nhiên: ~3 % có một lô thấp cỡ đó): nghi có thật, chưa chắc.
+- Khoảng cách tới máy (giây 60–179, |dx|+|dy|, máy còn sống) KHÔNG liên quan tới % gốc nối: tương quan 0,09. Không lặp lại được số 5,5 ô / 17 % của lô 24 ở mục 1.
+- Máy mới trễ mạng p50 13–15 ms (máy cũ 35–51): KHÔNG so lô máy mới với lô máy cũ, phải đánh lại bản nền trên máy mới.
+- Trận 191547 (não 201a5d6, máy mới, KHÔNG SẠCH): gốc nối 12/57, vòng 2 14 / 7, quả cuối 8/18, dính 1 đúng lúc mạng im 2,12 s (giờ trận 135,8), hết đường 1 (172,75). Không tính vào chuỗi lô.

@@ -1,0 +1,7 @@
+Vòng 2 của phiên soi này: soi bản sửa 6f152de (git diff aceb000 6f152de -- Bot_auto/mon Bot_auto/nao_pro; nhánh worktree-agent-a099c8f3639f616ab). CHỈ ĐỌC, ~15 phút, mọi luật soi + luật an toàn ở đề trước giữ nguyên (tối đa 1 tiến trình Python nặng).
+Đọc thêm tai_lieu/phan_tich/20261222_dinh_khong_khien_sua1.md và mục "Phán quyết Claude chính" ở cuối báo cáo soi 1. KHÔNG báo lại phát hiện đã bị bác hoặc đã để sau, trừ khi có số mới; nói rõ phát hiện 2a, 6a, 8, 9a, 12 (nhận trễ), 13, 15 đã hết THẬT chưa (bằng số).
+Hỏi thêm:
+1. Lưới 900 ca: hao 1 -> 17 (qua_lau). 16 ca đó hỏng ở bước nào, trong trận thật để lại bao nhiêu Đinh sót, có cách giảm mà không đưa dính trở lại không?
+2. Bộ nhận Đinh trễ (_nhan_dinh): có nhận nhầm Đinh của máy / Đinh cũ, có làm bot chạy đi dọn lúc nguy hiểm không?
+3. Có lỗi MỚI nào do bản sửa gây ra không?
+BÁO CÁO: tai_lieu/phan_tich/20261222_dinh_khong_khien_soi2.md, tối đa ~25 dòng, viết sớm. Cuối: GẠT RA NGOÀI, KẾT LUẬN (A) / (B) / (C), dòng cuối <!-- DU -->

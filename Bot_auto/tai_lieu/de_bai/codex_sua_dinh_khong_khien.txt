@@ -1,0 +1,33 @@
+Bạn là PHIÊN CODEX SỬA não HLM36 (KHÁC phiên đã soi). Việc: sửa Đinh lướt theo báo cáo soi. ~35 phút. Viết tiếng Việt có dấu, câu ngắn. Đường dẫn code tính từ WORKTREE ~/BomberTool/.claude/worktrees/agent-a099c8f3639f616ab/Bot_auto (gọi là W). CHỈ sửa code trong W, KHÔNG sửa code ở ~/BomberTool/Bot_auto (agent khác đang làm ở đó).
+
+ĐỌC TRƯỚC: ~/BomberTool/Bot_auto/tai_lieu/phan_tich/20261222_dinh_khong_khien_soi1.md (đọc hết, nhất là mục "Phán quyết Claude chính" ở cuối); ~/BomberTool/Bot_auto/tai_lieu/de_bai/agent_dinh_khong_khien.md; W/tai_lieu/ban_giao/dinh_khong_khien_ban_giao.md.
+BẢN ĐANG CÓ: HEAD của W (luot_doi_nhip đã TẮT). Bản để so: d54584d.
+
+VIỆC PHẢI SỬA: CHỈ các phát hiện dưới đây:
+1. #8 (nặng nhất): mon/don_no.py `_nhip_luot`: chỉ được Space khi mẫu mới nhất đang đi RA đúng hướng lướt và đã hết trớn ngược; xoá mốc t_x khi thân đi ngược hoặc phím vừa đảo. Thêm tham số / cờ để não săn boss giữ y hành vi cũ, não pro bật (công tắc mon.luot_chong_dao).
+2. #6a: ngay trước khi bấm Đinh, xét lại CẢ hướng chính bằng xet_luot (đang chỉ xét hướng dự phòng). Hướng chính bị bác thì chưa bấm; hướng kia sống thì đổi hướng theo cách có sẵn.
+3. #2a: mỗi lệnh bật khiên của não pro ghi sự kiện kèm lý do (dinh / kip_ket / lao / cuu / khac), để đếm được khiên dùng vào đâu.
+4. #9a: thấy Đinh trên sàn trong lúc đòn chưa tự bấm: tách cờ "đã thấy sàn" khỏi giờ bấm; bỏ đòn khi đó thì ghi vào danh sách Đinh cần dọn nếu là Đinh của mình.
+5. #12 (chỉ phần nhận trễ): bỏ đòn trước khi thấy Đinh hiện mà sau đó Đinh hiện (tới ~1,5 s) thì vẫn phải vào danh sách cần dọn; đối chiếu túi đã trừ.
+6. #13, #15: thêm ca bàn tay quanh ngưỡng 1,85 s, cứu mạng khi hết đường vẫn bật khiên, khoá 0,59 / 0,61 s, và ca cho việc 1, 2, 4, 5.
+Phát hiện bị bác (SAI) hoặc GỢI Ý: KHÔNG làm. Thấy lỗi mới ngoài danh sách: ghi vào báo cáo, không tự sửa.
+KHÔNG làm: không nới ngưỡng an toàn nào, không bật luot_doi_nhip, không thêm đường bật khiên cho Đinh.
+
+Được sửa (trong W): mon/don_no.py, nao_pro/mon_danh.py, nao_pro/nao_pro.py CHỈ trong `_nhip_luot`, nao_pro/kiem_pro.py chỉ THÊM ca.   Được đổi thông số: khoá mới trong khối mon của nao_pro/thong_so_pro.json. Ngoài danh sách = KHÔNG đụng; buộc phải đụng thì dừng và báo.
+CẤM sửa (thước chấm, Claude chính giữ): Bot_auto/cham/ (cả quy_tac.json, kiem_nhanh.sh), nao_pro/dat_lo.py, nao_pro/dem_*.py, nao_pro/mo_tran.py,
+  nao_pro/do/loai_goc.py, nao_pro/do/gon.py, nao_pro/an_toan.py, truoc_tran.py, danh_lo.py, phong_lo.py, phong_khoa.py, bộ kiểm có sẵn (kiem_pro, kiem_canh,
+  dien_tap*, do/canh.py, do/tre.py) trừ việc THÊM ca bàn tay mới, san_boss/, nao_boss_moi/, nao/, mon/ (trừ don_no.py), CLAUDE.md, CHOT.md, TIEN_DO.md, NOI_TIEP.md.
+  Ca bàn tay cũ: không sửa, không xoá.
+
+SỐ PHẢI ĐẠT: KHÔNG có ngưỡng tuyệt đối; so với HEAD của W trên cùng thước.
+  Tự kiểm được: bàn tay `do_dac/nang.sh PY nao_pro/kiem_pro.py --ban-tay` đạt hết (đang 317 / 0) + ca mới của bạn (ca mới phải SAI trên bản đang có); `nao_boss_moi/kiem_boss.py --ban-tay` đạt hết; lưới 900 ca của #8 (dính không tăng so d54584d, nổ an toàn không tụt rõ); `nao_pro/vong_pro.py --xem` một trận không văng.
+  Không tự chấm: bàn cảnh / diễn tập / trễ (cham/kiem_nhanh.sh, Claude chính chạy), trận thật, Codex soi lại.
+  Không đạt thì KHÔNG tự chỉnh thông số cho đẹp: báo số thật.
+
+Kiểm dài: KHÔNG tự chạy kiem_nhanh / 160 lượt. Không ngồi chờ bằng sleep / vòng lặp.
+Lệnh nặng qua do_dac/nang.sh, mỗi lệnh chạy xong là thoát. TỐI ĐA 1 tiến trình Python nặng một lúc (trần CPU 50 %); lệnh ở trạng thái T là bộ canh giu_cpu.py đang xếp hàng: đợi, đừng giết. Script tạm ở thư mục con mới dưới /private/tmp, chạy python -I, có `if __name__ == "__main__":`, không trùng tên module dự án.
+Không chạy / mở game, không gửi phím / chuột, không commit git, không tạo .bak, không in mật khẩu.
+PY = ~/SacNuocAutoClick/.venv/bin/python.
+
+BÁO CÁO: ~/BomberTool/Bot_auto/tai_lieu/phan_tich/20261222_dinh_khong_khien_sua1.md. VIẾT SỚM rồi bổ sung. Gồm: diff theo file : hàm; từng việc làm thế nào; mọi thay đổi NGOÀI đề (kể cả thông số);
+  số tự kiểm (số thật + lệnh); điều còn lo; việc còn dở. Dòng cuối cùng: <!-- DU -->

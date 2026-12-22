@@ -1,0 +1,7 @@
+Vòng 3 (CUỐI) của phiên soi này: soi bản sửa 60d0a1d (git diff 6f152de 60d0a1d -- Bot_auto/mon Bot_auto/nao_pro; nhánh worktree-agent-a099c8f3639f616ab). CHỈ ĐỌC, ~15 phút, mọi luật soi + luật an toàn ở đề đầu giữ nguyên (tối đa 1 tiến trình Python nặng).
+Đọc thêm tai_lieu/phan_tich/20261222_dinh_khong_khien_sua2.md và "Phán quyết Claude chính" ở cuối soi 2. Không báo lại #7 và các mục đã để sau. Nói rõ 2, 3, 5, 7a, 8, 9, 11, 12 đã hết THẬT chưa, bằng số tự chạy.
+Hỏi thêm:
+1. Đoạn lùi tới 5 px: khi máy thả bom mới / tia tới giữa lúc lùi thì thân có kẹt trong ô Đinh không? Duyệt phía lùi quá chặt có làm mất dịp lướt thật không (đếm trên 14 lệnh lướt của lô 21–24)?
+2. Lần Space chậm hơn: trung bình thêm bao nhiêu ms, có làm địch chạy thoát nhiều hơn không?
+3. Còn lỗi NẶNG nào chặn việc đánh lô 3–4 trận tập không? Trả lời thẳng CÓ / KHÔNG.
+BÁO CÁO: tai_lieu/phan_tich/20261222_dinh_khong_khien_soi3.md, tối đa ~20 dòng, viết sớm. Cuối: GẠT RA NGOÀI, KẾT LUẬN (A) / (B) / (C), dòng cuối <!-- DU -->

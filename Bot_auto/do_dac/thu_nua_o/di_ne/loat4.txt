@@ -1,0 +1,18 @@
+## ca6 khong uu tien lan (HEP 0) lo 24
+    ca6 152905 (95.0, 'het duong', [95.212])
+72 s
+ca6   canh 79 | NUA O 61.5% (doc 65 ngang 61 yen 47; mau 354 s, ngoai mau 36 s) | dinh 0 het_duong 1 | qua 310 goc noi 21/115 = 18% v2 xong 12 sat 13/29 lo_gio 14 trung 45 | p50 3.9 p99 [7.2, 7.8, 8.0] ms | tung tran [('152551', 64), ('152905', 62), ('153220', 59)]
+      ngoai duong vi: [('MUON:vao', 35.7, '10.1%'), ('het_lan', 32.6, '9.2%'), ('vao_phia_chay', 9.7, '2.7%'), ('du_mong', 9.3, '2.6%'), ('nhe', 7.2, '2.0%'), ('MUON:tren', 7.0, '2.0%'), ('noi_giua', 6.8, '1.9%'), ('ngoai:noi', 6.4, '1.8%'), ('dung_ban', 3.7, '1.1%'), ('lay_mon', 2.5, '0.7%'), ('viec_loai', 2.0, '0.6%'), ('dung_viec', 1.9, '0.5%'), ('lich_no', 1.8, '0.5%'), ('tia_gio', 1.5, '0.4%'), ('cho_hep', 1.3, '0.4%'), ('quet:Mvao | o minh sach ben', 1.0, '0.3%')]
+## ca6 060434,060749
+77 s
+ca6   canh 51 | NUA O 57.3% (doc 64 ngang 53 yen 40; mau 229 s, ngoai mau 18 s) | dinh 0 het_duong 0 | qua 211 goc noi 16/70 = 23% v2 xong 13 sat 18/28 lo_gio 13 trung 43 | p50 4.0 p99 [7.2, 8.5] ms | tung tran [('060434', 57), ('060749', 58)]
+      ngoai duong vi: [('MUON:vao', 21.8, '9.5%'), ('het_lan', 21.4, '9.3%'), ('viec_loai', 7.4, '3.2%'), ('du_mong', 6.9, '3.0%'), ('ngoai:noi', 6.7, '2.9%'), ('vao_phia_chay', 6.5, '2.9%'), ('nhe', 5.7, '2.5%'), ('MUON:tren', 4.7, '2.1%'), ('noi_giua', 4.1, '1.8%'), ('dung_ban', 3.0, '1.3%'), ('dung_viec', 2.3, '1.0%'), ('lich_no', 1.5, '0.7%'), ('tia_gio', 1.2, '0.5%')]
+## lo 22 23
+    goc 125856 (90.0, 'het duong', [91.205])
+    ca6 125856 (90.0, 'het duong', [91.205])
+141 s
+goc   canh 79 | NUA O 25.8% (doc 25 ngang 29 yen 18; mau 357 s, ngoai mau 31 s) | dinh 0 het_duong 1 | qua 336 goc noi 36/103 = 35% v2 xong 21 sat 37/56 lo_gio 18 trung 77 | p50 3.8 p99 [8.1, 8.4, 7.7] ms | tung tran [('122353', 30), ('125542', 23), ('125856', 24)]
+      ngoai duong vi: [('noi_giua', 58.5, '16.4%'), ('hai_tia', 31.7, '8.9%'), ('MUON:vao', 28.6, '8.0%'), ('het_lan', 25.6, '7.2%'), ('co_vong', 22.7, '6.4%'), ('di_vong', 18.5, '5.2%'), ('nhe', 16.7, '4.7%'), ('lich_no', 16.5, '4.6%'), ('ngoai:noi', 15.5, '4.3%'), ('viec_loai', 4.9, '1.4%'), ('MUON:tren', 4.9, '1.4%'), ('dung_ban', 4.2, '1.2%'), ('dung_viec', 2.9, '0.8%'), ('quet:lich_no | o minh sach duoi', 2.2, '0.6%'), ('lech', 1.7, '0.5%'), ('cho_hep', 1.4, '0.4%'), ('lay_mon', 1.2, '0.3%')]
+ca6   canh 79 | NUA O 53.5% (doc 58 ngang 55 yen 32; mau 357 s, ngoai mau 31 s) | dinh 0 het_duong 1 | qua 341 goc noi 34/96 = 35% v2 xong 20 sat 28/54 lo_gio 21 trung 73 | p50 4.1 p99 [8.2, 8.2, 8.3] ms | tung tran [('122353', 58), ('125542', 51), ('125856', 52)]
+      ngoai duong vi: [('MUON:vao', 37.1, '10.4%'), ('het_lan', 36.4, '10.2%'), ('du_mong', 14.7, '4.1%'), ('ngoai:noi', 12.8, '3.6%'), ('vao_phia_chay', 11.3, '3.2%'), ('nhe', 9.6, '2.7%'), ('MUON:tren', 7.7, '2.2%'), ('noi_giua', 7.6, '2.1%'), ('dung_ban', 4.6, '1.3%'), ('dung_viec', 4.3, '1.2%'), ('lich_no', 3.1, '0.9%'), ('viec_loai', 2.8, '0.8%'), ('lech', 2.3, '0.7%'), ('cho_hep', 1.7, '0.5%'), ('quet:vao_phia_chay | o minh sach ben duoi', 1.1, '0.3%')]
+XONG

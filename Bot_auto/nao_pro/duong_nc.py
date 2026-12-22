@@ -137,7 +137,7 @@ def _cung_luc(san, A, B, now, den):
     return any(max(a, a2) < min(b, b2) for q in B if 0 <= q < N for a2, b2 in san.khoang[q] if b2 > now and a2 < den for a, b in ka)
 
 
-def _vet_gio(san, c, nl, x, y, v, giu, doc, dich, dau, cuoi, tren, now, den, chay=True, mc_gan=False):
+def _vet_gio(san, c, nl, x, y, v, giu, doc, dich, dau, cuoi, tren, now, den, chay=True, mc_gan=False, hep=False):
     """VÒNG 3 (dno.tia_that, 22/12/2026; người dùng: "một cột có tia vẫn an toàn"): như _vet_lan nhưng CẮT cửa sổ [now, den] theo giờ bắt đầu / tắt của từng đợt tia.
     Mỗi khúc chỉ xét chỗ thân CÓ THỂ ở trong khúc đó, với các tia CÓ MẶT trong khúc: hai đợt tia không cùng lúc thì không cộng chồng; tia tới lúc thân đã qua thì không tính.
       - trục lệch (ngang của đường cột / dọc của đường hàng): cả quãng căn + trôi phím cũ + phanh (như _vet_lan), mọi khúc.
@@ -145,6 +145,7 @@ def _vet_gio(san, c, nl, x, y, v, giu, doc, dich, dau, cuoi, tren, now, den, cha
         (mc_gan: gần nhất = 0,9 v x (thời gian - trễ S), S = tre_p95 + nhip_dai + thời gian căn ngang: bỏ chỗ thân chắc đã qua. Mặc định TẮT: làm SAI 4 ca bàn tay cũ, vd hai hàng kề 98 / 113
         nổ lệch 220 ms có lúc cùng cháy; ca mot_cot 64 / 79 đòi nhích ra có biên.)
       - chay=False (đứng lắc trong [dau, cuoi]): cả dải mọi khúc (chỉ bỏ phần cộng chồng hai đợt không cùng lúc).
+      - hep (GÓI 1, dno.gio_than): sau lúc CHẮC đã căn xong (trễ nhả phím + một nhịp dài + giờ căn ở 0,9 tốc + phanh) thì trục lệch chỉ còn quanh đích (đã trên làn: chỗ thật), không tính lại quãng căn.
     Thước KHÔNG đổi: nua_o.dinh (256 ở điểm, 316 trong sai số theo tốc) ở mọi mốc đổi dốc của khúc. -> (tập tia cả cửa sổ, cờ bác)"""
     dc, dr = VEC[giu] if giu is not None else (0, 0)
     troi = v * c["tre_p95"]
@@ -164,6 +165,8 @@ def _vet_gio(san, c, nl, x, y, v, giu, doc, dich, dau, cuoi, tren, now, den, cha
     vh = max(1.05 * v, v + 10.0); vl = 0.9 * max(v, 0.0)
     S = c["tre_p95"] + c["nhip_dai"] + (0.0 if tren else abs(a - dich) / max(v, 60.0))
     huong = 1.0 if cuoi > b else -1.0 if cuoi < b else 0.0; L = abs(cuoi - b)
+    t_can = c["tre_p95"] * 2 + c["nhip_dai"] + (0.0 if tren else (abs(a - dich) + abs(da) * troi) / max(vl, 60.0))
+    if hep and now + t_can < den: moc = sorted({*moc, now + t_can})
     for t0, t1 in zip(moc, moc[1:]):
         ds = _tia(san, tia, t0, t1)
         if not ds: continue
@@ -176,7 +179,8 @@ def _vet_gio(san, c, nl, x, y, v, giu, doc, dich, dau, cuoi, tren, now, den, cha
             d0, d1 = min(p), max(p)
         else:
             d0, d1 = min(doc_lan), max(doc_lan)
-        x0, x1, y0, y1 = (l0, l1, d0, d1) if doc else (d0, d1, l0, l1)      # trục lệch: cả quãng căn + trôi + phanh ở MỌI khúc (thu hẹp sau lúc căn xong làm SAI ca bàn tay "hai hàng kề 98 / 113")
+        e0, e1 = (l0, l1) if not hep or t0 - now < t_can - 1e-9 else (min(a, a + da * troi), max(a, a + da * troi)) if tren else (dich, dich)
+        x0, x1, y0, y1 = (e0, e1, d0, d1) if doc else (d0, d1, e0, e1)      # trục lệch: cả quãng căn + trôi + phanh ở MỌI khúc (thu hẹp sau lúc căn xong làm SAI ca bàn tay "hai hàng kề 98 / 113")
         if any(nua_o.dinh(px, py, ds, v, nl) for px in _moc(x0, x1, (-16, 16), e) for py in _moc(y0, y1, (4, 19), e)): return tia, True
     return tia, False
 
@@ -292,8 +296,24 @@ DNO = {
                                       # bỏ luật cửa sổ "cột mình + cột bên cùng có tia trong dung_xa" (hai_tia). Thước nua_o.dinh (256 / 316) không đổi
     "tia_gan": False,                 # việc 3 phần 2 (cần tia_that): bỏ chỗ thân CHẮC đã đi qua (gần nhất = 0,9 v x (t - tre_p95 - nhip_dai - giờ căn)). Mặc định TẮT: trái 3 ca bàn tay cũ
                                       # ("hai hàng kề 98 / 113", "chạy phải về 98", mot_cot 64 / 79: đồng hồ bàn tay đứng yên, ca đòi bác theo cả cửa sổ). Bật phải Claude chính duyệt đổi ca
-    "het_gan": False,                 # việc 4: làn bên / hàng dưới chỉ đòi trống ở ô đang đứng + ô kế (nhìn 2 thay nhin 3): đi nửa ô tới ô trước chỗ hẹp rồi mới về giữa.
+    "het_gan": None,                  # việc 4: làn bên / hàng dưới chỉ đòi trống ở ô đang đứng + ô kế (nhìn 2 thay nhin 3): đi nửa ô tới ô trước chỗ hẹp rồi mới về giữa. None = tắt với luật cũ, bật với gio_than; false = tắt cả hai.
                                       # Mặc định TẮT: trái 3 ca bàn tay cũ (1c, "ô chéo thứ ba bị bịt", "thùng chặn hai làn bên ở hàng 7") vốn đòi về giữa trước 1 ô; muốn bật phải Claude chính duyệt đổi ca
+    # ---- GÓI 1 TƯ DUY NỬA Ô (22/12/2026 tối, người dùng duyệt ~22:20; tai_lieu/thiet_ke/tu_duy_nua_o_di_ne.md mục 4 + 11; đề tai_lieu/de_bai/agent_nua_o_goi1.md).
+    # Chỉ ngoài pha farm. Cả bốn công tắc false = y hệt d54584d (não 201a5d6). gio_than cần ca_duong + tia_that, hen_khi_noi cần vong_mem: tắt công tắc nền thì luật mới cũng thôi
+    "cham_thoat": False,              # việc "cham": ô mình sắp nổ thì theo đường ra (thong_so_pro.json BẬT; NaoPro._huong0). Cần du_vao
+    "gio_than": False,                # LUẬT 2 + 3 + 4: khe tính theo GIỜ THÂN CÓ MẶT (_vet_gio cắt đúng mốc bật / tắt tia, chỉ xét chỗ thân có thể ở lúc đó), bỏ cửa sổ dài xa 0,6 / dung_xa 1,0 s.
+                                      # Biên px KHÔNG bỏ (soi Codex 22/12 mục 1.1, 1.2): < 256 tại điểm, < 316 khi xê 3-4 px hai trục, quét cả trôi + phanh. Khe chỉ đòi trống ở ô đang đứng + ô kế.
+                                      # Chọn khe và bấm phím hỏi CÙNG một thước phím (NaoPro._phim_duoc)
+    "sau_gio": 0.2,                   # s nhìn thêm sau lúc thân chạy xong quãng (rẽ ra + biên giờ nổ)
+    "dung_gio": 0.6,                  # s nhìn trước khi ĐỨNG chờ ở khe (kịp căn + 0,3 s dư + trễ phím)
+    "du_vao": 0.3,                    # s, LUẬT 3 + 6: ô đang đứng chưa sạch mà phải VÀO khe mới (hay đổi đường) thì dư của đường tới đích phải >= giờ vào khe + ngần này; đang ở trên khe thì không đòi
+    "hen_khi_noi": False,             # LUẬT 5 (sửa theo soi 5.1: _dat_vong bấm quả nối với MỌI việc): hẹn nối lái thân khi việc là "noi" / đích là ô nối, HOẶC đã bấm quả 1, HOẶC sắp đến hạn
+                                      # (giờ tới hộp bấm gồm rẽ + trôi: đi khe còn dư < hen_du mà đi giữa ô thì kịp). Hẹn xa hơn, hay đi giữa ô cũng không kịp, thì không lái (đi khe như không có hẹn)
+    "hen_du": 0.15,                   # s: = vào khe + ra khe ở tốc 10 (2 x 17 px) + ~40 ms
+    "khe_hang_11": False,             # khe HÀNG thấp dy_khe px (giữa dải chịu được tia hàng mình 6,2-16) thay 8,5 / 11,5. Hàng dưới phải sạch lúc thân ở đó (thước như trên)
+    "dy_khe": 11.0,
+    "duong_co_khe": False,            # LUẬT 6: trong các đường CÙNG SỐ BƯỚC tới cùng đích, lấy đường ít bước không có khe nhất (duong_co_khe); đích, số bước, giờ tới giữ nguyên
+    "duong_toi_da": 12,               # số bước: đường dài hơn thì không xét
 }
 
 
@@ -354,12 +374,14 @@ def thong_so_diem(nl):
     return {**DNO, **{k: v for k, v in (nl.get("dno") or {}).items() if not k.startswith("_")}}
 
 
-def lan_doc_diem(san, c, nl, x, y, v, o, sau, now, cho=(), tra=None, s_cu=None, lech=6.0, giu=None, nhin=3, mot=None, px_f=None, tg=None):
+def lan_doc_diem(san, c, nl, x, y, v, o, sau, now, cho=(), tra=None, s_cu=None, lech=6.0, giu=None, nhin=3, mot=None, px_f=None, tg=None, gt=None, thu=None):
     """Làn bên sạch chỉ cần trống ở `nhin` ô đầu. Nếu có tia trong quãng quét, đòi trống
     suốt quãng như lan_doc và thử trượt khi bom mới bịt bước tới.
     px_f (ĐIỀU 1 A) = hàm(x làn) -> px đi thêm của CẢ ĐƯỜNG (px_ca_duong) thay them_px từng quãng; chọn phía: không tốn (<= dnc.tra) trước, rồi ít px hơn, rồi như cũ.
     mot (ĐIỀU 3) = số dno | None: thước bác vì tia CHỈ ở cột mình thì thử giữ đường ở lệch mot_dx (mot_cot) -> (x, s, "mot_cot").
-    tg (VÒNG 3, dno.tia_that) = số dno | None: lịch nổ xét theo GIỜ (_vet_gio: chỉ tia cùng lúc, chỗ thân có thể ở lúc đó), bỏ luật cửa sổ "cột mình và cột bên cùng có tia trong dung_xa"."""
+    tg (VÒNG 3, dno.tia_that) = số dno | None: lịch nổ xét theo GIỜ (_vet_gio: chỉ tia cùng lúc, chỗ thân có thể ở lúc đó), bỏ luật cửa sổ "cột mình và cột bên cùng có tia trong dung_xa".
+    gt (GÓI 1 LUẬT 2, dno.gio_than) = số dno | None: cửa sổ nhìn chỉ tới lúc thân chạy xong quãng + sau_gio (không còn xa / dung_xa), bỏ chỗ thân chắc đã qua; thước px giữ nguyên.
+    thu(X, s, trên, đã ở khe) (LUẬT 3 + 4) = thước PHÍM của chỗ bấm; "đã ở khe" = chỉ nhích ra xa tia, không phải vào khe mới nên luật 3 không cấm: chỗ chọn chỉ nhận làn mà chỗ bấm cũng cho (lý do phim_chay)."""
     i0 = o[0]; cx, cy = tam_px(i0); ex, ey = x - cx, y - cy; cot = i0 % COT; D = c["dx"]; tra = c["tra"] if tra is None else tra
     vet = _vet_gio if tg is not None else _vet_lan
     gan = o[:max(2, nhin)]
@@ -375,13 +397,13 @@ def lan_doc_diem(san, c, nl, x, y, v, o, sau, now, cho=(), tra=None, s_cu=None, 
         if tp > tra + 1e-6 and not (s == s_cu and c["dx_giu"][0] <= ex * s <= c["dx_giu"][1]): ly = "di_vong"; continue
         tren = c["dx_giu"][0] <= ex * s <= c["dx_giu"][1]
         # ĐIỀU 1 (A): phía phải tốn thêm px (bỏ giới hạn) thì nhìn lịch nổ xa hơn (dung_xa thay xa): không chịu tốn px để chen vào giữa hai cột sắp nổ (ca 1b)
-        den = now + (abs(y1 - y) + abs(ex - s * D)) / max(v, 60.0) + (c["dung_xa"] if px_f is not None and tp > c["tra"] + 1e-6 else c["xa"])
+        den = now + (abs(y1 - y) + abs(ex - s * D)) / max(v, 60.0) + (gt["sau_gio"] if gt else c["dung_xa"] if px_f is not None and tp > c["tra"] + 1e-6 else c["xa"])
         if px_f is not None:                                                  # ĐIỀU 1 (A): cột mình VÀ cột bên phía s cùng có tia trong dung_xa giây thì không vào đường giữa hai cột đó (dù tia tới sau lúc chạy xong)
-            d2 = now + (abs(y1 - y) + abs(ex - s * D)) / max(v, 60.0) + c["dung_xa"]
+            d2 = den if gt else now + (abs(y1 - y) + abs(ex - s * D)) / max(v, 60.0) + c["dung_xa"]
             if tg is None:
                 if _tia(san, o, now, d2) and _tia(san, [q + s for q in o], now, d2): ly = "hai_tia"; continue
-            elif _cung_luc(san, o, [q + s for q in o], now, d2): ly = "hai_tia"; continue      # VÒNG 3 (tia_that): chỉ khi hai cột CÙNG LÚC cháy (hai khoảng giờ chồng nhau) trong cửa sổ
-        tia, bac = vet(san, c, nl, x, y, v, giu, True, cx + s * D, y, y1, tren, now, den, **({"mc_gan": bool(tg.get("tia_gan"))} if tg is not None else {}))
+            elif not gt and _cung_luc(san, o, [q + s for q in o], now, d2): ly = "hai_tia"; continue      # VÒNG 3 (tia_that): chỉ khi hai cột CÙNG LÚC cháy (hai khoảng giờ chồng nhau) trong cửa sổ
+        tia, bac = vet(san, c, nl, x, y, v, giu, True, cx + s * D, y, y1, tren, now, den, **({"mc_gan": bool(tg.get("tia_gan") or gt), "hep": bool(gt)} if tg is not None else {}))
         X = cx + s * D
         if bac:
             Xm = None
@@ -417,11 +439,17 @@ def lan_doc_diem(san, c, nl, x, y, v, o, sau, now, cho=(), tra=None, s_cu=None, 
                 if dinh(*p, tia_truot):
                     ly = "het_lan"; continue
         if X != cx + s * D: ung_mot.append((s != s_cu, abs(ex - s * mot["mot_dx"]), s, X)); continue
+        if gt:                                                               # cột bên có tia trong cửa sổ cũ (chưa tới lúc thân ở đó) thì phía sạch được ưu tiên: bom nổ lây sớm hơn lịch vẫn không thành hai cột cùng cháy
+            ung.append((not tren and bool(_tia(san, [q + s for q in o], now, den - gt["sau_gio"] + c["xa"])), tp > c["tra"] + 1e-6, round(tp / 4.0), s != s_cu, tia_ben, abs(ex - s * D), s)); continue
         ung.append(((s != s_cu, tia_ben) if px_f is None else (tp > c["tra"] + 1e-6, round(tp / 4.0), s != s_cu, tia_ben)) + (abs(ex - s * D), s))
     if not ung:
-        if ung_mot: z = min(ung_mot); return z[3], z[2], "mot_cot"
+        for z in sorted(ung_mot):
+            if thu is None or thu(z[3], z[2], mot["mot_dx"] - mot["mot_tol"] <= ex * z[2], c["dx_giu"][0] <= ex * z[2]): return z[3], z[2], "mot_cot"
+            ly = "phim_chay"
         return None, 0, ly
-    s = min(ung)[-1]; return cx + s * D, s, ""
+    for *_, s in sorted(ung):
+        if thu is None or thu(cx + s * D, s, c["dx_giu"][0] <= ex * s < O_PX / 2): return cx + s * D, s, ""
+    return None, 0, "phim_chay"
 
 
 def mot_cot(san, c, nl, mc, x, y, v, giu, s, i0, ys, now, den):
@@ -561,9 +589,10 @@ def truot_vao_tia(san, c, nl, x, y, v, h, now, tia=None, doi=False):
     return None
 
 
-def lan_ngang_diem(san, c, dm, nl, x, y, v, o, sau, now, cho=(), tra=None, dy_cu=None, lech=6.0, giu=None, px_f=None, mot=None, nhin=None, tg=None):
+def lan_ngang_diem(san, c, dm, nl, x, y, v, o, sau, now, cho=(), tra=None, dy_cu=None, lech=6.0, giu=None, px_f=None, mot=None, nhin=None, tg=None, gt=None, thu=None):
     """như lan_ngang, KHÁC hai điểm: (1) hàng dưới còn đợt tia ở xa (ngoài cửa sổ giờ thân chạy) thì KHÔNG bỏ cả quãng (lô 20: 251 / 285 lần bỏ vì vậy) mà chỉ cho lệch tới dy_san
     (San.o_trung còn coi thân ở ô mình, cửa không bác); đợt tia trong cửa sổ thì thước _vet_lan quyết như cũ; (2) làn dưới chỉ phải trống ở dno.nhin ô đầu (như lan_doc_diem).
+    gt, thu (GÓI 1): như lan_doc_diem; khe_hang_11 thì không dùng dy_san: hàng dưới chỉ phải sạch lúc thân ở đó.
     -> (y mục tiêu, dy, lý do, xa: hàng dưới còn lịch)"""
     i0 = o[0]; cx, cy = tam_px(i0); ex, ey = x - cx, y - cy; hang = i0 // COT; tra = c["tra"] if tra is None else tra
     gan = o[:max(2, int(dm["nhin"] if nhin is None else nhin))]      # VÒNG 3 (het_gan): nhin do nơi gọi
@@ -572,7 +601,7 @@ def lan_ngang_diem(san, c, dm, nl, x, y, v, o, sau, now, cho=(), tra=None, dy_cu
     if not all(mo(san, cho, q) for q in o[1:]): return None, 0, "het_lan", False
     if not all(mo(san, cho, q + COT) for q in gan): return None, 0, "het_lan", False
     if len(gan) < len(o) and not all(mo(san, cho, q + COT) for q in o): sau = None
-    xa = any(san.sach_tu[q + COT] >= now for q in o)
+    xa = any(san.sach_tu[q + COT] >= now for q in o) and not (gt and gt.get("khe_hang_11"))
     ds = [dm["dy_san"]] if xa else c["dy"]
     re = 0 if sau is None else max(-1, min(1, sau // COT - o[-1] // COT)); ly = "di_vong"
     x1 = tam_px(o[-1])[0]; moh = None
@@ -581,8 +610,8 @@ def lan_ngang_diem(san, c, dm, nl, x, y, v, o, sau, now, cho=(), tra=None, dy_cu
         # Như _huong_diem: chỉ miễn phanh khi não thực sự giữ làn.
         tren = dm["dy_san_giu"][0] <= ey <= dm["dy_san_giu"][1] if xa else abs(y - (cy + d)) <= c["dy_giu"]
         if tps[d] > tra + 1e-6 and not (d == dy_cu and tren): continue
-        den = now + (abs(x1 - x) + abs(ey - d)) / max(v, 60.0) + (c["dung_xa"] if px_f is not None and tps[d] > c["tra"] + 1e-6 else c["xa"])      # như lan_doc_diem
-        tia, bac = vet(san, c, nl, x, y, v, giu, False, cy + d, x, x1, tren, now, den, **({"mc_gan": bool(tg.get("tia_gan"))} if tg is not None else {}))
+        den = now + (abs(x1 - x) + abs(ey - d)) / max(v, 60.0) + (gt["sau_gio"] if gt else c["dung_xa"] if px_f is not None and tps[d] > c["tra"] + 1e-6 else c["xa"])      # như lan_doc_diem
+        tia, bac = vet(san, c, nl, x, y, v, giu, False, cy + d, x, x1, tren, now, den, **({"mc_gan": bool(tg.get("tia_gan") or gt), "hep": bool(gt)} if tg is not None else {}))
         if bac:
             if mot is not None and moh is None and tia and all(q // COT == hang for q in tia) and all(mo(san, cho, q + COT) for q in o):      # ĐIỀU 3, đường hàng: chỉ hàng mình có tia
                 Ym = mot_lan(san, c, nl, mot, x, y, v, giu, False, 1, i0, [x, x + (VEC[giu][0] * v * c["tre_p95"] if giu is not None else 0.0), x1], now, den, max(c["dy"]))
@@ -594,16 +623,18 @@ def lan_ngang_diem(san, c, dm, nl, x, y, v, o, sau, now, cho=(), tra=None, dy_cu
             chay = [j for j in tia if any(a <= now < b for a, b in san.khoang[j])]
             if truot_vao_tia(san, c, nl, x, y, v, giu, now, chay) is not None:
                 return None, 0, "lich_no", xa
+        if thu is not None and not thu(cy + d, d, tren): ly = "phim_chay"; continue
         return cy + d, d, "", xa
-    return moh if moh else (None, 0, ly, xa)
+    return moh if moh and (thu is None or thu(moh[0], moh[1], abs(y - moh[0]) <= c["dy_giu"], ey >= dm["dy_san_giu"][0])) else (None, 0, ly, xa)
 
 
-def diem_dung(san, c, nl, x, y, i0, now, cho=(), tra=None, s_cu=None, giu=None, thu_bit=False, mot=None, ca=False, tg=None):
+def diem_dung(san, c, nl, x, y, i0, now, cho=(), tra=None, s_cu=None, giu=None, thu_bit=False, mot=None, ca=False, tg=None, gt=None):
     """ĐỨNG chờ ở ô i0 trên đường CỘT -> (x mục tiêu, phía s, "") | (None, 0, lý do). Thử cả dải lắc và quãng phanh trong dung_xa giây.
     Thứ tự chọn phía như lan_doc. mot (ĐIỀU 3, như lan_doc_diem): tia chỉ ở cột mình thì đứng ở lệch mot_dx -> (x, s, "mot_cot").
     ca (ĐIỀU 1 A): "phía đang đi" (s_cu) chỉ được ưu tiên khi thân đang ở phía đó; thân đã ở phía kia thì lấy phía gần (ca "phanh tại 36": làn nhớ +1 mà thân ở -9,4)"""
     cx, cy = tam_px(i0); ex, ey = x - cx, y - cy; cot = i0 % COT; D = c["dx"]; tra = c["tra"] if tra is None else tra; ly = "cho_hep"; ung = []; ung_mot = []
     if ca and s_cu is not None and ex * s_cu <= 0: s_cu = None
+    if gt: c = {**c, "dung_xa": gt["dung_gio"]}      # GÓI 1 LUẬT 2: chờ thì chỉ nhìn đủ lâu để còn kịp rời (hỏi lại mỗi nhịp)
     v = san.v; troi = v * c["tre_p95"]
     a, b = c["dung_y"]
     if not mo(san, cho, i0 - COT) or not mo(san, cho, i0 + COT): return None, 0, "het_lan"
@@ -628,3 +659,43 @@ def diem_dung(san, c, nl, x, y, i0, now, cho=(), tra=None, s_cu=None, giu=None, 
         if ung_mot: z = min(ung_mot); return z[3], z[2], "mot_cot"
         return None, 0, ly
     s = min(ung)[3]; return cx + s * D, s, ""
+
+
+# ---------------------------------------------------------------- GÓI 1 TƯ DUY NỬA Ô (22/12/2026 tối; số + công tắc: DNO gio_than, hen_khi_noi, khe_hang_11, duong_co_khe)
+def duong_co_khe(san, cho, duong, i0, giu, now, toi_da=12):
+    """LUẬT 6 (người dùng duyệt 3 hình tai_lieu/chon_duong_nua_o_3_vi_du.png): trong các đường CÙNG SỐ BƯỚC tới cùng đích, lấy đường ít bước KHÔNG CÓ KHE nhất; bằng nhau thì ít đổi hướng, giữ hướng đang chạy.
+    Bước không có khe: bước dọc mà cả hai cột bên đều bị chặn ở một trong hai ô, bước ngang mà hàng dưới bị chặn. Quy hoạch theo lớp bước trong vùng giữa mình và đích;
+    ô mới của lớp k phải sạch từ một bước trước tới một bước + 0,2 s sau giờ tới lớp k của đường cũ (đường mới có thể rẽ nhiều hơn: chậm ~0,1 s). Giờ tới / giờ rời lấy của đường cũ -> (đường mới, số bước hẹp cũ, mới) | None (không đổi)."""
+    if any(p[2] - p[1] > 0.03 for p in duong[:-1]): return None               # đường có chỗ phải đứng chờ tia tắt: giữ nguyên
+    if duong and duong[0][0] == i0: duong = duong[1:]
+    o = [p[0] for p in duong]; L = len(o)
+    if not 2 <= L <= toi_da: return None
+    nho = {}
+    def m(q):
+        r = nho.get(q)
+        if r is None: r = nho[q] = mo(san, cho, q)
+        return r
+    def hep(a, b):
+        if abs(a - b) == COT: k = a % COT; return not (k > 0 and m(a - 1) and m(b - 1) or k < COT - 1 and m(a + 1) and m(b + 1))
+        return not (m(a + COT) and m(b + COT))
+    cu = 0
+    for a, b in zip([i0] + o, o):
+        if abs(b - a) not in (1, COT): return None                            # đường có chỗ đứng chờ (ô lặp): giữ nguyên
+        cu += hep(a, b)
+    if not cu: return None
+    T = O_PX / max(san.v, 60.0); D = o[-1]; dc, dr = D % COT, D // COT; vet = [{i0: (0, 0, giu, None)}]      # ô -> (bước hẹp, lần đổi hướng, hướng tới, ô trước)
+    for k in range(L):
+        t = duong[k][1]; moi = {}
+        for a, z in vet[-1].items():
+            for h, b in BEN[a]:
+                if abs(b % COT - dc) + abs(b // COT - dr) > L - 1 - k: continue
+                if b != o[k] and (not m(b) or any(s < t + T + 0.2 and e > t - T for s, e in san.khoang[b])): continue
+                g = (z[0] + hep(a, b), z[1] + (z[2] != h), h, a)
+                if b not in moi or g[:2] < moi[b][:2]: moi[b] = g
+        if not moi: return None
+        vet.append(moi)
+    z = vet[-1].get(D)
+    if z is None or z[0] >= cu: return None
+    r = [D]
+    for k in range(L, 1, -1): r.append(vet[k][r[-1]][3])
+    return [(q,) + tuple(p[1:]) for q, p in zip(r[::-1], duong)], cu, z[0]

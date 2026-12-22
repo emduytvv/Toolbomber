@@ -1,0 +1,31 @@
+Bạn là PHIÊN CODEX SOI não HLM36. Việc: soi diff theo đề bài. CHỈ ĐỌC. ~20 phút. Viết tiếng Việt có dấu, câu ngắn. Đường dẫn tính từ ~/BomberTool/Bot_auto.
+
+ĐỌC TRƯỚC: tai_lieu/de_bai/agent_dinh_khong_khien.md (đề gốc); báo cáo của người làm: ~/BomberTool/.claude/worktrees/agent-a099c8f3639f616ab/Bot_auto/tai_lieu/ban_giao/dinh_khong_khien_ban_giao.md; ghi chú: CHOT.md mục 8 (Đinh, cả dòng 22/12), do_dac/SO_DO.md mục L, tai_lieu/ban_giao/dinh_luot_ban_giao.md.
+PHẠM VI: d54584d → 01abf5a (`git diff d54584d 01abf5a -- Bot_auto/mon Bot_auto/nao_pro`), nhánh worktree-agent-a099c8f3639f616ab. Đọc / chạy code ở worktree đó hoặc bản `git archive 01abf5a`. ĐỪNG đọc / chạy nao_pro/ ở cây chính: agent khác đang sửa.
+
+CÂU HỎI (trả lời theo thứ tự, mỗi câu có số thật + file:dòng)
+1. mon.dinh_khong_khien: còn đường nào não pro vẫn bật khiên để đứng chịu tia Đinh không (kể cả giữa chừng đòn, kíp kẹt, cứu nguy sau khi đã bấm Đinh)? Có chỗ nào khiên CỨU MẠNG bị tắt oan vì đổi du_khien không?
+2. Khiên đang bật sẵn: ngưỡng còn > 1,85 s có đủ tới hết tia không? Khiên hết giữa chừng thì sao?
+3. mon.luot_doi_nhip (đợi 2 nhịp / 0,06 s): trong lúc đợi thân có trôi khỏi chỗ bấm, có lỡ giờ, có bấm Đinh khi điều kiện vừa hỏng không? Bộ đếm có được đặt lại đúng không? Não săn boss có thật sự không đổi không?
+4. mon.luot_khoa_rieng: có trạng thái nào Đinh đã nằm sàn (gói tới trễ, túi chưa trừ) mà code tưởng "chưa bấm Đinh" rồi cho món khác dùng không? Hậu quả?
+5. Đinh sót sàn: lướt nhiều hơn thì nguy cơ sót tăng bao nhiêu, đường dọn Đinh hiện có đủ không? Ca 125856.
+6. 6 + 8 ca bàn tay mới có bắt đúng lỗi không (đột biến code thì ca có SAI không)?
+
+LUẬT SOI
+- Đề bài / thiết kế im lặng KHÔNG có nghĩa là được phép: chỗ không nói thì xét theo điều người chơi pro kỳ vọng. Xếp mức nặng theo tác động trong trận, không theo việc đề có nhắc hay không.
+- Soi cả cái "đạt" và trận THẮNG: thắng chậm, món xịt, bom phí, nước đi thừa đều là lỗi. Kiểm lỗi lô trước đã hết THẬT chưa bằng số.
+- Mỗi phát hiện đánh số, ghi: file:dòng | mức NẶNG (sai cách chơi, chết, sai số đo, sai thước) / VỪA (chạy đúng nhưng phí, chậm, khó sửa) / GỢI Ý | lý do + số thật (trận, giây) | cách sửa đề xuất. KHÔNG tự sửa.
+- Không có lỗi mới thì phải nói đã soi những gì.
+- Trước KẾT LUẬN, mục "GẠT RA NGOÀI": mọi thứ bạn không soi hoặc không kiểm được, mỗi thứ một dòng kèm lý do. Rỗng nghĩa là không gạt gì.
+
+LUẬT AN TOÀN
+- CHỈ ĐỌC code và bản ghi. Không sửa file nào ngoài báo cáo. Không commit git.
+- KHÔNG chạy gì đụng game, không gửi phím / chuột, không mở socket /tmp/sacnuoc_*, không chạy danh_lo.py / phong_lo.py / truoc_tran.py / vong_pro.py --choi.
+- Lệnh nặng (phát lại, bàn tay) qua do_dac/nang.sh, MỖI LỆNH CHẠY XONG LÀ THOÁT: không giữ phiên python -i trong nang.sh (giữ khoá chung, tool không đánh được lô).
+  nang.sh đứng chờ quá 2 phút thì làm phần đọc code trước rồi quay lại; không chạy lệnh nặng ngoài nang.sh.
+- TỐI ĐA 1 tiến trình Python nặng một lúc, không Pool nhiều luồng (người dùng đặt trần CPU 50 %). Lệnh bị treo trạng thái T là bộ canh giu_cpu.py đang xếp hàng: đợi, đừng giết, đừng tắt bộ canh.
+- Script tạm ở thư mục con mới dưới /private/tmp, chạy python -I, không đặt tên trùng module dự án. Đừng in nguyên văn log / bản ghi.
+- PY = ~/SacNuocAutoClick/.venv/bin/python.
+
+BÁO CÁO: tai_lieu/phan_tich/20261222_dinh_khong_khien_soi1.md (tối đa ~40 dòng). VIẾT FILE SỚM (sau 1–2 câu đầu) rồi bổ sung từng câu (tài khoản có thể hết lượt giữa chừng).
+Cuối báo cáo: mục GẠT RA NGOÀI, rồi KẾT LUẬN: (A) giữ / (B) giữ nhưng phải sửa thêm (liệt kê theo mức nặng) / (C) lùi về d54584d. Dòng cuối cùng: <!-- DU -->

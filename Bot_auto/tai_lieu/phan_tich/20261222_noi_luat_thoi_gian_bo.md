@@ -283,3 +283,10 @@ G2 không lý do: 76.4 s = 28.2 % ngoài, 19.8 % mẫu số
 ```
 
 <!-- DU -->
+
+## BỔ SUNG 22/12 ~20:30 (Claude chính): cái gì CHẶN đi nửa ô ở lô 24 (`cham/do_chan_nua_o.py`, não 201a5d6, phát lại mở, quỹ đạo cố định)
+Mẫu 381,3 s (3 trận, pha đánh, đi nửa ô được); thật sự đi 28,6 %; não MUỐN đi 31,6 %.
+1. **Hẹn nối ảo.** Có hẹn nối (`self.kh`) 158 s = 41 % mẫu; trong đó não chỉ muốn nửa ô 27 s. Bản ghi thật: 304 hẹn kết thúc, 255 (84 %) bỏ trước khi đặt quả 1. Có hẹn là `noi_giua` / `co_vong` giữ thân ở giữa ô, dù đang làm việc khác.
+2. **Nhìn quá xa.** Bốn lý do hai_tia / lich_no / het_lan / di_vong bỏ 113 s; đối chiếu 0,4 s sau đó: 101 s làn VẪN đi được, chỉ 12,4 s (3,3 % mẫu) vướng thật. Qua một ô chỉ mất ~0,13 s, não xét tia tới 0,6–1,0 s và đòi 3 ô bên trống.
+3. Bỏ riêng ràng buộc hẹn nối: muốn 41,1 %. Thêm het_gan + tia_gan: 43,7 %. Chỉ nới dư giờ nối (noi_du, re_lan = 0): 35,3 %. Phải sửa CẢ HAI gốc; cộng phần làn vẫn đi được (bo_vong) thì trần ~79 %.
+Giới hạn: máy / thân đi theo bản ghi; đối chiếu biết trước tương lai và không kiểm lúc VÀO làn có an toàn không, nên là trần, không phải kết quả sẽ đạt. Lần trước bỏ hẳn luật cửa sổ thì cảnh 060749 g152 dính 1, 060434 hết đường 1.

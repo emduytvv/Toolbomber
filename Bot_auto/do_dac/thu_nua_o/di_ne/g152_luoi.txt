@@ -1,0 +1,105 @@
+goc dy8.5 g150 pt1 :: dinh 0 het_duong 0 
+ca6 dy8.5 g150 pt1 :: dinh 0 het_duong 0 
+ca7 dy11 g150 pt1 :: dinh 0 het_duong 0 
+ca7 dy8.5 g150 pt1 :: dinh 0 het_duong 0 
+ca6 dy11 g150 pt1 :: dinh 0 het_duong 0 
+goc dy8.5 g150 pt2 :: dinh 0 het_duong 0 
+ca6 dy8.5 g150 pt2 :: dinh 0 het_duong 0 
+ca7 dy11 g150 pt2 :: dinh 0 het_duong 0 
+ca6 dy11 g150 pt2 :: dinh 0 het_duong 0 
+ca7 dy8.5 g150 pt2 :: dinh 0 het_duong 0 
+goc dy8.5 g150 pt3 :: dinh 0 het_duong 0 
+ca7 dy11 g150 pt3 :: dinh 0 het_duong 0 
+ca6 dy8.5 g150 pt3 :: dinh 0 het_duong 0 
+ca6 dy11 g150 pt3 :: dinh 0 het_duong 0 
+ca7 dy8.5 g150 pt3 :: dinh 0 het_duong 0 
+goc dy8.5 g151 pt1 :: dinh 0 het_duong 0 
+ca7 dy11 g151 pt1 :: dinh 0 het_duong 0 
+ca6 dy8.5 g151 pt1 :: dinh 0 het_duong 0 
+ca7 dy8.5 g151 pt1 :: dinh 0 het_duong 0 
+ca6 dy11 g151 pt1 :: dinh 0 het_duong 0 
+goc dy8.5 g151 pt2 :: dinh 0 het_duong 0 
+ca7 dy11 g151 pt2 :: dinh 0 het_duong 0 
+ca6 dy8.5 g151 pt2 :: dinh 0 het_duong 0 
+ca7 dy8.5 g151 pt2 :: dinh 0 het_duong 0 
+ca6 dy11 g151 pt2 :: dinh 0 het_duong 0 
+goc dy8.5 g151 pt3 :: dinh 0 het_duong 0 
+ca6 dy8.5 g151 pt3 :: dinh 0 het_duong 0 
+ca7 dy11 g151 pt3 :: dinh 0 het_duong 0 
+ca7 dy8.5 g151 pt3 :: dinh 0 het_duong 0 
+ca6 dy11 g151 pt3 :: dinh 0 het_duong 0 
+goc dy8.5 g151.5 pt1 :: DINH', (155.254, (13, 3), (-11, 0), ('cham', 'Ghost đang nhốt, tới sau 2.15 s,  dinh 1 het_duong 0 
+ca6 dy8.5 g151.5 pt1 :: dinh 0 het_duong 0 
+ca7 dy11 g151.5 pt1 :: dinh 0 het_duong 0 
+ca7 dy8.5 g151.5 pt1 :: dinh 0 het_duong 0 
+ca6 dy11 g151.5 pt1 :: dinh 0 het_duong 0 
+goc dy8.5 g151.5 pt2 :: DINH', (155.294, (13, 3), (-18, 5), ('cham', 'Ghost đang nhốt, tới sau 0.95 s,  dinh 1 het_duong 0 
+ca6 dy8.5 g151.5 pt2 :: dinh 0 het_duong 0 
+ca7 dy11 g151.5 pt2 :: dinh 0 het_duong 0 
+ca7 dy8.5 g151.5 pt2 :: dinh 0 het_duong 0 
+ca6 dy11 g151.5 pt2 :: dinh 0 het_duong 0 
+goc dy8.5 g151.5 pt3 :: dinh 0 het_duong 0 
+ca6 dy8.5 g151.5 pt3 :: dinh 0 het_duong 0 
+ca7 dy11 g151.5 pt3 :: dinh 0 het_duong 0 
+ca7 dy8.5 g151.5 pt3 :: dinh 0 het_duong 0 
+ca6 dy11 g151.5 pt3 :: dinh 0 het_duong 0 
+goc dy8.5 g152 pt1 :: dinh 0 het_duong 0 
+ca6 dy8.5 g152 pt1 :: dinh 0 het_duong 0 
+ca7 dy11 g152 pt1 :: dinh 0 het_duong 0 
+ca7 dy8.5 g152 pt1 :: dinh 0 het_duong 0 
+ca6 dy11 g152 pt1 :: dinh 0 het_duong 0 
+goc dy8.5 g152 pt2 :: dinh 0 het_duong 0 
+ca6 dy8.5 g152 pt2 :: dinh 0 het_duong 0 
+ca7 dy11 g152 pt2 :: dinh 0 het_duong 0 
+ca7 dy8.5 g152 pt2 :: dinh 0 het_duong 0 
+ca6 dy11 g152 pt2 :: dinh 0 het_duong 0 
+goc dy8.5 g152 pt3 :: dinh 0 het_duong 0 
+ca6 dy8.5 g152 pt3 :: dinh 0 het_duong 0 
+ca7 dy11 g152 pt3 :: DINH', (156.288, (12, 4), (0, 1), ('cham', 'Ghost đang nhốt, tới sau 1.04 s, cò dinh 1 het_duong 0 
+goc dy8.5 g152.5 pt1 :: DINH', (156.283, (12, 4), (0, 3), ('cham', 'Ghost đang nhốt, tới sau 1.04 s, cò dinh 1 het_duong 0 
+ca7 dy8.5 g152 pt3 :: dinh 0 het_duong 0 
+ca6 dy11 g152 pt3 :: DINH', (156.288, (12, 4), (0, 6), ('cham', 'Ghost đang nhốt, tới sau 1.04 s, cò dinh 1 het_duong 0 
+ca6 dy8.5 g152.5 pt1 :: dinh 0 het_duong 0 
+goc dy8.5 g152.5 pt2 :: DINH', (156.283, (12, 4), (0, 3), ('cham', 'Ghost đang nhốt, tới sau 1.04 s, cò dinh 1 het_duong 0 
+ca7 dy11 g152.5 pt1 :: dinh 0 het_duong 0 
+ca7 dy8.5 g152.5 pt1 :: dinh 0 het_duong 0 
+ca6 dy11 g152.5 pt1 :: dinh 0 het_duong 0 
+goc dy8.5 g152.5 pt3 :: DINH', (156.283, (12, 4), (0, 1), ('cham', 'Ghost đang nhốt, tới sau 1.04 s, cò dinh 1 het_duong 0 
+ca6 dy8.5 g152.5 pt2 :: dinh 0 het_duong 0 
+ca7 dy11 g152.5 pt2 :: dinh 0 het_duong 0 
+ca7 dy8.5 g152.5 pt2 :: dinh 0 het_duong 0 
+ca6 dy11 g152.5 pt2 :: dinh 0 het_duong 0 
+goc dy8.5 g153 pt1 :: dinh 0 het_duong 0 
+ca6 dy8.5 g152.5 pt3 :: DINH', (156.283, (12, 4), (0, 6), ('cham', 'Ghost đang nhốt, tới sau 1.04 s, cò dinh 1 het_duong 0 
+ca7 dy11 g152.5 pt3 :: DINH', (156.283, (12, 4), (0, 6), ('cham', 'Ghost đang nhốt, tới sau 1.04 s, cò dinh 1 het_duong 0 
+ca7 dy8.5 g152.5 pt3 :: DINH', (156.283, (12, 4), (0, 1), ('cham', 'Ghost đang nhốt, tới sau 1.04 s, cò dinh 1 het_duong 0 
+ca6 dy11 g152.5 pt3 :: DINH', (156.283, (12, 4), (0, 6), ('cham', 'Ghost đang nhốt, tới sau 1.04 s, cò dinh 1 het_duong 0 
+goc dy8.5 g153 pt2 :: DINH', (156.287, (12, 4), (0, 3), ('cham', 'Ghost đang nhốt, tới sau 1.04 s, cò dinh 1 het_duong 0 
+ca6 dy8.5 g153 pt1 :: dinh 0 het_duong 0 
+ca7 dy11 g153 pt1 :: dinh 0 het_duong 0 
+ca7 dy8.5 g153 pt1 :: dinh 0 het_duong 0 
+ca6 dy11 g153 pt1 :: dinh 0 het_duong 0 
+goc dy8.5 g153 pt3 :: DINH', (156.287, (12, 4), (0, 1), ('cham', 'Ghost đang nhốt, tới sau 1.04 s, cò dinh 1 het_duong 0 
+ca6 dy8.5 g153 pt2 :: DINH', (156.287, (12, 4), (0, 3), ('cham', 'Ghost đang nhốt, tới sau 1.04 s, cò dinh 1 het_duong 0 
+ca7 dy11 g153 pt2 :: DINH', (156.287, (12, 4), (0, 3), ('cham', 'Ghost đang nhốt, tới sau 1.04 s, cò dinh 1 het_duong 0 
+ca7 dy8.5 g153 pt2 :: DINH', (156.287, (12, 4), (0, 3), ('cham', 'Ghost đang nhốt, tới sau 1.04 s, cò dinh 1 het_duong 0 
+ca6 dy11 g153 pt2 :: DINH', (156.287, (12, 4), (0, 3), ('cham', 'Ghost đang nhốt, tới sau 1.04 s, cò dinh 1 het_duong 0 
+goc dy8.5 g154 pt1 :: dinh 0 het_duong 0 
+ca6 dy8.5 g153 pt3 :: DINH', (156.287, (12, 4), (0, 1), ('cham', 'Ghost đang nhốt, tới sau 1.04 s, cò dinh 1 het_duong 0 
+ca7 dy11 g153 pt3 :: DINH', (156.287, (12, 4), (0, 1), ('cham', 'Ghost đang nhốt, tới sau 1.04 s, cò dinh 1 het_duong 0 
+ca7 dy8.5 g153 pt3 :: DINH', (156.287, (12, 4), (0, 1), ('cham', 'Ghost đang nhốt, tới sau 1.04 s, cò dinh 1 het_duong 0 
+ca6 dy11 g153 pt3 :: DINH', (156.287, (12, 4), (0, 1), ('cham', 'Ghost đang nhốt, tới sau 1.04 s, cò dinh 1 het_duong 0 
+goc dy8.5 g154 pt2 :: dinh 0 het_duong 0 
+ca6 dy8.5 g154 pt1 :: dinh 0 het_duong 0 
+ca7 dy11 g154 pt1 :: dinh 0 het_duong 0 
+ca7 dy8.5 g154 pt1 :: dinh 0 het_duong 0 
+ca6 dy11 g154 pt1 :: dinh 0 het_duong 0 
+goc dy8.5 g154 pt3 :: dinh 0 het_duong 0 
+ca6 dy8.5 g154 pt2 :: dinh 0 het_duong 0 
+ca7 dy11 g154 pt2 :: dinh 0 het_duong 0 
+ca7 dy8.5 g154 pt2 :: dinh 0 het_duong 0 
+ca6 dy11 g154 pt2 :: dinh 0 het_duong 0 
+ca6 dy8.5 g154 pt3 :: dinh 0 het_duong 0 
+ca7 dy11 g154 pt3 :: dinh 0 het_duong 0 
+ca7 dy8.5 g154 pt3 :: dinh 0 het_duong 0 
+ca6 dy11 g154 pt3 :: dinh 0 het_duong 0 

@@ -1,0 +1,44 @@
+## g152 pt1
+    ca2 060749 (152.0, 'DINH', (156.288, (12, 4), (0, 5), ('cham', 'Ghost đang nhốt, tới sau 1.04 s, còn nhốt 100%'), (500, 185)))
+    ca4 060749 (152.0, 'DINH', (156.288, (12, 4), (0, 5), ('cham', 'Ghost đang nhốt, tới sau 1.04 s, còn nhốt 100%'), (500, 185)))
+4 s
+goc   canh 1 | NUA O 15.0% (doc 5 ngang 24 yen 18; mau 5 s, ngoai mau 0 s) | dinh 0 het_duong 0 | qua 0 goc noi 0/0 = 0% v2 xong 0 sat 0/0 lo_gio 0 trung 0 | p50 2.5 p99 [6.3] ms | tung tran [('060749', 15)]
+      ngoai duong vi: [('ngoai:cham', 2.1, '47.5%')]
+ca2   canh 1 | NUA O 12.4% (doc 22 ngang 6 yen 0; mau 4 s, ngoai mau 0 s) | dinh 1 het_duong 0 | qua 0 goc noi 0/0 = 0% v2 xong 0 sat 0/0 lo_gio 0 trung 0 | p50 3.1 p99 [7.4] ms | tung tran [('060749', 12)]
+      ngoai duong vi: [('viec_loai', 1.4, '36.1%')]
+ca4   canh 1 | NUA O 12.4% (doc 22 ngang 6 yen 0; mau 4 s, ngoai mau 0 s) | dinh 1 het_duong 0 | qua 0 goc noi 0/0 = 0% v2 xong 0 sat 0/0 lo_gio 0 trung 0 | p50 3.4 p99 [8.1] ms | tung tran [('060749', 12)]
+      ngoai duong vi: [('viec_loai', 1.4, '36.1%')]
+## g152 pt2
+    ca2 060749 (152.0, 'DINH', (153.462, (12, 5), (15, -1), ('cuu_nguy', 'HẾT ĐƯỜNG: tới điểm ít tia nhất'), (515, 219)))
+    ca2 060749 (152.0, 'het duong', [153.305])
+    ca4 060749 (152.0, 'DINH', (153.462, (12, 5), (15, -1), ('cuu_nguy', 'HẾT ĐƯỜNG: tới điểm ít tia nhất'), (515, 219)))
+    ca4 060749 (152.0, 'het duong', [153.305])
+4 s
+goc   canh 1 | NUA O 4.5% (doc 4 ngang 5 yen 3; mau 4 s, ngoai mau 1 s) | dinh 0 het_duong 0 | qua 1 goc noi 0/1 = 0% v2 xong 0 sat 0/0 lo_gio 0 trung 0 | p50 2.3 p99 [6.7] ms | tung tran [('060749', 4)]
+      ngoai duong vi: [('viec_loai', 2.6, '58.0%')]
+ca2   canh 1 | NUA O 4.0% (doc 7 ngang 0 yen 2; mau 1 s, ngoai mau 0 s) | dinh 1 het_duong 1 | qua 0 goc noi 0/0 = 0% v2 xong 0 sat 0/0 lo_gio 0 trung 0 | p50 4.5 p99 [7.3] ms | tung tran [('060749', 4)]
+      ngoai duong vi: []
+ca4   canh 1 | NUA O 4.0% (doc 7 ngang 0 yen 2; mau 1 s, ngoai mau 0 s) | dinh 1 het_duong 1 | qua 0 goc noi 0/0 = 0% v2 xong 0 sat 0/0 lo_gio 0 trung 0 | p50 5.0 p99 [8.0] ms | tung tran [('060749', 4)]
+      ngoai duong vi: []
+## g152 pt3
+4 s
+goc   canh 1 | NUA O 3.2% (doc 1 ngang 4 yen 9; mau 4 s, ngoai mau 1 s) | dinh 0 het_duong 0 | qua 1 goc noi 0/1 = 0% v2 xong 0 sat 0/0 lo_gio 0 trung 0 | p50 2.4 p99 [6.5] ms | tung tran [('060749', 3)]
+      ngoai duong vi: [('viec_loai', 2.6, '58.8%')]
+ca2   canh 1 | NUA O 39.6% (doc 44 ngang 33 yen 51; mau 5 s, ngoai mau 0 s) | dinh 0 het_duong 0 | qua 0 goc noi 0/0 = 0% v2 xong 0 sat 0/0 lo_gio 0 trung 0 | p50 3.2 p99 [6.3] ms | tung tran [('060749', 40)]
+      ngoai duong vi: [('viec_loai', 1.4, '31.1%')]
+ca4   canh 1 | NUA O 39.6% (doc 44 ngang 33 yen 51; mau 5 s, ngoai mau 0 s) | dinh 0 het_duong 0 | qua 0 goc noi 0/0 = 0% v2 xong 0 sat 0/0 lo_gio 0 trung 0 | p50 3.5 p99 [6.7] ms | tung tran [('060749', 40)]
+      ngoai duong vi: [('viec_loai', 1.4, '31.1%')]
+## 060434
+    ca2 060434 (142.0, 'het duong', [142.833])
+    ca4 060434 (142.0, 'het duong', [142.833])
+65 s
+ca2   canh 23 | NUA O 49.4% (doc 60 ngang 58 yen 19; mau 100 s, ngoai mau 11 s) | dinh 0 het_duong 1 | qua 90 goc noi 10/23 = 43% v2 xong 3 sat 6/17 lo_gio 7 trung 20 | p50 3.8 p99 [7.6] ms | tung tran [('060434', 49)]
+      ngoai duong vi: [('mot_quet', 14.0, '14.0%'), ('MUON:vao', 11.5, '11.6%'), ('het_lan', 6.5, '6.6%'), ('dung_viec', 3.0, '3.0%'), ('ngoai:noi', 2.4, '2.4%'), ('noi_giua', 2.3, '2.3%'), ('viec_loai', 2.2, '2.2%'), ('MUON:tren', 1.7, '1.7%'), ('nhe', 1.7, '1.7%'), ('du_mong', 1.3, '1.3%'), ('lech', 1.2, '1.2%')]
+ca4   canh 23 | NUA O 50.9% (doc 61 ngang 60 yen 22; mau 100 s, ngoai mau 10 s) | dinh 0 het_duong 1 | qua 89 goc noi 10/23 = 43% v2 xong 3 sat 6/16 lo_gio 9 trung 19 | p50 4.2 p99 [8.2] ms | tung tran [('060434', 51)]
+      ngoai duong vi: [('mot_quet', 13.8, '13.8%'), ('MUON:vao', 11.0, '11.0%'), ('het_lan', 6.4, '6.4%'), ('dung_viec', 3.2, '3.2%'), ('noi_giua', 2.3, '2.3%'), ('viec_loai', 2.2, '2.2%'), ('ngoai:noi', 2.1, '2.1%'), ('MUON:tren', 1.8, '1.8%'), ('nhe', 1.6, '1.6%'), ('lech', 1.2, '1.2%'), ('du_mong', 1.2, '1.2%')]
+## ca4 lo 24
+    ca4 152905 (95.0, 'het duong', [95.212])
+74 s
+ca4   canh 79 | NUA O 59.5% (doc 67 ngang 65 yen 31; mau 357 s, ngoai mau 33 s) | dinh 0 het_duong 1 | qua 304 goc noi 27/103 = 26% v2 xong 10 sat 11/34 lo_gio 18 trung 47 | p50 4.0 p99 [7.3, 8.0, 8.2] ms | tung tran [('152551', 56), ('152905', 64), ('153220', 58)]
+      ngoai duong vi: [('mot_quet', 37.1, '10.4%'), ('MUON:vao', 36.6, '10.2%'), ('het_lan', 21.1, '5.9%'), ('noi_giua', 9.0, '2.5%'), ('MUON:tren', 6.7, '1.9%'), ('ngoai:noi', 6.4, '1.8%'), ('du_mong', 6.3, '1.8%'), ('nhe', 5.4, '1.5%'), ('lich_no', 4.5, '1.3%'), ('dung_ban', 2.5, '0.7%'), ('tia_gio', 2.2, '0.6%'), ('viec_loai', 2.1, '0.6%'), ('lay_mon', 1.7, '0.5%'), ('cho_hep', 1.1, '0.3%'), ('dung_viec', 1.0, '0.3%')]
+XONG
