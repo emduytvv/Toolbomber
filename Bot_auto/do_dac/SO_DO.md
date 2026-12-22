@@ -225,6 +225,8 @@ Hai nguồn: (1) 13 trận đo trực tiếp bằng `do_dac/do_dinh_luot.py` (11
 - **Phi tiêu (102 lần, chắc vừa):** trúng 92, hụt 9, chưa rõ 1; trễ bấm → nổ p50 240, p90 354 ms. **Rẽ dưới 10 ms sau khi bấm: trúng 12/21; rẽ sau 10–50 ms: 42/42; từ 50 ms: 38/39** → giữ hướng ≥ 50 ms sau ném.
   Lệch so với làn lúc ném: < 4 px trúng 58/60; 4–<8 px 28/33; 8–<10 px 6/9; chưa có mẫu ≥ 10 px. Cách bom 3 ô: trúng 32/34.
 - **Máy để đo / tập:** máy Rất dễ và Thường tự nhốt mình rồi chết, 8/9 trận hết ở giây 30–70; máy Cực khó sống đủ 180 s nhưng bom tầm dài quét khắp sân (xem `../../BOTS.md`).
+- **Chấm dính theo HÌNH trên máy mình, không theo vị trí máy chủ báo** (23/12/2026, game 3.0.2, máy rtt 11 ms, 18 cú Đinh lướt lô 25: 7 cú chỗ máy chủ ≥ 316 px² mà hình < 316: 0 dính; 4 cú hình ≥ 316: dính cả 4). Đứng yên > 0,15 s thì hình = máy chủ, lệch 0 px (28.156 mẫu, `cham/do_chong.py`).
+- **Space → nổ trên Đinh theo máy:** rtt 36–50 ms: 40 / 66 / 96 ms (12 cú); rtt 11 ms: 17 / 40 / 75 ms (30 cú).
 
 ## Cách đo
 Bộ ghi đọc bộ nhớ liên tục, chỉ ghi phần đổi, kèm giờ mọi phím đã gửi. Động tác đo chạy ngẫu nhiên, né trước. Phân tích sau trên bản ghi:
