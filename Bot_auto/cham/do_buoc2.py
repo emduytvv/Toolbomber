@@ -7,6 +7,7 @@
   đường HÀNG : 6,2 <= dy < 16 px so với giữa hàng (thân vắt xuống hàng dưới) -> tia ngang của riêng hàng mình không trúng
   GÓC        : cả hai.
 "CÓ ĐƯỜNG" = ô bên trái / phải / dưới của ô mình có ít nhất một ô đi được (không tường, thùng, bom): chỗ hẹp không tính vào mẫu số.
+Dòng 0 (MỤC NGƯỜI DÙNG > 75 %, 22/12/2026): chỉ pha đánh (<= 14 thùng); "đi nửa ô được" = như trên VÀ ô mình với ô phía đó không cùng đang cháy.
 Phép đo viết 21/12/2026, CHƯA THẨM ĐỊNH: chỉ để so hai bản trên cùng thước, không làm ngưỡng tự động.
 """
 import argparse, hashlib, json, statistics as tk, sys
@@ -64,14 +65,15 @@ def doc(f):
         luoi = s["luoi"]; bom = {b[2] * 15 + b[1] for b in s.get("bong") or ()}
         c, r, dx, dy = vi_tri(m["x"], m["y"])
         def di(c, r): return 0 <= c < 15 and 0 <= r < 13 and luoi[r * 15 + c] == "0" and r * 15 + c not in bom
-        S = bd.dien_tich(m["x"], m["y"], {i for i, _, _ in bd.tia_song(s.get("tia") or (), nt)})
+        tia = {i for i, _, _ in bd.tia_song(s.get("tia") or (), nt)}; S = bd.dien_tich(m["x"], m["y"], tia); o = r * 15 + c
+        def duoc(c2, r2): return di(c2, r2) and not (o in tia and r2 * 15 + c2 in tia)      # làn về phía ô (c2, r2): đi được và KHÔNG phải hai ô cùng cháy (người dùng 22/12 ~14:45: mục > 75 %)
         # hướng đi: so với mẫu cách >= 40 ms (mẫu dày ~8 ms, hình chỉ đổi mỗi khung)
         while j + 1 < len(vet) and vet[j + 1][0] <= s["t"] - .04: j += 1
         mv = "yen"
         if vet and s["t"] - vet[j][0] <= .12:
             ax, ay = abs(m["x"] - vet[j][2]), abs(m["y"] - vet[j][3])
             if max(ax, ay) >= 1.0: mv = "ngang" if ax > ay else "doc"
-        vet.append((s["t"], s["gio"], m["x"], m["y"], S, luoi.count("2"), mv, (di(c - 1, r), di(c + 1, r), di(c, r + 1))))
+        vet.append((s["t"], s["gio"], m["x"], m["y"], S, luoi.count("2"), mv, (di(c - 1, r), di(c + 1, r), di(c, r + 1)), (duoc(c - 1, r), duoc(c + 1, r), duoc(c, r + 1))))
     return vet, sk, space
 
 
@@ -95,10 +97,10 @@ def chay_dai(vet):
 def mot(ten, qt):
     f = bd.file_(ten); vet, sk, space = doc(f); S = bd.mot_tran(f, qt); z = dict(ten=ten)
     # 1. thời gian trên đường, chia theo đang đi dọc / đi ngang / đứng yên và theo còn thùng / hết thùng
-    T = {k: 0. for k in ("tong", "tren", "cot", "hang", "goc", "doc_co", "doc_tren", "ngang_co", "ngang_tren", "yen_co", "yen_tren", "farm_co", "farm_tren", "danh_co", "danh_tren")}
+    T = {k: 0. for k in ("tong", "tren", "cot", "hang", "goc", "doc_co", "doc_tren", "ngang_co", "ngang_tren", "yen_co", "yen_tren", "farm_co", "farm_tren", "danh_co", "danh_tren", "muc_co", "muc_tren")}
     suot, cu_s = dict(tren=0, giua=0), -9.
     for i, p in enumerate(vet):
-        t, gio, x, y, dt_tich, thung, mv, (tr, ph, du) = p
+        t, gio, x, y, dt_tich, thung, mv, (tr, ph, du), (tr2, ph2, du2) = p
         dt = min(vet[i + 1][0] - t, DT_MAX) if i + 1 < len(vet) else 0.
         k = loai(p); T["tong"] += dt
         if k: T["tren"] += dt; T[k] += dt
@@ -107,6 +109,9 @@ def mot(ten, qt):
             pha = "farm" if thung > CON_THUNG else "danh"
             T[mv + "_co"] += dt; T[pha + "_co"] += dt
             if k: T[mv + "_tren"] += dt; T[pha + "_tren"] += dt
+        if thung <= CON_THUNG and ((tr2 or ph2) if mv == "doc" else du2 if mv == "ngang" else (tr2 or ph2 or du2)):      # MỤC NGƯỜI DÙNG: pha đánh, đi nửa ô ĐƯỢC (bỏ vật cản + hai ô cùng cháy)
+            T["muc_co"] += dt
+            if k: T["muc_tren"] += dt
         if 0 < dt_tich < 316:
             if t - cu_s > .085: suot["tren" if k else "giua"] += 1
             cu_s = t
@@ -148,7 +153,8 @@ def gop(ds):
     def troi(ds): return f"{len(ds)} quãng" + (f", trôi giữa {tk.median(c[2] for c in ds):.1f} px, lớn nhất {max(c[2] for c in ds):.1f} px" if ds else "")
     qc = [x for z in ds for x in z["qua_cuoi"]]
     def cap(k): return ti(T[k + "_tren"], T[k + "_co"])
-    ra = [("1. Thời gian ĐI THEO đường nâng cao / thời gian có đường", ti(sum(T[k + "_tren"] for k in ("doc", "ngang", "yen")), sum(T[k + "_co"] for k in ("doc", "ngang", "yen")))),
+    ra = [("0. MỤC NGƯỜI DÙNG (> 75 %): pha đánh, lúc đi nửa ô ĐƯỢC (bỏ vật cản + hai cột / hàng cùng cháy)", cap("muc")),
+          ("1. Thời gian ĐI THEO đường nâng cao / thời gian có đường", ti(sum(T[k + "_tren"] for k in ("doc", "ngang", "yen")), sum(T[k + "_co"] for k in ("doc", "ngang", "yen")))),
           ("   lúc đang đi DỌC (đường cột)", cap("doc")), ("   lúc đang đi NGANG (đường hàng)", cap("ngang")), ("   lúc ĐỨNG YÊN (đường nào cũng tính)", cap("yen")),
           ("   pha farm (còn hơn 14 thùng)", cap("farm")), ("   pha đánh (sân thoáng)", cap("danh")),
           ("2. Chạy DỌC trên đường cột >= 1 ô (40 px)", troi(nhom("cot", 40))),
