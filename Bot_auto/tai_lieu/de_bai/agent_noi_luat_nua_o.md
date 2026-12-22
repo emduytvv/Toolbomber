@@ -41,3 +41,14 @@ Không chạy / mở game, không gửi phím / chuột, không commit git, khô
 
 Bàn giao: tai_lieu/ban_giao/buoc2_noi_luat_nua_o_ban_giao.md (viết sớm, bổ sung dần): diff theo file : hàm; công tắc mới + mặc định; số tự kiểm (số thật + lệnh); mọi thay đổi NGOÀI đề; điều còn lo; việc dở.
 Báo lại (ngắn) cho Claude chính, tiếng Việt có dấu.
+
+## BỔ SUNG SAU BÀN VỚI NGƯỜI DÙNG (22/12 ~10:35) — ĐIỀU 1 ĐỔI CÁCH LÀM
+Agent bị Claude chính dừng giữa chừng để bàn. Phần dở đã cất ở tai_lieu/ban_giao/noi_luat_nua_o_do_dang.patch (cây làm việc đã trả về HEAD; dùng lại phần nào hợp thì áp lại bằng Edit).
+Người dùng (nguyên văn): "chỉ đơn giản là về thuật toán tìm đường chứ vốn dĩ nó cũng không tốn hơn move giữa ô gì cả hoặc ít". Đã chọn (A):
+- CHỌN LÀN THEO CẢ ĐƯỜNG, không từng quãng bắt đầu từ tâm ô:
+  - Đứng / chờ sẵn trên làn nửa ô (không về tâm giữa hai việc), nên chạy thẳng không phải dịch ngang (0 px).
+  - Từ hàng rẽ vào cột: dừng phần đi ngang ở x của làn phía mình tới (không đi tới tâm cột): bớt 17 px. Tương tự từ cột rẽ vào hàng với đường hàng (lệch xuống).
+  - Chọn bên trái / phải của cột theo cả lối vào và lối ra (rẽ kế tiếp), để tổng px ngang ≤ đường giữa ô.
+  - Phép tính px (them_px / tra) đổi sang tính trên CẢ ĐƯỜNG (đến hết các quãng đã biết của `duong`), so với đi giữa ô cả đường.
+- Còn tốn thêm (không tránh được) thì vẫn đi nửa ô (điều 1 cũ: bỏ giới hạn), nhưng ưu tiên phương án không tốn. Ghi sự kiện để đo: số px thêm thực tế mỗi chuyến (đặc biệt việc "mua").
+- Điều 2, 3, 4 giữ nguyên như trên. Hình minh hoạ: tai_lieu/luat_2px_nua_o.pdf (slide 3) và CHOT.md mục 4 khối "Bàn tiếp về luật 2 px".
