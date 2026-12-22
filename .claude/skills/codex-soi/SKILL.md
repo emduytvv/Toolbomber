@@ -41,11 +41,7 @@ Không có cổng tự động: Claude chính tự gọi skill này. Đường d
 8. **Trần 3 vòng** sửa → soi. Vẫn còn lỗi NẶNG: dừng, báo người dùng danh sách còn lại (file:dòng, mức, vì sao).
 9. **Báo người dùng** ngắn: các phát hiện kèm phán quyết, cái đã sửa, cái chờ người dùng quyết; kết luận A / B / C của phiên soi.
 
-## Lệnh chạy Codex (từ `Bot_auto/`; dùng cho MỌI việc Codex, kể cả phân tích)
-
-- Đề bài để trong file, đưa qua stdin (`- < file`); chạy nền mà quên stdin thì Codex treo. Sau ~30 s xem log có chạy thật không.
-- Chạy là lưu `session id:` ngay (phiên lưu ở `~/.codex/sessions/`). Đứt giữa chừng thì NỐI phiên cũ, không làm lại từ đầu.
-- Hết usage (mọi việc Codex): báo người dùng, ĐỢI đổi tài khoản, rồi nối phiên cũ.
+## Lệnh (từ `Bot_auto/`)
 
 Mới:
 ```bash
