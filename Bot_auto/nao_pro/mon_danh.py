@@ -102,6 +102,7 @@ class MonDanh:
         self.dl = _dn.Dinh(); self.t_thu_luot = -9.0; self.vi_luot = ""; self.t_mon = {}; self.hut = {}; self.so = {"remote": 3, "dart": 3, "pin": 3, "khien": 3}; self.kip = None; self.t_kich = -9.0; self.buoc = None; self.t = 0.0; self.o = None; self.t_danh = -9.0; self.cho_nem = None; self.dinh_cu = set(); self.khien_tay = -9.0; self.luot = 0; self.kieu_cu = ""; self.da_dung = {}; self.t_bay = -9.0; self.cho_bay = None; self.o_bay = {}; self.het_tang = -9.0; self.hb = 0; self.dinh_bay = {}; self.t_mo_xong = -9.0; self.n_o_bay = True; self.nem_bo = None
         self.t_nem_bo = {}; self.nho_nem = {}; self._nem_uv = {}; self.t_tim_nem = -9.0
         self.nl = self.kl = self.dung = None; self.t_nl_bo = {}; self.nl_khong = None; self.theo = []      # gói C: đòn ném lệch / kích lệch đang làm, đang đứng lệch chờ nổ, các cú đang theo dõi kết quả
+        self.dinh_sot = {}; self.don_o = None; self.don_t = -9.0; self.vi_don = ""; self.pw_may = {}; self._n_tb = 0; self.vi_loi = ""      # Đinh MÌNH đã bấm mà đòn bỏ dở, còn nằm sàn {ô: [giờ, đã thấy trên sàn]}; ô / giờ mở lướt dọn (công tắc mon.dinh_don)
         self.xet = {}; self.cho_kq = []; self._dd = None; self.kq_nem = None; self.xet_loi = False      # bước 3 gói A: các lần XÉT đang gộp (theo món), các cú đã bấm đang chờ kết quả thật, số địch của nhịp (nhớ), P của cú ném đang xét
 
     # ---- BƯỚC 3 GÓI A (21/12/2026): PHÉP TÍNH TRÚNG dùng chung cho Đinh / Phi tiêu / Bóng điều khiển (tinh_trung.py) + ghi mỗi lần xét + kết quả thật từng địch
@@ -377,6 +378,7 @@ class MonDanh:
     def ghi(self, now, kieu, dg, o, no, kq=None, ids=(), **kw):
         """kq = P của phép tính trúng lúc BẤM (Đinh: tính ngay ở đây); ids = id các quả bị kích (để biết lúc nổ thật)"""
         n = self.nao; self.kieu_cu = kieu; self.t_danh = now; n.kieu_cu = kieu; n.hang.clear(); n.nho.clear()
+        if kieu == "dinh" and o == self.don_o and now - self.don_t < 3.0: kw["don"] = True; self.don_o = None      # Space lướt DỌN Đinh sót (mon.dinh_don): không phải đòn nhắm địch, bảng món tách riêng
         if kq is None and kieu == "dinh": kq = self._xet_dinh(o, 0.065); self._ghi_xet("pin", o, kq, "", True, dg[0])
         if kq is not None: kw.update(P={i: round(p, 2) for i, p in kq.P.items()}, P_tong=round(kq.tong, 2), P_vi=dict(kq.vi), P_dat=kq.dat)
         boi = self.ld.ghi_boi(kieu, now) if self.ld.boi else None
@@ -390,6 +392,17 @@ class MonDanh:
         n = self.nao; tt = n._tt_chung(suat); return _dn_thay(tt, tui=n.tui, cho_space=frozenset(c[0] for c in n.cua.cho), xa_minh=frozenset(cs(n.ban.bong[i].o) for i in n.cua.xa if i in n.ban.bong))
 
     def duyet_luot(self, tt, o, h, cho=None):
+        """cửa duyệt đường lướt hướng h. Công tắc mon.dinh_doi_huong: Đinh của đòn đang làm ĐÃ BẤM (hoặc đã nằm sàn) mà hướng h bị bác (125856 giây 56,83: máy thả bom vào ô bên ngay lúc Đinh hiện,
+        đứng chờ 1,3 s rồi bỏ, Đinh nằm sàn tới hết trận) thì thử hướng kia: xet_luot + cửa cùng duyệt thì đổi hướng của đòn"""
+        r = self._duyet_luot(tt, o, h, cho); d = self.dl; self._tt_l = tt      # canh_luot (gọi ngay sau ở nao_pro._nhip_luot) dùng lại tình thế này
+        if r[0] or not self.ts.get("dinh_doi_huong") or not (d.dang and d.dang != "luot_ra" and d.o == o and d.h == h and (d.t_pin is not None or o in self.nao.cua.dinh)): return r
+        x = d.xet_luot(tt, o, (h,))
+        if not x.duoc: return r
+        r2 = self._duyet_luot(tt, o, x.h, cho)
+        if not r2[0]: return r
+        d.doi_huong(x.h); self.sk("pro_luot_doi_huong", o=o, h_cu=h, h=x.h, vi_cu=r[1], gio=round(self.nao.ban.mau.gio, 2)); return r2
+
+    def _duyet_luot(self, tt, o, h, cho=None):
         n = self.nao; vao, ngang, cuoi = self.dl.diem_luot(o, h); dy = tt.y - tam_px(o)[1]; L = _dn.LUOT; co = o in n.cua.dinh
         if cho is None: cho = 0.0 if co and _dn.dy_du(tt.v)[0] <= dy <= _dn.dy_du(tt.v)[1] else 0.02 if co else max(0.1 - (n.now - self.dl.t_pin), 0.02) if self.dl.dang and self.dl.t_pin else 0.1
         return n.cua.duyet_luot(n.ban.minh.x, n.ban.minh.y, o, h, vao, ngang, cuoi, _dn.nguong_luot(tt.v, dy if cho <= 0 else L["dy"]), cho)
@@ -417,7 +430,49 @@ class MonDanh:
         """Đinh lướt: canh máy TRƯỚC khi đặt Đinh (đặt rồi là phải nổ) -> còn đáng đặt không. NaoPro._nhip_luot gọi mỗi nhịp tới khi Đinh được bấm"""
         n = self.nao; dg = n.td.danh_gia([o], n.now + 0.2, 0.1, n.suc); kq = self._xet_dinh(o, 0.2, self.khi.sap_dinh()); r = self._hoi(self.khi.dat_dinh, kq, dg)
         self.xet_pin = (n.now, o, kq, True)
-        self._ghi_xet("pin", o, kq, "" if r else kq and kq.ly_do or "cach_cu", False, dg[0]); return r
+        self._ghi_xet("pin", o, kq, "" if r else kq and kq.ly_do or "cach_cu", False, dg[0])
+        if r and self.ts.get("dinh_loi_chac") and self.dl.dang and self.dl.o == o and self.dl.t_pin is None and getattr(self, "_tt_l", None) is not None:
+            ok, vi = self._loi_chac(self._tt_l, o, self.dl.h)
+            if not ok:
+                if vi != self.vi_loi: self.vi_loi = vi; self.sk("pro_luot_loi_chua_chac", o=o, h=self.dl.h, vi=vi, gio=round(n.ban.mau.gio, 2))
+                return False
+            self.vi_loi = ""
+        return r
+
+    def _loi_chac(self, tt, o, h):
+        """CHẮC LỐI TRƯỚC KHI BẤM ĐINH (công tắc mon.dinh_loi_chac; người dùng 22/12: 'phải tìm cách fix chứ sao lại hụt để sót đinh'). Đã bấm là Đinh nằm sàn nếu không Space được.
+        Được bấm khi: (1) hướng kia cũng là lối sống (xet_luot + cửa duyet_luot) = lối dự phòng, đòn đổi hướng được (dinh_doi_huong); hoặc (2) không máy nào kịp vào ô bên / ô chéo
+        của hướng chạy trong dinh_chan_s giây (máy thả bom chắn: 125856 g56,79 máy cách ô bên 4 px thả bom 113 đúng lúc Đinh hiện) -> (được, lý do)"""
+        x = self.dl.xet_luot(tt, o, (h,))
+        if x.duoc and self._duyet_luot(tt, o, x.h)[0]: return True, ""
+        n_ = dict(BEN[o]).get(h)
+        if n_ is None: return False, "khong_ben"
+        han = self.ts.get("dinh_chan_s", 0.4)
+        for e in self.nao.td.dich:
+            for j in (n_, n_ + 15):
+                dc, dr = abs(e["x"] / O_PX - j % COT - 0.5), abs(e["y"] / O_PX - j // COT - 0.5)
+                px = max(0.0, max(0.0, dc * O_PX - O_PX / 2) + max(0.0, dr * O_PX - O_PX / 2) - 4.0)
+                if px / max(e["v"], 60.0) <= han: return False, "may_chan_" + ("ben" if j == n_ else "cheo")
+        return True, ""
+
+    def _don_dinh(self, i0, suat):
+        """DỌN ĐINH SÓT (công tắc mon.dinh_don): đang đứng trên Đinh MÌNH đã bấm mà đòn bỏ dở. Đinh chỉ nổ khi có bom đặt lên, nằm đó thì máy bước vào thả là nổ tức khắc (021722 giây 92,6)
+        và não coi hàng + cột của nó là nguy (dinh_ke). Lướt Space lên nó y như Đinh lướt (xet_luot + cửa duyet_luot cả quãng; nao_pro._nhip_luot giữ phím), KHÔNG cần địch trong vùng.
+        Không tốn Đinh (nằm sẵn), tốn 1 suất bóng -> (Space?, lý do) | None"""
+        n = self.nao; now = n.now
+        if self.dl.dang or suat <= 0 or n.tt.ngung_noi or n._sat_noi() or now - self.t_thu_luot < self.ts["luot"]["nghi"]: return None
+        if any(a < now + 1.0 for a, _ in n.san.khoang[i0]): return None      # dọn không gấp: ô đang đứng sắp có nguy (kể cả dinh_ke) thì để lúc yên
+        self.t_thu_luot = now; tt = self._tt_luot(suat); x = self.dl.xet_luot(tt, i0); vi = x.ly_do; ok = False
+        if x.duoc:
+            ok, vi = self.duyet_luot(tt, i0, x.h)
+            if not ok:
+                x2 = self.dl.xet_luot(tt, i0, (x.h,))
+                if x2.duoc: x = x2; ok, vi = self.duyet_luot(tt, i0, x.h)
+        if not x.duoc or not ok:
+            if vi != self.vi_don: self.vi_don = vi; self.sk("pro_dinh_don_khong", vi=vi, o=i0, gio=round(n.ban.mau.gio, 2))
+            return None
+        self.vi_don = ""; self.dl.mo_luot(tt, x.h); self.dl.t_pin = now; self.don_o = i0; self.don_t = now      # t_pin = Đinh đã nằm sẵn: não không canh địch trước khi đặt (canh_luot), qua_lau đếm từ giờ
+        self.sk("pro_dinh_don_mo", o=i0, h=x.h, gio=round(n.ban.mau.gio, 2), toc=round(tt.v), lech=(round(tt.x - tam_px(i0)[0], 1), round(tt.y - tam_px(i0)[1], 1)), sot=round(now - self.dinh_sot[i0][0], 1)); return False, "mo_don_dinh"
 
     # ---- đọc bộ nhớ ----
     def _nhan_bom_kich(self, now, xa, minh):
@@ -484,9 +539,18 @@ class MonDanh:
             if self.kip["id"] is None: self.hut["remote"] = self.hut.get("remote", 0) + 1
             self.sk("pro_kip_xong", co_hien=self.kip["id"] is not None, sau_kich=round(now - self.t_kich, 3) if self.t_kich > self.kip["t"] else None, tong=round(now - self.kip["t"], 3)); self.kip = None
         if minh and not self.kip: self.kip = {"o": None, "t": now, "id": max(minh), "hien": now, "dg": None}
-        gan = [(abs(e["x"] / 40 - i % COT - 0.5) + abs(e["y"] / 40 - i // COT - 0.5), i) for e in nao.td.dich for i in dinh] if dinh else (); m = nao.ban.minh; ke = set()
-        for k, i in gan:
-            if k <= 1.3 and i != o_cua(m.x, m.y): ke |= nao.phu(i)[0] if nao.ban.luoi else set()
+        for o, t in self.dl.sot.items(): self.dinh_sot[o] = [t, False]      # Đinh lướt bỏ dở sau khi đã bấm Đinh (don_no.Dinh.bo)
+        self.dl.sot = {}
+        for o, z in list(self.dinh_sot.items()):
+            if o in dinh: z[1] = True
+            elif z[1] or now - z[0] > 1.0: del self.dinh_sot[o]                # Đinh đã nổ / mất, hoặc bấm mà không bao giờ hiện
+        if self.ts.get("dinh_radar"): self._doc_pw_may()
+        if self.ts.get("dinh_ke_bo"): ke = ()                                 # Đinh nằm sàn không phải vùng nguy (người dùng 22/12 ~15:20): nguy chỉ khi nổ = tia thật
+        elif self.ts.get("dinh_ke_may"): ke = self._dinh_ke(dinh)
+        else:
+            gan = [(abs(e["x"] / 40 - i % COT - 0.5) + abs(e["y"] / 40 - i // COT - 0.5), i) for e in nao.td.dich for i in dinh] if dinh else (); m = nao.ban.minh; ke = set()
+            for k, i in gan:
+                if k <= 1.3 and i != o_cua(m.x, m.y): ke |= nao.phu(i)[0] if nao.ban.luoi else set()
         for c0, r0, c1, r1, ms in s.get("phi_tieu") or ():
             if self.cho_nem and self.cho_nem.get("ms") is None and ms > 0:
                 d = abs(c1 - c0) + abs(r1 - r0); self.cho_nem["ms"] = ms
@@ -501,6 +565,46 @@ class MonDanh:
         if self.cho_kq: self._kq_nhip(now)
         if self.ld.c["boi"] and (self.cho_kq or self.ld.boi): self.ld.soat_hut(now)
         self.theo_bay(s, now); return dinh, frozenset(minh), tuple(ke)
+
+    def _dinh_ke(self, dinh):
+        """THƯỚC dinh_ke THEO CÁI NỔ ĐƯỢC THẬT (công tắc mon.dinh_ke_may) -> ((ô, giây bắt đầu, giây hết) tính từ bây giờ, ...) cho cua_pro._lich.
+        Đinh chỉ nổ khi có BOM đặt lên nó; tia đi qua thì không (125856: tia phủ ô Đinh >= 10 lần, Đinh nằm tới hết trận). Máy đứng sát (<= 1,3 ô, như cũ) bước vào ô Đinh rồi thả:
+        - tầm = tầm bom của CHÍNH MÁY ĐÓ, cùng luật né bom máy của nao/cua.py (hồ sơ không chắc / đã nhặt Ultra = tam_may_dai), không phải sức của mình;
+        - sớm nhất lúc máy kịp vào ô Đinh: quãng px tới mép ô (trừ 4 px bom rơi theo chân) / tốc máy; không cộng giờ bom -> nổ (bù trễ mạng). Hết = bắt đầu + 0,95 s như cũ.
+        Mình đứng trên ô Đinh thì bỏ qua Đinh đó (như cũ)."""
+        nao = self.nao; m = nao.ban.minh; luoi = nao.ban.luoi
+        if not dinh or not luoi or m is None: return ()
+        om = o_cua(m.x, m.y); ra = {}
+        for i in dinh:
+            if i == om: continue
+            tam = 0; som = None
+            for e in nao.td.dich:
+                dc, dr = abs(e["x"] / O_PX - i % COT - 0.5), abs(e["y"] / O_PX - i // COT - 0.5)
+                if dc + dr > 1.3: continue
+                tam = max(tam, self.tam_may(e["id"]))
+                px = max(0.0, max(0.0, dc * O_PX - O_PX / 2) + max(0.0, dr * O_PX - O_PX / 2) - 4.0); t = px / max(e["v"], 60.0)
+                som = t if som is None else min(som, t)
+            if som is None: continue
+            for j in phu_nho(luoi, i, tam)[0]: ra[j] = min(ra.get(j, som), som)
+        return tuple((j, a, a + 0.95) for j, a in sorted(ra.items()))
+
+    def _doc_pw_may(self):
+        """RADAR CẢ TRẬN (người dùng 22/12 ~15:20, công tắc mon.dinh_radar): bom máy có pw = tầm thật lúc đặt (nao/tam.py nguồn "pw"). Nhớ quả MỚI NHẤT chắc chủ (1 ứng viên, không phải mình)
+        của từng máy kèm số Nước / Ultra máy đó đã nhặt lúc ấy -> self.pw_may {id: (pw, nước lúc đó, ultra lúc đó)}"""
+        tam = self.nao.tam
+        if len(tam.bong) < self._n_tb: self._n_tb = 0; self.pw_may = {}      # trận mới (Tam.xoa)
+        if len(tam.bong) == self._n_tb: return
+        for id_, tb in list(tam.bong.items())[self._n_tb:]:
+            if tb.nguon == "pw" and not tb.minh and len(tb.ung_vien) == 1 and tb.tam_ne > 0:
+                h = tam.may.get(tb.ung_vien[0]); self.pw_may[tb.ung_vien[0]] = (tb.tam_ne, h.nuoc_nhat if h else 0, h.ultra_nhat if h else 0)
+        self._n_tb = len(tam.bong)
+
+    def tam_may(self, id_):
+        """tầm bom máy id_ nếu nó thả BÂY GIỜ. dinh_radar: pw Radar quả gần nhất + Nước nhặt sau đó (nhặt Ultra sau đó / chưa thấy quả nào: như cũ). Như cũ = luật né bom máy của nao/cua.py
+        (hồ sơ không chắc / đã nhặt Ultra = tam_may_dai)"""
+        tam = self.nao.tam; so = tam.so; h = tam.may.get(id_); z = self.pw_may.get(id_) if self.ts.get("dinh_radar") else None
+        if z is not None and (h is None or h.ultra_nhat <= z[2]): return min(z[0] + max((h.nuoc_nhat if h else 0) - z[1], 0), so.tam_may_dai)
+        return so.tam_may_dai if h is None or not h.chac or h.ultra_nhat else h.tam
 
     # ---- chấm ----
     def _ra(self, i0, vung, x, y):
@@ -565,6 +669,9 @@ class MonDanh:
         if muc or not td.dich: return None
         k = cua.khien_con()
         if self.buoc: return self._dinh(x, y, i0, suat, k, giua)
+        if i0 in self.dinh_sot and self.ts.get("dinh_don") and i0 in cua.dinh:
+            r = self._don_dinh(i0, suat)
+            if r is not None: return r
         if now - self.t_mon.get("remote", -9) < 0.25: return False, "vua_bam_kip"
         ld = self.ld; ranh = self.khi.ranh(now); ld.t_dang_boi = now if not ranh and ld.boi_mo(now) else -9.0      # GÓI B việc 3: vừa có đòn HỤT CHẮC, máy hụt đang ở túi nhỏ cạnh tia còn cháy: riêng cú bồi bỏ qua cach_don (P vẫn phải đạt: _bam hỏi lại)
         if not (ranh or ld.dang_boi) or self.cho_nem: return None
@@ -944,7 +1051,9 @@ class MonDanh:
 
     def _dinh(self, x, y, i0, suat, k, giua):
         n = self.nao; now = n.now; cua = n.cua; ts = self.ts; cho = now - self.t
-        def bo(vi): self.sk("pro_dinh_bo", buoc=self.buoc, vi=vi, cho=round(cho, 2)); self.buoc = None; self.t_danh = now - ts["cach_don"] + 0.4; return False, "bo_dinh"
+        def bo(vi):
+            if self.o in cua.dinh: self.dinh_sot[self.o] = [now, True]      # bỏ đòn khi Đinh đã nằm sàn: nhớ để dọn (mon.dinh_don)
+            self.sk("pro_dinh_bo", buoc=self.buoc, vi=vi, cho=round(cho, 2)); self.buoc = None; self.t_danh = now - ts["cach_don"] + 0.4; return False, "bo_dinh"
         if i0 != self.o:
             if self.buoc in ("khien", "dinh") and self.t_mon.get("pin", -9) < self.t and giua and i0 not in n.san.bong: self.o = i0      # chưa bấm Đinh: đánh luôn ở ô mới
             elif cho > 0.35: return bo("roi_o")

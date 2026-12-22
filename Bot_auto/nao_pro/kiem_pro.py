@@ -2872,6 +2872,94 @@ def kiem_kich_ra_bom():
     return ok
 
 
+def kiem_dinh_sot():
+    """ĐINH NẰM SÀN (22/12/2026, lô 23 trận 125856: Đinh lướt bỏ dở ở 56,83, Đinh nằm tới hết trận; hàng + cột của nó thành nguy giả theo sức MÌNH -> hết đường 58,14 / 108,14 / 146,15 + dính 146,28).
+    Công tắc mon.dinh_ke_may / dinh_doi_huong / dinh_don. Mọi ca SAI trên 2e1dd45 (HEAD trước sửa). Chỉ THÊM ca."""
+    import contextlib, io, struct, traceback
+    from duong import tam_px
+    ok = True; im = lambda: contextlib.redirect_stdout(io.StringIO()); ô = lambda c, r: r * COT + c
+    def xem(ten, ham):
+        nonlocal ok
+        try:
+            dung, *ct = ham()
+        except Exception as e: dung, ct = False, [repr(e), traceback.format_exc(limit=-2)]
+        ok &= bool(dung); print("ĐẠT " if dung else "SAI ", "Đinh sót ·", ten, *(() if dung else ct))
+    def ghim(c, r):                                                          # 1 bản ghi bẫy "pin" trong bộ nhớ (như MonDanh.doc đọc)
+        b = bytearray(0x20); struct.pack_into("<2i", b, 0, c, r); b[8:11] = b"pin"; b[31] = 3; return bytes(b)
+    def nap(n, *ghims):
+        dinh, xa, ke = n.mon.doc({"tho": {"bay": list(ghims), "bong": []}}, n.now); n.cua.dat_mon(n.now, dinh, xa, ke); n._tt = None; return n.cua._lich()[1]      # _tt: tình thế nhớ trong nhịp, dựng lại theo bẫy vừa đọc
+    def dk(lich, c, r): return [(round(k.som - lich_now[0], 3), round(k.muon - lich_now[0], 3)) for k in lich.o.get((c, r), ()) if k.loai == "dinh_ke"]
+    lich_now = [0.0]
+    B = ["..............."] * 13
+    def ban_(mc, mr): b = [list(x) for x in B]; b[mr][mc] = "M"; return ["".join(x) for x in b]
+    # ---- A: thước dinh_ke theo máy (dinh_ke_may)
+    def ca_a(may_o, chac=True, mon=None, pw=None):
+        with im(): n, ban, tam, q, s, sk = ban_tay(ban_(2, 6), suc=8, so_bong=9, toc=10, may=[may_o], xem=False)
+        n.tsp["mon"].update(mon if mon is not None else {"dinh_ke_bo": False, "dinh_radar": False})      # ca A = thước lượt 1 (dinh_ke_may); lượt 2 tắt thước mặc định
+        h = n.tam.may["may0"]
+        if chac: h.ly_do = None; h.nuoc_nhat = h.ultra_nhat = 0             # hồ sơ chắc: tầm luật = 2
+        if pw is not None:                                                   # 1 quả của máy này đã thấy qua Radar (pw = tầm thật lúc đặt)
+            from tam import TamBong
+            n.tam.bong[9001] = TamBong(9001, ("may0",), pw, "pw", True, pw, None, False)
+        lich_now[0] = n.now; return n, nap(n, ghim(7, 6))
+    def a1():
+        n, l = ca_a((8, 6)); return not dk(l, 2, 6) and bool(dk(l, 6, 6)) and not dk(l, 4, 6), "ô mình (2,6):", dk(l, 2, 6), "(6,6):", dk(l, 6, 6), "(4,6):", dk(l, 4, 6)
+    xem("A1 · Đinh (7,6), máy tầm 2 (hồ sơ chắc) đứng sát (8,6), mình cách 5 ô cùng hàng (sức 8): ô mình KHÔNG thành nguy giả; ô trong tầm máy (6,6) vẫn nguy, (4,6) ngoài tầm thì không", a1)
+    def a2():
+        n, l = ca_a((8, 6)); a = dk(l, 6, 6); n2, l2 = ca_a((7, 6)); b = dk(l2, 6, 6)
+        return bool(a) and bool(b) and 0.05 <= a[0][0] <= 0.12 and b[0][0] == 0.0 and abs(a[0][1] - a[0][0] - 0.95) < 1e-6, "máy cách 1 ô:", a, "máy trên Đinh:", b
+    xem("A2 · máy cách Đinh 1 ô (tốc 200 px/s): nguy bắt đầu khi nó kịp bước vào ô Đinh (16 px / 200 = 0,08 s); máy đứng TRÊN Đinh: bắt đầu ngay; dài 0,95 s như cũ", a2)
+    def a3():
+        n, l = ca_a((8, 6), chac=False); return bool(dk(l, 2, 6)) and bool(dk(l, 13, 6)), "ô mình:", dk(l, 2, 6), "(13,6):", dk(l, 13, 6)
+    xem("A3 · hồ sơ tầm máy KHÔNG chắc: tầm dài tới vật cản (tam_may_dai, như né bom máy): ô mình cách 5 ô vẫn nguy (không nới)", a3)
+    # ---- B: đã bấm Đinh lướt, máy thả bom vào ô bên (hướng chạy) -> đổi hướng (dinh_doi_huong)
+    def b1():
+        with im(): n, ban, tam, q, s, sk = ban_tay(ban_(7, 6), bong=[(6, 6, 0.3, 1)], suc=8, so_bong=9, toc=10, may=[(13, 0)], lech=(-8.0, 13.5), xem=False)
+        nap(n, ghim(7, 6)); m = n.mon; tt = m._tt_luot(8); m.dl.mo_luot(tt, 1); m.dl.t_pin = n.now - 0.2
+        r = m.duyet_luot(tt, ô(7, 6), 1); return r[0] and m.dl.h == 0 and m.dl.dang == "luot_vao", r, "h =", m.dl.h
+    xem("B1 · Đinh lướt chạy TRÁI đã bấm Đinh (Đinh nằm (7,6)), máy vừa thả bom vào ô trái (6,6): cửa bác hướng trái thì đổi sang phải (ô phải + 2 ô dưới trống), không đứng chờ 1,3 s rồi bỏ Đinh trên sàn", b1)
+    # ---- C: Đinh MÌNH sót trên sàn, thân đi qua ô đó, đường lướt sống -> lướt dọn (dinh_don)
+    def ca_c(tuong=False):
+        B2 = ban_(7, 6)
+        if tuong: B2[6] = B2[6][:6] + "#M#" + B2[6][9:]
+        with im(): n, ban, tam, q, s, sk = ban_tay(B2, suc=8, so_bong=9, toc=10, may=[(13, 0)], xem=False)
+        m = n.mon; m.dl.dang = "luot_vao"; m.dl.o = ô(7, 6); m.dl.h = 1; m.dl.t0 = n.now - 1.6; m.dl.t_pin = n.now - 1.5; m.dl.bo("qua_lau")      # đòn cũ bỏ dở sau khi Đinh đã bấm
+        nap(n, ghim(7, 6)); x, y = n.ban.minh.x, n.ban.minh.y; m.t_thu_luot = -9.0
+        with im(): r = m.nhip(x, y, None, ô(7, 6), 9, 0)
+        return n, m, r
+    def c1():
+        n, m, r = ca_c(); return r == (False, "mo_don_dinh") and m.dl.dang == "luot_vao" and m.dl.t_pin == n.now, r, m.dl.dang, m.dl.t_pin, n.now
+    xem("C1 · Đinh mình bấm rồi bỏ dở (qua_lau) còn nằm (7,6), máy ở xa, thân đứng trên ô đó, hai bên trống: mở lướt DỌN (Space lên Đinh khi đường lướt sống), không để Đinh nằm sàn", c1)
+    def c2():
+        n, m, r = ca_c(True); return r != (False, "mo_don_dinh") and not m.dl.dang and ô(7, 6) in getattr(m, "dinh_sot", {}), r, m.dl.dang
+    xem("C2 · cùng Đinh sót nhưng hai bên là tường (không có lối lướt): không dọn (không liều), vẫn nhớ ô để dọn sau", c2)
+    # ---- LƯỢT 2 (người dùng 22/12 ~15:20, CHOT.md mục 8 "ĐINH NẰM SÀN")
+    def d1():
+        n, l = ca_a((8, 6), chac=False, mon={}); return not any(k.loai == "dinh_ke" for ks in l.o.values() for k in ks), "ô mình:", dk(l, 2, 6), "(6,6):", dk(l, 6, 6), "(7,5):", dk(l, 7, 5)
+    xem("D1 · Đinh nằm sàn (7,6), máy đứng sát, mặc định: KHÔNG ô nào thành nguy vì Đinh ('nổ mới coi là nguy hiểm'); nguy chỉ đến khi có tia thật", d1)
+    def f1():
+        n, l = ca_a((8, 6), chac=False, mon={"dinh_ke_bo": False}, pw=3); return not dk(l, 2, 6) and bool(dk(l, 5, 6)) and not dk(l, 3, 6), "ô mình:", dk(l, 2, 6), "(5,6):", dk(l, 5, 6), "(3,6):", dk(l, 3, 6), n.mon.tam_may("may0") if hasattr(n.mon, "tam_may") else None
+    xem("F1 · Radar cả trận: hồ sơ máy 'không chắc' nhưng đã thấy quả của nó pw 3 -> tầm máy = 3, không mặc định 14 (thước dinh_ke khi bật lại): ô mình cách 5 ô không nguy, (5,6) trong tầm vẫn nguy", f1)
+    def ca_e(phai_tuong, may_o):
+        B2 = ban_(7, 6)
+        if phai_tuong: B2[6] = B2[6][:8] + "#" + B2[6][9:]
+        with im(): n, ban, tam, q, s, sk = ban_tay(B2, suc=8, so_bong=9, toc=10, may=[may_o], lech=(2.0, 13.5), xem=False)
+        m = n.mon; n.tui = {**n.tui, "pin": 3}; nap(n); tt = m._tt_luot(8); m.dl.mo_luot(tt, 1); m._hoi = lambda *a, **k: True      # sàn chưa có Đinh (chưa bấm); P trúng coi như đạt: ca chỉ xét lối
+        m.duyet_luot(tt, ô(7, 6), 1)
+        with im(): r = m.canh_luot(ô(7, 6))
+        return r, [k for k, _ in sk if "loi" in k]
+    def e1():
+        r, ev = ca_e(True, (5, 6)); return r is False, r, ev
+    xem("E1 · TRƯỚC khi bấm Đinh lướt chạy TRÁI, phải (8,6) là tường (không có lối dự phòng), máy đứng (5,6) cách ô bên 1 ô (kịp thả bom chắn như 125856 g56,79): CHƯA bấm Đinh", e1)
+    def e2():
+        r, ev = ca_e(False, (5, 6)); return r is True, r, ev
+    xem("E2 · cùng máy đứng (5,6) nhưng bên phải trống (lối dự phòng, đổi hướng được): bấm Đinh", e2)
+    def e3():
+        r, ev = ca_e(True, (13, 0)); return r is True, r, ev
+    xem("E3 · chỉ 1 lối nhưng máy ở xa (không kịp chắn trong 0,4 s): bấm Đinh", e3)
+    return ok
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--trung", action="store_true", help="chỉ các ca phép tính trúng (bước 3 gói A)"); ap.add_argument("--ban-tay", action="store_true"); ap.add_argument("--giong", nargs="*"); ap.add_argument("--ban-ghi", nargs="*"); ap.add_argument("--cu", action="store_true", help="chỉ các ca dữ liệu cũ / review lô 6"); ap.add_argument("--nua-o", action="store_true", help="chỉ các ca nửa ô (bước 2 gói B)"); ap.add_argument("--goi-c", action="store_true", help="chỉ các ca món từ tư thế lệch (bước 2 gói C)"); a = ap.parse_args(); ok = True
     if not a.ban_tay and not a.giong and not a.ban_ghi and not a.cu and not a.nua_o and not a.goi_c and not a.trung: ap.error("cần --ban-tay, --giong FILE hoặc --ban-ghi FILE (không có gì để kiểm)")
@@ -2897,6 +2985,7 @@ if __name__ == "__main__":
         ok &= kiem_o_cu()
         ok &= kiem_goc()
         ok &= kiem_dinh_khien()
+        ok &= kiem_dinh_sot()
         import kiem_canh; hong_c = []; kiem_canh.kiem(lambda ten, dung, *ct: (print("ĐẠT " if dung else "SAI ", ten, *(() if dung else ct)), dung or hong_c.append(ten))); ok &= not hong_c      # để CUỐI: bàn cảnh thay đồng hồ của não
         from vong_pro import VongPro
         s = {"nguoi": [{"id": "toi", "minh": True}, {"id": "m1", "minh": False}], "bong": [(1, 2, 3, 0, 0, 5, "A"), (2, 4, 3, 0, 0, 5, "B"), (3, 5, 3, 0, 0, 5, "")]}; s1, _ = VongPro._mot_kieu(None, s, {"toi": "A", "m1": ""}, None); VongPro.kieu_minh = set()
