@@ -54,3 +54,9 @@ mã của phím 5 và 6 không theo thứ tự (5 = 23, 6 = 22).
 - Ô bảng: bước 34,25 px, ô ~31 px; nhận bảng bằng mẫu lõi ô X `train/mau/v_x.png`. Code: `train/nao/kinh_soi.py`.
 - **19/12/2026 (3.0.1): con trỏ bảng V luôn bắt đầu ở ô X giữa; V → mũi tên → Ctrl trái là chọn + dùng luôn (0,2–0,36 s), không cần nhìn ảnh. Không bấm Enter** (bảng chưa mở thì Enter mở ô chat).
   Ô Ctrl tự đổi theo món vừa dùng / vừa nhặt. Số đo: `Bot_auto/do_dac/SO_DO.md` mục H.
+
+## Phím lưu theo TỪNG MÁY (đo 22/12/2026)
+
+- Lưu ở `~/Library/Application Support/BoomViet/data/BoomViet/keymap.txt`, không theo tài khoản: `KEYMAP1 16` rồi 16 cặp (chính, phụ) mã SDL, thứ tự như bảng trên (trái, phải, lên, xuống, bóng, dùng món, ô 1–8, bảng V, biểu cảm).
+- Bot cần: dùng món = Control trái (224), bảng = V (25). Máy mới có sẵn Option trái (226) và X (27) → bot mở bảng 47 lần mà Khoan, Radar không vơi (trận 185332); món ở phím 1–8 vẫn ăn.
+- Đổi máy thì xem file này trước khi đánh.

@@ -84,10 +84,19 @@ class Dung800(dung_phong.Dung):
         return self.huy_bang()
 
 
+class Dung1200(dung_phong.Dung):
+    """Cửa sổ 1200x932: như Dung của train/, thêm đường nhanh lên Cực khó (22/12/2026: máy mới chạy 1200 mất ~25 s cho 4 máy vì đường nhanh trước chỉ có ở Dung800)"""
+    def ck_nhanh(self, x):
+        """Máy VỪA thêm đang ở Thường: 3 lần lên là Cực khó, dư không quay vòng. Chưa thấy biểu tượng thì về ck() chậm"""
+        for _ in range(3): self.t.bam(x + 32, dung_phong.LV_LEN_Y); time.sleep(0.1)
+        if self.t.cho(lambda a: dung_phong.level_ck(a, x), 0.7) is not None: return True
+        hs.log(f"ô máy {x}: đường nhanh hụt, về đường chậm"); return self.ck(x)
+
+
 class PhongDo:
     def __init__(self, pid, nick="bluee", map="tc15"):
         self.t = phong.Tab(int(pid), nick); self.nick = nick
-        self.d = dung_phong.Dung(self.t, map) if self.t.lon else Dung800(self.t, map)
+        self.d = Dung1200(self.t, map) if self.t.lon else Dung800(self.t, map)
 
     def dung(self, so_may=4, level="cuc_kho", moi=False):
         def hong(buoc):

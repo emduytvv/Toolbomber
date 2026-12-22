@@ -367,3 +367,11 @@ Mã con của `boss`: 0x2100 surv, 2110 tb, 2120 hg, 2130 capt, 2140 ncap, 2160 
 ## 16. Làm lại khi game lên bản mới
 `lipo -thin arm64` → `otool -tV` → đọc bảng đầu hàm (LC_FUNCTION_STARTS) → theo luồng thanh ghi: `adrp + add` ra địa chỉ tĩnh, `ldp` từ vector ra con trỏ phần tử,
 truyền qua lời gọi hàm → mọi lần đọc / ghi từng offset. Tên khoá lấy từ chuỗi ngay trước lời gọi đọc JSON.
+
+## 17. Bản 3.0.2 (đo 22/12/2026, HLM36, máy mới; sha1 `5b9cb984…`)
+- **Dời +8 byte** (đọc JSON thật ở sảnh): món lúc đầu trận 0x7bc9e8 → 0x7bc9f0; danh sách kênh 0x7bca28 → 0x7bca30; **kênh đang vào 0x7bca38 → 0x7bca40**; danh sách phòng 0x7bca48 → 0x7bca50;
+  **phòng đang ở 0x7bca58 → 0x7bca60**. Triệu chứng khi còn địa chỉ cũ: `truoc_tran.py` báo SAI KÊNH 'None' dù màn đang ở Kênh 6. Đã sửa: an_toan, phong_khoa, kiem_ha_tang, san_boss/nick, san_boss/vung_boss.
+- **Chỗ cũ vẫn đúng** (1 trận 185332, 143 s): màn, hộp, tên, người, bóng, tia, hướng game nhận, đếm ngược 3-2-1, số món còn (0x7bcb30), món từng ô, giờ gói.
+- **CHƯA kiểm:** Kính soi (0x7bd418, 0x7bc4c8: trận này không dùng Kính), số lần server sửa vị trí (luôn 0), các ô riêng của săn boss (0x7be640, 0x7c14c0 không còn thấy mã tham chiếu trực tiếp).
+- Đếm "địa chỉ còn được mã tham chiếu" KHÔNG đủ để kết luận khớp: 0x7bca38 vẫn có tham chiếu vì đã thành con trỏ của ô bên cạnh. Phải đọc giá trị thật.
+- Code giờ theo 3.0.2: máy còn game 3.0.1 mà kéo code này về thì cũng báo SAI KÊNH, phải cập nhật game.

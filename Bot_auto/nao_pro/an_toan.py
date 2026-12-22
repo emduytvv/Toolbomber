@@ -4,7 +4,7 @@
     tim_pid(lenh, pid=None) -> (PID | None, lời)   đúng MỘT game có AUTOCLICK_FILE=.../<lenh>; PID nhập tay phải trùng PID đó; 2 game cùng tệp lệnh -> None
     doc_sanh(pid) / doc_sanh_g(DocGame) -> {"ten", "kenh", "ten_kenh", "man", "hop"} | None
         ten      = tên nick trong bộ nhớ (0x7bce30, TOAN_BO.md)                                  HLM36 = xHyo
-        kenh     = kênh đang vào (json 0x7bca38 {"name","tab","id"}; ĐO 20/12/2026 14:40, game 3.0.1)  Tự do · Kênh 6 = "free6"
+        kenh     = kênh đang vào (json 0x7bca40 {"name","tab","id"}; game 3.0.2, đo 22/12/2026; bản 3.0.1 là 0x7bca38, xem TOAN_BO.md mục 17)  Tự do · Kênh 6 = "free6"
         man      = màn (0x7bc3fc: 2 sảnh, 3 phòng, 4 trong trận, 1 chọn kênh, 0 đăng nhập)
         hop      = hộp thoại đang mở (0x7bc3f0: 0 không, 7 TẠO PHÒNG, 8 nhập số phòng, 11 CÀI ĐẶT, 24 hỏi thoát trận, 32 LỰA CHỌN)
     kiem_nick_kenh(pid, ten, kenh) -> (đúng?, lời)
@@ -121,9 +121,9 @@ def doc_sanh_g(g, phong=False, het=None):
     cu = sock.gettimeout() if sock is not None else None
     try:
         b = luot.doc_nhieu([(g.goc + 0x7bce30, 24), (g.goc + 0x7bc3fc, 4), (g.goc + 0x7bc3f0, 4)])
-        k = _json(luot, g.goc + 0x7bca38); k = k if isinstance(k, dict) else {}
+        k = _json(luot, g.goc + 0x7bca40); k = k if isinstance(k, dict) else {}
         x = {"ten": luot.chu(b[0]), "kenh": k.get("id"), "ten_kenh": k.get("name"), "tab": k.get("tab"), "man": struct.unpack("<i", b[1])[0], "hop": struct.unpack("<i", b[2])[0], "t": time.perf_counter()}
-        if phong: x["phong"] = _json(luot, g.goc + 0x7bca58)
+        if phong: x["phong"] = _json(luot, g.goc + 0x7bca60)
         luot.kiem()
         return x
     except (struct.error, TypeError, ValueError, OSError, AttributeError, IndexError): return None

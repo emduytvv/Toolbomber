@@ -77,3 +77,7 @@ nó rơi vào nền khung VẬT PHẨM chứ không trúng bản đồ. Bản 2.
 
 - 18/12 ~06:20: mở lại BLUEE bằng `mo_game.sh 2` (PID 3007, dylib nạp) gặp hộp "Có bản mới 3.0.1" (chặn hết màn, chỉ nút CẬP NHẬT ~(400, 416) ở toạ độ 800; ghi chú bản: điểm uy tín xem ở Cá nhân, báo rõ lý do + hạn khi tài khoản bị khoá…). Người dùng đồng ý: tool bấm ngầm CẬP NHẬT (`Game.bam(400, 416)` trong `treo/dang_nhap.py`), bấm 1 lần ăn ngay. Sau ~10 s game tự cài đè (Info.plist `CFBundleShortVersionString` = **3.0.1**) và tự mở lại PID mới (3908) mang `AUTOCLICK_FILE=command2.txt` nhưng **KHÔNG nạp dylib** (`lsof` không thấy autoclick.dylib) -> `kill -TERM 3908` rồi `mo_game.sh 2`: PID 3939, dylib nạp, tiêu đề "Sặc Nước Online 3.0.1", `dang_nhap.py 3939 BLUEE` đăng nhập + Kênh 6 tới sảnh bình thường (cửa sổ vẫn 1200×932).
 - Giao diện sảnh (nhìn bằng mắt, chưa chạy dung_phong): thanh dưới cùng, thẻ ĐẢO KHO BÁU, TẠO PHÒNG / ĐI TẮT / PHÒNG CHỜ / LUYỆN TẬP, danh sách phòng, kênh chat, nút Q.TRƯỜNG: giống 3.0.0. Điểm uy tín nằm ở mục Cá nhân (chưa xem). Ảnh: scratchpad `bluee_sanh_301.png`.
+
+## Bản 3.0.2 (22/12/2026, máy mới)
+
+- Mở bản 2.9.6 bằng `mo_game.sh`: game **tự tải và cài, không cần bấm** (gói dữ liệu ghi "3.1.5", app lên **3.0.2**), rồi tự mở lại KHÔNG có dylib → tắt, mở lại bằng `mo_game.sh`. Cửa sổ vẫn 1200×932. Địa chỉ bộ nhớ đổi: [TOAN_BO.md](Bot_auto/bo_nho/TOAN_BO.md) mục 17.

@@ -1,4 +1,4 @@
-"""PHÒNG TẬP CÓ KHOÁ (người dùng chọn 19/12/2026, sau khi 1 người lạ vào phòng công khai) + đọc danh sách người trong phòng từ bộ nhớ (JSON 0x7bca58, CHỈ ĐỌC).
+"""PHÒNG TẬP CÓ KHOÁ (người dùng chọn 19/12/2026, sau khi 1 người lạ vào phòng công khai) + đọc danh sách người trong phòng từ bộ nhớ (JSON 0x7bca60, CHỈ ĐỌC).
 
     khoa(ph)                 vá PhongDo: tạo phòng Đấu trường có mật khẩu ngẫu nhiên 4 số (không in ra log, không liên quan mật khẩu nick)
     doc_phong(pid) -> {"khoa": bool, "nguoi": [(tên, là máy?)]} | None
@@ -28,7 +28,7 @@ def doc_phong(pid):
             if k == 3: return g._chu(g.doc_nhieu([(v, 24)])[0])
             if k == 4: return bool(v & 255)
             return v if k in (5, 6) else None
-        x = js(g.goc + 0x7bca58)
+        x = js(g.goc + 0x7bca60)
         return {"khoa": bool((x.get("room") or {}).get("locked")), "ma": (x.get("room") or {}).get("code"), "nguoi": [(p.get("name"), bool(p.get("bot"))) for p in x.get("players") or () if p]} if s and s["man"] == 3 and isinstance(x, dict) else None
     except (struct.error, TypeError, ValueError): return None
     finally: g.dong()

@@ -848,8 +848,8 @@ class Thu(unittest.TestCase):
             if doc.dem>5000: raise AssertionError("không có hạn đọc")
             if len(ds)==3: return [bytes(24),struct.pack("<i",3),bytes(4)]
             dia,n=ds[0]
-            if dia==0x7bca38: return [bytes(16)]
-            if dia==0x7bca58: return [struct.pack("<B7xQ",1,40)]
+            if dia==0x7bca40: return [bytes(16)]
+            if dia==0x7bca60: return [struct.pack("<B7xQ",1,40)]
             if dia==40: return [struct.pack("<3Q",0,80,2)]
             if n==72: return [struct.pack("<2Q",0,dia if lap else dia+128)+bytes(56)]
             return [bytes(n)]
