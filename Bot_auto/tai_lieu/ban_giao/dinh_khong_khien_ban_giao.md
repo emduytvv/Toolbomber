@@ -65,3 +65,36 @@ Gốc chung: bài lướt chỉ có MỘT hình (chạy ngang 1 ô rồi rẽ xu
 4. Khiên dư ~2 / trận: não chỉ dùng cho băng tia đi chạm và cứu nguy; chưa có luật mới dùng chúng.
 
 **Lô tới đếm**: khiên bấm cho Đinh phải = 0 (`pro_bam` khiên không kèm `pro_khien_lao` / `pro_khien_cuu`); `pro_dinh_dat luot=false` chỉ được có khi khiên bật sẵn; `pro_luot_xong kq`; Đinh nằm sàn > 2 s; bảng từng món.
+
+## LƯỢT 2 · đề xuất 1 + 2 (22/12 đêm)
+Đề xuất 3 (xét tia ô bên theo giờ) KHÔNG làm: nới luật an toàn, chờ người dùng.
+
+| Commit | Công tắc (mặc định bật) | File : chỗ | Làm gì |
+|---|---|---|---|
+| `1553a60` | `mon.luot_doi_nhip`, hạn `luot_doi_nhip_han` [2 nhịp; 0,06 s] | `mon/don_no.py : _nhip_luot` (tham số `Dinh.doi_nhip`, mặc định None = như cũ, não boss không đổi); `mon_danh.py : xoa` | Đúng chỗ rồi mà nhịp vừa rồi thô: đợi trong hạn thay vì bỏ. Điều kiện nhịp giữ nguyên; cửa đường + canh địch vẫn hỏi lại mỗi nhịp; chưa bấm gì trong lúc đợi. |
+| `8923fd7` | `mon.luot_khoa_rieng` | `nao_pro.py : _nhip_luot` (1 dòng thành 3); `mon_danh.py : con`, `xoa` | Bỏ dở khi CHƯA bấm Đinh: chỉ khoá Đinh 0,6 s. Đã bấm Đinh rồi mới bỏ: khoá mọi món như cũ. |
+
+**Vì sao hạn 2 nhịp**: 7 đòn `nhip_tho` của lô 21–24, đếm trên bản ghi: 5 đòn chỉ cần đợi 1 nhịp, 1 đòn 2 nhịp, 1 đòn 4 nhịp.
+
+**Kiểm**
+- Bàn tay 317 ĐẠT, 0 SAI (thêm L1–L4, R1–R4). `mon/kiem_mon.py`, `mon/kiem_kim.py`: TẤT CẢ ĐÚNG. `kiem_luot.py`: 10 ĐẠT, 0 SAI. Không chạy bộ kiểm của não boss (`nao_boss_moi/kiem_boss.py`); L4 kiểm mặc định vẫn bỏ ngay.
+- Bàn vật lý nhịp lắc 5–24 ms, 900 ca (L1): nổ đúng 234 → 300, dính 0, hao Đinh 0.
+- Tắt cả hai = bản `e136610`: diễn tập hạt 1004 + 1012 trùng, chỉ khác thứ tự in một từ điển.
+- Diễn tập 10 cặp hạt cũ × 60 s. "Nhịp đều" = bàn cũ (8,3 ms, không bao giờ có nhịp thô nên không thử được đề xuất 1); "nhịp thật" = cho bàn chạy theo khoảng cách nhịp của trận 122046 (tự viết, CHƯA THẨM ĐỊNH):
+
+| | Nhịp đều: gốc (khiên) | đều: lượt 1 | đều: lượt 2 | Nhịp thật: lượt 1 | thật: lượt 2 |
+|---|---|---|---|---|---|
+| Đinh bấm / nổ xong | 30 / 30 | 28 / 28 | 28 / 28 | 24 / 24 | 25 / 25 |
+| Đinh sót sàn | 0 | 0 | 0 | 0 | 0 |
+| Dính / hết đường | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 1 | 0 / 0 |
+| Đòn lướt mở / bỏ vì nhịp thô | 28 / 0 | 71 / 0 | 62 / 0 | 101 / 19 | 70 / 3 |
+| **Giờ món khác phải chờ (600 s)** | **16 s** | **45 s** | **17,5 s** | **70 s** | **19,5 s** |
+| Bóng điều khiển | 24 | 25 | 22 | 20 | 24 |
+| Phi tiêu | 3 | 0 | 2 | 0 | 0 |
+
+**Đọc số**
+- Đề xuất 2 đạt: giờ chờ về gần mức cũ (16 s).
+- Đề xuất 1 đạt mục đích hẹp (bỏ vì nhịp thô 19 → 3) nhưng số cú Đinh chỉ 24 → 25: phần lớn đòn bỏ dở là `dich_di_mat` (36 / 45), không phải nhịp.
+- Bóng, Phi tiêu: chênh 2–4 cú, mẫu nhỏ, không kết luận.
+- Hai công tắc đo chung ở diễn tập, chưa tách tác dụng từng cái lên Đinh / Bóng.
+- Lần hết đường ở "nhịp thật, lượt 1" (hạt 1018, giây 17): lúc đang mua / nối bom, không có đòn lướt nào quanh đó. Không phải do Đinh; hai công tắc cũng không phải lời sửa cho nó.
