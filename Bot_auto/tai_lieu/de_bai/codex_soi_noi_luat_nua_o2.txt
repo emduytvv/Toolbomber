@@ -1,7 +1,7 @@
 Bạn là PHIÊN CODEX SOI não HLM36. Việc: VÒNG 2 soi gói "nới luật đi nửa ô" — làm NỐT câu 3, 4 của vòng 1 (phiên bị hết lượt giữa chừng) và soi KIỂM bản sửa sau soi 1. CHỈ ĐỌC. ~20 phút. Viết tiếng Việt có dấu, câu ngắn. Đường dẫn tính từ ~/BomberTool/Bot_auto.
 ĐỌC TRƯỚC: tai_lieu/phan_tich/20261222_noi_luat_nua_o_soi1.md (báo cáo vòng 1 của bạn + "Phán quyết Claude chính"); tai_lieu/de_bai/codex_soi_noi_luat_nua_o.txt (đề vòng 1, câu 3 và 4 chưa trả lời); tai_lieu/ban_giao/buoc2_noi_luat_nua_o_ban_giao.md mục "SỬA SAU SOI 1" (agent Opus sửa thay vì Codex hết lượt; người dùng duyệt).
 PHẠM VI: `git diff b54e207 42370f0 -- nao_pro/nao_pro.py nao_pro/duong_nc.py nao_pro/kiem_pro.py` (sửa #1 quet_phim / _mot_quet, sửa #2 giữ mặt sau ném trong `quyet`, công tắc mon.giu_mat_bo trong code) + câu 3, 4 của vòng 1 trên `git diff 69a8198 42370f0`.
-LƯU Ý: lô 22 đã đánh trên 42370f0 (Codex hết lượt): 3/3 sạch, dính 0, hết đường 0 (bản ghi do_dac/ban_ghi/20261222_122046 / 122353 / 122709_pro.jsonl.gz; lô 21 nền: 085249 / 085603 / 085916). Một agent Opus khác ĐANG sửa cây làm việc (vòng 2) — soi theo commit 42370f0, không theo cây làm việc.
+LƯU Ý: lô 22 đã đánh trên 42370f0 (Codex hết lượt): 3/3 sạch, dính 0, hết đường 0 (bản ghi do_dac/ban_ghi/20261222_122046 / 122353 / 122709_pro.jsonl.gz; lô 21 nền: 085249 / 085603 / 085916). Cây làm việc = 6e999b3 (không ai sửa lúc soi).
 CÂU HỎI (mỗi câu có số thật + file:dòng)
 1. Soi1 #1 (mot_cot sau phanh, 353 px²) và #2 (hạt 1012) đã hết THẬT chưa? quet_phim có chỗ hở nào (đổi tốc, nhịp dài > 30 ms, vật cản trượt, bom mới bịt giữa nhịp)?
 2. Sửa #2 đổi hành vi ở mọi chế độ (không gắn ba công tắc): có làm mất cú Phi tiêu cứu được nào, có ca hết đường / dính mới không? Tắt cả ba công tắc còn y hệt 69a8198 không (ngoài sửa #2)?
@@ -15,7 +15,7 @@ LUẬT SOI
 LUẬT AN TOÀN
 - CHỈ ĐỌC code và bản ghi. Không sửa file nào ngoài báo cáo. Không commit git. Không sửa / xoá bản ghi trong do_dac/ban_ghi (git theo dõi).
 - KHÔNG chạy gì đụng game, không gửi phím / chuột, không mở socket /tmp/sacnuoc_*, không chạy danh_lo.py / phong_lo.py / truoc_tran.py / vong_pro.py --choi.
-- Lệnh nặng qua do_dac/nang.sh, MỖI LỆNH CHẠY XONG LÀ THOÁT. Agent khác đang chạy kiểm song song: tối đa 1 lệnh nặng của bạn cùng lúc. Muốn chạy code của 42370f0 thì xuất ra thư mục tạm bằng `git archive 42370f0 Bot_auto/nao_pro Bot_auto/nao Bot_auto/mon Bot_auto/cham` (cây làm việc đang bị sửa).
+- Lệnh nặng qua do_dac/nang.sh, MỖI LỆNH CHẠY XONG LÀ THOÁT. Bộ lọc phòng giả chạy song song ~6 phút đầu: đừng chạy bàn tay lúc máy bận. Bản cũ để so: `git archive <commit> Bot_auto/nao_pro Bot_auto/nao Bot_auto/mon Bot_auto/cham` ra thư mục tạm.
 - Script tạm ở thư mục con mới dưới /private/tmp, chạy python -I. PY = ~/SacNuocAutoClick/.venv/bin/python.
 BÁO CÁO: tai_lieu/phan_tich/20261222_noi_luat_nua_o_soi2.md (tối đa ~40 dòng). VIẾT FILE SỚM rồi bổ sung.
 Cuối: GẠT RA NGOÀI, rồi KẾT LUẬN: (A) 6e999b3 được đánh lô 23 / (B) còn lỗi phải sửa (liệt kê theo mức nặng) / (C) lùi. Dòng cuối cùng: <!-- DU -->
