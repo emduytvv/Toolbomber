@@ -13,6 +13,13 @@ LUOT = {"dy": 13.5, "dy_du": [11.6, 15.5], "dy_cham": [12.2, 15.6], "v_cham": 27
 # phần ra ngoài tia = (dx - 4)(dy - 1), phải > 164 LÚC NỔ. Bom rơi ô (y + 4) // 40 nên dy <= ~15,5. Space -> nổ: sớm nhất 0,039 s, trung vị 0,065, muộn 0,118.
 
 
+# ĐINH GÓC (23/12/2026, chỉ não pro). Mạng nhanh (rtt 11 ms) thì Space -> nổ có cú chỉ ~12-25 ms nên "vừa chạy vừa bấm" dính 4 / 18 cú (lô 25). Thay bằng ĐỨNG YÊN ở góc dưới ô Đinh: tâm thân còn thuộc ô đó nên bom rơi trúng Đinh
+# (đo lúc đứng yên: lệch ngang tới 19,5, lệch xuống tới 15,8 vẫn cùng ô; đầu file nao_pro/nua_o.py), mà phần thân ngoài tia (dx - 4)(dy - 1) đã > 164 px2 -> nổ sớm hay muộn đều không dính, không phụ thuộc mạng.
+#   tich = phần ngoài tia tối thiểu (172: chồng <= 308 px2, dính từ 316) · dx, dy = mép ngoài cùng · dy_min = lệch xuống thấp nhất đáng chỉnh ngang · muc = điểm nhắm · yen = s đứng yên thật trước khi bấm · tre = s trớn sau khi nhả phím
+#   noi = px còn thiếu để đổi thẳng từ xuống sang ngang · xa = px quá ranh ô thì coi là rời ô · giu = s đứng yên tối đa sau Space đợi thấy nổ (đi ngay thì bom có thể rơi ô bên) · cho_dich = s từ lúc mở, địch chưa kẹt thì thôi (chưa tốn Đinh)
+GOC = {"tich": 172.0, "dx": 19.5, "dy": 15.8, "dy_min": 13.4, "muc": [18.2, 14.7], "yen": 0.02, "tre": 0.014, "noi": 6.0, "xa": 10.0, "giu": 0.15, "cho_dich": 0.4}
+
+
 def nguong_luot(v, dy):
     """lệch ngang tối thiểu lúc bấm Space để lúc nổ SỚM NHẤT thân đã ở ngoài tia (dư 2 px)"""
     return min(dx_max(v) - 1.5, max(3.0, 5.0 + 164.0 / max(dy - 1.0, 1.0) - 0.035 * v))
@@ -165,7 +172,9 @@ class Dinh(Mon):
     # ---- ĐINH LƯỚT: không tốn khiên, không ăn tia (người dùng 19/12: "đi 1/2 rồi giẫm ở góc, move nhanh") ----
     def diem_luot(self, o, h):
         """(điểm vào, hết đoạn chạy ngang, chỗ sạch cuối) px"""
-        cx, cy = tam_px(o); nx = cx + (40 if h == 0 else -40); return (cx, cy + LUOT["dy"]), (nx, cy + LUOT["dy"]), (nx, cy + 40)
+        cx, cy = tam_px(o); nx = cx + (40 if h == 0 else -40)
+        if self.goc: a, b = self.goc["muc"]; return (cx + (a if h == 0 else -a), cy + b), (nx, cy + b), (nx, cy + 40)
+        return (cx, cy + LUOT["dy"]), (nx, cy + LUOT["dy"]), (nx, cy + 40)
 
     def xet_luot(self, tt, o=None, tru=()):
         """ô Đinh o, chạy ngang sang ô bên rồi rẽ xuống ô chéo: cần ô bên + 2 ô dưới trống, ô chéo ngoài tia (kể cả bom nổ lây). -> Xet(kieu = "L", h = 0 chạy sang phải | 1 sang trái). Không cần khiên. tru = hướng đã thử mà não bác"""
@@ -182,15 +191,46 @@ class Dinh(Mon):
         if o // 15 >= 12: return Xet(False, "khong_co_loi")
         luc = tt.now + abs(tt.y - tam_px(o)[1] - LUOT["dy"]) / tt.v + (0 if san else TS["tre_mon"]) + 12.0 / tt.v + c["no"]; v, theo = vung(tt, o, tt.suc, luc); tot = None
         trong_ = lambda j: tt.luoi[j] == "0" and j not in tt.bong and j not in tt.bay and j not in tt.cho_space and tt.tia.get(j, 0.0) <= tt.now
-        for h in sorted((0, 1), key=lambda h: h != tt.h):                   # đang chạy hướng nào thì ưu tiên hướng đó
+        ex = tt.x - tam_px(o)[0] + (0.0 if tt.h not in (0, 1) else (tt.v * 0.03) * (1 if tt.h == 0 else -1))
+        for h in sorted((0, 1), key=(lambda h: ex < 0 if h == 0 else ex >= 0) if self.goc else lambda h: h != tt.h):      # đang chạy hướng nào thì ưu tiên hướng đó; Đinh góc: góc nào gần thân hơn thì thử trước
             n = dict(BEN[o]).get(h)
             if h in tru or n is None or n + 15 in v or not all(trong_(j) for j in (n, n + 15, o + 15)): continue
             if any(d.o == n or d.o != o and d.h is not None and tt.luoi[d.o] == "0" and dict(BEN[d.o]).get(d.h) == n for d in tt.dich): continue      # máy đang đứng / sắp bước vào ô mình phải chạy qua: nó thả 1 quả là mình kẹt trong ô Đinh
             tot = h; break
         return Xet(False, "khong_co_loi") if tot is None else _xet(tt, c["no"], luc - c["no"], luc, v, theo, kieu="L")._replace(h=tot)
 
-    def mo_luot(self, tt, h): self.dang = "luot_vao"; self.o = tt.o; self.h = h; self.t = self.t0 = tt.now; self.t_pin = self.t_no = None; self.cu = (tt.x, tt.y); self.t_x = self.t_y = -9.0; self.t_nh = tt.now; self.dt = 0.0; self.n_tho = 0; self.t_tho = None
+    def mo_luot(self, tt, h): self.dang = "luot_vao"; self.o = tt.o; self.h = h; self.t = self.t0 = tt.now; self.t_pin = self.t_no = None; self.cu = (tt.x, tt.y); self.t_x = self.t_y = -9.0; self.t_nh = tt.now; self.dt = 0.0; self.n_tho = 0; self.t_tho = None; self.t_dong = tt.now
     h = None; t_pin = t_no = None; cu = (0.0, 0.0); t_x = t_y = t_nh = -9.0; dt = 0.0               # cu = chỗ nhịp trước; t_x, t_y = lần cuối thấy mình nhúc nhích theo chiều chạy / chiều dọc
+
+    goc = None; t_dong = -9.0                                                                       # goc = None: lướt như cũ (vừa chạy vừa bấm, não boss); não pro đặt = GOC (công tắc mon.luot_goc). t_dong = lần cuối thân nhúc nhích / còn giữ phím
+
+    def o_goc(self, dx, dy):
+        """đứng yên ở (dx theo chiều chạy, dy) thì bom vẫn vào ô Đinh VÀ tia của nó không trúng thân"""
+        g = self.goc; return dx <= g["dx"] and dy <= g["dy"] and dx > 4 and dy > 1 and (dx - 4.0) * (dy - 1.0) >= g["tich"]
+
+    def _ve_goc(self, tt, dx, dy):
+        """phím để tới góc: chỉnh lệch xuống trước, xong đổi thẳng sang ngang. Đang nhấn thì nhả khi tới gần đích (tính cả trớn); đã nhả thì đợi thân đứng yên rồi mới xét nhấn tiếp. None = nhả phím"""
+        g = self.goc; ra, ve = (0, 1) if self.h == 0 else (1, 0); troi = tt.v * g["tre"]
+        if tt.h is not None:
+            doc = tt.h > 1; e, d = (dy, 1 if tt.h == 2 else -1) if doc else (dx, 1 if tt.h == ra else -1)
+            if (g["muc"][doc] - e) * d > troi: return tt.h
+            return ra if doc and (g["muc"][0] - dx) > g["noi"] else None      # xuống đủ rồi, còn xa góc: đổi thẳng sang ngang, khỏi đợi
+        if tt.now - self.t_dong < g["yen"] or self.o_goc(dx, dy): return None
+        if not g["dy_min"] <= dy <= g["dy"]: return 2 if dy < g["dy_min"] else 3
+        return ra if dx <= g["dx"] else ve
+
+    def _nhip_goc(self, tt, chot, dx, dy, co):
+        """đòn Đinh góc, tới lúc Space: tới góc -> đứng yên -> Đinh -> Space. Chưa đứng yên đúng góc thì không bấm gì"""
+        yen = tt.h is None and tt.now - self.t_dong >= self.goc["yen"] and self.o_goc(dx, dy) and tt.o == self.o; di = Lenh(luot=True, h=self._ve_goc(tt, dx, dy))
+        if co:
+            if chot and yen: self.dang = "luot_ra"; self.t = tt.now; return Lenh(space=True, luot=True)
+            return di
+        if self.t_pin is None:
+            if tt.o != self.o and max(dx - 20, dy - 16, -20 - dx, -24 - dy) > self.goc["xa"]: return self.bo("roi_o")      # qua ranh vài px lúc nhích vào góc thì nhích lại; xa hơn mới là rời ô
+            if chot and yen: self.t_pin = tt.now; return Lenh("pin", luot=True)
+            return di
+        if tt.now - self.t_pin > LUOT["cho_dinh"]: self.hut_o = {**self.hut_o, self.o: tt.now}; return self.bo("dinh_khong_len")
+        return di
 
     doi_nhip = None; n_tho = 0; t_tho = None                                                       # doi_nhip = (số nhịp, giây) được ĐỢI khi nhịp vừa rồi thô, trước khi bấm Đinh; None = bỏ đòn ngay (mặc định, não boss). Não pro đặt theo công tắc mon.luot_doi_nhip
 
@@ -209,11 +249,14 @@ class Dinh(Mon):
         cx, cy = tam_px(self.o); s = 1 if self.h == 0 else -1; dx = (tt.x - cx) * s; dy = tt.y - cy; L = LUOT; co = tt.bay.get(self.o) == "pin"
         if (tt.x - self.cu[0]) * s > 0.3: self.t_x = tt.now
         if abs(tt.y - self.cu[1]) > 0.3 or tt.h in (2, 3): self.t_y = tt.now
+        if abs(tt.x - self.cu[0]) + abs(tt.y - self.cu[1]) > 0.3 or tt.h is not None: self.t_dong = tt.now
         self.cu = (tt.x, tt.y); d = tt.now - self.t_nh; self.t_nh = tt.now; self.dt = max(d, self.dt * 0.8) if d < 0.1 else self.dt      # dt = nhịp thô nhất gần đây
         if self.dang == "luot_ra":                                          # đã Space: chạy hết đoạn ngang rồi rẽ xuống ô chéo, không dừng
             if not co and self.t_no is None: self.t_no = tt.now
             if self.t_no is None and tt.now - self.t > 0.6: return self.bo("khong_no")
-            n2 = self.o + s + 15
+            if self.goc and self.t_no is None and tt.now - self.t < self.goc["giu"]: return Lenh(luot=True)      # Đinh góc: đứng yên tới khi nổ (đi ngay thì bom có thể rơi ô bên; đứng đây không dính)
+            n2 = self.o + s + 15; n1 = self.o + s
+            if self.goc and (n1 in tt.bong or n1 in tt.bay or n2 in tt.bay): return self._xong("an") if self.t_no and tt.now - self.t_no > 0.85 else self.bo("khong_no") if tt.now - self.t > 1.6 else Lenh(luot=True)      # lối ra vừa bị bịt: góc này tia không trúng, đứng yên đợi tia tan
             if n2 in tt.bong or tt.bay.get(n2) in ("glue", "net"):           # ô chéo vừa bị bịt: dừng ở góc dưới ô bên (thân chỉ chồng tia ~80 px2, dưới ngưỡng 316), đợi tia tan
                 if self.t_no and tt.now - self.t_no > 0.85: return self._xong("an")
                 if tt.now - self.t > 1.6: return self.bo("khong_no")
@@ -221,6 +264,7 @@ class Dinh(Mon):
             if dx >= 34 and dy >= 34 or tt.now - self.t > 0.75: return self._xong("an") if self.t_no else self.bo("khong_no")
             return Lenh(luot=True, h=self.h if dx < 40 - tt.v * 0.012 - 1 else 2)
         if tt.now - (self.t_pin or self.t0) > (L["canh_dinh"] if self.t_pin else L["canh"]): return self.bo("qua_lau")
+        if self.goc: return self._nhip_goc(tt, chot and tt.suat > 0, dx, dy, co)
         ve = self._ve_vao(tt, dx, dy); chot = chot and tt.suat > 0          # hết suất bóng thì Space không ra gì, phí Đinh (đo 221612 giây 28,3)
         if not co:
             if self.t_pin is None:
