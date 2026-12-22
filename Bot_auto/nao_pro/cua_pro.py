@@ -26,7 +26,8 @@ TRON = {
     "lac": 3.0,                       # px thêm cho quãng lắc dọc
     "han": 0.9,                       # s: các đợt tia bắt đầu trong ngần này giây thuộc "đợt đang trốn"; phải đứng yên được tới khi chúng tắt hẳn
     "o_ben": 0.6,                     # s: ô bên không có đợt tia nào bắt đầu trong ngần này giây thì được coi là chỗ tới (còn đợt sau thì phải đi tiếp được từ đó)
-    "du_du": 0.2,                   # s: ô sạch kiểu cũ đã dư ngần này thì khỏi tìm điểm
+    "du_may": 0.03,                   # s: thử máy thả ngay cho QUẢ NỐI thì đường sống phải còn dư ngần này (soi 1 #3; cách cũ: >= 0)
+    "du_du": 0.2,                 # s: ô sạch kiểu cũ đã dư ngần này thì khỏi tìm điểm
 }
 _NHO_VUNG = {}
 
@@ -53,7 +54,7 @@ class SanDiem(nua_o.SanLech):
         kq = nua_o.SanLech.tim(self, x, y, cho, cam, qua)
         if qua or cam or self.cua is None: return kq
         if kq.sach and max(kq.du(j) for j in kq.sach) >= TRON["du_du"]: return kq
-        r = self.tru = self.cua.diem_tru(self, x, y)
+        r = self.tru = self.cua.diem_tru(self, x, y, self.cua.giu if self.cua.diem_that and abs(self.now - self.cua.now) < 1e-9 else None)      # hỏi để bấm NGAY thì thân còn trôi theo phím đang giữ, như lúc trốn thật (soi 1 #2: thiếu thì dư cửa hứa cao hơn thật giữa 13, tối đa 74 ms); hỏi trước cho giờ khác thì không biết phím nào
         if r is not None:
             i = r["o"]; k = i * 16 + 14
             if i not in kq.sach or r["du"] > kq.du(i): kq.nut[k] = (r["t"], None, self.now, r["du"], None if i == kq.i0 else i); kq.sach[i] = r["t"]; kq.khoa_sach[i] = k; kq.o_qua.discard(i)
@@ -319,7 +320,9 @@ class CuaPro(Cua):
                     if not m: san.cam_qua.discard(i)
         return san
 
-    diem_bat = False                                        # não bật quanh các lần hỏi cửa của QUẢ NỐI (VongNoi._cua_diem) khi vong.tron_diem: sân thử lúc đó là SanDiem
+    kq_tai = None                                           # các lối trốn của lần duyet_tai vừa rồi (sân: san_thu)
+    diem_that = False                                       # lần hỏi này là cho lệnh bấm ngay nhịp này (VongNoi._cua_diem đặt)
+    diem_bat = False                                  # não bật quanh các lần hỏi cửa của QUẢ NỐI (VongNoi._cua_diem) khi vong.tron_diem: sân thử lúc đó là SanDiem
     def _doan_diem(self, san, diem, t, het):
         """đi qua các điểm (tốc san.v, mẫu 4 px) -> (an toàn, giờ tới, dư). Dư = giờ nổ sớm nhất của các ô thân đang chồng (tổng >= 256 px²) trừ lúc thân ở đó: chỉ đếm tới lúc thân RA khỏi tia.
         Giờ nổ trong san.khoang đã trừ đủ biên một lần (sớm nhất đo được + trễ máy chủ, ~0,2 s), ở đây không trừ thêm"""
@@ -421,6 +424,7 @@ class CuaPro(Cua):
         for o, tam in may:
             if o not in s.bong and s.di[o]: s = self.san_them(s, o, tp, min(tam, 14))
         if s is san: return True
+        if self.diem_bat: du = max(du, TRON["du_may"])                       # quả nối theo điểm trú: đòi dư thật, không chỉ >= 0
         cu = s.now; s.now = self.now if t is None else t
         try: kq = s.tim(x, y); kq = kq if kq.sach else s.tim(x, y, cho=9.0, qua=True)
         finally: s.now = cu
@@ -450,6 +454,7 @@ class CuaPro(Cua):
         elif huong_ra is not None: x += 9 * (huong_ra % COT - o % COT); y += 9 * (huong_ra // COT - o // COT)
         try: kq = san.tim(x, y)                                              # đang đứng trong vùng sắp nổ thì lượt tìm "băng qua" của tim2 không thêm gì, chỉ tốn gấp đôi
         finally: san.now = cu
+        self.kq_tai = kq
         if kq.sach and not all(self.song_neu_may_tha(san, x, y, z, t) for z in may): return -1.0      # may = [kịch bản máy thả bom]
         return max((min(kq.du(j), 9.0) for j in kq.sach), default=-1.0)
 

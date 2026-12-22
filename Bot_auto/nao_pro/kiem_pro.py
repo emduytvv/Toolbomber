@@ -2019,7 +2019,7 @@ def kiem_goi2_nua_o():
     ok = True; im = lambda: contextlib.redirect_stdout(io.StringIO()); ô = lambda c, r: r * COT + c
     def xem(ten, dung, *ct): nonlocal ok; ok &= bool(dung); print("ĐẠT " if dung else "SAI ", "gói 2 nửa ô ·", ten, *(() if dung else ct))
     if not hasattr(cua_pro, "SanDiem"): xem("có chỗ trú theo điểm (cua_pro.SanDiem)", False); return False
-    BON = ("tha_khe", "tron_diem", "ra_chac", "hen_chac")
+    BON = ("tha_khe", "tron_diem", "ra_chac", "hen_chac", "bang_chac")
     def nao(bat=(), lech=(0, 0), con=0.33, may=((14, 12),), them=(), o=(7, 6), goc=(2, 6)):
         """bàn trống, mình ở ô o, một gốc cùng hàng còn `con` giây"""
         H = [["."] * COT for _ in range(13)]; H[o[1]][o[0]] = "M"
@@ -2070,6 +2070,16 @@ def kiem_goi2_nua_o():
         n, _ = nao(("tron_diem", "ra_chac"), lech, con, may=may); r = cua_(n)
         if not r[0]: return None, r
         n._nhin_dich(); m = n.ban.minh; return n._cua_diem(n._ra_bi_khoa, m.x, m.y, con), r
+    # ---- 7. sửa sau soi 1 + bộ lọc 0425 (23/12)
+    from types import SimpleNamespace as NS
+    n, _ = nao(("tron_diem",)); a = n._g2("tron_diem"); n.san.luoi = "2" * 15 + n.san.luoi[15:]; b = n._g2("tron_diem")
+    xem("chỉ có hiệu lực ngoài pha farm: sân trống thì bật, còn 15 thùng thì như tắt", a and not b, a, b)
+    n, _ = nao(("bang_chac",), may=((10, 8),)); i = ô(3, 3); gia = lambda ds, sach: NS(i0=ô(7, 6), sach=sach, du=lambda q: 1.06, moi_nut=lambda: iter(ds)); n.san.khoang[ô(7, 6)] = [(n.now + 1.2, n.now + 2.0)]; n._nhin_dich()
+    z = gia([(i * 16, (n.now + 0.4, None, n.now, 0.05, None)), (i * 16 + 1, (n.now + 1.6, None, n.now, 1.06, None))], {i: n.now + 1.6}); a = n._bang_xet(z), n._bang_mong(z, i, "don"), n._bang_mong(z, i, "mua"); n.san.khoang[ô(7, 6)] = [(n.now + 0.3, n.now + 1.0)]; b = n._bang_xet(z)
+    xem("bang_chac: đang đứng yên được 1,2 s mà đòn lẻ đi đường sớm nhất dư 0,05 s thì không nhận, dù có đường vòng dư 1,06 s; đích ô sạch xét đúng đường của nó; ô mình sắp nổ thì không chặn (phải chạy)", a == (True, True, False) and not b, a, b)
+    kq = {}
+    for g in (None, 1): n, _ = nao(("tron_diem",), (12, 8), 0.36); n.cua.giu = g; kq[g] = cua_(n)[2]
+    xem("cửa thả tính quãng trôi của phím ĐANG giữ: đang giữ TRÁI mà lối ra bên phải thì dư nhỏ hơn lúc không giữ phím", kq[1] < kq[None] - 0.01, kq)
     a, b = khoa(((14, 12),)), khoa(((9, 7),)); xem("ra_chac: không máy nào gần thì thả được; máy kề lối ra mà dư mỏng thì không thả", a[0] is False and b[0] is True, a, b)
     return ok
 
