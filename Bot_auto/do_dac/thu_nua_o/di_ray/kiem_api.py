@@ -463,6 +463,14 @@ def r24():
     ca("R24b. #54: phai doi ma vach sat ben yen: len vach doi, khong doi o giua o", sorted(kq)[len(kq) // 2] < .1 and max(kq) < .35, "%% khung o giua o: giua %.0f, nhieu nhat %.0f" % (100 * sorted(kq)[len(kq) // 2], 100 * max(kq)))
 
 
+def r25():
+    """chay thoat SAT GIO thi duong nhanh nhat thang luat o tren vach (060749 giay 113,3): than o (498, 28) hang tren cung, duong duoi va o cheo bi chan, cot 11-12 chay sau 0,15 s, dich ben phai"""
+    lua = [(O(c, r), .15, 3.9) for c in (9, 10, 11, 12) for r in (0, 1)]; m = san(lua, bom=(O(12, 1), O(11, 1)), tuong=(O(13, 1),), x=498., y=28.); ngan = []
+    for giu in (3, None):
+        th = ray.TheoRay(); t = th.nhip(m, 498., 28., giu, O(14, 0)); h = lai_ray.LaiRay().nhip(t, 498., 28., giu, 0., V); ngan.append((th.tt, h, round(t.toi_luc(), 3), t.bac))
+    ca("R25. sat gio: con duong song thang giua lan thi khong bao HET, bam ve giua lan ngay", all(a != "het" and h == 3 for a, h, g, _ in ngan), "%s" % ngan)
+
+
 def cat_dau():
     """soi vong 1 #7, ca bo sot den 760b9cc: tim tu cho dung (x, y) voi cat = 1 thi khong duoc cat o nao truoc khi qua mot giao diem du 4 o; thu ca hai ban"""
     L = ray.LOI_C; kq = []
@@ -518,5 +526,5 @@ def gio(F):
 if __name__ == "__main__":
     if "--gio" in sys.argv: gio(sys.argv[2:])
     else:
-        for f in (r1, r2, r3, r4_5, r6, r7, r8, r9, r10, r11, r12, r13, r14, soi2, soi2v, r15, r17, soi3, r19, r20, r21, r22, r23, r24, cat_dau, r18): f()
+        for f in (r1, r2, r3, r4_5, r6, r7, r8, r9, r10, r11, r12, r13, r14, soi2, soi2v, r15, r17, soi3, r19, r20, r21, r22, r23, r24, r25, cat_dau, r18): f()
         print("TONG: %d DAT, %d SAI" % (sum(KQ), len(KQ) - sum(KQ)))

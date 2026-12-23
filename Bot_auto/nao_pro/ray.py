@@ -869,13 +869,17 @@ class Mang:
         """phím phải bấm đầu tiên của một đoạn xuất phát"""
         return next((_huong(a, b) for a, b in zip(diem, diem[1:]) if abs(a[0] - b[0]) + abs(a[1] - b[1]) > 0.7), h)
 
-    def _khan(self, x, y, giu, gia=0.05):
+    def _khan(self, x, y, giu, gia=0.05, gap=False):
         """đang ở NGOÀI đường mà sát giờ: chạy THẲNG theo giữa làn sang ô kề rồi mới lên vạch ở đó, đỡ ~17 px vòng sang bên. Chỉ mở khi lên vạch ngay ở ô này không kịp (giá cao hơn), và chỉ khi thân đang ở ngoài đường sẵn"""
-        if self._truc(x, y): return []
+        if not gap and self._truc(x, y): return []
         c, r = int(x // 40), int(y // 40); ra = []
         for h, (dc, dr) in enumerate(VEC):
             a, b = c + dc, r + dr; le = y - r * 40 - 20 if h < 2 else x - c * 40 - 20
-            if h in self.tru or not (0 <= a < COT and 0 <= b < HANG) or self.co(b * COT + a) != 1 or abs(le) > 12.0 or abs(le) > 0.7 and any(not (0 <= u < COT and 0 <= w < HANG) or self.vat[w * COT + u] in (1, 2, 3) for g in ((1 if le > 0 else -1),) for u, w in (((c, r + g), (a, r + g)) if h < 2 else ((c + g, r), (c + g, b)))): continue      # lệch làn mà bên đó bị chặn: game kéo, tới trễ
+            if h in self.tru or not (0 <= a < COT and 0 <= b < HANG) or self.co(b * COT + a) != 1: continue
+            if abs(le) > 12.0 or abs(le) > 0.7 and any(not (0 <= u < COT and 0 <= w < HANG) or self.vat[w * COT + u] in (1, 2, 3) for g in ((1 if le > 0 else -1),) for u, w in (((c, r + g), (a, r + g)) if h < 2 else ((c + g, r), (c + g, b)))):      # lệch làn mà bên đó bị chặn: game kéo, tới trễ
+                q = (x, r * 40 + 20.0) if h < 2 else (c * 40 + 20.0, y)                          # gap: về giữa làn TRƯỚC rồi chạy thẳng sang ô kề (đỡ vòng ra vạch rồi mới quay vào)
+                if gap and _huong((x, y), q) not in self.tru and not (self._lb and self.trong_loi(*q) & self._q): ra.append((b * COT + a, [(x, y), q, (a * 40 + 20.0, b * 40 + 20.0)], 4, gia, giu is not None and _huong((x, y), q) == giu ^ 1))
+                continue
             cx, cy = a * 40 + 20.0, b * 40 + 20.0; ra.append((b * COT + a, [(x, y), (cx, y) if h < 2 else (x, cy)] + ([(cx, cy)] if abs(le) > 0.7 else []), 4, gia, giu is not None and h == giu ^ 1))
         return ra
 
@@ -972,7 +976,7 @@ class Mang:
 
     def _xa_ke(self): return [max(q - 1, 0) for q in self._xa()]                                # nút sạch có thể nằm ở ô KỀ ô sạch
 
-    def _cac_bd(self, x, y, giu, quay, khan): return [z for z in self.bat_dau(x, y, giu) + (self._khan(x, y, giu, 0.05 if khan == 1 else 0.0) if khan else []) if quay or not z[4]]
+    def _cac_bd(self, x, y, giu, quay, khan): return [z for z in self.bat_dau(x, y, giu) + (self._khan(x, y, giu, 0.05 if khan == 1 else 0.0, khan == 2) if khan else []) if quay or not z[4]]
 
     def _tim_py(self, dich, x=None, y=None, giu=None, tu=None, bac=0, quay=False, can_sach=True, gia_re=None, toi_da=4.0, tran=0, cat=0, luc=None, moi_nut=None, han=INF, loc=None, khan=0):
         """như `tim`, là bộ sinh: cứ mở xong MO_LUOT nút thì `yield` một lần để người gọi dừng được giữa chừng; kết quả ở StopIteration.value.
@@ -1185,7 +1189,7 @@ class Mang:
             z = self._het(g)
             if z:
                 z.dich = None; z.tinh_du = lambda: self.du(z, x, y, giu)
-                if self._khan(x, y, giu) and z.du < 0.03 and self.nut - dau < tran:                                     # còn quá ít dư mà đang ở ngoài đường: thử chạy thẳng đã, lên vạch sau
+                if z.du < 0.03 and self._khan(x, y, giu, 0.0, True) and self.nut - dau < tran:                                     # còn quá ít dư mà đang ở ngoài đường: thử chạy thẳng đã, lên vạch sau
                     w = self._het(self.tim_dan(None, x, y, giu, bac=bac, quay=True, tran=con(), cat=cat, luc=luc, loc=sach, khan=2))
                     if w and (du := self.du(w, x, y, giu)) > z.du: w.dich = None; w._du = du; return w
                 return z
@@ -1398,6 +1402,9 @@ class TheoRay:
                     xong, z = self._chay(m.tim_dan(dn, x, y, giu, bac=1, quay=True, tran=TRAN, cat=self.cat, han=self._han()))
                     if xong and z and z.toi_luc() < t.toi_luc() - DOI_NHIEU: return z, True, True
                 return t, quay, True
+        if du is not None:                                                    # chỉ còn tuyến SÁT GIỜ (bậc 2): đường nhanh nhất thắng luật ở trên vạch, kể cả chạy thẳng giữa ô
+            xong, z = self._chay(m.tim_dan(dn, x, y, giu, bac=2, quay=True, tran=TRAN, cat=self.cat, han=self._han(), khan=2))
+            if xong and z and z.toi_luc() < du.toi_luc() - 0.02: du = z
         return du, True, du is not None or not do
 
     def _han(self):
@@ -1432,7 +1439,7 @@ class TheoRay:
         """chỗ SỐNG gần nhất từ chỗ đang đứng (quay đầu cũng được), bậc an toàn cao trước -> (tuyến | None, "co" | "het" | "do")"""
         do = False; them = NGAN_DO
         for cat in (self.cat, 0) if self.cat else (0,):                                      # vừa cắt một ô: cấm cắt nữa, trừ khi không còn lối sống nào khác
-            for bac, quay, khan in ((0, False, 0), (0, True, 0), (0, True, 1), (1, True, 1), (2, True, 1)):      # đi tới / rẽ được thì khỏi quay đầu; ngoài đường mà lên vạch ngay không kịp thì chạy thẳng đã
+            for bac, quay, khan in ((0, False, 0), (0, True, 0), (0, True, 1), (1, True, 1), (2, True, 2)):      # đi tới / rẽ được thì khỏi quay đầu; ngoài đường mà lên vạch ngay không kịp thì chạy thẳng đã
                 if bac == 2 and m.gap or giu is None and not quay or not bac and khan and not m._khan(x, y, giu): continue
                 g = m.tim_dan(None, x, y, giu, bac=bac, quay=quay, tran=TRAN, cat=cat, khan=khan); xong, t = self._chay(g)
                 if not xong and them > 0: self.ns = them; xong, t = self._chay(g); them = self.ns; self._dem("tim_them")
@@ -1462,13 +1469,13 @@ class TheoRay:
         """bấm h thì thân đi được thật bao nhiêu px dọc h trong `px` tới (vật cản, lõi bom đang miễn)"""
         e = m.vet(x, y, h, px, m.the_gioi(m.now)[0])[-1]; return (e[0] - x) * VEC[h][0] + (e[1] - y) * VEC[h][1]
 
-    def _len_vach(self, m, t, x, y):
+    def _len_vach(self, m, t, x, y, den=None):
         """đang đợi ở giữa ô: phím đi về vạch dùng được gần nhất của ô mình mà cả quãng đi lẫn chỗ đợi trên vạch đều YÊN tới giờ rời, và còn kịp quay lại -> phím | None (không vạch nào yên: đợi ở giữa ô)"""
-        c, r = min(max(int(x // 40), 0), 14), min(max(int((y + 4) // 40), 0), 12); L = []
+        den = den or t.cho; c, r = min(max(int(x // 40), 0), 14), min(max(int((y + 4) // 40), 0), 12); L = []
         for n in _DAY[r * COT + c]:
             if n >= NO and m.co(n) in (1, 2) and not (m._lb and m._lm[n] & ~m.trong_loi(x, y)):
                 q = (x, VT[n][1]) if n >= _N else (VT[n][0], y); d = abs(q[0] - x) + abs(q[1] - y)
-                if 2 * d / m.v + 0.06 < t.cho - m.now and m.vung_yen([(x, y), q], 1, m.now, t.cho): L.append((d, _huong((x, y), q)))
+                if 2 * d / m.v + 0.06 < den - m.now and m.vung_yen([(x, y), q], 1, m.now, den): L.append((d, _huong((x, y), q)))
         return next((h for _, h in sorted(L) if h not in m.tru and self._di_duoc(m, x, y, h) >= 4.0 and m.vet_chong(x, y, self.giu, h) < NGUONG), None)
 
     def _ve_vach(self, m, t, x, y):
@@ -1649,7 +1656,7 @@ class TheoRay:
         if h is None: h = next((p.h for p in t.d[k:] if p.h is not None), giu)                        # điểm đang đứng ngay trên đó: theo hướng sắp chạy
         if h is None: h = next(z[0] for z in KE[t.d[-1].n if t.d[-1].n >= 0 else 0])
         if t.k == 0 and t.cho is not None and t.cho > m.now + DOI_KE: p = Diem(-1, *(t.goc or (x, y)), m.now, t.cho, h); t.doi = p, 0.0; t.tai_cho = True      # đợi ngay chỗ xuất phát
-        elif self.ly in ("dung", "quanh_dich") or t.k >= len(t.d): p = Diem(-1, t.d[-1].x, t.d[-1].y, m.now, m.now + 0.4, h); t.doi = p, 0.0; xa = QUANH; t.o_dich = t.tai_cho = True      # hết tuyến: nhích dọc đường quanh điểm cuối
+        elif self.ly in ("dung", "quanh_dich") or t.k >= len(t.d): p = Diem(-1, t.d[-1].x, t.d[-1].y, m.now, m.now + 0.4, h); t.doi = p, 0.0; xa = QUANH; t.o_dich = t.tai_cho = True; t.len_vach = self._len_vach(m, t, x, y, m.now + 0.4) if not t.truc else None      # hết tuyến: nhích dọc đường quanh điểm cuối
         else:
             q, _ = t.diem_doi(x, y, m.now, m.v)
             if q is None and t.d[k].h is None and t.d[k].doi and t.d[k].roi > m.now + DOI_KE: q = k
