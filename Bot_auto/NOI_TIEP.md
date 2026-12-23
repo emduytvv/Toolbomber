@@ -66,6 +66,7 @@
   - Lọc `0705_dikhe` (4a0ebf0 bật, trận giả cũ): dính 0, hết đường 0, diễn tập sạch; gốc nối 74/210 → 53/214 (tụt), quả nối 141 → 147, vòng 2 quả 35 → 36: agent `a8b07e0fb67166440` đang lần vết.
   - Kế: sửa xong → lọc → NỐI phiên soi `01a2a046…` vòng 2 → sạch thì lô 27 = 3 trận chỉ bản mới, so lô 26.
 - **~08:20: gói 2 NỐI lượt 3 = nhánh `nua-o-goi2-tach` `d2be519` (công tắc TẮT, CHƯA gộp).** Agent báo: 458 cảnh ba mốc, vòng 2 quả 92 → 122 (z +2,6), dính 0 → 0, hết đường 7 → 4; bàn tay 351/351 cả tắt lẫn bật. Chốt ăn mất lợi = "mất mục tiêu thì rời ngay", đã thu hẹp. Số trên bàn giả CŨ (trước sửa ô bom 08:10): phải đo lại. Vào sau `di_khe`, thành lô riêng.
+- **~08:30: CODEX LẠI HẾT LƯỢT** giữa phiên sửa `di_khe` (code đã viết, chưa đo; WIP commit ở nhánh `di-khe-sua`). Theo người dùng ("Dùng claude làm thay luôn"): agent Opus mới làm tiếp, đề `tai_lieu/de_bai/agent_sua_di_khe_tiep.md`. Codex có lại thì nối phiên soi `01a2a046…` làm vòng 2.
 
 ## ★ ĐỔI MÁY 22/12/2026 ~16:45 — ĐỌC MỤC NÀY TRƯỚC (người dùng sang máy Mac kia)
 
