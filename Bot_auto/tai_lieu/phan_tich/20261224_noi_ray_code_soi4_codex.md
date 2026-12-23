@@ -73,4 +73,30 @@ Bản được soi: `1b89389` (đã đánh lô 28). Người dùng chốt sau l�
 - Gạt ra ngoài: nối, món, hạ máy: giữ ngoài (ngoài cổng lô 28; giá nếu sai: không có, sẽ soi khi làm bước nối). Chủ thật từng nhịp (#36): giữ ngoài tới khi sửa log (giá: bảng "ai lái" lệch vài %). Đường thay thế ở mục 3 chưa chứng minh bấm được: nhận, vì vậy #65 hỏi người dùng. 67 ca bàn tay sai cũ: giữ ngoài (ca nền đòi cách lái trước ray).
 - Kết luận Codex (B): NHẬN. Bản `1b89389` đạt % trên đường và dính 0; CHƯA đạt "không đứng yên" (đứng 2,4 % + lắc); còn 3 lỗi an toàn (#60, #61, #62) chưa gây dính trong lô nhưng phải sửa trước khi làm tiếp.
 
+## Bổ sung #62 ca thứ hai
+
+1. Script gốc và lệnh chạy trên bản xuất `1b89389`. #62 dùng vòng `edge True 245.1 0.017` trong `$T/v3strong2.py`, không gọi hàm `go`. Script gốc tự đổi `ray_nao.BO` trong cùng tiến trình. Hai lệnh cuối dùng script đo riêng, mỗi lần một tiến trình.
+
+```sh
+export T=/private/tmp/soi28v3.F8586Y U=/private/tmp/hlm36_bs62.VWCz1i
+export B="$HOME/BomberTool/Bot_auto" PY="$HOME/SacNuocAutoClick/.venv/bin/python"
+export R="$B/do_dac/ban_ghi" VA_VAT=1 RAY_BAT=1
+unset RAY_BO RAY_LOI_C VA_LOI RAY_VIEC RAY_CUA RAY_MON RAY_XA RAY_NOI
+cd "$T/Bot_auto/nao_pro" || exit
+# #61, 020441 giây 47,375. Đã có dữ liệu tạm z020128, z020441, z020722.
+test -f "$T/z020441" || ../do_dac/nang.sh "$PY" -I -B -u "$T/v3data.py" >/dev/null
+../do_dac/nang.sh "$PY" -I -B -u "$T/v3compare.py" | grep '^020441 '
+# #62, ca thứ hai
+../do_dac/nang.sh "$PY" -I -B -u "$T/v3strong2.py" | grep -F 'edge True 245.1 0.017 '
+../do_dac/nang.sh "$PY" -I -B -u "$U/hlm36_bs62.py"
+RAY_BO=loi25 ../do_dac/nang.sh "$PY" -I -B -u "$U/hlm36_bs62.py"
+```
+
+2. Cấu hình #62. Sân 15 × 13, ô = 15 × hàng + cột, đếm từ 0. Mở 67, 76–82, 91–97 và 194. Còn lại 179 tường cứng, 0 thùng. Một máy đứng ở 194 (580 / 500), tốc 6.
+Thân (290 / 245,1), tốc 10, đi 333,8 px/s, sức 8, còn 0 bóng, giữ trái (1). Dựng đúng `s=ka.San1(290.,245.1,{82:[(.1,.95)],97:[(.1,.95)]},H=H,bong=[(6,5,.5,1)],viec=ka.HET_VIEC,cua=True)`. Ray bật cho `cho,mua,don,nhat,farm`. Không truyền `mon` hay `noi`.
+`ban_tay` chạy sẵn 5 mẫu giữ `None` ở 100 / 102,69 / 102,70 / 103,19 / 103,20 s. Mốc t₀ = 103,20 s. Chỉ một bom, ID 1, ô 81 (260 / 220), đứng yên, tầm 1, đang miễn. Chủ `khong_ro`, `minh_dung=0`. Đặt ở t₀ − 0,50 s (vắng 102,69, hiện 102,70). Không ấn định giờ nổ. Bàn dự báo 105,56–105,83 s. Bom còn suốt phép đo.
+Tia dựng riêng ở cả 82 và 97 từ t₀ + 0,10 đến t₀ + 0,95 s. Gọi ngay `s.chay(.4,1,.017,1/120)`, không thêm `buoc`. Chạy 48 nhịp ở 120 Hz, trễ đổi phím 17 ms. Mỗi nhịp đi 4 bước nhỏ rồi mới hỏi não.
+Nhịp 1 (+8,333 ms), thân đã tới (287,218333 / 245,1). `_de_bom` tính a = 260 − x = −27,218333 và b = 220 − y = −25,1. `ray_nao.py:55` cấm trái, não đảo phải. Nhịp 5, 6, 7 lại cấm trái với a lần lượt −25,8275 / −28,609167 / −31,390833, b vẫn −25,1. Riêng nhịp 5 trúng cả cửa dòng 546. Nhịp 2–4 và 14–24 trả tập cấm lên nhưng phím xét không trùng.
+
+3. Đo lại bằng `max(z[5] for z in Z)` trên lịch tia dựng, không cộng 116 ms. Có cấm, phím đầu phải (0), đỉnh **390,0 px²**. Với `RAY_BO=loi25`, phím đầu trái (1), đỉnh **170,9 px²**. Cả hai đạt đỉnh lần đầu ở nhịp 12 (+100 ms). Script gốc và hai tiến trình riêng cho cùng số.
 <!-- DU -->
