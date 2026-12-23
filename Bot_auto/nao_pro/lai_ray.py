@@ -42,7 +42,7 @@ class LaiRay:
         """về như mới: gọi lúc bắt đầu trận / hồi sinh; đồng hồ lùi hay nhảy quá 1 s thì `nhip` tự gọi"""
         self.hen = []; self.co_y = False                                     # True = nhịp vừa rồi trả None vì CỐ Ý đứng yên (đợi tia), không phải mất phím: nơi gọi đừng coi là "mất phím, bỏ khúc đã chốt"
         self._dau = None; self.thay = False; self.n_thay = 0; self.giu = None; self.hen_ve = None; self.t_re = -9.0; self.t_song = -9.0; self.n_song = 0; self.t_cu = None; self.nhip_tb = 0.0095; self.n_nhich = 0; self.sua = None; self.an = True; self.cho_ngang = False; self.cu = None; self.truoc = (0.0, 0.0)      # sua = (phím vuông góc, giờ bắt đầu, đã thấy thân dạt chưa); an = lần đổi phím trước đã thấy ăn
-        self.doi = 0.0; self.lui = None; self.goc = 0.0; self.lui_khoa = None; self.s_ne = 0.0; self.n_nha = 0; self.tuan = None; self.ly_dung = None      # tuan = chiều đang đi tuần; ly_dung = vì sao nhịp này phải đứng: ket | trong_o | thuoc_bac | None = không đứng
+        self.doi = 0.0; self.lui = None; self.goc = 0.0; self.lui_khoa = None; self.s_ne = 0.0; self.n_nha = 0; self.tuan = None; self.cho = None; self.ly_dung = None      # cho = nhịp này đi qua lại / tuần trên vạch vì: "doi_tia" (bắt buộc phải chờ tia, tuyến không còn lối khác) | "o_dich" (tới nơi mà chưa có đích mới) | None = đang đi đường của mình; tuan = chiều đang đi tuần; ly_dung = vì sao nhịp này phải đứng: ket | trong_o | thuoc_bac | None = không đứng
 
     def nhip(self, t, x, y, giu, now, v):
         """-> phím | None. co_y = True: None là CỐ Ý đứng yên; co_y = False mà None: không có tuyến, cũng không có phím nào đang giữ. Gọi lại cùng nhịp (sau TheoRay.nhip(tru=...)) thì tính lại từ đầu nhịp.
@@ -73,7 +73,7 @@ class LaiRay:
         return g
 
     def _nhip(self, t, x, y, giu, now, v):
-        self.hen = []; self.giu = giu; self.ly_dung = None
+        self.hen = []; self.giu = giu; self.ly_dung = self.cho = None
         if t is not None and t.da_re: t.da_re = False; self._bam(now); self.sua = None      # phím rẽ hẹn giờ từ nhịp trước đã gửi (TheoRay đã chuyển sang đoạn kế)
         if self.t_cu is not None and 0.002 < now - self.t_cu < 0.03: self.nhip_tb += 0.1 * (now - self.t_cu - self.nhip_tb)
         self.t_cu = now
@@ -84,7 +84,7 @@ class LaiRay:
         if t.doi is not None:                                 # phải đợi ở đoạn đang chạy
             h = self._nhich_doi(t, x, y, giu, now, v)
             if h is not False:
-                self.doi += self.nhip_tb; t.moi = False
+                self.doi += self.nhip_tb; t.moi = False; self.cho = "o_dich" if t.o_dich else "doi_tia" if t.phai_doi(now) > DOI_KE else None
                 if h is not None and (giu is None or h // 2 != giu // 2) and self.sua is None and self.an: self._bam(now)
                 return h
         else: self.lui = None

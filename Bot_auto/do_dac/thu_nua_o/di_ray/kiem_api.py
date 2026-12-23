@@ -389,6 +389,14 @@ def r20():
         ca("R20. %s: khong dung yen, khong roi vach" % ten, dung <= .03 * tong and roi <= .01 * tong and lon < 316 and max(kip) < .45, "dung %.1f %% khung, roi vach %d khung, chong lon nhat %.0f, qua hang chay sau luc het doi: giua %.2f lau nhat %.2f s" % (100 * dung / tong, roi, lon, sorted(kip)[15], max(kip)))
 
 
+def r21():
+    """nhip(tru=) khong de lai dau tren Mang; toi_doi xep dich khong phai doi len truoc; LaiRay.cho"""
+    m = san([(O(c, 6), -.1, .8) for c in range(COT)]); th = ray.TheoRay(); th.nhip(m, 277, 220, 2, O(6, 4), tru={3, 0}); a = m.tru; b = m.phim_song(277, 180, None, 3, 400)
+    z = m.toi_doi([O(6, 9), O(6, 2), O(9, 4)], 277, 220, 2); la = lai_ray.LaiRay(); th = ray.TheoRay(); B = mp.Than(277, 200); giu = 2; C = []; HAI = tuple(O(c, r) for c in (5, 8) for r in range(HANG))      # hai cot bi tuong kep: buoc phai cho
+    for k in range(60): B.di(giu, V * .01, "".join("1" if i in HAI else "0" for i in range(NO)), set()); giu = la.nhip(th.nhip(san([(O(c, 6), -.1, .8) for c in range(COT)], tuong=HAI, now=k * .01), B.x, B.y, giu, O(6, 9)), B.x, B.y, giu, k * .01, V); C.append(la.cho)
+    ca("R21. tru khong dinh lai Mang; toi_doi; co cho", a == frozenset() and b is True and [q[0] for q in z][-1] == O(6, 9) and z[-1][2] > .4 and all(q[2] < .02 for q in z[:2]) and C.count("doi_tia") > 30, "toi_doi %s, nhip di qua lai vi doi %d / 60" % ([(q[0], round(q[1], 2), round(q[2], 2)) for q in z], C.count("doi_tia")))
+
+
 def cat_dau():
     """soi vong 1 #7, ca bo sot den 760b9cc: tim tu cho dung (x, y) voi cat = 1 thi khong duoc cat o nao truoc khi qua mot giao diem du 4 o; thu ca hai ban"""
     L = ray.LOI_C; kq = []
@@ -444,5 +452,5 @@ def gio(F):
 if __name__ == "__main__":
     if "--gio" in sys.argv: gio(sys.argv[2:])
     else:
-        for f in (r1, r2, r3, r4_5, r6, r7, r8, r9, r10, r11, r12, r13, r14, soi2, soi2v, r15, r17, soi3, r19, r20, cat_dau, r18): f()
+        for f in (r1, r2, r3, r4_5, r6, r7, r8, r9, r10, r11, r12, r13, r14, soi2, soi2v, r15, r17, soi3, r19, r20, r21, cat_dau, r18): f()
         print("TONG: %d DAT, %d SAI" % (sum(KQ), len(KQ) - sum(KQ)))
