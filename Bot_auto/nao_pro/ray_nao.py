@@ -162,7 +162,7 @@ class NaoRay(NaoPro):
         rs = self.rs; rs.phim = rs.cuu = None; rs.duyet = {}; rs.nho = {}; rs.da_lai = False; rs.h_ray = -1; rs.thay = None; rs.hoi = 0; rs.rut = None
         if self.danh and not rs.bat and self._ray_viec() and ban.trong_tran and ban.luoi is not None and ban.luoi.count("2") <= self.tsp["vong"]["thung"]: rs.bat = True      # bat roi thi giu toi het tran (xoa)
         q = super().quyet(ban, tam, s, sks, giu); rs = self.rs       # tran moi: xoa() da thay rs
-        if rs.bat:
+        if rs.bat and getattr(self, "now", None) is not None:             # nhip dau (chua vao tran, NaoPro tra som) chua co gio
             if not rs.da_ghi: rs.da_ghi = True; self.sk("ray_bat", gio=round(ban.mau.gio, 2), viec=list(self._ray_viec()), cua=bool(self._ray_khoa("cua")), noi=bool(self._ray_khoa("noi")), mon=bool(self._ray_khoa("mon")), ray=MA_RAY, loi_c=ray.LOI_C is not None, ngan=(ray.NGAN, ray.NGAN_GAP), vi=getattr(ray.ray_loi, "LY_DO", ""))      # khong dich duoc loi C thi ray chay ban Python: ngan sach tim nho hon, cach di KHAC, cham hon -> phai thay trong ban ghi
             chu = "ray" if q.viec not in NGOAI_RAY and (rs.da_lai and (q.huong == rs.h_ray or self._ray_lai()) or q.viec == "farm" and self._ray_lai()) else "cu"      # chu = ai CHOT huong nhip nay: hoi ray o vong quet nhe roi viec khac thang thi la bo lai cu (Codex soi 1 #4)
             if chu == "cu" and rs.chu == "ray": rs.noi.bo()          # tra phim cho bo lai cu: lan sau nhan lai tu cho than that
