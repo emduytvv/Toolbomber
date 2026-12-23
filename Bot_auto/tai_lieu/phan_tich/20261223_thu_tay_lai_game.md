@@ -85,3 +85,20 @@ Công cụ cầm phím 14 lần, 993 nhịp (khoảng 8 giây), tốc lúc lái 
 | Game kéo ở góc thiếu ô | cài sẵn | 0 lần (chưa gặp khúc cắt) |
 
 **Đọc ra:** game thật bám vạch KÉM hơn bàn giả (dọc 85 so với 96 %; sau rẽ p90 6,6 so với 2,9 px), phím trễ hơn bàn giả ~5 ms, và một lần nhích ngắn nhất đi ~8 px (to hơn dải ±2,5 px) nên không thể sửa lệch nhỏ bằng nhích. Vì vậy số "% trên đường" 74,5 của bot ray trên bàn giả đang LẠC QUAN. Mẫu còn ít (nhích 2, kéo 0, tốc lẫn 7–10): phải chỉnh bàn giả theo số này rồi chạy thêm trận (8–10 trận ngắn) để có nhích và khúc cắt.
+
+## BỔ SUNG 2 (Claude chính, 23/12 ~17:20): ĐO LẠI VỚI RAY `f1c65da` (tay lái đã chỉnh theo số game thật)
+Lệnh như trên với `--so 8 --commit f1c65da` (log `do_dac/ban_ghi/thu_game_ray2.log`). **Dừng sau 4 trận** vì người dùng hỏi ba lần "đánh 2 bot làm gì" và nói đúng: trận với 2 máy Rất dễ hết sau ~1 phút, sân còn đầy thùng, nên KHÔNG đo được hiệu quả đi trên đường ở pha đánh. Loại trận này chỉ đo được "tay" (trễ phím, sai số rẽ, nhích). Bản ghi: `do_dac/ban_ghi/20261223_171302 / 171359 / 171447 / 171617 / 171656_thu_game_ray.jsonl.gz` (trận cuối bị dừng, không lượt lái nào).
+
+| Số đo trong GAME THẬT | ray `27ff8c1` (3 trận) | ray `f1c65da` (4 trận) |
+|---|---|---|
+| Trong dải, đường dọc | 85,2 % (708 mẫu) | **98,4 %** (629 mẫu) |
+| Trong dải, đường ngang | 64,4 % (180 mẫu) | **95,5 %** (178 mẫu) |
+| Lệch dọc giữa / p90 | 1,5 / 2,8 px | 1,3 / 2,4 px |
+| Lệch ngang giữa / p90 | 0,6 / 8,5 px | 0,8 / 1,7 px |
+| Sai số sau rẽ giữa / p90 | 1,6 / 6,6 px (32 lần) | **0,9 / 2,4 px** (26 lần) |
+| Dịch mỗi lần nhích | 7,9 px (2 lần) | 4,8 px (9 lần) |
+| Trễ phím giữa / p90 | 21,4 / 27,2 ms | 19,0 / 25,2 ms |
+| Game kéo ở góc thiếu ô | 0 lần | 1 lần: 6,9 ms, 2,4 px |
+
+**Đọc ra:** chỉnh tay lái theo số đo thật có tác dụng rõ trong game thật (lúc sân yên). Chưa nói được gì về pha đánh: mẫu đều ở giây 14–76 của trận, phần lớn lúc còn farm, tốc 7–10, vùng đi được 8–65 ô.
+**Bài học:** (1) đo hiệu quả phải ở trận 4 máy Cực khó, từ lúc farm xong (≤ 14 thùng), bằng `cham/do_ray.py`; làm ngay khi bước 1 nối não chạy được (trận TẬP bật ray), không dùng phòng 2 máy dễ nữa. (2) `kill -TERM` vào script cổng lúc 17:16 không tới được tool (lệnh `bash -c 'a; b'` không chuyển tín hiệu), tool thành mồ côi và vào thêm một trận; đã TERM đúng PID tool (nó chờ hết trận rồi dọn) và sửa `do_dac/cong_tran.sh` cho chuyển TERM tới tiến trình cháu + đợi dọn xong (phần "đang chạy lệnh" chưa thử lại được vì lúc thử còn bận chỗ).

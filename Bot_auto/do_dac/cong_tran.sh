@@ -7,12 +7,15 @@
 #   3. chay lenh (tran that tu lay khoa doc quyen); xong thi tra cho.
 # Dung:  bash do_dac/cong_tran.sh lenh tham_so...        (lenh KHONG di qua nang.sh)
 #        CONG_THU=1 bash do_dac/cong_tran.sh true         thu: chi chiem cho + doi khoa roi tra ngay
-# Dung giua chung: kill -TERM <PID script nay> -> tra cho (lenh con tu don theo cach cua no).
+# Dung giua chung: kill -TERM <PID script nay> -> chuyen TERM cho tien trinh tran that, DOI no don phong xong, roi tra cho.
 D=/tmp/sacnuoc_nang; mkdir -p "$D"; giu=""
 log() { echo "$(date +%H:%M:%S) [cong] $*"; }
 tra() { for i in $giu; do rm -f "$D/$i/pid"; rmdir "$D/$i" 2>/dev/null; done; giu=""; }
 trap 'tra' EXIT
-trap 'log "nhan TERM"; [ -n "$con" ] && kill -TERM "$con" 2>/dev/null; wait "$con" 2>/dev/null; exit 143' TERM INT
+# TERM: gui TERM cho CHAU truoc (lenh "bash -c 'a; b'" khong chuyen tin hieu cho con cua no: 23/12 17:16 tool tran that thanh mo coi, danh tiep 1 tran), doi chung don xong roi moi tra cho.
+dung() { log "nhan TERM"; local ds=""; [ -n "$con" ] && ds=$(pgrep -P "$con" 2>/dev/null); for p in $ds; do kill -TERM "$p" 2>/dev/null; done; [ -z "$ds" ] && [ -n "$con" ] && kill -TERM "$con" 2>/dev/null
+  for p in $ds; do while kill -0 "$p" 2>/dev/null; do sleep 2; done; done; [ -n "$con" ] && kill -TERM "$con" 2>/dev/null; wait "$con" 2>/dev/null; log "lenh con da dung"; exit 143; }
+trap dung TERM INT
 t0=$(date +%s)
 while :; do
   du=1
