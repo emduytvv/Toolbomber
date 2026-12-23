@@ -7,7 +7,7 @@
 - Thiết kế: `tai_lieu/thiet_ke/di_theo_ray.md` (agent `a7b0d3debe02b4171` đã nộp; phần A Claude chính đã đọc, phần B CHƯA kiểm, Codex CHƯA soi: soi một lần sau khi người dùng trả lời câu giao điểm, trước khi giao code).
 - Hình: `tai_lieu/di_ray/doan2_ray.png`, `doan3_ray.png` (đổi hướng 33 → 11, 49 → 10; tuyến minh hoạ), `hai_duong_doc_mot_duong_ngang.png`.
 - Người dùng ~13:05–14:10 (đủ ở CHOT.md mục 3): đường = đường cố định (dọc 2, ngang 1); tự test trong game: nửa ô chỉ 3 phía, trách "phải báo sớm"; KHÔNG thêm luật giữ đích (đích đổi 9,2 lần / s đo bằng phát lại `scratchpad/dich/`, người dùng coi là không liên quan, lỗi ở thuật toán move); giải thích phức tạp phải có hình + ví dụ game (đã ghi CLAUDE.md).
-- Agent Opus làm slide: mã `aa3a3e32d099e7cd2`, đề `tai_lieu/de_bai/agent_slide_di_ray.md`, ra `tai_lieu/di_theo_ray_duyet.pdf`. Nộp thì Claude chính MỞ TỪNG TRANG kiểm rồi gửi người dùng, hỏi câu A / B / C.
+- **Slide CHƯA LÀM: người dùng ~14:30 "CHƯA LÀM VẪN ĐANG THẢO LUẬN NHÉ".** Agent slide `aa3a3e32d099e7cd2` Claude chính đã DỪNG sau ~2 phút (chưa ra file). Đề bài vẫn để ở `tai_lieu/de_bai/agent_slide_di_ray.md`; chỉ mở agent MỚI khi người dùng bảo làm. Trong lúc bàn: KHÔNG sinh agent, không làm slide, không code.
 - Game đang do người dùng tự chơi thử (phòng 477, PID 10274): KHÔNG đụng. Muốn ảnh chụp game thật vẽ đè đường thì cần một trận tập, phải hỏi người dùng lúc họ xong.
 - Còn nợ: thước mới ba số vào `cham/` (Claude chính); ba câu của thiết kế (số quả gốc, cỡ vòng chạy, địch bỏ đi) để tới gói nối bom.
 
