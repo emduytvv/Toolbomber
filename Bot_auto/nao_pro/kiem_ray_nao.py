@@ -476,6 +476,22 @@ def kiem_buoc23():
             if q == h: continue
             tho = m.phim_song(x, y, g, q); cu = m.tru; a_ = ray_nao._song(m, x, y, g, q); m.tru = frozenset(); b_ = m.phim_song(x, y, g, q); khac += a_ is not b_ and a_ != b_ or m.tru != frozenset(); m.tru = cu; oan += b_ is True and tho is not True
     xem("RAY-X38 hỏi 'phím này còn sống không' sau khi một phím vừa bị bác: trả lời không dính phím bị bác (ray tới 16d8d04 hỏi thẳng thì sai oan; từ 4a6e3f2 ray tự xoá)", khac == 0, khac, oan)
+    sai = []; L0 = [[] for _ in range(ray.NO)]                           # tran tap 5 (20261224_001646): than bi giu dung 25 px tinh tu tam bom khi bam ve phia bom con de duoi khung
+    for o, ex, ey, bom, cam in ((107, -19, 15, {106, 121}, {2}), (155, -15, 10, {154}, {1}), (86, -17, 15, {100}, {2}), (116, -15, 9, {115}, {1}), (101, -15, 8, {100}, {1}), (107, 17, 9, {107}, set()), (107, 30, 9, {107}, {1})):
+        x, y = ray_nao.tam_px(o)[0] + ex, ray_nao.tam_px(o)[1] + ey; m = ray.Mang([True] * ray.NO, bom, L0, 0.0, 333.8, mien=bom & set(ray.o_khung(x, y))); z = set(ray_nao._de_bom(m, x, y))
+        if not cam <= z or not cam and z: sai.append((o, ex, ey, z))
+        for g in range(4):
+            for d in (o - 1, o + 1, o + 15, o - 15):
+                r_ = ray_nao.NoiRay(); h = r_.phim(m, x, y, g, d)[1]
+                if h in z: sai.append(("phim", o, g, d, h))
+    xem("RAY-X40 lõi 25 px của bom: thân đã ra quá 25 px thì mọi phím đâm lại vào bom bị cấm, ray không trả phím đó; còn trong lõi thì đi hướng nào cũng được", not sai, sai[:4])
+    ra_ = []
+    for it in (0.4, 3.7):                                                # moi dich deu phai doi (tran tap 5 giay 66,3 74,1 106,9 111,1: om dich doi 3,4-3,9 s)
+        s = San1(cx + 17, cy, {}, viec=HET_VIEC); s.buoc(0); n = s.n; k_ = n.kq; xa_ = i(4, 6); ds_ = [j for j in k_.sach if j not in (k_.i0, xa_) and len(k_.duong(j)) <= 7]; n.rs.tuan = None; n.rs.tranh = {}
+        n.rs.noi.theo.t = SimpleNamespace(dich=xa_, cuu=False, phai_doi=lambda now: 3.8); hoi = []
+        with patch.object(ray.Mang, "toi_doi", lambda self, d, *a, **k: (hoi.append(list(d)), [(j, self.now + 1.0, it if j == min(d) else 3.75) for j in d])[1]): q = n._tuan_tra(k_, (0.0, "cho", xa_, "ca", None), 0)
+        ra_.append((it, len(ds_), hoi and min(hoi[-1]), q[1:4]))
+    xem("RAY-X41 mọi đích đều phải đợi tia: đích đang đợi 3,8 s mà có đích chỉ đợi 0,4 s thì sang đích đó; đích nào cũng đợi như nhau thì giữ đích", ra_[0][3][1] == ra_[0][2] and ra_[0][3][2] == "đích đợi ít nhất" and ra_[1][3][1] == i(4, 6), ra_)
     kq = []
     for x, y, giu, tia, viec in ((317, 260, 3, 98, i(7, 6)), (311.5, 268, 0, 112, i(10, 6))):
         s = San1(x, y, {tia: [(-0.01, 0.49)]}, viec=HET_VIEC); s.buoc(giu)
@@ -537,17 +553,47 @@ def kiem_buoc23():
     return ok
 
 
+def _dai_lac(V):
+    """V = [(gio, x, y, phim)] -> giay dai nhat than quanh quan trong khung 20 px ma doi phim huong >= 5 lan (Codex soi 3 #52)"""
+    dai = 0.0; a = 0
+    for b in range(len(V)):
+        while max(z[1] for z in V[a:b + 1]) - min(z[1] for z in V[a:b + 1]) >= 20 or max(z[2] for z in V[a:b + 1]) - min(z[2] for z in V[a:b + 1]) >= 20: a += 1
+        P = [z[3] for z in V[a:b + 1] if z[3] is not None]
+        if sum(p != q for p, q in zip(P, P[1:])) >= 5: dai = max(dai, V[b][0] - V[a][0])
+    return dai
+
+
+def kiem_lac():
+    """RAY-52: hai doan than lac tai cho 0,92 s tren 2b114d0"""
+    import canh, vong_pro, ray_nao
+    goc = vong_pro.doc_tsp, va_vat.BAT, ray_nao.NaoRay.quyet; vong_pro.doc_tsp = ray_nao.bat_khoa(goc[0]); va_vat.BAT = True; V = []; kq = []
+    def quyet(self, ban, *a):
+        q = goc[2](self, ban, *a); m = ban.minh
+        if m is not None and self.rs.chu == "ray" and getattr(self, "now", None) is not None: V.append((self.now, m.x, m.y, q.huong))
+        return q
+    ray_nao.NaoRay.quyet = quyet
+    try:
+        for f, G in (("20261223_212222", (51.0, 52.0, 53.0)), ("20261220_060434", (119.0, 120.0, 121.0))):
+            c = canh.Canh(os.path.join(D, "..", "do_dac", "ban_ghi", f + "_pro.jsonl.gz"))
+            for g in G: V.clear(); r = c.chay(g, 3.0); kq.append((f[-6:], g, r and (r.dinh, r.het_duong), round(_dai_lac(V), 2)))
+        r = canh.Canh(os.path.join(D, "..", "do_dac", "ban_ghi", "20261220_060749_pro.jsonl.gz")).chay(138.0, 3.0); thoat = r is not None and r.dinh is None and not r.het_duong
+    finally: vong_pro.doc_tsp, va_vat.BAT, ray_nao.NaoRay.quyet = goc
+    chay = [k for k in kq if k[2] is not None]; dung = len(chay) >= 4 and not any(k[2][0] or k[3] > 0.4 for k in chay)
+    print("ĐẠT " if dung else "SAI ", "RAY-52 212222 giây 53,7 và 060434 giây 121,5: thân không lắc tại chỗ quá 0,4 s, không dính", kq)
+    print("ĐẠT " if thoat else "SAI ", "RAY-X42 060749 giây 139,30: ray đang chạy thoát khỏi ô sắp cháy thì không nhường giữa chừng cho việc nối của bộ lái cũ: không hết đường, không dính", *(() if thoat else ((r and (r.dinh, r.het_duong)),))); return dung and thoat
+
+
 def kiem_canh_ray():
     """RAY-04: chay SAU CUNG (ban canh thay dong ho cua nao)"""
     import canh, vong_pro, ray_nao
-    ok = True; goc = vong_pro.doc_tsp, va_vat.BAT; vong_pro.doc_tsp = ray_nao.bat_khoa(goc[0]); va_vat.BAT = True; kq = []
+    lac = kiem_lac(); goc = vong_pro.doc_tsp, va_vat.BAT; vong_pro.doc_tsp = ray_nao.bat_khoa(goc[0]); va_vat.BAT = True; kq = []
     try:
         c = canh.Canh(os.path.join(D, "..", "do_dac", "ban_ghi", "20261223_095952_pro.jsonl.gz"))
         for g in (37.4, 37.8, 172.8, 173.2):
             for tre in (0, 1, 3): r = c.chay(g, 1.5, phim_tre=tre); kq.append((g, tre, r and (r.dinh, r.het_duong)))
     finally: vong_pro.doc_tsp, va_vat.BAT = goc
     chay = [k for k in kq if k[2] is not None]; hong = [k for k in chay if k[2][0]]; dung = len(chay) >= 6 and not hong; nhan = "ĐẠT " if dung else "ĐỢI " if DOI_RAY and len(chay) >= 6 else "SAI "
-    print(nhan, f"RAY-04 095952 giây 38,29 và 173,73 trên bàn cảnh (bom của bot thật đã bỏ, phím trễ 0 / 1 / 3 khung): {len(chay)} lượt chạy được, không dính", *(() if dung else (hong, kq))); return nhan != "SAI "
+    print(nhan, f"RAY-04 095952 giây 38,29 và 173,73 trên bàn cảnh (bom của bot thật đã bỏ, phím trễ 0 / 1 / 3 khung): {len(chay)} lượt chạy được, không dính", *(() if dung else (hong, kq))); return nhan != "SAI " and lac
 
 
 if __name__ == "__main__": a_ = kiem(); sys.exit(0 if kiem_canh_ray() and a_ else 1)

@@ -27,9 +27,10 @@ def nap(ray):
     """nạp thư viện + bảng cố định của ray.py -> thư viện | None"""
     global LY_DO, BAM
     if os.environ.get("RAY_LOI_C") == "0": LY_DO = "tat bang RAY_LOI_C=0"; return None
+    assert ray.TONG <= 2048 and ray.LOI == 25.0
     try: tep = _dich(); L = ct.CDLL(tep)
     except Exception as e: LY_DO = "khong dich / nap duoc: %r" % e; return None
-    for ten, ra, vao in (("san_moi", VP, [VP] * 6 + [DB] * 4 + [VP]), ("san_bo", None, [VP]), ("tim_moi", VP, [VP, I, I, I, I, I] + [DB] * 7 + [I, I, VP, VP, VP, VP, I, VP, VP, VP, I, VP]), ("tim_bo", None, [VP]), ("tim_buoc", I, [VP]), ("can_trong", I, [VP, VP]), ("dat_trong", None, [VP, VP]),
+    for ten, ra, vao in (("san_moi", VP, [VP] * 6 + [DB] * 4 + [VP]), ("san_bo", None, [VP]), ("san_loi", None, [VP, VP]), ("tim_moi", VP, [VP, I, I, I, I, I] + [DB] * 7 + [I, I, VP, VP, VP, VP, I, VP, VP, VP, I, VP]), ("tim_bo", None, [VP]), ("tim_buoc", I, [VP]), ("can_trong", I, [VP, VP]), ("dat_trong", None, [VP, VP]),
                          ("lay_trong", VP, [VP]), ("nut_da_mo", I, [VP]), ("chuoi", I, [VP, VP, VP]), ("gio_toi", None, [VP, VP]), ("nap_nut", None, [I] * 4 + [VP] * 9), ("nap_canh", None, [VP] * 6), ("nap_khuon", None, [I] * 6 + [VP] * 2), ("nap_luat", None, [VP] * 8 + [I])): f = getattr(L, ten); f.restype = ra; f.argtypes = vao
     T = ray.TONG; LOAI = {"O": 0, "D0": 1, "D1": 2, "N": 3, "G0": 4, "G1": 5}; N = [ray._ten_nut(n) for n in range(T)]; pad = lambda z, k, x=0: list(z) + [x] * (k - len(z))
     L.nap_nut(T, ray._D, ray._N, ray._G, _d([q for p in ray.VT for q in p]), _i(ray.XEP), _i([LOAI[z[0]] for z in N]), _i([z[1] for z in N]), _i([z[2] for z in N]), _i([q for o in ray.O4 for q in pad(o, 4)]), _i([q for o in ray._DAY for q in pad(o, 16, -1)]),
@@ -62,6 +63,7 @@ class SanC:
         for i in m._bom: bo[i] = 1
         for i, g in m._de_vo: vo[i] = g
         self.L = L; self.p = L.san_moi(_i(m.vat), bytes(mi), bytes(bo), _i(bd), _d(kh), _d(vo), m.now, m.v, m.tre_doi, m.tre_dung, _d([round(q * m.v, 2) for q in LO]))
+        if m._lm: L.san_loi(self.p, bytes(m._lm))
     def __del__(self): self.L.san_bo(self.p)
 
 
