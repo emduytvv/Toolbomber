@@ -1,4 +1,4 @@
-# NỐI TIẾP · não chuyên nghiệp HLM36 · cập nhật 24/12/2026 02:05 (các mục "16:30" → "24/12 02:05 ỨNG VIÊN (3)" trong khối 14:45 là mới nhất)
+# NỐI TIẾP · não chuyên nghiệp HLM36 · cập nhật 24/12/2026 02:20 (các mục "16:30" → "24/12 02:20 LÔ 28 ĐÃ ĐÁNH XONG" trong khối 14:45 là mới nhất)
 
 Đọc file này trước, rồi [CLAUDE.md](../CLAUDE.md) và [CHOT.md](CHOT.md) (mục 3; mục 4 các dòng 21–22/12 về nửa ô). Bản trước: `git show 40bbca6:Bot_auto/NOI_TIEP.md` (từng mốc giờ đêm 21 → sáng 22/12).
 
@@ -199,6 +199,13 @@ Soi vòng 3 (cuối) của cả hai: cần Codex (nối phiên soi `01a2a19c…`
 - **Trận tập 6** (`20261224_015659_pro.jsonl.gz`, `tap_ray_6.log`, `tap_ray_6_thuoc.txt`, `tap_ray_6_bang_diem.txt`; mạng SẠCH): dính 0, nhốt 0, nuốt phím 0; **% trên đường 65,9**; **đứng yên 1,2 %** (`cham/dung_yen.py`; tập 4: 5,2, tập 5: 10,5), 0 đợt ≥ 0,3 s; ở liền một ô > 0,3 s 14,3 % (tập 4: 26,8); mẫu → phím p99 11,6 ms; máy chết 1, hết giờ 180 s không thắng. ĐẠT cổng → **LÔ 28 đang đánh từ 02:01** (PID 41001, log `do_dac/ban_ghi/lo28.log`, `--so 3`).
 - Thước mới `cham/dung_yen.py` (đứng yên theo vị trí, ≤ 1 px trong ±40 ms, từ lúc `ray_bat`). Nợ ghi từ soi vòng 3: #53 (cửa bóm bịt bác phím lúc ray còn lối dư 0,02–0,03 s: 2 cảnh hết đường), #11, #36, cửa đặt khi có máy sát bên (212222 giây 49), đợi giữa ô, `QUAY_GIUA_DOAN` (hỏi người dùng).
 - **Sau lô 28:** chấm (`cham/do_ray.py --tran`, `cham/bang_diem.py`, `cham/dung_yen.py`, bảng món), SLIDE PDF (agent Opus high), Codex kiểm chéo sau 02:41 (skill `codex-soi`, nối phiên `01a2a358-…`), DỪNG chờ người dùng.
+
+**24/12 02:20 LÔ 28 ĐÃ ĐÁNH XONG (bản `noi-ray 1b89389`, ray `1f123b9`). TỪ ĐÂY: DỪNG ĐÁNH, chờ người dùng xem**
+- 3 trận mạng sạch: `20261224_020128`, `020441`, `020722` (`lo28.log`, `lo28_thuoc.txt`, `lo28_bang_diem.txt`; commit `336665e`).
+- **Cổng:** dính 0 / nhốt 0 / mất khiên 0 cả ba · **% thời gian trên đường 68,7** (71,9 / 61,3 / 71,0; lô 26: 24,5; lô 27: 45,3) · **đứng yên** (`cham/dung_yen.py`) 2,1 / 3,4 / 1,8 % = gộp 2,3 % (lô 26: 4,9; lô 27: 1,9; tập 4: 5,2; tập 5: 10,5; tập 6: 1,2) · ở liền một ô > 0,3 s 13,8 % (lô 27: 17,5).
+- **Báo kèm:** thắng 1/3 (trận 2, 148,3 s), máy chết 8, nhốt do bom mình 2,71 / phút, nhốt → gục 8/55, gốc múa đã nối 32/188 = 17,0 %; Đinh dùng 9 · ích 8 · phí 1; Bóng điều khiển dùng 9 · ích 0 · gặp khiên 4 · phí 5; Phi tiêu 0; mẫu → phím p99 10,6–10,8 ms; hết đường tự khai 4.
+- **Đang chạy (02:20):** agent slide `ad903e90753f17b7c` (đề bài `tai_lieu/de_bai/slide_lo28.md` → `tai_lieu/lo28_ket_qua.pdf`) · người dựng `a29deee02feb8a06b` mổ đứng yên lô 28 (CHỈ ĐỌC) → `tai_lieu/phan_tich/20261224_lo28_dung_yen.md` · người sửa ray `af5afb2b9de10bf5c` chờ bàn cổng riêng của `1f123b9`.
+- **Việc kế:** sau 02:41 gọi skill `codex-soi`, nối phiên `01a2a358-fe01-7151-8988-571fca5867c2` kiểm chéo bản lô 28 (`2b114d0..1b89389` + ray `4a6e3f2..1f123b9` + lõi C) → phán, KHÔNG sửa code (chờ người dùng) · slide xong thì xem lại từng trang, gửi người dùng (SendUserFile) + hỏi bằng option · đo lại số nền `cham/kiem_nhanh.sh` với `va_vat.py` có luật 25 px (từ cây noi-ray). KHÔNG đánh lô 29, KHÔNG push.
 
 **Việc kế (tự làm, không hỏi giữa chừng)**
 1. Agent va vật xong → đọc bảng luật (câu 5), GỬI cho agent gói 1b (SendMessage `af5afb2b9de10bf5c`) để áp vào bảng cấu hình và chạy lại + làm video; cập nhật B1 của thiết kế.
