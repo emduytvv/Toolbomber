@@ -1,0 +1,14 @@
+Đã viết [báo cáo soi vòng 1](Bot_auto/tai_lieu/phan_tich/20261223_noi_ray_code_soi1.md), 57 dòng, đủ 10 câu.
+
+**Kết luận (B) — Giữ nhưng phải sửa thêm. Chưa bật lô 28.**
+
+- Khoá tắt khớp nền 1.928/1.928 nhịp.
+- Phát hiện cửa đặt dùng lại kết quả cũ có thể cho thả sai.
+- Bỏ hẹn 300 ms giảm đứng từ 278 xuống 138 nhịp, số lần thả múa vẫn giữ nguyên.
+- T3 có 68 ID bóng mình. Thước cũ chỉ đếm 34.
+- Bộ kiểm đủ khoá đạt 325/397. Đối chứng 84 lượt ở các mốc nguy không dính.
+- Giờ mẫu đến phím p99 13,7 ms vẫn vượt cổng.
+
+Chưa chạy lại toàn bộ 187 cảnh. Các giới hạn đã ghi trong **GẠT RA NGOÀI**.
+
+Không sửa code, không commit, không đụng game.
