@@ -1,0 +1,32 @@
+Bạn là PHIÊN CODEX SOI não HLM36. Việc: soi diff theo đề bài (lõi đi nửa ô `di_khe`, trước lô 27). CHỈ ĐỌC. ~40 phút. Viết tiếng Việt có dấu, câu ngắn. Đường dẫn tính từ ~/BomberTool/Bot_auto.
+
+ĐỌC TRƯỚC: đề gốc tai_lieu/de_bai/agent_di_khe_loi_moi.md; bàn giao người làm: `git show 4a0ebf0:Bot_auto/tai_lieu/ban_giao/di_khe_ban_giao.md`; tai_lieu/thiet_ke/tu_duy_nua_o_TONG_HOP.md; CHOT.md mục 4; do_dac/SO_DO.md mục L; cham/do_buoc2.py dòng 0 (thước nửa ô).
+PHẠM VI: 4ce5876 → 4a0ebf0 (`git diff 4ce5876 4a0ebf0 -- Bot_auto/nao_pro`, chạy từ ~/BomberTool). Cây có sẵn với công tắc `nua_o.di_khe` BẬT: /private/tmp/claude-501/s/072625228524/scratchpad/wt_noi3/Bot_auto (4e249f0; đang chạy bộ lọc, CẤM sửa). Người viết đang sửa tiếp ở cây khác; bạn soi đúng bản 4a0ebf0.
+
+CÂU HỎI (trả lời theo thứ tự, mỗi câu có số thật + file:dòng)
+1. Lõi có đúng tư duy người dùng chốt không: khe là mặc định; giữ đường ngắn nhất; một bên chặn thì sang bên kia; kẹt hai bên mới đi giữa đúng đoạn đó; vẫn lắc nhanh; farm không chậm?
+2. "Giữ độ lệch đang có" khi dư mỏng: có thế nào giữ độ lệch lại dính hoặc vướng cạnh tường / thùng / bom mà về giữa thì không? Trận giả không có trượt làn: tìm trong bản ghi thật xem khi lệch 15–25 px sát ranh ô thì thân thật bị kẹt / trượt / đổi ô ra sao, và lõi có tính tới không.
+3. Bom có rơi SAI Ô khi bấm lúc thân đang ở khe (ngang ~17 px, khe hàng 8,5–10 px), kể cả đang trôi và trễ mạng (máy này rtt ~11 ms, máy cũ ~40)?
+4. 58 % có phải lợi thật theo thước `do_buoc2.py` dòng 0 không, hay mẫu số / nhãn bị lệch cho bản mới? Tự đo lại một phần nhỏ trên trận máy mới (013159 014018 040409 041037).
+5. Nối tụt ở mốc +2,05 s (vòng 2 quả 34 → 24, lỡ giờ 22 → 29): do lõi (đường căn khe ăn giờ, bấm trễ) hay nhiễu? Lần vết ít nhất 4 vòng mất.
+6. Lúc BẬT bàn tay có 47 ca SAI; người viết chưa lần vết từng ca. Phân loại TỪNG CA: luật cũ có chủ ý thay / báo nguy thật (dính, hết đường, bom sai ô, mất đòn). Kết quả đủ: `do_dac/ban_ghi/kiem_nhanh/20261223_0705_dikhe/ban_tay.txt` (có sau ~20 phút; chưa có thì làm câu khác trước). Riêng 4 ca mất đòn "thả lệch": vì sao mất?
+7. Tắt công tắc = y hệt 4ce5876 không?
+8. Có lỗi NẶNG nào chặn đánh lô TẬP không? CÓ / KHÔNG. Hai việc đã biết, đang sửa, khỏi báo lại: nhánh chạm Ghost chạy vào ô đang cháy; cửa đặt quả múa cạnh ô sắp nổ.
+
+LUẬT SOI
+- Đề bài / thiết kế im lặng KHÔNG có nghĩa là được phép: chỗ không nói thì xét theo điều người chơi pro kỳ vọng. Xếp mức nặng theo tác động trong trận, không theo việc đề có nhắc hay không.
+- Soi cả cái "đạt" và trận THẮNG: thắng chậm, món xịt, bom phí, nước đi thừa đều là lỗi. Kiểm lỗi lô trước đã hết THẬT chưa bằng số.
+- Mỗi phát hiện đánh số, ghi: file:dòng | mức NẶNG (sai cách chơi, chết, sai số đo, sai thước) / VỪA (chạy đúng nhưng phí, chậm, khó sửa) / GỢI Ý | lý do + số thật (trận, giây) | cách sửa đề xuất. KHÔNG tự sửa.
+- Không có lỗi mới thì phải nói đã soi những gì.
+- Trước KẾT LUẬN, mục "GẠT RA NGOÀI": mọi thứ bạn không soi hoặc không kiểm được, mỗi thứ một dòng kèm lý do. Rỗng nghĩa là không gạt gì.
+
+LUẬT AN TOÀN
+- CHỈ ĐỌC code và bản ghi. Không sửa file nào ngoài báo cáo. Không commit git.
+- KHÔNG chạy gì đụng game, không gửi phím / chuột, không mở socket /tmp/sacnuoc_*, không chạy danh_lo.py / phong_lo.py / truoc_tran.py / vong_pro.py --choi.
+- Lệnh nặng (phát lại, bàn tay) qua do_dac/nang.sh, MỖI LỆNH CHẠY XONG LÀ THOÁT: không giữ phiên python -i trong nang.sh (giữ khoá chung, tool không đánh được lô).
+  nang.sh đứng chờ quá 2 phút thì làm phần đọc code trước rồi quay lại; không chạy lệnh nặng ngoài nang.sh.
+- Script tạm ở thư mục con mới dưới /private/tmp, chạy python -I, không đặt tên trùng module dự án. Đừng in nguyên văn log / bản ghi.
+- PY = ~/SacNuocAutoClick/.venv/bin/python.
+
+BÁO CÁO: tai_lieu/phan_tich/20261223_di_khe_soi1.md (tối đa ~40 dòng). VIẾT FILE SỚM (sau 1–2 câu đầu) rồi bổ sung từng câu (tài khoản có thể hết lượt giữa chừng).
+Cuối báo cáo: mục GẠT RA NGOÀI, rồi KẾT LUẬN: (A) giữ / (B) giữ nhưng phải sửa thêm (liệt kê theo mức nặng) / (C) lùi về 4ce5876 (tắt di_khe). Dòng cuối cùng: <!-- DU -->
