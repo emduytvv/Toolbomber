@@ -1,4 +1,4 @@
-# NỐI TIẾP · não chuyên nghiệp HLM36 · cập nhật 23/12/2026 23:55 (các mục "16:30" → "23:55" trong khối 14:45 là mới nhất)
+# NỐI TIẾP · não chuyên nghiệp HLM36 · cập nhật 23/12/2026 23:50 (các mục "16:30" → "23:50 QUY TẮC QUA ĐÊM" trong khối 14:45 là mới nhất)
 
 Đọc file này trước, rồi [CLAUDE.md](../CLAUDE.md) và [CHOT.md](CHOT.md) (mục 3; mục 4 các dòng 21–22/12 về nửa ô). Bản trước: `git show 40bbca6:Bot_auto/NOI_TIEP.md` (từng mốc giờ đêm 21 → sáng 22/12).
 
@@ -176,6 +176,13 @@ Soi vòng 3 (cuối) của cả hai: cần Codex (nối phiên soi `01a2a19c…`
 - **Soi lại phần ghép `e98663b`** (`tai_lieu/phan_tich/20261223_noi_ray_code_soi2.md`, có phán quyết; Codex 3 mục rồi hết lượt, agent `a354eafa19313158f` làm tiếp): #5, #6, #7 ca cũ, #9, #9a, #10, #17a HẾT. **Còn chặn lô 28:** 37 (rút gấp không quay đầu ngay: `ngay` chỉ bật khi có hẹn nối) · 38 (`M.tru` sót làm `phim_song` báo HẾT / DỞ oan) · 39 (ngoại lệ #7 cho qua phím nguy: Claude chính RÚT duyệt tạm, dùng luật thay). 40 (C0) đã có ở `c9153b4`. Giờ: trận tập 4 p99 mẫu → phím 12,3 ms dù có lõi C.
 - **Đang chạy (23:55):** người dựng `a29deee02feb8a06b`: 37, 38, 39 → "không đứng yên" phía não (bảng lý do từ trận tập 4 + bàn; chờ trong ô múa, chờ ở đích, đợi tia dài thì đổi đích; KHÔNG vào giữa ô) → giờ → bản ứng viên mới · người sửa ray `af5afb2b9de10bf5c`: "không đứng khi đợi, di chuyển dọc vạch" trong ray + xem lại tuyến đang đợi khi sân đổi + bàn giao các commit sau `760b9cc`.
 - **Tới lô 28:** bản ứng viên mới (37–39 + không đứng yên, ray mới) → 1 trận tập xác nhận (dính 0; đứng yên / ở liền một ô giảm rõ so với trận tập 4: 26,8 % giờ ở liền một ô > 0,3 s; % trên đường 60–75) → LÔ 28 (`--so 3`). Codex có lượt lại sau 02:41 ngày 24/12: nối phiên `01a2a358-…` kiểm chéo nếu lô chưa đánh.
+
+**23:50 NGƯỜI DÙNG ĐI NGỦ, TREO MÁY. QUY TẮC QUA ĐÊM (CHOT `3b22482`)**
+- **Luật đợi (cuối):** đích phải đợi → NÃO đổi sang đích / việc khác không phải đợi; ca đặc biệt không còn lối nào, buộc phải chờ → ĐI QUA LẠI TRÊN VẠCH; không đứng, không vào giữa ô. Đã gửi cả hai agent.
+- **Lô 28:** tự đánh (3 trận, 4 máy Cực khó, qua `do_dac/cong_tran.sh`) khi có bản ứng viên mới (37, 38, 39 + luật đợi) và 1 trận tập xác nhận KHÔNG DÍNH. Tới ~5–6 giờ sáng chưa đạt hẳn "không đứng yên" nhưng không dính → VẪN đánh bằng bản tốt nhất. Cổng: đi trên đường ổn (60–75 %), không đứng yên, dính 0; hạ máy / nối / món chỉ báo kèm.
+- **Sau lô 28: DỪNG, chờ người dùng xem.** Không đánh lô 29. Trong lúc chờ: chấm (`cham/do_ray.py`, `cham/bang_diem.py`), bảng từng món, SLIDE PDF kết quả (có hình / video trận thật), Codex kiểm chéo sau 02:41 (nối phiên `01a2a358-…`, gọi skill `codex-soi` trước).
+- **KHÔNG push GitHub, KHÔNG chạy `dong_bo_icloud.sh`** (người dùng: "Chưa, đợi tôi báo dừng").
+- Game: HLM36 PID 10274 đang ở sảnh. Mất phiên / game tắt thì dừng, không tự đăng nhập; chỉ mở lại bằng `dylib/mo_game.sh 1` nếu game tự thoát.
 
 **Việc kế (tự làm, không hỏi giữa chừng)**
 1. Agent va vật xong → đọc bảng luật (câu 5), GỬI cho agent gói 1b (SendMessage `af5afb2b9de10bf5c`) để áp vào bảng cấu hình và chạy lại + làm video; cập nhật B1 của thiết kế.
