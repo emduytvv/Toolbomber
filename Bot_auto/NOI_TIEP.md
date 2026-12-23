@@ -1,4 +1,4 @@
-# NỐI TIẾP · não chuyên nghiệp HLM36 · cập nhật 23/12/2026 18:10 (các mục "16:30" → "18:10" trong khối 14:45 là mới nhất)
+# NỐI TIẾP · não chuyên nghiệp HLM36 · cập nhật 23/12/2026 18:50 (các mục "16:30" → "18:50" trong khối 14:45 là mới nhất)
 
 Đọc file này trước, rồi [CLAUDE.md](../CLAUDE.md) và [CHOT.md](CHOT.md) (mục 3; mục 4 các dòng 21–22/12 về nửa ô). Bản trước: `git show 40bbca6:Bot_auto/NOI_TIEP.md` (từng mốc giờ đêm 21 → sáng 22/12).
 
@@ -96,6 +96,13 @@ Soi vòng 3 (cuối) của cả hai: cần Codex (nối phiên soi `01a2a19c…`
 - **Nhánh `noi-ray`** (agent `a29deee02feb8a06b`): `6c7d237` bước 1, `fb1fa35` bước 2–3 (cửa đặt biết lối ray, đòn lẻ / nhặt / farm, món từ vạch, `_cham_duoc`), đều trên ray CŨ `27ff8c1` qua lớp nối tạm `NoiRay`, khoá TẮT (bàn tay 386 đạt = 347 + 39 ca RAY; `so_tat` khác 0 dòng). Bật khoá bằng biến môi trường: `RAY_BAT=1 RAY_VIEC=cho,mua[,don,nhat,farm] RAY_CUA=1 RAY_MON=1`. Lệnh trận tập: `cd <cây noi-ray>/Bot_auto; RAY_BAT=1 RAY_VIEC=cho,mua python3 do_dac/chay_roi.py do_dac/ban_ghi/tap_ray_1.log ~/SacNuocAutoClick/.venv/bin/python nao_pro/vong_pro.py --choi 10274 --so 1` (chạy qua `do_dac/cong_tran.sh`).
 - **Chỗ chưa đạt (dò với ray cũ, bàn cảnh 60 cảnh):** bật ray thả gốc múa ít hơn nền 11 % (132 → 117 sau vá tạm) vì thân lệch ngang quá 18 px thì `bom_chac` bác `sat_ranh`; mở Đinh lướt 84 → 60; 68 / 347 ca cũ sai khi bật (chưa xếp loại); phép "ô trước mặt bị bịt" mới thử khi có máy trong 60 px (Claude chính CHƯA duyệt chỗ hẹp hơn nền này); hai ca quả chen 192205 còn sai (dư 2 ms).
 - **Đã giao 18:05:** (1) người dựng đổi sang ray `9d1adb8`, đóng bước 1 (cảnh con `VA_VAT=1` so nền `…1640_vavat_nen`), báo ngay để Claude chính chạy TRẬN TẬP 4 máy Cực khó bật ray; rồi đóng bước 2–3 (đo bom rơi ô nào khi P cách ranh 0,5–3 px ở trục vuông góc để nới `sat_ranh`; tìm vì sao Đinh lướt giảm; bảng ba loại ca cũ), rồi code bước 4; (2) người soi code `a354eafa19313158f` soi VÒNG 2 bản `9d1adb8` → `tai_lieu/phan_tich/20261223_ray_code_soi2.md`; (3) người sửa ray nộp bàn giao + bảng cổng + số "% lệch ngang ≤ 18 px".
+
+**18:50 SOI CODE RAY VÒNG 2 = (B): cổng "dính lúc báo SỐNG" ĐẠT, còn 5 NẶNG** (commit `f2dbe50`; `tai_lieu/phan_tich/20261223_ray_code_soi2.md` có phán quyết; script `do_dac/thu_nua_o/di_ray/soi2/`)
+- Bản soi `9d1adb8`. 13 / 17 phát hiện vòng 1 hết. Bàn thử ngẫu nhiên, dính lúc báo SỐNG trước → sau: 116 ms 1 → 0; 56 ms 3 → 0; phím trễ 4 khung 4 → 0; tốc 0,96 1 → 0. Tổng dính ở 56 ms không giảm (8 → 9, chuyển sang cột "bí").
+- **Còn NẶNG:** N1 trễ phím / khựng bị hiểu thành ĐỢI (đứng yên thừa cả trên sân trống) · N2 HẾT LỐI vì `tru` còn dùng ở nhịp sau · N3 thùng sắp vỡ chưa tính · N4 đợi tại chỗ lúc đang chạy không tính trôi, `tt` = "co" sai · N5 giờ tính R2 / R4 / R6 / R7 vượt hạn (đo lúc máy bận). V1–V3 nghĩa API. Claude chính chạy lại `u10`, `u11`, `u1`: ĐÚNG.
+- Đã giao agent `af5afb2b9de10bf5c` sửa (N1, N2, N4, N3, V1–V3, rồi N5) + cổng thêm "bí mà tránh được" = 0; xong thì soi VÒNG 3 (cuối) bằng agent `a354eafa19313158f`. Đã báo người dựng `a29deee02feb8a06b` các điều cần tránh khi đọc số.
+- **Quyết định:** LÔ 28 đợi ray sửa + soi vòng 3. TRẬN TẬP 4 máy Cực khó bật ray vẫn chạy ngay khi bước 1 nối não đóng được (ghi rõ "ray còn N1–N5").
+- Nhánh `noi-ray`: `61dcc5a` (18:12) đã đổi sang ray `9d1adb8`, `NoiRay` gọi API thật, một thước `vet_chong` chung, xin phím khác khi cửa bác; đang chạy lọc cảnh con để đóng bước 1.
 
 **Việc kế (tự làm, không hỏi giữa chừng)**
 1. Agent va vật xong → đọc bảng luật (câu 5), GỬI cho agent gói 1b (SendMessage `af5afb2b9de10bf5c`) để áp vào bảng cấu hình và chạy lại + làm video; cập nhật B1 của thiết kế.
