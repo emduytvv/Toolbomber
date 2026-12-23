@@ -441,6 +441,28 @@ def r23():
     ca("R23c. toi dich o hang duoi cung, vach doc bi chan hai dau: di tuan tren loi duy nhat, khong ket", max(dung) < .1, "phan khung dung yen %s" % ["%.2f" % d for d in dung])
 
 
+def r24():
+    """nguoi soi vong 3, dem 23/12: #52 hai thuoc cai nhau -> lac tai cho; #54 doi o giua o du vach sat ben yen"""
+    goc = ray.Mang.vet_chong; dao = 0
+    try:                                                   # #52: phim cua tuyen luc bi bac (17 ms) luc duoc cho, luan phien: van phai tu xin tuyen khac trong ~50 ms
+        m0 = san(); th = ray.TheoRay(); la = lai_ray.LaiRay(); t = th.nhip(m0, 277, 235, None, O(6, 9)); k = next(p.h for p in t.d if p.h is not None); th = ray.TheoRay(); nhip = [0]
+        ray.Mang.vet_chong = lambda self, x, y, giu, h, *a, **b: 400. if h == k and nhip[0] % 3 else 0.
+        for i in range(14):
+            nhip[0] = i; m = san(lua=[(O(0, 0), 9., 9.5)], now=i * .0085); t = th.nhip(m, 277, 235, None, O(6, 9)); la.nhip(t, 277, 235, None, m.now, V)
+    finally: ray.Mang.vet_chong = goc
+    ca("R24. #52: bi bac / duoc cho luan phien van tu xin tuyen khac", th.dem.get("tu_xin", 0) >= 1, "tu xin %d lan trong 14 nhip" % th.dem.get("tu_xin", 0))
+    kq = []
+    for x0, y0 in ((423., 460.9), (260., 219.), (268., 221.)):      # #54: tuyen bat doi o giua o, vach duoi / vach doc sat ben yen
+        for h_ in range(8):
+            c, r = int(x0 // 40), int(y0 // 40); th = ray.TheoRay(); la = lai_ray.LaiRay(); B = mp.Than(x0, y0); B.bom(set()); PH = mp.Phim(random.Random(h_), None); giu = None; t = 0.; giua = 0; n = 0; lua = [(O(a, b), -.1, .8) for a in range(COT) for b in range(HANG) if (a, b) != (c, r) and max(abs(a - c), abs(b - r)) <= 2 and not (b == r + 1 and a == c)]
+            while t < .7:
+                t += mp.KHUNG; B.di(PH.khung(t), V * mp.KHUNG, "0" * NO, set()); m = san(lua, now=t); h = la.nhip(th.nhip(m, B.x, B.y, giu, O(c, r - 4 if r > 4 else r + 4)), B.x, B.y, giu, t, V)
+                if h != giu: giu = h; PH.bam(h, t)
+                if t > .15: n += 1; ex, ey = B.x - int(B.x // 40) * 40 - 20, B.y - int(B.y // 40) * 40 - 20; giua += abs(abs(ex) - 17) > 5.5 and abs(ey - 8.5) > 4.
+            kq.append(giua / n)
+    ca("R24b. #54: phai doi ma vach sat ben yen: len vach doi, khong doi o giua o", sorted(kq)[len(kq) // 2] < .1 and max(kq) < .35, "%% khung o giua o: giua %.0f, nhieu nhat %.0f" % (100 * sorted(kq)[len(kq) // 2], 100 * max(kq)))
+
+
 def cat_dau():
     """soi vong 1 #7, ca bo sot den 760b9cc: tim tu cho dung (x, y) voi cat = 1 thi khong duoc cat o nao truoc khi qua mot giao diem du 4 o; thu ca hai ban"""
     L = ray.LOI_C; kq = []
@@ -496,5 +518,5 @@ def gio(F):
 if __name__ == "__main__":
     if "--gio" in sys.argv: gio(sys.argv[2:])
     else:
-        for f in (r1, r2, r3, r4_5, r6, r7, r8, r9, r10, r11, r12, r13, r14, soi2, soi2v, r15, r17, soi3, r19, r20, r21, r22, r23, cat_dau, r18): f()
+        for f in (r1, r2, r3, r4_5, r6, r7, r8, r9, r10, r11, r12, r13, r14, soi2, soi2v, r15, r17, soi3, r19, r20, r21, r22, r23, r24, cat_dau, r18): f()
         print("TONG: %d DAT, %d SAI" % (sum(KQ), len(KQ) - sum(KQ)))

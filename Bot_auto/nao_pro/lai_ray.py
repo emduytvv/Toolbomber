@@ -22,6 +22,8 @@ SUA_IT = 12.0                                             # px: đoạn thẳng 
 CHO_THAY = 0.036                                          # s: sau khi rẽ / nhích thì chờ THẤY thân đổi hướng rồi mới nhích tiếp (_nhin); quá chừng này mà không thấy thì coi như cú bấm không ăn
 TON_NHICH = 0.07                                          # s: một lần nhích làm tuyến chậm 2-4 khung, cộng trễ phím và biên của `kiem` lúc đang giữ phím nhích; tuyến không còn dư ngần ấy thì thôi nhích để bám vạch
 LECH_TUYEN = 11.0                                         # px: lệch khỏi đoạn đang chạy quá mức này thì báo tính lại tuyến
+TUAN_DICH = 34.0                                          # px: đi tuần quanh đích không xa điểm cuối quá chừng này (TheoRay: QUANH + 18 = 38)
+BAC_QUEN = 0.06                                           # s: quá chừng này không bị thước vệt bác nữa thì mới quên lần bác trước
 TUAN_XA = 12.0                                            # px: đi tuần thì trước mặt phải còn an toàn từng này mới đi tiếp chiều đó (một nhịp chậm nhất 8 px + trôi giữa 3 px)
 VEC = ((1, 0), (-1, 0), (0, 1), (0, -1))
 
@@ -53,8 +55,9 @@ class LaiRay:
         h = self._nhip(t, x, y, giu, now, v); self.thay = False
         if t is not None:
             bac = t.vet is not None and t.vet(h) >= NGUONG
-            if not bac: t.bac_tu = None
-            elif h is not None and h not in t.tru and (t.bac_tu is None or t.bac_tu[0] != h): t.bac_tu = h, now      # TheoRay đọc: bị bác lâu thì xin tuyến khác
+            if not bac:
+                if t.bac_tu is not None and (now - t.bac_tu[2] > BAC_QUEN or h is not None and h != t.bac_tu[0] and h // 2 != t.bac_tu[0] // 2): t.bac_tu = None      # được cho một nhịp chưa phải là hết bị bác: hai thước cãi nhau thì phím cứ được cho / bị bác luân phiên, thân lắc tại chỗ
+            elif h is not None and h not in t.tru: t.bac_tu = (h, now, now) if t.bac_tu is None or t.bac_tu[0] != h else (h, t.bac_tu[1], now)      # TheoRay đọc: bị bác lâu thì xin tuyến khác
             if bac or h in t.tru:
                 h = self._doi_phim(t, h, giu)
                 if h is None: self.ly_dung = "thuoc_bac"
@@ -199,6 +202,7 @@ class LaiRay:
 
     def _nhich_doi(self, t, x, y, giu, now, v):
         """đợi ở điểm t.doi -> phím | None = đứng yên | False = cứ chạy tiếp như không đợi"""
+        if t.len_vach is not None: self.lui = None; self.sua = None; return t.len_vach      # đợi ở giữa ô mà có vạch yên sát bên: lên vạch
         p, mep, h = t.doi; con = (p.x - x) * VEC[h][0] + (p.y - y) * VEC[h][1]; tre = TRE_GIUA * v; di = (p.roi - now) * v; khoa = (p.x, p.y, h)      # di = px chạy được từ giờ tới lúc hết đợi
         if self.lui_khoa != khoa: self.lui_khoa = khoa; self.lui = None
         du = di - con; duong = giu is not None and giu // 2 == h // 2; toi = con <= mep + (tre if mep or t.tai_cho else tre / 2) + (v * self.nhip_tb / 2 if duong else 0.0)      # toi = đã tới chỗ phải đảo phím
@@ -226,6 +230,7 @@ class LaiRay:
             if g in t.tru: continue
             u, w = x + VEC[g][0] * TUAN_XA, y + VEC[g][1] * TUAN_XA
             if p is not None and abs(p.x - u) + abs(p.y - w) > max(abs(p.x - x) + abs(p.y - y), di - TRE_GIUA * v): continue      # đi nữa thì không về kịp giờ rời
+            if t.o_dich and (a := abs(t.d[-1].x - u) + abs(t.d[-1].y - w)) > TUAN_DICH and a > abs(t.d[-1].x - x) + abs(t.d[-1].y - y): continue      # tuần quanh đích: đi xa hơn nữa thì TheoRay coi là đã rời đích, bắt quay về, thành lắc ở ranh
             if t.khung is not None and not (t.khung[0] <= u <= t.khung[1] and t.khung[2] <= w <= t.khung[3]): ngoai = True; continue
             if t.di_that is not None and t.di_that(g, TUAN_XA) < 4.0: continue                         # trước mặt là vật cản: giữ phím đó cũng là đứng
             if p is not None and not t.o_dich and t.ve_kip is not None and not t.ve_kip(g, TUAN_XA, p): continue      # đi nữa thì chỗ đó / đường về điểm đợi cháy trước khi kịp quay lại
