@@ -477,14 +477,29 @@ def kiem_buoc23():
             tho = m.phim_song(x, y, g, q); cu = m.tru; a_ = ray_nao._song(m, x, y, g, q); m.tru = frozenset(); b_ = m.phim_song(x, y, g, q); khac += a_ is not b_ and a_ != b_ or m.tru != frozenset(); m.tru = cu; oan += b_ is True and tho is not True
     xem("RAY-X38 hỏi 'phím này còn sống không' sau khi một phím vừa bị bác: trả lời không dính phím bị bác (ray tới 16d8d04 hỏi thẳng thì sai oan; từ 4a6e3f2 ray tự xoá)", khac == 0, khac, oan)
     sai = []; L0 = [[] for _ in range(ray.NO)]                           # tran tap 5 (20261224_001646): than bi giu dung 25 px tinh tu tam bom khi bam ve phia bom con de duoi khung
-    for o, ex, ey, bom, cam in ((107, -19, 15, {106, 121}, {2}), (155, -15, 10, {154}, {1}), (86, -17, 15, {100}, {2}), (116, -15, 9, {115}, {1}), (101, -15, 8, {100}, {1}), (107, 17, 9, {107}, set()), (107, 30, 9, {107}, {1})):
+    for o, ex, ey, bom, cam in ((107, -19, 15, {106, 121}, {2}), (155, -15, 10, {154}, {1}), (86, -17, 15, {100}, {2}), (116, -15, 9, {115}, {1}), (101, -15, 8, {100}, {1}), (107, 17, 9, {107}, set()), (107, 24.6, 0, {107}, set()), (107, 27, 9, {107}, {1}), (107, 30, 9, {107}, set())):
         x, y = ray_nao.tam_px(o)[0] + ex, ray_nao.tam_px(o)[1] + ey; m = ray.Mang([True] * ray.NO, bom, L0, 0.0, 333.8, mien=bom & set(ray.o_khung(x, y))); z = set(ray_nao._de_bom(m, x, y))
         if not cam <= z or not cam and z: sai.append((o, ex, ey, z))
         for g in range(4):
             for d in (o - 1, o + 1, o + 15, o - 15):
                 r_ = ray_nao.NoiRay(); h = r_.phim(m, x, y, g, d)[1]
                 if h in z: sai.append(("phim", o, g, d, h))
-    xem("RAY-X40 lõi 25 px của bom: thân đã ra quá 25 px thì mọi phím đâm lại vào bom bị cấm, ray không trả phím đó; còn trong lõi thì đi hướng nào cũng được", not sai, sai[:4])
+    xem("RAY-X40 lõi 25 px của bom: thân đã ra ngoài mà còn dưới 4 px tới vạch lõi thì phím đâm lại bị cấm, ray không trả phím đó; còn trong lõi (tới 24,6 px) hoặc còn cách vạch 5 px thì không cấm", not sai, sai[:4])
+    # soi 4 #62: (a) hanh lang 76-82, bom 81 duoi chan (tuoi 0,5 s), than con TRONG loi (24,6 px), o 82 sap chay: phai di trai thoat, khong bi cam oan; (b) lech ngang 25,1 px: chay lướt canh loi
+    kq = []
+    for x, y, giu, mo_, lich, tre in (*((284.6, 220, None, range(76, 83), {82: [(0.12, 0.95)]}, z) for z in (0.0085, 0.017, 0.025)), (290, 245.1, 1, (67, *range(76, 83), *range(91, 98)), {82: [(0.10, 0.95)], 97: [(0.10, 0.95)]}, 0.017), (290, 245.1, 1, (67, *range(76, 83), *range(91, 98)), {82: [(0.10, 0.95)], 97: [(0.10, 0.95)]}, 0.025)):
+        H = ["".join("." if r * COT + c in mo_ or r * COT + c == 194 else "#" for c in range(COT)) for r in range(HANG)]
+        s = San1(x, y, lich, H=H, viec=HET_VIEC, bong=[(6, 5, 2.4, 1)]); V = s.chay(0.45, giu, tre); kq.append((tre, max(v[5] for v in V), round(min(v[1] for v in V), 1), sum(v[3] is None for v in V)))
+    m = ray.Mang([True] * ray.NO, {81}, L0, 0.0, 333.8, mien={81}); hh = [set(ray_nao._de_bom(m, x, y)) for x, y in ((284.6, 220), (290, 245.1), (288, 244.9), (290, 220), (285, 220))]
+    xem("RAY-X44 ranh cấm phím vào lõi: trong lõi 24,6 không cấm, lệch ngang 25,1 không cấm, lệch 24,9 mà còn 3 px thì cấm, còn 5 px thì chưa, sát vạch thì cấm", hh == [set(), set(), {1}, set(), {1}], hh)
+    xem("RAY-X43 đứng trong lõi bom (24,6 px) ở hành lang sắp cháy, hoặc chạy lướt cạnh lõi (lệch ngang 25,1): không cấm oan phím thoát, chồng dưới 256", all(k[1] < ray.NGUONG for k in kq), "(trễ phím, chồng lớn nhất, x nhỏ nhất, nhịp nhả phím)", kq)
+    sai = []                                                             # soi 4 #66: ngo cut, bo lai cu de phim vao mep san
+    s = San1(580, 457, {}, viec=HET_VIEC); s.buoc(None); n = s.n; X = []
+    for k_ in range(120):
+        n.now += 0.0085; n.rs.nho = {}; h = n._khong_de_mep(s.x, s.y, None if not X else X[-1][2], 0); s.x, s.y = va_vat.di(s.x, s.y, h, 2.8, s.s["luoi"], set()); X.append((s.x, s.y, h))
+    xem("RAY-X45 bộ lái cũ đè phím phải vào mép sân: đổi thành đi qua lại, không đè mép", sum(z[2] == 0 for z in X) == 0 and max(z[0] + z[1] for z in X) - min(z[0] + z[1] for z in X) >= 25 and sum(p[2] != q[2] for p, q in zip(X, X[1:])) <= 12, (min(z[1] for z in X), max(z[1] for z in X)), [z[2] for z in X][::15])
+    r1 = va_vat.di(100.0 + 0, 85.9, 3, 5.0, "0" * 195, {1 * COT + 2}), va_vat.di(100.0, 85.0, 3, 5.0, "0" * 195, {1 * COT + 2}), va_vat.di(100.0, 80.0, 3, 5.0, "0" * 195, {1 * COT + 2}), va_vat.di(100.0, 99.5, 3, 5.0, "0" * 195, {1 * COT + 2})
+    xem("RAY-X46 bàn va vật: cách tâm bom 25,9 px thì tiến đúng 0,9 rồi dừng ở 25; đúng 25 thì đứng; trong lõi thì đi tự do; còn đè 0,5 px (39,5) vẫn được miễn", [round(z[1], 2) for z in r1] == [85.0, 85.0, 75.0, 94.5], r1)
     ra_ = []
     for it in (0.4, 3.7):                                                # moi dich deu phai doi (tran tap 5 giay 66,3 74,1 106,9 111,1: om dich doi 3,4-3,9 s)
         s = San1(cx + 17, cy, {}, viec=HET_VIEC); s.buoc(0); n = s.n; k_ = n.kq; xa_ = i(4, 6); ds_ = [j for j in k_.sach if j not in (k_.i0, xa_) and len(k_.duong(j)) <= 7]; n.rs.tuan = None; n.rs.tranh = {}

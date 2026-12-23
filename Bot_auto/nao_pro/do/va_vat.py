@@ -13,7 +13,7 @@ import os
 BAT = os.environ.get("VA_VAT") == "1"
 VEC = ((1, 0), (-1, 0), (0, 1), (0, -1))                    # 0 phai 1 trai 2 xuong 3 len
 NGANG_XUONG, NGANG_LEN, DOC = 1.0, 16.0, 6.0                # px lech de truot
-MIEN = 1.0                                                  # px khung de o bom qua muc nay thi bom do duoc mien
+MIEN = 0.05                                                 # px khung de o bom qua muc nay thi bom do duoc mien: roi han o 40 px, nhu Mang.vet cua ray (truoc 24/12 toi: 1 px, het mien tu 39 px)
 BUOC = 1.0                                                  # px moi buoc con: khung roi han o bom giua nhip thi bom do chan ngay
 E = 1e-6
 LOI = float(os.environ.get("VA_LOI", "25"))                 # px: loi o bom: than da ra ngoai loi thi khong vao lai duoc du khung con de (tai_lieu/phan_tich/20261224_luat_25px.md). VA_LOI=0: luat truoc 24/12, chi de so
@@ -29,8 +29,9 @@ def di(x, y, h, q, luoi, bom, COT=15, HANG=13):
     if h is None: return x, y
     dc, dr = VEC[h]
     while q > E:
-        if LOI and any(max(abs(x - X), abs(y - Y)) >= LOI - E and max(abs(x + dc * min(q, BUOC) - X), abs(y + dr * min(q, BUOC) - Y)) < LOI - E for X, Y in ((i % COT * 40 + 20, i // COT * 40 + 20) for i in bom)): return x, y
-        b = min(q, BUOC); c, r = int(x // 40), int(y // 40); cx, cy = c * 40 + 20, r * 40 + 20; e = (x - cx) * dc + (y - cy) * dr
+        gan = min((a - LOI for i in (bom if LOI else ()) for X, Y in ((i % COT * 40 + 20, i // COT * 40 + 20),) if (a := (X - x) * dc + (Y - y) * dr) >= LOI - E and abs((X - x) * dr) + abs((Y - y) * dc) < LOI - E), default=BUOC)
+        if gan <= E: return x, y                             # dung ngay vach loi
+        b = min(q, BUOC, gan); c, r = int(x // 40), int(y // 40); cx, cy = c * 40 + 20, r * 40 + 20; e = (x - cx) * dc + (y - cy) * dr
         def chan(a, z): return not (0 <= a < COT and 0 <= z < HANG) or luoi[z * COT + a] != "0" or z * COT + a in bom and not de(x, y, a, z)
         if e < -E: b = min(b, -e); x += dc * b; y += dr * b; q -= b; continue      # chua toi giua o
         le = y - cy if h < 2 else x - cx; g = 1 if le > 0 else -1; ben = (c, r + g) if h < 2 else (c + g, r); cheo = (ben[0] + dc, ben[1] + dr)

@@ -43,9 +43,12 @@ def chay(seed, dai=5., kmax=3, bd=.116, kt=.03, toc=1.0, vet=False, moi_nhip=Non
             if any(z[0] == o for z in con) or abs(c - B.x) + abs(r - B.y) < 90: continue      # khong tha sat than (bay kin la chuyen khac)
             con.append([o, a + 2.975])
         no = {z[0]: z[1] for z in con}
-        for o in sorted(no, key=no.get):
-            for q, _ in f(o):
-                if q in no and no[q] > no[o]: no[q] = no[o]
+        doi = True
+        while doi:                                         # no lay BAC CAU toi het (truoc 24/12 chi quet mot luot theo gio goc: A lay B lay C ma C dung truoc B trong luot quet thi lich bao cho ray thieu C, C no "khong bao truoc": canh 380 --tha)
+            doi = False
+            for o in sorted(no, key=no.get):
+                for q, _ in f(o):
+                    if q in no and no[q] > no[o] + 1e-9: no[q] = no[o]; doi = True
         for z in list(con):
             if no[z[0]] <= t:
                 con.remove(z)
@@ -76,7 +79,7 @@ def chay(seed, dai=5., kmax=3, bd=.116, kt=.03, toc=1.0, vet=False, moi_nhip=Non
         if moi_nhip: moi_nhip(m, B.x, B.y, giu, th, r)
         if THA and t >= chay.tha:
             b0 = int((B.y + 4) // 40) * COT + int(B.x // 40)
-            if b0 not in bom and luoi[b0] == "0":
+            if b0 not in bom and luoi[b0] == "0" and not any(b > t and a < t + 2.975 for a, b in kh[b0]):      # o sap co tia quet qua thi khong tha: qua moi no lay ngay, keo ca day no som ma khong ai bao truoc (canh 380; nao that co cua nay)
                 k2 = [list(k) for k in kh]
                 for q, k in f(b0): k2[q].append((t + 2.975 + .033 * max(k - 1, 0) - bd, t + 2.975 + .033 * max(k - 1, 0) + .55 + kt))
                 m2 = Mang([c == "0" for c in luoi], bom | {b0}, [ray._gop(k) for k in k2], t, V * toc, {q for q in o_khung(B.x, B.y) if q in bom and q in B.duoi} | {b0}, luoi)

@@ -42,6 +42,7 @@ def bat_khoa(doc_tsp):
 
 class NoiRay:
     """goi API R1-R8 cua ray.py (9d1adb8)"""
+    loi_kq = ""                                              # ket qua SAU thu lai: "doi" = co tuyen khac | "giu" = cam thi het loi, giu phim cu
     loi = -9.0                                               # gio gan nhat ray tra phim dam vao loi bom
     def __init__(self): self.theo = ray.TheoRay(); self.lai = lai_ray.LaiRay()      # vong choi khong hen gio bam duoc: co_hen = False
 
@@ -53,27 +54,18 @@ class NoiRay:
         """phim nhip nay de toi o `dich` (None = chi can cho sach), khong dung cac phim `tru` vua bi cua bac -> (trang thai, phim, tuyen). hen = (tu, den): phai co mat o `dich` trong khoang do, toi som thi nhich trong o. dat: `dich` la o sap tha bom, vach doc ngam lech vao trong o. ngay: hen NOI ma dich vua doi thi theo dich moi ngay: giu quang toi giao diem ke cua tuyen cu lam tre ~75 ms (RAY-V4). Goi lai cung nhip duoc"""
         ng = ngay or "ngay" in BO; t = self.theo.nhip(m, x, y, giu, dich, hen=hen, tru=tru, dat=dat, ngay=ng); h = self.lai.nhip(t, x, y, giu, m.now, m.v)
         if h is not None and h in (cam := _de_bom(m, x, y)):                 # ray tu biet loi 25 px (048884e); con tra phim dam vao loi la LOI CUA MANG DUONG: xin tuyen khac mot lan, het thi giu cau tra loi cu (khong cam mu), ghi log ray_loi_bom
-            self.loi = m.now; t2 = self.theo.nhip(m, x, y, giu, dich, hen=hen, tru=frozenset(tru) | cam, dat=dat, ngay=ng)
+            self.loi = m.now; self.loi_kq = "doi"; t2 = self.theo.nhip(m, x, y, giu, dich, hen=hen, tru=frozenset(tru) | cam, dat=dat, ngay=ng)
             if self.theo.tt != HET: return self.theo.tt, self.lai.nhip(t2, x, y, giu, m.now, m.v), t2
-            m.loi_mo = True; self.theo.bo(); t = self.theo.nhip(m, x, y, giu, dich, hen=hen, tru=tru, dat=dat, ngay=ng); h = self.lai.nhip(t, x, y, giu, m.now, m.v)
+            m.loi_mo = True; self.loi_kq = "giu"; self.theo.bo(); t = self.theo.nhip(m, x, y, giu, dich, hen=hen, tru=tru, dat=dat, ngay=ng); h = self.lai.nhip(t, x, y, giu, m.now, m.v)
         return self.theo.tt, h, t
 
     def dang_cat(self): return self.theo.dang_cat()
 
 
-LOI_BOM = 25.0                                               # px: loi cua o bom. Khung con de o bom (ray mien) nhung than da cach tam >= 25 ma bam ve phia bom, lech ngang < 25, thi game chan dung o 25 (107 ban ghi 20-24/12: 17 / 17 lan bi chan deu o day; tran tap 5 dung 7,1 s vi no)
-
-
 def _de_bom(M, x, y):
-    """cac phim dam vao loi o bom dang duoc mien: bam thi than dung im. M.loi_mo (cam thi ray het loi, xem NoiRay.phim): chi cam phim da cham vach 25 px"""
-    if "loi25" in BO: return frozenset()
-    ra = set(); xa = LOI_BOM + 1.0 if getattr(M, "loi_mo", False) else 99.0
-    for i in M._bom & M.mien:
-        a, b = i % ray.COT * 40 + 20 - x, i // ray.COT * 40 + 20 - y
-        if max(abs(a), abs(b)) < LOI_BOM - 0.5: continue                     # con trong loi: di huong nao cung duoc
-        if abs(b) < LOI_BOM + 0.2 and LOI_BOM - 0.5 <= abs(a) <= xa: ra.add(0 if a > 0 else 1)      # lech ngang sat 25: coi nhu bi chan
-        if abs(a) < LOI_BOM + 0.2 and LOI_BOM - 0.5 <= abs(b) <= xa: ra.add(2 if b > 0 else 3)
-    return frozenset(ra)
+    """cac phim dam vao LOI 25 px cua bom dang duoc mien ma chi con duoi 4 px la dung im (Mang.dam_loi: luat cua ray, khong tu tinh lai o day). Con trong loi, sat canh loi (lech ngang >= 25) hoac con xa vach thi KHONG cam (soi 4 #62: cam tu 24,5 / 25,2 / 99 px lam mat loi thoat duy nhat). M.loi_mo: cam thi ray het loi -> khong cam gi"""
+    if "loi25" in BO or getattr(M, "loi_mo", False): return frozenset()
+    return frozenset(h for h in range(4) if M.dam_loi(x, y, h))
 
 
 def _song(M, x, y, giu, h, tran=64):
@@ -172,7 +164,7 @@ class NaoRay(NaoPro):
     rs = None
     def xoa(self):
         super().xoa(); self.q_cu = self.cho_tha = None; self.giu_mat = (-9.0, None)
-        self.rs = SimpleNamespace(bat=False, noi=NoiRay(), phim=None, duyet={}, nho={}, chu="cu", h_ray=-1, thay=None, cuu=None, da_lai=False, t_ep=-9.0, t_cuu=-9.0, t_hl=-9.0, tt_gap="", hoi=0, nhat=None, hut={}, da_ghi=False, rut=None, t_nhich=-9.0, di=(None, -9.0), t_buoc=-9.0, t_loi=-9.0, cam=None, vua=None, tuan=None, tranh={}, vua_qua={}, o_mua=(-1, 0.0, 0.0), dem={}, t_dem=-9.0, xa_bo=(None, None, -9.0), toi_nho=(-1, -9.0, None, 0), nhuong=-9.0, t_nh=-9.0)
+        self.rs = SimpleNamespace(bat=False, noi=NoiRay(), phim=None, duyet={}, nho={}, chu="cu", h_ray=-1, thay=None, cuu=None, da_lai=False, t_ep=-9.0, t_cuu=-9.0, t_hl=-9.0, tt_gap="", hoi=0, nhat=None, hut={}, da_ghi=False, rut=None, t_nhich=-9.0, di=(None, -9.0), t_buoc=-9.0, t_loi=-9.0, nhip_cu=None, qua_lai=(None, -9.0, None, None), cam=None, vua=None, tuan=None, tranh={}, vua_qua={}, o_mua=(-1, 0.0, 0.0), dem={}, t_dem=-9.0, xa_bo=(None, None, -9.0), toi_nho=(-1, -9.0, None, 0), nhuong=-9.0, t_nh=-9.0)
 
     def _ray_khoa(self, k): return (self.tsp["nua_o"].get("ray") or {}).get(k)
     def _ray_viec(self): v = tuple(z for z in self._ray_khoa("viec") or () if z != "noi"); return (*v, "noi") if v and self._ray_khoa("noi") else v      # viec noi CHI theo khoa noi
@@ -192,24 +184,39 @@ class NaoRay(NaoPro):
     def quyet(self, ban, tam, s, sks, giu):
         rs = self.rs; rs.phim = rs.cuu = None; rs.duyet = {}; rs.nho = {}; rs.da_lai = False; rs.h_ray = -1; rs.thay = None; rs.hoi = 0; rs.rut = None
         if self.danh and not rs.bat and self._ray_viec() and ban.trong_tran and ban.luoi is not None and ban.luoi.count("2") <= self.tsp["vong"]["thung"]: rs.bat = True      # bat roi thi giu toi het tran (xoa)
+        if rs.dem and not ban.trong_tran: self._chot_dem()               # het tran: ghi not phan le chua du 10 s (truoc khi xoa() quen no)
         q = super().quyet(ban, tam, s, sks, giu); rs = self.rs       # tran moi: xoa() da thay rs
         if rs.bat and getattr(self, "now", None) is not None:             # nhip dau (chua vao tran, NaoPro tra som) chua co gio
             if not rs.da_ghi: rs.da_ghi = True; self.sk("ray_bat", gio=round(ban.mau.gio, 2), viec=list(self._ray_viec()), cua=bool(self._ray_khoa("cua")), noi=bool(self._ray_khoa("noi")), mon=bool(self._ray_khoa("mon")), ray=MA_RAY, loi_c=ray.trang_thai_loi() if hasattr(ray, "trang_thai_loi") else ray.LOI_C is not None, ngan=(ray.NGAN, ray.NGAN_GAP), vi=getattr(ray.ray_loi, "LY_DO", ""))      # khong dich duoc loi C thi ray chay ban Python: ngan sach tim nho hon, cach di KHAC, cham hon -> phai thay trong ban ghi
             chu = "ray" if q.viec not in NGOAI_RAY and (rs.da_lai and (q.huong == rs.h_ray or self._ray_lai()) or q.viec == "farm" and self._ray_lai()) else "cu"      # chu = ai CHOT huong nhip nay: hoi ray o vong quet nhe roi viec khac thang thi la bo lai cu (Codex soi 1 #4)
             if chu == "cu" and rs.chu == "ray": rs.noi.bo()          # tra phim cho bo lai cu: lan sau nhan lai tu cho than that
-            self._ray_dem(q)
+            self._ray_dem(q, chu)
             if rs.noi.loi == self.now:
-                rs.dem["loi_bom"] = rs.dem.get("loi_bom", 0) + 1
-                if self.now - rs.t_loi > 0.3: self.sk("ray_loi_bom", gio=round(ban.mau.gio, 2), viec=q.viec, dich=q.dich, tt=rs.noi.theo.tt, huong=q.huong, px=(round(ban.minh.x, 1), round(ban.minh.y, 1)) if ban.minh else None)
+                k = "loi_bom_" + rs.noi.loi_kq; rs.dem[k] = rs.dem.get(k, 0) + 1
+                if self.now - rs.t_loi > 0.3: self.sk("ray_loi_bom", gio=round(ban.mau.gio, 2), kq=rs.noi.loi_kq, viec=q.viec, dich=q.dich, tt=rs.noi.theo.tt, huong=q.huong, px=(round(ban.minh.x, 1), round(ban.minh.y, 1)) if ban.minh else None)
                 rs.t_loi = self.now
             if chu != rs.chu:
                 m = ban.minh; i = o_cua(m.x, m.y) if m else 0; rs.chu = chu
                 self.sk("ray_chu", gio=round(ban.mau.gio, 2), chu=chu, viec=q.viec, o=i, px=(round(m.x - tam_px(i)[0], 1), round(m.y - tam_px(i)[1], 1)) if m else None, giu=giu, huong=q.huong)
         return q
 
-    def _ray_dem(self, q):
+    def _chot_dem(self):
+        rs = self.rs; d = {k: round(v, 2) if isinstance(v, float) else v for k, v in rs.dem.items()}; rs.dem = {}; rs.nhip_cu = None
+        if d: self.sk("ray_dem", gio=round(self.ban.mau.gio, 2) if self.ban is not None and self.ban.mau else None, **d)
+
+    def _tinh_giay(self, q, chu):
+        """GIAY that theo nguyen nhan (#64: dem nhip thi nhip dai ngan khac nhau): quang tu nhip truoc toi nhip nay tinh cho quyet dinh cua nhip TRUOC. s_* = ca quang, y_* = phan than KHONG dich qua 0,3 px"""
+        rs = self.rs; m = self.ban.minh; cu = rs.nhip_cu; la = rs.noi.lai
+        if cu is not None and m is not None:
+            dt = min(self.now - cu[0], 0.06)
+            if dt > 0:
+                for k in ("s_" + cu[3], *(("y_" + cu[3],) if abs(m.x - cu[1]) + abs(m.y - cu[2]) <= 0.3 else ())): rs.dem[k] = rs.dem.get(k, 0.0) + dt
+        nha = q.huong is None; k = chu + "_" + (("nha_" + (getattr(la, "ly_dung", None) or "khac") if nha else "doi_" + la.cho if getattr(la, "cho", None) else "di") if chu == "ray" else q.viec + ("_nha" if nha else ""))
+        rs.nhip_cu = (self.now, m.x, m.y, k) if m is not None else None
+
+    def _ray_dem(self, q, chu):
         """moi 10 s mot dong ray_dem: nhip ray dung yen theo ly do, lan cua bac o o dich mua (lan hoi that / nhip lap lai ly do cu), so lan xem lai tuyen (Codex soi 1 #14, #17)"""
-        rs = self.rs; d = rs.dem
+        self._tinh_giay(q, chu); rs = self.rs; d = rs.dem
         if rs.da_lai:
             d["ray"] = d.get("ray", 0) + 1
             la = rs.noi.lai
@@ -220,8 +227,9 @@ class NaoRay(NaoPro):
                 k = "dung_cua" if p is None or p.h is not None else "dung_o_dich" if q.dich == i else "dung_doi_tia" if t is not None and t.doi is not None else "dung_thuoc_vet" if rs.noi.lai.thay else "dung_khac"; d[k] = d.get(k, 0) + 1
         if q.viec == "mua" and not q.space and q.bac and self.bac_dat[2] and q.bac.endswith(str(self.bac_dat[2])): k = ("bac_" if self.bac_dat[1] == self.now else "lap_") + self.bac_dat[2]; d[k] = d.get(k, 0) + 1
         if self.now - rs.t_dem >= 10.0:
-            if d and rs.t_dem > 0: self.sk("ray_dem", gio=round(self.ban.mau.gio, 2), **d)
-            rs.t_dem = self.now; rs.dem = {}
+            cu = rs.nhip_cu
+            if rs.t_dem > 0: self._chot_dem()
+            rs.t_dem = self.now; rs.dem = {}; rs.nhip_cu = cu
 
     def _mang(self, san, x, y, now=None, troi=1.0):
         """troi: phan tre phim phai tinh cho cu bam dau, 1 = bam that ngay bay gio, 0 = cau hoi gia su (now o tuong lai)"""
@@ -474,7 +482,21 @@ class NaoRay(NaoPro):
             rs.nhuong = self.now; rs.phim = None; rs.da_lai = False; rs.nho = {k: z for k, z in rs.nho.items() if k[0] != "duyet"}      # ray HET loi ma duong theo O con loi: song truoc, bo lai cu + cua cu giu phim DUNG NHIP NAY, nhip sau hoi lai ray (nhuong khong bao dam thoat, Codex soi 1 #6). Roi vach o day dem la loi (ray_nhuong)
             if self.now - rs.t_nh > 0.3: self.sk("ray_nhuong", gio=round(self.ban.mau.gio, 2), o=i0, viec=self.dang[0], dich=self.dang[1], px=(round(x - tam_px(i0)[0], 1), round(y - tam_px(i0)[1], 1)))
             rs.t_nh = self.now
+            return self._khong_de_mep(x, y, giu, super()._huong(duong, i0, x, y, v, giu))
         return super()._huong(duong, i0, x, y, v, giu)
+
+    def _khong_de_mep(self, x, y, giu, h):
+        """ngo cut: ray HET loi, nhuong bo lai cu, ma phim cua bo lai cu dam vao mep san / tuong / bom nen than dung im (020441 giay 139,95: de phim phai 1,3 s; soi 4 #66) -> di qua lai trong khoang con yen: phim di duoc >= XA px, ca quang va duong ve cho nup con yen (Mang.ve_kip), vet khong cham tia. Khong phim nao duoc thi giu phim cu"""
+        if "mep" in BO: return h
+        M = self._mang(self.san, x, y); tuong = M.the_gioi(M.now)[0]; XA = 12.0
+        di = lambda g, px: abs((e := M.vet(x, y, g, px, tuong)[-1])[0] - x) + abs(e[1] - y)
+        rs = self.rs; tiep = self.now - rs.qua_lai[1] < 0.05 and rs.qua_lai[3] == h      # dang di qua lai thi di tiep toi khi bo lai cu doi y: roi mep 3 px la phim cu "di duoc" lai, tra ngay thi thanh lac o mep
+        if h is None or not tiep and di(h, 8.0) >= 2.0: return h
+        phim_mep = h; cho = rs.qua_lai[2] if tiep else SimpleNamespace(x=x, y=y); cu = rs.qua_lai[0] if tiep else giu      # cho = cho nup luc bat dau: luc nao cung phai con kip ve do
+        for g in sorted(range(4), key=lambda g: 0 if g == cu else 2 if cu is not None and g == cu ^ 1 else 1):
+            if di(g, XA) < XA - 1.0 or M.dam_loi(x, y, g) or not M.ve_kip(x, y, g, XA, cho) or M.vet_chong(x, y, giu, g) >= ray.NGUONG: continue
+            rs.qua_lai = (g, self.now, cho, phim_mep); rs.dem["qua_lai"] = rs.dem.get("qua_lai", 0) + 1; return g
+        return h
 
     def _xem_nhat(self, x, y):
         """NHAT: di qua vach cua o mon truoc. Than da vao vung nhat (lech ngang <= 20, doc <= 16 px) roi ra khoi, hoac o trong do qua 0,15 s (tre may chu 86 ms + vai nhip), ma mon van con (viec nhat van nham o do) = HUT: bo lai cu ve giua o lay, dung mon do"""
@@ -657,7 +679,7 @@ class NaoRay(NaoPro):
                 if v_ == "vet" or v_ and bit is not None or not _song(M, x, y, giu, h, tran=120): continue
                 if not v_: rs.noi.bo(); return di(h, None, CO, "thu_huong")
                 bit = (h,)
-            if bit: rs.noi.bo(); self.sk("ray_qua_cua", gio=round(self.ban.mau.gio, 2), o=i0, tt=dau[0], phim=bit[0]); return di(bit[0], None, CO, "bit")      # moi phim con lai deu hong NEU co bom moi dung o truoc mat: chuyen chua xay ra, con song thi hon la dung do
+            if bit: rs.noi.bo(); self.sk("ray_qua_cua", gio=round(self.ban.mau.gio, 2), o=i0, tt=dau[0], h=bit[0]); return di(bit[0], None, CO, "bit")      # moi phim con lai deu hong NEU co bom moi dung o truoc mat: chuyen chua xay ra, con song thi hon la dung do
         tt, h, t = dau
         rs.cuu = (h, t) if t is not None and t.cuu else None; rs.tt_gap = tt; return super()._cuu_nguy(x, y, giu, suat, v, vi)
 
