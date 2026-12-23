@@ -68,3 +68,20 @@ Các lối khác: chỉ lái ở hốc chữ L (an toàn nhất, nhưng chỉ ra
 - Trận thật, sau khi duyệt: `python3 do_dac/chay_roi.py do_dac/ban_ghi/thu_game_ray.log PY -u T --choi 10274 --so 3 --luc giua --da-duyet --may 2 --cap rat_de --commit <SHA>`
 - Chấm: `PY T --cham do_dac/ban_ghi/*_thu_game_ray.jsonl.gz`. Vẽ vệt: `PY do_dac/thu_nua_o/di_ray/ve_thu_game.py vet <bản ghi> tai_lieu/di_ray/thu_game_2.png`
 - Bàn giả với commit khác: `do_dac/nang.sh PY T --thu-file <bản ghi...> --ra canh.json`, rồi `do_dac/nang.sh PY T --ban-gia canh.json --hat 3 --commit <SHA>`
+
+## BỔ SUNG (Claude chính, 23/12 ~16:40): ĐÃ CHẠY 3 TRẬN THẬT, lái GIỮA TRẬN
+Lệnh (qua cổng `do_dac/cong_tran.sh`, log `do_dac/ban_ghi/thu_game_ray.log`): rời phòng R477 → `thu_game_ray.py --choi 10274 --so 3 --luc giua --da-duyet --may 2 --cap rat_de --commit 27ff8c1`. Phòng tập khoá R382, 2 máy Rất dễ, Thuyền Chiến 15. Ba trận dài khoảng 60 giây mỗi trận (não hạ 2 máy dễ rất nhanh), dính 0, nhốt 0. Bản ghi: `do_dac/ban_ghi/20261223_163343 / 163452 / 163550_thu_game_ray.jsonl.gz`.
+Công cụ cầm phím 14 lần, 993 nhịp (khoảng 8 giây), tốc lúc lái 7–10. Lý do trả phím: có tia 9, ô đang đứng sắp nổ 3, máy gần 2.
+
+| Số đo (ray `27ff8c1`) | Bàn giả (sân đóng băng) | GAME THẬT (3 trận) |
+|---|---|---|
+| Trong dải, đường dọc | 95,8 % | **85,2 %** (708 mẫu) |
+| Trong dải, đường ngang | 86,6 % | **64,4 %** (180 mẫu); sau ô đầu 84,5 % |
+| Lệch dọc giữa / p90 | 1,2 / 2,2 px | 1,5 / 2,8 px |
+| Lệch ngang giữa / p90 | 0,8 / 2,4 px | 0,6 / 8,5 px |
+| Sai số sau rẽ giữa / p90 | 1,4 / 2,9 px | 1,6 / **6,6 px** (32 lần rẽ) |
+| Dịch mỗi lần nhích | 2,8 px | **7,9 px** (chỉ 2 lần) |
+| Trễ phím giữa / p90 | 16,7 ms | **21,4 / 27,2 ms** (91 lần đổi phím) |
+| Game kéo ở góc thiếu ô | cài sẵn | 0 lần (chưa gặp khúc cắt) |
+
+**Đọc ra:** game thật bám vạch KÉM hơn bàn giả (dọc 85 so với 96 %; sau rẽ p90 6,6 so với 2,9 px), phím trễ hơn bàn giả ~5 ms, và một lần nhích ngắn nhất đi ~8 px (to hơn dải ±2,5 px) nên không thể sửa lệch nhỏ bằng nhích. Vì vậy số "% trên đường" 74,5 của bot ray trên bàn giả đang LẠC QUAN. Mẫu còn ít (nhích 2, kéo 0, tốc lẫn 7–10): phải chỉnh bàn giả theo số này rồi chạy thêm trận (8–10 trận ngắn) để có nhích và khúc cắt.
