@@ -1,4 +1,4 @@
-# NỐI TIẾP · não chuyên nghiệp HLM36 · cập nhật 23/12/2026 23:15 (các mục "16:30" → "23:15" trong khối 14:45 là mới nhất)
+# NỐI TIẾP · não chuyên nghiệp HLM36 · cập nhật 23/12/2026 23:30 (các mục "16:30" → "23:30" trong khối 14:45 là mới nhất)
 
 Đọc file này trước, rồi [CLAUDE.md](../CLAUDE.md) và [CHOT.md](CHOT.md) (mục 3; mục 4 các dòng 21–22/12 về nửa ô). Bản trước: `git show 40bbca6:Bot_auto/NOI_TIEP.md` (từng mốc giờ đêm 21 → sáng 22/12).
 
@@ -165,6 +165,11 @@ Soi vòng 3 (cuối) của cả hai: cần Codex (nối phiên soi `01a2a19c…`
 - **Soi lại phần ghép (`e98663b`):** Codex hết lượt 22:46 (tới 02:41 ngày 24/12), mới xong 3 mục (#7 HẾT, #9a HẾT, #4 CÒN mức vừa); agent Opus `a354eafa19313158f` soi thay, viết tiếp `tai_lieu/phan_tich/20261223_noi_ray_code_soi2.md` từ mục 37.
 - **Trận tập 4 (xác nhận):** PID 88201, log `do_dac/ban_ghi/tap_ray_4.log`, lệnh `cd <cây noi-ray>/Bot_auto && CONG_CHO=3600 RAY_BAT=1 python3 do_dac/chay_roi.py … cong_tran.sh … vong_pro.py --choi 10274 --so 1`. Xong: chép bản ghi sang cây chính, chấm `cham/do_ray.py --tran <giờ>` + `cham/bang_diem.py`.
 - **Lô 28 đánh khi:** trận tập 4 dính 0 và p99 mẫu → phím không hơn nền quá ~2 ms (nền ~5) + bản soi thay không còn mục nào chặn. Lệnh lô: như trận tập, `--so 3`, log `do_dac/ban_ghi/lo28.log`.
+
+**23:30 TRẬN TẬP 4 (bản ứng viên `c9153b4`): 73,4 % TRÊN ĐƯỜNG nhưng CHỈ HẠ 1 MÁY, KHÔNG THẮNG; NGƯỜI DÙNG: KHÔNG ĐỨNG YÊN NỮA** (commit trận + CHOT `4fe4a2f`)
+- **Người dùng 23:15–23:20 (CHOT.md):** "fix 1 cái nyaf,tôi không muốn đứng yên nữa,lúc nãy tôi có chốt là <0.1s thì đứng yên ý,tìm cách move lại giữa ô đi" rồi đính chính "move lại giữa đường nâng cao chứ kh phải giữa ô nhầm" → KHÔNG đứng yên kể cả đợi dưới 0,1 s; phải đợi thì di chuyển DỌC THEO VẠCH, không vào giữa ô. Claude chính đã lỡ giao hai agent theo tin đầu (cho vào giữa ô) rồi gửi tin ĐÍNH CHÍNH ngay sau: nếu thấy agent nào làm "đi qua giữa ô" thì đó là sai, bác.
+- **Trận tập 4** (`do_dac/ban_ghi/20261223_231154_pro.jsonl.gz`, `tap_ray_4_thuoc.txt`, `tap_ray_4_bang_diem.txt`, `tap_ray_4.log`; trận sạch nhưng mạng kém hơn: trễ p50 / p95 18 / 36 ms, đứt mẫu > 60 ms 5 lần): đánh hết 180 s, **máy chết 1, không thắng**, dính 0 · % thời gian trên đường **73,4** (pha đánh 144 s) · **ở liền một ô > 0,3 s 26,8 %** (ba trận trước 20,3 / 17,3 / 11,6) · ô khác nhau mỗi 10 s 33,5 (trước 40–42) · nhốt do bom mình 1,33 / phút · **nhốt → gục 1 / 18; chạm chết 1 / 7 lần nhắm** (trận 1: 4 / 19) · Đinh 3 / 3 · Bóng điều khiển 3 dùng / 0 ích · `ray_chu` 177, `ray_het_loi` 5, `cuu_cu` 1 · mẫu → phím p50 / p99 / lớn nhất 4,0 / 12,3 / 40 ms · đứng (tổng kết trận) 5,2 %, không phím hướng 6,3 %.
+- **Đọc của Claude chính:** bám vạch tốt lên rõ, nhưng bot thụ động hơn và không kịp chạm máy bị nhốt. Nghi thay đổi "ray đi đoạn đường xa của việc nối / chạm" ở `e98663b` làm tới chỗ chạm chậm (chạm máy nhốt là lý do ĐƯỢC rời đường theo điều người dùng chốt: phải đi đường nhanh nhất). → bản `c9153b4` KHÔNG đánh lô 28. Đã giao người dựng: trả việc chạm về đường nhanh nhất, mổ 7 lần nhắm chạm, kèm việc "không đứng yên".
 
 **Việc kế (tự làm, không hỏi giữa chừng)**
 1. Agent va vật xong → đọc bảng luật (câu 5), GỬI cho agent gói 1b (SendMessage `af5afb2b9de10bf5c`) để áp vào bảng cấu hình và chạy lại + làm video; cập nhật B1 của thiết kế.
