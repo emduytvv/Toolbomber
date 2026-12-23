@@ -2,6 +2,11 @@
 
 Đọc file này trước, rồi [CLAUDE.md](../CLAUDE.md) và [CHOT.md](CHOT.md) (mục 3; mục 4 các dòng 21–22/12 về nửa ô). Bản trước: `git show 40bbca6:Bot_auto/NOI_TIEP.md` (từng mốc giờ đêm 21 → sáng 22/12).
 
+## ★ 23/12 ~15:50 — MỌI CÂU CÁCH CHƠI CỦA "ĐI THEO RAY" ĐÃ CHỐT; CHƯA CODE, chờ người dùng bảo bắt đầu
+
+Đã chốt (đủ ở CHOT.md mục 3 dòng "★ ĐI THEO ĐƯỜNG NÂNG CAO NHƯ ĐI TRÊN RAY"): viết lại tìm đường theo ray; mỗi ô 3 đường cố định (trái, phải, dưới); rời đường chỉ vì hai bên chặn / nhặt món / chạm + Đinh / RẼ Ở GIAO ĐIỂM THIẾU MỘT Ô thì cắt đúng một ô (A); tia không bao giờ là lý do vào giữa ô; thả bom trên đường, chờ ngắn <= 0,3 s; ngang = dọc; không thêm luật giữ đích; ba số thước mới.
+Việc kế (CHỈ khi người dùng bảo làm; người dùng ~14:30: "CHƯA LÀM VẪN ĐANG THẢO LUẬN"): (1) agent gom các điều chốt vào `tai_lieu/thiet_ke/di_theo_ray.md` cho gọn (hiện mới có mấy dòng "Trạng thái" đầu file), Claude chính kiểm phần B; (2) Codex soi thiết kế (skill codex-soi); (3) gói 1: chạy theo ray NGOÀI não trên sân thật lô 27, ra video cho người dùng xem; (4) thước mới ba số vào `cham/`. Chưa có gì trong số này đang chạy.
+
 ## ★ 23/12 ~14:25 — THIẾT KẾ XONG (chờ duyệt), ĐANG LÀM SLIDE CÓ HÌNH cho câu "rẽ ở giao điểm bị chặn"
 
 - Thiết kế: `tai_lieu/thiet_ke/di_theo_ray.md` (agent `a7b0d3debe02b4171` đã nộp; phần A Claude chính đã đọc, phần B CHƯA kiểm, Codex CHƯA soi: soi một lần sau khi người dùng trả lời câu giao điểm, trước khi giao code).

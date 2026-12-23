@@ -1,7 +1,7 @@
 # Đi theo ray: tìm đường thẳng trên mạng đường nâng cao · bản thiết kế · 23/12/2026
 
 Trạng thái: **CHỜ NGƯỜI DÙNG DUYỆT, chưa code não.**
-**Người dùng đã trả lời 23/12 ~13:25–14:10 (Claude chính ghi; chỗ nào dưới đây trái thì theo mấy dòng này):** (1) KHÔNG thêm luật giữ đích: mục A7 / B4 TẠM GÁC, chỉ giữ ý "đổi đích thì chạy tới giao điểm kế rồi mới rẽ" như một phần của thuật toán move; đo lại sau khi có ray. (2) Câu 1 (giao điểm có một ô bị chặn): chờ slide có hình rồi người dùng mới chọn. (3) Câu 2: lấy đáp án B làm mặc định. Câu 3, 4: để tới gói nối bom. (4) Người dùng tự test trong game: nửa ô chỉ đi được 3 phía của ô, khớp A3. Phần B Claude chính CHƯA kiểm, Codex chưa soi. Nền: bản 22/12 `tim_duong_nang_cao.md`, sửa theo CHOT.md mục 3 (23/12). Ô: H1–H13 trên xuống, C1–C15 trái sang phải.
+**Người dùng đã trả lời 23/12 ~13:25–14:10 (Claude chính ghi; chỗ nào dưới đây trái thì theo mấy dòng này):** (1) KHÔNG thêm luật giữ đích: mục A7 / B4 TẠM GÁC, chỉ giữ ý "đổi đích thì chạy tới giao điểm kế rồi mới rẽ" như một phần của thuật toán move; đo lại sau khi có ray. (2) Câu 1 (giao điểm có một ô bị chặn): NGƯỜI DÙNG CHỌN A ~15:50 (cắt qua giữa ô bên cạnh đúng một ô rồi lên đường ngay; là lý do thứ tư được rời đường, đếm riêng). (3) Câu 2: lấy đáp án B làm mặc định. Câu 3, 4: để tới gói nối bom. (4) Người dùng tự test trong game: nửa ô chỉ đi được 3 phía của ô, khớp A3; ~15:10 duyệt cách gọi và cách vẽ "mỗi ô có 3 đường cố định: trái, phải, dưới" (SO_DO.md mục L). Phần B Claude chính CHƯA kiểm, Codex chưa soi. Nền: bản 22/12 `tim_duong_nang_cao.md`, sửa theo CHOT.md mục 3 (23/12). Ô: H1–H13 trên xuống, C1–C15 trái sang phải.
 
 # PHẦN A. Cho người chơi (đọc phần này là đủ)
 
