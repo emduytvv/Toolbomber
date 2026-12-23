@@ -1,0 +1,101 @@
+"""BAN THU NGAU NHIEN cua ray (theo fz2.py cua nguoi soi code vong 1, 23/12/2026): san co tuong / thung, bom hien dan (ngoi 2,975 s, no lay), dich doi lien tuc, phim tre theo phan bo do duoc, than di bang mo_phong.Than (luat va vat 23/12). Khong dung game.
+    PY -I thu_ngau_nhien.py DAU CUOI [bd=.116 kt=.03 kmax=3 toc=1.0] [--goc THU_MUC co nao_pro/ + do_dac/...] [--phan-loai]
+CONG: "dinh luc ray bao SONG" phai = 0 o bd = .056 va .116, ca toc = .96 (toc nao < toc that) va kmax = 4.
+--phan-loai: ca dinh luc ray da bao BI thi hoi: 0,6 s truoc luc dinh (va luc bat dau bi) con cach song nao khong (tim rong nhat, khong tran) -> "tranh duoc" / "khong tranh duoc"."""
+import sys, os, random, collections
+A = [a for a in sys.argv[1:] if not a.startswith("--")]; D = os.path.dirname(os.path.abspath(__file__)); G = sys.argv[sys.argv.index("--goc") + 1] if "--goc" in sys.argv else os.path.abspath(os.path.join(D, "../../..")); A = [a for a in A if a != G]
+sys.path[:0] = [G + "/nao_pro", G + "/do_dac/thu_nua_o/di_ray"]; sys.dont_write_bytecode = True
+import ray, lai_ray, mo_phong as mp
+from ray import NO, COT, HANG, VEC, Mang, TheoRay, chong
+V = 333.8; o_khung = ray.o_khung
+
+
+def canh(seed):
+    """-> luoi, o xuat phat, [(o bom, gio tha)], [(gio, dich)]"""
+    rd = random.Random(seed); p = rd.choice((.05, .12, .2)); luoi = "".join(rd.choice("12") if rd.random() < p else "0" for _ in range(NO)); tr = [i for i in range(NO) if luoi[i] == "0"]
+    s = rd.choice(tr); B = []; t = -2.6
+    while t < 4.5: t += rd.expovariate(rd.choice((2.5, 4, 6))); B.append((rd.choice([i for i in tr if i != s or t > .5]), t))
+    d = [(0, rd.choice(tr))]; t = 0
+    while t < 5: t += rd.choice((.1, .3, .8, 1.5)); d.append((t, rd.choice(tr)))
+    return luoi, s, B, d
+
+
+def phu(luoi, o, tam=6):
+    L = [(o, 0)]
+    for dc, dr in VEC:
+        for k in range(1, tam + 1):
+            c, r = o % COT + dc * k, o // COT + dr * k
+            if not (0 <= c < COT and 0 <= r < HANG) or luoi[r * COT + c] != "0": break
+            L.append((r * COT + c, k))
+    return L
+
+
+def chay(seed, dai=5., kmax=3, bd=.116, kt=.03, toc=1.0, vet=False, moi_nhip=None):
+    """mot canh -> (cac khung dinh, nhat ky tung nhip, vet neu can)"""
+    luoi, s, BB, dich = canh(seed); rd = random.Random(seed + 7); B = mp.Than(s % COT * 40 + 20., s // COT * 40 + 20.); th = TheoRay(); la = lai_ray.LaiRay(); hl = giu = None; dq = []; t = tn = 0.; hits = []; D_ = []; L = []; con = []; qi = 0; tia = []; P = {}
+    f = lambda o: P.setdefault(o, phu(luoi, o))
+    while t < dai:
+        t += mp.KHUNG
+        while qi < len(BB) and BB[qi][1] <= t:
+            o, a = BB[qi]; qi += 1; c, r = o % COT * 40 + 20, o // COT * 40 + 20
+            if any(z[0] == o for z in con) or abs(c - B.x) + abs(r - B.y) < 90: continue      # khong tha sat than (bay kin la chuyen khac)
+            con.append([o, a + 2.975])
+        no = {z[0]: z[1] for z in con}
+        for o in sorted(no, key=no.get):
+            for q, _ in f(o):
+                if q in no and no[q] > no[o]: no[q] = no[o]
+        for z in list(con):
+            if no[z[0]] <= t:
+                con.remove(z)
+                for q, k in f(z[0]): tia.append((q, no[z[0]] + .033 * max(k - 1, 0), no[z[0]] + .033 * max(k - 1, 0) + .55))
+        tia = [z for z in tia if z[2] > t]
+        while dq and dq[0][0] <= 0: hl = dq.pop(0)[1]
+        for z in dq: z[0] -= 1
+        bom = {z[0] for z in con}; B.bom(bom); B.di(hl, V * mp.KHUNG, luoi, bom); S = chong(B.x, B.y, {o for o, a, b in tia if a <= t <= b})
+        if S >= 316: hits.append((round(t, 3), round(B.x, 1), round(B.y, 1), round(S), th.ly))
+        if t < tn:
+            if vet: L.append((round(t, 3), hl, round(B.x, 1), round(B.y, 1), round(S)))
+            continue
+        tn = t + rd.uniform(.007, .013); o = [d for a, d in dich if a <= t][-1]; kh = [[] for _ in range(NO)]
+        for q, a, b in tia: kh[q].append((a - bd, b + kt))
+        for z, a in no.items():
+            if z in bom:
+                for q, k in f(z): kh[q].append((a + .033 * max(k - 1, 0) - bd, a + .033 * max(k - 1, 0) + .55 + kt))
+        kh = [ray._gop(k) for k in kh]
+        m = Mang([c == "0" for c in luoi], bom, kh, t, V * toc, {q for q in o_khung(B.x, B.y) if q in bom and q in B.duoi}, luoi); r = th.nhip(m, B.x, B.y, giu, o); h = la.nhip(r, B.x, B.y, giu, t, V * toc)
+        if moi_nhip: moi_nhip(m, B.x, B.y, giu, th, r)
+        D_.append((t, th.ly, r.bac if r else None, bool(r and (r.bi or r.cuu)), r is None, h, B.x, B.y, giu))
+        if vet: L.append((round(t, 3), hl, round(B.x, 1), round(B.y, 1), round(S), th.ly, "bac", r and r.bac, "song", r and r.song, "phim", h, "doi", r and r.doi, "lui", r and r.lui, "k", r and r.k, getattr(th, "vi", ""), r and r.d[r.k:r.k + 4]))
+        if h != giu:
+            k = 0; u = rd.random()
+            for k, p in mp.TRE:
+                u -= p
+                if u < 0: break
+            k = 5 if giu is None and hl is None else min(k, kmax); giu = h; dq = [z for z in dq if z[0] < k] + [[k, h]]      # dang dung yen bam lai: khung 5 khung
+    return hits, D_, L
+
+
+def phan_loai(seed, t0, **kw):
+    """ca dinh luc da bao bi: tai cac moc 1,2 .. 0,1 s truoc luc dinh, tim RONG NHAT (bac 1, 2, quay dau, khong tran) tu cho dung -> moc muon nhat con loi song"""
+    ra = []
+    def nhin(m, x, y, giu, th, r):
+        if t0 - 1.2 <= m.now < t0: ra.append((round(t0 - m.now, 2), any(m.tim(None, x, y, giu, bac=b, quay=True) is not None for b in (0, 1)), th.ly))
+    chay(seed, moi_nhip=nhin, **kw); con = [z for z in ra if z[1]]; dau_bi = next((z[0] for z in ra if z[2] == "bi"), None)
+    return "con loi lan cuoi %s s truoc, bat dau bi %s s truoc" % (con[-1][0] if con else None, dau_bi)
+
+
+def main():
+    kw = {k: float(v) for k, v in (z.split("=") for z in A[2:])}; kw["kmax"] = int(kw.get("kmax", 3)); C = collections.Counter(); R = []
+    for s in range(int(A[0]), int(A[1])):
+        h, D_, _ = chay(s, **kw); C["canh"] += 1; C["nhip"] += len(D_); C["phim None"] += sum(d[5] is None for d in D_); C["khong tuyen"] += sum(d[4] for d in D_); C["nhip bi"] += sum(d[3] for d in D_); C["nhip do"] += sum(d[1] == "do" for d in D_); dot = []
+        for z in h:
+            if not dot or z[0] - dot[-1][-1][0] > .1: dot.append([z])
+            else: dot[-1].append(z)
+        for q in dot:
+            tr = [d for d in D_ if q[0][0] - .3 <= d[0] <= q[0][0] + 1e-6]; bi = any(d[3] or d[4] for d in tr); C["DINH luc da bao bi" if bi else "DINH luc bao SONG"] += 1; R.append((s, bi, q[0], len(q), max(z[3] for z in q), collections.Counter((d[1], d[2]) for d in tr).most_common(4)))
+    print({k: v for k, v in kw.items()}, dict(C))
+    for r in R:
+        if not r[1] or "--phan-loai" in sys.argv: print("  ", "SONG" if not r[1] else "bi", r[0], r[2:], phan_loai(r[0], r[2][0], **kw) if r[1] else "")
+
+
+if __name__ == "__main__": main()

@@ -64,6 +64,87 @@ def hat_sai(R, dk):
     return sum(not dk(r) for r in R)
 
 
+def san(lua=(), bom=(), x=None, y=None, tuong=(), now=0.0):
+    """Mang san gia: lua = [(o, tu, toi)] la LICH (da chua san)"""
+    K = [[] for _ in range(NO)]
+    for o, a, b in lua: K[o].append((a, b))
+    return ray.Mang([i not in tuong for i in range(NO)], set(bom), K, now, V, set(ray.o_khung(x, y)) & set(bom) if x is not None else (), "".join("1" if i in tuong else "0" for i in range(NO)))
+
+
+def ca_soi1(H):
+    """ca tay lay tu soi code vong 1 (23/12/2026, script do_dac/thu_nua_o/di_ray/soi1/)"""
+    # 16 (t3 G): chay phai tren duong duoi hang 5, o cheo (11, 6) co bom, hang 5 chay: lo qua giua o la game KEO len giua lan -> dinh
+    m = san([(O(c, 5), .2, .9) for c in range(COT)], [O(11, 6)]); n = nut_n(10, 5); R = [chay(360, 228.5, 0, O(10, 5), [(O(c, 5), .45, 1.2) for c in range(COT)], bom=(O(11, 6),), hat=h) for h in H]
+    ca("16. o cheo truoc bi chan canh hang chay: khong dung o do", not any(m._dung_duoc(n, 0, .15, b) for b in (0, 1)) and all((z := m.tim([n], 395, 228.5, 0, bac=b, can_sach=False)) is None or z.d[-1].n != n or z.d[-1].den >= .9 for b in (0, 1)) and max(r["lon"] for r in R) < 316, "chong lon nhat %.0f" % max(r["lon"] for r in R))
+    # 17 (t9): than (26; 407,8) dung lech khoi cuoi tuyen, cho DUNG THAT sap chay
+    m = san([(O(0, 10), .045, .6), (O(1, 10), .012, .56)]); t = ray.Tuyen([ray.Diem(nut_d(0, 9, 0), 37., 380., -.1, ray.INF, 1)], None); th = ray.TheoRay(); th.t = t; k_ = m.kiem(t, 26, 407.8, giu=None); u = th.nhip(m, 26, 407.8, None, None); h_ = lai_ray.LaiRay().nhip(u, 26, 407.8, None, 0., V)
+    ca("17. dung doi lech nut, cho dung that sap chay: khong giu tuyen, bam ngay", not k_[0] and u is not t and h_ is not None, "kiem %s, ly %s, phim %s" % (k_, th.ly, h_))
+    # 18 (t2 A): doi phim ngay cho dang dung ma phim cu con troi 9,5 px vao hang chay
+    xau = []; nh = 0
+    for a in (.0, .01, .02, .03, .05):
+        for y in (222, 225, 228):
+            m = san([(O(c, 6), a, .9) for c in range(COT)])
+            for b in (0, 1):
+                t = m.tim([nut_n(9, 5)], 277, y, 2, bac=b)
+                if t and t.d[0].h != 2 and t.cho < .02: nh += 1; max(chong(277, y + e, [O(6, 6), O(7, 6)]) for e in (0, 2.8, 5.6, 9.5)) >= 316 and xau.append((a, y, b))
+    R = [chay(277, y, 2, O(9, 5), [(O(c, 6), a + .116, 1.0) for c in range(COT)], hat=h) for h in H[:20] for y in (205, 212) for a in (.02, .05)]
+    ca("18. doi phim tai cho con troi phim cu vao hang chay", not xau and max(r["lon"] for r in R) < 316, "nhan %d tuyen, xau %s; chong lon nhat khi chay %.0f" % (nh, xau[:3], max(r["lon"] for r in R)))
+    # 19 (t4 L): ep phim vao bom sap no (o cheo): no xong thi TRUOT vao chinh tia cua no
+    m = san([(O(7, r), .05, .9) for r in range(5, 10)], [O(7, 5)], tuong=(O(6, 5),)); ca("19. ep phim vao cho ket canh bom sap no: khong duoc nhich", not m.nhich_duoc(277, 260, 3, 20.), "")
+    # 20 (t3 H): vua cat mot o xong ma dich doi / tuyen hong thi khong cat lan hai lien
+    dem = xau = 0
+    for hat in range(120):
+        rd = random.Random(hat); bom = {rd.randrange(NO) for _ in range(30)}; tr = [i for i in range(NO) if i not in bom]; m0 = san(bom=bom); x0 = rd.choice([n for n in range(NO, ray._N) if m0.co(n) == 1]); B = mp.Than(*ray.VT[x0]); th = ray.TheoRay(); la = lai_ray.LaiRay(); giu = hl = None; t = 0.; cat = 0; cu = None; dich = rd.choice(tr); B.bom(bom); luoi = "0" * NO; hen = .15
+        while t < 2.5:
+            t += .01
+            if t > hen: hen = t + .15; dich = rd.choice(tr)
+            m = ray.Mang([True] * NO, bom, [()] * NO, t, V); u = th.nhip(m, B.x, B.y, giu, dich); giu = la.nhip(u, B.x, B.y, giu, t, V); B.di(giu, V * .01, luoi, bom)
+            p = u.d[u.k] if u and u.k < len(u.d) else None
+            if p is not None and p is not cu:
+                if p.n >= ray._G: cat = 0
+                elif p.n < 0 and u.k and u.d[u.k - 1].n >= 0: dem += 1; xau += cat; cat = 1
+                cu = p
+    ca("20. cat xong doi dich lien tuc: khong cat hai lan lien", dem > 20 and not xau, "%d lan cat, cat lien %d" % (dem, xau))
+    # 21 san.cam_qua; mon hai duoi chan; san gap cam bac 2; dong ho lui thi xoa
+    class S_: pass
+    s = S_(); s.bong = set(); s.di = [True] * NO; s.di[O(5, 5)] = False; s.luoi = "0" * NO; s.khoang = [()] * NO; s.khoang[O(9, 9)] = [(5., 5.5)]; s.now = 0.; s.v = V; s.cam_qua = {O(9, 9)}; m = ray.Mang.tu_san(s, (), 220, 220); g = m.tim([nut_d(8, 5, 0)], 220, 220, None); s.gap_bien = True; mg = ray.Mang.tu_san(s, (), 220, 220)
+    ca("21a. tu_san: o cam_qua coi nhu dang chay, mon hai duoi chan duoc di ra, san gap cam bac 2", m.khoang[O(9, 9)][0][0] < 0 and s.khoang[O(9, 9)] == [(5., 5.5)] and bool(g) and mg.gap, "")
+    th = ray.TheoRay(); th.now = 500.; th.bo_qua = (O(9, 5), 500.); la = lai_ray.LaiRay(); la.t_cu = la.t_song = 500.; m = san([(O(6, 6), .05, .9), (O(7, 6), .05, .9), (O(8, 6), .05, .9)]); u = th.nhip(m, 260, 231, 0, O(9, 5)); la.nhip(u, 260, 231, 0, .02, V); ca("21b. dong ho lui (tran moi): trang thai cu bi xoa", th.ly == "moi" and u.dich == O(9, 5) and la.t_song < 1, th.ly)
+    # 22 #6: het ngan sach nhip thi KHONG mo `cuu`
+    ns = ray.NGAN_GAP, ray.NGAN, ray.NGAN_DO; ray.NGAN_GAP = 1; ray.NGAN = 0; ray.NGAN_DO = 0; th = ray.TheoRay(); lua = [(O(c, r), .3, .9) for c in range(3, 12) for r in range(2, 10)]; u = th.nhip(san(lua), 277, 220, None, None); ray.NGAN_GAP, ray.NGAN, ray.NGAN_DO = ns; ca("22. het ngan sach nhip = DO, khong mo tuyen cuu", th.ly == "do" and u is not None and not u.cuu, "ly %s" % th.ly)
+
+
+def ca_doi(H):
+    """nguoi dung 23/12 (slide): "Duoi 0,1 giay dung, lau hon nhich dai" """
+    # dang chay xuong duong phai cot 6 toi cho phai doi: hang 6 chay san, tat sau; dai = giay phai doi
+    def thu(du, tuong=()):
+        ra = []
+        for h in H:
+            g = (260 - 100 - 24) / V; r = chay(277, 100, 2, O(6, 9), [(O(c, 6), -.5, g + du - .03) for c in range(COT)], tuong=tuong, hat=h, dai=1.6); ph = r["ph"]; dung = 0.; lui = 0.
+            for (a, p), (b, _) in zip(ph, ph[1:] + [(1.6, 0)]):
+                if p is None and a > 0.01: dung += b - a
+            y0 = None
+            for t_, x_, y_ in r["vet"]:
+                if y_ > 245: break
+                y0 = y_ if y0 is None else max(y0, y_); lui = max(lui, y0 - y_)
+            ra.append((dung, lui, r["lon"]))
+        return ra
+    HAI = tuple(O(c, r) for c in (5, 8) for r in range(HANG))      # chi con hai cot 6, 7: khong co loi vong, buoc phai doi
+    for ten, du, tuong, dk in (("23. doi 0,05 s: dung yen, khong quay dau", .05, HAI, lambda d, l: l < 6), ("24. doi 0,25 s, co quang nhich dai: nhich tu nua o", .25, HAI, lambda d, l: l >= 20), ("25. doi 0,25 s, khong co quang nhich (hai dau bi chan): dung yen, khong rung", .25, "kin", lambda d, l: d > .05 and l < 12)):
+        if tuong == "kin": R = thu_kin(H)
+        else: R = thu(du, tuong)
+        s = sum(not dk(d, l) for d, l, _ in R); ca(ten, s <= 2 and max(z[2] for z in R) < 316, "hat lech luat %d / 40; giay nha phim giua %.2f, lui giua %.0f px, chong lon nhat %.0f" % (s, sorted(z[0] for z in R)[20], sorted(z[1] for z in R)[20], max(z[2] for z in R)))
+
+
+def thu_kin(H):
+    """hoc mot o: dung o duong phai (6, 5), tren (6, 4) (7, 4) la tuong, duoi (hang 6) dang chay them 0,25 s"""
+    ra = []
+    for h in H:
+        r = chay(277, 220, None, O(6, 8), [(O(c, 6), -.5, .25) for c in range(COT)], tuong=tuple(O(c, 4) for c in range(COT)) + (O(5, 5), O(8, 5)), hat=h, dai=1.2); V_ = [(x_, y_) for t_, x_, y_ in r["vet"] if t_ < .2]
+        d = sum(b - a for (a, p), (b, _) in zip([(0., None)] + r["ph"], r["ph"] + [(1.2, 0)]) if p is None); ra.append((d, max(abs(x_ - 277) + abs(y_ - 220) for x_, y_ in V_), r["lon"]))
+    return ra
+
+
 def main():
     H = range(HAT)
     # 1 mot ben chay: chay doc C7|C8 (cot 6 | 7), cot 6 chay
@@ -165,6 +246,7 @@ def main():
     ca("14. doi tia khong nha het phim, khong dinh", max(nha) == 0 and max(it) < 316, "lan nha nhieu nhat %d, chong lon nhat %.0f" % (max(nha), max(it)))
     # 15 lech 2,4 px ve hang sap chay: sua NGAY
     m = ray.Mang([True] * NO, (), [[(.05, .9)] if o // COT == 6 else [] for o in range(NO)], 0.0, V); t = m.tim([nut_d(9, 5, 0)], tu=(nut_g(5, 5, 1), 0.0, 0)); t.k = 1; ca("15. lech 2,4 px ve hang sap chay: phai nhich len ngay", m.sua_song(t, 260, 230.9) == 3 and m.sua_song(t, 260, 229.5) is None, "chong o cho lech %.0f px2" % chong(260, 230.9, [O(6, 6)]))
+    ca_soi1(H); ca_doi(H)
     # 10 bien con lai tung loai nut khi cong troi p95
     print("\nBIEN CON LAI (px2 toi 316; am = dinh). lech = lech vuong goc ve phia chay; troi p95 sau bu: duong doc 4,4 px, duong ngang 5,6 px")
     for ten, x, y, chay_, dx, dy, tr in (("doc, cot XA chay", 277, 220, [O(7, 5)], 1, 0, 4.4), ("doc, cot GAN chay", 277, 220, [O(6, 5)], -1, 0, 4.4), ("ngang, hang duoi chay", 260, 228.5, [O(6, 6)], 0, 1, 5.6), ("ngang, hang tren chay", 260, 228.5, [O(6, 5)], 0, -1, 5.6), ("giao diem, 2 o ben gan", 277, 228.5, [O(6, 5), O(6, 6)], -1, 0, 4.4), ("giao diem, 2 o ben xa", 277, 228.5, [O(7, 5), O(7, 6)], 1, 0, 4.4), ("giao diem, 2 o duoi", 277, 228.5, [O(6, 6), O(7, 6)], 0, 1, 5.6)):

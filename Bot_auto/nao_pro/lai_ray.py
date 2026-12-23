@@ -29,11 +29,19 @@ def lech_vach(h, x, y):
 
 class LaiRay:
     """đếm: n_nhich = số lần nhích sửa để BÁM VẠCH; n_song = số lần nhích sửa để SỐNG; doi = giây đang đợi; s_ne = giây phải né khỏi chỗ đứng đợi vì nó sắp cháy; n_nha = số nhịp nhả hết phím"""
-    def __init__(self):
+    def __init__(self): self.xoa()
+
+    def xoa(self):
+        """về như mới: gọi lúc bắt đầu trận / hồi sinh; đồng hồ lùi hay nhảy quá 1 s thì `nhip` tự gọi"""
+        self.co_y = False                                     # True = nhịp vừa rồi trả None vì CỐ Ý đứng yên (đợi tia), không phải mất phím: nơi gọi đừng coi là "mất phím, bỏ khúc đã chốt"
         self.t_re = -9.0; self.t_song = -9.0; self.n_song = 0; self.t_cu = None; self.nhip_tb = 0.0095; self.n_nhich = 0; self.sua = None; self.an = True; self.cho_ngang = False; self.cu = None; self.truoc = (0.0, 0.0)      # sua = (phím vuông góc, giờ bắt đầu, đã thấy thân dạt chưa); an = lần đổi phím trước đã thấy ăn
         self.doi = 0.0; self.lui = None; self.goc = 0.0; self.lui_khoa = None; self.s_ne = 0.0; self.n_nha = 0
 
     def nhip(self, t, x, y, giu, now, v):
+        if self.t_cu is not None and not -1e-6 <= now - self.t_cu <= 1.0: self.xoa()
+        h = self._nhip(t, x, y, giu, now, v); self.co_y = h is None and t is not None; return h
+
+    def _nhip(self, t, x, y, giu, now, v):
         if self.t_cu is not None and 0.002 < now - self.t_cu < 0.03: self.nhip_tb += 0.1 * (now - self.t_cu - self.nhip_tb)
         self.t_cu = now
         self._nhin(t.d[min(t.k, len(t.d) - 1)].h if t is not None else None, x, y, now)
