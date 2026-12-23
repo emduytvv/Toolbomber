@@ -1,0 +1,9 @@
+**CÓ lỗi NẶNG chặn lô 3–4 trận.** Kết luận B, giữ bản sửa nhưng phải sửa thêm.
+
+- Bom chặn lúc lùi có thể khiến bot đứng chịu tia. Mẫu thử chọn riêng có 39/93 ca dính trước khi cứu.
+- Thêm tường chéo phía sau khiến hao Đinh tăng từ 17 lên 130/140 ca.
+- Space trung bình sớm hơn 6,88 ms. Riêng 102 ca chậm hơn thì chậm trung bình 81,08 ms.
+
+[Báo cáo soi vòng 3 — 20 dòng](./Bot_auto/tai_lieu/phan_tich/20261222_dinh_khong_khien_soi3.md)
+
+Đã kiểm lại tám phát hiện yêu cầu. Chưa đo trong trận thật. Không sửa code, không commit. Các lệnh nặng chạy tuần tự qua `nang.sh`, có cảnh báo hệ thống từ chối hạ ưu tiên `nice`.

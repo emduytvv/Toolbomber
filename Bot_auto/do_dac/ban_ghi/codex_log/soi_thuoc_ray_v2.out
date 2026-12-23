@@ -1,0 +1,13 @@
+Đã viết [báo cáo soi vòng 2](tai_lieu/phan_tich/20261223_thuoc_ray_soi2.md), đủ 40 dòng và dấu kết thúc.
+
+**Kết luận B — giữ bản sửa, chưa chép vào `cham/`.**
+
+- Tự kiểm đạt 70/70. Tái lập đúng số nền cả hai lô.
+- Kiểm 18 khúc vi và 18 khúc được miễn. Phát hiện bốn lượt Đinh xịt vẫn được miễn.
+- Lô 27 có 22,087 giây thuộc ba nhóm ngoài tử số.
+- Vệt chạy vòng vẫn đạt điểm đẹp. Dung sai cắt cần tách khỏi đánh giá lệnh bấm.
+- Đính chính nhận xét vòng trước về trục ngang.
+
+Chưa có vệt ray thật để xác nhận tỷ lệ cắt đúng trong game.
+
+Chỉ viết báo cáo. Không sửa code, không commit, không đụng game.

@@ -1,0 +1,11 @@
+Đã viết [báo cáo soi vòng 2](./Bot_auto/tai_lieu/phan_tich/20261223_thiet_ke_di_ray_soi2.md), đủ sáu câu và có dấu `<!-- DU -->`.
+
+**Kết luận B — Giữ nhưng phải sửa thêm.** Chưa đủ căn cứ đánh lô thật.
+
+Ba nhóm lỗi nặng cần xử lý trước:
+
+- An toàn khi thử bom, nổ lây, chốt ô và tìm đường thoát.
+- Quyền điều khiển, bàn giao giữa các việc và giữ hẹn nối.
+- Thước đo và bộ lọc. Bộ lọc hiện chỉ yêu cầu tối thiểu 63 ca tay, trong khi thiết kế yêu cầu 347.
+
+Đã kiểm lại số bản ghi lô 27. Không chạy game, không đọc cây gói 1, không sửa code hay thiết kế, không commit. Số mô phỏng gói 1 lấy từ bản bàn giao.

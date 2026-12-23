@@ -1,0 +1,10 @@
+Đã viết [báo cáo soi vòng 2](./Bot_auto/tai_lieu/phan_tich/20261222_dinh_khong_khien_soi2.md), đúng 25 dòng.
+
+**Kết luận B — giữ nhưng phải sửa thêm.**
+
+- 16 ca hao mới đều đã tiêu Đinh. Mô phỏng dọn ngay vẫn sót 6/16.
+- Bộ nhận trễ có thể nhận nhầm Đinh khi hai lệnh chồng thời gian chờ.
+- Kiểm bẫy còn lọt 4/4 ca đã thấy hoặc đã bấm Đinh.
+- Phương án thử trong bộ nhớ đạt **0 dính, 1 hao trên 900 ca**.
+
+Chưa đo mức sót thật của `6f152de`. Không chạy game, không sửa code, không commit. Các lệnh nặng đều qua `nang.sh`. Hệ thống từ chối hạ mức ưu tiên `nice`, nhưng các phép kiểm đã chạy xong.

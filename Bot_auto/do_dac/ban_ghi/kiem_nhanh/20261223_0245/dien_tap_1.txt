@@ -1,0 +1,10 @@
+hat 1019 dinh 0 het duong 1
+   53.14 pro_vong {'gio': 58.14, 'vi': 'xong', 'tha': 2, 'du': 2, 'o': 124, 'p': 0.27, 'x': 1.67, 'bac': ''}
+   53.14 pro_duong_khong {'gio': 58.14, 'o': 124, 'vi': 'hai_tia', 'viec': 'cho'}
+   53.16 pro_duong_khong {'gio': 58.16, 'o': 124, 'vi': 'het_lan', 'viec': 'don'}
+   53.22 pro_duong_khong {'gio': 58.22, 'o': 109, 'vi': 'noi_giua', 'viec': 'don'}
+   53.24 pro_duong_khong {'gio': 58.24, 'o': 109, 'vi': 'het_lan', 'viec': 'don'}
+   53.31 pro_duong_khong {'gio': 58.31, 'o': 108, 'vi': 'hai_tia', 'viec': 'don'}
+   53.34 pro_het_duong {'gio': 58.34}
+XONG 1013 1026 dinh 0 het duong 1 vang 0
+MA 0 GIAY 935

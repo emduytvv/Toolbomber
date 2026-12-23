@@ -1,0 +1,16 @@
+Đã sửa xong **thiết kế đi theo ray sau soi vòng 1**.
+
+- [Bản thiết kế đã sửa](./Bot_auto/tai_lieu/thiet_ke/di_theo_ray.md)
+- [Báo cáo và bảng đối chiếu từng phát hiện](./Bot_auto/tai_lieu/phan_tich/20261223_thiet_ke_di_ray_sua1.md)
+
+**Kết quả tự kiểm**
+- Phần A còn 42 dòng.
+- Bốn ca cắt giữ nguyên toạ độ.
+- Đã đối chiếu 55 dòng nghĩa vụ ở B8 với mã nguồn `76d4c56`.
+- `git diff --check` không báo lỗi.
+
+**Ba quyết định vẫn chờ bạn** gồm thứ tự gói 2–3, cách tính việc bắt buộc vào giữa ô và cách xử lý đường cụt. Hằng số lái cùng động học cắt góc vẫn chờ số gói 1 và thử game thật.
+
+Tôi ghi riêng một điểm cần kiểm tra khi đóng bảng V trong báo cáo, chưa sửa thiết kế cho trường hợp này.
+
+Chỉ thay đổi hai tệp Markdown được giao. Không sửa code, thông số hay thước. Không chạy kiểm dài, mở game hoặc commit.

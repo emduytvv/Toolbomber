@@ -1,0 +1,9 @@
+Đã ghi [báo cáo soi vòng 2](tai_lieu/phan_tich/20261223_di_khe_soi2.md), đủ 40 dòng và phân loại đủ 17 ca SAI.
+
+**Kết luận B — Giữ lõi, phải sửa thêm. CÓ lỗi NẶNG chặn lô tập 3 trận.**
+
+- Ba mốc 226/228/230 ms đã hết lỗi. Tái hiện được cả 4 biến thể nguy hiểm mới.
+- 37 cặp cảnh mới cho tỷ lệ nửa ô tăng 27,62% → 56,54%. Lượt máy trong vùng nổ giảm 29 → 25. Không dính, không bí.
+- Tắt cả hai công tắc khớp nền ở 3.015 nhịp đã kiểm.
+
+Chưa có trận thật bật cả hai cờ để xác nhận nguy cơ chết thực tế. Không sửa code, không chạm game, không commit.

@@ -1,0 +1,13 @@
+Đã viết [báo cáo soi thiết kế đi theo ray](Bot_auto/tai_lieu/phan_tich/20261223_thiet_ke_di_ray_soi1.md), đủ sáu câu hỏi và bảng đối chiếu CHOT.
+
+**Kết luận C — Chưa dựng được nguyên văn.** Có 26 phát hiện NẶNG và 5 VỪA.
+
+- B1–B3 cần sửa hình học giao điểm, vùng nguy và cách tính giờ thoát.
+- B5–B9 cần sửa thời điểm chốt hướng, cửa an toàn và bàn giao giữa ray với nối cũ.
+- B10–B11 cần sửa thước và thứ tự lọc trước khi đánh thật.
+
+Đã đo 30 trận. Thước nháp mới nhất cho lô 27 có **341 lần rời vô cớ, 55,2 lần/phút**. Chưa trận nào đạt 2 lần/phút.
+
+Bàn tay nền đạt 347/347. Chưa kiểm được ray thật và CPU của nó.
+
+Chỉ tạo báo cáo. Không sửa code, không commit, không đụng game hoặc cây gói 1.

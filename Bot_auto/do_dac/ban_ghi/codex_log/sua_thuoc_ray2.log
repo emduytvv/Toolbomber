@@ -1,0 +1,649 @@
+Warning: -c/--config for model_reasoning_effort is deprecated. Use --effort <LEVEL>.
+OpenAI Codex v0.180.0-alpha.5
+--------
+workdir: /Users/duy/Toolbomber
+model: gpt-6.3-astra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a2a1b7-9e3f-7b70-bd4f-421a67007f1b
+--------
+user
+Bạn là PHIÊN CODEX SỬA hạ tầng đo của não HLM36 (nối phiên đã sửa thước vòng 1; KHÁC phiên soi). Việc: sửa thước nháp "đi theo ray" vòng 2 theo báo cáo soi vòng 2 và số đo mới. ~40 phút. Viết tiếng Việt có dấu, câu ngắn. Đường dẫn tính từ ~/BomberTool/Bot_auto.
+
+ĐỌC TRƯỚC: tai_lieu/phan_tich/20261223_thuoc_ray_soi2.md (đọc hết, nhất là mục "Phán quyết Claude chính" ở cuối); tai_lieu/phan_tich/20261223_luat_va_vat.md (LUẬT VA VẬT đo từ 183 bản ghi: khung va vật 40 × 40 px quanh (x, y); mục "Câu 3", "Câu 4", "Câu 5"); tai_lieu/ban_giao/ray_goi1_ban_giao.md dòng 16–33 và 50–63 (bot ray chạy thử: thước và ray đang gọi tên khác nhau cho cùng một khúc); đề bài vòng 1 tai_lieu/de_bai/codex_sua_thuoc_ray.txt và báo cáo của chính bạn tai_lieu/phan_tich/20261223_thuoc_ray_sua1.md.
+BẢN ĐANG CÓ: commit 46abea9 của do_dac/thu_nua_o/di_ray/do_ray_nhap.py (PHIEN_BAN "ray-nhap-20261223-sua1", tự kiểm 70 / 70). Bản để so: chính nó trước khi sửa (chạy lấy số TRƯỚC rồi mới sửa).
+
+VIỆC PHẢI SỬA: CHỈ các phát hiện Claude chính đánh ĐÚNG ở soi vòng 2: 8 (thêm ca), 19, 20, 21, 23, 24, 25, 26, 27, 28; phát hiện 22 dùng làm số ĐỐI CHIẾU. Ghi lại ngắn từng việc để khỏi hiểu lệch:
+1. LUẬT VA VẬT (đổi so với đề vòng 1, vì nay đã đo): bom được miễn chặn khi nó HIỆN RA lúc khung 40 × 40 quanh (x, y) đang đè lên ô của nó, kể cả bom MÁY, cho tới khi khung rời hẳn ô đó; sau đó cứng như tường. Bỏ luật vòng 1 "chỉ miễn quả của mình, theo thân 32 × 15". `co_duong` / kẹp / cụt / đủ 4 ô đều dùng luật này. Bom đang lăn / bay: coi như chặn, đếm riêng số mẫu dính tới nó.
+2. (#21, #44 của soi thiết kế vòng 2) Bảng cắt tham chiếu theo số đo: cả bốn ca đổi hướng ở đúng tâm ô Q (cx, cy), game tự kéo; ca 2, 4 ở ngoài đường tới 48,5 px. "Cắt đúng một ô" = hai đường khác trục cùng kề Q, đúng một ô chéo bị chặn, P chỉ ở trong Q (ca 2, 4 cho thêm 7,5 + 2 px ở ô trên Q), đi qua vùng tâm Q, đúng THỨ TỰ đoạn (rời đường → về tâm → ra đường mới), không vòng ngược. Tách thành các nhãn riêng: cắt đúng · cắt dài quá (vượt quãng chuẩn của ca đó + dung sai) · cắt sang ô thứ hai · hai lần cắt liền. In riêng, không gộp, hai cột: lúc cắt có đè ô chặn theo khung 40 không (không được có), và lúc cắt Q hoặc ô kề có tia chồng thân ≥ 316 px² không. Thước KHÔNG suy "bấm sai" từ lệch hình.
+3. (#22) Dung sai: giữ ±2,5 / ±2,3 px để xác nhận ĐANG TRÊN VẠCH. Ở điểm rời và điểm gãy của khúc cắt in thêm cột "gần đúng" theo dung sai đối chiếu 4,3 / 4,6 px (hai lần rẽ đầu) và 5,6 px (rẽ cuối theo y). Không miễn tự động.
+4. (#19) Lượt Đinh mở rồi xịt (chưa đặt): nhóm RIÊNG "Đinh xịt", không vào nhóm chạm / Đinh, không tự cộng vào "không lý do"; in lần, giây, px.
+5. (#20) Kẹp và cụt xét theo TỪNG Ô của khúc rời: chỉ phần đi qua ô kẹp / cụt thật mới được nhãn đó, phần còn lại xét tiếp. Bom vừa hiện dưới khung (việc 1) không được làm sai phép nối: hai ca 040409 giây 143,201 và 095952 giây 39,224 phải hết là "cụt".
+6. (#8) Thêm ca tự kiểm D → O → D băng ngang từ (203, 220) tới (237, 220) giữa hai ô chặn trên / dưới.
+7. (#23) Đủ mẫu theo từng mảng và từng trận; in giây chưa lên đường lần đầu, px / s, % px trên đường so với MỌI px, trước khi gộp. Mảng 7 px trên đường rồi đứng 10 s không được ra "0 lỗi, 100 %".
+8. (#24) Thêm số bắt chạy lặp: số ô khác nhau đã qua mỗi 10 s; quãng (px) chạy lại đúng cạnh vừa chạy trong 1 s; số vòng kín lặp lại. Ca tự kiểm: lắc 12 px trong một ô, sáu vòng vuông cạnh 80 px.
+9. (#25, #26, #27) In RIÊNG từng phần, giây + px, không trừ ngầm khỏi tử số: trước lần lên đường đầu; lệch nhỏ ngắn; lệch sát kéo dài (> 40 px; xét đủ hai mép dải, ca 100621 giây 55,216–56,584); hết trận khi còn ở ngoài (tách khỏi mất mẫu; dòng "đứt vệt" phải đếm đúng); việc giữa ô; Bóng điều khiển; cắt quá. Thêm một dòng tổng "giờ ở ngoài đường, mọi lý do" để mọi phần cộng lại bằng giờ pha đánh.
+10. ĐỐI CHIẾU VỚI BOT RAY (mới): dữ liệu chạy thử của gói 1 ở /private/tmp/claude-501/s/072625228524/scratchpad/ray_goi1/ (`san_TRAN.pkl`, `r_TRAN_hHAT*.pkl`; cách đọc và cách gói 1 gắn nhãn tuyến "cat" / "thang" / "len": /Users/duy/Toolbomber/.claude/worktrees/di-ray/Bot_auto/do_dac/thu_nua_o/di_ray/do_goi1.py hàm `mang`, `ly_ray`; CHỈ ĐỌC, một agent đang sửa cây đó và có thể đang ghi đè các pkl: ghi lại giờ sửa của file bạn dùng, file hỏng thì bỏ bước này và báo). Lập bảng chéo: nhãn của ray × nhóm của thước, hạt 1, ba trận. Khúc nào ray gọi "đi thẳng giữa ô" hoặc "cắt" hợp lệ mà thước xếp "không lý do": xem từng loại, thước sai thì sửa thước, ray sai thì GHI vào báo cáo (không sửa ray). Đích: sau sửa, số khúc lệch nhãn không giải thích được ≤ 5 % số khúc.
+11. (#28) Đường dẫn: lấy thư mục gốc dự án theo vị trí file sao cho chạy được cả ở do_dac/thu_nua_o/di_ray/ lẫn khi chép sang cham/ (thử bằng cách nạp từ một bản chép tạm trong /private/tmp có cùng độ sâu thư mục, không ghi vào cham/).
+12. Tự kiểm: giữ 70 ca (ca nào đổi kết quả vì luật mới thì ghi rõ), thêm ca cho từng việc 1–9; ca mới phải SAI trên bản 46abea9. Đổi PHIEN_BAN thành "ray-nhap-20261223-sua2". Chạy lại lô 26 và lô 27: bảng TRƯỚC / SAU.
+Phát hiện bị bác (SAI) hoặc GỢI Ý: KHÔNG làm. Thấy lỗi mới ngoài danh sách: ghi vào báo cáo, không tự sửa.
+KHÔNG làm: không đặt đích / ngưỡng đạt; không gọi não, không phát lại; không đổi quy ước "đang trên vạch" (17 ± 2,5 và 8,5 ± 2,3); không chép vào cham/; không sửa ray.py hay bất cứ file nào của cây .claude/worktrees/.
+
+Được sửa: do_dac/thu_nua_o/di_ray/do_ray_nhap.py.   Được đổi thông số: không có. Ngoài danh sách = KHÔNG đụng; buộc phải đụng thì dừng và báo.
+CẤM sửa (thước chấm, Claude chính giữ): Bot_auto/cham/ (cả quy_tac.json, kiem_nhanh.sh), nao_pro/dat_lo.py, nao_pro/dem_*.py, nao_pro/mo_tran.py,
+  nao_pro/do/loai_goc.py, nao_pro/do/gon.py, nao_pro/an_toan.py, truoc_tran.py, danh_lo.py, phong_lo.py, phong_khoa.py, bộ kiểm có sẵn (kiem_pro, kiem_canh,
+  dien_tap*, do/canh.py, do/tre.py) trừ việc THÊM ca bàn tay mới, san_boss/, nao_boss_moi/, nao/, mon/ (trừ khi đề cho), CLAUDE.md, CHOT.md, TIEN_DO.md, NOI_TIEP.md.
+  Ca bàn tay cũ: không sửa, không xoá.
+  Thêm: KHÔNG đụng tai_lieu/thiet_ke/di_theo_ray.md (phiên khác đang sửa).
+
+SỐ PHẢI ĐẠT: KHÔNG có ngưỡng tuyệt đối; so với bản 46abea9 trên cùng bảy trận.
+  Tự kiểm được: `~/SacNuocAutoClick/.venv/bin/python do_dac/thu_nua_o/di_ray/do_ray_nhap.py --tu-kiem` đúng hết + ca mới của bạn (ca mới phải SAI trên bản đang có); bảng chéo ở việc 10.
+  Không tự chấm: việc duyệt thước vào cham/ (Claude chính), Codex soi lại.
+  Không đạt thì KHÔNG tự chỉnh thông số cho đẹp: báo số thật.
+
+Kiểm dài: KHÔNG tự chạy kiem_nhanh / 160 lượt. Không ngồi chờ bằng sleep / vòng lặp.
+Lệnh nặng qua do_dac/nang.sh, mỗi lệnh chạy xong là thoát. Script tạm ở thư mục con mới dưới /private/tmp, chạy python -I, có `if __name__ == "__main__":`, không trùng tên module dự án.
+Không chạy / mở game, không gửi phím / chuột, không commit git, không tạo .bak, không in mật khẩu.
+PY = ~/SacNuocAutoClick/.venv/bin/python.
+
+BÁO CÁO: tai_lieu/phan_tich/20261223_thuoc_ray_sua2.md. VIẾT SỚM rồi bổ sung. Gồm: diff theo file : hàm; từng việc làm thế nào; mọi thay đổi NGOÀI đề (kể cả thông số);
+  số tự kiểm (số thật + lệnh); bảng trước / sau lô 26 và lô 27; bảng chéo với bot ray; điều còn lo; việc còn dở. Dòng cuối cùng: <!-- DU -->
+
+codex
+Tôi sẽ đọc báo cáo soi và số đo mới, xác nhận bản `46abea9`, rồi lấy số trước sửa. Tôi cũng sẽ kiểm tra giờ sửa của các tệp gói 1 để đối chiếu trên cùng một bộ dữ liệu.
+exec
+/bin/zsh -lc 'mktemp -d /private/tmp/hlm36_sua2.XXXXXXXX' in /Users/duy/Toolbomber
+ succeeded in 0ms:
+/private/tmp/hlm36_sua2.3wgjeOzY
+
+exec
+/bin/zsh -lc 'cd Bot_auto; export PY=~/SacNuocAutoClick/.venv/bin/python F=do_dac/thu_nua_o/di_ray/do_ray_nhap.py R=tai_lieu/phan_tich/20261223_thuoc_ray_sua2.md T=/private/tmp/hlm36_sua2.3wgjeOzY TMPDIR=/private/tmp/hlm36_sua2.3wgjeOzY X=/private/tmp/claude-501/s/072625228524/scratchpad/ray_goi1 W=/Users/duy/Toolbomber/.claude/worktrees/di-ray/Bot_auto/do_dac/thu_nua_o/di_ray/do_goi1.py PYTHONDONTWRITEBYTECODE=1; pwd -P; git status --short -- "$F" "$R"; git hash-object "$F"; git rev-parse 46abea9:Bot_auto/$F; ls -l "$W" "$X" | grep -E '"'do_goi1|san_[01]|_h1[_.]' | head -50; wc -l tai_lieu/phan_tich/20261223_{thuoc_ray_soi2,luat_va_vat,thuoc_ray_sua1}.md; cat tai_lieu/phan_tich/20261223_thuoc_ray_soi2.md" in /Users/duy/Toolbomber
+ succeeded in 0ms:
+/Users/duy/Toolbomber/Bot_auto
+f3ecb9d72717d7910f7e8d0e6e0df43ef50e3371
+f3ecb9d72717d7910f7e8d0e6e0df43ef50e3371
+-rw-r--r--@ 1 duy  staff  4681 Dec 23 14:17 /Users/duy/Toolbomber/.claude/worktrees/di-ray/Bot_auto/do_dac/thu_nua_o/di_ray/do_goi1.py
+-rw-r--r--@ 1 duy  wheel     15601 Dec 23 14:24 bang_h1.txt
+-rw-r--r--@ 1 duy  wheel      1652 Dec 23 14:20 chot_h1.txt
+-rw-r--r--@ 1 duy  wheel       501 Dec 23 14:24 r_095952_h1.log
+-rw-r--r--@ 1 duy  wheel   1448246 Dec 23 14:24 r_095952_h1.pkl
+-rw-r--r--@ 1 duy  wheel       328 Dec 23 14:24 r_095952_h1_biet.log
+-rw-r--r--@ 1 duy  wheel   1500729 Dec 23 14:24 r_095952_h1_biet.pkl
+-rw-r--r--@ 1 duy  wheel       489 Dec 23 14:24 r_095952_h1_ngay.log
+-rw-r--r--@ 1 duy  wheel   1618321 Dec 23 14:24 r_095952_h1_ngay.pkl
+-rw-r--r--@ 1 duy  wheel       645 Dec 23 14:24 r_100307_h1.log
+-rw-r--r--@ 1 duy  wheel   1437685 Dec 23 14:24 r_100307_h1.pkl
+-rw-r--r--@ 1 duy  wheel       299 Dec 23 14:24 r_100307_h1_biet.log
+-rw-r--r--@ 1 duy  wheel   1449258 Dec 23 14:24 r_100307_h1_biet.pkl
+-rw-r--r--@ 1 duy  wheel       474 Dec 23 14:24 r_100307_h1_ngay.log
+-rw-r--r--@ 1 duy  wheel   1465070 Dec 23 14:24 r_100307_h1_ngay.pkl
+-rw-r--r--@ 1 duy  wheel       295 Dec 23 14:24 r_100621_h1.log
+-rw-r--r--@ 1 duy  wheel    848206 Dec 23 14:24 r_100621_h1.pkl
+-rw-r--r--@ 1 duy  wheel       339 Dec 23 14:24 r_100621_h1_biet.log
+-rw-r--r--@ 1 duy  wheel    840877 Dec 23 14:24 r_100621_h1_biet.pkl
+-rw-r--r--@ 1 duy  wheel       339 Dec 23 14:24 r_100621_h1_ngay.log
+-rw-r--r--@ 1 duy  wheel    878796 Dec 23 14:24 r_100621_h1_ngay.pkl
+-rw-r--r--@ 1 duy  wheel  20230914 Dec 23 13:27 san_095952.pkl
+-rw-r--r--@ 1 duy  wheel  20382944 Dec 23 13:27 san_100307.pkl
+-rw-r--r--@ 1 duy  wheel  12233957 Dec 23 13:28 san_100621.pkl
+-rw-r--r--@ 1 duy  wheel       250 Dec 23 14:24 soi_095952_h1.log
+-rw-r--r--@ 1 duy  wheel         0 Dec 23 14:24 soi_095952_h1_biet.log
+-rw-r--r--@ 1 duy  wheel       198 Dec 23 14:24 soi_095952_h1_ngay.log
+-rw-r--r--@ 1 duy  wheel       467 Dec 23 14:24 soi_100307_h1.log
+-rw-r--r--@ 1 duy  wheel         0 Dec 23 14:24 soi_100307_h1_biet.log
+-rw-r--r--@ 1 duy  wheel       217 Dec 23 14:24 soi_100307_h1_ngay.log
+-rw-r--r--@ 1 duy  wheel         0 Dec 23 14:24 soi_100621_h1.log
+-rw-r--r--@ 1 duy  wheel         0 Dec 23 14:24 soi_100621_h1_biet.log
+-rw-r--r--@ 1 duy  wheel         0 Dec 23 14:24 soi_100621_h1_ngay.log
+      61 tai_lieu/phan_tich/20261223_thuoc_ray_soi2.md
+     115 tai_lieu/phan_tich/20261223_luat_va_vat.md
+     392 tai_lieu/phan_tich/20261223_thuoc_ray_sua1.md
+     568 total
+**Soi thước ray HLM36 vòng 2 · 23/12** · M = do_dac/thu_nua_o/di_ray/do_ray_nhap.py @46abea9 (trùng HEAD 1a734ae), Cũ = cùng file @541265e. T = tai_lieu/thiet_ke/di_theo_ray.md @541265e. Đề = tai_lieu/de_bai/codex_sua_thuoc_ray.txt. S = tai_lieu/phan_tich/20261223_thuoc_ray_sua1.md. Số đôi theo **lô 26 rồi 27**, vạch b. Mốc trận theo gio, khoảng theo t. Phán quyết ở tai_lieu/phan_tich/20261223_thiet_ke_di_ray_soi1.md:95–98.
+## 1. Đối chiếu phán quyết vòng trước
+- **1 · #24 HẾT phần in số** | M:46–47,497–511,789. Chạy lại bảy trận. ray-nhap-20261223-sua1 cho 488→594 và 341→444 lần, 61,5/71,9 mỗi phút. 404,463/579,779 s và 169,210/370,645 s đúng 69,8% và 45,7% theo cách cộng hiện tại.
+- **2 · #25 HẾT về công thức** | M:501–508,697–698,766. 36.929,7/40/594 = 1,554 và 50.138/40/444 = 2,823 ô/lần. 5 px thiếu mẫu, 40 px không rời ghi 0 lỗi. Còn kẽ hở ở câu 4.
+- **3 · #26a HẾT** | M:81–92,148,453,699–701. Bước 12/13/12 px cách 40 ms chỉ giữ 24 px, 80 ms, hai đoạn. Bảy trận vẫn bảy mảng.
+- **4 · #26b HẾT việc bỏ im** | M:201–205,416,517,702–703. Hai vệt ngắn và nông đều ra lệch nhỏ. Có 59/155 khúc. Giờ bị bỏ xem câu 5.
+- **5 · #26c HẾT ca gốc** | M:119–126,719–722. Ca 2c cùng ô 80, bom máy chặn cả hai lượt, bom mình chỉ miễn lượt đầu. Khóa ID và vị trí.
+- **6 · #26d HẾT ở hàm** | M:138–139,156–177,723–724. Có bom tại P ô (5,5), ô kề trống, cả hai trục đều bị bác.
+- **7 · #26e HẾT tách nhãn** | M:262–276,725–726. Kẹp 0/1, cụt 4/8. Lô 27 trước gộp 7. Xét đúng đoạn ở câu 2.
+- **8 · #26f HẾT theo Đề:14** | Cũ:224–234 · M:265–275,727–729 · S:56. Phiên sửa đúng. Hai ca N→O→N tiến 80 px ngang, 0 dọc. Cũ ra i/i, mới i/cụt. Tôi rút chữ “luôn”. Còn ca khác cần phân biệt theo T:98. Vào dọc rồi băng ngang từ (203,220) tới (237,220) giữa hai ô chặn trên/dưới, ra dọc. D→O→D này tiến 34 px ngang nhưng 0 dọc, cũ v, mới vi. Cả hai lấy trục vào. Thêm ca kiểm riêng, không đồng nhất với N→O→N.
+- **9 · #26g HẾT ca gốc** | M:282–296,326–350,730–744. 9,5/9,6 px ra iv/v. Thiếu hai ô ra vi. Ba ca cùng trục sang vi ở 100307 giây 148,508 và 155,883, 100621 giây 46,858. Còn sai hình ở câu 3.
+- **10 · #26h HẾT ca gốc** | M:304–323,475–478,746–758. Cùng mã quay ở x=230/260 ra iv→v và iv→iv. Khác mã chưa qua G đủ ra iv→v.
+- **11 · #26i HẾT** | M:192–200,293–296,759–761. Chạm vạch khác vẫn xét Q. 040409 giây 160,857 tới x=244,7 vượt 240 và 040723 giây 110,649 tới x=202,1 vượt 200 đều ra v.
+- **12 · #26j HẾT** | M:413–425,470–479,625–639,681–783. 667/623 khúc mỗi khúc đúng một nhãn. Không chồng giờ. Cũ 42/42. Chạy ngược 28 ca mới sai 28. Mới 70/70 sau đổi chín kỳ vọng như S:46–54.
+- **13 · #27a HẾT ca máy cùng đè** | M:70–78,114–118,395–396,763–770. 3a cho 0/1 món khi tranh/đè ô bên. Có 10/9 khúc được trừ nhặt, chỉ 2/1 miễn trọn. Chưa chứng minh chủ nhặt tuyệt đối.
+- **14 · #27b HẾT ca 340 px, CÒN miễn lượt xịt (#19)** | M:236–249,375–410. Trận thắng 100621 giây 125,584–126,725, 340 px ngoài. Trừ 80 px vệt quanh chạm. Còn một vi, 0,901831 s.
+- **15 · #27c HẾT tách Bóng** | M:245–248,382,512–514,778–780. Ca giao một phần ra vi, phủ trọn ra gi. Lô 27 bốn khúc có Bóng, không khúc nào gi trọn. Còn vấn đề tử số ở câu 5.
+- **16 · #27d HẾT** | M:428–444,521–522,781–782. A→B→A→B ra hai lượt, 0,12 s. Hai lô 930/927 lần, 90,118/63,857 s. Một ô >0,3 s còn 249/133 lượt.
+## 2. Dựng lại 18 vi và kiểm ngược 18 ca miễn
+- **17 · ĐẠT mẫu vi** | M:47,95–129,192–205,257–301,390–425. Lấy random.Random(số lô).sample theo thứ tự trận. Ghi giây đầu/quãng ngoài px. Lô 26 cả 6 giữ vi. 040054 87,309/22,2 và 150,975/55,2 · 040409 82,166/506,4 và 86,333/359,3 · 040723 165,575/80 · 041037 145,375/143,5. Ca đầu sâu 3,2 px và vào ngược hướng B1.
+- **18 · ĐẠT nhãn vi lô 27** | M:201–205,413–425. 095952 65,866/89,1 · 68,808/53 · 125,781/61,6 · 143,031/138,1 · 151,923/94,8 · 157,423/30,6 · 172,348/25,4. 100307 102,017/39,2 · 126,533/103,1 · 169,083/19,7. 100621 63,775/75,8 · 112,509/47,1. Không thấy ca đủ miễn trọn. G đủ ở 172,348 vẫn hở >12 px. Ca 63,775 chỉ còn 14 ms sau khi trừ lượt xịt.
+- **19 · NẶNG** | M:243–244,375–381,408–421 · CHOT.md:74 · T:274. Kiểm ngược đủ 18 khúc i/ii/iii. Nhặt khớp 041037 74,091 và 74,833, 095952 95,998. Chín khúc có đặt Đinh, một chạm 100307 88,250. Bốn lượt mở rồi xịt vì địch đi mất, chưa đặt, vẫn miễn iii ở 040723 106,616, 041037 55,174 và trận thắng 100621 51,659 và 78,092. T cho tính lượt, chốt yêu cầu dùng. Tách xịt sang vi nếu thiếu chứng cứ khác. Bỏ mốc 23/19 lượt xịt chưa đặt thì lên 596/446 vi, thêm 5,618/2,077 s.
+- **20 · NẶNG** | M:257–276 · T:272. 095952 146,415 kẹp thật 36,8/84,6 px, còn lại gồm cả vào/ra. Chỉ cần một bước kẹp là cả khúc hưởng i nếu qua cửa khác. Hai ca cụt giả 040409 143,201 và 095952 39,224 chạy thẳng dọc 38,5/33,8 px. Hai bên trống suốt. Bom vừa hiện tại P làm cả hai phép nối trả về sai. Tách đường biến mất dưới chân, xét từng ô kẹp/cụt và hai đoạn nối.
+## 3. Dung sai cắt
+- **21 · NẶNG nếu suy ra bấm sai** | M:201,326–350,416 · T:81–86,90,209 · do_dac/SO_DO.md:209–210,217–218. Đối lại 9 ca khác trục lô 27, 8 vi và 1 v. Sai số điểm rời lấy trục lệch nhiều hơn, từ 3,4 tới 15,5 px. Thử ±4,4 px cả ba điểm vẫn 0/9. Thử ±5,6 px chỉ 095952 giây 39,375 lọt ba điểm (5,4/4,3/4,3). Ca 1 giả 330 px/s, 8 ms, Q tâm (220,220). Rời chuẩn ra iv. Rời sớm 2,4 px không đè ô chéo vẫn vi. Muộn 2 px đè chéo 13 px² vẫn iv, muộn 4,4 px lại lệch nhỏ. Cắt có tia phủ Q 480 px² và cắt vòng ngược 5 px đều ra iv. Kiểm thứ tự đoạn, báo riêng va chạm và tia.
+- **22 · GỢI Ý** | do_dac/thu_nua_o/di_ray/ray_do_troi.py:28–33,47–49 · T:138–141,208–209. Đo lại 1.097 lượt ngang sang dọc, 1.153 lượt dọc sang ngang. p95 trôi 6,6/7,1 px. Mô phỏng sai nhịp đều ±1,39 px, hạt 1, 20 lần/mẫu. Bù 2,7 thì 29,7% x và 28,4% y vượt cửa hiện tại. Cửa này chặt nếu suy lệnh. Giữ ±2,5/2,3 để xác nhận vạch. Hai lần rẽ đầu ghi riêng mức gần đúng theo trục cũ. p95 sai số tuyệt đối 4,23/4,55 px, lấy 4,3/4,6. Rẽ cuối bù 1,5 theo y có p95 5,52 px, lấy 5,6 để đối chiếu. Không miễn tự động. Đối chiếu lệnh và vệt thật trước khi đổi luật.
+- **4. Điểm đẹp giả trên vệt tự kiểm** · **23 · NẶNG** | M:216–224,493–508 · Đề:7. Chạy giữa ô 220 px ra THIẾU MẪU. Thêm mảng đi ray 7 px trước đó thì 0 lỗi, ngoài 0% dù ray chỉ 3,1% mọi px. Đi 7 px rồi đứng 10 s cũng 0 lỗi, 100% px trên ray. Số ở một ô bắt được đứng. Đòi đủ mẫu từng mảng/trận, báo giây chưa lên, px/s và tỷ lệ ray trên mọi px trước khi gộp.
+- **24 · NẶNG nếu dùng riêng** | M:428–444,489–496,521–522 · CHOT.md:76,89. Lắc 20 lần đi về 12 px trong một ô tích 480 px, A→B→A bằng 0. Lộ qua 25 đoạn/s, giữa 12 px, ở một ô 1,6 s. Sáu vòng vuông cạnh 80 px tích 1.920 px, 4 đoạn/s, cả hai số đứng/lắc bằng 0. Cả hai vệt 100% ray, 0 lỗi, ngoài 0%. Thêm số ô khác nhau, quãng lặp cùng cạnh và thời gian quay vòng theo việc để tách chờ nối.
+## 5. Giờ ngoài tử số
+- **25 · NẶNG** | M:192–221,416–421,507–508,799. Trước bước lên đầu 3,674/0,625 s (tới xác nhận 6 px là 3,792/0,699). Lệch nhỏ 6,341/20,149 s, trong đó ngắn 0,072/0,140 s. Mất vệt 0/1,313 s. Tổng ba phần 10,014/22,087 s, bằng 1,73/5,96% giờ. Thắng 100621 giây 126,841–128,158 hết trận khi còn ngoài, 403,2 px. Trừ nhặt vẫn dư 1,070 s. Dòng 799 lọc vi nên luôn báo 0 đứt. Tách hết trận khỏi mất mẫu và cộng phần dư đã quan sát.
+- **26 · NẶNG** | M:156–181,201,416. Có 8/37 khúc lệch nhỏ dài >40 px, chiếm 2,660/11,775 s. 100621 giây 55,216–56,584 dài 449,1 px, riêng 401,9 px ở x=320,3. Lệch tâm 19,7 vượt 19,5 nhưng độ sâu dọc tính 0. Xét đủ hai mép. Tách lệch sát dài, in giây và px thay vì chỉ đếm lượt.
+- **27 · NẶNG** | M:382–410,507–514 · CHOT.md:74,87. Từ 423,496/178,668 s vi trừ nhặt 1,922/1,598, chạm và Đinh 15,339/6,450, còn trừ cả việc giữa ô 1,772/1,409 (Bóng 1,463/1,274). Giữ nhãn riêng theo Đề:22. Chỉ hoàn lại phần giữa ô thì giờ vi lên 406,235/170,619 s. Tách lỗi v 0,190/0,717 s. Không cộng cả giờ lệch nhỏ khi chưa xét lý do.
+- **6. Chưa đủ để chép vào cham/** · **28 · VỪA** | M:41–44 · Giả lập đường dẫn cham/do_ray_nhap.py trong bộ nhớ với Python -I. parents[3] trỏ ra ngoài dự án, thiếu bang_diem. Lấy thư mục chứa mô-đun khi chuyển. Thêm các ca trên vào tự kiểm, khóa phiên bản mới và đo lại đúng bảy trận.
+## GẠT RA NGOÀI
+- Theo phạm vi, chỉ soi diff thước. Không soi thiết kế, não hoặc cây gói 1.
+- Chưa có vệt ray thật kèm ý định bấm từng góc. 2.250 lượt là rẽ nói chung. Không suy tỷ lệ cắt đúng trong game từ vệt giả.
+- Không xác nhận được người nhặt ở máy chủ chỉ bằng thân chồng món.
+## KẾT LUẬN
+**(B) Giữ bản sửa, chưa dùng để duyệt gói nối.** NẶNG sửa miễn sai #19–20, giờ và độ phủ #23,25–27, phân biệt hình cắt với lệnh và an toàn #21, bắt chạy lặp #24. VỪA sửa đường dẫn và kiểm lại #28. Dung sai #22 chỉ để đối chiếu.
+<!-- DU -->
+
+## Phán quyết Claude chính (23/12 14:40)
+Cách kiểm: đọc `do_ray_nhap.py` @46abea9 hàm `moc_viec` (lượt Đinh lướt mở → xong được miễn dù chưa đặt), chạy lại `--tu-kiem` (70 / 70), đối chiếu số gộp với báo cáo sửa `20261223_thuoc_ray_sua1.md`; các ca (trận, giây) không tự dựng lại. Bàn giao gói 1 (`tai_lieu/ban_giao/ray_goi1_ban_giao.md`) và số của agent slide là chứng cứ độc lập cho #20, #21.
+
+1–16. ĐÚNG (các ý vòng trước đã hết như nêu; #8: nhận lời rút chữ "luôn", thêm ca D → O → D băng ngang).
+17, 18. ĐÚNG (mẫu "không lý do" dựng lại đều giữ nhãn).
+19. ĐÚNG. Lượt Đinh mở rồi xịt (địch đi mất, chưa đặt): tách thành nhóm RIÊNG "Đinh xịt", in riêng, không miễn vào nhóm chạm / Đinh, không tự cộng vào "không lý do".
+20. ĐÚNG. Kẹp và cụt xét theo từng ô của khúc rời; bom vừa hiện dưới chân không được làm sai phép nối. Thêm chứng cứ: agent slide đếm 51 / 136 lần đi thẳng của bot ray là chạy ngang mà đường dưới chỉ "mất" vì bom.
+21. ĐÚNG, và phải đổi gốc: bảng cắt B1 đang bị nghi (gói 1: game kéo ngay ở tâm ô nên ca 2, 4 ở ngoài đường 48,5 px; agent slide: chạy ngang trên ô có bom không bị kéo). Thước không được suy "bấm sai" từ lệch hình; phải kiểm thứ tự đoạn, báo riêng va vật và tia. Bảng tham chiếu của thước lấy theo luật va vật ĐO ĐƯỢC (agent đang đo: `tai_lieu/de_bai/agent_luat_va_vat.md`), không lấy theo hộp trúng tia.
+22. GỢI Ý: nhận làm dung sai ĐỐI CHIẾU (4,3 / 4,6 và 5,6 px), in cạnh số chặt, không miễn tự động.
+23. ĐÚNG. Đòi đủ mẫu theo từng mảng / trận; in giây chưa lên đường, px / s, % ray trên mọi px.
+24. ĐÚNG. Người dùng đã chốt hạn chế đứng / lắc: thêm số ô khác nhau đã qua, quãng lặp lại cùng một cạnh, thời gian quay vòng.
+25, 26, 27. ĐÚNG. Giờ lệch nhỏ kéo dài, giờ trước lần lên đầu, hết trận khi còn ở ngoài, việc giữa ô: in riêng từng phần (giây + px), không trừ ngầm khỏi tử số.
+28. ĐÚNG (mức vừa): sửa lúc chép vào `cham/`.
+
+Gạt ra ngoài:
+- Chỉ soi diff thước. Phán: giữ ngoài — đúng phạm vi — giá nếu sai: thấp.
+- Chưa có vệt ray thật kèm ý định bấm. Phán: nhận vào phạm vi ở vòng sửa 2 — dùng vệt bot ray của gói 1 kèm nhãn tuyến (`do_goi1.py: ly_ray`) làm bộ đối chiếu: thước và ray phải gọi tên giống nhau cho cùng một khúc — giá nếu sai: thước báo lỗi oan cho chính bot ray (đã thấy: 173 lần "không lý do" trong đó 72 là đi thẳng hợp lệ, 37 là cắt).
+- Không xác nhận được người nhặt. Phán: giữ ngoài — giá nếu sai: thấp (10 / 9 khúc).
+
+Kết luận (B): NHẬN. Vòng sửa 2 của thước làm SAU khi có bảng luật va vật đo được (để `co_duong`, kẹp / cụt và bảng cắt đổi một lần); nối phiên sửa `01a2a1b7-9e3f…`. Sau đó soi vòng 3 = vòng cuối.
+
+exec
+/bin/zsh -lc 'cd Bot_auto; export PY=~/SacNuocAutoClick/.venv/bin/python F=do_dac/thu_nua_o/di_ray/do_ray_nhap.py R=tai_lieu/phan_tich/20261223_thuoc_ray_sua2.md T=/private/tmp/hlm36_sua2.3wgjeOzY TMPDIR=/private/tmp/hlm36_sua2.3wgjeOzY X=/private/tmp/claude-501/s/072625228524/scratchpad/ray_goi1 W=/Users/duy/Toolbomber/.claude/worktrees/di-ray/Bot_auto/do_dac/thu_nua_o/di_ray/do_goi1.py PYTHONDONTWRITEBYTECODE=1; cat "$W"; sed -n '"'16,33p;50,63p' tai_lieu/ban_giao/ray_goi1_ban_giao.md; cat tai_lieu/phan_tich/20261223_luat_va_vat.md" in /Users/duy/Toolbomber
+ succeeded in 0ms:
+"""BUOC 4 cua goi 1: do vet BOT RAY (mo_phong.py) canh vet THAT cua bot lo 27, cung khoang gio, cung mot thuoc = do_ray_nhap.py (goi 0, cay chinh).
+    PY -I do_goi1.py THU_MUC_PKL HAT[,HAT..] [duoi, vd _biet | _ngay]        doc san_TRAN.pkl + r_TRAN_hHAT<duoi>.pkl"""
+import sys, os, pickle, statistics as tk
+sys.dont_write_bytecode = True; R = "/Users/duy/Toolbomber/Bot_auto"; D = os.path.dirname(os.path.abspath(__file__))
+sys.path[:0] = [R + "/do_dac/thu_nua_o/di_ray", os.path.abspath(os.path.join(D, "../../../nao_pro"))]
+import do_ray_nhap as th
+from ray import chong, o_than, VEC
+TRAN = ("095952", "100307", "100621")
+
+
+def mang(N, diem):
+    """diem = [(i, x, y)] -> cac mang mau cho thuoc; chi luc bot THAT con song, khong nhot (hai ben cung khoang gio)"""
+    ra = []; cu = []; mien = set(); bc = None
+    for i, x, y in diem:
+        n = N[i]; bom = {b[1] for b in n["bom"]}; de = set(o_than(x, y)); mien = (mien & bom & de) | (set() if bc is None else (bom - bc) & de); bc = bom
+        if not n["song"] or cu and n["t"] - cu[-1].t > th.HO:
+            if len(cu) > 1: ra.append(cu)
+            cu = []
+        if n["song"] and not (cu and n["t"] <= cu[-1].t): cu.append(th.Mau(n["t"], n["gio"], x, y, n["luoi"].count("2"), n["luoi"], frozenset(bom - mien), frozenset(n["tia"]), frozenset(mien)))
+    if len(cu) > 1: ra.append(cu)
+    return ra
+
+
+def ly_ray(R):
+    """nhan tung nhip cua bot ray theo TUYEN no dang chay: "cat" = cat mot o o giao diem thieu o; "thang" = di thang qua giua o vi hai ben deu dut duong; "len" = dang len duong tu cho dang dung (dau doan, vua bi keo / troi lo ra); "" = tren duong"""
+    ra = []
+    for tu, k in R["tuyen"]:
+        a = tu[k] if k < len(tu) else None; b = tu[k - 1] if 0 < k <= len(tu) else None; co = any(n >= 0 for n in tu[:k])
+        ra.append("thang" if a is not None and 0 <= a < 195 or b is not None and 0 <= b < 195 else ("cat" if co and (a == -1 or any(n >= 0 for n in tu[:k - 1])) else "len") if a == -1 or b == -1 else "")
+    return ra
+
+
+def dem_ly(R):
+    """so LAN va px cua tung ly do roi duong cua bot ray"""
+    L = ly_ray(R); V = R["V"]; D_ = {}; cu = ""
+    for i in range(1, len(V)):
+        l = L[i]; d = abs(V[i][2] - V[i - 1][2]) + abs(V[i][3] - V[i - 1][3]); z = D_.setdefault(l, [0, 0.0]); z[0] += l != cu; z[1] += d; cu = l
+    return {k or "tren duong": (v[0], round(v[1])) for k, v in D_.items()}
+
+
+def quay_lai(ms):
+    """dem QUAY DAU, va cap quay dau lien nhau (dao A -> B -> A: hai lan quay dau cach nhau < 100 px va < 0,5 s)"""
+    q = cap = 0
+    for m in ms:
+        cu = None; ts = []; px = 0.
+        for b in th.buoc(m):
+            h = (b.truc, b.dau)
+            if cu and h[0] == cu[0] and h[1] == -cu[1]: q += 1; cap += bool(ts and b.a.t - ts[-1][0] < .5 and px - ts[-1][1] < 100); ts.append((b.a.t, px))
+            px += b.px; cu = h
+    return q, cap
+
+
+def main():
+    S, hat = sys.argv[1], sys.argv[2].split(","); duoi = sys.argv[3] if len(sys.argv) > 3 else ""; Z = {"that": [], "ray": []}; COT = []
+    for t in TRAN:
+        N = pickle.load(open("%s/san_%s.pkl" % (S, t), "rb"))["N"]
+        for h in hat:
+            r = pickle.load(open("%s/r_%s_h%s%s.pkl" % (S, t, h, duoi), "rb")); I = [v[4] for v in r["V"]]; mr = mang(N, [(v[4], v[2], v[3]) for v in r["V"]]); zr = th.tinh(mr, [], []); Z["ray"].append(zr); T = sorted(r["TG"]); q = lambda p: 1000 * T[min(int(p * len(T)), len(T) - 1)]
+            if h == hat[0]:
+                f = th.bd.file_(t); _, sk, nhat = th.doc(f); mt = mang(N, [(i, N[i]["x"], N[i]["y"]) for i in I]); zt = th.tinh(mt, sk, nhat); Z["that"].append(zt)
+                ST = max(chong(N[i]["x"], N[i]["y"], set(N[i]["tia"])) for i in I if not N[i]["khien"] and N[i]["song"]); COT.append((t + " that", th.gop([zt]), "chong lon nhat (khong khien) %.0f | quay dau, cap A-B-A: %s" % (ST, quay_lai(mt))))
+            gd = zr["doi"]; COT.append((t + " ray h" + h, th.gop([zr]), "roi duong theo tuyen (lan, px): %s | chong %.0f | ca >= 316: %d | khong co tuyen toi dich %s nhip, bi %d | ms p50 %.2f p99 %.1f | bo viec %s | quay dau, cap A-B-A: %s | game keo %.0f px | doi tia %.1f s" % (dem_ly(r), r["lon"], len(r["ca"]), r["hut"].get("khong_toi_dich", 0), r["dem"].get("bi", 0), q(.5), q(.99), {k: round(v, 1) for k, v in r["bo"].items()}, quay_lai(mr), r["keo"], r["doi"])))
+    COT += [("GOP that", th.gop(Z["that"]), ""), ("GOP ray", th.gop(Z["ray"]), "")]
+    ten = [x[0] for x in COT[0][1]]; print(" " * 62 + "".join("%16s" % c[0] for c in COT))
+    for i, t in enumerate(ten): print("%-62s" % t[:62] + "".join("%16s" % c[1][i][1][:15] for c in COT))
+    for c in COT:
+        if c[2]: print(c[0], "|", c[2])
+
+
+if __name__ == "__main__": main()
+## Số (hạt 1, 371 s pha đánh, bot thật → bot ray)
+| | 095952 | 100307 | 100621 | gộp |
+|---|---|---|---|---|
+| đổi hướng / giây | 17,1 → 6,6 | 19,1 → 6,5 | 19,2 → 6,7 | 18,3 → 6,6 |
+| đoạn thẳng mức giữa (px) | 8,9 → 30,6 | 8,4 → 30,6 | 8,6 → 27,8 | 8,6 → 30,6 |
+| % đoạn ≥ 1 ô | 11,7 → 34,9 | 8,7 → 35,4 | 8,0 → 29,3 | 9,6 → 33,7 |
+| % quãng đường sát đường (±2,5 / 2,3 px) | 47,3 → 75,9 | 45,7 → 75,1 | 42,8 → 74,4 | 45,7 → 75,3 |
+| – chạy dọc / ngang | 59,0 / 31,2 → 81,1 / 69,1 | 57,1 / 31,5 → 80,0 / 69,0 | 56,2 / 24,2 → 80,4 / 66,9 | 57,7 / 29,7 → 80,5 / 68,6 |
+| rời "không lý do" theo thước gói 0 (/ phút) | 73,4 → 23,6 | 70,0 → 33,5 | 73,0 → 26,7 | 72,0 → 28,0 |
+| cắt quá một ô theo thước gói 0 (lần) | 2 → 5 | 2 → 4 | 1 → 2 | 5 → 11 |
+| cặp quay đầu liền nhau (A → B → A) | 654 → 104 | 859 → 95 | 424 → 76 | 1.937 → 275 |
+| ở liền một ô > 0,3 s (% giờ) | 13,8 → 17,8 | 20,6 → 15,0 | 20,1 → 24,4 | 17,8 → 18,3 |
+| không có tuyến tới đích (nhịp) | 50 / 12.745 | 11 / 12.173 | 0 / 7.581 | |
+| giờ tính mỗi nhịp p50 / p99 (ms) | 0,28 / 13 | 0,27 / 13 | 0,25 / 13 | lớn nhất ~80 |
+| việc bỏ qua (chạm, món tự lái) | 0,9 s | 3,4 s | 6,5 s | 10,8 s |
+
+Rời đường theo TUYẾN của chính bot ray (hạt 1): cắt một ô 116 lần; đi thẳng qua giữa ô 138 lần (30 bị kẹp cả hai bên, **108 là "ô bên trống nhưng đường cụt"**); lên đường từ chỗ đang đứng 93 lần. Kiểm lại từng lần đi thẳng bằng lưới + bom: 136 / 136 đúng điều kiện B1.
+Thước gói 0 vẫn xếp 173 lần là "không lý do": 72 là đi thẳng giữa ô, 37 cắt một ô, 32 lên đường, 32 ở trên đường mà lệch 3–6 px. Tức hai bên đang hiểu khác nhau về khúc rời ghép (cắt rồi đi thẳng, quay đầu giữa hành lang) → **phải thống nhất trước khi lấy số này làm mốc**.
+## Phát hiện Codex đã xử lý
+- **#5**: an toàn tính theo từng bộ ô cùng cháy, mỗi 1 px (đoạn xuất phát 2 px), giờ liên tục chứ không lấy mẫu giờ. Ba ô cháy quanh giao điểm = nguy (ca 8: nhỏ nhất 337,5).
+- **#3, #4**: dữ liệu thật cho thấy game kéo ngay ở TÂM ô. Mô phỏng kéo như vậy; ray.py dùng O = (cx, cy) cho CẢ bốn ca cắt, không dùng cy − 20. Hệ quả: ca 2, 4 ngoài đường **48,5 px** chứ không phải 28,5, nên thước "khúc rời ≤ 40 px" sẽ báo nhầm là lỗi.
+- **#2, #14**: 5 hạt: 587 lần cắt, 326 lần bị kéo, mỗi lần giữa 17 ms, dài nhất 42 ms (11 px), chồng tia lớn nhất lúc cắt 296. Ngắn hơn game thật (25–78 ms) vì mô phỏng kéo đúng tốc chạy; khi kiểm tia đã chừa thêm 27 ms. Chưa đếm riêng "thân chạm ô chéo".
+- **#15**: ca tay 9, 40 hạt: lớn nhất 238 px². Mỗi nhịp kiểm lại cả tuyến; đổi phím tính trễ 28,5 ms.
+- **#16**, còn lại tới 316 khi cộng trôi p95: dọc cột xa cháy 121 → 55; dọc cột gần cháy 31 → −35; ngang một hàng cháy 76 → −103; giao điểm hai ô bên gần 31 → −35, bên xa 121 → 55, hai ô dưới 76 → −103. Vì vậy bậc 0 cấm đứng bên gần cột cháy và cấm rẽ về phía đang cháy.
+- **#13**: đã đo ở bảng trên.
+- Không làm: #6–#12, #18–#23 (việc của gói 2 trở đi); #17 chỉ mới có phần "không chờ ở O".
+
+## Chỗ khác thiết kế, cần Claude chính / người dùng quyết
+1. **Sửa lệch**: B6 bảo không sửa vì "chưa đúng số", CHOT bảo nhắm ĐÚNG toạ độ. Tôi theo CHOT: lệch > 2,4 px và còn chạy thẳng ≥ 36 px thì nhích một nhịp, tối đa một lần mỗi ô. Mỗi lần nhích tốn 2 lần đổi hướng.
+2. **Đợi tia**: đợi < 0,2 s thì đứng trước nút 16 px (nhả phím, trái "luôn giữ ≥ 1 phím"); lâu hơn thì chạy lùi nửa quãng rồi quay lại, có lúc quá 0,3 s. Đợi tổng 72 s / 371 s.
+3. Tới đích mà đích chưa đổi: chạy vòng khối 2 × 2 ô. Đây là phần của gói 4, tôi chọn tạm.
+4. "Đường cụt" (108 lần) đang coi là lý do 1.
+# Luật va vật thật của game, đo từ bản ghi · 23/12/2026
+
+**Kết luận: giả định "luật lỏng hơn B1" là SAI. Khung va vật là ô vuông 40 × 40 px (đúng 1 ô) quanh (x, y), TO HƠN thân trúng tia 32 × 15.** Khung không được lấn vào ô có tường, thùng, bom nằm sẵn, dù 1 px. Bảng `LUAT_CU` toàn số 0 của `ray.py` là đúng, giữ nguyên.
+Chỗ duy nhất đang quá chặt là **bom hiện ra lúc khung đang đè lên ô của nó** (bom mình hay bom máy): chưa rời hẳn thì đi hướng nào cũng được. Sáu ca "chạy ngang trên ô có bom, 0 lần bị kéo" là loại này (4 ca có giờ trong đề bài đã kiểm từng ca).
+
+Hình cho người dùng: `tai_lieu/di_ray/luat_va_vat_1.png` (vệt thật), `luat_va_vat_2.png` (luật).
+
+## Từ dùng trong bài
+- **khung 40**: ô vuông [x − 20, x + 20] × [y − 20, y + 20], (x, y) = vị trí hình. **lệch**: khoảng cách từ (x, y) tới tâm hàng / cột gần nhất, vuông góc với hướng chạy.
+- **bom nằm sẵn**: lúc bom hiện khung 40 chưa đè ô đó, hoặc đã từng rời hẳn. **bom đè**: hiện lúc khung 40 đang đè, chưa rời hẳn.
+- **bị kéo**: đang giữ phím mà game ngừng cho tiến, đẩy thân vuông góc về giữa làn, rồi mới cho tiến.
+
+## Dữ liệu và cách lọc
+- 183 bản ghi 19–23/12 (151 trận pro, 20 lượt đo, 12 trận "choi", cùng một map): 2.524.201 mẫu. Riêng game 3.0.2 (33 trận 22–23/12) cho cùng kết quả, 0 lần qua được. Kiểm chéo bằng 412 bản ghi boss (map khác, nick khác, 1,8 triệu mẫu): cùng luật; chưa soi từng ngoại lệ ở đó.
+- **Phím: không phải suy.** Bản ghi có ô nhớ `huong_nhan` = hướng game đang nhận ở từng mẫu. Độ tin cao; chỉ mẫu cuối trước khi đổi phím hay lẫn 1 bước (~3 px) của phím mới, đã bỏ mẫu đó ở bảng bom đè.
+- Sự kiện = giữ một hướng, (x, y) tới đường giữa ô rồi sắp sang ô kế: 156.726 lần. "Chưa rõ" = bot đổi phím trước khi thấy kết quả, hoặc vật thay đổi giữa chừng. Bỏ lúc bị nhốt, gục, đảo phím, cưỡi thú; bỏ bom từng đổi ô (lăn / bay).
+- 70 trận BLUEE của `do_truot.py`: không xác định được là những file nào, không tách riêng.
+- Ô tính theo y hay theo P = (x, y + 4): **không đổi kết quả**. Lệch xuống 16–20 px (P đã sang hàng dưới) vẫn bị kéo về làn đang thông phía trước.
+
+## Câu 1. Chạy ngang, ô trước trống, ô chéo trước phía lệch bị chặn (CHẮC)
+Mỗi ô: qua thẳng / bị kéo / chưa rõ.
+
+| Lệch | Tường | Thùng | Bom nằm sẵn | Đối chứng: ô ngay bên là bom đè |
+|---|---|---|---|---|
+| xuống 1–6 | 0 / 889 / 6 | 0 / 506 / 5 | 0 / 1262 / 68 | 581 / 5 / 34 |
+| **xuống 6–11 (đường dưới)** | 0 / 453 / 7 | 0 / 235 / 9 | 0 / 713 / 39 | **599 / 3 / 48** |
+| xuống 11–20 | 0 / 28 / 7 | 0 / 4 / 1 | 0 / 53 / 9 | 1 / 2 / 7 |
+| lên 1–6 | 1 / 927 / 13 | 0 / 407 / 8 | 0 / 1235 / 49 | 505 / 0 / 49 |
+| lên 6–11 | 0 / 508 / 4 | 0 / 216 / 0 | 0 / 671 / 43 | 494 / 0 / 55 |
+| lên 11–20 | 0 / 33 / 4 | 0 / 6 / 1 | 0 / 63 / 7 | 2 / 2 / 15 |
+
+- Không có ngưỡng lệch: lệch 1 px cũng bị kéo. Bị kéo đúng lúc x tới **giữa ô**, không phải ở đường kẻ.
+- Ô **ngay dưới** là vật nằm sẵn mà vẫn đang ở đường dưới: 0 lần. Không vào được chỗ đó, vì đã bị kéo từ giữa ô trước.
+- Ví dụ: 014948 giây 81,87 (bom H11C7, x = 220, y từ 387,7 về 380 trong chưa tới 0,07 giây). Ca 100307 giây 42,65 (bom H11C7) cũng là luật này, theo chiều dọc.
+
+## Câu 2. Chạy dọc, cùng cách đếm (CHẮC)
+
+| Lệch | Tường | Thùng | Bom nằm sẵn | Đối chứng: ô ngay bên là bom đè |
+|---|---|---|---|---|
+| phải 1–4 | 0 / 485 / 2 | 0 / 247 / 2 | 1 / 608 / 20 | 210 / 1 / 23 |
+| phải 4–10 | 0 / 804 / 12 | 0 / 324 / 3 | 0 / 606 / 20 | 904 / 4 / 51 |
+| phải 10–14 | 0 / 4 / 0 | 0 / 2 / 1 | 0 / 17 / 6 | 1 / 1 / 3 |
+| **phải 14–20 (đường phải)** | 0 / 15 / 4 | 0 / 4 / 1 | 0 / 26 / 5 | 6 / 0 / 7 |
+| trái 1–4 | 0 / 532 / 6 | 0 / 293 / 2 | 0 / 615 / 15 | 186 / 3 / 17 |
+| trái 4–10 | 0 / 770 / 10 | 0 / 330 / 5 | 0 / 673 / 26 | 782 / 2 / 50 |
+| trái 10–14 | 0 / 10 / 2 | 0 / 0 / 0 | 0 / 18 / 4 | 3 / 0 / 3 |
+| **trái 14–20 (đường trái)** | 0 / 15 / 1 | 0 / 7 / 0 | 0 / 29 / 1 | 1 / 0 / 6 |
+
+- Dọc và ngang cùng một luật. Ví dụ: 013159 giây 21,39 (thùng H8C6, y = 340, x từ 196,7 kéo về trái).
+- Dải 14–20 ít mẫu riêng lẻ (96 lần kéo, 0 lần qua), nhưng khớp luật chung của mọi dải khác. Phần lớn bot đổi phím trước khi kéo xong.
+- **Ô chéo phía SAU bị chặn** (đã qua giữa ô, chạy ra xa): giữ nguyên đường 2.800 / 2.810 lần. Dọc: bom 115 / 119, tường 26 / 27, thùng 5 / 5 (ít mẫu).
+
+## Câu 3. Khung va vật: 40 × 40 (CHẮC)
+Số mẫu mà khung 40 đè lên ô chặn, theo px đè (cạnh ngắn):
+
+| Vật | dưới 2 px | 2–4 | 4–10 | từ 10 | Giải thích phần đè ≥ 2 px |
+|---|---|---|---|---|---|
+| tường | 46 | 3 | 0 | 0 | 1 lần, lớn nhất 2,0 px |
+| thùng | 138 | 179 | 178 | 165 | theo đợt: 280 / 296 là thùng đang bị đẩy hoặc vỡ (ô thành trống trong 0,3 giây); 16 đợt chưa rõ |
+| bom nằm sẵn | 214 | 33 | 549 | 199 | 26 lần, 10 lần ở giây ~180 (vừa vào trận); còn lại chưa xem từng ca |
+| bom đè | 29.109 | 41.353 | 156.009 | 111.896 | được phép |
+
+- Tường: đè lớn nhất mà vẫn chạy bình thường = 0 px (nhiễu tới 2 px) trong 2,5 triệu mẫu.
+- **Bom đè, đi hướng nào cũng bình thường** (quãng ≥ 50 ms, quanh đó không có vật khác): chạy dọc theo cạnh bom 6.611 / 6.708; đâm thẳng vào bom từ ngoài 516 / 531; đang trong ô bom 3.647 / 3.734; đi ra xa 480 / 493. Bom mình và bom máy như nhau (đâm vào bom máy 119 / 124). Phần còn lại chủ yếu là hụt mẫu hoặc 1 bước ~3 px lúc đổi phím.
+- **Đã rời hẳn thì không vào lại được: 1.598 / 1.598 lần bị chặn.**
+
+## Câu 4. Rẽ ở giao điểm thiếu ô chéo (CHẮC: không rẽ thẳng trên đường được)
+| Đang chạy | Qua thẳng | Bị kéo | Chưa rõ |
+|---|---|---|---|
+| đường phải, đi xuống / đi lên | 0 / 0 | 22 / 23 | 4 / 6 |
+| đường trái, đi xuống / đi lên | 0 / 0 | 22 / 29 | 1 / 1 |
+| đường dưới (lệch xuống 6–11), sang phải / sang trái | 0 / 0 | 703 / 698 | 29 / 26 |
+| lệch lên 6–11, sang phải / sang trái | 0 / 0 | 702 / 698 | 23 / 24 |
+
+- Kéo ĐỐI XỨNG cả bốn hướng. Thời gian mất = lệch / tốc: 8,5 px ≈ 26 ms, 17 px ≈ 51 ms ở 333 px/s. Đo được lệch khỏi công thức: p5 −17, p50 −1, p95 +8 ms.
+- Cái KHÔNG đối xứng của SO_DO là chuyện khác: **ô trước mặt bị chặn, ô chéo trống → trượt sang làn bên**.
+  Ép ngang: lệch xuống ≥ 1 px là trượt (550 / 552); lệch lên 1–14 px thì đứng (trượt 10 / 373, cỡ nhiễu); lệch lên ≥ ~17 px lại trượt (4 / 4); 15–17 px CHƯA ĐỦ MẪU.
+  Ép dọc: lệch < 6 px đứng, **≥ 6 px trượt** cả hai bên (337 / 338).
+  **Lệch với code:** `mon/thong_so_mon.json` `di_dung.truot.ngang_len` = 9,5 px, mà lệch lên 10–14 px chỉ trượt 1 / 113 (90 lần trong đó là của một trận). Số đúng nhiều khả năng ~16; `doc` = 5,5 thì khớp. Chưa sửa.
+  Tốc trượt p50 328 px/s (n = 28).
+
+## Câu 5. Bảng luật
+Đường trái / phải: chạy dọc, "bên" = ô kề phía đường đó. Đường dưới: chạy ngang, "bên" = ô dưới. Tường, thùng, bom nằm sẵn cùng một dòng vì kết quả như nhau.
+
+| Vật | Đường | Ô bên | Ô chéo trước | Ô chéo sau |
+|---|---|---|---|---|
+| tường / thùng / bom nằm sẵn | trái, phải | **MẤT** cả ô, và nửa đường kề nó của ô trên / ô dưới | **CÒN tới đúng giữa ô, sau đó MẤT** | **MẤT tới giữa ô, từ giữa ô trở đi CÒN** |
+| tường / thùng / bom nằm sẵn | dưới | **MẤT**, và nửa đường kề nó của ô trái / ô phải | như trên | như trên |
+| **bom đè** (mình hoặc máy) | cả ba | **CÒN** | **CÒN** | **CÒN** |
+| bom đang lăn / bay | cả ba | CHƯA BIẾT | CHƯA BIẾT | CHƯA BIẾT |
+
+Mép sân: như tường. So với thiết kế B1:
+1. **Đúng, giữ nguyên:** đường trái / phải / dưới cần ô bên trống; qua G cần đủ 4 ô. `LUAT_CU` không phải đổi (nửa ô còn lại đã có sẵn nhờ nút D / N ở giữa ô).
+2. **Quá chặt: phần miễn bom.** B1 chỉ miễn chính quả mình vừa đặt; thật ra bom máy cũng được. `ray.py` tính miễn bằng thân 32 × 15 (`o_than`): đổi thành khung 40. Vì vật nằm sẵn không bao giờ bị khung 40 đè, **"khung 40 đang đè ô bom > 1 px" là đủ để biết bom đó được miễn**, không cần nhớ lịch sử. Dòng "còn dính bom thì chỉ chạy thẳng qua G" cũng bỏ được. Rời hẳn là mất miễn.
+3. **Quá lỏng: phần dư khi cắt.** B1 ghi ca 1, 3 dư 1 px; ca 2, 4 dư 4 px và rời đường ở cy − 20. Thật ra **dư 0 px, cả bốn ca đều đổi hướng ở đúng (cx, cy)**. `ray.py` hiện tại đã dùng (cx, cy).
+4. **Khúc cắt không cần canh phím.** Giữ nguyên phím đang chạy, game tự kéo: ca 1, 2, 3 kéo về giữa làn; ca 4 (ô trước chặn, đang lệch xuống 8,5) tự trượt xuống hàng dưới, 31,5 px ≈ 95 ms. Không thể trôi lấn vào vật (còn tia thì vẫn phải tính). Thời gian chừa `KEO` = 27 ms có thể hạ còn ~10 ms.
+
+## Câu 6. Cỡ ảnh hưởng tới bot ray gói 1
+- 138 lần đi thẳng giữa ô: 106 lần vẫn cần, 1 lần hết cần, 31 lần bắt đầu từ chỗ bất kỳ nên không xét. 116 lần cắt: 115 vẫn cần, 1 lần có thể hết cần. **Đổi luật gần như không giảm được: khoảng 2 / 254.**
+- Số này là mức thấp: bàn chạy thử dùng bom đã ghi của trận thật, không thả bom ở chỗ bot ray đứng. Trận thật bot hay chạy cạnh bom mình vừa thả nên bom đè sẽ gặp nhiều hơn; bao nhiêu thì CHƯA ĐO.
+- Muốn bớt đi giữa ô thì phải đổi cách chọn tuyến (ưu tiên hành lang rộng 2 ô), không phải đổi luật va vật.
+
+## Câu 7. Còn cần thử trong game thật
+Không dòng nào của câu 5 cần thử, trừ bom lăn. Bài thử cắt góc 5 phút định xin người dùng: **không cần để biết luật**, chỉ còn để kiểm tay lái.
+1. **Bom lăn.** Đứng đường dưới, cho bom lăn qua ô dưới (cần món đá bóng), giữ phím ngang. Nhìn: y có bị kéo về giữa hàng không.
+2. **Trượt lên ở 15–17 px** (không gấp). Đứng cạnh tường bên phải, ô trên và ô chéo trên trống; đứng lệch lên 14, 15, 16, 17 px rồi giữ phải 0,2 giây. Nhìn: từ mấy px thì thân trượt lên.
+3. **Tay lái khúc cắt** (kiểm code): ô chéo dưới phải có thùng, chạy xuống trên đường phải, giữ xuống tới khi y = cy + 8,5 rồi bấm trái. Nhìn: tổng thời gian so với (17 + 8,5) / 333 = 77 ms.
+
+## Điều chưa chắc
+- Chỉ 2 lần "qua thẳng" trên hơn 14.600 lần kéo: 104934 giây 68,76 (lệch 1,4 px) và 224349 giây 68,54 (lệch 2,4 px, cạnh bom); chưa soi kỹ.
+- 16 đợt đè thùng và 16 lần đè bom nằm sẵn giữa trận (bảng câu 3) chưa xem từng ca.
+- Câu 6 dùng `ray.py` của cây `di-ray` lúc chạy (~15 giờ); cây đó đang được sửa.
+
+## Script (`do_dac/thu_nua_o/di_ray/`)
+`va_rut.py` (rút mẫu) → `va_do.py` (câu 1–4, bảng 3; `--huong`, `--vd`) → `va_bom_de.py` (bom đè, quay lại, trượt sang làn bên) · `va_cheo_sau.py` · `va_anh_huong.py` (câu 6) · `va_ve.py` (2 hình). Dữ liệu trung gian ở `/private/tmp/claude-501/s/072625228524/scratchpad/va/`.
+
+exec
+/bin/zsh -lc "cd Bot_auto; export PY=~/SacNuocAutoClick/.venv/bin/python F=do_dac/thu_nua_o/di_ray/do_ray_nhap.py R=tai_lieu/phan_tich/20261223_thuoc_ray_sua2.md T=/private/tmp/hlm36_sua2.3wgjeOzY TMPDIR=/private/tmp/hlm36_sua2.3wgjeOzY X=/private/tmp/claude-501/s/072625228524/scratchpad/ray_goi1 W=/Users/duy/Toolbomber/.claude/worktrees/di-ray/Bot_auto/do_dac/thu_nua_o/di_ray/do_goi1.py PYTHONDONTWRITEBYTECODE=1; cat tai_lieu/de_bai/codex_sua_thuoc_ray.txt; sed -n '1,151p;384,"'$p'"' tai_lieu/phan_tich/20261223_thuoc_ray_sua1.md; stat -f '%Sm %z %N' -t '%Y-%m-%d %H:%M:%S' \""'$X"/{san_*,r_*_h1}.pkl; ls "$R"' in /Users/duy/Toolbomber
+ exited 1 in 40ms:
+Command denied by sandbox
+exec
+/bin/zsh -lc 'cd Bot_auto; export PY=~/SacNuocAutoClick/.venv/bin/python F=do_dac/thu_nua_o/di_ray/do_ray_nhap.py R=tai_lieu/phan_tich/20261223_thuoc_ray_sua2.md T=/private/tmp/hlm36_sua2.3wgjeOzY TMPDIR=/private/tmp/hlm36_sua2.3wgjeOzY X=/private/tmp/claude-501/s/072625228524/scratchpad/ray_goi1 W=/Users/duy/Toolbomber/.claude/worktrees/di-ray/Bot_auto/do_dac/thu_nua_o/di_ray/do_goi1.py PYTHONDONTWRITEBYTECODE=1; cp -p "$X"/{san_*,r_*_h1}.pkl "$T/"; cat > "$R" <<'"'EOF'
+# Thước ray HLM36 · sửa vòng 2 ngày 23/12/2026
+
+Chưa thẩm định. Nền 46abea9 khớp mã tệp f3ecb9d72717d7910f7e8d0e6e0df43ef50e3371.
+Đo bảy trận trước sửa. Đối chiếu gói 1 trên bản sao hạt 1 mặc định. Không gọi não.
+EOF
+\""'$PY" "$F" --tu-kiem > "$T/kiemcu" && grep -c '"'"'^  ĐÚNG'"' \""'$T/kiemcu"; do_dac/nang.sh "$PY" "$F" > "$T/truoc" && grep '"'Ô trên đường /' \""'$T/truoc"' in /Users/duy/Toolbomber
+ succeeded in 9031ms:
+70
+nice: setpriority: Operation not permitted
+|     Ô trên đường / lần rời không lý do [SỐ CHÍNH] | 1.554 ô | 2.823 ô |
+|     Ô trên đường / lần rời không lý do [kèm] | 1.665 ô | 3.103 ô |
+|     Ô trên đường / lần rời không lý do [SỐ CHÍNH] | 1.586 ô | 1.571 ô | 1.477 ô | 1.579 ô | 2.935 ô | 2.830 ô | 2.619 ô |
+|     Ô trên đường / lần rời không lý do [kèm] | 1.674 ô | 1.716 ô | 1.602 ô | 1.661 ô | 3.088 ô | 3.047 ô | 3.225 ô |
+
+exec
+/bin/zsh -lc 'cd Bot_auto; export PY=~/SacNuocAutoClick/.venv/bin/python F=do_dac/thu_nua_o/di_ray/do_ray_nhap.py R=tai_lieu/phan_tich/20261223_thuoc_ray_sua2.md T=/private/tmp/hlm36_sua2.3wgjeOzY TMPDIR=/private/tmp/hlm36_sua2.3wgjeOzY X=/private/tmp/claude-501/s/072625228524/scratchpad/ray_goi1 W=/Users/duy/Toolbomber/.claude/worktrees/di-ray/Bot_auto/do_dac/thu_nua_o/di_ray/do_goi1.py PYTHONDONTWRITEBYTECODE=1; cat > "$T/hlm36_gia_ray2.py" <<'"'PY'
+import pathlib,pickle,os,collections,sys,runpy,ast,types,subprocess
+T=pathlib.Path(__file__).parent
+class Doc(pickle.Unpickler):
+    def find_class(self,m,n):
+        if (m,n)==(\"collections\",\"Counter\"):return collections.Counter
+        raise ValueError((m,n))
+def doc(p):
+    with (T/p).open(\"rb\") as f:return Doc(f).load()
+def nap(cu=False):
+    m=types.ModuleType('thuoc')
+    m.__file__=str(pathlib.Path(os.environ[\"F\"]).resolve())
+    src=subprocess.check_output(['git','show','46abea9:Bot_auto/'+os.environ['F']]) if cu else pathlib.Path(m.__file__).read_bytes()
+    exec(compile(src,m.__file__,'exec'),m.__dict__)
+    return m
+def main():
+    for t in ['095952','100307','100621']:
+        n=doc('san_'+t+'.pkl')['N']
+        r=doc('r_'+t+'_h1.pkl')
+        print(t,len(n),n[0].keys(),next(x['bom'][:2] for x in n if x['bom']),r.keys(),len(r['V']),r['V'][0][:6],r['tuyen'][0])
+if __name__ == \"__main__\":
+    main()
+PY
+do_dac/nang.sh \""'$PY" -I -B "$T/hlm36_gia_ray2.py"; sed -n '"'186,250p;326,428p;496,525p' \""'$F"; grep -nE '"'bom|bay' do_dac/thu_nua_o/di_ray/va_anh_huong.py" in /Users/duy/Toolbomber
+ succeeded in 467ms:
+nice: setpriority: Operation not permitted
+095952 12843 dict_keys(['t', 'gio', 'now', 'v', 'toc', 'luoi', 'di', 'khoang', 'bong', 'cho', 'tia', 'bom', 'x', 'y', 'giu', 'song', 'khien', 'viec', 'dich', 'may']) ((68, 105, 2.636899999999997, True), (69, 31, 2.2778899999999993, False)) dict_keys(['tran', 'hat', 'ngay', 'V', 'ca', 'lon', 'TG', 'bo', 'hut', 'ly', 'dem', 'tuyen', 'keo', 'keo_l', 'nhich', 'doi']) 12745 (37.10514, 32.266, 140.0, 80.1, 0) ((33, 592, 801, 802, 593, 803, 804, 594, 805, 806, 595, 807, 808, 596, 809, 810, 597, 811, 812, 268, -1, 583), 0)
+100307 12350 dict_keys(['t', 'gio', 'now', 'v', 'toc', 'luoi', 'di', 'khoang', 'bong', 'cho', 'tia', 'bom', 'x', 'y', 'giu', 'song', 'khien', 'viec', 'dich', 'may']) ((86, 58, 2.8052300000000017, True), (87, 73, 2.6793699999999987, True)) dict_keys(['tran', 'hat', 'ngay', 'V', 'ca', 'lon', 'TG', 'bo', 'hut', 'ly', 'dem', 'tuyen', 'keo', 'keo_l', 'nhich', 'doi']) 12173 (46.09362, 41.4, 316.9, 427.2, 0) ((489, -1, 701, 142, 686, 976, 975, 685, 974, 973, 429), 0)
+100621 7581 dict_keys(['t', 'gio', 'now', 'v', 'toc', 'luoi', 'di', 'khoang', 'bong', 'cho', 'tia', 'bom', 'x', 'y', 'giu', 'song', 'khien', 'viec', 'dich', 'may']) ((102, 81, 2.4173199999999966, True), (103, 193, 2.246699999999997, False)) dict_keys(['tran', 'hat', 'ngay', 'V', 'ca', 'lon', 'TG', 'bo', 'hut', 'ly', 'dem', 'tuyen', 'keo', 'keo_l', 'nhich', 'doi']) 7581 (48.47226, 43.891, 307.3, 382.1, 0) ((-1, 1005, 1006, 702, 1007, 1008, 703, 1009, 1010, 466, 982, 438), 0)
+def roi_duong(mang, k, nguong=None, nong=None, buoc_di=None, da_len=None):
+    """Giữ cả mẫu đứng, nhích và chạm vạch khác trong vet. Chỉ tính px ngoài vào px."""
+    LEN_, NGOAI_, VE_, SAU_ = nguong or (LEN, NGOAI, VE, SAU)
+    ra, tren, dem, lan, cho, moc = [], False, 0., None, None, None
+    gio = [p.t for p in mang]
+
+    def dong(cuoi=None, ve=None, den=None):
+        nonlocal lan
+        if not lan: return
+        # Lấy lưới đúng lúc rời, kể cả khi đứng trước đó và bom đã đổi.
+        p = mang[bisect.bisect_left(gio, lan["t0"])]
+        a = bisect.bisect_left(gio, lan["ra_n"].t)
+        b = bisect.bisect_left(gio, den.t) if den else len(mang) - 1
+        den = mang[b]
+        L = dict(lan, cuoi=cuoi, ve=ve, t1=den.t, gio1=den.gio, den=den, p=p, vet=mang[a:b+1])
+        L["nho"] = "ngắn" if L["px"] < NGOAI_ else "sát mép" if L["sau"] < SAU_ else ""
+        if L["px"] <= HO_G and re_du_o(L):
+            if nong is not None: nong.append(dict(L, bo="rẽ hở <= 12"))
+        else:
+            ra.append(L)
+        lan = None
+
+    truoc = None
+    for z in buoc(mang) if buoc_di is None else buoc_di:
+        if not z.lien and truoc is not None:
+            dong(den=truoc.b)
+            tren, dem, cho = False, 0., None
+        truoc = z
+        e = duong_cua(z, k)
+        if e:
+            if cho is None: cho = (e, z.dau, z.a)
+            dem += z.px
+            if tren and lan and dem >= VE_: dong(*cho)
+            if not tren and dem >= LEN_:
+                tren = True
+                if da_len is not None: da_len[k] = True
+            if tren and not lan: moc = (e, z.truc, z.dau, z.b)
+        elif not trung_tinh(z, k):
+            dem, cho = 0., None
+            if tren:
+                if lan is None:
+                    lan = dict(t0=z.a.t, gio0=z.a.gio, dau=moc[0], truc=moc[1], huong=moc[2],
+                               px=0., sau=0., buoc=[], ra_n=moc[3] if moc[0][0] == "n" else z.a)
+                lan["px"] += z.px
+                lan["buoc"].append(z)
+                lan["sau"] = max(lan["sau"], do_sau(z.b, k))
+    dong()
+    return ra
+
+
+def moc_viec(sk):
+    """Mốc thật của chạm / Đinh. Tách Bóng điều khiển khỏi các lý do được miễn."""
+    viec, ba, kip = [], [], []
+    mo = None
+    for e in sk:
+        t, n = e["t"], e["sk"]
+        if n == "qd": viec.append((t, e.get("viec")))
+        elif n in ("pro_cham", "pro_dinh_dat", "pro_luot_mo", "pro_luot_xong") or (n == "pro_mon" and e.get("kieu") == "dinh"):
+            ba.append(t)
+        elif n == "pro_kip_bam": mo = t
+        elif n == "pro_kip_xong" and mo is not None:
+            kip.append((mo, t))
+            mo = None
+    return viec, ba, kip
+
+def cat_o(L, viec):
+    """Bảng B1 theo toạ độ hình. Trả None nếu thiếu chứng cứ về góc cắt."""
+    g = goc_chung(L)
+    if not g: return None
+    q, cheo = g
+    (c, r), (j, h) = g
+    p = L["p"]
+    if di(p, *cheo) or not all(di(p, *o) for o in (q, (j, r), (c, h))): return None
+    s, doc = j - c, L["truc"] == "y"
+    huong = (h - r, -s) if doc else (s, r - h)
+    if (L["huong"], L["ve"]) != huong: return None
+    # Khác số px ngoài, độ dài cắt gồm cả đoạn lướt trên vạch khác chưa đủ 6 px để xác nhận về.
+    L["dai_cat"] = noi_suy(L["t1"], viec.gio, viec.px) - noi_suy(L["ra_n"].t, viec.gio, viec.px)
+    if L["dai_cat"] > MOT_O: return "v", "quá 40 px"
+    if not trong_q(L, q, h < r): return "v", "sang ô thứ hai"
+    cx, cy = 40 * c + 20, 40 * r + 20
+    y = cy if h > r else cy - 20
+    d, n = (cx + 17 * s, y), (cx, cy + (8.5 if h > r else -31.5))
+    dau, cuoi = (d, n) if doc else (n, d)
+    def gan(p, xy):
+        return abs(p.x - xy[0]) <= 2.5 and abs(p.y - xy[1]) <= 2.3
+    # Dải a rộng. Đi từ N có thể nhích vài px dọc mà bước vẫn trung tính.
+    if not gan(L["ra_n"], dau) or not gan(L["den"], cuoi) or not any(gan(v, (cx, y)) for v in L["vet"]):
+        return None
+    return "iv", "khác trục"
+
+
+def noi_suy(x, xs, ys):
+    """Hai dãy không giảm. Trả giá trị ở mép khi x ngoài dãy."""
+    i = bisect.bisect_left(xs, x)
+    if i == 0: return ys[0]
+    if i == len(xs): return ys[-1]
+    return ys[i-1] + (ys[i] - ys[i-1]) * (x - xs[i-1]) / (xs[i] - xs[i-1])
+
+
+def quang_viec(m, buoc_di, M, nhat):
+    """Đổi cửa sổ ±40 px thành khoảng giờ trên đúng mảng. Tính cả quãng đi rồi quay lại."""
+    viec, ba, kip = M
+    t, s = [m[0].t], [0.]
+    for z in buoc_di:
+        if z.a.t > t[-1]:
+            t.append(z.a.t)
+            s.append(s[-1])
+        t.append(z.b.t)
+        s.append(s[-1] + z.px)
+    if m[-1].t > t[-1]:
+        t.append(m[-1].t)
+        s.append(s[-1])
+
+    def gan(luc):
+        x = noi_suy(luc, t, s)
+        return noi_suy(x - MOT_O, s, t), noi_suy(x + MOT_O, s, t)
+
+    # Mỗi khoảng gồm đầu, cuối, nhóm và ghi chú. Nhặt cần thêm giờ mất và ô.
+    mon = [(gan(luc), luc, o, tu) for luc, o, tu in nhat if t[0] <= luc <= t[-1]]
+    moc = [(*gan(luc), "iii", "") for luc in ba if t[0] <= luc <= t[-1]]
+    moc.extend((a, b, "gi", "Bóng điều khiển") for a, b in kip)
+    for i, (a, v) in enumerate(viec):
+        if v in VIEC_G:
+            b = viec[i+1][0] if i+1 < len(viec) else t[-1]
+            moc.append((a, b, "gi", "việc " + v))
+    return QuangViec(mon, moc, t, s)
+
+
+def chia_quang(L, viec):
+    """Trừ hợp các khoảng có bằng chứng. Giữ một lần rời kể cả khi còn dư ở cả hai đầu."""
+    mon, moc, t, s = viec
+    a, b = L["t0"], L["t1"]
+    # Xét ô và thân tại giờ mất món trong doc. Chỉ lấy phần từ khi món đã có trên sàn.
+    ds = [(max(x, tu), y, "ii", f"món ô {o % COT},{o // COT}") for (x, y), luc, o, tu in mon
+          if a <= luc <= b + .3]
+    ds.extend(moc)
+    ds = [(max(x, a), min(y, b), n, chu) for x, y, n, chu in ds if x < b and a < y and x < y]
+    bien = sorted({a, b} | {v for d in ds for v in d[:2]})
+    con = 0.
+    for u, v in zip(bien, bien[1:]):
+        ly_do = next(((n, chu) for x, y, n, chu in ds if x <= u and v <= y), None)
+        if ly_do:
+            L["phan"].append((*ly_do, u, v, noi_suy(v, t, s) - noi_suy(u, t, s)))
+        else:
+            con += v - u
+    L["giay_con"] = con
+    if not con and ds:
+        # Nếu phải dùng cả quãng giữa ô mới đủ thì không ghi trọn khúc là nhặt hoặc chạm.
+        return next((p[:2] for p in L["phan"] if p[0] == "gi"), ds[0][2:])
+
+
+def xep(L, viec):
+    """Đúng một nhóm cho mỗi lần. Phần dư không được hưởng lý do ở phần khác."""
+    L["phan"], L["giay_con"] = [], L["t1"] - L["t0"]
+    if L["nho"]: return "nho", L["nho"]
+    thang = di_thang(L)
+    if thang: return thang
+    ly_do = chia_quang(L, viec)
+    if ly_do: return ly_do
+    if L["cuoi"] is None: return "mat", "chưa lên lại khi hết vệt"
+    cat = cat_o(L, viec)
+    if cat: return cat
+    if L["cuoi"] == L["dau"]: return "vi", "vào lại đúng đoạn cũ"
+    return "vi", "cắt góc giao điểm đủ ô" if re_du_o(L) and L["px"] <= MOT_O else "bỏ đường đi giữa ô"
+
+
+def dem_o(m, z):
+        ra.append(("    chia cho MỌI quãng (B10), cả chỗ không có đường", pt(cong(lambda z: sum(z["tren"][k].values())), px)))
+    for k in ("b", "a"):
+        L = [l for z in ds for l in z["roi"][k]]
+        C = collections.Counter(l["nhom"] for l in L)
+        V = [l for l in L if l["nhom"] == "vi"]
+        tren = cong(lambda z: sum(z["tren"][k].values()))
+        du = tren >= LEN and any(z["da_len"][k] for z in ds)
+        diem = "THIẾU MẪU" if not du else f"{tren / 40 / len(V):.3f} ô" if V else "0 lỗi vô cớ"
+        ra.append((f"4{k}. Lần rời đường, mọi nhóm (lần · /phút)", lan(len(L))))
+        ra.append(("    Ô trên đường / lần rời không lý do " + ("[SỐ CHÍNH]" if k == "b" else "[kèm]"), diem))
+        ra.append(("    Px trên đường", f"{tren:.1f}"))
+        giay = sum(l["giay_con"] for l in V)
+        ra.append(("    Ngoài đường không lý do (giây · % giờ pha đánh)", f"{giay:.3f} · {pt(giay, T)}" if du else "THIẾU MẪU"))
+        def con(n, w): return str(sum(l["nhom"] == n and l["chu"].startswith(w) for l in L))
+        for n in NHOM:
+            ra.append((f"    {n} {NHOM[n]}", lan(C[n])))
+            if n == "gi":
+                ra.append(("       trong gi: Bóng điều khiển", con("gi", "Bóng điều khiển")))
+                ra.append(("       có quãng Bóng điều khiển, kể cả khúc còn dư", str(sum(any(p[1] == "Bóng điều khiển" for p in l["phan"]) for l in L))))
+            if n == "iv": ra += [("       trong iv: cùng trục", con("iv", "cùng trục")), ("       giây ngoài đường của iv", f"{sum(l['t1'] - l['t0'] for l in L if l['nhom'] == 'iv'):.1f}")]
+            if n == "v": ra += [("       trong v: hai lần cắt liền", con("v", "hai lần")), ("       trong v: hai ô trước mặt đều chặn", con("v", "đường cụt"))]
+            if n == "nho": ra += [("       ngắn < 6 px", con("nho", "ngắn")), ("       sát mép < 3 px, dài từ 6 px", con("nho", "sát mép"))]
+        for n, w in (("vào lại đúng đoạn cũ", "vào lại"), ("cắt góc giao điểm đủ ô", "cắt góc"), ("bỏ đường đi giữa ô", "bỏ đường")): ra.append((f"       trong vi: {n}", str(sum(l["chu"].startswith(w) for l in V))))
+        ra.append(("       trong vi: não đang định chạm / Đinh, không có sự kiện", str(sum(l["viec"] in VIEC3 and not any(p[0] == "iii" for p in l["phan"]) for l in V))))
+        ra.append(("    (không tính là rời) rẽ ở giao điểm đủ ô, hở <= 12 px", str(cong(lambda z: len(z["nong"][k])))))
+    S = cong(lambda z: z["dung"]); ra.append(("5. Giây ở liền một ô > 0,3 s (tổng · % giờ · lượt)", f"{S:.1f} · {pt(S, T)} · {cong(lambda z: z['luot_dung'])}"))
+    ra.append(("   Quay lại vùng hai ô trong 0,5 s (lần · giây)", f"{cong(lambda z: z['luot_quay'])} · {cong(lambda z: z['quay']):.3f}"))
+    return ra
+
+
+1:"""LUAT VA VAT, cau 6: trong cac lan bot ray (goi 1, hat 1) DI THANG giua o / CAT mot o, bao nhieu lan khong can neu mien moi bom ma o vuong 40 x 40 quanh (x, y) dang DE LEN (bom hien ra duoi than, cua ai cung vay).
+6:G = "/Users/duy/Toolbomber/.claude/worktrees/di-ray/Bot_auto/"; sys.path[:0] = [G + "nao_pro", G + "do_dac/thu_nua_o/di_ray"]
+17:            n = N[v[4]]; x, y = v[2], v[3]; bom = set(n["bong"]) | set(n["cho"])
+18:            for b in bom:
+21:            for b in [b for b in con if b not in bom]: del con[b]
+25:            K[ly] += 1; tu, k = R["tuyen"][i]; de = {b for b in bom if con[b]}
+27:            A, B = mk(bom), mk(bom - de)
+30:            K[ly, "co bom dang de duoi hop 40"] += bool(quanh)
+
+ERROR: Your workspace is out of credits. Ask your workspace owner to refill in order to continue.
+ERROR: Your workspace is out of credits. Ask your workspace owner to refill in order to continue.
+tokens used
+201,333
+XONG_SUA_THUOC_RAY2 ma 1

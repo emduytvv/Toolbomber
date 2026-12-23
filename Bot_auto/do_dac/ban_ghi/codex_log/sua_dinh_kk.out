@@ -1,0 +1,20 @@
+Đã sửa đủ 6 nhóm việc trong W. Không sửa mã cây chính, không commit. Giữ tắt `luot_doi_nhip` và giữ nguyên ngưỡng an toàn.
+
+**Kết quả tự kiểm**
+
+- Bàn tay pro đạt 329, sai 0. Cả 12 ca mới đều SAI trên HEAD và ĐẠT sau sửa.
+- Bàn tay boss đạt 59, sai 0.
+- Phát lại trận `122046` không văng.
+
+| Lưới 900 ca | HEAD | Sau sửa |
+|---|---:|---:|
+| Nổ an toàn | 786 | 778 |
+| Dính | 9 | 1 |
+| Hao Đinh | 1 | 17 |
+| Bỏ trước khi tiêu | 104 | 104 |
+
+**Điều còn lo:** Hao tăng 16 ca. Vẫn còn một ca dính khi phím trễ hai nhịp. Mình giữ số thật, không chỉnh thông số để bù.
+
+Đã ghi [báo cáo đầy đủ](./Bot_auto/tai_lieu/phan_tich/20261222_dinh_khong_khien_sua1.md), kết thúc bằng `<!-- DU -->`.
+
+Chưa chạy thước chấm, diễn tập, trễ hay trận thật theo phân công.

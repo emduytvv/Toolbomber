@@ -1,0 +1,12 @@
+Đã viết [báo cáo soi HLM36](./Bot_auto/tai_lieu/phan_tich/20261222_tu_duy_nua_o_soi1.md). Đủ 7 câu, 31 phát hiện, 40 dòng.
+
+**Kết luận B — Giữ nhưng phải sửa thêm. Chưa bật chung.**
+
+- Biên 1,5 px không đủ an toàn.
+- Luật 5 làm trễ hẹn chữ Z. Bản gốc tới sau 1,025 giây. Bản mới sau 3 giây vẫn chưa tới.
+- Phát hiện thêm ca bí ở trận giả 153220, giây 118,479.
+- Mức tăng 30→57% có cơ sở trong mô phỏng. Thước đo nối và điểm trú còn sai.
+
+Đã thử 104 cặp cảnh và 28 vòng đứt. Chưa chạy lại đủ 285 cảnh và 63 trận.
+
+Chỉ ghi báo cáo. Không sửa code, không đụng game, không commit.

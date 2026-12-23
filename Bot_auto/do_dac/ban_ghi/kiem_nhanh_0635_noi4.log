@@ -1,0 +1,16 @@
+06:25:09 kiem_nhanh: bắt đầu, 2 luồng, kết quả ở /Users/duy/Toolbomber/Bot_auto/do_dac/ban_ghi/kiem_nhanh/20261223_0635_noi4, bản: đang sửa
+06:55:59 kiem_nhanh: các bàn xong sau 30 phút
+bàn tay: 341 ĐẠT, 6 SAI (877 s, mã 1)
+    SAI  thả lệch đủ điều kiện: đứng yên ở góc dưới ô nối, bấm MUỘN hơn cửa cũ >= 0,03 s (quả vẫn hiện trước nổ >= 0,20 s), 
+    SAI  thiếu ô đáp (hai ô chéo dưới ô nối là tường): không thả lệch, quả nối (nếu thả) không muộn hơn cửa cũ, không dính, 
+    SAI  tốc thấp (tốc 6) / tốc vừa đổi 0,5 s trước lúc bấm (10 -> 9, kiểu Sâm hết): không thả lệch, không dính [(0.736, 112
+    SAI  chốt máy bận tách hai ngưỡng (việc thêm sau lô 11): hai mẫu cách 17 ms (lỡ một khung hình) thì VẪN thả lệch, không 
+    SAI  điểm nửa ô · VÒNG 2 · đi tới ô nối mà còn < dno.ve_noi (0,4 s) tới giờ bấm: về cách đi cũ (vết y hệt cũ) (60, 63, 4
+    SAI  điểm nửa ô · 35 → 65 lệch +17, mặc định tắt, bật thì phân biệt 401 / 399 ms và chính ô nối, trôi 25 ms vẫn kịp cửa 
+diễn tập: 40/40 lượt chạy xong: dính 0, hết đường 1, văng 0 (lâu nhất 25 phút). Chỉ bắt lỗi tự gây (máy không thả bom).
+bàn cảnh: 187/187 cảnh, dính 0, hết đường 0 | gốc múa nối 87/219 = 39.7 % | quả cuối <= 0,35 s 60/116 = 51.7 % | quả cuối phủ máy mới 73/126 = 57.9 %. Bàn thường cao hơn trận thật 6-10 điểm gốc nối; 4 trận này là trận đã dùng để chỉnh.
+bàn trễ (chỉ báo, ca 51,95 biết trước còn dính): 5,96 s: dính 0; 5,96 s: dính 0; 9,06 s: dính 0; 44,38 s: dính 0; 51,95 s: dính 5
+kiem_canh (2 ca review lô 4): 2 ĐẠT, 0 SAI
+30 giây đầu (060434, có farm, không trễ): dính 0, hết đường 0
+Đây là BỘ LỌC lỗi, không phải bằng chứng bot giỏi hơn: so bản phải bằng trận thật xen kẽ (nao_pro/danh_lo.py + cham/bang_diem.py).
+XONG ma 1

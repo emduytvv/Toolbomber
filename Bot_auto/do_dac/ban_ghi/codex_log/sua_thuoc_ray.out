@@ -1,0 +1,21 @@
+Đã sửa thước nháp theo #24–27. Đã chạy lại đủ bảy trận.
+
+**Tự kiểm đúng 70/70.** Giữ 42 dòng cũ, trong đó 9 dòng đổi nhóm theo luật mới. Cả 28 dòng bổ sung đều báo sai trên `541265e`.
+
+### Kết quả trước → sau
+
+| Vạch b | Lô 26 | Lô 27 |
+|---|---:|---:|
+| **Ô/lần vô cớ** | **1,902 → 1,554** | **3,685 → 2,823** |
+| Lần vô cớ | 488 → 594 | 341 → 444 |
+| Lần/phút | 50,5 → 61,5 | 55,2 → 71,9 |
+| Giờ ngoài vô cớ | 54,2% → 69,8% | 34,1% → 45,7% |
+| Cắt đúng | 7 → 0 | 12 → 0 |
+
+Tôi chọn quãng miễn chạm và Đinh tối đa 40 px mỗi phía. Ca `100621` dài 340 px còn 268,1 px ngoài đường vô cớ.
+
+Đã ghi đầy đủ bảng từng trận, cách đếm, chín dòng đổi nhóm và điều còn lo trong [báo cáo](./Bot_auto/tai_lieu/phan_tich/20261223_thuoc_ray_sua1.md).
+
+[Thước đã sửa](./Bot_auto/do_dac/thu_nua_o/di_ray/do_ray_nhap.py) mang phiên bản `ray-nhap-20261223-sua1`.
+
+Không đổi thông số. Không sửa `cham/`, không gọi não, không phát lại, không commit. Chưa tự chấm đạt. Chờ Codex soi lại và Claude chính duyệt.

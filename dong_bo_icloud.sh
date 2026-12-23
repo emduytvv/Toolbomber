@@ -12,6 +12,8 @@ IC="$HOME/Library/Mobile Documents/com~apple~CloudDocs/BomberTool_du_lieu"
 DS=(
   "Bot_auto/tai_lieu/video_pro2/"
   "Bot_auto/tai_lieu/slide_nguon/"
+  "Bot_auto/tai_lieu/di_ray/"
+  "Bot_auto/tai_lieu/mat_do_lo27/"
   "Bot_auto/bo_nho/do/vi_tri_mau.npz"
   "bot2000/"
   "BOT800.md"

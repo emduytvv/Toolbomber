@@ -1,0 +1,12 @@
+**CÓ lỗi NẶNG chặn lô tập. Đề xuất (C) lùi về nền, tắt bốn công tắc.**
+
+- Cửa an toàn bỏ sót nổ lây qua quả máy thả thêm. Trong 12 biến thể của một thế dựng, nền dính 4 lần, bản bật dính cả 12.
+- Trên 40 cảnh mới, vòng đủ hai quả tăng 11 → 16. Lượt trúng giảm 41 → 37. Bom mỗi lượt trúng tăng 4,27 → 4,84.
+- Chưa tìm được ca chứng minh chốt mất mục tiêu tự cứu mạng.
+- Tắt các công tắc, đối chiếu 29.790 nhịp đều khớp nền.
+
+[Báo cáo đầy đủ 8 câu, 37 dòng](tai_lieu/phan_tich/20261223_goi2_noi_soi2.md)
+
+Ca chết là mô phỏng có đặt sẵn hẹn nối. Chưa biết tần suất trong trận thật.
+
+Không sửa code, không đụng game, không commit. Các lệnh nặng đã thoát.

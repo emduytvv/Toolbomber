@@ -1,0 +1,85 @@
+16:29:43 [cong] giu cho 4
+16:29:43 [cong] giu cho 5
+16:29:43 [cong] giu cho 6
+16:30:00 [cong] giu cho 2
+16:32:26 [cong] giu cho 1
+16:33:23 [cong] giu cho 3
+16:33:23 [cong] da giu du cho; doi khoa dang danh trong
+16:33:23 [cong] khoa trong sau 220 s; chay: bash -c PY=~/SacNuocAutoClick/.venv/bin/python; $PY nao_pro/phong_lo.py roi --ma-phong R477; m=$?; echo "ROI_PHONG ma $m"; if [ $m = 0 ]; then $PY -u do_dac/thu_nua_o/di_ray/thu_game_ray.py --choi 10274 --so 3 --luc giua --da-duyet --may 2 --cap rat_de --commit 27ff8c1; echo "XONG_THU ma $?"; fi
+16:33:23 [phòng] PID 10274 là game duy nhất dùng command3.txt
+[ WARN:0@0.029] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.029] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.047] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.047] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.047] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.048] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+16:33:25 [phòng] ĐÃ VỀ SẢNH (bộ nhớ: sảnh, không hộp thoại)
+ROI_PHONG ma 0
+16:33:25 tay lai commit 27ff8c1
+16:33:25 tran TAP that, phong khoa, 3 tran, lai luc: giua
+[ WARN:0@0.010] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.010] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.020] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.020] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.020] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.020] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+16:33:27 ô mật khẩu: mực trước 0.077 sau 0.367 (cần tăng >= 0.04)
+16:33:29 ô nhập mật khẩu: điểm tối trước 0 sau 44 (cần tăng >= 36)
+16:33:29 nhận phòng vừa tạo R382
+16:33:30 đã tạo phòng Đấu trường CÓ KHOÁ (bộ nhớ: locked = true)
+16:33:34 [dựng phòng] đã chọn map Thuyền Chiến 15
+16:33:43 phòng đo: 2 máy rat_de
+16:33:43 PHÒNG CỦA LÔ: phòng R382 khoá, mình + 2 máy, Rất dễ, Thuyền Chiến 15
+16:33:43 xác minh trước trận: phòng R382 khoá, mình + 2 máy, Rất dễ, Thuyền Chiến 15
+16:33:43 trận: bản code 8381bbfc, bản ghi 20261223_163343_thu_game_ray.jsonl.gz
+16:33:44 vào trận, bản ghi 20261223_163343_thu_game_ray.jsonl.gz; ô đồ 1-8 ['spring', 'tshield', 'shield', 'glue', 'remote', 'pin', 'dart', 'ginseng'], Radar 6, Kính 1
+16:34:04   [ray] giay 17.0 o C7H1 toc 8: 9 o; doc 2 o, ngang 4 o; kich ban a:C7H0 a:C7H1 a:C7H0 b:C7H0 a:C10H0 a:C7H0
+16:34:04   [ray] tra phim: co_tia; 27 nhip, xong 1 / 6 dich
+16:34:09   [ray] giay 22.7 o C10H0 toc 8: 10 o; doc 2 o, ngang 5 o; kich ban a:C6H0 a:C6H1 a:C6H0 b:C6H0 a:C10H0 a:C6H0
+16:34:11   [ray] tra phim: co_tia; 117 nhip, xong 4 / 6 dich
+16:34:28   [ray] giay 41.9 o C1H8 toc 10: 23 o; doc 5 o, ngang 6 o; kich ban a:C1H4 a:C1H8 a:C1H4 b:C0H4 a:C5H4 a:C0H4 c:C3H5 c:C2H6
+16:34:30   [ray] tra phim: co_tia; 109 nhip, xong 2 / 8 dich
+16:34:38   [ray] giay 51.2 o C1H8 toc 10: 24 o; doc 5 o, ngang 5 o; kich ban a:C2H8 a:C2H12 a:C2H8 b:C1H8 a:C5H8 a:C1H8 c:C1H10 c:C2H11
+16:34:38   [ray] tra phim: may_gan; 17 nhip, xong 1 / 8 dich
+16:34:43 hết trận giờ 56.3: dính 0, nuốt phím 0, 4781 nhịp, mẫu→phím p50 2.8 p99 5.9 lớn nhất 17 ms, tính p50 3.0 ms
+16:34:52 về phòng: True
+16:34:52 Khiên tự động mất 0 (= dính thật), bị nhốt 0
+16:34:52 xác minh trước trận: phòng R382 khoá, mình + 2 máy, Rất dễ, Thuyền Chiến 15
+16:34:52 trận: bản code 8381bbfc, bản ghi 20261223_163452_thu_game_ray.jsonl.gz
+16:34:53 vào trận, bản ghi 20261223_163452_thu_game_ray.jsonl.gz; ô đồ 1-8 ['spring', 'tshield', 'shield', 'glue', 'remote', 'pin', 'dart', 'ginseng'], Radar 6, Kính 1
+16:35:12   [ray] giay 16.1 o C2H9 toc 7: 28 o; doc 7 o, ngang 5 o; kich ban a:C2H5 a:C2H11 a:C2H5 b:C2H7 a:C6H7 a:C2H7 c:C6H9 c:C5H10
+16:35:12 game lên trước
+16:35:12   [ray] tra phim: co_tia; 46 nhip, xong 0 / 8 dich
+16:35:19   [ray] giay 23.2 o C0H9 toc 7: 20 o; doc 4 o, ngang 5 o; kich ban a:C2H9 a:C2H12 a:C2H9 b:C0H9 a:C4H9 a:C0H9 c:C1H9 c:C2H8
+16:35:19   [ray] tra phim: co_tia; 32 nhip, xong 0 / 8 dich
+16:35:25   [ray] giay 29.6 o C3H1 toc 7: 7 o; doc 2 o, ngang 2 o; kich ban a:C3H0 a:C3H1 a:C3H0 b:C3H0 a:C4H0 a:C3H0 c:C5H0 c:C4H1
+16:35:26   [ray] tra phim: co_tia; 98 nhip, xong 7 / 8 dich
+16:35:31   [ray] giay 35.1 o C5H11 toc 9: 17 o; doc 5 o, ngang 3 o; kich ban a:C6H7 a:C6H11 a:C6H7 b:C6H8 a:C8H8 a:C6H8 c:C8H11 c:C7H10
+16:35:31   [ray] tra phim: o_dang_dung_sap_no; 21 nhip, xong 0 / 8 dich
+16:35:35   [ray] giay 39.4 o C5H8 toc 9: 47 o; doc 7 o, ngang 7 o; kich ban a:C2H6 a:C2H12 a:C2H6 b:C2H11 a:C8H11 a:C2H11 c:C9H8 c:C8H7
+16:35:35   [ray] tra phim: o_dang_dung_sap_no; 29 nhip, xong 0 / 8 dich
+16:35:41 hết trận giờ 45.1: dính 0, nuốt phím 1, 3716 nhịp, mẫu→phím p50 2.5 p99 5.9 lớn nhất 16 ms, tính p50 2.8 ms
+16:35:44 game hết ở trước
+16:35:49 về phòng: True
+16:35:49 Khiên tự động mất 0 (= dính thật), bị nhốt 0
+16:35:50 xác minh trước trận: phòng R382 khoá, mình + 2 máy, Rất dễ, Thuyền Chiến 15
+16:35:50 trận: bản code 8381bbfc, bản ghi 20261223_163550_thu_game_ray.jsonl.gz
+16:35:51 vào trận, bản ghi 20261223_163550_thu_game_ray.jsonl.gz; ô đồ 1-8 ['spring', 'tshield', 'shield', 'glue', 'remote', 'pin', 'dart', 'ginseng'], Radar 6, Kính 1
+16:35:51 game lên trước
+16:36:11   [ray] giay 17.5 o C6H4 toc 7: 34 o; doc 5 o, ngang 7 o; kich ban a:C5H0 a:C5H4 a:C5H0 b:C4H0 a:C10H0 a:C4H0 c:C4H3 c:C5H4
+16:36:12   [ray] tra phim: co_tia; 63 nhip, xong 1 / 8 dich
+16:36:26   [ray] giay 32.6 o C4H7 toc 10: 52 o; doc 8 o, ngang 9 o; kich ban a:C1H3 a:C1H10 a:C1H3 b:C0H3 a:C8H3 a:C0H3 c:C0H10 c:C1H9
+16:36:26   [ray] tra phim: may_gan; 3 nhip, xong 0 / 8 dich
+16:36:33   [ray] giay 39.2 o C12H5 toc 10: 12 o; doc 4 o, ngang 3 o; kich ban a:C12H2 a:C12H5 a:C12H2 b:C12H2 a:C14H2 a:C12H2 c:C14H4 c:C13H5
+16:36:36   [ray] tra phim: co_tia; 233 nhip, xong 7 / 8 dich
+16:36:41 game hết ở trước
+16:36:43   [ray] giay 48.6 o C4H9 toc 10: 12 o; doc 3 o, ngang 2 o; kich ban a:C4H5 a:C4H7 a:C4H5 b:C4H5 a:C5H5 a:C4H5 c:C5H7 c:C4H8
+16:36:43   [ray] tra phim: o_dang_dung_sap_no; 60 nhip, xong 1 / 8 dich
+16:36:49   [ray] giay 54.7 o C12H5 toc 10: 28 o; doc 6 o, ngang 5 o; kich ban a:C11H1 a:C11H6 a:C11H1 b:C8H2 a:C12H2 a:C8H2 c:C8H5 c:C9H6
+16:36:50   [ray] tra phim: co_tia; 138 nhip, xong 1 / 8 dich
+16:36:52 hết trận giờ 57.6: dính 0, nuốt phím 0, 5016 nhịp, mẫu→phím p50 2.8 p99 5.3 lớn nhất 20 ms, tính p50 2.8 ms
+16:37:00 về phòng: True
+16:37:00 Khiên tự động mất 0 (= dính thật), bị nhốt 0
+16:37:02 ĐÃ VỀ SẢNH (bộ nhớ: sảnh, không hộp thoại)
+XONG_THU ma 0
+16:37:02 [cong] lenh xong ma 0; tra cho

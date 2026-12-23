@@ -1,0 +1,12 @@
+Đã viết [báo cáo soi HLM36](tai_lieu/phan_tich/20261223_di_khe_soi1.md), đủ 40 dòng.
+
+**Kết luận B — giữ lõi, phải sửa thêm. CÓ lỗi chặn lô TẬP khi bật.**
+
+- Ca thoát dựng lại với tia sau 226 ms. Tắt chồng 266 px². Bật chồng ít nhất 385,4 px², vượt ngưỡng dính 316.
+- Đo lại 22 cặp cảnh. Tỷ lệ đi khe tăng từ 26,36% lên 51,36%. Chưa xác nhận đủ 58%.
+- Đã phân loại đủ 47 ca bàn tay. Trong 4 ca thả lệch, 2 ca mất đòn thật.
+- Tắt cờ trùng 4.221 nhịp đã đối chiếu với 4ce5876.
+
+Chưa có trận thật bật cờ trong mẫu. Ca chặn lô là ca dựng kiểm chứng.
+
+Không sửa code, không commit, không đụng game.

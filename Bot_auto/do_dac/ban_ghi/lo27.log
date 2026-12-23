@@ -1,0 +1,96 @@
+09:58:01 [lô] PID 10274 là game duy nhất dùng command3.txt
+09:58:01 [lô] bản CŨ 76d4c567f3 ở /Users/duy/Toolbomber/Bot_auto/do_dac/ban_ghi/ban_lo/76d4c567f3; bản MỚI 76d4c567f3 ở /Users/duy/Toolbomber/Bot_auto/do_dac/ban_ghi/ban_lo/76d4c567f3
+ĐẠT  | tải máy: tải 1 phút 4.7, 5 phút 4.6 (máy 12 nhân, ngưỡng < 18)
+ĐẠT  | game khác (League of Legends / Riot): không có
+LƯU Ý | ứng dụng khác ăn CPU (cộng theo tên): Google Chrome Helper (Aperitif Renderer) 68 %
+LƯU Ý | game Sặc Nước đang mở: tổng 38 % CPU (nick cày vàng cũng tính vào đây)
+ĐẠT  | game HLM36 (PID 10274): đúng nick xHyo, kênh Kênh 6 (free6), đang ở sảnh
+ĐẠT  | cờ nhường quyền (người dùng cầm game): không
+LƯU Ý | trễ mạng game tự đo (chỉ xem, không chặn): 13 ms. Ở sảnh số này đứng yên từ trận trước; chặn bằng ping
+LƯU Ý | ô đồ 1-8 (chỉ xem): spring, tshield, shield, glue, remote, pin, dart, ginseng
+ĐẠT  | mạng (ping máy chủ game): 103.154.63.143:9760: 10/10 gói về, trung vị 5 ms, p95 8 ms (ngưỡng < 100 ms, mất tối đa 0 gói)
+KHÔNG | việc nặng / bàn kiểm đang chạy: 2 chỗ nang.sh đang dùng (PID [23558, 26835]); bàn kiểm: không -> đợi xong hoặc dừng
+ĐẠT  | khoá 'đang đánh' (lô khác / việc nặng): không ai giữ
+ĐẠT  | não nạp module nao/ trong hàm (hỏng khi chơi thật): không
+LƯU Ý | code não có sửa dở chưa commit (chỉ xem): không
+KẾT LUẬN: KHÔNG NÊN ĐÁNH (1 dòng KHÔNG): báo người dùng tắt bớt / sửa rồi kiểm lại
+09:58:03 [lô] MÁY / GAME CHƯA SẴN SÀNG: không đánh. Báo người dùng các dòng KHÔNG ở trên
+09:58:03 vao_lo: ma 1, thu lai
+09:59:33 [lô] PID 10274 là game duy nhất dùng command3.txt
+09:59:33 [lô] bản CŨ 76d4c567f3 ở /Users/duy/Toolbomber/Bot_auto/do_dac/ban_ghi/ban_lo/76d4c567f3; bản MỚI 76d4c567f3 ở /Users/duy/Toolbomber/Bot_auto/do_dac/ban_ghi/ban_lo/76d4c567f3
+ĐẠT  | tải máy: tải 1 phút 6.1, 5 phút 5.1 (máy 12 nhân, ngưỡng < 18)
+ĐẠT  | game khác (League of Legends / Riot): không có
+LƯU Ý | ứng dụng khác ăn CPU (cộng theo tên): Google Chrome Helper (Aperitif Renderer) 81 %
+LƯU Ý | game Sặc Nước đang mở: tổng 38 % CPU (nick cày vàng cũng tính vào đây)
+ĐẠT  | game HLM36 (PID 10274): đúng nick xHyo, kênh Kênh 6 (free6), đang ở sảnh
+ĐẠT  | cờ nhường quyền (người dùng cầm game): không
+LƯU Ý | trễ mạng game tự đo (chỉ xem, không chặn): 13 ms. Ở sảnh số này đứng yên từ trận trước; chặn bằng ping
+LƯU Ý | ô đồ 1-8 (chỉ xem): spring, tshield, shield, glue, remote, pin, dart, ginseng
+ĐẠT  | mạng (ping máy chủ game): 103.154.63.143:9760: 10/10 gói về, trung vị 5 ms, p95 8 ms (ngưỡng < 100 ms, mất tối đa 0 gói)
+ĐẠT  | việc nặng / bàn kiểm đang chạy: không có
+ĐẠT  | khoá 'đang đánh' (lô khác / việc nặng): không ai giữ
+ĐẠT  | não nạp module nao/ trong hàm (hỏng khi chơi thật): không
+LƯU Ý | code não có sửa dở chưa commit (chỉ xem): không
+KẾT LUẬN: NÊN ĐÁNH
+[ WARN:0@0.027] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.027] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.044] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.044] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.044] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.045] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+09:59:37 [lô] ô mật khẩu: mực trước 0.077 sau 0.367 (cần tăng >= 0.04)
+09:59:39 [lô] ô nhập mật khẩu: điểm tối trước 0 sau 44 (cần tăng >= 36)
+09:59:39 [lô] nhận phòng vừa tạo R419
+09:59:40 [lô] đã tạo phòng Đấu trường CÓ KHOÁ (bộ nhớ: locked = true)
+09:59:44 [dựng phòng] đã chọn map Thuyền Chiến 15
+09:59:51 phòng đo: 4 máy cuc_kho
+09:59:51 [lô] PHÒNG CỦA LÔ: phòng R419 khoá, mình + 4 máy, Cực khó, Thuyền Chiến 15
+09:59:51 [lô] trận bản cu: choi_lo.py --goc Bot_auto/do_dac/ban_ghi/ban_lo/76d4c567f3
+    [ WARN:0@0.028] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/Bot_auto/do_dac/ban_ghi/ban_lo/76d4c567f3/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+    [ WARN:0@0.028] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/Bot_auto/do_dac/ban_ghi/ban_lo/76d4c567f3/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+    [ WARN:0@0.043] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/Bot_auto/do_dac/ban_ghi/ban_lo/76d4c567f3/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+    [ WARN:0@0.043] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/Bot_auto/do_dac/ban_ghi/ban_lo/76d4c567f3/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+    [ WARN:0@0.043] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/Bot_auto/do_dac/ban_ghi/ban_lo/76d4c567f3/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+    [ WARN:0@0.043] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/Bot_auto/do_dac/ban_ghi/ban_lo/76d4c567f3/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+    09:59:52 xác minh trước trận: phòng R419 khoá, mình + 4 máy, Cực khó, Thuyền Chiến 15
+    09:59:52 trận: bản code 7c27f80e, bản ghi 20261223_095952_pro.jsonl.gz
+    09:59:53 vào trận, bản ghi 20261223_095952_pro.jsonl.gz; ô đồ 1-8 ['spring', 'tshield', 'shield', 'glue', 'remote', 'pin', 'dart', 'ginseng'], Radar 6, Kính 1
+10:01:13 [lô] game lên trước
+    10:02:56 hết trận giờ 180.0: dính 0, nuốt phím 0, 15997 nhịp, mẫu→phím p50 3.9 p99 9.0 lớn nhất 22 ms, tính p50 2.8 ms
+    10:03:05 về phòng: True
+    KQ_TRAN {"file": "20261223_095952_pro.jsonl.gz", "ban": "7c27f80e", "dau_nao": "516fc3201e0529e96651cff8c3bc9e0a667f180fe591ef702dbb26cabd5fc04e", "guc": false, "so_nhot": 0, "mat_auto": 0, "nguoi_that": [], "tai": 2.6, "ma": 0}
+10:03:05 [lô] trận 1/3 bản cu: mạng SẠCH: trễ p50 / p95 11 / 14 ms, lệch p95 20 px, im gói lâu nhất 0.07 s, máy chủ sửa vị trí 0 lần, đứt mẫu > 60 ms 0 lần (lâu nhất 0 ms); tải máy 5 -> 3
+10:03:06 [lô] trận bản moi: choi_lo.py --goc Bot_auto/do_dac/ban_ghi/ban_lo/76d4c567f3
+    [ WARN:0@0.024] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/Bot_auto/do_dac/ban_ghi/ban_lo/76d4c567f3/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+    [ WARN:0@0.024] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/Bot_auto/do_dac/ban_ghi/ban_lo/76d4c567f3/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+    [ WARN:0@0.037] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/Bot_auto/do_dac/ban_ghi/ban_lo/76d4c567f3/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+    [ WARN:0@0.037] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/Bot_auto/do_dac/ban_ghi/ban_lo/76d4c567f3/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+    [ WARN:0@0.037] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/Bot_auto/do_dac/ban_ghi/ban_lo/76d4c567f3/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+    [ WARN:0@0.037] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/Bot_auto/do_dac/ban_ghi/ban_lo/76d4c567f3/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+    10:03:07 xác minh trước trận: phòng R419 khoá, mình + 4 máy, Cực khó, Thuyền Chiến 15
+    10:03:07 trận: bản code 7c27f80e, bản ghi 20261223_100307_pro.jsonl.gz
+    10:03:08 vào trận, bản ghi 20261223_100307_pro.jsonl.gz; ô đồ 1-8 ['spring', 'tshield', 'shield', 'glue', 'remote', 'pin', 'dart', 'ginseng'], Radar 6, Kính 1
+10:04:11 [lô] game hết ở trước
+10:04:17 [lô] game lên trước
+    10:06:11 hết trận giờ 180.0: dính 0, nuốt phím 0, 16158 nhịp, mẫu→phím p50 4.0 p99 9.3 lớn nhất 15 ms, tính p50 3.6 ms
+    10:06:19 về phòng: True
+    KQ_TRAN {"file": "20261223_100307_pro.jsonl.gz", "ban": "7c27f80e", "dau_nao": "516fc3201e0529e96651cff8c3bc9e0a667f180fe591ef702dbb26cabd5fc04e", "guc": false, "so_nhot": 0, "mat_auto": 0, "nguoi_that": [], "tai": 1.9, "ma": 0}
+10:06:20 [lô] trận 2/3 bản moi: mạng SẠCH: trễ p50 / p95 11 / 14 ms, lệch p95 20 px, im gói lâu nhất 0.07 s, máy chủ sửa vị trí 0 lần, đứt mẫu > 60 ms 1 lần (lâu nhất 67 ms); tải máy 3 -> 2
+10:06:20 [lô] trận bản cu: choi_lo.py --goc Bot_auto/do_dac/ban_ghi/ban_lo/76d4c567f3
+    [ WARN:0@0.023] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/Bot_auto/do_dac/ban_ghi/ban_lo/76d4c567f3/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+    [ WARN:0@0.023] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/Bot_auto/do_dac/ban_ghi/ban_lo/76d4c567f3/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+    [ WARN:0@0.037] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/Bot_auto/do_dac/ban_ghi/ban_lo/76d4c567f3/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+    [ WARN:0@0.037] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/Bot_auto/do_dac/ban_ghi/ban_lo/76d4c567f3/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+    [ WARN:0@0.037] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/Bot_auto/do_dac/ban_ghi/ban_lo/76d4c567f3/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+    [ WARN:0@0.038] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/Bot_auto/do_dac/ban_ghi/ban_lo/76d4c567f3/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+    10:06:21 xác minh trước trận: phòng R419 khoá, mình + 4 máy, Cực khó, Thuyền Chiến 15
+    10:06:21 trận: bản code 7c27f80e, bản ghi 20261223_100621_pro.jsonl.gz
+    10:06:22 vào trận, bản ghi 20261223_100621_pro.jsonl.gz; ô đồ 1-8 ['spring', 'tshield', 'shield', 'glue', 'remote', 'pin', 'dart', 'ginseng'], Radar 6, Kính 1
+    10:08:33 hết trận giờ 128.2: dính 0, nuốt phím 0, 11532 nhịp, mẫu→phím p50 3.9 p99 9.7 lớn nhất 19 ms, tính p50 3.0 ms
+10:08:40 [lô] game hết ở trước
+    10:08:41 về phòng: True
+    KQ_TRAN {"file": "20261223_100621_pro.jsonl.gz", "ban": "7c27f80e", "dau_nao": "516fc3201e0529e96651cff8c3bc9e0a667f180fe591ef702dbb26cabd5fc04e", "guc": false, "so_nhot": 0, "mat_auto": 0, "nguoi_that": [], "tai": 2.6, "ma": 0}
+10:08:42 [lô] trận 3/3 bản cu: mạng SẠCH: trễ p50 / p95 11 / 13 ms, lệch p95 20 px, im gói lâu nhất 0.08 s, máy chủ sửa vị trí 0 lần, đứt mẫu > 60 ms 0 lần (lâu nhất 0 ms); tải máy 2 -> 3
+10:08:44 [lô] ĐÃ VỀ SẢNH (bộ nhớ: sảnh, không hộp thoại)
+10:08:44 [lô] HẾT LÔ: 3 trận đã đánh, sạch 3 (cũ 2, mới 1); dọn: ok, mã 0. Chấm: /Users/duy/SacNuocAutoClick/.venv/bin/python cham/bang_diem.py --lo do_dac/ban_ghi/lo_lo27.json
+XONG_LO ma 0

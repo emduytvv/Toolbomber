@@ -1,0 +1,14 @@
+Đã soi đủ 6 câu. [Báo cáo 39 dòng](./Bot_auto/tai_lieu/phan_tich/20261222_dinh_khong_khien_soi1.md).
+
+**Kết luận B — Giữ nhưng phải sửa thêm.**
+
+Có 4 phát hiện NẶNG.
+
+- Thước đo có thể tính nhầm khiên cứu kíp thành khiên Đinh.
+- Vẫn bấm Đinh khi lối lướt vừa xuất hiện bẫy.
+- Tái hiện được ca tự dính khi đảo chiều trên bàn vật lý.
+- Các ca kiểm mới bỏ lọt nhiều đột biến code.
+
+Bàn tay pro **317/317 đạt**, boss **59/59 đạt**. Đã đối chiếu 12 trận cũ. Chưa đánh game thật nên chưa kết luận được mức tăng Đinh sót.
+
+Không sửa code. Không commit. Các lệnh nặng đều qua `nang.sh`, có cảnh báo hệ thống từ chối chỉnh `nice`.

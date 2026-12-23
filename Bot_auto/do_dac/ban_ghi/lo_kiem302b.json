@@ -1,0 +1,39 @@
+{
+ "ten": "kiem302b",
+ "bat_dau": "2026-12-22 19:15:10",
+ "cu": "d54584df60",
+ "moi": "cây làm việc",
+ "pid": 10274,
+ "tran": [
+  {
+   "file": "20261222_191547_pro.jsonl.gz",
+   "ban": "moi",
+   "dau_nao": "1bbd9cc1bfb37880bbdd226618bfa7290314d0b4642bf50097ba056832258d1d",
+   "guc": false,
+   "so_nhot": 0,
+   "mat_auto": 1,
+   "nguoi_that": [],
+   "tai": 3.8,
+   "ma": 0,
+   "dau_ban": "c1a10262",
+   "commit": "cây làm việc",
+   "tai_dau": 5.6,
+   "tai_cuoi": 4.0,
+   "sach": false,
+   "mang": {
+    "tre_p50": 0.01315,
+    "tre_p95": 0.03846,
+    "lech_p95": 22.200000000000045,
+    "im_goi": 2.118690000000015,
+    "dut_60": 3
+   },
+   "danh_bu": false
+  }
+ ],
+ "bo_kiem_may": false,
+ "thu_xem": false,
+ "ma_ra": 3,
+ "ma_phong": "R158",
+ "xong": "2026-12-22 19:19:02",
+ "don": "ok"
+}

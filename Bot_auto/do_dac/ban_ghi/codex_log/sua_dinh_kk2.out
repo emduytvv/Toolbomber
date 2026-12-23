@@ -1,0 +1,18 @@
+Đã sửa đủ 6 nhóm việc vòng 2 trong W. Giữ nguyên #7, không nới ngưỡng, không đổi JSON và không commit.
+
+**Kết quả lưới bản mới**
+
+| Lưới | An toàn | Bỏ | Hao | Dính |
+|---|---:|---:|---:|---:|
+| 900 ca | 795 | 104 | 1 | **0** |
+| 3.600 ca | 3.217 | 383 | 0 | **0** |
+| 1.800 ca nổ 35 ms | 1.601 | 197 | 2 | **0** |
+
+- Bàn tay pro đạt 337/337. Cả 9 ca mới đều SAI trên `6f152de`.
+- Boss đạt 59/59.
+- 17 ca dựng thêm qua cửa pro đều nổ an toàn.
+- Phát lại `122046` không văng.
+
+Chưa đo trận thật. Lỗi #7 vẫn được giữ ngoài theo phán quyết.
+
+[Báo cáo đầy đủ, gồm số so sánh cả ba phiên bản](./Bot_auto/tai_lieu/phan_tich/20261222_dinh_khong_khien_sua2.md). Dòng cuối đã có `<!-- DU -->`.

@@ -1,0 +1,1114 @@
+Warning: -c/--config for model_reasoning_effort is deprecated. Use --effort <LEVEL>.
+OpenAI Codex v0.180.0-alpha.5.1
+--------
+workdir: /Users/duy/Toolbomber
+model: gpt-6.3-astra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a2a358-fe01-7151-8988-571fca5867c2
+--------
+user
+Hỏi lại về báo cáo vòng 3 của bạn (tai_lieu/phan_tich/20261224_noi_ray_code_soi4_codex.md), KHÔNG soi thêm. CHỈ ĐỌC, ~5 phút. Viết tiếng Việt có dấu, câu ngắn. Đường dẫn tính từ ~/BomberTool/Bot_auto.
+
+Người sửa tái lập được ca hành lang của #62 (x = 284,6; y = 220; bản lô 28 chồng 309 px², bản sửa 0), nhưng KHÔNG tái lập được ca thứ hai của #62 ("phản chứng qua cả não": mở 67, 76–82, 91–97, máy ở 194, bom 81 tuổi 0,5 s tầm 1, thân (290 / 245,1) giữ trái, tia 82 và 97 từ 0,10 tới 0,95 s, San1.chay 120 Hz, trễ 17 ms; cấm oan lúc lệch ngang 25,1 → đảo phải, chồng 390) dù đã thử 72 biến thể bằng bộ dựng ca của `nao_pro/kiem_ray_nao.py`.
+
+Việc: ghi vào CUỐI file báo cáo trên (trước dòng <!-- DU -->, dưới tiêu đề "## Bổ sung #62 ca thứ hai") đúng những thứ sau, không thêm phát hiện mới:
+1. Đường dẫn script bạn đã dùng để dựng ca thứ hai của #62 và ca #61 (020441 giây 47,375), cùng lệnh chạy đầy đủ (biến môi trường, thư mục bản xuất 1b89389). Nếu script đã mất thì viết lại script tối thiểu vào thư mục con mới dưới /private/tmp và ghi đường dẫn.
+2. Cấu hình đầy đủ của ca thứ hai: toàn bộ ô mở / tường / thùng, mọi bom (ô, giờ đặt, giờ nổ, tầm, của ai, có đang miễn không), vị trí và tốc độ thân, phím đang giữ, vị trí máy, lịch tia, trễ, tần số, số nhịp chạy, và nhịp nào thì cửa cấm (giá trị a, b trong `_de_bom`).
+3. Số đo lại ngay bây giờ trên bản xuất 1b89389: chồng lớn nhất (px²) khi có cấm và khi đặt RAY_BO=loi25.
+
+LUẬT AN TOÀN
+- CHỈ ĐỌC code và bản ghi. Không sửa file nào ngoài báo cáo. Không commit git.
+- KHÔNG chạy gì đụng game, không gửi phím / chuột, không mở socket /tmp/sacnuoc_*, không chạy danh_lo.py / phong_lo.py / truoc_tran.py / vong_pro.py --choi.
+- Lệnh nặng (phát lại, bàn tay) qua do_dac/nang.sh, MỖI LỆNH CHẠY XONG LÀ THOÁT: không giữ phiên python -i trong nang.sh (giữ khoá chung, tool không đánh được lô).
+  nang.sh đứng chờ quá 2 phút thì làm phần đọc code trước rồi quay lại; không chạy lệnh nặng ngoài nang.sh.
+- Script tạm ở thư mục con mới dưới /private/tmp, chạy python -I, không đặt tên trùng module dự án. Đừng in nguyên văn log / bản ghi.
+- PY = ~/SacNuocAutoClick/.venv/bin/python.
+
+Giữ nguyên mục "Phán quyết Claude chính" đã có trong file. Dòng cuối cùng của file vẫn là: <!-- DU -->
+
+codex
+Tôi sẽ kiểm tra lại script gốc, đo đúng ca thứ hai trên `1b89389` rồi bổ sung cách tái lập vào cuối báo cáo. Tôi sẽ giữ nguyên phần phán quyết và không mở rộng phạm vi soi.
+exec
+/bin/zsh -lc "cd ~/BomberTool/Bot_auto; F=tai_lieu/phan_tich/20261224_noi_ray_code_soi4_codex.md; grep -nE '"'^## |''^<!-- DU -->'"' \""'$F"; tail -4 "$F" |cut -c1-140; ls -d /private/tmp/soi28v3.*; ls /private/tmp/soi28v3.F8586Y/v3{strong2,strong3,compare,more,data}.py; date' in /Users/duy/Toolbomber
+ succeeded in 0ms:
+2:## 1. An toàn
+11:## 2. C và Python
+14:## 3. Ba trận
+32:## 4. Bàn va vật
+36:## 5. Ca kiểm
+42:## 6. Lỗi khác và ưu tiên
+46:## GẠT RA NGOÀI
+52:## KẾT LUẬN
+55:## Phán quyết Claude chính (24/12/2026 ~03:15)
+76:<!-- DU -->
+- Gạt ra ngoài: nối, món, hạ máy: giữ ngoài (ngoài cổng lô 28; giá nếu sai: không có, sẽ soi khi làm bước nối). Chủ thật từng nhịp (#36): gi
+- Kết luận Codex (B): NHẬN. Bản `1b89389` đạt % trên đường và dính 0; CHƯA đạt "không đứng yên" (đứng 2,4 % + lắc); còn 3 lỗi an toàn (#60, 
+
+<!-- DU -->
+/private/tmp/soi28v3.F8586Y
+/private/tmp/soi28v3.F8586Y/v3compare.py
+/private/tmp/soi28v3.F8586Y/v3data.py
+/private/tmp/soi28v3.F8586Y/v3more.py
+/private/tmp/soi28v3.F8586Y/v3strong2.py
+/private/tmp/soi28v3.F8586Y/v3strong3.py
+Thu Dec 24 03:21:01 +07 2026
+
+exec
+/bin/zsh -lc 'mktemp -d /private/tmp/hlm36_bs62.XXXXXX' in /Users/duy/Toolbomber
+ succeeded in 0ms:
+/private/tmp/hlm36_bs62.VWCz1i
+
+exec
+/bin/zsh -lc 'export T=/private/tmp/soi28v3.F8586Y B=$HOME/BomberTool/Bot_auto R=$HOME/BomberTool/Bot_auto/do_dac/ban_ghi PY=$HOME/SacNuocAutoClick/.venv/bin/python U=/private/tmp/hlm36_bs62.VWCz1i; cd "$T/Bot_auto/nao_pro" || exit; cat "$T/v3strong2.py"; head -80 "$T/v3compare.py"; sed -n '"'101,147p' kiem_ray_nao.py; sed -n '98,110p' ../nao/kiem_choi.py; sed -n '53,77p' ray_nao.py; env|grep -E '"'^(RAY_|VA_)'"'" in /Users/duy/Toolbomber
+ exited 1 in 0ms:
+import os,sys,pickle,collections as co,hashlib,json,gzip,bisect as bi,math
+T=os.environ["T"]; R=os.environ["R"]; B=os.environ["B"]
+sys.path[:0]=[os.getcwd(),os.path.abspath("do"),os.path.abspath("../cham"),os.path.abspath("../do_dac"),os.path.abspath("../nao")]
+import do_ray as d,va_vat as va
+codes=["020128","020441","020722"]
+def f(c):return (T if c=="020722" else R)+"/20261224_"+c+"_pro.jsonl.gz"
+def data(c):return pickle.load(open(T+"/z"+c,"rb"))
+def key(p):return int((p.y+4)//40)*15+int(p.x//40)
+def dist(x,y,i):return max(abs(x-i%15*40-20),abs(y-i//15*40-20))
+
+import kiem_ray_nao as ka,ray_nao as rn, ray as r
+from unittest.mock import patch
+H=['#'*15 for _ in range(13)];H[5]='#.......#######';H[6]='#.......#######';H[12]='##############.'
+def go(x,d,g,off,delay=0,y=245):
+ rn.BO={'loi25'} if off else set()
+ s=ka.San1(x,y,{82:[(d,.95)],97:[(d,.95)]},H=H,bong=[(6,5,.5,1)],viec=ka.HET_VIEC,cua=True)
+ n=s.n;u=[];fifo=[g]*delay
+ for k in range(48):
+  q=s.buoc(g,.0001 if k==0 else 1/120)
+  u.append((round(s.x,2),q.huong,q.viec,q.dich,n.rs.chu,q.bac,round(s.chong(),1),n.rs.phim and n.rs.phim.tt))
+  g=q.huong
+  fifo.append(g);s.x,s.y=va.di(s.x,s.y,fifo.pop(0),333.8/120,s.s['luoi'],{81})
+ return u
+
+
+
+for top in [False,True]:
+ H[5]='.......' if False else '#.......#######'
+ H[4]='#######.#######' if top else '###############'
+ H[7]='#######.#######' if not top else '###############'
+ for y in [245.,245.1,245.2,246.]:
+  for delay in [.017,.025]:
+   w=[]
+   for o in [0,1]:
+    rn.BO={'loi25'} if o else set()
+    s=ka.San1(290.,y,{82:[(.1,.95)],97:[(.1,.95)]},H=H,bong=[(6,5,.5,1)],viec=ka.HET_VIEC,cua=True)
+    Z=s.chay(.4,1,delay,1/120);w.append((Z[0][3],max(z[5] for z in Z)))
+   print('edge',top,y,delay,w)
+
+import os,sys,pickle,collections as co,hashlib,json,gzip,bisect as bi,math
+T=os.environ["T"]; R=os.environ["R"]; B=os.environ["B"]
+sys.path[:0]=[os.getcwd(),os.path.abspath("do"),os.path.abspath("../cham"),os.path.abspath("../do_dac"),os.path.abspath("../nao")]
+import do_ray as d,va_vat as va
+codes=["020128","020441","020722"]
+def f(c):return (T if c=="020722" else R)+"/20261224_"+c+"_pro.jsonl.gz"
+def data(c):return pickle.load(open(T+"/z"+c,"rb"))
+def key(p):return int((p.y+4)//40)*15+int(p.x//40)
+def dist(x,y,i):return max(abs(x-i%15*40-20),abs(y-i//15*40-20))
+
+import ray as r,lai_ray
+L=r.LOI_C
+assert L
+def sz(z):
+ if isinstance(z,r.Tuyen):return ('T',z.bac,z.kd,z.cho,z.goc,tuple((a.n,a.x,a.y,a.den,a.roi,a.h) for a in z.d))
+ return ('do' if z is r.DO else 'het',)
+def cross(x,y,z,m):
+ u=m.trong_loi(x,y)
+ for a in z.d:
+  N=max(1,int((abs(x-a.x)+abs(y-a.y))*4))
+  for i in range(1,N+1):
+   v=m.trong_loi(x+(a.x-x)*i/N,y+(a.y-y)*i/N)
+   if v & ~u:return True
+   u=v
+  x,y=a.x,a.y
+ return False
+def san(p,ph,j):
+ kh=[[] for _ in range(195)];ts={}
+ for a in ph[j:j+400]:
+  if a.t>p.t+3.4:break
+  for i in a.tia:
+   if not kh[i] or a.t-kh[i][-1][1]>.04:kh[i].append([a.t,a.t+.009])
+   else:kh[i][-1][1]=a.t+.009
+ return ([a=="0" for a in p.luoi],p.bom|p.mien,kh,p.t,320,p.mien,p.luoi)
+def main():
+ for c in codes:
+  M,S,*_=data(c); cnt=co.Counter(); bad=[]; jobs=[s for s in S if s["sk"]=="qd"];J=[s['t'] for s in jobs]
+  for ph in M:
+   for j,p in enumerate(ph):
+    if not p.mien:continue
+    cnt["all"]+=1
+    if min(dist(p.x,p.y,i) for i in p.mien)>=25:cnt["out"]+=1
+    a=san(p,ph,j);q=jobs[bi.bisect_right(J,p.t)-1];g=q.get("huong");g=g if g in range(4) else None
+    def ask(l):
+     r.LOI_C=l;m=r.Mang(*a);z=m.thoat(p.x,p.y,g,cat=1)
+     return (sz(z),m.nut,z.du if z else None),m,z
+    b,m,z=ask(L);e,_,_=ask(None);r.LOI_C=L;cnt[b[0][0]]+=1
+    if b!=e:cnt['khac']+=1;bad.append(('khac',p.gio))
+    if z and cross(p.x,p.y,z,m):
+     cnt['xuyen']+=1;bad.append(('xuyen',round(p.gio,3),p.x,p.y,p.mien,[(a.x,a.y) for a in z.d[:4]],b[2],m.kiem(z,p.x,p.y,giu=g)))
+    dest=q.get("dich")
+    if not isinstance(dest,int) or not 0<=dest<195:continue
+    def go(l,n,k):
+     r.LOI_C=l;r.NGAN=n;r.NGAN_GAP=k;m=r.Mang(*a);th=r.TheoRay();t=th.nhip(m,p.x,p.y,g,dest);h=lai_ray.LaiRay().nhip(t,p.x,p.y,g,m.now,m.v)
+     return (th.tt,h)
+    pc=go(L,12,16);pp=go(None,4,10);r.LOI_C=L;r.NGAN=12;r.NGAN_GAP=16;cnt['nhip']+=1
+    if pc!=pp:
+     cnt['tt_h']+=1
+     if pc[1]!=pp[1]:
+      cnt['phim']+=1
+      if cnt['phim']<=2:print('vd',c,round(p.gio,3),g,dest,pc,pp,go(None,12,16));r.LOI_C=L
+  print(c,cnt,bad[:2])
+main()
+# ================================================================ BUOC 1
+class San1:
+    """ban trong + lich tia bom vao LICH NGUY cua cua (moi san dung tu do: chinh, gap, thu, tre mang). lich = {o: [(tu, den)]} giay so voi t0 = gio NGUY ma San thay (da bu bien). Than di bang va_vat, phim tre `tre` giay"""
+    def __init__(self, x, y, lich=None, H=None, viec=("cho", "mua"), may=((14, 12),), so_bong=0, bat=True, bong=(), lop=None, **khoa):
+        import contextlib, io, kiem_pro as kp, nao_pro, ray_nao, vong_noi
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        from kieu import Khoang
+        self.kp = kp; dh = SimpleNamespace(perf_counter=lambda: 100.0); self.im = lambda: contextlib.redirect_stdout(io.StringIO()); self.vt = lambda: (patch.object(nao_pro, "time", dh), patch.object(vong_noi, "time", dh)); self.lich = lich or {}; self.t0 = None
+        goc = kp.doc_tsp; c, r = int(x // 40), int(y // 40); L = [list(z) for z in (H or ["." * COT] * HANG)]; L[r][c] = "M"
+        def tsp(): t = goc(); t["nua_o"]["ray"] = {"bat": bat, "viec": list(viec), **khoa}; return t
+        with self.im(), self.vt()[0], self.vt()[1], patch.object(kp, "LOP", lop or ray_nao.NaoRay), patch.object(kp, "doc_tsp", tsp):
+            self.n, self.ban, self.tam, self.q, self.s, self.sk = kp.ban_tay(["".join(z) for z in L], bong=bong, suc=8, so_bong=so_bong, toc=10, may=list(may), lech=(x - c * 40 - 20, y - r * 40 - 20), xem=False)
+        self.sk.clear(); n = self.n; tinh = n.cua._tinh; self.t0 = self.s["t"]; self.x, self.y = x, y; ts = n.ts
+        def _tinh(bt, tam, now):
+            l = tinh(bt, tam, now)
+            for i, ks in self.lich.items():
+                for a, b in ks:
+                    if self.t0 + b > now: l.them((i % COT, i // COT), Khoang(self.t0 + a + ts["tre_server"] - ts["bot_bien_no"], self.t0 + b - ts["bien_vao"], -5, "ca", True))
+            return l
+        n.cua._tinh = _tinh
+
+    def buoc(self, giu, dt=0.0083, them_bong=(), luoi=None, toc=None, **truong):
+        """mot nhip: than dang o self.x, self.y; tra quyet dinh"""
+        t = self.s["t"] + dt; ng = [dict(z) for z in self.s["nguoi"]]; ng[0].update(x=self.x, y=self.y, x2=self.x, y2=self.y, **({"toc": toc} if toc else {})); self.s = {**self.s, **truong, "t": t, "gio": self.s["gio"] + dt, "nguoi": ng, **({"luoi": luoi} if luoi else {})}; cu = self.ban.mau
+        m = cu._replace(t=t, gio=self.s["gio"], luoi=self.s["luoi"], bong=tuple(cu.bong) + tuple(them_bong), nguoi=tuple(z._replace(x=self.x, y=self.y, x2=self.x, y2=self.y, **({"toc": toc} if toc else {})) if z.minh else z for z in cu.nguoi))
+        sks = self.ban.cap_nhat(m); self.tam.cap_nhat(self.ban, sks)
+        with self.im(), self.vt()[0], self.vt()[1]: self.q = self.n.quyet(self.ban, self.tam, self.s, sks, giu)
+        return self.q
+
+    def chong(self, x=None, y=None, t=None):
+        import ray
+        x, y, t = self.x if x is None else x, self.y if y is None else y, self.s["t"] if t is None else t; return ray.chong(x, y, [i for i in ray.o_than(x, y) if any(self.t0 + a <= t <= self.t0 + b for a, b in self.lich.get(i, ()))])
+
+    def chay(self, giay, giu=None, tre=0.0085, dt=0.0083):
+        """-> [(t, x, y, phim nao, viec, chong tia, da qua cua khong, ray co y dung?)]"""
+        cho = []; dang = h = giu; vet = []; bom = {b.r * COT + b.c for b in self.ban.bong.values() if not b.mat}
+        while self.s["t"] - self.t0 < giay:
+            for k in range(4):                               # phim cu het tac dung dung luc, khong lam tron theo nhip
+                tk = self.s["t"] + dt * k / 4
+                while cho and cho[0][0] <= tk + 1e-9: dang = cho.pop(0)[1]
+                self.x, self.y = va_vat.di(self.x, self.y, dang, 333.8 * dt / 4, self.s["luoi"], bom)
+            q = self.buoc(h, dt)
+            if q.huong != h: cho.append((self.s["t"] + (tre() if callable(tre) else tre), q.huong)); h = q.huong
+            vet.append((round(self.s["t"] - self.t0, 3), round(self.x, 1), round(self.y, 1), q.huong, q.viec, round(self.chong(), 1), self.n.rs.duyet.get(q.huong) if hasattr(self.n, "rs") else None, hasattr(self.n, "rs") and self.n.rs.noi.lai.co_y))
+        return vet
+
+def ban_tay(hang, bong=(), toc=6, suc=2, so_bong=2, lech=(0, 0), may=(), do=(), xem=True):
+    """hang: 13 chuỗi 15 ký tự (# cứng, x thùng, . sàn, M mình). bong = [(c, r, tuổi, tầm)]. -> (nao, ban, tam, quyết định, s)"""
+    so = SoDo(); ts = mo_xe.doc_json("thong_so_choi.json"); ban, tam, nao = Ban(so), Tam(so), BoNao(so, ts, xem); luoi = "".join("1" if k == "#" else "2" if k == "x" else "0" for h in hang for k in h)
+    i = "".join(hang).index("M"); mx, my = tam_px(i); mx += lech[0]; my += lech[1]
+    def ng(id, x, y, minh): return dict(id=id, ten=id, minh=minh, ma="", huong="", thu="", x=x, y=y, x2=x, y2=y, di=0, nhot=0, song=1, guc=0, bat_tu=0, khien=0, bong=so_bong if minh else 0, suc=suc if minh else 0, toc=toc if minh else 6, hu=0, toi_da=0, radar=20000, khien_ms=0, nguyen="")
+    ds = [ng("toi", mx, my, True)] + [ng(f"may{k}", *tam_px(cs(o)), False) for k, o in enumerate(may)]; qd = None; t0 = 100.0; moc = sorted({0.0, 3.2, *[round(3.2 - b[2], 3) for b in bong]})
+    for k, dt in enumerate([m + e for m in moc for e in (-0.01, 0.0)]):
+        if dt < 0 or dt > 3.2: continue
+        b = tuple(Bong(n + 1, c, r, 0, 0, tam_, "") for n, (c, r, tuoi, tam_) in enumerate(bong) if 3.2 - tuoi <= dt + 1e-6)
+        s = dict(t=t0 + dt, gio=10.0 + dt, nguoi=ds, luoi=luoi); m = Mau(k, t0 + dt, 10.0 + dt, 100, 4, 0, luoi, tuple(Nguoi(n["id"], n["ten"], n["minh"], n["x"], n["y"], n["x2"], n["y2"], 1, 0, 0, 0, 0, n["bong"], n["suc"], n["toc"], "", 20000) for n in ds), b, (), tuple(Do(c, r, ma, -1) for c, r, ma in do), (), {"toi": "B"})
+        ban.so.khoang_mat_tin_cay = 9; sks = ban.cap_nhat(m); tam.cap_nhat(ban, sks); qd = nao.quyet(ban, tam, s, sks, None)
+    return nao, ban, tam, qd, s
+
+        """phim nhip nay de toi o `dich` (None = chi can cho sach), khong dung cac phim `tru` vua bi cua bac -> (trang thai, phim, tuyen). hen = (tu, den): phai co mat o `dich` trong khoang do, toi som thi nhich trong o. dat: `dich` la o sap tha bom, vach doc ngam lech vao trong o. ngay: hen NOI ma dich vua doi thi theo dich moi ngay: giu quang toi giao diem ke cua tuyen cu lam tre ~75 ms (RAY-V4). Goi lai cung nhip duoc"""
+        ng = ngay or "ngay" in BO; t = self.theo.nhip(m, x, y, giu, dich, hen=hen, tru=tru, dat=dat, ngay=ng); h = self.lai.nhip(t, x, y, giu, m.now, m.v)
+        if h is not None and h in (cam := _de_bom(m, x, y)):                 # ray tu biet loi 25 px (048884e); con tra phim dam vao loi la LOI CUA MANG DUONG: xin tuyen khac mot lan, het thi giu cau tra loi cu (khong cam mu), ghi log ray_loi_bom
+            self.loi = m.now; t2 = self.theo.nhip(m, x, y, giu, dich, hen=hen, tru=frozenset(tru) | cam, dat=dat, ngay=ng)
+            if self.theo.tt != HET: return self.theo.tt, self.lai.nhip(t2, x, y, giu, m.now, m.v), t2
+            m.loi_mo = True; self.theo.bo(); t = self.theo.nhip(m, x, y, giu, dich, hen=hen, tru=tru, dat=dat, ngay=ng); h = self.lai.nhip(t, x, y, giu, m.now, m.v)
+        return self.theo.tt, h, t
+
+    def dang_cat(self): return self.theo.dang_cat()
+
+
+LOI_BOM = 25.0                                               # px: loi cua o bom. Khung con de o bom (ray mien) nhung than da cach tam >= 25 ma bam ve phia bom, lech ngang < 25, thi game chan dung o 25 (107 ban ghi 20-24/12: 17 / 17 lan bi chan deu o day; tran tap 5 dung 7,1 s vi no)
+
+
+def _de_bom(M, x, y):
+    """cac phim dam vao loi o bom dang duoc mien: bam thi than dung im. M.loi_mo (cam thi ray het loi, xem NoiRay.phim): chi cam phim da cham vach 25 px"""
+    if "loi25" in BO: return frozenset()
+    ra = set(); xa = LOI_BOM + 1.0 if getattr(M, "loi_mo", False) else 99.0
+    for i in M._bom & M.mien:
+        a, b = i % ray.COT * 40 + 20 - x, i // ray.COT * 40 + 20 - y
+        if max(abs(a), abs(b)) < LOI_BOM - 0.5: continue                     # con trong loi: di huong nao cung duoc
+        if abs(b) < LOI_BOM + 0.2 and LOI_BOM - 0.5 <= abs(a) <= xa: ra.add(0 if a > 0 else 1)      # lech ngang sat 25: coi nhu bi chan
+        if abs(a) < LOI_BOM + 0.2 and LOI_BOM - 0.5 <= abs(b) <= xa: ra.add(2 if b > 0 else 3)
+    return frozenset(ra)
+
+
+exec
+/bin/zsh -lc 'export T=/private/tmp/soi28v3.F8586Y B=$HOME/BomberTool/Bot_auto R=$HOME/BomberTool/Bot_auto/do_dac/ban_ghi PY=$HOME/SacNuocAutoClick/.venv/bin/python U=/private/tmp/hlm36_bs62.VWCz1i; cd "$T/Bot_auto/nao_pro" || exit; ls -l "$T"/z020* "$T"/v3{strong2,more,data,compare}.py; grep -n '"'class Bong\\|Bong =' ../nao/kieu.py; grep -nE 'gio_no|no_som|2\\.975|no_truoc|ngan_nhat|no_muon' ../nao/{ban,nguy,kieu,so_do}.py 2>/dev/null|head -18; sed -n '1,26p' \""'$T"/v3data.py; sed -n '"'1,36p' \""'$T"/v3more.py; grep -n '"'cho\\|ngay\\|"'^HET_VIEC'"' kiem_ray_nao.py|grep HET_VIEC= -m1 || grep '"'^HET_VIEC '"' kiem_ray_nao.py; cd ~/BomberTool; for f in nao_pro/{kiem_ray_nao,ray_nao,ray,lai_ray,kiem_pro,do/va_vat}.py nao/kiem_choi.py;do git show 1b89389:Bot_auto/"'$f |cmp - "$T/Bot_auto/$f" || echo "diff $f";done;shasum -a 256 "$B/tai_lieu/phan_tich/20261224_noi_ray_code_soi4_codex.md"' in /Users/duy/Toolbomber
+ succeeded in 4ms:
+-rw-r--r--@ 1 duy  wheel     2624 Dec 24 02:46 /private/tmp/soi28v3.F8586Y/v3compare.py
+-rw-r--r--@ 1 duy  wheel     2169 Dec 24 02:45 /private/tmp/soi28v3.F8586Y/v3data.py
+-rw-r--r--@ 1 duy  wheel     3986 Dec 24 02:57 /private/tmp/soi28v3.F8586Y/v3more.py
+-rw-r--r--@ 1 duy  wheel     1729 Dec 24 02:59 /private/tmp/soi28v3.F8586Y/v3strong2.py
+-rw-r--r--@ 1 duy  wheel  6334686 Dec 24 02:45 /private/tmp/soi28v3.F8586Y/z020128
+-rw-r--r--@ 1 duy  wheel  4986187 Dec 24 02:45 /private/tmp/soi28v3.F8586Y/z020441
+-rw-r--r--@ 1 duy  wheel  6216742 Dec 24 02:45 /private/tmp/soi28v3.F8586Y/z020722
+47:class Bong(NamedTuple):
+import os,sys,pickle,collections as co,hashlib,json,gzip,bisect as bi,math
+T=os.environ["T"]; R=os.environ["R"]; B=os.environ["B"]
+sys.path[:0]=[os.getcwd(),os.path.abspath("do"),os.path.abspath("../cham"),os.path.abspath("../do_dac"),os.path.abspath("../nao")]
+import do_ray as d,va_vat as va
+codes=["020128","020441","020722"]
+def f(c):return (T if c=="020722" else R)+"/20261224_"+c+"_pro.jsonl.gz"
+def data(c):return pickle.load(open(T+"/z"+c,"rb"))
+def key(p):return int((p.y+4)//40)*15+int(p.x//40)
+def dist(x,y,i):return max(abs(x-i%15*40-20),abs(y-i//15*40-20))
+
+n=0
+with gzip.open(f("020722").replace(T,R),"rb") as inp, gzip.open(f("020722"),"wb",compresslevel=1) as out:
+ for l in inp:
+  if b'ray_qua_cua' in l:
+   o=json.loads(l)
+   if o.get("sk")=="ray_qua_cua" and isinstance(o.get("phim"),int):
+    o["huong_bac"]=o.pop("phim");l=(json.dumps(o)+"\n").encode();n+=1
+  out.write(l)
+print("clean",n,d.bd.TRUONG)
+for c in codes+["001646"]:
+ M,S,_=d.doc(f(c)); P=[];K=[];slots={};nt={};areas=[]
+ for s,e in d.bd.mau(f(c),hashlib.sha256()):
+  if 'sk' in e:slots[e["sk"]]=list(e);continue
+  if "phim" in e:K.append((s.get("gio",0),e));continue
+  for k,raw in e.get("tho_tia",{}).items():nt[tuple(map(int,k.split(",")))]=bytes.fromhex(raw)[49]
+  m=next((z for z in s.get("nguoi",[]) or [] if z["minh"]),None)
+import os,sys,pickle,collections as co,hashlib,json,gzip,bisect as bi,math
+T=os.environ["T"]; R=os.environ["R"]; B=os.environ["B"]
+sys.path[:0]=[os.getcwd(),os.path.abspath("do"),os.path.abspath("../cham"),os.path.abspath("../do_dac"),os.path.abspath("../nao")]
+import do_ray as d,va_vat as va
+codes=["020128","020441","020722"]
+def f(c):return (T if c=="020722" else R)+"/20261224_"+c+"_pro.jsonl.gz"
+def data(c):return pickle.load(open(T+"/z"+c,"rb"))
+def key(p):return int((p.y+4)//40)*15+int(p.x//40)
+def dist(x,y,i):return max(abs(x-i%15*40-20),abs(y-i//15*40-20))
+
+import canh,vong_pro as vp,ray_nao as rn,ray,lai_ray
+from doc import NguonPhatLai
+from giu_phim import DieuKhien
+
+import copy,ray_loi
+L=ray.LOI_C;f0=ray.Mang.thoat; orig=ray_loi.tim
+def run(*a,**kw):
+ z=yield from orig(*a,**kw)
+ if z=="loi":cnt['fallback']+=1
+ return z
+ray_loi.tim=run
+def warn(k,w):
+ cnt[k]+=1
+ if cnt[k]<=2:print(c,round(G,3),k,w)
+def cross(m,x,y,z):
+ a=m.trong_loi(x,y)
+ for p in z.d[z.k:]:
+  b=m.trong_loi(p.x,p.y)
+  if b&~a:return True
+  a=b
+ return False
+def ask(m,x,y,giu,*a,**kw):
+ z=f0(m,x,y,giu,*a,**kw)
+ if z and m._lb and cross(m,x,y,z):warn('cross_thoat',(round(x,2),round(y,2),z.bac,bool(a and a[0]),z.du))
+ return z
+ray.Mang.thoat=ask
+HET_VIEC = ("cho", "mua", "don", "nhat", "farm")
+6532567882aac3474bdf14a8354d3c2dd73889f3937ceb924b75956b1a54a6dd  /Users/duy/BomberTool/Bot_auto/tai_lieu/phan_tich/20261224_noi_ray_code_soi4_codex.md
+
+context compacted
+exec
+/bin/zsh -lc 'export T=/private/tmp/soi28v3.F8586Y B=$HOME/BomberTool/Bot_auto R=$HOME/BomberTool/Bot_auto/do_dac/ban_ghi PY=$HOME/SacNuocAutoClick/.venv/bin/python U=/private/tmp/hlm36_bs62.VWCz1i; cd "$T/Bot_auto/nao_pro" || exit; cat "$T/v3strong2.py"; head -130 kiem_ray_nao.py; sed -n '"'60,82p' ray_nao.py; ls \""'$T"/z*; F=$B/tai_lieu/phan_tich/20261224_noi_ray_code_soi4_codex.md; grep -nE '"'#6[12]|"'^6[12]|<!-- DU'"' \""'$F"; sed '"'"'$d'"' \""'$F"|shasum -a 256' in /Users/duy/Toolbomber
+ succeeded in 0ms:
+import os,sys,pickle,collections as co,hashlib,json,gzip,bisect as bi,math
+T=os.environ["T"]; R=os.environ["R"]; B=os.environ["B"]
+sys.path[:0]=[os.getcwd(),os.path.abspath("do"),os.path.abspath("../cham"),os.path.abspath("../do_dac"),os.path.abspath("../nao")]
+import do_ray as d,va_vat as va
+codes=["020128","020441","020722"]
+def f(c):return (T if c=="020722" else R)+"/20261224_"+c+"_pro.jsonl.gz"
+def data(c):return pickle.load(open(T+"/z"+c,"rb"))
+def key(p):return int((p.y+4)//40)*15+int(p.x//40)
+def dist(x,y,i):return max(abs(x-i%15*40-20),abs(y-i//15*40-20))
+
+import kiem_ray_nao as ka,ray_nao as rn, ray as r
+from unittest.mock import patch
+H=['#'*15 for _ in range(13)];H[5]='#.......#######';H[6]='#.......#######';H[12]='##############.'
+def go(x,d,g,off,delay=0,y=245):
+ rn.BO={'loi25'} if off else set()
+ s=ka.San1(x,y,{82:[(d,.95)],97:[(d,.95)]},H=H,bong=[(6,5,.5,1)],viec=ka.HET_VIEC,cua=True)
+ n=s.n;u=[];fifo=[g]*delay
+ for k in range(48):
+  q=s.buoc(g,.0001 if k==0 else 1/120)
+  u.append((round(s.x,2),q.huong,q.viec,q.dich,n.rs.chu,q.bac,round(s.chong(),1),n.rs.phim and n.rs.phim.tt))
+  g=q.huong
+  fifo.append(g);s.x,s.y=va.di(s.x,s.y,fifo.pop(0),333.8/120,s.s['luoi'],{81})
+ return u
+
+
+
+for top in [False,True]:
+ H[5]='.......' if False else '#.......#######'
+ H[4]='#######.#######' if top else '###############'
+ H[7]='#######.#######' if not top else '###############'
+ for y in [245.,245.1,245.2,246.]:
+  for delay in [.017,.025]:
+   w=[]
+   for o in [0,1]:
+    rn.BO={'loi25'} if o else set()
+    s=ka.San1(290.,y,{82:[(.1,.95)],97:[(.1,.95)]},H=H,bong=[(6,5,.5,1)],viec=ka.HET_VIEC,cua=True)
+    Z=s.chay(.4,1,delay,1/120);w.append((Z[0][3],max(z[5] for z in Z)))
+   print('edge',top,y,delay,w)
+
+"""Ca RAY cua goi noi ray vao nao: python nao_pro/kiem_pro.py --ray. RAY-T1: khoa tat / bat chon dung lop. RAY-T2: than trong ban co va vat (do/va_vat.py) di dung bon ca cat, truot, mien bom.
+BUOC 1 (lai ne / mua): RAY-04, 07, 08, 09, 13, 17, 19, 19b, L1, L2, L3, P1. "ĐỢI" = ca phu thuoc loi chua sua cua ray.py (in ra, khong tinh la SAI); ban ray moi toi thi dat DOI_RAY = False."""
+DOI_RAY = False
+import os, subprocess, sys
+D = os.path.dirname(os.path.abspath(__file__))
+for _p in (os.path.join(D, "..", "nao"), D):
+    if _p not in sys.path: sys.path.insert(0, _p)
+if os.path.join(D, "do") not in sys.path: sys.path.append(os.path.join(D, "do"))
+import va_vat
+COT, HANG = 15, 13; KHUNG = 1 / 120.0
+
+
+def _sach_env(**e):
+    """bien moi truong cho tien trinh con: bo moi RAY_* dang dat (chay ca duoi bo khoa cua lo thi RAY-T1 thua ke RAY_BAT=1, Codex soi 1 #24)"""
+    return {**{k: v for k, v in os.environ.items() if not k.startswith("RAY_")}, **e}
+
+
+def _luoi(tuong=(), thung=()):
+    l = ["0"] * (COT * HANG)
+    for c, r in tuong: l[r * COT + c] = "1"
+    for c, r in thung: l[r * COT + c] = "2"
+    return "".join(l)
+
+
+def _chay(x, y, h, luoi, bom, den, v=333.0, toi_da=200):
+    """giu phim h tung khung 1/120 s toi khi den(x, y) -> (vet, giay noi suy toi dung cho dat dieu kien). Moi khung tinh lai q; diem dung o do phan giai 0,25 px"""
+    vet = [(x, y)]; n = 0
+    while n < toi_da * 12:
+        x, y = va_vat.di(x, y, h, v * KHUNG / 12, luoi, bom); vet.append((x, y)); n += 1
+        if den(x, y): return vet, n * KHUNG / 12
+    return vet, None
+
+
+def bon_ca_cat(s=1, vat="tuong", v=333.0):
+    """[(ca, px ngoai duong, giay cho troi them so voi chay thang, diem doi huong, P o ngoai Q lau nhat px, so phim)] cho s = +1 / -1; Q = (7, 6)"""
+    c, r = 7, 6; cx, cy = c * 40 + 20, r * 40 + 20; ra = []; huong_s, huong_ng = (0, 1) if s > 0 else (1, 0)
+    for ca, xp, h1, het1, h2, chan in (
+            (1, (cx + 17 * s, cy - 15), 2, lambda x, y: y >= cy + 8.5, huong_ng, (c + s, r + 1)),
+            (2, (cx + 17 * s, cy + 8.5), 3, lambda x, y: y <= cy - 31.5, huong_ng, (c + s, r - 1)),
+            (3, (cx - 15 * s, cy + 8.5), huong_s, lambda x, y: (x - cx) * s >= 17, 3, (c + s, r + 1)),
+            (4, (cx - 15 * s, cy - 31.5), huong_s, lambda x, y: (x - cx) * s >= 17, 2, (c + s, r - 1))):
+        luoi = _luoi(**({vat: [chan]} if vat != "bom" else {})); bom = {chan[1] * COT + chan[0]} if vat == "bom" else set()
+        vet, t1 = _chay(*xp, h1, luoi, bom, het1, v); vao = next(k for k, (a, b) in enumerate(vet) if (abs(b - cy) if ca < 3 else abs(a - cx)) < 0.3)
+        px = sum(abs(a[0] - b[0]) + abs(a[1] - b[1]) for a, b in zip(vet[vao:], vet[vao + 1:])); qua = min(abs(a - cx) + abs(b - cy) for a, b in vet)
+        sai = 0.0
+        for a, b in vet[vao:]:                               # P = (x, y + 4) phai o trong Q; ca 2, 4 duoc them 7,5 px o o tren
+            ex, ey = abs(a - cx) - 20, (b + 4 - cy); sai = max(sai, ex, ey - 20, -20 - ey - (7.5 if ca in (2, 4) else 0.0))
+        x2, y2 = vet[-1]; v2, t2 = _chay(x2, y2, h2, luoi, bom, lambda x, y: abs(x - x2) + abs(y - y2) >= 30, v); vuong = max(abs((b - y2) if h2 < 2 else (a - x2)) for a, b in v2)
+        ra.append(dict(ca=ca, px=round(px, 2), giay=round(px / v, 4), qua_tam=round(qua, 2), P_ngoai=round(max(sai, 0.0), 2), re_tiep=t2 is not None and vuong < 0.01, tiep_px=round(vuong, 2)))
+    return ra
+
+
+def truot(h, le, v=333.0, giay=0.1):
+    """ep phim h vao o bi chan luc lech `le` (ngang: + xuong; doc: + phai) -> px truot theo truc kia"""
+    c, r = 7, 6; cx, cy = c * 40 + 20, r * 40 + 20; dc, dr = va_vat.VEC[h]; x, y = (cx, cy + le) if h < 2 else (cx + le, cy); a, b = va_vat.di(x, y, h, v * giay, _luoi(tuong=[(c + dc, r + dr)]), set())
+    return round((b - y) if h < 2 else (a - x), 2)
+
+
+def mien():
+    """bom hien duoi khung: than o duong phai cua (7, 6) (khung de ca (8, 6)) -> ket qua tung huong, roi thu quay lai sau khi roi han"""
+    c, r = 7, 6; cx, cy = c * 40 + 20, r * 40 + 20; L = _luoi(); kq = {}; i = lambda a, b: b * COT + a
+    for ten, bom in (("bom o minh", i(c, r)), ("bom o ben (may)", i(c + 1, r))):
+        for h in range(4):
+            x, y = va_vat.di(cx + 17, cy, h, 60, L, {bom}); kq[ten, h] = (round(x - cx - 17, 1), round(y - cy, 1))
+    x, y = va_vat.di(cx + 17, cy, 1, 60, L, {i(c + 1, r)}); kq["vao lai"] = round(va_vat.di(x, y, 0, 100, L, {i(c + 1, r)})[0] - cx, 1)      # da roi han o (8, 6): chay lai chi toi giua o (7, 6)
+    kq["bom nam san"] = round(va_vat.di(cx, cy, 0, 60, L, {i(c + 1, r)})[0] - cx, 1); return kq
+
+
+def kiem():
+    ok = True
+    def xem(ten, dung, *ct): nonlocal ok; ok &= bool(dung); print("ĐẠT " if dung else "SAI ", ten, *ct)
+    # ---- RAY-T1
+    ma = ("import sys; sys.path[:0] = [%r, %r]\nfrom vong_pro import VongPro, doc_tsp\nfrom giu_phim import DieuKhien\nk = lambda t: VongPro(DieuKhien(None), None, 'k', None, xem=True, tsp=t).nao\n"
+          "t = doc_tsp(); nap = lambda: [m for m in ('ray', 'lai_ray', 'ray_nao') if m in sys.modules]\n"
+          "a = k({**t, 'nua_o': {**t['nua_o'], 'ray': {'bat': False, 'viec': ['cho'], 'cua': True, 'noi': True, 'mon': True}}}); n1 = nap()\n"
+          "u = {**t, 'nua_o': {x: y for x, y in t['nua_o'].items() if x != 'ray'}}; b = k(u); n2 = nap()\n"
+          "c = k({**t, 'nua_o': {**t['nua_o'], 'ray': {'bat': True}}})\n"
+          "print(type(a).__name__, type(a.cua).__name__, n1, type(b).__name__, n2, type(c).__name__, type(c.cua).__name__, nap(), t['nua_o']['ray']['bat'])") % (D, os.path.join(D, "..", "nao"))
+    r = subprocess.run([sys.executable, "-c", ma], capture_output=True, text=True, env=_sach_env()); s = r.stdout.strip()
+    xem("RAY-T1 khoá tắt hoặc thiếu: não là NaoPro, module ray chưa nạp dù khoá con bật; khoá bật: NaoRay + CuaRay", s.startswith("NaoPro CuaPro [] NaoPro [] NaoRay CuaRay ['ray', 'lai_ray', 'ray_nao']"), s or r.stderr[-400:])
+    ma = ("import sys, os; sys.path[:0] = [%r, %r]\nimport vong_pro, chon_nao\nfrom ray_nao import bat_khoa\nt = bat_khoa(vong_pro.doc_tsp)()\nfor m in ('ray', 'lai_ray', 'ray_nao'): sys.modules.pop(m)\n"
+          "chon_nao.nap(t); N = os.path.abspath(%r)\n[sys.modules.pop(k) for k, m in list(sys.modules.items()) if k != '__main__' and os.path.dirname(os.path.abspath(getattr(m, '__file__', None) or '/')) == N]\n"
+          "sys.path[:] = [x for x in sys.path if os.path.abspath(x or '.') != N]\n") % (D, os.path.join(D, "..", "nao"), os.path.join(D, "..", "nao")) + "print(type(vong_pro.VongPro(type('P', (), {'giu': None, 'phim': None, 'p': None, 't_space': -9.0})(), None, 'k', None, xem=True, tsp=t).nao).__name__)\n"
+    r = subprocess.run([sys.executable, "-c", ma], capture_output=True, text=True, env=_sach_env())
+    xem("RAY-T1 đường trận thật: choi.nap_phong gỡ nao/ khỏi bảng tên và sys.path sau khi nạp vong_pro, khoá bật vẫn dựng được NaoRay", r.stdout.strip() == "NaoRay", r.stdout[-200:], r.stderr[-400:])
+    # ---- RAY-T2
+    chuan = {1: 25.5, 2: 48.5, 3: 25.5, 4: 48.5}
+    for vat in ("tuong", "thung", "bom"):
+        for s_ in (1, -1):
+            K = bon_ca_cat(s_, vat)
+            xem(f"RAY-T2 bốn ca cắt, ô chéo là {vat}, phía {'phải' if s_ > 0 else 'trái'}: giữ một phím, qua đúng tâm Q, dài 25,5 / 48,5 px (±0,6), P không ra khỏi Q, đổi phím một lần là lên đường mới",
+                all(abs(k["px"] - chuan[k["ca"]]) <= 0.6 and k["qua_tam"] <= 0.3 and k["P_ngoai"] <= 0.3 and k["re_tiep"] for k in K), [(k["ca"], k["px"], f"{1e3 * k['giay']:.0f} ms") for k in K])
+    T = {(h, le): truot(h, le) for h in range(4) for le in (-17, -14, -5, -0.5, 0, 0.5, 1.5, 5, 6.5, 8.5, 17)}
+    ngang = all((T[h, le] > 0) == (le >= 1) and (T[h, le] < 0) == (le <= -16) for h in (0, 1) for le in (-17, -14, -5, -0.5, 0, 0.5, 1.5, 5, 6.5, 8.5, 17)); doc = all((T[h, le] != 0) == (abs(le) >= 6) and T[h, le] * le >= 0 for h in (2, 3) for le in (-17, -14, -5, -0.5, 0, 0.5, 1.5, 5, 6.5, 8.5, 17))
+    xem("RAY-T2 trượt: ngang lệch xuống >= 1 px trượt, lệch lên 14 px đứng, 17 px trượt; dọc < 6 px đứng, >= 6 px trượt cả hai bên", ngang and doc, {k: v for k, v in T.items() if k[0] in (0, 2)})
+    M = mien(); di4 = lambda ten: all(abs(M[ten, h][0]) + abs(M[ten, h][1]) >= 59.9 for h in range(4)) and all(M[ten, h][1] == 0 for h in (0, 1)) and all(M[ten, h][0] == 0 for h in (2, 3))
+    xem("RAY-T2 bom hiện dưới khung (ô mình, ô bên): đi đủ 60 px cả bốn hướng, không bị kéo; rời hẳn rồi thì không vào lại; bom nằm sẵn thì chặn ở giữa ô", di4("bom o minh") and di4("bom o ben (may)") and M["vao lai"] <= 0.01 and M["bom nam san"] == 0, M)
+    return kiem_buoc1() and ok
+
+
+# ================================================================ BUOC 1
+class San1:
+    """ban trong + lich tia bom vao LICH NGUY cua cua (moi san dung tu do: chinh, gap, thu, tre mang). lich = {o: [(tu, den)]} giay so voi t0 = gio NGUY ma San thay (da bu bien). Than di bang va_vat, phim tre `tre` giay"""
+    def __init__(self, x, y, lich=None, H=None, viec=("cho", "mua"), may=((14, 12),), so_bong=0, bat=True, bong=(), lop=None, **khoa):
+        import contextlib, io, kiem_pro as kp, nao_pro, ray_nao, vong_noi
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        from kieu import Khoang
+        self.kp = kp; dh = SimpleNamespace(perf_counter=lambda: 100.0); self.im = lambda: contextlib.redirect_stdout(io.StringIO()); self.vt = lambda: (patch.object(nao_pro, "time", dh), patch.object(vong_noi, "time", dh)); self.lich = lich or {}; self.t0 = None
+        goc = kp.doc_tsp; c, r = int(x // 40), int(y // 40); L = [list(z) for z in (H or ["." * COT] * HANG)]; L[r][c] = "M"
+        def tsp(): t = goc(); t["nua_o"]["ray"] = {"bat": bat, "viec": list(viec), **khoa}; return t
+        with self.im(), self.vt()[0], self.vt()[1], patch.object(kp, "LOP", lop or ray_nao.NaoRay), patch.object(kp, "doc_tsp", tsp):
+            self.n, self.ban, self.tam, self.q, self.s, self.sk = kp.ban_tay(["".join(z) for z in L], bong=bong, suc=8, so_bong=so_bong, toc=10, may=list(may), lech=(x - c * 40 - 20, y - r * 40 - 20), xem=False)
+        self.sk.clear(); n = self.n; tinh = n.cua._tinh; self.t0 = self.s["t"]; self.x, self.y = x, y; ts = n.ts
+        def _tinh(bt, tam, now):
+            l = tinh(bt, tam, now)
+            for i, ks in self.lich.items():
+                for a, b in ks:
+                    if self.t0 + b > now: l.them((i % COT, i // COT), Khoang(self.t0 + a + ts["tre_server"] - ts["bot_bien_no"], self.t0 + b - ts["bien_vao"], -5, "ca", True))
+            return l
+        n.cua._tinh = _tinh
+
+    def buoc(self, giu, dt=0.0083, them_bong=(), luoi=None, toc=None, **truong):
+        """mot nhip: than dang o self.x, self.y; tra quyet dinh"""
+        t = self.s["t"] + dt; ng = [dict(z) for z in self.s["nguoi"]]; ng[0].update(x=self.x, y=self.y, x2=self.x, y2=self.y, **({"toc": toc} if toc else {})); self.s = {**self.s, **truong, "t": t, "gio": self.s["gio"] + dt, "nguoi": ng, **({"luoi": luoi} if luoi else {})}; cu = self.ban.mau
+        m = cu._replace(t=t, gio=self.s["gio"], luoi=self.s["luoi"], bong=tuple(cu.bong) + tuple(them_bong), nguoi=tuple(z._replace(x=self.x, y=self.y, x2=self.x, y2=self.y, **({"toc": toc} if toc else {})) if z.minh else z for z in cu.nguoi))
+        sks = self.ban.cap_nhat(m); self.tam.cap_nhat(self.ban, sks)
+        with self.im(), self.vt()[0], self.vt()[1]: self.q = self.n.quyet(self.ban, self.tam, self.s, sks, giu)
+        return self.q
+
+
+    def dang_cat(self): return self.theo.dang_cat()
+
+
+LOI_BOM = 25.0                                               # px: loi cua o bom. Khung con de o bom (ray mien) nhung than da cach tam >= 25 ma bam ve phia bom, lech ngang < 25, thi game chan dung o 25 (107 ban ghi 20-24/12: 17 / 17 lan bi chan deu o day; tran tap 5 dung 7,1 s vi no)
+
+
+def _de_bom(M, x, y):
+    """cac phim dam vao loi o bom dang duoc mien: bam thi than dung im. M.loi_mo (cam thi ray het loi, xem NoiRay.phim): chi cam phim da cham vach 25 px"""
+    if "loi25" in BO: return frozenset()
+    ra = set(); xa = LOI_BOM + 1.0 if getattr(M, "loi_mo", False) else 99.0
+    for i in M._bom & M.mien:
+        a, b = i % ray.COT * 40 + 20 - x, i // ray.COT * 40 + 20 - y
+        if max(abs(a), abs(b)) < LOI_BOM - 0.5: continue                     # con trong loi: di huong nao cung duoc
+        if abs(b) < LOI_BOM + 0.2 and LOI_BOM - 0.5 <= abs(a) <= xa: ra.add(0 if a > 0 else 1)      # lech ngang sat 25: coi nhu bi chan
+        if abs(a) < LOI_BOM + 0.2 and LOI_BOM - 0.5 <= abs(b) <= xa: ra.add(2 if b > 0 else 3)
+    return frozenset(ra)
+
+
+def _song(M, x, y, giu, h, tran=64):
+    """Mang.phim_song khong dinh `tru` cua lan hoi TheoRay truoc (nhip(tru=) de lai tren cung Mang, lam ray bao HET / DO oan cho phim khac; soi 2 #38)"""
+    if h is not None and h in _de_bom(M, x, y): return False
+    cu, M.tru = M.tru, frozenset()
+/private/tmp/soi28v3.F8586Y/z001646
+/private/tmp/soi28v3.F8586Y/z020128
+/private/tmp/soi28v3.F8586Y/z020441
+/private/tmp/soi28v3.F8586Y/z020722
+5:61. ray.py:862–864,904–924,1111,1189–1195,1296–1301, ray_loi.c:446 | NẶNG | Hai lõi dùng chung bộ lọc nút đầu nhưng lọt góc rẽ trước nút đó. 1 / 4 / 3 tuyến THOÁT ảo trong phép 2. Kiểm lại mới báo “chan”.
+7:62. ray.py:635,765–767, ray_nao.py:55–58,70–75,81,546–549 | NẶNG | Lõi dùng <25 trên cả hai trục. Cửa cấm từ 24,5 và lệch ngang <25,2. Cấm oan khi còn trong lõi hoặc chạy sát cạnh. Biên 0,5 không bao được sai số 3–4 px. Vệt còn chặn ở 24,999. Thử cả hai biên vị trí. Đừng loại hướng thoát duy nhất.
+38:70. kiem_ray_nao.py:466–501,556–583 | VỪA | X39 có sẵn, đạt 2/2 ở cả hai bản, bắt đúng 2/2 lỗi cửa trên e98663b. X42 bắt thật 060749 giây 139,437. RAY-52 sáu cảnh, lắc dài nhất 1,10 → 0,33 s, dính 0 cả hai. X37 đạt 2 mức dư, X38 đạt vòng quét 1.200 lượt. X40 thiếu ca 24,6. X41 giả lập giờ đợi. Thêm ca #61–62. RAY-09 dòng 275 cho đứng lúc đợi 60 ms dù lần chạy này nhả 0 nhịp.
+53:(B) Giữ 1b89389, phải sửa trước khi dạy nối. Ưu tiên #62, #61, #60 để giữ lối sống. Sửa #65–67 để hết đứng và lắc. Sửa thước và phát lại #68, #71. Thêm ca #70 rồi đo lại ba trận. Đạt tỷ lệ đường và dính 0, chưa đạt yêu cầu không đứng yên.
+69:- 70. ĐÚNG (thêm ca cho #61, #62; X40 thiếu ca 24,6; RAY-09 cho đứng 60 ms). Giao cùng các sửa.
+74:- Kết luận Codex (B): NHẬN. Bản `1b89389` đạt % trên đường và dính 0; CHƯA đạt "không đứng yên" (đứng 2,4 % + lắc); còn 3 lỗi an toàn (#60, #61, #62) chưa gây dính trong lô nhưng phải sửa trước khi làm tiếp.
+76:<!-- DU -->
+900dd506bb94e07fea6369eadbafe97c4f9cccd742668a564f4d06b8bf1518d5  -
+
+exec
+/bin/zsh -lc 'export T=/private/tmp/soi28v3.F8586Y B=$HOME/BomberTool/Bot_auto R=$HOME/BomberTool/Bot_auto/do_dac/ban_ghi PY=$HOME/SacNuocAutoClick/.venv/bin/python U=/private/tmp/hlm36_bs62.VWCz1i; cd "$T/Bot_auto/nao_pro" || exit; sed -n '"'131,153p' kiem_ray_nao.py; head -11 \""'$B/tai_lieu/phan_tich/20261224_noi_ray_code_soi4_codex.md"; grep -nE '"'open\\(|print\\(|47\\.37|\\.doc\\(' \""'$T"/v3{compare,more,data}.py | cut -c 1-185; grep -n '"'Bong\\|gio_no' ../nao/kieu.py; pwd; ls \""'$U"' in /Users/duy/Toolbomber
+ succeeded in 0ms:
+    def chong(self, x=None, y=None, t=None):
+        import ray
+        x, y, t = self.x if x is None else x, self.y if y is None else y, self.s["t"] if t is None else t; return ray.chong(x, y, [i for i in ray.o_than(x, y) if any(self.t0 + a <= t <= self.t0 + b for a, b in self.lich.get(i, ()))])
+
+    def chay(self, giay, giu=None, tre=0.0085, dt=0.0083):
+        """-> [(t, x, y, phim nao, viec, chong tia, da qua cua khong, ray co y dung?)]"""
+        cho = []; dang = h = giu; vet = []; bom = {b.r * COT + b.c for b in self.ban.bong.values() if not b.mat}
+        while self.s["t"] - self.t0 < giay:
+            for k in range(4):                               # phim cu het tac dung dung luc, khong lam tron theo nhip
+                tk = self.s["t"] + dt * k / 4
+                while cho and cho[0][0] <= tk + 1e-9: dang = cho.pop(0)[1]
+                self.x, self.y = va_vat.di(self.x, self.y, dang, 333.8 * dt / 4, self.s["luoi"], bom)
+            q = self.buoc(h, dt)
+            if q.huong != h: cho.append((self.s["t"] + (tre() if callable(tre) else tre), q.huong)); h = q.huong
+            vet.append((round(self.s["t"] - self.t0, 3), round(self.x, 1), round(self.y, 1), q.huong, q.viec, round(self.chong(), 1), self.n.rs.duyet.get(q.huong) if hasattr(self.n, "rs") else None, hasattr(self.n, "rs") and self.n.rs.noi.lai.co_y))
+        return vet
+
+
+def kiem_buoc1():
+    import random, ray, ray_nao
+    from unittest.mock import patch
+    from nao_pro import NaoPro
+    from kieu import Bong
+# Lô 28 · e98663b → 1b89389 · đường dẫn mặc định từ nao_pro/ · thứ tự 020128 / 020441 (thắng 148,29 s) / 020722
+## 1. An toàn
+60. ray.py:1655–1688, lai_ray.py:208,236 | NẶNG | #51 hết lỗi vòng lặp. Không lùi được thì trả h, mép gốc. LaiRay tách tai_cho và kiểm đường về. Ca 675 giảm 29 → 0 khung dính. CÒN nhớ sai trong 30 ms. Phát lại kiểm 695 lượt dùng lại. 2 lượt cùng giây 111,568 trận 020128 tính mép mới ra None.
+Dựng tuyến xuống qua (277 / 228,5), đợi tới 0,9 s. Sau 10 ms thêm tia 81–82 từ 0,26 s. Tại (277 / 211,5), có nhớ vẫn mép 16, lùi 154 px, bấm lên. Xóa lui_cu thì mép 0, lùi 0, bấm xuống. Cả hai qua Mang.kiem. Đổi tuyến xuống thành lên cùng nút sau 10 ms cũng kéo lại h=2 thay vì 3. Xóa nhớ khi đổi hướng, mép, giờ rời, vị trí hoặc lịch tia.
+61. ray.py:862–864,904–924,1111,1189–1195,1296–1301, ray_loi.c:446 | NẶNG | Hai lõi dùng chung bộ lọc nút đầu nhưng lọt góc rẽ trước nút đó. 1 / 4 / 3 tuyến THOÁT ảo trong phép 2. Kiểm lại mới báo “chan”.
+020441 giây 47,375. Bom 11 tâm (460 / 20). Từ (485,8 / 39,2) ray rẽ qua x=483 rồi xuống y=60. Bị chặn ở x=485. Dư 0 vẫn có tuyến. Phát lại cũng có lối ảo bậc 1 lúc 47,391. ray_nao.py:142 chỉ loại dư <30 ms ở bậc 2. Lọc cả đoạn xuất phát trước khi xếp hàng. Tìm tiếp khi kiểm trượt.
+62. ray.py:635,765–767, ray_nao.py:55–58,70–75,81,546–549 | NẶNG | Lõi dùng <25 trên cả hai trục. Cửa cấm từ 24,5 và lệch ngang <25,2. Cấm oan khi còn trong lõi hoặc chạy sát cạnh. Biên 0,5 không bao được sai số 3–4 px. Vệt còn chặn ở 24,999. Thử cả hai biên vị trí. Đừng loại hướng thoát duy nhất.
+Dựng hành lang 76–82, bom 81 miễn, x=284,6 y=220, ô 82 cháy sau 120 ms. Còn trong lõi. Não chọn đứng, chồng 309. Bỏ riêng cấm thì đi trái, 0 px².
+Phản chứng qua cả não, kiem_ray_nao.py:104–146. Mở 67, 76–82, 91–97, máy ở 194. Bom 81 tuổi 0,5 s, tầm 1. Thân (290 / 245,1) giữ trái. Tia 82 và 97 từ 0,10 tới 0,95 s. San1.chay 120 Hz, trễ 17 ms. Cấm oan lúc lệch ngang 25,1 khiến đảo phải, chồng 390. Đặt RAY_BO=loi25 thì trái, 170,9 px². Trễ 25 ms còn 181,4 và 56,2. Đây là lịch tia dựng. Chấm muộn 116 ms thì cả hai 0.
+ray.py:878–883,1442–1447, ray_nao.py:394–405,634–642 | R25 cả hai kiểu giữ phím đều lên giữa làn trước. Giữ thoát chỉ gạt nối và chạm. Có 19 / 5 / 4 nhịp ghi nhận. X42 hết báo cụt tại 139,437. Chưa thấy cơ chế này chặn khiên hay Kim. #37 hết thật. Cảnh 192420 từ giây 50,5, ba nhịp từ 50,63 đã quay trái về 136. e98663b đi phải rồi hết lúc 50,758.
+## 2. C và Python
+/private/tmp/soi28v3.F8586Y/v3compare.py:7:def data(c):return pickle.load(open(T+"/z"+c,"rb"))
+/private/tmp/soi28v3.F8586Y/v3compare.py:61:      if cnt['phim']<=2:print('vd',c,round(p.gio,3),g,dest,pc,pp,go(None,12,16));r.LOI_C=L
+/private/tmp/soi28v3.F8586Y/v3compare.py:62:  print(c,cnt,bad[:2])
+/private/tmp/soi28v3.F8586Y/v3more.py:7:def data(c):return pickle.load(open(T+"/z"+c,"rb"))
+/private/tmp/soi28v3.F8586Y/v3more.py:24: if cnt[k]<=2:print(c,round(G,3),k,w)
+/private/tmp/soi28v3.F8586Y/v3more.py:103: print('DONE',c,cnt)
+/private/tmp/soi28v3.F8586Y/v3data.py:7:def data(c):return pickle.load(open(T+"/z"+c,"rb"))
+/private/tmp/soi28v3.F8586Y/v3data.py:12:with gzip.open(f("020722").replace(T,R),"rb") as inp, gzip.open(f("020722"),"wb",compresslevel=1) as out:
+/private/tmp/soi28v3.F8586Y/v3data.py:19:print("clean",n,d.bd.TRUONG)
+/private/tmp/soi28v3.F8586Y/v3data.py:21: M,S,_=d.doc(f(c)); P=[];K=[];slots={};nt={};areas=[]
+/private/tmp/soi28v3.F8586Y/v3data.py:34: print(c,len(P),sum(len(l) for l in M),sum(bool(p.mien) for l in M for p in l),[(e.get("gio"),e.get("ngan")) for e in S if e["sk"]=="ray_bat"],[
+/private/tmp/soi28v3.F8586Y/v3data.py:35: if c=="020128":print(list(K[0][1]),{k:v for k,v in slots.items() if k in ("ray_chu","qd","ray_dem","ray_cho_buoc","ray_gap","pro_het_duong")},[
+/private/tmp/soi28v3.F8586Y/v3data.py:36: pickle.dump((M,S,P,K,areas),open(T+"/z"+c,"wb"))
+47:class Bong(NamedTuple):
+/private/tmp/soi28v3.F8586Y/Bot_auto/nao_pro
+
+exec
+/bin/zsh -lc 'export T=/private/tmp/soi28v3.F8586Y B=$HOME/BomberTool/Bot_auto R=$HOME/BomberTool/Bot_auto/do_dac/ban_ghi PY=$HOME/SacNuocAutoClick/.venv/bin/python U=/private/tmp/hlm36_bs62.VWCz1i; cd "$T/Bot_auto/nao_pro" || exit; cat > "$U/hlm36_bs62.py" <<'"'PY'
+import sys,os
+sys.path[:0]=[os.getcwd(),os.path.abspath(\"do\"),os.path.abspath(\"../cham\"),os.path.abspath(\"../do_dac\"),os.path.abspath(\"../nao\")]
+import do_ray as d,va_vat as va
+import kiem_ray_nao as ka,ray_nao as rn,ray as r
+H=['#'*15 for _ in range(13)]
+H[4]='#######.#######'
+H[5]=H[6]='#.......#######'
+H[12]='##############.'
+s=ka.San1(290.,245.1,{82:[(.1,.95)],97:[(.1,.95)]},H=H,bong=[(6,5,.5,1)],viec=ka.HET_VIEC,cua=True)
+old=rn._de_bom
+hits={}
+def check(M,x,y):
+    ans=old(M,x,y)
+    if ans and 81 in M.mien & M._bom:
+        k=round((s.s['t']-s.t0)*120)
+        arg=(k,round(260-x,6),round(220-y,6),tuple(sorted(ans)))
+        hits.setdefault(arg,set()).add(sys._getframe(1).f_lineno)
+    return ans
+rn._de_bom=check
+print(\"config\",rn.BO,ka.HET_VIEC,s.t0,s.ban.mau.bong)
+b=next(iter(s.ban.bong.values()))
+print(\"bom\",b)
+z=s.chay(.4,1,.017,1/120)
+print(\"ticks\",len(z),\"first\",z[0][:4],\"peak\",max((q[5],-k) for k,q in enumerate(z,1)))
+print(\"bans\",len(hits),list(hits.items())[:12])
+PY
+unset RAY_BO RAY_LOI_C VA_LOI RAY_VIEC RAY_CUA RAY_MON RAY_XA RAY_NOI
+export VA_VAT=1 RAY_BAT=1
+../do_dac/nang.sh \""'$PY" -I -B -u "$U/hlm36_bs62.py"
+RAY_BO=loi25 ../do_dac/nang.sh "$PY" -I -B -u "$U/hlm36_bs62.py"
+../do_dac/nang.sh "$PY" -I -B -u "$T/v3strong2.py" | grep '"'"'^edge True 245.1 0.017 '"'" in /Users/duy/Toolbomber
+exec
+/bin/zsh -lc 'export T=/private/tmp/soi28v3.F8586Y B=$HOME/BomberTool/Bot_auto R=$HOME/BomberTool/Bot_auto/do_dac/ban_ghi PY=$HOME/SacNuocAutoClick/.venv/bin/python U=/private/tmp/hlm36_bs62.VWCz1i; cd "$T/Bot_auto/nao_pro" || exit; sed -n '"'47,60p' ../nao/kieu.py; sed -n '12,52p' \""'$T/v3compare.py"; rg -n '"'47\\.37|485\\.8' \""'$T"/*.py | cut -c1-130 | head -15; ls -ld "$B" "$HOME/BomberTool"; cat ../do_dac/nang.sh | head -40' in /Users/duy/Toolbomber
+ succeeded in 0ms:
+class Bong(NamedTuple):
+    id: int; c: int; r: int; minh_dung: int; bay: int; pw: int; kieu: str
+    x: Optional[float] = None; y: Optional[float] = None
+    bst: Optional[int] = None                  # số đếm bóng riêng của người đặt (+0x88, 1, 2, 3 ...); None = bản ghi / nguồn không có
+
+
+class Tia(NamedTuple):
+    c: int; r: int; con: float; loai: int; huong: int           # loai: 0 tâm, 1 thân, 2 đầu
+
+
+class Do(NamedTuple):
+    c: int; r: int; ma: int; dem_bay: int
+
+
+L=r.LOI_C
+assert L
+def sz(z):
+ if isinstance(z,r.Tuyen):return ('T',z.bac,z.kd,z.cho,z.goc,tuple((a.n,a.x,a.y,a.den,a.roi,a.h) for a in z.d))
+ return ('do' if z is r.DO else 'het',)
+def cross(x,y,z,m):
+ u=m.trong_loi(x,y)
+ for a in z.d:
+  N=max(1,int((abs(x-a.x)+abs(y-a.y))*4))
+  for i in range(1,N+1):
+   v=m.trong_loi(x+(a.x-x)*i/N,y+(a.y-y)*i/N)
+   if v & ~u:return True
+   u=v
+  x,y=a.x,a.y
+ return False
+def san(p,ph,j):
+ kh=[[] for _ in range(195)];ts={}
+ for a in ph[j:j+400]:
+  if a.t>p.t+3.4:break
+  for i in a.tia:
+   if not kh[i] or a.t-kh[i][-1][1]>.04:kh[i].append([a.t,a.t+.009])
+   else:kh[i][-1][1]=a.t+.009
+ return ([a=="0" for a in p.luoi],p.bom|p.mien,kh,p.t,320,p.mien,p.luoi)
+def main():
+ for c in codes:
+  M,S,*_=data(c); cnt=co.Counter(); bad=[]; jobs=[s for s in S if s["sk"]=="qd"];J=[s['t'] for s in jobs]
+  for ph in M:
+   for j,p in enumerate(ph):
+    if not p.mien:continue
+    cnt["all"]+=1
+    if min(dist(p.x,p.y,i) for i in p.mien)>=25:cnt["out"]+=1
+    a=san(p,ph,j);q=jobs[bi.bisect_right(J,p.t)-1];g=q.get("huong");g=g if g in range(4) else None
+    def ask(l):
+     r.LOI_C=l;m=r.Mang(*a);z=m.thoat(p.x,p.y,g,cat=1)
+     return (sz(z),m.nut,z.du if z else None),m,z
+    b,m,z=ask(L);e,_,_=ask(None);r.LOI_C=L;cnt[b[0][0]]+=1
+    if b!=e:cnt['khac']+=1;bad.append(('khac',p.gio))
+    if z and cross(p.x,p.y,z,m):
+     cnt['xuyen']+=1;bad.append(('xuyen',round(p.gio,3),p.x,p.y,p.mien,[(a.x,a.y) for a in z.d[:4]],b[2],m.kiem(z,p.x,p.y,giu=g)))
+    dest=q.get("dich")
+    if not isinstance(dest,int) or not 0<=dest<195:continue
+zsh:1: command not found: rg
+lrwxr-xr-x@  1 duy  staff   21 Dec 22 17:25 /Users/duy/BomberTool -> /Users/duy/Toolbomber
+drwxr-xr-x@ 19 duy  staff  608 Dec 24 03:13 /Users/duy/BomberTool/Bot_auto
+#!/bin/bash
+# Chạy VIỆC NẶNG (phân tích, phát lại, bộ kiểm) mà không tranh CPU với bot đang đánh: mức utility + nice 19.
+# Đo 19/12: utility chậm ~1,4 lần; mức nền (taskpolicy -b) chậm ~16 lần nên KHÔNG dùng.
+#   do_dac/nang.sh python mon/kiem_vong.py ...        KHÔNG dùng cho tiến trình điều khiển game (tim_boss, nick, vong_pro)
+# Cả máy tối đa 3 việc nặng một lúc: đủ 3 thì đợi tới lượt.
+# Thêm 20/12/2026 (soát quy trình + soi Codex), mặc định giữ hành vi cũ khi không có trận thật:
+#   NANG_SO=4 do_dac/nang.sh ...   cho phép tới 4 chỗ (người dùng chốt: diễn tập tối đa 4 việc nặng; 2 khi người dùng đang mở game khác).
+#                                  Mỗi tiến trình tự xét theo NANG_SO của nó: chỗ 4 chỉ ai đặt NANG_SO=4 mới lấy.
+#   Khoá "ĐANG ĐÁNH" /tmp/sacnuoc_dang_danh (flock): SAU khi lấy chỗ, việc nặng giữ khoá CHIA SẺ qua do_dac/khoa_chung.py tới khi xong.
+#   Lô / trận thật giữ khoá ĐỘC QUYỀN -> việc nặng đợi lô xong; đang có việc nặng thì lô báo bận. Không có cờ bỏ qua.
+D=/tmp/sacnuoc_nang; mkdir -p "$D"; SO=${NANG_SO:-3}; KC="$(cd "$(dirname "$0")" && pwd)/khoa_chung.py"
+while :; do
+  for i in $(seq 1 "$SO"); do
+    if mkdir "$D/$i" 2>/dev/null; then echo $$ > "$D/$i/pid"; trap 'rm -f "$D/$i/pid"; rmdir "$D/$i" 2>/dev/null' EXIT; taskpolicy -c utility nice -n 19 /usr/bin/python3 "$KC" "$@"; exit $?; fi
+    [ -d "$D/$i" ] && [ ! -e "$D/$i/pid" ] && [ $(( $(date +%s) - $(stat -f %m "$D/$i" 2>/dev/null || date +%s) )) -gt 10 ] && rmdir "$D/$i" 2>/dev/null      # khoá mồ côi (chết giữa mkdir và ghi pid): 19/12 kẹt 2/3 chỗ suốt 7 giờ
+    p=$(cat "$D/$i/pid" 2>/dev/null); if [ -n "$p" ] && ! kill -0 "$p" 2>/dev/null; then rm -f "$D/$i/pid"; rmdir "$D/$i" 2>/dev/null; fi
+  done
+  sleep 1
+done
+
+ succeeded in 6576ms:
+nice: setpriority: Operation not permitted
+config {''} ('cho', 'mua', 'don', 'nhat', 'farm') 103.2 (Bong(id=1, c=6, r=5, minh_dung=0, bay=0, pw=1, kieu='', x=None, y=None, bst=None),)
+bom <ban.TheoDoiBong object at 0x108b2d9e0>
+ticks 48 first (0.008, 287.2, 245.1, 0) peak (390.0, -12)
+bans 18 [((1, -27.218333, -25.1, (1,)), {81, 546, 55}), ((2, -24.436667, -25.1, (3,)), {81, 546, 55}), ((3, -21.655, -25.1, (3,)), {81, 546, 55}), ((4, -23.045833, -25.1, (3,)), {81, 546, 55}), ((5, -25.8275, -25.1, (1,)), {546, 55}), ((6, -28.609167, -25.1, (1,)), {55}), ((7, -31.390833, -25.1, (1,)), {81, 546, 55}), ((14, -24.436667, -36.226667, (3,)), {546, 55}), ((15, -21.655, -36.226667, (3,)), {546, 55}), ((16, -18.873333, -36.226667, (3,)), {546, 55}), ((17, -16.091667, -36.226667, (3,)), {546, 55}), ((18, -13.31, -36.226667, (3,)), {546, 55})]
+nice: setpriority: Operation not permitted
+config {'loi25'} ('cho', 'mua', 'don', 'nhat', 'farm') 103.2 (Bong(id=1, c=6, r=5, minh_dung=0, bay=0, pw=1, kieu='', x=None, y=None, bst=None),)
+bom <ban.TheoDoiBong object at 0x10b5bd9e0>
+ticks 48 first (0.008, 287.2, 245.1, 1) peak (170.9, -12)
+bans 0 []
+nice: setpriority: Operation not permitted
+edge True 245.1 0.017 [(0, 390.0), (1, 170.9)]
+
+codex
+Tôi đã tìm được script gốc và đo lại đúng 390,0 px² khi bật cấm, 170,9 px² khi đặt `RAY_BO=loi25`. Điểm dễ lệch khi dựng ca là thân đã đi trái một nhịp trước khi não xét phím lần đầu. Tôi sẽ ghi cả tọa độ lúc đó và các nhịp cửa cấm.
+exec
+/bin/zsh -lc 'export T=/private/tmp/soi28v3.F8586Y B=$HOME/BomberTool/Bot_auto R=$HOME/BomberTool/Bot_auto/do_dac/ban_ghi PY=$HOME/SacNuocAutoClick/.venv/bin/python U=/private/tmp/hlm36_bs62.VWCz1i; cd "$T/Bot_auto/nao_pro" || exit; grep -nE '"'47\\.37|485\\.8' \""'$T"/*.py | cut -c1-180 | head -15; grep -A45 '"'class TheoDoiBong' ../nao/ban.py; grep -nE 'def ban_tay|may=|Bong\\(' ../nao/kiem_choi.py kiem_pro.py | head -14; grep -nE '2.975|2.98|\"doi_bong\"|gio_no|hen_no' ../nao/{ban,nguy}.py | head -20; tail -4 \""'$T/v3compare.py"; ls "$T"/v3*py | xargs -n1 basename' in /Users/duy/Toolbomber
+ succeeded in 0ms:
+class TheoDoiBong:
+    __slots__ = ("id", "c", "r", "t_dau", "gio_dau", "a", "t_cuoi", "mat", "t_mat", "minh_dung", "kieu", "pw", "bay", "x", "y", "ung_vien", "co_san", "luoi_no")
+
+    def __init__(self, b, t, gio, a, ung_vien):
+        self.id, self.c, self.r, self.t_dau, self.gio_dau, self.a = b.id, b.c, b.r, t, gio, a
+        self.t_cuoi, self.mat, self.t_mat = t, False, None
+        self.minh_dung, self.kieu, self.pw, self.bay, self.x, self.y = b.minh_dung, b.kieu, b.pw, b.bay, b.x, b.y
+        self.ung_vien, self.co_san, self.luoi_no = tuple(ung_vien), a is None, None
+
+    @property
+    def o(self): return (self.c, self.r)
+
+
+class TheoDoiDo:
+    __slots__ = ("c", "r", "ma", "t_dau", "t_cuoi", "mat", "t_mat", "ket")
+
+    def __init__(self, c, r, ma, t): self.c, self.r, self.ma, self.t_dau, self.t_cuoi, self.mat, self.t_mat, self.ket = c, r, ma, t, t, False, None, None
+
+
+class Ban:
+    def __init__(self, so):
+        self.so = so; self.xoa(); self.tran_so = 0
+
+    def xoa(self):
+        self.mau = None; self.luoi = self.luoi_truoc = None; self.trong_tran = False; self.xong = 0
+        self.bong = {}; self.do = {}; self.tia = (); self.tia_o = {}; self.nguoi = (); self.minh = None; self.may = ()
+        self.t_truoc = None; self.gio_truoc = None; self.man_truoc = None; self.t_bat_dau = None; self.so_mau = 0
+        self.thung_vo = []                    # [(t, c, r)] cả trận
+        self.dem_bst = {}                    # {id máy: số quả đã đặt (theo bst)}
+        self.vua_mat_mau = False             # mẫu này ngay sau 1 khoảng mất mẫu
+
+    # ---- truy vấn ----
+    def bong_song(self): return [b for b in self.bong.values() if not b.mat]
+    def o_bong(self): return {b.o: b for b in self.bong.values() if not b.mat}
+    def thung(self, c, r): return self.luoi is not None and 0 <= c < COT and 0 <= r < HANG and self.luoi[r * COT + c] == "2"
+
+    def du_bao_goc(self, b, now):
+        """(sớm, muộn) giờ nổ của bóng, chưa tính dây chuyền. Bóng đã mất: nổ trong (t_cuoi, t_mat]."""
+        s = self.so
+        if b.mat: return b.t_cuoi, b.t_mat
+        som = now if b.a is None else max(now, b.a + s.no_sau_min - s.bien_no)
+        muon = b.t_dau + s.no_sau_max + s.bien_no
+        if now > muon: muon = now + s.qua_gio_gia_han          # quá giờ mà còn hiện: vẫn sắp nổ
+        return min(som, muon), muon
+
+    # ---- cập nhật ----
+../nao/kiem_choi.py:98:def ban_tay(hang, bong=(), toc=6, suc=2, so_bong=2, lech=(0, 0), may=(), do=(), xem=True):
+../nao/kiem_choi.py:106:        b = tuple(Bong(n + 1, c, r, 0, 0, tam_, "") for n, (c, r, tuoi, tam_) in enumerate(bong) if 3.2 - tuoi <= dt + 1e-6)
+kiem_pro.py:21:def ban_tay(hang, dem=None, **k):
+kiem_pro.py:37:    n = NS(now=100.0, tsp={**doc_tsp()}, sk=lambda ten, **k: sk.append((ten, k)), cua=cua, suc=5, san=NS(bong=set(), khoang=[()] * 195), bam=[], mo_bang=False, hang=[], nho={}, ban=NS(mau=NS(gio=20.0, con=160), may=[]), con=lambda m, nhanh=False: 3, kieu_cu="")
+kiem_pro.py:56:    with contextlib.redirect_stdout(io.StringIO()): n, *_ = ban_tay(B, bong=[(5, 6, 1.5, 4)], suc=4, so_bong=9, toc=10, may=[(7, 8)])
+kiem_pro.py:123:        with im(): n, ban, tam, q, s, sk = ban_tay(H, bong=[(7, 3, 1.6, 5)], suc=5, so_bong=9, toc=toc, may=[(11, 7)], xem=False)
+kiem_pro.py:131:                    if t >= z[0]: cho.remove(z); ma += 1; bong.append(Bong(ma, z[1] % COT, z[1] // COT, 0, 0, 5, "B")); o_bom.append(z[1])
+kiem_pro.py:251:        with im(): n, b, tam, q, s, sk = ban_tay(hang or TRONG, bong=bong, suc=7, so_bong=9, toc=toc, may=may, lech=lech)
+kiem_pro.py:265:                    if hien and t >= hien[0]: kip = 900; bong.append(Bong(kip, hien[1] % COT, hien[1] // COT, 0, 0, 7, "B")); hien = None
+kiem_pro.py:375:            ds.append(n.cua.duyet_dung(x, y, san, den, may=[(98, 2)])[:2])
+kiem_pro.py:496:    n, ban, tam, q, s, sk = ban_tay(kc.ve("#.#######", "M........", "#########", ".....####", ".....####", ".....####"), suc=2, so_bong=9, toc=10, may=[(9, 5)]); xa = 7 * COT + 3; n.nho = {xa: (n.now, Don(xa, n.now + 0.2, n.now + 0.6, 0.5, 0.95, "noi_1", (), (), 0), n.now + 0.2)}; n.hang.clear()
+kiem_pro.py:508:    with contextlib.redirect_stdout(io.StringIO()): n, ban, tam, q, s, sk = ban_tay(["..............."] * 6 + [".............M."] + ["..............."] * 6, bong=[(14, 7, 0.8, 8)], suc=8, so_bong=9, toc=10, lech=(1, 10), may=[(2, 2)])
+kiem_pro.py:523:        m = cu._replace(t=t, gio=s["gio"], nguoi=tuple(x._replace(**{k: v for k, v in (minh or {}).items() if k in x._fields}) if x.minh else x for x in cu.nguoi), bong=cu.bong if bong is None else tuple(Bong(i, c, r, 0, 0, tm, "B") for i, c, r, tm in bong))
+kiem_pro.py:527:    with im(): n, ban, tam, q, s, sk = ban_tay(TRONG, bong=[(7, 3, 1.0, 5)], suc=7, so_bong=9, toc=10, may=[(12, 10)])
+      cnt['phim']+=1
+      if cnt['phim']<=2:print('vd',c,round(p.gio,3),g,dest,pc,pp,go(None,12,16));r.LOI_C=L
+  print(c,cnt,bad[:2])
+main()
+v3al.py
+v3anatest.py
+v3api.py
+v3cache.py
+v3cache2.py
+v3cache3.py
+v3cache4.py
+v3cache5.py
+v3cache6.py
+v3cache7.py
+v3cause54.py
+v3compare.py
+v3compareold.py
+v3crash.py
+v3data.py
+v3deep54.py
+v3dir.py
+v3endguard.py
+v3guard.py
+v3hd.py
+v3measure.py
+v3measure2.py
+v3metrics.py
+v3more.py
+v3orig.py
+v3owner.py
+v3owner36.py
+v3parallel.py
+v3parallel2.py
+v3phys.py
+v3pyr.py
+v3r25.py
+v3ref.py
+v3replay.py
+v3shield.py
+v3strong.py
+v3strong2.py
+v3strong3.py
+v3summary.py
+v3sweep.py
+v3sweep2.py
+v3testcats.py
+v3walk.py
+v3why54.py
+v3windows.py
+v3x39.py
+
+exec
+/bin/zsh -lc 'export T=/private/tmp/soi28v3.F8586Y B=$HOME/BomberTool/Bot_auto R=$HOME/BomberTool/Bot_auto/do_dac/ban_ghi PY=$HOME/SacNuocAutoClick/.venv/bin/python U=/private/tmp/hlm36_bs62.VWCz1i; cd "$T/Bot_auto/nao_pro" || exit; sed -n '"'98,115p' ../nao/kiem_choi.py; grep -nE 'xuyen|loi|\\.thoat' \""'$T/v3more.py" | head -10; grep -n '"'ung_vien' ../nao/ban.py | tail -6; sed -n '48,59p;543,552p' ray_nao.py; grep 'RAY_' ray_nao.py | head -10; git -C \""'$HOME/BomberTool" rev-parse 1b89389; for f in ray_nao.py kiem_ray_nao.py ray.py do/va_vat.py; do git -C "$HOME/BomberTool" show 1b89389:Bot_auto/nao_pro/$f | cmp - "$f" && echo "$f OK"; done' in /Users/duy/Toolbomber
+ succeeded in 0ms:
+def ban_tay(hang, bong=(), toc=6, suc=2, so_bong=2, lech=(0, 0), may=(), do=(), xem=True):
+    """hang: 13 chuỗi 15 ký tự (# cứng, x thùng, . sàn, M mình). bong = [(c, r, tuổi, tầm)]. -> (nao, ban, tam, quyết định, s)"""
+    so = SoDo(); ts = mo_xe.doc_json("thong_so_choi.json"); ban, tam, nao = Ban(so), Tam(so), BoNao(so, ts, xem); luoi = "".join("1" if k == "#" else "2" if k == "x" else "0" for h in hang for k in h)
+    i = "".join(hang).index("M"); mx, my = tam_px(i); mx += lech[0]; my += lech[1]
+    def ng(id, x, y, minh): return dict(id=id, ten=id, minh=minh, ma="", huong="", thu="", x=x, y=y, x2=x, y2=y, di=0, nhot=0, song=1, guc=0, bat_tu=0, khien=0, bong=so_bong if minh else 0, suc=suc if minh else 0, toc=toc if minh else 6, hu=0, toi_da=0, radar=20000, khien_ms=0, nguyen="")
+    ds = [ng("toi", mx, my, True)] + [ng(f"may{k}", *tam_px(cs(o)), False) for k, o in enumerate(may)]; qd = None; t0 = 100.0; moc = sorted({0.0, 3.2, *[round(3.2 - b[2], 3) for b in bong]})
+    for k, dt in enumerate([m + e for m in moc for e in (-0.01, 0.0)]):
+        if dt < 0 or dt > 3.2: continue
+        b = tuple(Bong(n + 1, c, r, 0, 0, tam_, "") for n, (c, r, tuoi, tam_) in enumerate(bong) if 3.2 - tuoi <= dt + 1e-6)
+        s = dict(t=t0 + dt, gio=10.0 + dt, nguoi=ds, luoi=luoi); m = Mau(k, t0 + dt, 10.0 + dt, 100, 4, 0, luoi, tuple(Nguoi(n["id"], n["ten"], n["minh"], n["x"], n["y"], n["x2"], n["y2"], 1, 0, 0, 0, 0, n["bong"], n["suc"], n["toc"], "", 20000) for n in ds), b, (), tuple(Do(c, r, ma, -1) for c, r, ma in do), (), {"toi": "B"})
+        ban.so.khoang_mat_tin_cay = 9; sks = ban.cap_nhat(m); tam.cap_nhat(ban, sks); qd = nao.quyet(ban, tam, s, sks, None)
+    return nao, ban, tam, qd, s
+
+
+TRONG = ["###############"] * 13
+
+
+def ve(*dong):
+15:import copy,ray_loi
+16:L=ray.LOI_C;f0=ray.Mang.thoat; orig=ray_loi.tim
+19: if z=="loi":cnt['fallback']+=1
+21:ray_loi.tim=run
+26: a=m.trong_loi(x,y)
+28:  b=m.trong_loi(p.x,p.y)
+36:ray.Mang.thoat=ask
+56: if h in rn._de_bom(m,x,y):warn('loi_lai',(tt,h,round(x,1),round(y,1)))
+90:  if q.huong in rn._de_bom(m,ban.minh.x,ban.minh.y):warn('loi_q',(q.viec,q.huong,p.h,p.tt))
+17:    __slots__ = ("id", "c", "r", "t_dau", "gio_dau", "a", "t_cuoi", "mat", "t_mat", "minh_dung", "kieu", "pw", "bay", "x", "y", "ung_vien", "co_san", "luoi_no")
+19:    def __init__(self, b, t, gio, a, ung_vien):
+23:        self.ung_vien, self.co_san, self.luoi_no = tuple(ung_vien), a is None, None
+94:                sk.append(SuKien("bong_moi", t, {"id": b.id, "c": b.c, "r": b.r, "a": a, "ung_vien": td.ung_vien, "pw": b.pw, "minh_dung": b.minh_dung, "chu": loai, "cach_chu": cach, "bst": b.bst}))
+    def bo(self):
+        """quen tuyen, nhip sau nhan lai tu cho than that"""
+        self.theo.bo(); self.lai.xoa()
+
+    def phim(self, m, x, y, giu, dich, tru=(), hen=None, dat=False, ngay=False):
+        """phim nhip nay de toi o `dich` (None = chi can cho sach), khong dung cac phim `tru` vua bi cua bac -> (trang thai, phim, tuyen). hen = (tu, den): phai co mat o `dich` trong khoang do, toi som thi nhich trong o. dat: `dich` la o sap tha bom, vach doc ngam lech vao trong o. ngay: hen NOI ma dich vua doi thi theo dich moi ngay: giu quang toi giao diem ke cua tuyen cu lam tre ~75 ms (RAY-V4). Goi lai cung nhip duoc"""
+        ng = ngay or "ngay" in BO; t = self.theo.nhip(m, x, y, giu, dich, hen=hen, tru=tru, dat=dat, ngay=ng); h = self.lai.nhip(t, x, y, giu, m.now, m.v)
+        if h is not None and h in (cam := _de_bom(m, x, y)):                 # ray tu biet loi 25 px (048884e); con tra phim dam vao loi la LOI CUA MANG DUONG: xin tuyen khac mot lan, het thi giu cau tra loi cu (khong cam mu), ghi log ray_loi_bom
+            self.loi = m.now; t2 = self.theo.nhip(m, x, y, giu, dich, hen=hen, tru=frozenset(tru) | cam, dat=dat, ngay=ng)
+            if self.theo.tt != HET: return self.theo.tt, self.lai.nhip(t2, x, y, giu, m.now, m.v), t2
+            m.loi_mo = True; self.theo.bo(); t = self.theo.nhip(m, x, y, giu, dich, hen=hen, tru=tru, dat=dat, ngay=ng); h = self.lai.nhip(t, x, y, giu, m.now, m.v)
+        return self.theo.tt, h, t
+        """cua di khi ray lai: moi phim, ke ca phim du phong, qua cung mot cua -> (duoc, ly do)"""
+        k = ("duyet", id(san), x, y, h, qua, self.cua.giu); r = self.rs.nho.get(k)
+        if r is not None and r[0] is san: return r[1]
+        giu = self.cua.giu; M = self._mang(san, x, y); p = self.rs.phim; vi = self._ray_cam_qua(san, x, y, h, qua) or self._ray_quet(san, M, x, y, giu, h) or ("loi_bom" if h is not None and h in _de_bom(M, x, y) else "")
+        if vi == "bit": self.rs.thay = next((g for g in (*(z for z in (giu,) if z is not None and z != h), *range(4)) if g != h and not self._ray_cam_qua(san, x, y, g, qua) and not self._ray_quet(san, M, x, y, giu, g) and _song(M, x, y, giu, g)), None)      # phim DI khac sach va song: dung no thay vi dung yen (xem _ray_phim)
+        if vi: r = (False, "ray_" + vi)
+        elif p is not None and p.san is san and p.h_ray == h and p.k[1:3] == (x, y) and p.t is not None and p.tt in (CO, KHONG_TOI) and self.dang[0] != "noi": r = (True, "")      # DUNG phim LaiRay tra cho tuyen dang song. Phim da thay (_nhich_dat), DO, HET, viec noi (tuyen chi song toi han bam): hoi lai duoi day
+        else: z = _song(M, x, y, giu, h, tran=160 if self.dang[0] == "noi" else 64); r = (True, "") if z else (False, "ray_do" if z is ray.DO else "ray_het_loi")      # phim khac: sau nhip nay phai con tuyen thoat
+        self.rs.nho[k] = san, r; return r
+
+HOI_TAI, NUT_TAI = int(os.environ.get("RAY_HOI_TAI", "2")), int(os.environ.get("RAY_NUT_TAI", "120"))      # cau hoi truoc cho gio tuong lai: so lan moi nhip, tran nut moi lan
+DU_BOT = float(os.environ.get("RAY_DU_BOT", "0.06"))         # s: du cua tuyen RAY tru bot chung nay khi dua vao cua dat. Tuyen ray tinh sat gio that, duong theo O von da co san bot (tron o); so thang thi cua nhan ca loi mong (232433 giay 165,1)
+BO = set(os.environ.get("RAY_BO", "").split(","))            # tat tung ban va de do rieng: nhuong rut dat vo lammoi nhich
+CAM, DOI_LAU = float(os.environ.get("RAY_CAM", "0.4")), float(os.environ.get("RAY_DOI_LAU", "0.03"))      # s: giu dich da nhan toi da; tuyen con bat doi tia qua muc nay la DOI DICH (nguoi dung chot 23/12: phai doi thi chon dich / viec khac)
+HAI = os.environ.get("RAY_HAI", "1") == "1"                  # buoc 5 (day hai qua theo ray); 0 chi de do rieng buoc 4
+1b89389c7c7ad9d0bd09b39abdabfc6639301129
+ray_nao.py OK
+kiem_ray_nao.py OK
+ray.py OK
+do/va_vat.py OK
+
+exec
+/bin/zsh -lc 'export T=/private/tmp/soi28v3.F8586Y B=$HOME/BomberTool/Bot_auto R=$HOME/BomberTool/Bot_auto/do_dac/ban_ghi PY=$HOME/SacNuocAutoClick/.venv/bin/python U=/private/tmp/hlm36_bs62.VWCz1i; cd "$T/Bot_auto/nao_pro" || exit; sed -i '"'' -e 's/print(\"bom\",b)/print(\"bom\",b.a,b.t_dau,b.ung_vien,s.ban.du_bao_goc(b,s.t0),s.n.san.khoang[81])/' -e 's/add(sys._getframe(1).f_lineno)/add((sys._getframe(1).f_lineno,sys._getframe(1).f_locals.get(\"h\")))/' -e 's/list(hits.items())\\[:12\\]/[(p,[l for l,h in calls if h in p[3]]) for p,calls in hits.items()]/' \""'$U/hlm36_bs62.py"
+unset RAY_BO RAY_LOI_C VA_LOI RAY_VIEC RAY_CUA RAY_MON RAY_XA RAY_NOI
+export VA_VAT=1 RAY_BAT=1
+../do_dac/nang.sh "$PY" -I -B -u "$U/hlm36_bs62.py"
+RAY_BO=loi25 ../do_dac/nang.sh "$PY" -I -B -u "$U/hlm36_bs62.py"' in /Users/duy/Toolbomber
+ succeeded in 2440ms:
+nice: setpriority: Operation not permitted
+config {''} ('cho', 'mua', 'don', 'nhat', 'farm') 103.2 (Bong(id=1, c=6, r=5, minh_dung=0, bay=0, pw=1, kieu='', x=None, y=None, bst=None),)
+bom 102.69 102.7 () (105.56, 105.83) [[105.504, 106.69]]
+ticks 48 first (0.008, 287.2, 245.1, 0) peak (390.0, -12)
+bans 18 [((1, -27.218333, -25.1, (1,)), [55]), ((2, -24.436667, -25.1, (3,)), []), ((3, -21.655, -25.1, (3,)), []), ((4, -23.045833, -25.1, (3,)), []), ((5, -25.8275, -25.1, (1,)), [546, 55]), ((6, -28.609167, -25.1, (1,)), [55]), ((7, -31.390833, -25.1, (1,)), [55]), ((14, -24.436667, -36.226667, (3,)), []), ((15, -21.655, -36.226667, (3,)), []), ((16, -18.873333, -36.226667, (3,)), []), ((17, -16.091667, -36.226667, (3,)), []), ((18, -13.31, -36.226667, (3,)), []), ((19, -10.528333, -36.226667, (3,)), []), ((20, -7.746667, -36.226667, (3,)), []), ((21, -4.965, -36.226667, (3,)), []), ((22, -2.183333, -36.226667, (3,)), []), ((23, 0.598333, -36.226667, (3,)), []), ((24, 3.38, -36.226667, (3,)), [])]
+nice: setpriority: Operation not permitted
+config {'loi25'} ('cho', 'mua', 'don', 'nhat', 'farm') 103.2 (Bong(id=1, c=6, r=5, minh_dung=0, bay=0, pw=1, kieu='', x=None, y=None, bst=None),)
+bom 102.69 102.7 () (105.56, 105.83) [[105.504, 106.69]]
+ticks 48 first (0.008, 287.2, 245.1, 1) peak (170.9, -12)
+bans 0 []
+
+exec
+/bin/zsh -lc 'export T=/private/tmp/soi28v3.F8586Y B=$HOME/BomberTool/Bot_auto R=$HOME/BomberTool/Bot_auto/do_dac/ban_ghi PY=$HOME/SacNuocAutoClick/.venv/bin/python U=/private/tmp/hlm36_bs62.VWCz1i; cd "$T/Bot_auto/nao_pro" || exit; sed -n '"'12,37p;96,104p' \""'$T/v3more.py"; sed -n '"'11,22p' \""'$T/v3data.py"; sed -n '"'84,97p' ../nao/ban.py; grep -nE 'def tam_px' ../nao/*.py | head -3; env | grep -E '"'^(VA_|RAY_)'"' || true; date" in /Users/duy/Toolbomber
+ succeeded in 0ms:
+from doc import NguonPhatLai
+from giu_phim import DieuKhien
+
+import copy,ray_loi
+L=ray.LOI_C;f0=ray.Mang.thoat; orig=ray_loi.tim
+def run(*a,**kw):
+ z=yield from orig(*a,**kw)
+ if z=="loi":cnt['fallback']+=1
+ return z
+ray_loi.tim=run
+def warn(k,w):
+ cnt[k]+=1
+ if cnt[k]<=2:print(c,round(G,3),k,w)
+def cross(m,x,y,z):
+ a=m.trong_loi(x,y)
+ for p in z.d[z.k:]:
+  b=m.trong_loi(p.x,p.y)
+  if b&~a:return True
+  a=b
+ return False
+def ask(m,x,y,giu,*a,**kw):
+ z=f0(m,x,y,giu,*a,**kw)
+ if z and m._lb and cross(m,x,y,z):warn('cross_thoat',(round(x,2),round(y,2),z.bac,bool(a and a[0]),z.du))
+ return z
+ray.Mang.thoat=ask
+def sz(z):return (z.bac,z.kd,z.cho,z.goc,z.du,tuple((a.n,a.x,a.y,a.den,a.roi,a.h) for a in z.d)) if isinstance(z,ray.Tuyen) else ('do' if z is ray.DO else 'het')
+ while True:
+  m=ng.lay()
+  if m is None:
+   if ng.het:break
+   continue
+  if m.gio<=0 or not ng.s["luoi"] or not any(b!="0" for b in ng.s["luoi"]):continue
+  v.xu_ly(ng.s,mau=m)
+ print('DONE',c,cnt)
+
+n=0
+with gzip.open(f("020722").replace(T,R),"rb") as inp, gzip.open(f("020722"),"wb",compresslevel=1) as out:
+ for l in inp:
+  if b'ray_qua_cua' in l:
+   o=json.loads(l)
+   if o.get("sk")=="ray_qua_cua" and isinstance(o.get("phim"),int):
+    o["huong_bac"]=o.pop("phim");l=(json.dumps(o)+"\n").encode();n+=1
+  out.write(l)
+print("clean",n,d.bd.TRUONG)
+for c in codes+["001646"]:
+ M,S,_=d.doc(f(c)); P=[];K=[];slots={};nt={};areas=[]
+ for s,e in d.bd.mau(f(c),hashlib.sha256()):
+            if self.luoi is not None and moi is False: sk += self._so_luoi(self.luoi, m.luoi, t)
+            self.luoi = m.luoi
+
+        # bóng
+        co = set()
+        for b in m.bong:
+            co.add(b.id); td = self.bong.get(b.id)
+            if td is None:
+                uv, loai, cach = self._chu(b, m)
+                td = self.bong[b.id] = TheoDoiBong(b, t, m.gio, a, uv)
+                sk.append(SuKien("bong_moi", t, {"id": b.id, "c": b.c, "r": b.r, "a": a, "ung_vien": td.ung_vien, "pw": b.pw, "minh_dung": b.minh_dung, "chu": loai, "cach_chu": cach, "bst": b.bst}))
+            else:
+                td.t_cuoi, td.pw, td.bay, td.x, td.y, td.c, td.r = t, b.pw, b.bay, b.x, b.y, b.c, b.r
+        for td in self.bong.values():
+../nao/duong.py:26:def tam_px(i): return i % COT * O_PX + 20, i // COT * O_PX + 20
+Thu Dec 24 03:23:14 +07 2026
+
+exec
+/bin/zsh -lc 'export T=/private/tmp/soi28v3.F8586Y B=$HOME/BomberTool/Bot_auto R=$HOME/BomberTool/Bot_auto/do_dac/ban_ghi PY=$HOME/SacNuocAutoClick/.venv/bin/python U=/private/tmp/hlm36_bs62.VWCz1i; cd "$T/Bot_auto/nao_pro" || exit; ls -1 "$T" | grep -Ei '"'compare|more|strong|\\.out' | head -35; head -13 \""'$T/v3compare.py"; grep -A15 '"'def _chu(' ../nao/ban.py; sed -n '55,62p' \""'$B/tai_lieu/phan_tich/20261224_noi_ray_code_soi4_codex.md"' in /Users/duy/Toolbomber
+ succeeded in 0ms:
+more
+v3compare.py
+v3compareold.py
+v3more.py
+v3strong.py
+v3strong2.py
+v3strong3.py
+import os,sys,pickle,collections as co,hashlib,json,gzip,bisect as bi,math
+T=os.environ["T"]; R=os.environ["R"]; B=os.environ["B"]
+sys.path[:0]=[os.getcwd(),os.path.abspath("do"),os.path.abspath("../cham"),os.path.abspath("../do_dac"),os.path.abspath("../nao")]
+import do_ray as d,va_vat as va
+codes=["020128","020441","020722"]
+def f(c):return (T if c=="020722" else R)+"/20261224_"+c+"_pro.jsonl.gz"
+def data(c):return pickle.load(open(T+"/z"+c,"rb"))
+def key(p):return int((p.y+4)//40)*15+int(p.x//40)
+def dist(x,y,i):return max(abs(x-i%15*40-20),abs(y-i//15*40-20))
+
+import ray as r,lai_ray
+L=r.LOI_C
+assert L
+    def _chu(self, b, m):
+        """chủ bóng -> (ứng viên [id], loai "minh" | "may" | "khong_ro", cách nhận). Theo thứ tự (SO_DO.md A, F):
+        1. MÌNH bằng kiểu bóng (+0x30): kiểu của mình khác mọi máy thì bóng mang kiểu đó là của mình, bóng khác là của máy (máy luôn rỗng).
+           Không biết kiểu của mình: bóng có kiểu khác rỗng = mình; còn lại: không Radar thì pw > 0 = mình, pw = 0 = máy; có Radar mà pw > 0: không phân biệt được
+           bằng pw -> mình nếu pw = sức nước và mình đứng sát ô, còn lại máy gần nhất.
+        2. MÁY bằng bst (+0x88): máy đã đặt đúng bst - 1 quả (đếm từ đầu trận); trùng số thì máy gần nhất theo (x2, y2), nếu máy thứ hai sát
+           (< so.chu_nhap_nhang ô) thì giữ cả hai (ứng viên > 1: tầm lấy dài hơn); không máy nào khớp số đếm = MẤT ĐẾM -> không rõ chủ, đếm lại theo máy gần nhất.
+        3. Không có bst: mọi máy trong so.ban_kinh_chu quanh tâm ô là ứng viên (nhiều hơn 1 thì tầm lấy dài nhất)."""
+        mn = next((n for n in m.nguoi if n.minh), None); kb = m.kieu_bong; km = kb.get(mn.id) if mn else None
+        gan = lambda n: max(abs(n.vt[0] / O_PX - b.c - 0.5), abs(n.vt[1] / O_PX - b.r - 0.5))
+        if mn and km and sum(v == km for v in kb.values()) == 1: la_minh = b.kieu == km
+        elif mn and (not kb or km is None) and b.kieu: la_minh = True
+        elif mn and not mn.radar: la_minh = b.pw > 0
+        elif mn and b.pw > 0 and b.pw == mn.suc and gan(mn) <= self.so.ban_kinh_chu: la_minh = None            # mơ hồ: mình hay máy
+        else: la_minh = False
+        if la_minh: return [mn.id], "minh", "kieu"
+## Phán quyết Claude chính (24/12/2026 ~03:15)
+
+Bản được soi: `1b89389` (đã đánh lô 28). Người dùng chốt sau lô 28 DỪNG đánh, chờ họ xem: các lỗi ĐÚNG dưới đây chỉ được CHUẨN BỊ bản sửa trên nhánh riêng ("SAU LO 28, CHUA GHEP"), không ghép vào bản lô 28, không đánh trận, tới khi người dùng duyệt. Người sửa vẫn là hai agent đang viết các hàm đó (lệch quy trình "sửa = phiên Codex khác", đã ghi từ vòng 1).
+
+- 60. ĐÚNG. Đã mở `ray.py:1680–1687`: khoá nhớ `lui_cu` chỉ gồm (p.x, p.y, trục) + 30 ms, không gồm lịch tia / hướng / giờ rời. Số của Codex: 2 / 695 lượt dùng lại cho kết quả khác tính mới (020128 giây 111,568). Giao người sửa ray.
+- 61. CHƯA TỰ KIỂM, nhận theo ca dựng của Codex (020441 giây 47,375: tuyến thoát rẽ qua x = 483 trong lõi bom 11, kiểm lại mới báo "chan"; 1 / 4 / 3 tuyến ảo). Giao người sửa ray dựng lại; đúng thì lọc cả đoạn xuất phát.
+- 62. ĐÚNG. Đã mở `ray_nao.py:68–77` (`_de_bom`): trong lõi tính tới 24,5 (thật 25); lệch ngang < 25,2 và cách 24,5…99 px là cấm, tức cấm cả lúc còn cách vạch lõi 15 px (người sửa ray cũng báo: 3 nhịp "báo động giả" còn cách 9–12 px). Ca phản chứng của Codex: cấm oan → đứng, chồng 309 px². Giao người dựng: dùng `m.dam_loi(x, y, h)` của ray, thử cả hai biên vị trí, không loại hướng thoát duy nhất.
+- 63. ĐÚNG (lõi C = Python: khác 0 / 4.472 và 0 / 3.823; về Python thì ngân sách 4/10 làm đổi phím). Ba trận lô 28 đều lõi C. Ghi nợ: ghi lõi vào bảng điểm.
+
+exec
+/bin/zsh -lc 'export T=/private/tmp/soi28v3.F8586Y B=$HOME/BomberTool/Bot_auto R=$HOME/BomberTool/Bot_auto/do_dac/ban_ghi PY=$HOME/SacNuocAutoClick/.venv/bin/python U=/private/tmp/hlm36_bs62.VWCz1i; cd "$T/Bot_auto/nao_pro" || exit; sed -i '"'' -e '/"'^print("config"/c'"\\
+print(\"RAY_BO\",os.getenv(\"RAY_BO\"),\"viec\",ka.HET_VIEC,\"t0\",s.t0)
+' -e '/"'^print("bom"/c'"\\
+print(\"bom\",b.a,b.t_dau,s.ban._chu(s.ban.mau.bong[0],s.ban.mau),s.ban.du_bao_goc(b,s.t0),s.n.san.khoang[81])
+' -e '/"'^print("ticks"/,$d'"' \""'$U/hlm36_bs62.py"
+cat >>"$U/hlm36_bs62.py" <<'"'PY'
+peak=max(range(len(z)),key=lambda i:z[i][5])
+print(\"ticks\",len(z),\"first\",z[0][:4],\"peak\",z[peak][5],\"tick\",peak+1)
+for (tick,a,b,ban),calls in hits.items():
+    print(\"tick\",tick,\"a\",a,\"b\",b,\"ban\",ban,\"matched lines\",sorted(l for l,h in calls if h in ban))
+PY
+unset RAY_BO RAY_LOI_C VA_LOI RAY_VIEC RAY_CUA RAY_MON RAY_XA RAY_NOI
+export VA_VAT=1 RAY_BAT=1
+../do_dac/nang.sh \""'$PY" -I -B -u "$U/hlm36_bs62.py" | head -10
+RAY_BO=loi25 ../do_dac/nang.sh "$PY" -I -B -u "$U/hlm36_bs62.py"' in /Users/duy/Toolbomber
+ succeeded in 2364ms:
+nice: setpriority: Operation not permitted
+RAY_BO None viec ('cho', 'mua', 'don', 'nhat', 'farm') t0 103.2
+bom 102.69 102.7 ([], 'khong_ro', 'khong_ai_gan') (105.56, 105.83) [[105.504, 106.69]]
+ticks 48 first (0.008, 287.2, 245.1, 0) peak 390.0 tick 12
+tick 1 a -27.218333 b -25.1 ban (1,) matched lines [55]
+tick 2 a -24.436667 b -25.1 ban (3,) matched lines []
+tick 3 a -21.655 b -25.1 ban (3,) matched lines []
+tick 4 a -23.045833 b -25.1 ban (3,) matched lines []
+tick 5 a -25.8275 b -25.1 ban (1,) matched lines [55, 546]
+tick 6 a -28.609167 b -25.1 ban (1,) matched lines [55]
+tick 7 a -31.390833 b -25.1 ban (1,) matched lines [55]
+nice: setpriority: Operation not permitted
+RAY_BO loi25 viec ('cho', 'mua', 'don', 'nhat', 'farm') t0 103.2
+bom 102.69 102.7 ([], 'khong_ro', 'khong_ai_gan') (105.56, 105.83) [[105.504, 106.69]]
+ticks 48 first (0.008, 287.2, 245.1, 1) peak 170.9 tick 12
+
+apply patch
+patch: completed
+/Users/duy/Toolbomber/Bot_auto/tai_lieu/phan_tich/20261224_noi_ray_code_soi4_codex.md
+diff --git a/Bot_auto/tai_lieu/phan_tich/20261224_noi_ray_code_soi4_codex.md b/Bot_auto/tai_lieu/phan_tich/20261224_noi_ray_code_soi4_codex.md
+index 5706c0e5d4cd900db77a6ee31f85be5d433650ab..7eaa0ea65968df037f2853821f73e3cf2df6cd32
+--- a/Bot_auto/tai_lieu/phan_tich/20261224_noi_ray_code_soi4_codex.md
++++ b/Bot_auto/tai_lieu/phan_tich/20261224_noi_ray_code_soi4_codex.md
+@@ -73,4 +73,30 @@
+ - Gạt ra ngoài: nối, món, hạ máy: giữ ngoài (ngoài cổng lô 28; giá nếu sai: không có, sẽ soi khi làm bước nối). Chủ thật từng nhịp (#36): giữ ngoài tới khi sửa log (giá: bảng "ai lái" lệch vài %). Đường thay thế ở mục 3 chưa chứng minh bấm được: nhận, vì vậy #65 hỏi người dùng. 67 ca bàn tay sai cũ: giữ ngoài (ca nền đòi cách lái trước ray).
+ - Kết luận Codex (B): NHẬN. Bản `1b89389` đạt % trên đường và dính 0; CHƯA đạt "không đứng yên" (đứng 2,4 % + lắc); còn 3 lỗi an toàn (#60, #61, #62) chưa gây dính trong lô nhưng phải sửa trước khi làm tiếp.
+ 
++## Bổ sung #62 ca thứ hai
++
++1. Script gốc và lệnh chạy trên bản xuất `1b89389`. #62 dùng vòng `edge True 245.1 0.017` trong `$T/v3strong2.py`, không gọi hàm `go`. Script gốc tự đổi `ray_nao.BO` trong cùng tiến trình. Hai lệnh cuối dùng script đo riêng, mỗi lần một tiến trình.
++
++```sh
++export T=/private/tmp/soi28v3.F8586Y U=/private/tmp/hlm36_bs62.VWCz1i
++export B="$HOME/BomberTool/Bot_auto" PY="$HOME/SacNuocAutoClick/.venv/bin/python"
++export R="$B/do_dac/ban_ghi" VA_VAT=1 RAY_BAT=1
++unset RAY_BO RAY_LOI_C VA_LOI RAY_VIEC RAY_CUA RAY_MON RAY_XA RAY_NOI
++cd "$T/Bot_auto/nao_pro" || exit
++# #61, 020441 giây 47,375. Đã có dữ liệu tạm z020128, z020441, z020722.
++test -f "$T/z020441" || ../do_dac/nang.sh "$PY" -I -B -u "$T/v3data.py" >/dev/null
++../do_dac/nang.sh "$PY" -I -B -u "$T/v3compare.py" | grep '^020441 '
++# #62, ca thứ hai
++../do_dac/nang.sh "$PY" -I -B -u "$T/v3strong2.py" | grep -F 'edge True 245.1 0.017 '
++../do_dac/nang.sh "$PY" -I -B -u "$U/hlm36_bs62.py"
++RAY_BO=loi25 ../do_dac/nang.sh "$PY" -I -B -u "$U/hlm36_bs62.py"
++```
++
++2. Cấu hình #62. Sân 15 × 13, ô = 15 × hàng + cột, đếm từ 0. Mở 67, 76–82, 91–97 và 194. Còn lại 179 tường cứng, 0 thùng. Một máy đứng ở 194 (580 / 500), tốc 6.
++Thân (290 / 245,1), tốc 10, đi 333,8 px/s, sức 8, còn 0 bóng, giữ trái (1). Dựng đúng `s=ka.San1(290.,245.1,{82:[(.1,.95)],97:[(.1,.95)]},H=H,bong=[(6,5,.5,1)],viec=ka.HET_VIEC,cua=True)`. Ray bật cho `cho,mua,don,nhat,farm`. Không truyền `mon` hay `noi`.
++`ban_tay` chạy sẵn 5 mẫu giữ `None` ở 100 / 102,69 / 102,70 / 103,19 / 103,20 s. Mốc t₀ = 103,20 s. Chỉ một bom, ID 1, ô 81 (260 / 220), đứng yên, tầm 1, đang miễn. Chủ `khong_ro`, `minh_dung=0`. Đặt ở t₀ − 0,50 s (vắng 102,69, hiện 102,70). Không ấn định giờ nổ. Bàn dự báo 105,56–105,83 s. Bom còn suốt phép đo.
++Tia dựng riêng ở cả 82 và 97 từ t₀ + 0,10 đến t₀ + 0,95 s. Gọi ngay `s.chay(.4,1,.017,1/120)`, không thêm `buoc`. Chạy 48 nhịp ở 120 Hz, trễ đổi phím 17 ms. Mỗi nhịp đi 4 bước nhỏ rồi mới hỏi não.
++Nhịp 1 (+8,333 ms), thân đã tới (287,218333 / 245,1). `_de_bom` tính a = 260 − x = −27,218333 và b = 220 − y = −25,1. `ray_nao.py:55` cấm trái, não đảo phải. Nhịp 5, 6, 7 lại cấm trái với a lần lượt −25,8275 / −28,609167 / −31,390833, b vẫn −25,1. Riêng nhịp 5 trúng cả cửa dòng 546. Nhịp 2–4 và 14–24 trả tập cấm lên nhưng phím xét không trùng.
++
++3. Đo lại bằng `max(z[5] for z in Z)` trên lịch tia dựng, không cộng 116 ms. Có cấm, phím đầu phải (0), đỉnh **390,0 px²**. Với `RAY_BO=loi25`, phím đầu trái (1), đỉnh **170,9 px²**. Cả hai đạt đỉnh lần đầu ở nhịp 12 (+100 ms). Script gốc và hai tiến trình riêng cho cùng số.
+ <!-- DU -->
+
+ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 7:42 AM.
+ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 7:42 AM.
+tokens used
+1,076,423
+XONG_soi_noi_ray_code3_hoi ma 1

@@ -1,0 +1,58 @@
+18:52:56 [lô] PID 8677 là game duy nhất dùng command3.txt
+18:52:56 [lô] bản CŨ d54584df60 ở /Users/duy/Toolbomber/Bot_auto/do_dac/ban_ghi/ban_lo/d54584df60; bản MỚI cây làm việc ở /Users/duy/Toolbomber
+ĐẠT  | tải máy: tải 1 phút 6.4, 5 phút 9.7 (máy 12 nhân, ngưỡng < 18)
+ĐẠT  | game khác (League of Legends / Riot): không có
+LƯU Ý | ứng dụng khác ăn CPU (cộng theo tên): mediaanalysisd 96 %, imagent 62 %, WindowServer 41 %, mds_stores 31 %
+LƯU Ý | game Sặc Nước đang mở: tổng 61 % CPU (nick cày vàng cũng tính vào đây)
+ĐẠT  | game HLM36 (PID 8677): đúng nick xHyo, kênh Kênh 6 (free6), đang ở sảnh
+ĐẠT  | cờ nhường quyền (người dùng cầm game): không
+LƯU Ý | trễ mạng game tự đo (chỉ xem, không chặn): 80 ms. Ở sảnh số này đứng yên từ trận trước; chặn bằng ping
+LƯU Ý | ô đồ 1-8 (chỉ xem): 
+ĐẠT  | mạng (ping máy chủ game): 103.154.63.143:9760: 10/10 gói về, trung vị 5 ms, p95 7 ms (ngưỡng < 100 ms, mất tối đa 0 gói)
+ĐẠT  | việc nặng / bàn kiểm đang chạy: không có
+ĐẠT  | khoá 'đang đánh' (lô khác / việc nặng): không ai giữ
+ĐẠT  | não nạp module nao/ trong hàm (hỏng khi chơi thật): không
+LƯU Ý | code não có sửa dở chưa commit (chỉ xem): 3 file: nao_pro/an_toan.py, nao_pro/kiem_ha_tang.py, nao_pro/phong_khoa.py
+KẾT LUẬN: NÊN ĐÁNH
+[ WARN:0@0.025] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.025] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.037] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/bot2000/mau_sukien2.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.037] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/bot2000/mau_sukien2_b.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.037] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/bot2000/mau_nhom_sukien.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.037] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/bot2000/mau_level_cuc_kho.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.044] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.044] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.044] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.046] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+18:53:00 [lô] ô mật khẩu: mực trước 0.077 sau 0.367 (cần tăng >= 0.04)
+18:53:02 [lô] ô nhập mật khẩu: điểm tối trước 0 sau 44 (cần tăng >= 36)
+18:53:02 [lô] nhận phòng vừa tạo R886
+18:53:02 [lô] đã tạo phòng Đấu trường CÓ KHOÁ (bộ nhớ: locked = true)
+18:53:04 [dựng phòng] nhóm của Thuyền Chiến 15 đang thu: mở ra
+18:53:05 [lô] game lên trước
+18:53:08 [dựng phòng] đã chọn map Thuyền Chiến 15
+18:53:31 phòng đo: 4 máy cuc_kho
+18:53:31 [lô] PHÒNG CỦA LÔ: phòng R886 khoá, mình + 4 máy, Cực khó, Thuyền Chiến 15
+18:53:31 [lô] trận bản moi: choi_lo.py --goc .
+    [ WARN:0@0.028] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+    [ WARN:0@0.028] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+    [ WARN:0@0.039] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/bot2000/mau_sukien2.png'): can't open/read file: check file path/integrity
+    [ WARN:0@0.039] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/bot2000/mau_sukien2_b.png'): can't open/read file: check file path/integrity
+    [ WARN:0@0.039] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/bot2000/mau_nhom_sukien.png'): can't open/read file: check file path/integrity
+    [ WARN:0@0.039] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/bot2000/mau_level_cuc_kho.png'): can't open/read file: check file path/integrity
+    [ WARN:0@0.046] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+    [ WARN:0@0.046] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+    [ WARN:0@0.046] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+    [ WARN:0@0.047] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+    18:53:32 xác minh trước trận: phòng R886 khoá, mình + 4 máy, Cực khó, Thuyền Chiến 15
+    18:53:32 trận: bản code c1a10262, bản ghi 20261222_185332_pro.jsonl.gz
+    18:53:33 vào trận, bản ghi 20261222_185332_pro.jsonl.gz; ô đồ 1-8 ['spring', 'tshield', 'shield', 'glue', 'remote', 'pin', 'dart', 'ginseng'], Radar 6, Kính 1
+18:55:17 [lô] game hết ở trước
+18:55:28 [lô] game lên trước
+    18:55:59 hết trận giờ 143.4: dính 0, nuốt phím 0, 12396 nhịp, mẫu→phím p50 3.5 p99 8.1 lớn nhất 27 ms, tính p50 2.8 ms
+    18:56:08 về phòng: True
+    KQ_TRAN {"file": "20261222_185332_pro.jsonl.gz", "ban": "c1a10262", "dau_nao": "1bbd9cc1bfb37880bbdd226618bfa7290314d0b4642bf50097ba056832258d1d", "guc": false, "so_nhot": 0, "mat_auto": 0, "nguoi_that": [], "tai": 7.8, "ma": 0}
+18:56:08 [lô] trận 1/1 bản moi: mạng SẠCH: trễ p50 / p95 15 / 19 ms, lệch p95 22 px, im gói lâu nhất 0.33 s, máy chủ sửa vị trí 0 lần, đứt mẫu > 60 ms 1 lần (lâu nhất 61 ms); tải máy 11 -> 9
+18:56:10 [lô] ĐÃ VỀ SẢNH (bộ nhớ: sảnh, không hộp thoại)
+18:56:10 [lô] HẾT LÔ: 1 trận đã đánh, sạch 1 (cũ 0, mới 1); dọn: ok, mã 0. Chấm: /Users/duy/SacNuocAutoClick/.venv/bin/python cham/bang_diem.py --lo do_dac/ban_ghi/lo_kiem302.json
+XONG_LO ma 0

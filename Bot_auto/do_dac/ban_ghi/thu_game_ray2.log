@@ -1,0 +1,101 @@
+17:08:21 [cong] giu cho 2
+17:08:21 [cong] giu cho 5
+17:08:21 [cong] giu cho 6
+17:08:46 [cong] giu cho 1
+17:10:31 [cong] giu cho 4
+17:12:45 [cong] giu cho 3
+17:12:45 [cong] da giu du cho; doi khoa dang danh trong
+17:12:45 [cong] khoa trong sau 264 s; chay: bash -c PY=~/SacNuocAutoClick/.venv/bin/python; $PY -u do_dac/thu_nua_o/di_ray/thu_game_ray.py --choi 10274 --so 8 --luc giua --da-duyet --may 2 --cap rat_de --commit f1c65da; echo "XONG_THU2 ma $?"
+17:12:45 tay lai commit f1c65da
+17:12:45 tran TAP that, phong khoa, 8 tran, lai luc: giua
+[ WARN:0@0.029] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.029] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.048] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.048] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.048] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.049] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+17:12:47 ô mật khẩu: mực trước 0.077 sau 0.367 (cần tăng >= 0.04)
+17:12:49 ô nhập mật khẩu: điểm tối trước 0 sau 44 (cần tăng >= 36)
+17:12:49 nhận phòng vừa tạo R412
+17:12:49 đã tạo phòng Đấu trường CÓ KHOÁ (bộ nhớ: locked = true)
+17:12:53 [dựng phòng] đã chọn map Thuyền Chiến 15
+17:12:55 game lên trước
+17:13:02 phòng đo: 2 máy rat_de
+17:13:02 PHÒNG CỦA LÔ: phòng R412 khoá, mình + 2 máy, Rất dễ, Thuyền Chiến 15
+17:13:02 xác minh trước trận: phòng R412 khoá, mình + 2 máy, Rất dễ, Thuyền Chiến 15
+17:13:02 trận: bản code 8381bbfc, bản ghi 20261223_171302_thu_game_ray.jsonl.gz
+17:13:03 vào trận, bản ghi 20261223_171302_thu_game_ray.jsonl.gz; ô đồ 1-8 ['spring', 'tshield', 'shield', 'glue', 'remote', 'pin', 'dart', 'ginseng'], Radar 6, Kính 1
+17:13:23   [ray] giay 17.7 o C5H9 toc 9: 26 o; doc 5 o, ngang 6 o; kich ban a:C2H6 a:C2H10 a:C2H6 b:C1H8 a:C6H8 a:C1H8 c:C2H6 c:C1H5
+17:13:24   [ray] tra phim: co_tia; 34 nhip, xong 0 / 8 dich
+17:13:29   [ray] giay 23.4 o C4H6 toc 10: 29 o; doc 6 o, ngang 4 o; kich ban a:C1H5 a:C1H10 a:C1H5 b:C1H6 a:C4H6 a:C1H6 c:C0H10 c:C1H9
+17:13:31   [ray] tra phim: co_tia; 164 nhip, xong 4 / 8 dich
+17:13:37   [ray] giay 31.5 o C2H10 toc 10: 18 o; doc 5 o, ngang 3 o; kich ban a:C1H6 a:C1H10 a:C1H6 b:C1H6 a:C3H6 a:C1H6 c:C0H8 c:C1H9
+17:13:37   [ray] tra phim: may_gan; 4 nhip, xong 0 / 8 dich
+17:13:43   [ray] giay 36.9 o C3H12 toc 10: 39 o; doc 5 o, ngang 8 o; kich ban a:C2H8 a:C2H12 a:C2H8 b:C0H8 a:C7H8 a:C0H8 c:C1H10 c:C0H11
+17:13:43   [ray] tra phim: tay_lai_khong_co_phim; 1 nhip, xong 0 / 8 dich
+17:13:50 hết trận giờ 44.4: dính 0, nuốt phím 0, 3581 nhịp, mẫu→phím p50 2.2 p99 5.7 lớn nhất 13 ms, tính p50 3.3 ms
+17:13:59 về phòng: True
+17:13:59 Khiên tự động mất 0 (= dính thật), bị nhốt 0
+17:13:59 xác minh trước trận: phòng R412 khoá, mình + 2 máy, Rất dễ, Thuyền Chiến 15
+17:13:59 trận: bản code 8381bbfc, bản ghi 20261223_171359_thu_game_ray.jsonl.gz
+17:14:00 vào trận, bản ghi 20261223_171359_thu_game_ray.jsonl.gz; ô đồ 1-8 ['spring', 'tshield', 'shield', 'glue', 'remote', 'pin', 'dart', 'ginseng'], Radar 6, Kính 1
+17:14:08 game hết ở trước
+17:14:10 game lên trước
+17:14:20   [ray] giay 17.2 o C8H4 toc 7: 8 o; doc 2 o, ngang 3 o; kich ban a:C6H4 a:C6H5 a:C6H4 b:C6H4 a:C8H4 a:C6H4 c:C5H4 c:C6H5
+17:14:20   [ray] tra phim: o_dang_dung_sap_no; 3 nhip, xong 0 / 8 dich
+17:14:32   [ray] giay 29.5 o C12H1 toc 8: 9 o; doc 2 o, ngang 3 o; kich ban a:C12H2 a:C12H3 a:C12H2 b:C12H2 a:C14H2 a:C12H2 c:C13H2 c:C12H1
+17:14:33   [ray] tra phim: co_tia; 87 nhip, xong 5 / 8 dich
+17:14:33 game hết ở trước
+17:14:38 hết trận giờ 35.4: dính 0, nuốt phím 0, 2976 nhịp, mẫu→phím p50 2.7 p99 5.3 lớn nhất 13 ms, tính p50 2.9 ms
+17:14:47 về phòng: True
+17:14:47 Khiên tự động mất 0 (= dính thật), bị nhốt 0
+17:14:47 xác minh trước trận: phòng R412 khoá, mình + 2 máy, Rất dễ, Thuyền Chiến 15
+17:14:47 trận: bản code 8381bbfc, bản ghi 20261223_171447_thu_game_ray.jsonl.gz
+17:14:48 vào trận, bản ghi 20261223_171447_thu_game_ray.jsonl.gz; ô đồ 1-8 ['spring', 'tshield', 'shield', 'glue', 'remote', 'pin', 'dart', 'ginseng'], Radar 6, Kính 1
+17:15:05   [ray] giay 14.0 o C14H4 toc 10: 14 o; doc 5 o, ngang 3 o; kich ban a:C12H2 a:C12H6 a:C12H2 b:C12H3 a:C14H3 a:C12H3 c:C14H3 c:C13H2
+17:15:06   [ray] tra phim: co_tia; 101 nhip, xong 1 / 8 dich
+17:15:10   [ray] giay 19.2 o C12H3 toc 8: 9 o; doc 2 o, ngang 3 o; kich ban a:C11H2 a:C11H3 a:C11H2 b:C11H2 a:C13H2 a:C11H2 c:C12H2 c:C11H1
+17:15:11   [ray] tra phim: co_tia; 60 nhip, xong 5 / 8 dich
+17:15:18   [ray] giay 27.8 o C12H5 toc 8: 15 o; doc 5 o, ngang 3 o; kich ban a:C11H5 a:C11H9 a:C11H5 b:C11H5 a:C13H5 a:C11H5
+17:15:19   [ray] tra phim: co_tia; 66 nhip, xong 1 / 6 dich
+17:15:25   [ray] giay 34.3 o C11H7 toc 8: 53 o; doc 8 o, ngang 8 o; kich ban a:C11H4 a:C11H11 a:C11H4 b:C7H8 a:C14H8 a:C7H8 c:C7H8 c:C8H7
+17:15:25   [ray] tra phim: tay_lai_khong_co_phim; 6 nhip, xong 0 / 8 dich
+17:15:31   [ray] giay 40.5 o C8H5 toc 9: 17 o; doc 3 o, ngang 3 o; kich ban a:C8H7 a:C8H9 a:C8H7 b:C7H8 a:C9H8 a:C7H8 c:C7H8 c:C8H7
+17:15:31   [ray] tra phim: tay_lai_khong_co_phim; 4 nhip, xong 0 / 8 dich
+17:15:37   [ray] giay 46.7 o C6H8 toc 9: 65 o; doc 7 o, ngang 9 o; kich ban a:C9H4 a:C9H10 a:C9H4 b:C2H9 a:C10H9 a:C2H9 c:C7H8 c:C8H7
+17:15:37   [ray] tra phim: tay_lai_khong_co_phim; 3 nhip, xong 0 / 8 dich
+17:15:42   [ray] giay 51.1 o C13H2 toc 10: 11 o; doc 5 o, ngang 2 o; kich ban a:C13H2 a:C13H6 a:C13H2 b:C13H2 a:C14H2 a:C13H2 c:C13H2 c:C14H1
+17:15:43   [ray] tra phim: xong_kich_ban; 107 nhip, xong 8 / 8 dich
+17:15:55   [ray] giay 63.9 o C2H11 toc 10: 38 o; doc 6 o, ngang 7 o; kich ban a:C2H7 a:C2H12 a:C2H7 b:C0H9 a:C6H9 a:C0H9 c:C0H9 c:C1H8
+17:15:57   [ray] tra phim: may_gan; 211 nhip, xong 4 / 8 dich
+17:16:03 game lên trước
+17:16:07   [ray] giay 76.1 o C7H0 toc 10: 23 o; doc 5 o, ngang 5 o; kich ban a:C9H0 a:C9H4 a:C9H0 b:C7H0 a:C11H0 a:C7H0
+17:16:07   [ray] tra phim: co_tia; 31 nhip, xong 1 / 6 dich
+17:16:09 hết trận giờ 77.9: dính 0, nuốt phím 0, 6602 nhịp, mẫu→phím p50 3.0 p99 6.8 lớn nhất 18 ms, tính p50 3.2 ms
+17:16:11 game hết ở trước
+17:16:17 về phòng: True
+17:16:17 Khiên tự động mất 0 (= dính thật), bị nhốt 0
+17:16:17 xác minh trước trận: phòng R412 khoá, mình + 2 máy, Rất dễ, Thuyền Chiến 15
+17:16:17 trận: bản code 8381bbfc, bản ghi 20261223_171617_thu_game_ray.jsonl.gz
+17:16:18 vào trận, bản ghi 20261223_171617_thu_game_ray.jsonl.gz; ô đồ 1-8 ['spring', 'tshield', 'shield', 'glue', 'remote', 'pin', 'dart', 'ginseng'], Radar 6, Kính 1
+17:16:23 game lên trước
+17:16:30 [cong] nhan TERM
+17:16:38   [ray] giay 16.5 o C7H11 toc 7: 10 o; doc 2 o, ngang 5 o; kich ban a:C7H11 a:C7H12 a:C7H11 b:C7H11 a:C11H11 a:C7H11
+17:16:38   [ray] tra phim: xong_kich_ban; 33 nhip, xong 6 / 6 dich
+17:16:43   [ray] giay 22.4 o C6H11 toc 8: 10 o; doc 2 o, ngang 5 o; kich ban a:C6H11 a:C6H12 a:C6H11 b:C6H11 a:C10H11 a:C6H11
+17:16:44   [ray] tra phim: co_tia; 11 nhip, xong 1 / 6 dich
+17:16:48 hết trận giờ 26.6: dính 0, nuốt phím 0, 2128 nhịp, mẫu→phím p50 2.5 p99 5.1 lớn nhất 20 ms, tính p50 2.5 ms
+17:16:51 game hết ở trước
+17:16:56 về phòng: True
+17:16:56 Khiên tự động mất 0 (= dính thật), bị nhốt 0
+17:16:56 xác minh trước trận: phòng R412 khoá, mình + 2 máy, Rất dễ, Thuyền Chiến 15
+17:16:56 trận: bản code 8381bbfc, bản ghi 20261223_171656_thu_game_ray.jsonl.gz
+17:16:57 vào trận, bản ghi 20261223_171656_thu_game_ray.jsonl.gz; ô đồ 1-8 ['spring', 'tshield', 'shield', 'glue', 'remote', 'pin', 'dart', 'ginseng'], Radar 6, Kính 1
+17:17:08 đang trong trận: chờ hết trận rồi mới dọn (không bấm)
+17:17:27 game lên trước
+17:17:30 game hết ở trước
+17:17:45 game lên trước
+17:17:47 game hết ở trước
+17:19:05 game lên trước
+17:19:23 game hết ở trước
+17:19:56 ĐÃ VỀ SẢNH (bộ nhớ: sảnh, không hộp thoại)

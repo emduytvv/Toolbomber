@@ -1,0 +1,18 @@
+hat 1001 dinh 0 het duong 1
+   54.12 pro_don {'so': 44, 'kieu': 'vong1', 'o': 129, 'gio': 59.12, 'truoc': 0.3, 'p': 0.11, 'nham': [], 'goc': [46], 'goc_dich': 0, 'gan': 4.1, 'tu_rinh': False, 'keo_som': 0, 'du': 0.047, 'lech': (14, 1), 'thung': 0, 'v': 2.55, 'ke': True, 'pha': 'danh', 'muon': 0.0, 'cum': 3, 'toc': 320}
+   54.12 pro_tha_lech_khong {'gio': 59.124, 'goc': 159, 'id_goc': 46, 'tao': 1054.0661999997583, 'o': 129, 'du': 1, 'tha': 1, 'vi': 'tia_cheo', 'ket': 'xong'}
+   54.12 pro_vong {'gio': 59.12, 'vi': 'xong', 'tha': 1, 'du': 1, 'o': 129, 'p': 0.11, 'x': 2.55, 'bac': 'sat_ranh'}
+   54.13 pro_duong_khong {'gio': 59.13, 'o': 129, 'vi': 'di_vong', 'viec': 'cho'}
+   54.23 pro_duong_khong {'gio': 59.23, 'o': 114, 'vi': 'het_lan', 'viec': 'cho'}
+   54.27 pro_duong_khong {'gio': 59.27, 'o': 114, 'vi': 'mot_quet', 'viec': 'cho'}
+   54.28 pro_het_duong {'gio': 59.28}
+hat 1019 dinh 0 het duong 1
+   53.14 pro_vong {'gio': 58.14, 'vi': 'xong', 'tha': 2, 'du': 2, 'o': 124, 'p': 0.27, 'x': 1.67, 'bac': ''}
+   53.14 pro_duong_khong {'gio': 58.14, 'o': 124, 'vi': 'hai_tia', 'viec': 'cho'}
+   53.16 pro_duong_khong {'gio': 58.16, 'o': 124, 'vi': 'het_lan', 'viec': 'don'}
+   53.22 pro_duong_khong {'gio': 58.22, 'o': 109, 'vi': 'noi_giua', 'viec': 'don'}
+   53.24 pro_duong_khong {'gio': 58.24, 'o': 109, 'vi': 'het_lan', 'viec': 'don'}
+   53.31 pro_duong_khong {'gio': 58.31, 'o': 108, 'vi': 'hai_tia', 'viec': 'don'}
+   53.34 pro_het_duong {'gio': 58.34}
+XONG 1000 1020 dinh 0 het duong 2 vang 0
+MA 0 GIAY 1566
