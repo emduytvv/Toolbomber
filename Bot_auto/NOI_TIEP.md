@@ -235,6 +235,12 @@ Soi vòng 3 (cuối) của cả hai: cần Codex (nối phiên soi `01a2a19c…`
 - Não `noi-ray-sau28`: `cd6e88e` → `17423c6` (#62: hai ca Codex 309 → 0 và 390 → 170,9 px², ca X40 / X43 / X44; #66 ngõ cụt đứng 2,08 → 0,83 s; #64, #69, #71). Đang: ghép `4fb475f` + cổng đầy đủ + thử giữ lời bác `ray_bit` 0,2–0,3 s (sau công tắc). Lắc còn lại: ~2/3 là lúc buộc đợi mà quãng vạch an toàn chỉ ~25 px (chờ người dùng trả lời câu 3).
 - Codex hết lượt tới 07:42 (sau khi trả lời câu hỏi lại #62). Đã đủ 3 vòng soi.
 
+**24/12 05:12 BẢN CHUẨN BỊ SAU LÔ 28: `noi-ray-sau28` `9dd292f` (ray `4fb475f`), CHƯA ĐÁNH, còn 1 ca kiểm sai**
+- Ray `4fb475f` (cổng riêng đủ: bảy bàn × 700 cảnh bí-mà-tránh-được 0, dính lúc đã bí 23 → 16; `so_loi` khác 0 / 10.078; ca tay 69 / 0 và 29 / 1 (2c cũ); giờ R7 lớn nhất 3,42 ms vượt mức 1,5 ở 11 / 2.470 lần, bản lô 28 cũng vượt). Bàn giao mục 15 (`10c77f2`).
+- Não `9dd292f` (bàn cảnh có luật 25 px, bộ 59 | 61): dính 0; hết đường 0 / 0; 187 cảnh dính 0 / hết đường 1 (lô 28: 2); đứng yên 2,8 / 2,5 % (lô 28: 3,0 / 1,7); lắc 7,4 / 7,7 % (lô 28: 9,2 / 9,6; khoá tắt 7,1 / 10,9); gốc nối 24,0 %; diễn tập 0 / 0; `so_tat` khác 0; bàn tay 414 đạt, **1 sai: RAY-52** (212222 từ 53 lắc 0,48 s; 060434 từ 121 lắc 0,41 s; ngưỡng 0,4; bản lô 28: 0,33 / 0,30). Trên 75 đoạn lắc thật của lô 28: lắc 7,64 → 7,84 s (KHÔNG giảm). Giữ lời bác `ray_bit`: thử hai cách, không giảm, không đưa vào.
+- **Kết luận cho người dùng:** bản chuẩn bị sửa 3 lỗi an toàn của Codex (#60, #61, #62) + ngõ cụt + log; LẮC chưa giảm ở trận thật; muốn giảm cần câu 3 (băng qua giữa ô khi vạch quá ngắn). Trước khi đánh thử: sửa RAY-52 (người sửa ray đang xem), rồi 1 trận tập. Đánh lại bản lô 28: `git -C .claude/worktrees/noi-ray switch noi-ray` (`1b89389`).
+- Ghi chú máy: `nao_pro/bang_theo_doi.py` PID 71197 chạy hơn 27 giờ, có lúc ăn 50–80 % một nhân (không phải tiến trình của đêm nay, không đụng): hỏi người dùng có cần không.
+
 **Việc kế (tự làm, không hỏi giữa chừng)**
 1. Agent va vật xong → đọc bảng luật (câu 5), GỬI cho agent gói 1b (SendMessage `af5afb2b9de10bf5c`) để áp vào bảng cấu hình và chạy lại + làm video; cập nhật B1 của thiết kế.
 2. Thước sửa vòng 2: nối phiên sửa `01a2a1b7-9e3f…` theo phán quyết soi2 + luật va vật + đối chiếu nhãn với vệt bot ray gói 1 → soi vòng 3 (cuối) → chép thành `cham/do_ray.py`.
