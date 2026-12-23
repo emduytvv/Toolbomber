@@ -1,4 +1,4 @@
-# NỐI TIẾP · não chuyên nghiệp HLM36 · cập nhật 23/12/2026 16:30 (mục "16:30" trong khối 14:45 là mới nhất)
+# NỐI TIẾP · não chuyên nghiệp HLM36 · cập nhật 23/12/2026 17:20 (các mục "16:30" → "17:20" trong khối 14:45 là mới nhất)
 
 Đọc file này trước, rồi [CLAUDE.md](../CLAUDE.md) và [CHOT.md](CHOT.md) (mục 3; mục 4 các dòng 21–22/12 về nửa ô). Bản trước: `git show 40bbca6:Bot_auto/NOI_TIEP.md` (từng mốc giờ đêm 21 → sáng 22/12).
 
@@ -85,6 +85,11 @@ Soi vòng 3 (cuối) của cả hai: cần Codex (nối phiên soi `01a2a19c…`
 - **Nhánh `noi-ray`** (agent `a29deee02feb8a06b`): `4c7d92a` bước 1 (ray lái né + múa, cửa duyệt phím, thêm lối ray vào `kq`, cứu nguy hỏi ray trước, chặn bom chờ ảo; ca RAY-04 07 08 09 13 17 19 L1 L2 L3) trên ray CHƯA SỬA `27ff8c1`, khoá tắt. Chưa nộp báo cáo bước 1.
 - **Đang chạy:** 8 trận tập thử tay lái với ray `f1c65da` (PID 50157, log `do_dac/ban_ghi/thu_game_ray2.log`, qua cổng). Xong: `PY do_dac/thu_nua_o/di_ray/thu_game_ray.py --cham <8 file _thu_game_ray.jsonl.gz mới>` → so với bảng `27ff8c1` (dọc 85,2 / ngang 64,4 / sau rẽ p90 6,6) → gửi agent `af5afb2b9de10bf5c`.
 - **Việc kế:** (1) người sửa ray nộp (A–D + R1–R8 + cổng) → NỐI người soi code `a354eafa19313158f` soi vòng 2 → báo mã commit cho người dựng; (2) người dựng nộp bước 1 → đổi sang bản ray đã soi → lọc (`VA_VAT=1 KQ_NEN=…1640_vavat_nen`) → bước 2…6; (3) soi code gói nối → LÔ 28 qua `do_dac/cong_tran.sh` (4 máy Cực khó, 3 trận) → chấm `cham/do_ray.py` + bảng điểm + bảng món → slide.
+
+**17:20 NGƯỜI DÙNG BÁC CÁCH ĐO BẰNG PHÒNG 2 MÁY DỄ; ĐÃ DỪNG; GAME VỀ SẢNH** (commit `bcb5251`)
+- Người dùng (17:13–17:16, ba lần): "ủa sao đánh 2 bot vậy,4 bot siêu khó mà nhỉ" · "đánh vs 2 boss siêu dễ làm gì vậy" · **"ủa phải farm xong thì mới đo hiệu quá được chứ,đánhv s 2 bot siêu dễ thì chưa farm đục thùng xog đã end game rồi"**. ĐÚNG: trận 2 máy Rất dễ hết sau ~1 phút, sân còn đầy thùng. → **KHÔNG chạy loại trận này nữa.** Đo hiệu quả = trận 4 máy Cực khó, chỉ tính từ lúc farm xong (≤ 14 thùng), bằng `cham/do_ray.py`; làm bằng TRẬN TẬP BẬT RAY ngay khi bước 1 nối não chạy được, rồi mới lô 28.
+- Trước khi dừng đã có 4 trận với ray `f1c65da`: trong dải đường dọc 85,2 → **98,4 %**, ngang 64,4 → **95,5 %**, sai số sau rẽ p90 6,6 → 2,4 px, nhích 4,8 px (9 mẫu), kéo 1 lần (bảng ở cuối `tai_lieu/phan_tich/20261223_thu_tay_lai_game.md`). Chỉ là số "tay" lúc sân yên.
+- Sự cố: `kill -TERM` vào script cổng không tới tool (lệnh `bash -c 'a; b'`), tool mồ côi vào thêm một trận; đã TERM đúng PID tool, nó chờ hết trận rồi về sảnh 17:19:56 (đã xác nhận: màn sảnh, không hộp thoại, không còn tiến trình `thu_game_ray.py`). `do_dac/cong_tran.sh` đã sửa: TERM chuyển tới tiến trình cháu và đợi dọn xong (nhánh "đang chạy lệnh" CHƯA thử lại; lần tới dừng trận thì TERM thẳng PID python của tool cho chắc).
 
 **Việc kế (tự làm, không hỏi giữa chừng)**
 1. Agent va vật xong → đọc bảng luật (câu 5), GỬI cho agent gói 1b (SendMessage `af5afb2b9de10bf5c`) để áp vào bảng cấu hình và chạy lại + làm video; cập nhật B1 của thiết kế.
