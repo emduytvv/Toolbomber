@@ -1,4 +1,5 @@
-"""CHƯA THẨM ĐỊNH · BẢN NHÁP thước "đi theo đường nâng cao" (gói 0, 23/12/2026). Claude chính duyệt rồi mới đưa vào cham/.
+"""BẢN NHÁP thước "đi theo đường nâng cao" (gói 0, 23/12/2026). BẢN CHÍNH THỨC từ 23/12 ~16:30 là cham/do_ray.py (cùng nội dung
+bản sửa 3): chấm lô thì dùng bản đó. File này giữ cho các script cũ gọi theo tên, KHÔNG sửa tiếp ở đây.
 Chỉ ĐỌC bản ghi trận: không gọi não, không phát lại não.
 
     PY do_ray_nhap.py                      bảng lô 26 + lô 27, đối chiếu bản nháp cũ, 5 ca "không lý do" của lô 27
@@ -11,13 +12,19 @@ Chỉ tính pha đánh còn tối đa 14 thùng, mình sống, không nhốt ho�
 Tách mảng ở cặp mẫu cách hơn 0,1 s hoặc nhảy quá 12 px trên một trục. Bỏ cả giờ và px của cặp.
 Bước từ 0,5 px tính theo trục đổi nhiều hơn. Chỉ đọc bản ghi, không suy lệnh từ vị trí.
 
+SỐ CHÍNH: "% thời gian trên đường nâng cao" = trong 100 giây đánh nhau có bao nhiêu giây ở đúng trên đường (người dùng chốt 23/12 ~16:00).
+   Từng cặp mẫu: P trong dải b của một đường CÓ THẬT. Hướng = trục dịch nhiều hơn trong ±40 ms, dưới 1 px là đứng. Đứng thì đường nào cũng tính,
+   chạy thì phải cùng trục với đường, băng ngang qua không tính. Mẫu số là MỌI giây pha đánh, không trừ lý do nào, nên xếp nhãn sai không làm đổi số.
+   Đứng yên hay lắc trên vạch vẫn 100 %: phải đọc kèm hai dòng "chặn gian". Dải đã khoá (DAI_COT, DAI_HANG): đổi dải là phải đo lại nền.
+Các mục dưới là số phụ. Mục 1 và 2 chỉ để tham khảo, in cuối bảng.
+
 1. Đổi hướng mỗi giây theo B10 là số đoạn bắt đầu chia số giây. In thêm số lần đổi sang hướng khác mỗi giây.
 2. Đoạn thẳng gồm các bước cùng chiều, cùng trục, ngừng tối đa 0,06 s. Báo trung vị độ dài.
 3. Đường phải có cả ô mình và ô kề đi được. Bom (mình hay máy) HIỆN RA lúc khung va vật 40 x 40 quanh (x, y) đang đè ô của nó
    thì được miễn tới khi khung rời hẳn, sau đó cứng như tường (đo 183 bản ghi, 20261223_luat_va_vat.md). Bom từng lăn / bay: luôn chặn,
    đếm riêng số mẫu có quả đó trong 3 x 3 ô quanh P.
    Chạy dọc xét độ lệch ngang tuyệt đối. Chạy ngang xét độ lệch xuống của hình so với tâm ô chứa P.
-   Dải a dùng ≥15 và từ 6,2 đến dưới 16 px. Vạch b dùng 17 ± 2,5 và 8,5 ± 2,3 px.
+   Dải a dùng ≥15 và từ 6,2 đến dưới 16 px. Vạch b dùng 17 ± 2,5 (kéo tới tận kẻ cột) và 8,5 ± 2,3 px.
    Báo % px trên số px có đường theo trục đang chạy và trên mọi px. Dòng 0 cũ tính theo giờ.
 4. Cần 6 px liên tiếp dọc đường để xác nhận đã lên hoặc về. Nhích đổi bên giữa hai vạch dọc là trung tính.
    Từ bước ra ngoài đến lúc bắt đầu chạy lại trên đường là một khúc. Rẽ ở G đủ bốn ô hở ≤12 px đếm riêng.
@@ -38,7 +45,7 @@ Bước từ 0,5 px tính theo trục đổi nhiều hơn. Chỉ đọc bản gh
      Bốn nhãn in riêng: cắt đúng, cắt dài quá, cắt sang ô thứ hai, hai lần cắt liền (chưa qua G đủ bốn ô). Kèm hai cột: khung 40 đè
      ô chặn > 1 px; tia ở Q hoặc ô kề chồng thân >= 316 px². Điểm rời / gãy / lên lại in thêm mức gần đúng 4,3 / 4,6 / 5,6 px, chỉ
      để đối chiếu, không miễn. Không khớp lý do nào thì ghi vi đúng một lần.
-   Số chính là (px vạch b / 40) / số lần vi. Dưới 40 px trên đường thì THIẾU MẪU (xét từng mảng, từng trận). Không có vi ghi 0 lỗi vô cớ.
+   Ô trên đường / lần rời là (px vạch b / 40) / số lần vi. Dưới 40 px trên đường thì THIẾU MẪU (xét từng mảng, từng trận). Không có vi ghi 0 lỗi vô cớ.
    % giờ vô cớ lấy giây còn dư của vi chia giây pha đánh. Mọi phần khác in riêng giây và px, cộng lại đúng bằng giờ pha đánh.
 5. Ở liền một ô >0,3 s tính cả lượt. Lắc A → B → A qua biên chung trong 0,5 s tính một lần và giây ở B.
 6. Chạy lặp: số ô khác nhau mỗi 10 s; px chạy lại đúng cạnh vừa chạy trong 1 s; vòng kín (≥4 ô) lặp lại đúng bộ ô trong 10 s.
@@ -59,7 +66,7 @@ sys.path.insert(0, str(R / "cham"))
 import bang_diem as bd
 import do_buoc2 as d2
 
-PHIEN_BAN = "ray-nhap-20261223-sua2"
+PHIEN_BAN = "ray-nhap-20261223-sua3"
 LO = {"26": "040054 040409 040723 041037".split(), "27": "095952 100307 100621".split()}
 COT, HANG, CON_THUNG = 15, 13, 14
 HO, DUNG, NHUC = .10, .06, .5          # s hở là đứt vệt; s dừng là hết đoạn thẳng; px nhỏ hơn coi như đứng
@@ -73,7 +80,13 @@ CHUAN = {True: 25.5, False: 48.5}      # px chuẩn của một lần cắt: ca 
 DS_VACH, DS_RE, DS_CUOI = (2.5, 2.3), (4.3, 4.6), 5.6       # px (x, y): đang trên vạch | đối chiếu hai lần rẽ đầu | đối chiếu rẽ cuối theo y
 DU_CAT = DS_VACH[0] + DS_VACH[1]       # px một lần cắt được dài hơn chuẩn: mỗi trục một dung sai vạch
 HO_G = 12.                            # px hở được phép khi rẽ ở giao điểm đủ 4 ô (B10)
-KIEU = {"a": dict(cot=(15., 20.01), hang=(6.2, 16.)), "b": dict(cot=(14.5, 19.5), hang=(6.2, 10.8))}
+# DẢI ĐƯỜNG ĐÃ KHOÁ (Claude chính, 23/12/2026 16:25). Đổi dải = đổi thước: phải đổi PHIEN_BAN và đo lại mọi số nền.
+# Dọc: |lệch ngang| so với giữa cột = vạch 17 ± 2,5, kéo tới tận kẻ cột (20; + 0,01 cho sai số số thực). Hai vạch hai bên kẻ cách nhau 6 px,
+# mỗi dải chỉ ± 2,5 thì hở 1 px ngay trên kẻ. Mỗi điểm chỉ thuộc một ô nên hai dải chạm nhau mà không chồng. Ngang: lệch xuống 8,5 ± 2,3.
+DAI_COT, DAI_HANG = (14.5, 20.01), (6.2, 10.8)
+TEN_DAI = f"dọc {DAI_COT[0]:g}–{DAI_COT[1]:.0f} px từ giữa cột, ngang {DAI_HANG[0]:g}–{DAI_HANG[1]:g} px dưới giữa hàng".replace(".", ",")
+KIEU = {"a": dict(cot=(15., 20.01), hang=(6.2, 16.)), "b": dict(cot=DAI_COT, hang=DAI_HANG)}      # a = dải thước cũ, chỉ để đối chiếu
+NHIN, DUNG_YEN = .04, 1.               # số chính: hướng đi = trục dịch nhiều hơn trong ± NHIN giây; dịch dưới DUNG_YEN px là đang đứng
 NHOM = {"i": "hai bên bị chặn", "cut": "đường cụt", "ii": "nhặt món", "iii": "chạm máy nhốt / Đinh (có sự kiện)",
         "xit": "Đinh xịt (mở rồi bỏ, chưa đặt)", "gi": "việc cần giữa ô", "iv": "cắt ĐÚNG một ô", "v": "cắt không đúng",
         "nho": "lệch nhỏ", "het": "hết trận khi còn ở ngoài", "mat": "mất vệt (đứt mẫu / nhốt / gục)", "vi": "KHÔNG CÓ LÝ DO"}
@@ -83,6 +96,7 @@ LOI_CAT = ("dài quá", "sang ô thứ hai", "hai lần cắt liền")
 PHAN = ["trên đường", "rẽ ở giao điểm đủ ô, hở <= 12 px", "trước lần lên đường đầu", "lệch nhỏ ngắn", "lệch sát mép", "lệch sát kéo dài",
         "hai bên bị chặn", "đường cụt", CHAN, "nhặt món", "chạm / Đinh", "việc cần giữa ô", "Bóng điều khiển", "Đinh xịt", "cắt đúng",
         *("cắt: " + s for s in LOI_CAT), "hết trận khi còn ở ngoài", "mất vệt khi còn ở ngoài", "không có lý do"]
+DUOC_ROI = ("hai bên bị chặn", "đường cụt", CHAN, "cắt đúng", "nhặt món", "chạm / Đinh")      # các phần người dùng cho phép rời đường
 VIEC3, VIEC_G = ("cham", "dinh"), ("khoan", "day", "nhay", "ra_kip")
 Mau = collections.namedtuple("Mau", "t gio x y thung luoi bom tia mien lan", defaults=(frozenset(),))      # bom = ô có bom CHẶN; mien = ô có bom được miễn; lan = ô có bom từng lăn / bay (nằm trong bom)
 Buoc = collections.namedtuple("Buoc", "a b truc dau px lien")        # lien = nối liền với bước trước (không đứt vệt)
@@ -604,6 +618,37 @@ def cong_phan(D, m, viec, len_dau, roi, nong):
     them("trên đường", t, m[-1].t)
 
 
+def vach(p, k="b"):
+    """P đang nằm trong dải của đường CÓ THẬT nào -> tập trục đường ("y" dọc, "x" ngang)"""
+    K = KIEU[k]; c, r, lx, ly = d2.vi_tri(p.x, p.y); ra = set()
+    if not di(p, c, r): return ra
+    if K["cot"][0] <= abs(lx) <= K["cot"][1] and di(p, c + (1 if lx > 0 else -1), r): ra.add("y")
+    if K["hang"][0] <= ly <= K["hang"][1] and di(p, c, r + 1): ra.add("x")
+    return ra
+
+
+def lech_song(p, huong):
+    """px từ P tới mép dải b của đường có thật gần nhất CÙNG hướng đang đi (đứng thì hướng nào cũng xét); 99 = không có đường hướng đó"""
+    K = KIEU["b"]; c, r, lx, ly = d2.vi_tri(p.x, p.y); ra = [99.]
+    if huong != "x" and lx and di(p, c + (1 if lx > 0 else -1), r): ra.append(max(K["cot"][0] - abs(lx), 0.))
+    if huong != "y" and di(p, c, r + 1): ra.append(max(K["hang"][0] - ly, ly - K["hang"][1], 0.))
+    if huong != "y" and di(p, c, r - 1): ra.append(ly + 40 - K["hang"][1])
+    return min(ra)
+
+
+def dem_gio(m, z):
+    """SỐ CHÍNH: từng cặp mẫu, giây P ở đúng trên đường. Đứng: đường nào cũng tính. Chạy: phải cùng trục với đường, băng ngang qua không tính."""
+    gio = [p.t for p in m]
+    for a, b in zip(m, m[1:]):
+        i, j = bisect.bisect_left(gio, a.t - NHIN), min(bisect.bisect_right(gio, a.t + NHIN), len(m) - 1)
+        dx, dy = abs(m[j].x - m[i].x), abs(m[j].y - m[i].y)
+        huong = "" if max(dx, dy) < DUNG_YEN else "x" if dx > dy else "y"
+        v = vach(a)
+        if v and (not huong or huong in v): z["gio_tren"] += b.t - a.t; continue
+        d = lech_song(a, huong)
+        if d < 6: z["gio_sat3" if d < 3 else "gio_sat6"] += b.t - a.t
+
+
 def dem_o(m, z):
     """A → B → A trong 0,5 s từ lúc vào B. Mỗi lần quay lại tính đúng thời gian ở B."""
     truoc, o, tu = None, None, m[0].t
@@ -659,7 +704,7 @@ def tinh(mang, sk, nhat, nguong=None):
     z = dict(T=0., px=0., doi=0, doan=[], tren={k: dict(x=0., y=0.) for k in KIEU}, co=dict(x=0., y=0.),
              tong=dict(x=0., y=0.), roi={k: [] for k in KIEU}, dung=0., luot_dung=0, quay=0., luot_quay=0,
              da_len=dict.fromkeys(KIEU, False), nong={k: [] for k in KIEU}, phan={k: {} for k in KIEU}, mang=[],
-             o_10s=[], lap_px=0, vong=0, vong_lap=0, vong_giay=0., mau=0, mau_lan=0)
+             o_10s=[], lap_px=0, vong=0, vong_lap=0, vong_giay=0., mau=0, mau_lan=0, gio_tren=0., gio_sat3=0., gio_sat6=0.)
     M = moc_viec(sk)
     for day in mang:
         cac_phan = list(dut_mang(day))
@@ -681,6 +726,7 @@ def tinh(mang, sk, nhat, nguong=None):
                     z["co"][b.truc] += b.px
                     for k in KIEU: z["tren"][k][b.truc] += b.px * bool(duong_cua(b, k))
             dem_o(m, z)
+            dem_gio(m, z)
             chay_lap(m, cac_buoc, z)
             for p in m:
                 if p.lan:
@@ -699,6 +745,10 @@ def tinh(mang, sk, nhat, nguong=None):
                         if sau_cat is not None and not qua_g(m, sau_cat, bisect.bisect_left(gio, L["t0"])):
                             L["nhom"], L["chu"] = "v", LOI_CAT[2]
                         sau_cat = bisect.bisect_left(gio, L["t1"])
+                    # (px khung 40 đè ô chặn, px² tia chồng thân) của khúc ở góc thiếu ô, kể cả hai lần cắt liền trong một khúc
+                    g = goc_chung(L)
+                    L["an_toan"] = (L["cat"]["de"], L["cat"]["tia"]) if L["cat"] else (max(map(de_chan, L["vet"])), max(bd.dien_tich(p.x, p.y, p.tia) for p in L["vet"])) \
+                        if L["nhom"] == "v" or g and not di(L["p"], *g[1]) else None
                     roi.append(L)
                 cong_phan(z["phan"][k], m, viec, da_len[k], roi, nong)
                 z["roi"][k] += roi
@@ -723,11 +773,17 @@ def gop(ds):
     def toc(n): return f"{n / T:.1f}" if T else "THIẾU MẪU"
     def lan(n): return f"{n} · {toc(60 * n)}"
     M = [q for z in ds for q in z["mang"]]
-    ra = [("Giây pha đánh (sống, không nhốt)", f"{T:.0f}"), ("1. Đổi hướng mỗi giây (đoạn thẳng bắt đầu / giây)", toc(len(D))),
-          ("   chỉ tính lúc hướng khác trước", toc(cong(lambda z: z["doi"]))),
-          ("2. Đoạn chạy thẳng: mức giữa", f"{tk.median(D):.1f} px" if D else "THIẾU MẪU"),
-          ("   % đoạn >= 1 ô (40 px)", pt(sum(x >= 40 for x in D), len(D))), ("   % quãng đường trong đoạn >= 2 ô", pt(sum(x for x in D if x >= 80), px)),
-          ("   Px đi được mỗi giây", toc(px)), ("   Mẫu có bom từng lăn / bay trong 3 x 3 ô quanh mình", f"{cong(lambda z: z['mau_lan'])} / {cong(lambda z: z['mau'])}")]
+    S = cong(lambda z: z["dung"])
+    O = sorted(x for z in ds for x in z["o_10s"])
+    duoc = cong(lambda z: sum(z["phan"]["b"].get(t, (0., 0.))[0] for t in DUOC_ROI))
+    ra = [("% thời gian trên đường nâng cao [SỐ CHÍNH]", pt(cong(lambda z: z["gio_tren"]), T)),
+          ("   được phép rời: kẹp, cụt, cắt góc đúng, nhặt, chạm / Đinh (% giờ; KHÔNG trừ khỏi số chính)", pt(duoc, T)),
+          ("   chặn gian: % giờ ở liền một ô > 0,3 s", pt(S, T)),
+          ("   chặn gian: số ô khác nhau mỗi 10 giây, mức giữa", f"{tk.median(O):.1f}" if O else "THIẾU MẪU"),
+          ("   chạy song song với đường, lệch ngoài dải dưới 3 px (% giờ, không tính là trên đường)", pt(cong(lambda z: z["gio_sat3"]), T)),
+          ("   chạy song song với đường, lệch ngoài dải 3–6 px (% giờ, không tính là trên đường)", pt(cong(lambda z: z["gio_sat6"]), T)),
+          ("Giây pha đánh (sống, không nhốt)", f"{T:.0f}"), ("   Px đi được mỗi giây", toc(px)),
+          ("   Mẫu có bom từng lăn / bay trong 3 x 3 ô quanh mình", f"{cong(lambda z: z['mau_lan'])} / {cong(lambda z: z['mau'])}")]
     for k, ten in (("a", "3a. % quãng đường trên đường, dải thước cũ"), ("b", "3b. % quãng đường SÁT đường cố định")):
         ra.append((ten, pt_px(cong(lambda z: sum(z["tren"][k].values())), cong(lambda z: sum(z["co"].values())))))
         for truc, t2 in (("y", "chạy dọc"), ("x", "chạy ngang")): ra.append(("    " + t2, pt_px(cong(lambda z: z["tren"][k][truc]), cong(lambda z: z["co"][truc]))))
@@ -742,7 +798,7 @@ def gop(ds):
         duoi = f" ({len(thieu)} / {len(ds)} trận thiếu mẫu)" if du and thieu else ""
         diem = "THIẾU MẪU" if not du else (f"{tren / 40 / len(V):.3f} ô" if V else "0 lỗi vô cớ") + duoi
         ra.append((f"4{k}. Lần rời đường, mọi nhóm (lần · /phút)", lan(len(L))))
-        ra.append(("    Ô trên đường / lần rời không lý do " + ("[SỐ CHÍNH]" if k == "b" else "[kèm]"), diem))
+        ra.append(("    Ô trên đường / lần rời không lý do ".rstrip(), diem))
         ra.append(("    Px trên đường", f"{tren:.1f}"))
         T_thieu = sum(q["T"] for q in M if not du_mau(q, k))
         ra.append(("    Mảng thiếu mẫu (dưới 40 px trên đường): mảng / tổng · giây", f"{sum(not du_mau(q, k) for q in M)} / {len(M)} · {T_thieu:.3f}"))
@@ -761,9 +817,12 @@ def gop(ds):
         ra.append(("       trong vi: não đang định chạm / Đinh, không có sự kiện", str(sum(l["viec"] in VIEC3 and not any(p[0] == "iii" for p in l["phan"]) for l in V))))
         ra.append(("       khúc hết vệt khi chưa lên lại, mọi nhóm", str(sum(l["cuoi"] is None for l in L))))
         ra.append(("    (không tính là rời) rẽ ở giao điểm đủ ô, hở <= 12 px", str(cong(lambda z: len(z["nong"][k])))))
-        # Hai cột an toàn của từng nhãn cắt, rồi độ gần của ba điểm (đối chiếu, không miễn).
-        for ten, W in [("cắt đúng", [l for l in L if l["nhom"] == "iv"])] + [("cắt " + w, [l for l in L if l["nhom"] == "v" and l["chu"] == w and l["cat"]]) for w in LOI_CAT]:
-            ra.append((f"    {ten}: khung 40 đè ô chặn > 1 px · tia chồng thân >= 316 px²", f"{sum(l['cat']['de'] > 1 for l in W)} · {sum(l['cat']['tia'] >= 316 for l in W)} / {len(W)}"))
+        # Hai cột an toàn cho MỌI khúc ở góc thiếu một ô, nhãn nào cũng in (cắt muộn vài px có thể ra "lệch nhỏ" mà vẫn đè ô chéo).
+        nhan = [("cắt đúng", lambda l: l["nhom"] == "iv")] + [("cắt " + w, lambda l, w=w: l["nhom"] == "v" and l["chu"] == w) for w in LOI_CAT]
+        nhan += [("góc thiếu ô nhưng ghi lệch nhỏ", lambda l: l["nhom"] == "nho"), ("góc thiếu ô, nhãn còn lại", lambda l: l["nhom"] not in ("iv", "v", "nho"))]
+        for ten, dung in nhan:
+            W = [l["an_toan"] for l in L if l["an_toan"] and dung(l)]
+            ra.append((f"    {ten}: khung 40 đè ô chặn > 1 px · nhiều nhất · tia chồng thân >= 316 px²", f"{sum(d > 1 for d, _ in W)} · {max((d for d, _ in W), default=0.):.1f} px · {sum(t >= 316 for _, t in W)} / {len(W)}"))
         O2 = sorted(l["cat"]["vuot"] for l in L if l["nhom"] == "v" and l["chu"] == LOI_CAT[1])
         ra.append(("    cắt sang ô thứ hai: P ra ngoài Q bao xa (giữa · nhiều nhất)", f"{tk.median(O2):.1f} · {O2[-1]:.1f} px" if O2 else "—"))
         G = [l["cat"] for l in L if l["cat"] and l["nhom"] != "nho"]
@@ -775,12 +834,15 @@ def gop(ds):
         ngoai = [sum(P[t][i] for t in PHAN[2:]) for i in (0, 1)]
         ra.append(("    TỔNG ngoài đường, mọi lý do (giây · % giờ · px)", f"{ngoai[0]:.3f} · {pt(ngoai[0], T)} · {ngoai[1]:.0f}"))
         ra.append(("    Kiểm: mọi phần cộng lại trừ giờ pha đánh, trừ tổng px", f"{abs(sum(P[t][0] for t in PHAN) - T):.3f} s · {abs(sum(P[t][1] for t in PHAN) - px):.1f} px"))
-    S = cong(lambda z: z["dung"]); ra.append(("5. Giây ở liền một ô > 0,3 s (tổng · % giờ · lượt)", f"{S:.1f} · {pt(S, T)} · {cong(lambda z: z['luot_dung'])}"))
+    ra.append(("5. Giây ở liền một ô > 0,3 s (tổng · % giờ · lượt)", f"{S:.1f} · {pt(S, T)} · {cong(lambda z: z['luot_dung'])}"))
     ra.append(("   Quay lại vùng hai ô trong 0,5 s (lần · giây)", f"{cong(lambda z: z['luot_quay'])} · {cong(lambda z: z['quay']):.3f}"))
-    O = sorted(x for z in ds for x in z["o_10s"])
     ra.append(("6. Số ô khác nhau đã qua mỗi 10 s (giữa · ít nhất · số quãng)", f"{tk.median(O):.1f} · {O[0]} · {len(O)}" if O else "THIẾU MẪU"))
     ra.append(("   Px chạy lại đúng cạnh vừa chạy trong 1 s (px · % mọi px)", f"{cong(lambda z: z['lap_px'])} · {pt_px(cong(lambda z: z['lap_px']), px)}"))
     ra.append(("   Vòng kín từ 4 ô (tổng · lặp lại trong 10 s · giây lặp)", f"{cong(lambda z: z['vong'])} · {cong(lambda z: z['vong_lap'])} · {cong(lambda z: z['vong_giay']):.1f}"))
+    ra += [("CHỈ THAM KHẢO, KHÔNG DÙNG ĐỂ CHẤM", "—"), ("1. Đổi hướng mỗi giây (đoạn thẳng bắt đầu / giây)", toc(len(D))),
+           ("   chỉ tính lúc hướng khác trước", toc(cong(lambda z: z["doi"]))),
+           ("2. Đoạn chạy thẳng: mức giữa", f"{tk.median(D):.1f} px" if D else "THIẾU MẪU"),
+           ("   % đoạn >= 1 ô (40 px)", pt(sum(x >= 40 for x in D), len(D))), ("   % quãng đường trong đoạn >= 2 ô", pt(sum(x for x in D if x >= 80), px))]
     return ra
 
 
@@ -913,6 +975,7 @@ def tu_kiem():
     hong += kiem_doc()
     hong += kiem_sua()
     hong += kiem_sua2()
+    hong += kiem_sua3()
     print("TỰ KIỂM:", "ĐÚNG HẾT" if not hong else f"{hong} SAI"); return hong
 
 
@@ -968,7 +1031,7 @@ def kiem_sua():
     def do(m, sk=(), nhat=()): return tinh([m], sk, nhat)
     def nhom(m, sk=(), nhat=()): return [l["nhom"] for l in do(m, sk, nhat)["roi"]["b"]]
     def diem(m):
-        return next((v for n, v in gop([do(m)]) if "[SỐ CHÍNH]" in n and "Ô trên đường" in n), None)
+        return next((v for n, v in gop([do(m)]) if "Ô trên đường" in n), None)
 
     print("TỰ KIỂM BỔ SUNG #24–27")
     thu("1a không đủ 6 px xác nhận", diem(vet_gia([(237, 200), (237, 205)])), "THIẾU MẪU")
@@ -1112,8 +1175,8 @@ def kiem_sua2():
     thu("V2b rời sớm 2,4 px mà không đè ô chéo", lambda: nhom(c1(217.6)), ["iv"])
     thu("V2c rời sớm 12 px; vòng ngược 5 px", lambda: [chu(c1(208)), chu(c1(them=[(220, 215)]))], [[("v", "dài quá")], [("v", "dài quá")]])
     thu("V2d hai lần cắt nối nhau trong cùng một khúc", lambda: chu(vet_gia([(237, 150), (237, 220), (220, 220), (220, 260), (203, 260), (203, 340)], chan=[(6, 6), (4, 5)])), [("v", "hai lần cắt liền")])
-    thu("V2e cột va vật: cắt đúng và rời muộn 2 px", lambda: [dong(do(c1(y)), "cắt đúng: khung 40") for y in (220, 222)], ["0 · 0 / 1", "1 · 0 / 1"])
-    thu("V2f cột tia: Q đang cháy", lambda: dong(do([p._replace(tia=frozenset({80})) for p in c1()]), "cắt đúng: khung 40"), "0 · 1 / 1")
+    thu("V2e cột va vật: cắt đúng và rời muộn 2 px", lambda: [dong(do(c1(y)), "cắt đúng: khung 40") for y in (220, 222)], ["0 · 0.0 px · 0 / 1", "1 · 2.0 px · 0 / 1"])
+    thu("V2f cột tia: Q đang cháy", lambda: dong(do([p._replace(tia=frozenset({80})) for p in c1()]), "cắt đúng: khung 40"), "0 · 0.0 px · 1 / 1")
     thu("V2g ra khỏi Q in riêng", lambda: [dong(do(vet_gia([(120, 186.4), (220, 186.4), (220, 220), (237, 220), (237, 300)], chan=[(6, 4)])), t).split(" · ")[0] for t in ("v cắt: dài quá", "v cắt: sang ô thứ hai", "v cắt: hai lần cắt liền")], ["0", "1", "0"])
     def tren9(y): return vet_gia([(120, y), (220, y), (220, 220), (237, 220), (237, 300)], chan=[(6, 4)])
     thu("V2h nối hàng trên 9,5 và 9,6 px, đổi hướng ở tâm Q", lambda: [chu(tren9(y)) for y in (186.5, 186.4)], [[("iv", "ca 4")], [("v", "sang ô thứ hai")]])
@@ -1140,7 +1203,7 @@ def kiem_sua2():
     thu("V7a chạy 7 px trên đường rồi đứng 10 s", lambda: ba(dung), ["THIẾU MẪU"] * 3)
     thu("V7b 220 px giữa ô rồi 7 px trên đường: thiếu mẫu, in giây chưa lên", lambda: (lambda z: (dong(z, "Ô trên đường"), .7 < z["mang"][0]["cho"]["b"] < .8, dong(z, "chia cho MỌI", "3b.")))(
         do(vet_gia([(220, 180), (220, 400), (237, 400), (237, 407)]))), ("THIẾU MẪU", True, "2.9 %"))
-    thu("V7c gộp với một trận đủ mẫu thì nói rõ", lambda: next(v for n, v in gop([do(dung), do(dai)]) if "[SỐ CHÍNH]" in n).endswith("(1 / 2 trận thiếu mẫu)"), True)
+    thu("V7c gộp với một trận đủ mẫu thì nói rõ", lambda: next(v for n, v in gop([do(dung), do(dai)]) if "Ô trên đường" in n).endswith("(1 / 2 trận thiếu mẫu)"), True)
     # 8. Chạy lặp
     lac = vet_gia([(237, 210)] + [(237, 222), (237, 210)] * 140)
     vong = vet_gia([(237, 220)] + [(237, 308.5), (317, 308.5), (317, 228.5), (237, 228.5)] * 6, toc=180.)
@@ -1148,8 +1211,8 @@ def kiem_sua2():
     thu("V8b sáu vòng vuông cạnh 80 px: số ô / 10 s, vòng lặp", lambda: (lambda z: (z["o_10s"], z["vong"], z["vong_lap"]))(do(vong)), ([8], 6, 5))
     thu("V8c chạy thẳng 10 ô: không lặp", lambda: (lambda z: (z["lap_px"], z["vong"]))(do(vet_gia([(80, 228.5), (480, 228.5)]))), (0, 0))
     # 9. Chia hết giờ và px
-    sat = vet_gia([(237, 200), (237, 230), (239.7, 230), (239.7, 330), (237, 330), (237, 400)])
-    thu("V9a lệch 0,2 px ngoài mép xa, dài 100 px", lambda: (lambda z: (z["roi"]["b"][0]["chu"], z["roi"]["b"][0]["sau"] > 0, dong(z, "PHẦN lệch sát kéo dài").split(" · ")[1]))(do(sat)), ("sát kéo dài", True, "103"))
+    sat = vet_gia([(237, 200), (237, 230), (234.3, 230), (234.3, 330), (237, 330), (237, 400)])      # lượt 3: trước đây chạy ở x = 239,7, chỗ đó nay là trên đường (S4)
+    thu("V9a lệch 0,2 px ngoài mép dải, dài 100 px", lambda: (lambda z: (z["roi"]["b"][0]["chu"], z["roi"]["b"][0]["sau"] > 0, dong(z, "PHẦN lệch sát kéo dài").split(" · ")[1]))(do(sat)), ("sát kéo dài", True, "103"))
     thu("V9b hết trận / bị nhốt khi còn ở ngoài", lambda: [[l["nhom"] for l in tinh(*ghi_doc([(237, 200), (237, 250), (220, 250), (220, 290)], cuoi=[c]))["roi"]["b"]] for c in ("xong", "nhot")], [["het"], ["mat"]])
     def tong(z):
         return [abs(sum(v[0] for v in z["phan"][k].values()) - z["T"]) < 1e-6 and abs(sum(v[1] for v in z["phan"][k].values()) - z["px"]) < 1e-6 for k in KIEU]
@@ -1166,10 +1229,59 @@ def kiem_sua2():
     return sai
 
 
+def kiem_sua3():
+    """Ca của lượt sửa 3: số chính theo giây, lấp khe trên kẻ cột, px đè ở góc thiếu ô."""
+    sai = 0
+    def thu(ten, f, mong):
+        nonlocal sai
+        try: ra = f()
+        except Exception as e: ra = f"LỖI {type(e).__name__} {e}"
+        ok = ra == mong
+        sai += not ok
+        print(f"  {'ĐÚNG' if ok else 'SAI '} {ten}: {ra} (mong {mong})")
+    def B(m): return gop([tinh([m], [], [])])
+    def so(m, dau="% thời gian trên đường"): return float(next(v for n, v in B(m) if n.strip().startswith(dau)).split()[0])
+    def noi(a, *ds):
+        """nối các vệt, mỗi vệt bắt đầu ngay chỗ vệt trước hết"""
+        P = list(a)
+        for m in ds:
+            d = P[-1].t - m[0].t
+            P += [p._replace(t=p.t + d, gio=p.t + d) for p in m[1:]]
+        return P
+    v = vet_gia
+    print("TỰ KIỂM BỔ SUNG lượt 3")
+    thu("S1 chạy vạch rồi đứng trên vạch 10 s", lambda: so(v([(237, 100), (237, 300)], dung=10.)), 100.)
+    giua = v([(237, 60), (237, 460), (220, 460)], dung=8.)
+    thu("S2 chạy vạch 1,2 s rồi đứng giữa ô 8 s: khoảng 13 %, không phải khoảng 96 % như số theo px", lambda: (so(giua), so(giua, "3b.")), (13.1, 95.9))
+    thu("S3 vào vạch vuông góc rồi đứng 5 s", lambda: 95 < so(noi(v([(237, 100), (237, 220), (220, 220)]), v([(220, 220), (237, 220)], dung=5.), v([(237, 220), (237, 300)]))) < 100, True)
+    thu("S4 chạy dọc ngay trên kẻ cột, x = 319,7 · 320 · 320,3 · 320,5", lambda: [(so(v([(x, 60), (x, 460)])), len(tinh([v([(x, 60), (x, 460)])], [], [])["roi"]["b"])) for x in (319.7, 320, 320.3, 320.5)], [(100., 0)] * 4)
+    def quet():
+        """quét 0,1 px: dải dọc liền từ 14,5 px bên này tới 14,5 px bên kia kẻ cột; dải ngang chỉ ở trên kẻ hàng; sát mép sân không có đường"""
+        p = v([(20, 20)])[0]
+        doc_ = [x for x in (i / 10 + .05 for i in range(6000)) if "y" in vach(p._replace(x=x, y=220.))]
+        ngang = [y for y in (i / 10 + .05 for i in range(5150)) if "x" in vach(p._replace(x=220., y=y))]
+        kh = lambda q: sum(b - a > .15 for a, b in zip(q, q[1:])) + 1
+        return (kh(doc_), kh(ngang), *(round(q, 2) for q in (doc_[0], doc_[-1], ngang[0], ngang[-1])))
+    thu("S5 quét cả sân: 14 dải dọc, 12 dải ngang, không khe, mép sân không có", quet, (14, 12, 34.55, 565.45, 26.25, 470.75))
+    thu("S6 chạy ngang giữa hàng qua 12 kẻ cột: băng ngang không tính", lambda: so(v([(60, 220), (540, 220)])), 0.)
+    muon = lambda y: v([(237, 150), (237, y), (220, y), (220, 228.5), (120, 228.5)], chan=[(6, 6)])
+    def dong(m, dau): return next(x for n, x in B(m) if n.strip().startswith(dau))
+    thu("S7 cắt muộn 4,4 px ra lệch nhỏ vẫn in px đè ô chặn", lambda: dong(muon(224.4), "góc thiếu ô nhưng ghi lệch nhỏ"), "1 · 4.4 px · 0 / 1")
+    thu("S8 chạy song song lệch ngoài dải 1,5 px và 4,5 px", lambda: [(so(m), so(m, "chạy song song với đường, lệch ngoài dải dưới"), so(m, "chạy song song với đường, lệch ngoài dải 3")) for m in (v([(x, 60), (x, 460)]) for x in (233, 230))], [(0., 100., 0.), (0., 0., 100.)])
+    def thu_tu():
+        T = [n.strip() for n, _ in B(giua)]
+        i = T.index("CHỈ THAM KHẢO, KHÔNG DÙNG ĐỂ CHẤM")
+        return "[SỐ CHÍNH]" in T[0], sum("[SỐ CHÍNH]" in n for n in T), [n[:2] for n in T[i + 1:] if n[0].isdigit()], any(n.startswith(("1. ", "2. ")) for n in T[:i])
+    thu("S9 số chính ở dòng đầu, đổi hướng và đoạn thẳng ở cuối bảng", thu_tu, (True, 1, ["1.", "2."], False))
+    # Bot ray 100307 giây 126,78: chạy trên kẻ cột tới chỗ rẽ rồi cắt đúng; trước khi lấp khe thì ra vô cớ.
+    thu("S10 chạy lên ở x = 240,2 (ngay trên kẻ cột) rồi cắt đúng", lambda: [(l["nhom"], l["chu"]) for l in tinh([v([(240.2, 380), (240.2, 220), (220, 220), (220, 188.5), (120, 188.5)], chan=[(6, 4)])], [], [])["roi"]["b"]], [("iv", "ca 2")])
+    return sai
+
+
 def main():
     p = argparse.ArgumentParser(); p.add_argument("--lo", nargs="*", default=["26", "27"]); p.add_argument("--tran", nargs="*"); p.add_argument("--tu-kiem", action="store_true")
     p.add_argument("--ca", type=int, default=5); p.add_argument("--nguong", action="store_true"); p.add_argument("--khong-doi-chieu", action="store_true"); a = p.parse_args()
-    print("PHIÊN BẢN", PHIEN_BAN)
+    print("PHIÊN BẢN", PHIEN_BAN, "· DẢI ĐƯỜNG (đã khoá):", TEN_DAI)
     if tu_kiem(): sys.exit(1)
     if a.tu_kiem: return
     lo = {"trận chọn": a.tran} if a.tran else {"lô " + l: LO[l] for l in a.lo}

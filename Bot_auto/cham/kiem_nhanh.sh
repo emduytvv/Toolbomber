@@ -34,7 +34,7 @@ NANG="$B/do_dac/nang.sh"; export NANG_SO=$L PYTHONHASHSEED=0
 /usr/bin/python3 -c 'import fcntl,os,sys; fd=os.open("/tmp/sacnuoc_dang_danh",os.O_RDWR|os.O_CREAT,0o644)
 try: fcntl.flock(fd, fcntl.LOCK_SH|fcntl.LOCK_NB)
 except OSError: sys.exit(1)' || log "đang có trận thật: các bàn sẽ đợi (nang.sh giữ khoá chia sẻ) tới khi lô đánh xong"
-log "bắt đầu, $L luồng, kết quả ở $KQ, bản: ${NAO_CU:-đang sửa}"; T0=$(date +%s)
+log "bắt đầu, $L luồng, kết quả ở $KQ, bản: ${NAO_CU:-đang sửa}, VA_VAT=${VA_VAT:-0}"; T0=$(date +%s); echo "VA_VAT=${VA_VAT:-0}" > "$KQ/moi_truong.txt"      # 23/12: ghi luật va vật của lượt này (VA_VAT=1: bàn cảnh / diễn tập có kéo, trượt, miễn bom)
 chay() { local ten=$1; shift; ( local t=$(date +%s); "$NANG" "$@" > "$KQ/$ten.txt" 2>&1; echo "MA $? GIAY $(( $(date +%s) - t ))" >> "$KQ/$ten.txt" ) & }
 # nặng nhất trước để các luồng xong gần cùng lúc
 n=$(( 40 / L )); for i in $(seq 0 $(( L - 1 ))); do a=$(( 1000 + i * n )); z=$(( i == L - 1 ? 1040 : a + n )); chay "dien_tap_$i" bash -c "cd nao_pro/do && exec '$PY' dien_tap_dinh.py $a $z"; done
