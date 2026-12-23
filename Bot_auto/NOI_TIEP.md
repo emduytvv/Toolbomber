@@ -1,4 +1,4 @@
-# NỐI TIẾP · não chuyên nghiệp HLM36 · cập nhật 24/12/2026 03:15 (các mục "16:30" → "24/12 03:15 CODEX VÒNG 3 XONG" trong khối 14:45 là mới nhất)
+# NỐI TIẾP · não chuyên nghiệp HLM36 · cập nhật 24/12/2026 05:45 (các mục "16:30" → "24/12 05:45 HẾT VIỆC QUA ĐÊM" trong khối 14:45 là mới nhất)
 
 Đọc file này trước, rồi [CLAUDE.md](../CLAUDE.md) và [CHOT.md](CHOT.md) (mục 3; mục 4 các dòng 21–22/12 về nửa ô). Bản trước: `git show 40bbca6:Bot_auto/NOI_TIEP.md` (từng mốc giờ đêm 21 → sáng 22/12).
 
@@ -240,6 +240,11 @@ Soi vòng 3 (cuối) của cả hai: cần Codex (nối phiên soi `01a2a19c…`
 - Não `9dd292f` (bàn cảnh có luật 25 px, bộ 59 | 61): dính 0; hết đường 0 / 0; 187 cảnh dính 0 / hết đường 1 (lô 28: 2); đứng yên 2,8 / 2,5 % (lô 28: 3,0 / 1,7); lắc 7,4 / 7,7 % (lô 28: 9,2 / 9,6; khoá tắt 7,1 / 10,9); gốc nối 24,0 %; diễn tập 0 / 0; `so_tat` khác 0; bàn tay 414 đạt, **1 sai: RAY-52** (212222 từ 53 lắc 0,48 s; 060434 từ 121 lắc 0,41 s; ngưỡng 0,4; bản lô 28: 0,33 / 0,30). Trên 75 đoạn lắc thật của lô 28: lắc 7,64 → 7,84 s (KHÔNG giảm). Giữ lời bác `ray_bit`: thử hai cách, không giảm, không đưa vào.
 - **Kết luận cho người dùng:** bản chuẩn bị sửa 3 lỗi an toàn của Codex (#60, #61, #62) + ngõ cụt + log; LẮC chưa giảm ở trận thật; muốn giảm cần câu 3 (băng qua giữa ô khi vạch quá ngắn). Trước khi đánh thử: sửa RAY-52 (người sửa ray đang xem), rồi 1 trận tập. Đánh lại bản lô 28: `git -C .claude/worktrees/noi-ray switch noi-ray` (`1b89389`).
 - Ghi chú máy: `nao_pro/bang_theo_doi.py` PID 71197 chạy hơn 27 giờ, có lúc ăn 50–80 % một nhân (không phải tiến trình của đêm nay, không đụng): hỏi người dùng có cần không.
+
+**24/12 05:45 HẾT VIỆC QUA ĐÊM. Mọi agent đã dừng. CHỜ NGƯỜI DÙNG trả lời 4 câu (slide trang 11)**
+- Trạng thái code: bản LÔ 28 = nhánh `noi-ray` `1b89389` (ray `1f123b9`), không đổi. Bản chuẩn bị = nhánh `noi-ray-sau28` `9dd292f` (đang mở trong cây `noi-ray`; ghép ray `4fb475f`), CHƯA đánh. Ray `di-ray` đầu nhánh `c305d6d` (sau `4fb475f`: tắt `LEN_GIU`), CHƯA ghép, CHƯA chạy lại cổng.
+- RAY-52 còn sai một cảnh (212222 từ giây 53, lắc 0,48 s; do `GIU_LUI`): người sửa ray đề nghị giữ `GIU_LUI` bật (bàn giả lắc 3,65 % so với 4,48 % khi tắt; phát lại lô 28: 8,8 so với 10,2 giây) và ghi rõ ca sai; ca này nhạy giờ bắt đầu (80 giờ bắt đầu: 16 / 17 / 20 / 21 lượt lắc > 0,4 s tuỳ bản), nên nên đo trên lưới giờ dày. Quyết định: Claude chính, sau khi người dùng trả lời câu 1 và 3.
+- **Khi người dùng trả lời:** ghi CHOT.md nguyên văn. Câu 1 = sửa tiếp: ghép ray đầu nhánh vào `noi-ray-sau28`, (câu 3 = A thì bật `KET_QUA_LAN`), chạy lại cổng, 1 trận tập qua `do_dac/cong_tran.sh`, chấm bằng `cham/do_ray.py` + `cham/dung_yen.py` (đứng + lắc) + `cham/bang_diem.py`. Câu 4 = đẩy: commit + push + `bash dong_bo_icloud.sh day` (mp4 nằm ngoài git). Codex có lượt lại 07:42; đã đủ 3 vòng soi.
 
 **Việc kế (tự làm, không hỏi giữa chừng)**
 1. Agent va vật xong → đọc bảng luật (câu 5), GỬI cho agent gói 1b (SendMessage `af5afb2b9de10bf5c`) để áp vào bảng cấu hình và chạy lại + làm video; cập nhật B1 của thiết kế.
