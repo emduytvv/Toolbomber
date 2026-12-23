@@ -1,6 +1,28 @@
-# NỐI TIẾP · não chuyên nghiệp HLM36 · cập nhật 23/12/2026 14:30
+# NỐI TIẾP · não chuyên nghiệp HLM36 · cập nhật 23/12/2026 14:45
 
 Đọc file này trước, rồi [CLAUDE.md](../CLAUDE.md) và [CHOT.md](CHOT.md) (mục 3; mục 4 các dòng 21–22/12 về nửa ô). Bản trước: `git show 40bbca6:Bot_auto/NOI_TIEP.md` (từng mốc giờ đêm 21 → sáng 22/12).
+
+## ★★★★★★ CẬP NHẬT 23/12/2026 14:45 (giờ thật) — NGƯỜI DÙNG: "CỨ LÀM, LÁT BÁO CÁO + HỎI MỘT SLIDE"; phát hiện mới về VA VẬT; đọc mục này TRƯỚC
+
+**Lời dặn mới (đã ghi CLAUDE.md + bộ nhớ):** "cần gì thì cứ làm rồi lát báo cáo và hỏi slide 1 thể nhé chứ tôi kh ngồi đọc từng câu 1 được" → tự làm hết vòng, giữa chừng chỉ một dòng ngắn; cuối vòng MỘT slide PDF gồm kết quả + mọi câu hỏi, rồi hỏi bằng option. Video gói 1 đã gửi 14:28, người dùng CHƯA nhận xét.
+
+**Phát hiện mới (agent slide, `do_dac/thu_nua_o/di_ray/hoi_sat_vat.py`):** chạy NGANG trên đường dưới ngay trên ô có bom: thân đè 7,5 px lên ô bom, 6 / 6 lần đi trọn ô, 0 lần bị kéo (040723 giây 43,42 và 44,12; 152905 giây 98,08; 125856 giây 55,35). Chạy DỌC sát bom thì có ca bị kéo (100307 giây 42,65). Tức giả định "thân đè ô chặn là mất đường" (suy từ hộp trúng tia) CHƯA ĐÚNG cho va vật; 51 / 136 lần bot ray đi thẳng giữa ô chỉ vì đường dưới "mất" do bom. Điều này trái với hình `than_cham_bom.png` đã đưa người dùng: PHẢI nói rõ trong slide gom.
+
+**Đang chạy lúc 14:45**
+| Việc | Mã | Ra ở đâu |
+|---|---|---|
+| Agent Opus high: ĐO LUẬT VA VẬT THẬT từ bản ghi | `accd99029f24e7814`, đề `tai_lieu/de_bai/agent_luat_va_vat.md` | `tai_lieu/phan_tich/20261223_luat_va_vat.md`, hình `tai_lieu/di_ray/luat_va_vat_N.png` |
+| Agent Opus high: GÓI 1b sửa điểm nợ của ray (giờ tính, bảng luật cấu hình được, hai ca dính, cách đợi tia, video mới) | `af5afb2b9de10bf5c`, đề `tai_lieu/de_bai/agent_ray_goi1b.md`, cây `di-ray` | `tai_lieu/ban_giao/ray_goi1b_ban_giao.md`, `tai_lieu/di_ray/goi1b_20giay.mp4` |
+| Codex soi THIẾT KẾ vòng 2 (nối phiên soi `01a2a19c…`, không soi B1 luật va vật) | PID bọc 66892, đề `tai_lieu/de_bai/codex_soi_thiet_ke_di_ray_v2.txt` | `tai_lieu/phan_tich/20261223_thiet_ke_di_ray_soi2.md` |
+
+**Đã xong, chờ dùng:** soi THƯỚC vòng 2 = (B), đã phán (`tai_lieu/phan_tich/20261223_thuoc_ray_soi2.md`); slide hỏi 4 trang `tai_lieu/di_theo_ray_hoi_sau_soi.pdf` (CHƯA gửi: sẽ gộp vào slide gom).
+
+**Việc kế (tự làm, không hỏi giữa chừng)**
+1. Agent va vật xong → đọc bảng luật (câu 5), GỬI cho agent gói 1b (SendMessage `af5afb2b9de10bf5c`) để áp vào bảng cấu hình và chạy lại + làm video; cập nhật B1 của thiết kế.
+2. Thước sửa vòng 2: nối phiên sửa `01a2a1b7-9e3f…` theo phán quyết soi2 + luật va vật + đối chiếu nhãn với vệt bot ray gói 1 → soi vòng 3 (cuối) → chép thành `cham/do_ray.py`.
+3. Soi thiết kế vòng 2 xong → phán → sửa vòng 2 (nối phiên sửa `01a2a1b7-9e5f…`, gồm B1 theo luật va vật + số gói 1 / 1b) → soi vòng 3 (cuối).
+4. Gói 1b nộp → kiểm (chồng ≥ 316 = 0 với `--biet`, giờ tính, video) → commit nhánh `di-ray` → nối phiên soi để soi CODE `ray.py` / `lai_ray.py`.
+5. Làm SLIDE GOM (agent Opus high, PDF): video / hình gói 1 và 1b, kết quả Codex soi, luật va vật (nói rõ khác hình cũ), số thước, và MỌI câu hỏi: đường cụt, việc game bắt giữa ô, gộp gói nối trước lô 28, cách đợi tia, mượn game ~5 phút cho các dòng luật CHƯA ĐỦ MẪU + thử cắt góc. Gửi + hỏi bằng option.
 
 ## ★★★★★ CẬP NHẬT 23/12/2026 14:30 (giờ thật) — GÓI 1 NỘP, THƯỚC + THIẾT KẾ ĐÃ SỬA; ĐANG BÀN VỚI NGƯỜI DÙNG; đọc mục này TRƯỚC
 
