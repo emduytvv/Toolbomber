@@ -767,6 +767,10 @@ class Mang:
         """mặt nạ các quả đang được miễn mà thân ở (x, y) nằm TRONG lõi (còn đi được mọi hướng)"""
         return sum([1 << k for k, (X, Y) in enumerate(self._lb) if abs(x - X) < LOI and abs(y - Y) < LOI])
 
+    def xuyen_loi(self, diem):
+        """đi lần lượt qua các điểm này (mỗi khúc theo một trục) có phải chui vào lõi quả đang miễn từ NGOÀI không, kể cả chui vào giữa khúc hay ở góc rẽ. Khúc bắt đầu từ trong lõi thì được đi ra"""
+        return any(_xuyen(X, Y, diem) for X, Y in self._lb)
+
     def dam_loi(self, x, y, h, con=4.0):
         """bấm h ở (x, y) thì có phải ĐÂM VÀO LÕI quả đang miễn không: thân ở ngoài lõi, quả ở phía trước, và chỉ còn dưới `con` px là bị chặn đứng. Còn xa hơn thì chạy tới gần rồi rẽ là chuyện bình thường (nút trên vạch ở cách tâm bom 31,5 px vẫn dùng được)"""
         dc, dr = VEC[h]; return any(LOI - 0.01 <= (X - x) * dc + (Y - y) * dr < LOI + con and abs((X - x) * dr) + abs((Y - y) * dc) < LOI for X, Y in self._lb)
@@ -865,7 +869,7 @@ class Mang:
         k = (x, y, giu, self.tru, self.phim_cu)                                                 # có cả phim_cu: cùng một Mang mà hỏi trước rồi sau khi TheoRay ghi phim_cu thì các số nhớ ở _xp đã khác
         if self._bd is not None and self._bd[0] == k: return self._bd[1]
         self._xp = {}; self._q = ~self.trong_loi(x, y) if self._lb else 0; z = self._bat_dau(x, y, giu)
-        if self._lb: q = self._q; z = [w for w in z if not self._lm[w[0]] & q]     # thân đã ở ngoài lõi quả đang miễn: không tới được nút nào trong lõi
+        if self._lb: q = self._q; z = [w for w in z if not self._lm[w[0]] & q and not self.xuyen_loi(w[1])]     # thân đã ở ngoài lõi quả đang miễn: không tới được nút nào trong lõi
         if self.tru: z = [w for w in z if self._huong_dau(w[1], w[2]) not in self.tru]
         self._bd = k, z; return z
 
@@ -981,7 +985,7 @@ class Mang:
 
     def _xa_ke(self): return [max(q - 1, 0) for q in self._xa()]                                # nút sạch có thể nằm ở ô KỀ ô sạch
 
-    def _cac_bd(self, x, y, giu, quay, khan): return [z for z in self.bat_dau(x, y, giu) + (self._khan(x, y, giu, 0.05 if khan == 1 else 0.0, khan == 2) if khan else []) if quay or not z[4]]
+    def _cac_bd(self, x, y, giu, quay, khan): return [z for z in self.bat_dau(x, y, giu) + ([z for z in self._khan(x, y, giu, 0.05 if khan == 1 else 0.0, khan == 2) if not (self._lb and self.xuyen_loi(z[1]))] if khan else []) if quay or not z[4]]
 
     def _tim_py(self, dich, x=None, y=None, giu=None, tu=None, bac=0, quay=False, can_sach=True, gia_re=None, toi_da=4.0, tran=0, cat=0, luc=None, moi_nut=None, han=INF, loc=None, khan=0):
         """như `tim`, là bộ sinh: cứ mở xong MO_LUOT nút thì `yield` một lần để người gọi dừng được giữa chừng; kết quả ở StopIteration.value.
@@ -1125,7 +1129,7 @@ class Mang:
         if n >= NO and cn == 1:
             for e in CAT[n]:
                 m, _, _, _, _, gd, h2, h3, _ = e
-                if h2 != h ^ 1 and self.phai_cat(gd, h2, h3) and co(m) == 1 and self.ho(m): C.append(e)
+                if h2 != h ^ 1 and self.phai_cat(gd, h2, h3) and co(m) == 1 and self.ho(m) and not (lm and self.xuyen_loi(e[1])): C.append(e)
         z = self._noi_ke[n, h, dau] = L, C, self._som_quanh(n); return z
 
     def _cam_re(self, n, h, bac, e):
@@ -1259,7 +1263,7 @@ class Mang:
             if k[0] in xong: continue
             xong.add(k[0]); n, _, h, _ = k; t = S[k][0]; K = self.nguy(n, 1)
             if n < _G and not any(a < t + 0.5 and b > t for a, b in K) and (S[k][2] is not None or not any(a < t + 0.5 and b > t + 0.01 for a, b in self.cam_doan([S[k][4][-1]] * 2, 1, (0.3, 0.3)))) and (n >= NO or not self.co_duong(n)): z = self._dung(S, k, None, 1); z.cuu = True; return z
-            canh = [(h2, m, dai, ma, goc, None, h2) for h2, m, dai, ma, goc, _, vg in KE[n] if (n >= NO or h > 3 or self._qua_o(n, h, h2)) and self.ho(*vg) and (n < _G or self.co(n) == 1 or self.qua(n, h, h2))] + [(h2, m, dai, ma, goc, q, h3) for m, q, dai, ma, goc, gd, h2, h3, _ in CAT[n] if self.phai_cat(gd, h2, h3) and self.ho(m)]
+            canh = [(h2, m, dai, ma, goc, None, h2) for h2, m, dai, ma, goc, _, vg in KE[n] if (n >= NO or h > 3 or self._qua_o(n, h, h2)) and self.ho(*vg) and (n < _G or self.co(n) == 1 or self.qua(n, h, h2))] + [(h2, m, dai, ma, goc, q, h3) for m, q, dai, ma, goc, gd, h2, h3, _ in CAT[n] if self.phai_cat(gd, h2, h3) and self.ho(m) and not (self._lb and self.xuyen_loi(q))]
             for h2, m, dai, ma, goc, q, h3 in canh:
                 cm = self.co(m)
                 if m in xong or not cm or cm == 2 and self.co(n) != 2 or self._lm and self._lm[m] & ~self._lm[n]: continue
@@ -1304,6 +1308,7 @@ class Mang:
                 z = self.trong_loi(p.x, p.y)
                 if z & ~cu: return False, "chan"
                 cu = z
+            if k < len(d) and d[k].h is not None and self.xuyen_loi([(x, y), (d[k].x, y) if d[k].h < 2 else (x, d[k].y)]): return False, "chan"      # khúc đang chạy, từ chỗ thân đứng thật
         if t > self.now and any(a < t and b > self.now for a, b in self.cam_doan([(x, y), (x, y)], max(bac, 1), (0.3, 0.3)) + (self._lo_tai(x, y, giu, max(bac, 1), 0.0) if giu not in (None, -1) and t > self.now + tre + DOI_KE else [])): return False, "tia_cho"
         if t > self.now + tre + DOI_KE and tuyen.goc is not None: px, py = tuyen.goc                      # đang nhích quanh chỗ xuất phát: tới giờ rời thì đã về lại đó
         q1 = k
@@ -1351,6 +1356,12 @@ def _tren(d, s):
 
 
 def o_than(x, y): return o_vung(x - 16, y + 4, x + 16 - 1e-6, y + 19 - 1e-6)
+
+
+def _xuyen(X, Y, diem):
+    for (a, b), (c, d) in zip(diem, diem[1:]):
+        if (abs(a - X) >= LOI or abs(b - Y) >= LOI) and min(a, c) < X + LOI and max(a, c) > X - LOI and min(b, d) < Y + LOI and max(b, d) > Y - LOI: return True
+    return False
 
 
 def o_khung(x, y):
@@ -1688,15 +1699,13 @@ class TheoRay:
             if m.yen_quanh(p2, g, x, y, 2 * QUANH):
                 if self.den: self.den[4] = g
                 t.doi = (p2, 0.0, g); t.lui = 2 * QUANH; self.lui_cu = None; t.song = m.sua_song(t, x, y); return t
-        mep = t.doi[1]; khoa = (p.x, p.y, h // 2, t.tai_cho)
-        if self.lui_cu and self.lui_cu[0] == khoa and m.now - self.lui_cu[1] < 0.03: t.lui, mep, h = self.lui_cu[2:]      # tính lại mỗi 30 ms
-        else:
+        mep = t.doi[1]
+        if True:                                                                                  # tính lại MỖI nhịp: trước 24/12 nhớ 30 ms theo (điểm đợi, trục) mà không kể lịch tia / hướng / giờ rời, sân thêm tia thì vẫn lùi theo quãng cũ (Codex soi 4 #60)
             goc = h, mep                                                                          # mep = 0 có HAI nghĩa, phân biệt bằng t.tai_cho: True = p chỉ là chỗ đang đứng / chỗ xuất phát, lui phía nào cũng được (sát tia cả hai phía thì nhích ở quãng xa hơn); False = `_mep` nói CHỈ ĐÚNG NÚT p mới yên
             for h, mep in ((h, mep), (h ^ 1, 0.0), (h, 16.0)) if t.tai_cho else ((h, mep),):
                 t.lui = m.lui(p, h, p.roi, con(h), x, y, mep, xa)
                 if t.lui: break
             if not t.lui: h, mep = goc                                                            # không cách nào có quãng lùi: đợi đúng cách ban đầu, không phải cách thử cuối cùng
-            self.lui_cu = (khoa, m.now, t.lui, mep, h)
         t.doi = (p, mep, h)
         t.song = m.sua_song(t, x, y); return t
 
@@ -1828,6 +1837,17 @@ class TheoRay:
             if e is None or m.co(e[1]) != 1 or d + e[2] > xa: return ra
             d += e[2]; n = e[1]
             if not m.nguy(n) and loai(n) == "G": ra.append((d, n))
+
+
+_CAT_XUYEN = {}
+
+
+def cat_xuyen(i):
+    """các khúc cắt (4 * nút + thứ tự) chui vào lõi 25 px của bom ở ô i từ ngoài; chỉ phụ thuộc ô bom nên tính một lần rồi nhớ"""
+    z = _CAT_XUYEN.get(i)
+    if z is None:
+        X, Y = i % COT * 40 + 20.0, i // COT * 40 + 20.0; z = _CAT_XUYEN[i] = frozenset(4 * n + k for n in range(TONG) if CAT[n] and abs(VT[n][0] - X) < 70 and abs(VT[n][1] - Y) < 70 for k, e in enumerate(CAT[n]) if _xuyen(X, Y, e[1]))
+    return z
 
 
 import os as _os, sys as _sys, ray_loi                                # cuối tệp: ray_loi đọc các bảng cố định ở trên

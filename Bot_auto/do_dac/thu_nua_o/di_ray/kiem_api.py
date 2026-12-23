@@ -497,6 +497,44 @@ def r26():
     a, b = ket(False), ket(True); ca("R26c. tuong tren, tia duoi: KET_QUA_LAN tat thi dung (mac dinh, cho duyet), bat thi di qua lai", b < .1 <= a, "phan khung dung yen: tat %.2f, bat %.2f" % (a, b))
 
 
+def r27():
+    """Codex soi 4: #60 so nho quang lui cu, #61 tuyen thoat xuyen loi qua dang mien (ca hai loi)"""
+    def xuyen(m, x, y, t):                                 # doc lap voi Mang.xuyen_loi: lay mau 1 px doc ca tuyen
+        px, py = x, y; trong = {b: max(abs(x - b[0]), abs(y - b[1])) < 25 for b in m._lb}
+        for p in t.d:
+            n = int(abs(p.x - px) + abs(p.y - py)) + 1
+            for k in range(n + 1):
+                u, w = px + (p.x - px) * k / n, py + (p.y - py) * k / n
+                for b in m._lb:
+                    z = max(abs(u - b[0]), abs(w - b[1])) < 24.9
+                    if z and not trong[b]: return True
+                    trong[b] = trong[b] and max(abs(u - b[0]), abs(w - b[1])) < 25
+            px, py = p.x, p.y
+        return False
+    L = ray.LOI_C; kq = []
+    for ban in (None, L):
+        ray.LOI_C = ban; rd = random.Random(61); n = xau = 0
+        for _ in range(2500):
+            o = O(rd.randrange(1, 14), rd.randrange(1, 12)); bx, by = o % COT * 40 + 20, o // COT * 40 + 20; x, y = bx + rd.uniform(-39, 39), by + rd.uniform(-39, 39)
+            if max(abs(x - bx), abs(y - by)) < 25 or not (20 <= x <= 580 and 20 <= y <= 500): continue
+            tuong = {i for i in range(NO) if rd.random() < .12 and max(abs(i % COT * 40 + 20 - x), abs(i // COT * 40 + 20 - y)) >= 40 and i != o}; K = [[] for _ in range(NO)]
+            for i in rd.sample(range(NO), 40): a = rd.uniform(.05, .8); K[i] = [(a, a + .6)]
+            m = ray.Mang([i not in tuong for i in range(NO)], {o}, K, 0., V, set(ray.o_khung(x, y)) & {o}, "".join("1" if i in tuong else "0" for i in range(NO))); g = rd.choice((None, 0, 1, 2, 3))
+            for t in (m.thoat(x, y, g, None, 200), m._het(m.tim_dan(m.nut_dich(rd.randrange(NO)) or None, x, y, g, bac=rd.randrange(3), quay=True, khan=rd.randrange(3), tran=300))):
+                if t: n += 1; xau += xuyen(m, x, y, t)
+        kq.append((n, xau))
+    ray.LOI_C = L; ca("R27. #61: khong tuyen nao xuyen loi qua dang mien", all(n > 1500 and not b for n, b in kq), "(tuyen, xuyen loi) Python, C: %s" % kq)
+    HAI = tuple(O(c, r) for c in (5, 8) for r in range(HANG)); rd = random.Random(60); n = khac = 0
+    for _ in range(1500):                                  # hai cot bi tuong kep, buoc phai doi hang 6; sau 10 ms san co them tia: quang lui phai y nhu khi quen het so nho
+        lua = [(O(c, 6), -.1, rd.uniform(.4, 1.2)) for c in (6, 7)]; them = [(O(c, rd.choice((4, 5, 3))), rd.uniform(.15, .6), 1.4) for c in (6, 7)]; y = rd.uniform(150, 226); x = rd.choice((277., 283.)); g = rd.choice((None, 2, 3)); kq = []
+        for quen in (False, True):
+            th = ray.TheoRay(); th.nhip(san(lua, tuong=HAI), x, y, g, O(6, 9))
+            if quen: th.lui_cu = None
+            t = th.nhip(san(lua + them, tuong=HAI, now=.01), x, y, g, O(6, 9)); kq.append(t and (t.doi and t.doi[1:], round(t.lui, 3)))
+        n += kq[1] is not None and kq[1][0] is not None; khac += kq[0] != kq[1]
+    ca("R27c. #60: san them tia thi quang lui tinh lai ngay, khong dung so nho", n > 300 and not khac, "%d lan dang doi, khac %d" % (n, khac))
+
+
 def cat_dau():
     """soi vong 1 #7, ca bo sot den 760b9cc: tim tu cho dung (x, y) voi cat = 1 thi khong duoc cat o nao truoc khi qua mot giao diem du 4 o; thu ca hai ban"""
     L = ray.LOI_C; kq = []
@@ -552,5 +590,5 @@ def gio(F):
 if __name__ == "__main__":
     if "--gio" in sys.argv: gio(sys.argv[2:])
     else:
-        for f in (r1, r2, r3, r4_5, r6, r7, r8, r9, r10, r11, r12, r13, r14, soi2, soi2v, r15, r17, soi3, r19, r20, r21, r22, r23, r24, r25, r26, cat_dau, r18): f()
+        for f in (r1, r2, r3, r4_5, r6, r7, r8, r9, r10, r11, r12, r13, r14, soi2, soi2v, r15, r17, soi3, r19, r20, r21, r22, r23, r24, r25, r26, r27, cat_dau, r18): f()
         print("TONG: %d DAT, %d SAI" % (sum(KQ), len(KQ) - sum(KQ)))
