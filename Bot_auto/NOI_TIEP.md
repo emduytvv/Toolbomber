@@ -1,4 +1,4 @@
-# NỐI TIẾP · não chuyên nghiệp HLM36 · cập nhật 23/12/2026 22:25 (các mục "16:30" → "22:25" trong khối 14:45 là mới nhất)
+# NỐI TIẾP · não chuyên nghiệp HLM36 · cập nhật 23/12/2026 22:50 (các mục "16:30" → "22:50" trong khối 14:45 là mới nhất)
 
 Đọc file này trước, rồi [CLAUDE.md](../CLAUDE.md) và [CHOT.md](CHOT.md) (mục 3; mục 4 các dòng 21–22/12 về nửa ô). Bản trước: `git show 40bbca6:Bot_auto/NOI_TIEP.md` (từng mốc giờ đêm 21 → sáng 22/12).
 
@@ -150,6 +150,13 @@ Soi vòng 3 (cuối) của cả hai: cần Codex (nối phiên soi `01a2a19c…`
 - **#13 ĐÍNH CHÍNH:** "tổng bom đặt 34" (trận tập 3) là bộ đếm `nao/mo_xe.py` chỉ đếm một kiểu bóng; thật là 68 ID bóng mình (T1 / T2: 118 / 72). Câu "trận 3 đặt ít bom hơn" Claude chính đã nói với người dùng là SAI → đã đính chính. Ghi nợ sửa bộ đếm.
 - **Ai sửa:** người dựng `a29deee02feb8a06b` (đang viết lại đúng các hàm đó; lệch quy trình "sửa = phiên Codex khác", đã ghi trong phán quyết). Nhóm A (an toàn) xong → NỐI phiên Codex soi `01a2a358-fe01-7151-8988-571fca5867c2` soi lại (cú pháp nối ở mục 7; phải gọi skill `codex-soi` trước, dấu dùng 2 giờ từ ~21:45).
 - **Lô 28:** đợi nhóm A + Codex soi lại + bản ray cuối (C0, lõi C có bằng chứng) + 1 trận tập xác nhận.
+
+**22:50 NHÓM AN TOÀN CỦA PHẦN GHÉP ĐÃ SỬA (`noi-ray` `e98663b`); CODEX ĐANG SOI LẠI (vòng 2)**
+- Người dựng tự báo (`e98663b`, ray vẫn `760b9cc`; khoá trong JSON nay là bộ lô 28, chỉ cần `RAY_BAT=1`): 187 cảnh `VA_VAT=1` dính 0, hết đường 2 (= nền) · gốc nối 26,8 % (báo kèm; nền 34,4) · ca RAY 57 đạt · `so_tat` khoá tắt khác 0 dòng · bàn tay khoá tắt 403 đạt, 1 sai (ca "ném dọc từ 19,4 px", nhạy tải) · diễn tập CHƯA xong · **p99 phát lại 13,5 / 17,2 ms (nền 7,1 / 8,0): KHÔNG đạt, đợi lõi C**. Đã sửa #4–#10, #16, #17a, #20–#22, #24, #32 + ca RAY-X…; bỏ hẳn `ray_mong`; ray đi đoạn đường xa của việc nối / chạm. Chưa: #11, #14, #17, #19, #26–#28, C0 (đợi ray có `Tuyen.bac_thuoc`).
+- 59 cảnh (nền → `e98663b`): trên vạch 37,6 → 76,1 % · đứng yên 1,7 → 9,1 % · bộ lái cũ giữ phím 100 → 15,4 % · múa thả / lượt vào ô 180 / 254 → 145 / 204 (bot TỚI ô ít hơn, tỉ lệ thả mỗi lượt như nhau 71 %). Đứng yên theo lý do: đợi tia thật ~5,2 điểm; chờ trong ô múa 1,6; thước vệt bác phím của chính tuyến 1,0.
+- Ngoại lệ #7 (không bác phím vì "bịt" khi không máy nào kịp tới trong 0,3 s VÀ không còn phím nào khác sạch + sống): Claude chính DUYỆT TẠM, chờ Codex.
+- **Codex soi lại:** PID 44637, NỐI phiên `01a2a358-fe01-7151-8988-571fca5867c2`, đề `tai_lieu/de_bai/codex_soi_noi_ray_code_v2.txt`, log `do_dac/ban_ghi/codex_log/soi_noi_ray_code2.log`, báo cáo `tai_lieu/phan_tich/20261223_noi_ray_code_soi2.md`.
+- **Nhánh `di-ray` tới `16d8d04`** (người sửa CHƯA nộp bàn giao): `b246fa8` + `b3dd9ea` C0 (`vet_chong(bac=)`, `Tuyen.bac_thuoc(h)`) · `3ae8264` `so_loi.py` so lõi C với Python (95.089 lần tìm, 1 lần khác do bản Python dùng số cũ, đã sửa) · `16d8d04` chất lượng đi (tự xin tuyến khác khi thước bác phím lâu; bậc 0 đợi lâu thì thử bậc 1; `Tuyen.phai_doi`). Người dựng đang thử `16d8d04` + `RAY_LOI_C=1 / 0` trong BẢN CHÉP (bảng cổng, giờ, so quyết định từng nhịp) → đạt thì commit BẢN ỨNG VIÊN vào `noi-ray` và báo.
 
 **Việc kế (tự làm, không hỏi giữa chừng)**
 1. Agent va vật xong → đọc bảng luật (câu 5), GỬI cho agent gói 1b (SendMessage `af5afb2b9de10bf5c`) để áp vào bảng cấu hình và chạy lại + làm video; cập nhật B1 của thiết kế.
