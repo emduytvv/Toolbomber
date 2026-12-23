@@ -1,0 +1,32 @@
+Bạn là PHIÊN CODEX SOI não HLM36. Việc: soi diff theo đề bài (vòng 2: kiểm bản SỬA của code gói "nối ray vào não", bản ứng viên lô 28). CHỈ ĐỌC. ~25 phút. Viết tiếng Việt có dấu, câu ngắn. Đường dẫn tính từ ~/BomberTool/Bot_auto.
+
+ĐỌC TRƯỚC: tai_lieu/de_bai/codex_soi_noi_ray_code.txt (đề bài vòng 1, giữ nguyên bối cảnh); CHOT.md khối "★ ĐI THEO ĐƯỜNG NÂNG CAO NHƯ ĐI TRÊN RAY" (các dòng 23/12 ~21:45: lô 28 CHỈ gồm phần ĐI; nối trên ray và món người dùng dạy sau); NOI_TIEP.md mục 23/12 "22:25".
+PHẠM VI: fd7c165 → e98663b (nhánh `noi-ray`; `git diff fd7c165 e98663b -- Bot_auto/nao_pro/ray_nao.py Bot_auto/nao_pro/mon_danh.py Bot_auto/nao_pro/kiem_ray_nao.py Bot_auto/nao_pro/kiem_pro.py Bot_auto/nao_pro/chon_nao.py Bot_auto/nao_pro/nao_pro.py Bot_auto/nao_pro/vong_noi.py Bot_auto/nao_pro/thong_so_pro.json`, chạy từ ~/BomberTool). Không ghi gì vào ~/BomberTool/.claude/worktrees/noi-ray và đừng chạy lệnh từ trong đó; cần chạy thử thì xuất bản e98663b ra thư mục con mới dưới /private/tmp. `nao_pro/ray.py`, `nao_pro/lai_ray.py`, `nao_pro/hen_phim.py` vẫn là nguyên bản 760b9cc: không soi ruột.
+Vòng 2: Đọc thêm tai_lieu/phan_tich/20261223_noi_ray_code_soi1.md và mục "Phán quyết Claude chính" ở cuối nó. KHÔNG báo lại phát hiện đã bị bác (SAI), trừ khi có số mới; nói rõ phát hiện ĐÚNG nào đã hết THẬT (bằng số).
+Người sửa (agent dựng phần ghép) tự báo đã sửa: #4, #5 (bỏ hẳn `ray_mong`), #6 (`ray_nhuong` chỉ một nhịp), #7 (thử bịt mọi lúc), #8 (phím thay qua lại `phim_song`; cứu gấp thử hết hướng trước khi dùng đồ; phần bậc C0 CHƯA vì ray 760b9cc chưa có `Tuyen.bac_thuoc`), #9, #9a (giữ `qua`, `cam_qua`, đưa vào khoá nhớ), #10 (bỏ hẳn nhớ qua nhịp, khoá nhớ thêm `giu`), #16 (bị bác vì lối ra thì giá ô đó về 0 trong 0,3 s), #17a (bỏ hẹn 300 ms), #20, #21, #22 (mọi nhánh Bóng điều khiển qua `bom_chac` có tính phím giữ), #24, #32, #25 (ca mới RAY-X4, X7, X9a, X10, X17a, X22, X32). Thêm việc mới ngoài danh sách: ray đi đoạn đường xa (trên 60 px) của việc nối và chạm, bộ lái cũ chỉ nhận đoạn cuối; đang đợi thì 50 ms tìm lại một lần (`_lam_moi`); khoá trong thong_so_pro.json nay là bộ lô 28 (chỉ cần `RAY_BAT=1`). CHƯA làm: #11, #14, #17, #19 (giờ tính, đợi lõi C của ray), #26, #26a, #27, #28. Số họ tự đo: 187 cảnh `VA_VAT=1` dính 0, hết đường 2 (nền 0 / 2); ca RAY 57 đạt; `so_tat` khoá tắt khác 0 dòng / 11.450 nhịp; bàn tay khoá tắt 403 đạt, 1 sai (ca "ném dọc từ 19,4 px", họ nói nhạy tải); p99 phát lại trận 1 / 2: 13,5 / 17,2 ms (nền 7,1 / 8,0).
+
+CÂU HỎI (trả lời theo thứ tự, mỗi câu có số thật + file:dòng ở bản e98663b)
+1. Từng phát hiện NẶNG về an toàn của vòng 1 (#7, #8, #9a, #10) và #9, #4, #5, #6: HẾT THẬT / CÒN / SỬA SAI. Chạy lại đúng các ca dựng của bạn ở vòng 1 (ca 330 px² của #7; ca cấm qua x = 272…279 của #9a; ca nhớ lối của #10; 8 lần nhích của #8) và báo trước → sau.
+2. NGOẠI LỆ ở #7 mà người sửa xin và Claude chính DUYỆT TẠM chờ bạn: phím bị thử bịt bác thì bác, TRỪ khi không máy nào kịp tới ô đó trong 0,3 s, không có bom lăn / bay tới, VÀ không còn phím đi nào khác vừa sạch vừa sống (bác nữa thì bot chỉ còn đứng: họ đo 59 cảnh, luôn bác thì đứng yên 9,4 % và hết đường 2; bản nộp 9,1 % và 1; không thử bịt 6,2 % và 0). Ngoại lệ này có an toàn không: dựng ca phản chứng nếu có (bom của máy ở xa nổ lây, thùng vỡ mở tia, dữ liệu máy cũ). Nếu không an toàn thì đề xuất luật thay thế cụ thể.
+3. Thay đổi MỚI ngoài danh sách: (a) ray đi đoạn đường xa của việc nối / chạm rồi trao bộ lái cũ ở đoạn cuối: lúc trao có nhịp nào phím sai hướng, có làm lỡ giờ bấm quả nối hoặc lao vào chạm khi máy sắp thoát không (đếm trên phát lại ba trận tập); (b) `_lam_moi` 50 ms; (c) bỏ `ray_mong`; (d) #16 "giá ô về 0 trong 0,3 s": có làm não đổi việc liên tục không (đếm số lần đổi đích mỗi giây trước → sau); (e) khoá mặc định trong JSON đổi thành bộ lô 28: khoá TỔNG tắt thì có còn y hệt nền không (chạy lại phép 6 / 6 tổ hợp của vòng 1).
+4. #17a, #16, #22: hết thật chưa, bằng số trên 8 cảnh T3 của bạn (nhả cuối 278 so với nền 145; bấm múa 20 so với 25; ép góc 202; kíp giây 54,22).
+5. Ca mới RAY-X4, X7, X9a, X10, X17a, X22, X32: có thật sự bắt lỗi cũ không (cho chạy trên bản fd7c165 thì phải SAI) hay chỉ xác nhận code mới. Chạy bộ ca RAY và `--ray --ban-tay` từ bản xuất, báo số đạt / sai.
+6. Lỗi MỚI do lượt sửa này gây ra. Và danh sách CÒN LẠI xếp theo mức nguy hiểm cho trận thật: cái nào PHẢI xong trước lô 28 (3 trận, 4 máy Cực khó), cái nào đánh lô được rồi sửa sau.
+
+LUẬT SOI
+- Đề bài / thiết kế im lặng KHÔNG có nghĩa là được phép: chỗ không nói thì xét theo điều người chơi pro kỳ vọng. Xếp mức nặng theo tác động trong trận, không theo việc đề có nhắc hay không.
+- Soi cả cái "đạt" và trận THẮNG: thắng chậm, món xịt, bom phí, nước đi thừa đều là lỗi. Kiểm lỗi lô trước đã hết THẬT chưa bằng số.
+- Mỗi phát hiện đánh số (đánh tiếp từ 34), ghi: file:dòng | mức NẶNG (sai cách chơi, chết, sai số đo, sai thước) / VỪA (chạy đúng nhưng phí, chậm, khó sửa) / GỢI Ý | lý do + số thật (trận, giây) | cách sửa đề xuất. KHÔNG tự sửa.
+- Không có lỗi mới thì phải nói đã soi những gì.
+- Trước KẾT LUẬN, mục "GẠT RA NGOÀI": mọi thứ bạn không soi hoặc không kiểm được, mỗi thứ một dòng kèm lý do. Rỗng nghĩa là không gạt gì.
+
+LUẬT AN TOÀN
+- CHỈ ĐỌC code và bản ghi. Không sửa file nào ngoài báo cáo. Không commit git.
+- KHÔNG chạy gì đụng game, không gửi phím / chuột, không mở socket /tmp/sacnuoc_*, không chạy danh_lo.py / phong_lo.py / truoc_tran.py / vong_pro.py --choi.
+- Lệnh nặng (phát lại, bàn tay) qua do_dac/nang.sh, MỖI LỆNH CHẠY XONG LÀ THOÁT: không giữ phiên python -i trong nang.sh (giữ khoá chung, tool không đánh được lô).
+  nang.sh đứng chờ quá 2 phút thì làm phần đọc code trước rồi quay lại; không chạy lệnh nặng ngoài nang.sh.
+- Script tạm ở thư mục con mới dưới /private/tmp, chạy python -I, không đặt tên trùng module dự án. Đừng in nguyên văn log / bản ghi.
+- PY = ~/SacNuocAutoClick/.venv/bin/python.
+
+BÁO CÁO: tai_lieu/phan_tich/20261223_noi_ray_code_soi2.md (tối đa ~45 dòng). VIẾT FILE SỚM (sau 1–2 câu đầu) rồi bổ sung từng câu (tài khoản có thể hết lượt giữa chừng).
+Cuối báo cáo: mục GẠT RA NGOÀI, rồi KẾT LUẬN: (A) giữ, đánh lô 28 được / (B) giữ nhưng phải sửa thêm (liệt kê theo mức nặng, ghi rõ cái nào chặn lô 28) / (C) lùi về não nền (khoá tắt). Dòng cuối cùng: <!-- DU -->
