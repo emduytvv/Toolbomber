@@ -1,4 +1,4 @@
-# NỐI TIẾP · não chuyên nghiệp HLM36 · cập nhật 23/12/2026 14:45
+# NỐI TIẾP · não chuyên nghiệp HLM36 · cập nhật 23/12/2026 16:30 (mục "16:30" trong khối 14:45 là mới nhất)
 
 Đọc file này trước, rồi [CLAUDE.md](../CLAUDE.md) và [CHOT.md](CHOT.md) (mục 3; mục 4 các dòng 21–22/12 về nửa ô). Bản trước: `git show 40bbca6:Bot_auto/NOI_TIEP.md` (từng mốc giờ đêm 21 → sáng 22/12).
 
@@ -53,6 +53,20 @@ Soi vòng 3 (cuối) của cả hai: cần Codex (nối phiên soi `01a2a19c…`
 |---|---|---|
 | THỬ TAY LÁI RAY TRONG GAME THẬT (trận tập, đầu trận trong hốc xuất phát; có chế độ thử không bấm) | `ad3717bfac574fe80`; đề `tai_lieu/de_bai/agent_thu_tay_lai_game.md` | `tai_lieu/phan_tich/20261223_thu_tay_lai_game.md`, `do_dac/thu_nua_o/di_ray/thu_game_ray.py`, hình `tai_lieu/di_ray/thu_game_N.png` |
 **Việc kế:** (a) soi code ray xong → phán → chuyển phát hiện ĐÚNG cho agent gói 1c (SendMessage); (b) soi thước xong → phán → sửa nốt (agent thước `a5b429a376ab9c961`) → Claude chính chép thành `cham/do_ray.py` + ghi `ke_hoach_pro_v2.md`; (c) soi thiết kế + kế hoạch dựng xong → phán, trả lời câu hỏi của người dựng, cập nhật thiết kế theo ba câu trả lời + số gói 1b (agent thiết kế `a742e8de108054392`) → nhắn agent `a29deee02feb8a06b` CODE gói nối não theo từng bước, mỗi bước bàn tay + `KQ_NEN=…0815_nen bash cham/kiem_nhanh.sh` → soi code → nhắn người dùng mở game → LÔ 28 (3 trận chỉ bản mới) → slide kết quả để duyệt.
+
+**16:30 BA VIỆC XONG, ĐÃ PHÁN; GÓI NỐI NÃO BẮT ĐẦU CODE** (commit `13dc10b`, `1e0062e`)
+- **THƯỚC xong hẳn:** sửa lượt 3 (agent `a5b429a376ab9c961`), Claude chính chạy lại tự kiểm 113 / 113 và bảy trận → chép thành **`cham/do_ray.py`** (`PHIEN_BAN "ray-20261223-sua3"`, ghi ở `cham/README.md`). **SỐ CHÍNH = "% thời gian trên đường nâng cao": lô 26 = 24,5; lô 27 = 45,3; bot ray ngoài não (gói 1b, 5 hạt) = 74,5 (72,6–77,3).** Bản nháp `do_ray_nhap.py` giữ cho script cũ gọi, không sửa tiếp.
+- **Soi THIẾT KẾ vòng 3 = (B)** (agent soi thay Codex `a43ab56ac61c659c6`; `tai_lieu/phan_tich/20261223_thiet_ke_di_ray_soi3.md` có phán quyết): 8 NẶNG, phần lớn do cách "cắm ray ở lớp sân" (hỏi đường 3 lượt mỗi nhịp, cả bản đồ ray 4 ms).
+- **KẾ HOẠCH DỰNG** (`tai_lieu/thiet_ke/ke_hoach_noi_ray.md`, mục 8 = phán quyết, agent `a29deee02feb8a06b`): **ĐỔI KIẾN TRÚC, đã duyệt:** lớp con `NaoRay(NaoPro)` + `CuaRay(CuaPro)` trong `nao_pro/ray_nao.py`, cắm ba chỗ (lái · cửa đặt · vòng nối); chọn việc và `kq` vẫn theo ô; không `SanRay`, không sổ nháp. 7 bước (0–6), ước 5–7 giờ gần hết là máy chạy lọc. Đã trả lời 8 câu của người dựng (món mở từ vạch sau khoá `mon`; nới cửa đặt hai chiều sau khoá `cua`; ray trễ thì không nhận hẹn; mất thả lệch chấp nhận; bàn lọc thêm luật va vật sau `VA_VAT=1` rồi Claude chính chạy LẠI số nền).
+- **Đang chạy (16:30):**
+| Việc | Mã | Ra ở đâu |
+|---|---|---|
+| GÓI NỐI NÃO bước 0 (khung lớp, bàn có va vật, so tắt = nền); xong bước 0 thì nộp, chưa làm bước 1 | `a29deee02feb8a06b`; cây MỚI `/Users/duy/Toolbomber/.claude/worktrees/noi-ray`, nhánh `noi-ray` | báo cáo trả về + commit trong nhánh |
+| GÓI 1c rồi GÓI 1d (API ray cho nối não R1–R8 theo kế hoạch mục 4, + soi3 #58, #63, #64) | `af5afb2b9de10bf5c`; nhánh `di-ray` | `tai_lieu/ban_giao/ray_goi1c_ban_giao.md` (+ mục 1d) |
+| Cập nhật THIẾT KẾ lượt 3 (kiến trúc mới, ba câu trả lời 16:00, số gói 1b; không soi thêm vòng) | `a742e8de108054392` | `tai_lieu/thiet_ke/di_theo_ray.md`, `tai_lieu/phan_tich/20261223_thiet_ke_di_ray_sua3.md` |
+| Soi CODE `ray.py` + `lai_ray.py` @27ff8c1 | `a354eafa19313158f` | `tai_lieu/phan_tich/20261223_ray_code_soi1.md` |
+| THỬ TAY LÁI RAY TRONG GAME THẬT (việc DUY NHẤT đụng game) | `ad3717bfac574fe80` | `tai_lieu/phan_tich/20261223_thu_tay_lai_game.md` |
+- **Việc kế:** (1) bước 0 nộp → duyệt diff bàn (`VA_VAT` tắt phải ra y hệt cũ) → Claude chính chạy SỐ NỀN MỚI với `VA_VAT=1` (số 35,2 % cũ không còn dùng để so bản bật ray) → nhắn làm bước 1 khi có bản ray 1c + 1d; (2) soi code ray xong → phán → gửi agent `af5afb2b9de10bf5c`; (3) thiết kế lượt 3 nộp → xem lướt, commit; (4) các bước 1–6 theo kế hoạch, mỗi bước lọc; lọc đủ ở bước 3, 5, 6 → soi code gói nối (agent Opus khác người viết) → LÔ 28 (3 trận, tự chạy trên game đang mở) → chấm bằng `cham/do_ray.py` + bảng điểm + bảng từng món → SLIDE kết quả cho người dùng duyệt (kèm: mức đạt của "% trên đường" vì bot ray ngoài não mới 74,5 %; món mở từ vạch; nhờ nạp Codex).
 
 **Việc kế (tự làm, không hỏi giữa chừng)**
 1. Agent va vật xong → đọc bảng luật (câu 5), GỬI cho agent gói 1b (SendMessage `af5afb2b9de10bf5c`) để áp vào bảng cấu hình và chạy lại + làm video; cập nhật B1 của thiết kế.
