@@ -84,6 +84,25 @@
 - **~09:47: LÔ 27 vào trận** (3 trận chỉ bản `76d4c56`, log `do_dac/ban_ghi/lo27.log`), người dùng chọn đánh ngay để xem. Xong: chấm, so lô 26, bàn cùng người dùng.
 - **Gói 2 nối lượt 4 = `nua-o-goi2-tach` `3f4a1a1` (code `f536fcd`), mọi công tắc TẮT, CHƯA gộp.** Nổ lây sửa bằng công tắc riêng `bit.no_lay`: ca Codex nền 4/12 → 0, bật nối 12/12 → 0; đổi 0,5 % nhịp bấm ở 12 trận thật. Lợi nối vẫn trong nhiễu (145 cảnh: vòng 30 → 40 z +1,5; trúng 135 → 146 z +0,9). TRƯỚC khi bật nối phải chạy lại 153220 giây 135 + bộ lọc. `bit.no_lay` nên vào nền riêng sau khi lọc + Codex soi.
 
+- **LÔ 27 (09:59–10:08, 3/3 sạch, CHỈ bản `76d4c56` = + `di_khe` + `cham.duyet_duong`: 095952 100307 100621; so lô 26 `bd03e2f`). NỬA Ô ĐẠT ĐÍCH TẠM 50 %.** Người dùng chọn đánh dù Codex còn (B). CHỜ BÀN với người dùng, chưa qua vòng kế.
+  | Số | Lô 26 (4 trận) | Lô 27 (3 trận) |
+  |---|---|---|
+  | Đi nửa ô (dòng 0) | 28,0 % | **51,4 %** (dọc 49, ngang 38, đứng yên 34 %) |
+  | Dính / hết đường | 0 / 1 | 0 / 1 (100621 g112,93) |
+  | Thắng / máy chết | 0 / 7 | 1 (g128) / 8 |
+  | Nhốt do bom mình / phút | 1,33 | 1,84 |
+  | Gốc nối | 61/280 = 21,8 % | 40/177 = 22,6 % |
+  | Quả cuối ≤ 0,35 s | 30/76 = 39 % | 22/53 = 42 % |
+  | Vòng 1 / 2 quả | 54 / 24 | 39 / 16 |
+  | Đinh dùng · trúng · khiên · hụt | 12·11·0·1 | 9·9·0·0 |
+  | Bóng điều khiển | 12·1·3·8 | **9·0·3·6** |
+  | Phi tiêu | 1·0·1·0 | 0 |
+  | Khiên | 5 | 2 |
+  | Sân ≤ 14 thùng (giây) | 35, 30, 40, 36 | 32, 41, 44 |
+  | Đảo A→B→A ≤ 0,1 s (`scratchpad/tim/rung.py`, tự viết, gồm cả lắc cố ý) | 1,30 / s | **3,23 / s** (100307: 4,3) |
+  | Bom rơi khác ô dự tính, đều là quả nối | 2 / 4 trận | 4 / 3 trận |
+  Máy trúng KHÔNG giảm như trận giả lo. Còn dở: rung tăng ~2,5 lần, bom nối rơi khác ô, Bóng điều khiển trúng 0/9.
+
 ## ★ ĐỔI MÁY 22/12/2026 ~16:45 — ĐỌC MỤC NÀY TRƯỚC (người dùng sang máy Mac kia)
 
 **Máy mới (người dùng ~17:15 báo máy mới thiếu ~/SacNuocAutoClick):** dự án clone vào **`~/BomberTool`** (nhiều script ghi cứng đường này; clone chỗ khác thì `ln -s <chỗ clone> ~/BomberTool`). `bash ~/BomberTool/dong_bo_icloud.sh keo` nay kéo cả **`~/SacNuocAutoClick`** (key, file lệnh, tao_phong_mau.npz, mau_map, chon_map.py, spawn_log — không có .venv). Rồi dựng Python: `python3 -m venv ~/SacNuocAutoClick/.venv && ~/SacNuocAutoClick/.venv/bin/pip install numpy==2.0.2 opencv-python==5.1.0.95 pyobjc-framework-Quartz==11.1 pyobjc-framework-Cocoa==11.1 pyobjc-framework-ApplicationServices==11.1 pyobjc-framework-CoreText==11.1` (máy cũ: Python 3.9.6). `key` lỗi thì `swiftc ~/SacNuocAutoClick/key.swift -o ~/SacNuocAutoClick/key`. Game phải là **3.0.2** (code đã đổi địa chỉ, `bo_nho/TOAN_BO.md` mục 17), não pro mở bằng `san_boss/mo_nick.py 3 HLM36`, phím trong game phải là Control + V (KEYS.md mục cuối; trận thử 185332 ngày 22/12 sai phím nên KHÔNG tính vào chuỗi lô), cửa sổ 1200×932 (màn hình chọn "Nhiều không gian hơn"), cấp quyền Ghi màn hình + Trợ năng + Theo dõi đầu vào cho VS Code, gỡ cờ cách ly game (SETUP.md 2.3), mở game bằng `dylib/mo_game.sh N`.
