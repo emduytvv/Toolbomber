@@ -6,6 +6,7 @@
 #   (log để ở thư mục ĐÃ CÓ: chay_roi.py mở log trước khi script này tạo thư mục kết quả)
 #   KQ    = thư mục ghi kết quả, phải MỚI (chưa có hoặc rỗng; có sẵn kết quả cũ thì dừng mã 2 để không trộn), ví dụ do_dac/ban_ghi/kiem_nhanh/20261220_1500
 #   LUONG = số việc nặng cùng lúc (mặc định 4; 2 khi người dùng đang mở game khác). Đi qua do_dac/nang.sh (NANG_SO), tôn trọng khoá "ĐANG ĐÁNH".
+#   KQ_NEN=<thư mục kết quả của bản nền> bash cham/kiem_nhanh.sh ...   thêm mục SO NỀN: mã 1 nếu tụt nối / mất ca bàn tay đã đạt / dính thêm (nền hiện nay: do_dac/ban_ghi/kiem_nhanh/20261223_0815_nen)
 #   NAO_CU=<thư mục chứa nao_pro + mon> bash cham/kiem_nhanh.sh ...   chạy bàn diễn tập / cảnh / trễ cho BẢN CŨ (kiem_pro --ban-tay luôn chạy bản đang sửa)
 # Xong: <KQ>/tom_tat.txt (ngắn) + dòng cuối "XONG ma N": 0 = không thấy lỗi trong các bàn · 1 = có SAI / dính / hết đường / văng · 2 = có bàn không chạy xong.
 #
@@ -45,4 +46,4 @@ chay kiem_canh "$PY" nao_pro/kiem_canh.py
 chay dau_tran bash -c "cd nao_pro/do && exec '$PY' tre.py tran 060434 --khong-tre --giay 30"
 wait
 log "các bàn xong sau $(( ($(date +%s) - T0) / 60 )) phút"
-"$PY" "$B/cham/tom_kiem.py" "$KQ" | tee "$KQ/tom_tat.txt"; exit "${PIPESTATUS[0]}"
+"$PY" "$B/cham/tom_kiem.py" "$KQ" ${KQ_NEN:+"$KQ_NEN"} | tee "$KQ/tom_tat.txt"; exit "${PIPESTATUS[0]}"

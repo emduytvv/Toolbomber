@@ -1,16 +1,34 @@
-"""Tóm tắt kết quả cham/kiem_nhanh.sh: python cham/tom_kiem.py <KQ>.  Dòng cuối "XONG ma N".
+"""Tóm tắt kết quả cham/kiem_nhanh.sh: python cham/tom_kiem.py <KQ> [<KQ_NEN>].  Dòng cuối "XONG ma N".
+Có <KQ_NEN> (thư mục kết quả của bản nền, hoặc biến môi trường KQ_NEN): thêm mục SO NỀN, mã 1 nếu TỤT so với nền (23/12/2026, sau Codex soi thiết kế ray #51:
+trước đây mã 0 chỉ đòi đủ ca, không chặn tụt nối / mất ca bàn tay đã đạt / dính thêm ở bàn trễ). Người dùng chốt: nối không được tụt, dính 0, hết đường 0.
 N: 0 = mọi bàn chạy ĐỦ và không thấy lỗi · 1 = có SAI / dính / hết đường / văng · 2 = THIẾU (bàn nào thoát mã khác 0, thiếu lượt / cảnh / ca, không có dòng kết quả).
 Vòng 2a (soi Codex 20/12): không in "40 lượt" khi chỉ có ít hơn; đủ = hạt 1000-1039 mỗi hạt đúng 1 lần, 187 cảnh, 5 ca bàn trễ, mã hoàn tất 0 từng bàn."""
 import ast, glob, os, re, sys
 from collections import Counter
 
-K = sys.argv[1]; ma = 0; ra = []
+K = sys.argv[1]; ma = 0; ra = []; NEN = (sys.argv[2] if len(sys.argv) > 2 else os.environ.get("KQ_NEN")) or None
+TUT_DIEM, TUT_LAN = 2.0, 0.05      # bàn cảnh: tụt quá 2 điểm % HOẶC số lần tụt quá 5 % so với nền thì báo TỤT (bàn chạy cố định hạt nên chênh nhỏ hơn là do đổi code, vẫn in ra)
 HAT = set(range(1000, 1040)); SO_CANH = 187; CA_TRE = 5; BAN_TAY_MIN = 63      # số đủ (20/12: bàn tay 63 dòng ĐẠT, bàn trễ 5 ca)
 
 
-def doc(ten):
-    try: return open(os.path.join(K, ten + ".txt"), encoding="utf-8", errors="replace").read()
+def doc(ten, k=None):
+    try: return open(os.path.join(k or K, ten + ".txt"), encoding="utf-8", errors="replace").read()
     except OSError: return None
+
+
+def so_nen(k):
+    """các số của MỘT thư mục kết quả, để so bản mới với nền: tên ca bàn tay đạt, tổng diễn tập, tổng bàn cảnh, dính từng ca bàn trễ"""
+    s = doc("ban_tay", k) or ""; dat = {l[3:].strip() for l in s.splitlines() if l.startswith("ĐẠT")}
+    T = [0, 0, 0]
+    for f in sorted(glob.glob(os.path.join(k, "dien_tap_*.txt"))):
+        z = re.search(r"^XONG (\d+) (\d+) dinh (\d+) het duong (\d+) vang (\d+)$", doc(os.path.basename(f)[:-4], k) or "", re.M)
+        if z: T = [a + int(b) for a, b in zip(T, z.groups()[2:])]
+    C = Counter()
+    for h in "ab":
+        ds = [l for l in (doc("canh_" + h, k) or "").splitlines() if re.match(r"^\d{6} \{", l)]
+        if len(ds) >= 2: C.update({a: b for a, b in ast.literal_eval(ds[-1][7:]).items() if isinstance(b, (int, float))})
+    tre = [int(l.rsplit("dính", 1)[-1].split()[0]) for l in (doc("tre_ca", k) or "").splitlines() if re.search(r"\d+ cảnh, dính \d+", l)]
+    return dat, T, C, tre
 
 
 def xong(s):
@@ -78,4 +96,24 @@ else:
 s = doc("dau_tran"); m, _ = xong(s); z = re.search(r"dính (\d+) .*?hết đường (\d+)", s or "")
 if m != 0 or not z: ra.append("30 giây đầu (060434, có farm, không trễ): " + thieu(f"mã {m}{'' if z else ', không có dòng kết quả'}"))
 else: ra.append(f"30 giây đầu (060434, có farm, không trễ): dính {z.group(1)}, hết đường {z.group(2)}"); ma = max(ma, 1 if int(z.group(1)) or int(z.group(2)) else 0)
+# 7. so với nền (chỉ khi có thư mục nền)
+if NEN:
+    if not os.path.isdir(NEN): ra.append("SO NỀN: " + thieu(f"không thấy thư mục nền {NEN}"))
+    else:
+        (d0, T0, C0, tr0), (d1, T1, C1, tr1) = so_nen(NEN), so_nen(K); tut = []
+        mat = sorted(d0 - d1)
+        if mat: tut.append(f"bàn tay: {len(mat)} ca nền đạt mà bản này không còn đạt" + "".join(f"\n      {x[:110]}" for x in mat[:8]))
+        for ten, a, b in zip(("dính", "hết đường", "văng"), T0, T1):
+            if b > a: tut.append(f"diễn tập: {ten} {a} -> {b}")
+        for ten, tu, mau in (("gốc múa nối", "goc_noi", "goc_mua"), ("quả cuối <= 0,35 s", "sat_ok", "sat_n"), ("quả cuối phủ máy mới", "cuoi_phu_moi", "cuoi_n")):
+            p0, p1 = 100 * C0[tu] / max(C0[mau], 1), 100 * C1[tu] / max(C1[mau], 1)
+            if p1 < p0 - TUT_DIEM or C1[tu] < C0[tu] * (1 - TUT_LAN): tut.append(f"bàn cảnh: {ten} {C0[tu]}/{C0[mau]} = {p0:.1f} % -> {C1[tu]}/{C1[mau]} = {p1:.1f} %")
+        for ten in ("dinh", "het_duong"):
+            if C1[ten] > C0[ten]: tut.append(f"bàn cảnh: {ten} {C0[ten]} -> {C1[ten]}")
+        if len(tr0) != len(tr1): tut.append(f"bàn trễ: số ca {len(tr0)} -> {len(tr1)}")
+        else:
+            for i, (a, b) in enumerate(zip(tr0, tr1)):
+                if b > a: tut.append(f"bàn trễ: ca {i + 1} dính {a} -> {b}")
+        ra.append(f"SO NỀN ({os.path.basename(os.path.normpath(NEN))}): " + ("không tụt" if not tut else "TỤT" + "".join(f"\n    {x}" for x in tut)) + f" | bàn tay {len(d0)} -> {len(d1)} ca đạt, thêm {len(d1 - d0)}")
+        ma = max(ma, 1 if tut else 0)
 print("\n".join(ra)); print("Đây là BỘ LỌC lỗi, không phải bằng chứng bot giỏi hơn: so bản phải bằng trận thật xen kẽ (nao_pro/danh_lo.py + cham/bang_diem.py)."); print(f"XONG ma {ma}"); sys.exit(ma)
