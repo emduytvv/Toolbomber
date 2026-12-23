@@ -1,6 +1,6 @@
 """BUOC 5 cua goi 1: CA TAY cho nao_pro/ray.py + lai_ray.py, in DAT / SAI. San gia (khong tuong), than di nhu mo_phong.Than, moi ca chay 40 hat phim tre khac nhau. Khong dung game.
-    PY -I kiem_ray.py [SAN_100307.pkl]      co file san thi chay them ca that 100307 giay 42,942 (Codex soi #15)"""
-import sys, os, random, pickle
+    PY -I kiem_ray.py [SAN_100307.pkl [SAN_095952.pkl DICH_095952.json]]      co file san thi chay them cac ca that (9: 100307 giay 42,942, Codex soi #15; 11, 12: hai ca dinh con lai cua goi 1)"""
+import sys, os, random, pickle, json
 D = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [D, os.path.abspath(os.path.join(D, "../../../nao_pro"))]; sys.dont_write_bytecode = True
 import ray, lai_ray, mo_phong as mp
 from ray import COT, HANG, NO, chong, nut_d, nut_n, nut_g, loai, XEP
@@ -24,7 +24,7 @@ def chay(x, y, giu, dich, lua=(), tuong=(), bom=(), doi=(), hien=(), dai=1.6, ha
             if t >= g: bom.add(o)
         for g, o in doi:
             if t >= g: dich = o
-        B.bom(bom); ot = set(ray.o_than(B.x, B.y)); m = ray.Mang([c == "0" for c in luoi], bom, [[z for z in k if z[1] > t] for k in kh], t, V, {q for q in ot & bom if q in B.duoi}); tu = th.nhip(m, B.x, B.y, giu, dich); T0 = T0 or tu; h = la.nhip(tu, B.x, B.y, giu, t, V)
+        B.bom(bom); ot = set(ray.o_khung(B.x, B.y)); m = ray.Mang([c == "0" for c in luoi], bom, [[z for z in k if z[1] > t] for k in kh], t, V, {q for q in ot & bom if q in B.duoi}); tu = th.nhip(m, B.x, B.y, giu, dich); T0 = T0 or tu; h = la.nhip(tu, B.x, B.y, giu, t, V)
         if tu is not None and (n := [p.n for p in tu.d]) != kt: kt = n; cat = max(cat, sum(a.n >= 0 and b.n < 0 for a, b in zip(tu.d, tu.d[1:]))); qo = max(qo, sum(0 <= q < NO for q in n))
         if h != giu:
             if h is not None and giu is not None and h == giu ^ 1: nguoc.append((round(t, 3), round(B.x, 1), round(B.y, 1), th.ly))
@@ -124,7 +124,7 @@ def main():
                     while dq and dq[0][0] <= 0: hl = dq.pop(0)[1]
                     for z in dq: z[0] -= 1
                     B.di(hl, V * mp.KHUNG, q["luoi"], bom); lon = max(lon, chong(B.x, B.y, set(q["tia"])))
-                B.bom({b[1] for b in n["bom"]}); m = ray.Mang(n["di"], set(n["bong"]) | set(n["cho"]), n["khoang"], n["now"], V, set(ray.o_than(B.x, B.y)) & B.duoi); t = th.nhip(m, B.x, B.y, giu, O(4, 10)); k_ = la.nhip(t, B.x, B.y, giu, n["now"], V)
+                B.bom({b[1] for b in n["bom"]}); m = ray.Mang(n["di"], set(n["bong"]) | set(n["cho"]), n["khoang"], n["now"], V, set(ray.o_khung(B.x, B.y)) & B.duoi); t = th.nhip(m, B.x, B.y, giu, O(4, 10)); k_ = la.nhip(t, B.x, B.y, giu, n["now"], V)
                 if k_ != giu:
                     giu = k_; u = rd.random()
                     for k, p in mp.TRE:
@@ -133,6 +133,38 @@ def main():
                     dq = [z for z in dq if z[0] < k] + [[k, k_]]
             L.append(lon)
         ca("9. ca that 100307 giay 42,942, dat thu (197; 354) dang chay xuong", max(L) < 316, "chong lon nhat %.0f px2, giua %.0f" % (max(L), sorted(L)[HAT // 2]))
+    # 11, 12 hai ca dinh con lai cua goi 1, tren san that 095952; dat than dung cho bot ray goi 1 da dung truoc khi dinh
+    if len(sys.argv) > 3:
+        S = pickle.load(open(sys.argv[2], "rb")); dich = json.load(open(sys.argv[3])); N = S["N"]
+        def bo_bom(i0):
+            """bo cac qua do CHINH bot that tha SAU luc bat dau: no tha o cho NO dung, bot ray khong dung do; tran that thi cua dat phai chung minh con loi ra moi duoc tha"""
+            co = {b[0] for b in N[i0]["bom"]}; ra = []
+            for n in N[i0:i0 + 500]: xau = {b[1] for b in n["bom"] if b[3] and b[0] not in co}; ra.append(dict(n, bom=tuple(b for b in n["bom"] if b[1] not in xau), bong=tuple(o for o in n["bong"] if o not in xau), cho=()))
+            return ra
+        for ten, gio, x, y, den, biet in (("11. ca that 095952 giay 38,29 (hat 5)", 38.083, 403.6, 499.5, 38.75, False), ("12. ca that 095952 giay 173,73 (hat 2, biet), bo cac qua bot that tha sau do", 172.749, 282.6, 348.7, 174.6, True)):
+            i0 = next(i for i, n in enumerate(N) if n["gio"] >= gio); M = bo_bom(i0) if biet else N[i0:]; S2 = dict(S, N=[dict(M[0], x=x, y=y)] + M[1:]); L = [mp.chay(S2, dich, h, den=den, biet=biet)["lon"] for h in H]
+            ca(ten, max(L) < 316, "chong lon nhat %.0f px2, giua %.0f, so hat dinh %d / %d" % (max(L), sorted(L)[HAT // 2], sum(v >= 316 for v in L), HAT))
+    # 11b nguyen nhan cua ca 11: dang chay TRAI tren duong duoi, dinh re LEN duong phai cua cot 9; cot 9 chot chay. Dung vach thi 285 px2 (con song), troi p95 5,6 px thi 369: kiem song moi nhip phai bac cu re do
+    m0 = ray.Mang([True] * NO, (), [[]] * NO, 0.0, V); t = m0.tim([nut_d(9, 4, 0)], tu=(nut_n(10, 5), 0.0, 1)); t.k = 1; m = ray.Mang([True] * NO, (), [[(-.1, 2.0)] if o % COT == 9 else [] for o in range(NO)], 0.0, V)
+    ca("11b. cam re khi troi p95 vao cot dang chay", any(p.n == nut_g(9, 5, 0) for p in t.d) and not m.kiem(t, 419, 228.5)[0], "kiem: %s; chong dung vach %.0f, troi 5,6 px %.0f" % (m.kiem(t, 419, 228.5), chong(397, 228.5, [O(9, 5), O(9, 6)]), chong(391.4, 228.5, [O(9, 5), O(9, 6)])))
+    # 2b nhu ca 2 nhung chi cham toi luc TOI CHO SACH (0,35 s dau): tu goi 1b, het viec 0,3 s thi bot chay vong tiep chu khong dung, nen ca 2 cham ca doan chay vong ve sau
+    R = [chay(277, 220, None, None, [(O(c, r), .35, 1.1) for c in (6, 7) for r in (4, 5, 6)], hat=h) for h in H]
+    for r in R: r["vet"] = [v for v in r["vet"] if v[0] <= .35]
+    ca("2b. hai ben cung chay, cham toi luc toi cho sach", max(r["lon"] for r in R) < 316 and (hs := hat_sai(R, lambda r: lech_giua(r, "y") < 9)) <= 2, "hat lech luat %d / 40; chong lon nhat %.0f" % (hs, max(r["lon"] for r in R)))
+    # 4.4b ca 4 dung hinh: o ca 4.4 cu, qua bom bit duong ben kia nam o (5, 5) / (7, 5), khung 40 dang DE no luc xuat phat nen theo luat do 23/12 no duoc MIEN (re qua duoc, khong phai cat). O day bom do nam o hang 6, khung khong de
+    for s in (1, -1):
+        R = [chay(260 - 35 * s, 188.5, 0 if s > 0 else 1, O(6, 8), bom=(O(6 + s, 4), O(6 - s, 6)), hat=h) for h in H]; Z = [r for r in R if r["cat"]]; ngoai = [khuc_ngoai(r) for r in Z]
+        ca("4.4b (s = %+d) giao diem thieu o cheo, khung khong de bom nao: cat dung mot o" % s, Z and all(r["cat"] <= 1 and r["qo"] == 0 for r in R) and max(ngoai) <= 60, "cat %d / %d hat, ngoai duong dai nhat %.0f px" % (len(Z), HAT, max(ngoai or [0])))
+    # 13 LUAT: bom hien ra luc khung 40 dang de thi duoc mien (re, chay doc deu duoc); roi han thi nhu tuong
+    m = lambda x, y, bom: ray.Mang([True] * NO, bom, [()] * NO, 0.0, V, set(ray.o_khung(x, y)) & set(bom)); a = m(277, 228.5, {O(7, 6)}); b = m(277, 215, {O(7, 6)})
+    ca("13. mien bom theo khung 40 x 40", a.qua(nut_g(6, 5, 0), 2, 1) and a.co(nut_d(6, 6, 0)) == 2 and not b.co(nut_g(6, 5, 0)) and not b.co(nut_d(6, 6, 0)), "de 4,5 px: re duoc, chay doc duoc; cach 5 px: mat duong")
+    # 14 khong bao gio nha het phim luc doi: tia cat ngang duong, phai doi 0,05-0,6 s
+    nha = []; it = []
+    for a_ in (.12, .2, .3):
+        for h in range(20): r = chay(277, 100, 2, O(6, 9), [(O(c, 6), a_, a_ + .76) for c in range(COT)], hat=h, dai=2.0); nha.append(sum(p[1] is None for p in r["ph"][1:])); it.append(r["lon"])
+    ca("14. doi tia khong nha het phim, khong dinh", max(nha) == 0 and max(it) < 316, "lan nha nhieu nhat %d, chong lon nhat %.0f" % (max(nha), max(it)))
+    # 15 lech 2,4 px ve hang sap chay: sua NGAY
+    m = ray.Mang([True] * NO, (), [[(.05, .9)] if o // COT == 6 else [] for o in range(NO)], 0.0, V); t = m.tim([nut_d(9, 5, 0)], tu=(nut_g(5, 5, 1), 0.0, 0)); t.k = 1; ca("15. lech 2,4 px ve hang sap chay: phai nhich len ngay", m.sua_song(t, 260, 230.9) == 3 and m.sua_song(t, 260, 229.5) is None, "chong o cho lech %.0f px2" % chong(260, 230.9, [O(6, 6)]))
     # 10 bien con lai tung loai nut khi cong troi p95
     print("\nBIEN CON LAI (px2 toi 316; am = dinh). lech = lech vuong goc ve phia chay; troi p95 sau bu: duong doc 4,4 px, duong ngang 5,6 px")
     for ten, x, y, chay_, dx, dy, tr in (("doc, cot XA chay", 277, 220, [O(7, 5)], 1, 0, 4.4), ("doc, cot GAN chay", 277, 220, [O(6, 5)], -1, 0, 4.4), ("ngang, hang duoi chay", 260, 228.5, [O(6, 6)], 0, 1, 5.6), ("ngang, hang tren chay", 260, 228.5, [O(6, 5)], 0, -1, 5.6), ("giao diem, 2 o ben gan", 277, 228.5, [O(6, 5), O(6, 6)], -1, 0, 4.4), ("giao diem, 2 o ben xa", 277, 228.5, [O(7, 5), O(7, 6)], 1, 0, 4.4), ("giao diem, 2 o duoi", 277, 228.5, [O(6, 6), O(7, 6)], 0, 1, 5.6)):

@@ -1,9 +1,11 @@
 """BUOC 4 cua goi 1: do vet BOT RAY (mo_phong.py) canh vet THAT cua bot lo 27, cung khoang gio, cung mot thuoc = do_ray_nhap.py (goi 0, cay chinh).
-    PY -I do_goi1.py THU_MUC_PKL HAT[,HAT..] [duoi, vd _biet | _ngay]        doc san_TRAN.pkl + r_TRAN_hHAT<duoi>.pkl"""
-import sys, os, pickle, statistics as tk
+    PY -I do_goi1.py THU_MUC_PKL HAT[,HAT..] [duoi, vd _biet | _ngay]        doc san_TRAN.pkl + r_TRAN_hHAT<duoi>.pkl
+    PY -I do_goi1.py THU_MUC_PKL HAT,HAT.. _biet|- gon        bang gon goi 1b (gop moi hat), them phan loai doi, cat / di thang"""
+import sys, os, pickle, bisect, collections
 sys.dont_write_bytecode = True; R = "/Users/duy/Toolbomber/Bot_auto"; D = os.path.dirname(os.path.abspath(__file__))
-sys.path[:0] = [R + "/do_dac/thu_nua_o/di_ray", os.path.abspath(os.path.join(D, "../../../nao_pro"))]
+sys.path[:0] = [os.environ.get("THUOC", R + "/do_dac/thu_nua_o/di_ray"), os.path.abspath(os.path.join(D, "../../../nao_pro"))]      # THUOC = thu muc chua do_ray_nhap.py ban CO DINH (goi 1b: 46abea9), vi ban o cay chinh dang duoc sua
 import do_ray_nhap as th
+import ray
 from ray import chong, o_than, VEC
 TRAN = ("095952", "100307", "100621")
 
@@ -38,8 +40,35 @@ def dem_ly(R):
     return {k or "tren duong": (v[0], round(v[1])) for k, v in D_.items()}
 
 
-def quay_lai(ms):
-    """dem QUAY DAU, va cap quay dau lien nhau (dao A -> B -> A: hai lan quay dau cach nhau < 100 px va < 0,5 s)"""
+def chi_tiet(R, N):
+    """dem rieng DI THANG giua o (kep ca hai ben / duong cut) va CAT MOT O (ca 1-4: px that su o ngoai moi duong, px2 than de len o chan, ms game keo)"""
+    L = ly_ray(R); V = R["V"]; C = collections.Counter(); ct = []; i = 0; ca_cat = {(n, z[0]): (1 + 2 * z[3][3] if z[3][2] else 2 + 2 * z[3][3]) for n in range(ray.TONG) for z in ray.CAT[n]}      # 1: xuong -> ngang, 3: ngang -> doc (o cheo duoi); 2, 4: o cheo tren
+    ngoai = lambda x, y: min(abs(x % 40 - 37), abs(x % 40 - 3)) > 3.5 and abs((y - 28.5 + 20) % 40 - 20) > 3.5
+    while i < len(V):
+        if L[i] not in ("cat", "thang"): i += 1; continue
+        j = i
+        while j + 1 < len(V) and L[j + 1] == L[i]: j += 1
+        W = V[max(i - 3, 0):j + 4]; n = N[V[(i + j) // 2][4]]
+        if L[i] == "thang":
+            v = V[(i + j) // 2]; c, r = int(v[2] // 40), int((v[3] + 4) // 40); bom = set(n["bong"]) | set(n["cho"]); mo = lambda a, b: 0 <= a < 15 and 0 <= b < 13 and n["luoi"][b * 15 + a] == "0" and b * 15 + a not in bom
+            hb = (mo(c - 1, r), mo(c + 1, r)) if abs(V[j][3] - V[i][3]) > abs(V[j][2] - V[i][2]) else (mo(c, r - 1), mo(c, r + 1)); C["thang_kep" if not any(hb) else "thang_cut"] += 1
+        else:
+            tu, k = R["tuyen"][i]; so = 0
+            for a in range(max(k - 3, 0), min(k + 3, len(tu))):
+                for b in range(a + 1, min(a + 4, len(tu))):
+                    if tu[a] >= 0 and tu[b] >= 0 and all(z == -1 for z in tu[a + 1:b]) and b > a + 1 and (tu[a], tu[b]) in ca_cat: so = ca_cat[tu[a], tu[b]]
+            px = sum(abs(b[2] - a[2]) + abs(b[3] - a[3]) for a, b in zip(W, W[1:]) if ngoai(b[2], b[3])); cham = 0.0
+            for v in W:
+                m = N[v[4]]; bom = {z[1] for z in m["bom"]} - set(ray.o_khung(v[2], v[3])); cham = max(cham, chong(v[2], v[3], [o for o in o_than(v[2], v[3]) if m["luoi"][o] != "0" or o in bom]))
+            C["cat"] += 1; C["cat_cham"] += cham > 0; ct.append((so, px, cham, 1000 / 120 * sum(V[i][0] - .02 <= z[0] <= V[j][0] + .04 for z in R["keo_l"])))
+        i = j + 1
+    return C, ct
+
+
+def quay_lai(ms, LO=None):
+    """dem QUAY DAU, va cap quay dau lien nhau (dao A -> B -> A: hai lan quay dau cach nhau < 100 px va < 0,5 s). Co LO (nhan doi tung nhip cua mo_phong) thi tra them so cap LUC DANG DOI / quanh dich"""
+    doi = [z[0] for z in LO if z[1]] if LO else []; dang = lambda t: bool(doi) and (k := bisect.bisect_left(doi, t - .03)) < len(doi) and doi[k] <= t + .03
+    if LO: return (*quay_lai(ms), sum(quay_cap(ms, dang)))
     q = cap = 0
     for m in ms:
         cu = None; ts = []; px = 0.
@@ -50,7 +79,43 @@ def quay_lai(ms):
     return q, cap
 
 
+def quay_cap(ms, dang):
+    """moi cap A -> B -> A: 1 neu lan quay thu hai xay ra luc dang doi"""
+    for m in ms:
+        cu = None; ts = []; px = 0.
+        for b in th.buoc(m):
+            h = (b.truc, b.dau)
+            if cu and h[0] == cu[0] and h[1] == -cu[1]:
+                if ts and b.a.t - ts[-1][0] < .5 and px - ts[-1][1] < 100: yield int(dang(b.a.t))
+                ts.append((b.a.t, px))
+            px += b.px; cu = h
+
+
+def gon(S, hats, duoi):
+    """BANG GON goi 1b: gop moi hat x 3 tran thanh mot cot; so dem chia deu cho so hat"""
+    Z = []; C = collections.Counter(); ct = []; ms_ = []; K = collections.Counter(); ca = []
+    for t in TRAN:
+        N = pickle.load(open("%s/san_%s.pkl" % (S, t), "rb"))["N"]
+        for h in hats:
+            r = pickle.load(open("%s/r_%s_h%s%s.pkl" % (S, t, h, duoi), "rb")); m = mang(N, [(v[4], v[2], v[3]) for v in r["V"]]); Z.append(th.tinh(m, [], [])); a, b = chi_tiet(r, N); C += a; ct += b; ms_ += r["TG"]; q = quay_lai(m, r["LO"]); K["quay"] += q[0]; K["cap"] += q[1]; K["cap_doi"] += q[2]
+            for k in ("nhich", "song"): K[k] += r[k]
+            for k, v in r["phan"].items(): K[k] += v
+            for k, v in r["DOI"].items(): K["doi_" + k] += v
+            K["o_lau"] += r["o_lau"][0]; K["o_lau_luot"] += r["o_lau"][1]; K["o_lau_that"] += r["o_lau_that"][0]; K["khong_toi"] += r["hut"].get("khong_toi_dich", 0); K["bi"] += r["dem"].get("bi", 0); K["nhip"] += len(r["TG"]); K["giay"] += sum(min(q[0] - p[0], .1) for p, q in zip(r["V"], r["V"][1:]) if N[p[4]]["song"])
+            for l, (so, px) in dem_ly(r).items(): K["lan_" + l] += so; K["px_" + l] += px
+            ca += [(t, h, c["gio"], round(c["px2"]), c["khung"]) for c in r["ca"]]
+    n = len(hats); ms_.sort(); q = lambda p: 1000 * ms_[min(int(p * len(ms_)), len(ms_) - 1)]
+    for x in th.gop(Z):
+        if x[0].strip()[:2] in ("1.", "2.", "3b") or "chạy dọc" in x[0] or "chạy ngang" in x[0] or "≥ 1 ô" in x[0] or ">= 1 ô" in x[0] or "KHÔNG CÓ LÝ DO" in x[0] or "cắt QUÁ" in x[0]: print("%-66s %s" % (x[0][:66], x[1]))
+    print("moi hat (3 tran):", {k: round(v / n, 1) for k, v in sorted(K.items())}); print("khuc:", {k: round(v / n, 1) for k, v in C.items()})
+    for so in (1, 2, 3, 4, 0):
+        L = sorted(z[1] for z in ct if z[0] == so)
+        if L: print("  cat ca %d: %d lan | ngoai duong giua %.0f, p90 %.0f, dai nhat %.0f px | keo giua %.0f ms, dai nhat %.0f | than de o chan > 0 px2: %d lan, lon nhat %.0f" % (so, len(L), L[len(L) // 2], L[int(len(L) * .9)], L[-1], sorted(z[3] for z in ct if z[0] == so)[len(L) // 2], max(z[3] for z in ct if z[0] == so), sum(z[2] > 0 for z in ct if z[0] == so), max(z[2] for z in ct if z[0] == so)))
+    print("ms p50 %.2f p90 %.2f p99 %.2f p99,9 %.2f lon nhat %.1f | > 2 ms %.2f %% | > 5 ms %d / %d nhip" % (q(.5), q(.9), q(.99), q(.999), q(1), 100 * sum(z > .002 for z in ms_) / len(ms_), sum(z > .005 for z in ms_), len(ms_))); print("ca >= 316:", len(ca), ca)
+
+
 def main():
+    if len(sys.argv) > 4 and sys.argv[4] == "gon": return gon(sys.argv[1], sys.argv[2].split(","), sys.argv[3].strip("-"))
     S, hat = sys.argv[1], sys.argv[2].split(","); duoi = sys.argv[3] if len(sys.argv) > 3 else ""; Z = {"that": [], "ray": []}; COT = []
     for t in TRAN:
         N = pickle.load(open("%s/san_%s.pkl" % (S, t), "rb"))["N"]
