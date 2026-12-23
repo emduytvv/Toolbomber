@@ -658,7 +658,7 @@ class MonDanh:
 
     # ---- 1 nhịp, gọi từ _dat: trả (Space?, lý do) hoặc None nếu không dính gì tới món ----
     def nhip(self, x, y, h, i0, suat, muc):
-        n = self.nao; now = n.now; cua = n.cua; td = n.td; ts = self.ts; self.luot += 1; cx, cy = tam_px(i0); giua = max(abs(x - cx), abs(y - cy)) <= 20 - n.tsp["bien_space"] or n.vung_mon("remote", x, y, h)
+        n = self.nao; now = n.now; cua = n.cua; td = n.td; ts = self.ts; self.luot += 1; cx, cy = tam_px(i0); giua = max(abs(x - cx), abs(y - cy)) <= 20 - n.tsp["bien_space"] or n.vung_mon("remote", x, y, h); giua_k = giua and not n.chan_kip(x, y, h)      # giua_k: riêng các nhánh Bóng điều khiển; giua: Đinh như cũ
         # -- đang có Bóng điều khiển: mọi Space đều là KÍCH
         if self.kip or cua.xa:
             du_gio = not self.kip or now - self.kip.get("bam", -9.0) >= ts.get("kich_sau_dat", 0.0)      # GÓI C việc 3a: Space sớm hơn 120 ms sau phím ĐẶT thì 13 / 38 lần phải bấm lại, từ 120 ms 0 / 110 (SO_DO mục L)
@@ -684,12 +684,12 @@ class MonDanh:
         ld = self.ld; ranh = self.khi.ranh(now); ld.t_dang_boi = now if not ranh and ld.boi_mo(now) else -9.0      # GÓI B việc 3: vừa có đòn HỤT CHẮC, máy hụt đang ở túi nhỏ cạnh tia còn cháy: riêng cú bồi bỏ qua cach_don (P vẫn phải đạt: _bam hỏi lại)
         if not (ranh or ld.dang_boi) or self.cho_nem: return None
         if n.tt.ngung_noi: return None                                       # DỮ LIỆU CŨ / mạng trễ (review lô 6): không MỞ đòn món mới (Bóng điều khiển, Phi tiêu, Đinh lướt, Đinh khiên); đòn đang dở vẫn làm nốt
-        if not ld.bat: return self._mo(self.luot % 3, x, y, h, i0, suat, k, giua)
+        if not ld.bat: return self._mo(self.luot % 3, x, y, h, i0, suat, k, giua_k)
         # GÓI B: bộ lập đòn "cụm + kíp" (lap_don.py). Kíp vào cụm đang nằm xét trước; rồi tới lượt xoay như cũ, nhưng món tới lượt đã đạt mà món khác P cao hơn thì món kia được thử trước (kết quả của nó để ở ld.ra)
-        ld.a = (x, y, h, i0, suat, k, giua); ld.ra = None
-        r = ld.mo_kip(x, y, h, i0, suat, giua) if ld.c["kip_cum"] and self.luot % 3 == 0 else None      # cùng lượt xoay với Bóng điều khiển: không thêm việc cho hai nhịp kia
-        if r is None and ld.ra is None and ld.c["keo_kich"] and self.luot % 3 == 0 and ld.cum_bac != now: r = ld.mo_keo(x, y, h, i0, suat, giua)      # việc 2 (bản đầu, đang tắt): thả 1 quả thường làm cụm cho kíp ở ô kế
-        if r is None and ld.ra is None: r = self._mo(self.luot % 3, x, y, h, i0, suat, k, giua)
+        ld.a = (x, y, h, i0, suat, k, giua_k); ld.ra = None
+        r = ld.mo_kip(x, y, h, i0, suat, giua_k) if ld.c["kip_cum"] and self.luot % 3 == 0 else None      # cùng lượt xoay với Bóng điều khiển: không thêm việc cho hai nhịp kia
+        if r is None and ld.ra is None and ld.c["keo_kich"] and self.luot % 3 == 0 and ld.cum_bac != now: r = ld.mo_keo(x, y, h, i0, suat, giua_k)      # việc 2 (bản đầu, đang tắt): thả 1 quả thường làm cụm cho kíp ở ô kế
+        if r is None and ld.ra is None: r = self._mo(self.luot % 3, x, y, h, i0, suat, k, giua_k)
         if ld.ra is not None: r, ld.ra = ld.ra, None
         return r
 

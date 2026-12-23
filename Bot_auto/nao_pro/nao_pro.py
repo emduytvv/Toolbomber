@@ -148,6 +148,7 @@ class NaoPro(VongNoi, BoNao):
     LOP_CUA = CuaPro                                                        # ray_nao.NaoRay thay bằng CuaRay
     def _huong_nhe(self, q): return q.huong                                 # phím của nhịp nhẹ: giữ phím nhịp trước (NaoRay hỏi bộ lái ray)
     def vung_mon(self, mon, x, y, h): return False                          # thân lệch khỏi giữa ô mà vẫn được MỞ món này (NaoRay: đang trên đường nâng cao)
+    def chan_kip(self, x, y, h): return False                               # chỗ này chưa được mở Bóng điều khiển dù thân ở giữa ô (NaoRay: bom chưa chắc rơi đúng ô)
 
     def __init__(self, so, ts, tsp, su_kien=None, xem=False):
         self.tsp, self.sk = tsp, su_kien or (lambda *a, **k: None); self.danh = tsp["danh"]; self.bam = []; super().__init__(so, ts, xem)

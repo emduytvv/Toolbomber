@@ -5,9 +5,9 @@ from nao_pro import NaoPro
 
 
 def ap_env(tsp):
-    """BAT / TAT khoa cho mot luot chay ma khong sua JSON: RAY_BAT=1 RAY_VIEC=cho,mua,don RAY_CUA=1 RAY_NOI=1 RAY_MON=1. Khong dat bien nao thi tra nguyen tsp"""
-    e = {k: os.environ.get("RAY_" + k.upper()) for k in ("bat", "viec", "cua", "noi", "mon")}
-    if any(v is not None for v in e.values()): r = tsp.setdefault("nua_o", {}).setdefault("ray", {}); r.update({k: [z for z in v.split(",") if z] if k == "viec" else v == "1" for k, v in e.items() if v is not None})
+    """BAT / TAT khoa cho mot luot chay ma khong sua JSON: RAY_BAT=1 RAY_VIEC=cho,mua,don RAY_CUA=1 RAY_NOI=1 RAY_MON=1 RAY_XA=noi,cham. Khong dat bien nao thi tra nguyen tsp"""
+    e = {k: os.environ.get("RAY_" + k.upper()) for k in ("bat", "viec", "cua", "noi", "mon", "xa")}
+    if any(v is not None for v in e.values()): r = tsp.setdefault("nua_o", {}).setdefault("ray", {}); r.update({k: [z for z in v.split(",") if z] if k in ("viec", "xa") else v == "1" for k, v in e.items() if v is not None})
     return tsp
 
 

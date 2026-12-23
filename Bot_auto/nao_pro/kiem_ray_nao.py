@@ -10,6 +10,11 @@ import va_vat
 COT, HANG = 15, 13; KHUNG = 1 / 120.0
 
 
+def _sach_env(**e):
+    """bien moi truong cho tien trinh con: bo moi RAY_* dang dat (chay ca duoi bo khoa cua lo thi RAY-T1 thua ke RAY_BAT=1, Codex soi 1 #24)"""
+    return {**{k: v for k, v in os.environ.items() if not k.startswith("RAY_")}, **e}
+
+
 def _luoi(tuong=(), thung=()):
     l = ["0"] * (COT * HANG)
     for c, r in tuong: l[r * COT + c] = "1"
@@ -71,12 +76,12 @@ def kiem():
           "u = {**t, 'nua_o': {x: y for x, y in t['nua_o'].items() if x != 'ray'}}; b = k(u); n2 = nap()\n"
           "c = k({**t, 'nua_o': {**t['nua_o'], 'ray': {'bat': True}}})\n"
           "print(type(a).__name__, type(a.cua).__name__, n1, type(b).__name__, n2, type(c).__name__, type(c.cua).__name__, nap(), t['nua_o']['ray']['bat'])") % (D, os.path.join(D, "..", "nao"))
-    r = subprocess.run([sys.executable, "-c", ma], capture_output=True, text=True); s = r.stdout.strip()
+    r = subprocess.run([sys.executable, "-c", ma], capture_output=True, text=True, env=_sach_env()); s = r.stdout.strip()
     xem("RAY-T1 khoá tắt hoặc thiếu: não là NaoPro, module ray chưa nạp dù khoá con bật; khoá bật: NaoRay + CuaRay", s.startswith("NaoPro CuaPro [] NaoPro [] NaoRay CuaRay ['ray', 'lai_ray', 'ray_nao']"), s or r.stderr[-400:])
     ma = ("import sys, os; sys.path[:0] = [%r, %r]\nimport vong_pro, chon_nao\nfrom ray_nao import bat_khoa\nt = bat_khoa(vong_pro.doc_tsp)()\nfor m in ('ray', 'lai_ray', 'ray_nao'): sys.modules.pop(m)\n"
           "chon_nao.nap(t); N = os.path.abspath(%r)\n[sys.modules.pop(k) for k, m in list(sys.modules.items()) if k != '__main__' and os.path.dirname(os.path.abspath(getattr(m, '__file__', None) or '/')) == N]\n"
           "sys.path[:] = [x for x in sys.path if os.path.abspath(x or '.') != N]\n") % (D, os.path.join(D, "..", "nao"), os.path.join(D, "..", "nao")) + "print(type(vong_pro.VongPro(type('P', (), {'giu': None, 'phim': None, 'p': None, 't_space': -9.0})(), None, 'k', None, xem=True, tsp=t).nao).__name__)\n"
-    r = subprocess.run([sys.executable, "-c", ma], capture_output=True, text=True)
+    r = subprocess.run([sys.executable, "-c", ma], capture_output=True, text=True, env=_sach_env())
     xem("RAY-T1 đường trận thật: choi.nap_phong gỡ nao/ khỏi bảng tên và sys.path sau khi nạp vong_pro, khoá bật vẫn dựng được NaoRay", r.stdout.strip() == "NaoRay", r.stdout[-200:], r.stderr[-400:])
     # ---- RAY-T2
     chuan = {1: 25.5, 2: 48.5, 3: 25.5, 4: 48.5}
@@ -414,10 +419,39 @@ def kiem_buoc23():
             H = [["."] * COT for _ in range(HANG)]; goc = 91 if dich == 96 else 97; X, Y = tam(goc % COT, goc // COT)
             for q in vat: H[q // COT][q % COT] = "x"
             s = San1(X + dx, Y + dy, {q: [(a_, b_)] for q, a_, b_ in tia}, H=["".join(h) for h in H], viec=HET_VIEC); s.sk.clear()
-            def chon(self, kq, suat, giu, sach): self.dang = ("cho", dich); self.doi_ben = False; return (0.0, "cho", dich, "ca", None)
+            def chon(self, kq, suat, giu, sach): j = dich if dich in kq.sach else min(kq.sach, key=kq.sach.get); self.dang = ("cho", j); self.doi_ben = False; return (0.0, "cho", j, "ca", None)
             with patch.object(NaoPro, "_chon", chon), patch.object(NaoPro, "_dat", lambda self, *a: (0, False, "")): V = s.chay(1.5, giu, tre)
             kq.append((ten_, tre, max(v[5] for v in V), "pro_het_duong" in [k for k, _ in s.sk], (round(V[-1][1] - X), round(V[-1][2] - Y))))
     xem("RAY-C2 12 cảnh an toàn (11 cảnh của gói 1 nửa ô + hai cột cùng cháy lúc thoát) × trễ phím 0 / 8,5 / 28,5 ms, đi bằng ray trên thân có va vật: chồng tia < 316 mọi nhịp, không hết đường", all(k[2] < 316 and not k[3] for k in kq), [k for k in kq if k[2] >= 316 or k[3]])
+    # ---- X: cac ca Codex soi vong 1 (20261223_noi_ray_code_soi1.md)
+    s = San1(317, 254, {98: [(-0.01, 0.49)]}, viec=HET_VIEC); s.buoc(2); n = s.n; M = n._mang(n.san, 317, 254); q = n._ray_quet(n.san, M, 317, 254, 2, 2); d = n.cua.duyet_di(317, 254, 2, n.san, True)
+    xem("RAY-X7 đang chạy xuống ở vạch, ô bên cháy, máy ở XA: nếu bom hiện ngay ô trước mặt thì trượt vào tia (330 px²) -> cửa bác phím xuống dù không máy nào kịp tới", q == "bit" and not d[0], q, d)
+    kq = []
+    for bat in (True, False):
+        for x in range(272, 280):
+            s = San1(260, 260, {97: [(0.6, 1.2)]}, viec=HET_VIEC, bat=bat, lop=None if bat else NaoPro); s.buoc(0); n = s.n; n.san.cam_qua.add(97); n.dang = ("cho", i(9, 6)); n.cua.giu = 0
+            if bat: n.rs.nho = {}; n._ray_phim(i(9, 6), x, 260, 0)
+            kq.append((bat, x, n.cua.duyet_di(x, 260, 0, n.san, True)[0]))
+    xem("RAY-X9a ô 97 cấm qua (bom không chắc giờ nổ): đang ở ô sạch mà bấm vào đó thì cửa của ray bác đủ 8/8 vị trí, như cửa nền", not any(k[2] for k in kq), kq)
+    kq = []
+    for ms in (5, 15, 25, 35):
+        s = San1(232, 260, {i(6, q_): [(ms / 1000, 0.8)] for q_ in range(HANG)}, viec=HET_VIEC, cua=True); s.buoc(0, dt=0.0001); n = s.n; san = n.san; n.rs.nho = {}; a = n._ray_thoat(san, 232, 260, 0, True); n.now += 0.0083; n.rs.nho = {}; b = n._ray_thoat(san, 239.8, 260, 0, True); n.rs.nho = {}; c_ = n._ray_thoat(san, 239.8, 260, 0, True); kq.append((ms, a[0], b[0], c_[0]))
+    k_ = n._ray_thoat(san, 239.8, 260, 2, True), [z for z in n.rs.nho if z[0] == "thoat"]
+    xem("RAY-X10 xác nhận lối thoát lúc thả không dùng kết quả nhịp trước: hỏi ở x=232 rồi x=239,8 ra đúng bằng tìm mới; phím giữ khác thì là câu hỏi khác", all(k[2] == k[3] for k in kq) and len(k_[1]) == 2 and not hasattr(n.rs, "thoat_cu"), kq, k_[1])
+    s = San1(cx + 17, cy, {}, viec=HET_VIEC); n = s.n
+    with patch.object(NaoPro, "_chon", lambda self, *a: (setattr(self, "dang", ("mua", i(5, 6))), setattr(self, "doi_ben", False), (0.0, "mua", i(5, 6), "ca", (0, self.now, 1e18, self.now)))[2]), patch.object(NaoPro, "_dat", lambda self, *a: (0, False, "ep_goc")): V = s.chay(0.4, 2)
+    xem("RAY-X17a đứng trong ô múa mà cửa không cho thả: không đặt hẹn 300 ms lặp mỗi nhịp, không đứng yên quá 0,1 s liền", n.rs.noi.theo.hen is None and max((sum(1 for _ in g) for k, g in __import__("itertools").groupby(v[3] is None for v in V) if k), default=0) * 0.0083 <= 0.1, [v[3] for v in V])
+    from viec import QuyetDinh
+    s = San1(cx + 17, cy, {}, viec=HET_VIEC); s.buoc(2); n = s.n
+    def gia(self, ban, tam, s_, sks, giu): h = self._ray_phim(i(5, 9), self.ban.minh.x, self.ban.minh.y, giu); self.dang = ("cham", i(5, 5)); return QuyetDinh(3 if h != 3 else 2, False, "cham", i(5, 5), (i(5, 6), i(5, 5)), (i(5, 6),), 0, 1.0, True, 3, 0, "ca", "")
+    with patch.object(NaoPro, "quyet", gia): s.buoc(2)
+    xem("RAY-X4 vòng quét nhẹ đã hỏi ray rồi việc chạm máy thắng: chủ phím là bộ lái cũ, tuyến ray bị xoá ngay nhịp đó", n.rs.chu == "cu" and n.rs.noi.theo.t is None, n.rs.chu, n.rs.noi.theo.t)
+    kq = []
+    for x, giu, h in ((189.8, 0, 0), (195.8, 0, 0), (180.0, None, None), (163.0, 2, 2)): s = San1(x, 420, {}, viec=HET_VIEC, mon=True); s.buoc(giu); s.n.cua.giu = giu; kq.append((x, s.n.chan_kip(x, 420, h)))
+    s = San1(189.8, 420, {}, viec=HET_VIEC, bat=False, lop=NaoPro); s.buoc(0); kq.append(("khoa tat", s.n.chan_kip(189.8, 420, 0)))
+    xem("RAY-X22 Bóng điều khiển (T3 giây 54,22): ô 154, thân lệch 9,8 / 15,8 px đang chạy phải -> chưa được mở; đứng giữa ô, chạy dọc trên vạch -> được; khoá tắt: không đổi", [k[1] for k in kq] == [True, True, False, False, False], kq)
+    v_ = San1(cx, cy, {}, viec=("cho", "noi"), noi=False).n
+    xem("RAY-X32 danh sách việc có chữ noi mà khoá noi tắt: nối vẫn của bộ lái cũ", "noi" not in v_._ray_viec() and not v_._noi_ray(), v_._ray_viec())
     # ---- BUOC 4: noi mot qua. Vong dat tay, moi thu khac la code that (_uv_noi, lai, hen); bam = cua chac o bao roi dung o trong khoang [tha - som, han]
     def noi(dx, dy, giu, o, tha, no=0.75, toi_da=0.6, sau_bam=None, tre=0.0085, L=None, o2=None, tha2=None):
         s = San1(cx + dx, cy + dy, L or {}, viec=HET_VIEC, noi=True); n = s.n; c = n.tsp["vong"]; t0 = s.t0; bam = []
@@ -466,7 +500,7 @@ def kiem_buoc23():
     xem("RAY-V6 lịch hai quả đã duyệt: gốc nổ trôi muộn 30 ms hoặc sớm 15 ms thì giữ, sớm 30 ms hoặc thêm lệnh Space đang chờ thì duyệt lại", a == [True, True, True, False, False], a)
     # ---- bat khoa bang bien moi truong
     ma = "import sys; sys.path[:0] = [%r, %r]\nfrom vong_pro import doc_tsp\nprint(doc_tsp()['nua_o']['ray'])" % (D, os.path.join(D, "..", "nao")); r = []
-    for e in ({}, {"RAY_BAT": "1", "RAY_VIEC": "cho,mua", "RAY_CUA": "1"}): z = eval(subprocess.run([sys.executable, "-c", ma], capture_output=True, text=True, env={**{k: v for k, v in os.environ.items() if not k.startswith("RAY_")}, **e}).stdout or "{}"); r.append({k: z.get(k) for k in ("bat", "viec", "cua", "noi", "mon")})
+    for e in ({}, {"RAY_BAT": "1", "RAY_VIEC": "cho,mua", "RAY_CUA": "1"}): z = eval(subprocess.run([sys.executable, "-c", ma], capture_output=True, text=True, env=_sach_env(**e)).stdout or "{}"); r.append({k: z.get(k) for k in ("bat", "viec", "cua", "noi", "mon")})
     import json; J = json.load(open(os.path.join(D, "thong_so_pro.json"), encoding="utf-8"))["nua_o"]["ray"]
     xem("RAY-T3 biến môi trường RAY_*: không đặt thì đúng như JSON; RAY_BAT=1 RAY_VIEC=cho,mua RAY_CUA=1 thì bật đúng khoá đó", r[0] == {k: J[k] for k in r[0]} and not r[0]["bat"] and r[1] == {**r[0], "bat": True, "viec": ["cho", "mua"], "cua": True}, r)
     return ok
