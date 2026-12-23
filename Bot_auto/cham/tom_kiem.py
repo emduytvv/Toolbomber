@@ -18,7 +18,7 @@ def doc(ten, k=None):
 
 def so_nen(k):
     """các số của MỘT thư mục kết quả, để so bản mới với nền: tên ca bàn tay đạt, tổng diễn tập, tổng bàn cảnh, dính từng ca bàn trễ"""
-    s = doc("ban_tay", k) or ""; dat = {l[3:].strip() for l in s.splitlines() if l.startswith("ĐẠT")}
+    s = doc("ban_tay", k) or ""; dat = {re.sub(r"(: không lao (?:vào|qua)) \S+$", r"\1", l[3:].strip()) for l in s.splitlines() if l.startswith("ĐẠT")}      # 23/12: hai ca in kem ten viec o cuoi ("cho" / "mua"), doi qua lai giua cac luot -> bo duoi khi so
     T = [0, 0, 0]
     for f in sorted(glob.glob(os.path.join(k, "dien_tap_*.txt"))):
         z = re.search(r"^XONG (\d+) (\d+) dinh (\d+) het duong (\d+) vang (\d+)$", doc(os.path.basename(f)[:-4], k) or "", re.M)
@@ -101,6 +101,8 @@ if NEN:
     if not os.path.isdir(NEN): ra.append("SO NỀN: " + thieu(f"không thấy thư mục nền {NEN}"))
     else:
         (d0, T0, C0, tr0), (d1, T1, C1, tr1) = so_nen(NEN), so_nen(K); tut = []
+        vv = [((doc("moi_truong", k) or "VA_VAT=0").strip().split("=")[-1]) for k in (NEN, K)]
+        if vv[0] != vv[1]: tut.append(f"KHAC LUAT VA VAT: nen VA_VAT={vv[0]}, ban nay VA_VAT={vv[1]} -> cac so ban canh / dien tap KHONG so duoc")
         mat = sorted(d0 - d1)
         if mat: tut.append(f"bàn tay: {len(mat)} ca nền đạt mà bản này không còn đạt" + "".join(f"\n      {x[:110]}" for x in mat[:8]))
         for ten, a, b in zip(("dính", "hết đường", "văng"), T0, T1):
