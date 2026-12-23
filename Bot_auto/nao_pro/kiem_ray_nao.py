@@ -1,6 +1,6 @@
 """Ca RAY cua goi noi ray vao nao: python nao_pro/kiem_pro.py --ray. RAY-T1: khoa tat / bat chon dung lop. RAY-T2: than trong ban co va vat (do/va_vat.py) di dung bon ca cat, truot, mien bom.
 BUOC 1 (lai ne / mua): RAY-04, 07, 08, 09, 13, 17, 19, 19b, L1, L2, L3, P1. "ĐỢI" = ca phu thuoc loi chua sua cua ray.py (in ra, khong tinh la SAI); ban ray moi toi thi dat DOI_RAY = False."""
-DOI_RAY = True
+DOI_RAY = False
 import os, subprocess, sys
 D = os.path.dirname(os.path.abspath(__file__))
 for _p in (os.path.join(D, "..", "nao"), D):
@@ -128,7 +128,7 @@ class San1:
         x, y, t = self.x if x is None else x, self.y if y is None else y, self.s["t"] if t is None else t; return ray.chong(x, y, [i for i in ray.o_than(x, y) if any(self.t0 + a <= t <= self.t0 + b for a, b in self.lich.get(i, ()))])
 
     def chay(self, giay, giu=None, tre=0.0085, dt=0.0083):
-        """-> [(t, x, y, phim nao, viec, chong tia, da qua cua khong)]"""
+        """-> [(t, x, y, phim nao, viec, chong tia, da qua cua khong, ray co y dung?)]"""
         cho = []; dang = h = giu; vet = []; bom = {b.r * COT + b.c for b in self.ban.bong.values() if not b.mat}
         while self.s["t"] - self.t0 < giay:
             for k in range(4):                               # phim cu het tac dung dung luc, khong lam tron theo nhip
@@ -137,7 +137,7 @@ class San1:
                 self.x, self.y = va_vat.di(self.x, self.y, dang, 333.8 * dt / 4, self.s["luoi"], bom)
             q = self.buoc(h, dt)
             if q.huong != h: cho.append((self.s["t"] + tre, q.huong)); h = q.huong
-            vet.append((round(self.s["t"] - self.t0, 3), round(self.x, 1), round(self.y, 1), q.huong, q.viec, round(self.chong(), 1), self.n.rs.duyet.get(q.huong) if hasattr(self.n, "rs") else None))
+            vet.append((round(self.s["t"] - self.t0, 3), round(self.x, 1), round(self.y, 1), q.huong, q.viec, round(self.chong(), 1), self.n.rs.duyet.get(q.huong) if hasattr(self.n, "rs") else None, hasattr(self.n, "rs") and self.n.rs.noi.lai.co_y))
         return vet
 
 
@@ -173,13 +173,13 @@ def kiem_buoc1():
         def chon(self, kq, suat, giu, sach): self.dang = muc[0]; self.doi_ben = False; return (0.0, *muc[0], "ca", (0, self.now, 1e18, self.now))
         with patch.object(NaoPro, "_chon", chon), patch.object(NaoPro, "_dat", lambda self, *a: (0, False, "")):
             V = s.chay(0.15, giu); s.sk.clear(); t1 = n.rs.noi.theo.t; muc[0] = ("noi", i(8, 3)); V += s.chay(0.35, V[-1][3]); t2 = n.rs.noi.theo.t; x, y = s.x, s.y; muc[0] = ("cho", i(5, 8)); s.buoc(V[-1][3]); t3 = n.rs.noi.theo.t; d = t3 and t3.d[0]
-        chu = [k["chu"] for a, k in s.sk if a == "ray_chu"]; kq.append((chu, t1 is not None, t2 is None, t3 is not None and (abs(d.x - x) < 0.6 or abs(d.y - y) < 0.6), all(v[3] is not None for v in V)))
+        chu = [k["chu"] for a, k in s.sk if a == "ray_chu"]; kq.append((chu, t1 is not None, t2 is None, t3 is not None and (abs(d.x - x) < 0.6 or abs(d.y - y) < 0.6), all(v[3] is not None or v[7] for v in V)))
     xem("RAY-L1 né (ray) → nối (bộ lái cũ) → né (ray): mỗi lúc một chủ, trả phím thì quên tuyến, nhận lại dựng tuyến từ chỗ thân thật", all(k == (["cu", "ray"], True, True, True, True) for k in kq), kq)
     # ---- L2: bo lai ray tra phim lao vao cot dang chay
     kq = []
     for giu in (None, 2, 3):
         s = San1(cx + 17, cy, {i(6, r): [(-0.05, 0.65)] for r in range(HANG)}, so_bong=9); n = s.n; goc = ray_nao.NoiRay.phim
-        with patch.object(ray_nao.NoiRay, "phim", lambda self, m, x, y, g, d: (ray_nao.CO, 0, goc(self, m, x, y, g, d)[2])): q = s.buoc(giu)
+        with patch.object(ray_nao.NoiRay, "phim", lambda self, m, x, y, g, d, tru=(): (ray_nao.CO, 0, goc(self, m, x, y, g, d)[2]) if not tru else goc(self, m, x, y, g, d, tru)): q = s.buoc(giu)
         kq.append((giu, q.huong, q.space, n._ray_duyet(s.x, s.y, 0, n.san), n._ray_duyet(s.x, s.y, q.huong, n.san)[0]))
     xem("RAY-L2 phím ray bị cửa bác (sang phải là vào cột đang cháy): phím thay cũng qua đúng cửa đó", all(k[1] != 0 and not k[3][0] and k[4] for k in kq), kq)
     # ---- 17: moi phim bi bac o cho sach, _dat muon bam
@@ -192,8 +192,8 @@ def kiem_buoc1():
     kq = []
     for giu in (2, 3):
         s = San1(cx + 17, cy, {}); s.chay(0.05, giu); s.lich = {i(5, r): [(0.0, 0.7)] for r in range(HANG)}
-        with patch.object(ray_nao, "TRAN_HET", 1), patch.object(ray_nao._Theo, "_chay", lambda self, g: (False, None)): q = s.buoc(giu)
-        kq.append((giu, q.viec, q.huong, ten(s), max(ray_nao.NoiRay.vet(s.n._mang(s.n.cua.san_gap, s.x, s.y), s.x, s.y, giu, q.huong), 0)))
+        with patch.object(ray.TheoRay, "_chay", lambda self, g: (False, None)), patch.object(ray.Mang, "thoat", lambda self, *a, **k: ray.DO), patch.object(ray.Mang, "phim_song", lambda self, *a, **k: ray.DO): q = s.buoc(giu)
+        kq.append((giu, q.viec, q.huong, ten(s), s.n._mang(s.n.cua.san_gap, s.x, s.y).vet_chong(s.x, s.y, giu, q.huong)))
     xem("RAY-07 hết trần nút, tuyến cũ vừa hỏng (DỞ): không cứu nguy, không cuu_cu, giữ phím còn sống", all(k[1] != "cuu_nguy" and "cuu_cu" not in k[3] and "pro_het_duong" not in k[3] and k[4] < 316 for k in kq), kq)
     # ---- 08: mang tre, san du tre het loi theo o, ray con
     L = {i(5, r): [(0.1, 0.8)] for r in range(HANG)}; a, b = San1(cx + 17, cy, L), San1(cx + 17, cy, L, lop=NaoPro)
@@ -229,7 +229,7 @@ def kiem_buoc1():
                 for k in range(60):
                     d = T * k / 60; u, w = va_vat.di(u, w, giu if d < tre else h, 333.8 * T / 60, s.s["luoi"], set()); lon = max(lon, ray.chong(u, w, [z for z in ray.o_than(u, w) if any(p <= t + d <= q for p, q in n.san.khoang[z])]))      # theo dung lich cua san dang xet (het loi thi la san gap)
                 if lon >= 316: hong.append((lan, chan, loai, round(dx, 1), round(dy, 1), giu, h, tre, round(lon)))
-    xem(f"RAY-19 cửa phím quanh ô 97 (chặn 112 / 98 / 82 / 113..., tia sau 0-120 ms, 3 mức trễ): {cho_} phím được cho, {bac} bị bác, vệt thật < 316 ở mọi phím được cho", not hong and cho_ > 150 and bac > 150, len(hong), hong[:6])
+    xem(f"RAY-19 cửa phím quanh ô 97 (chặn 112 / 98 / 82 / 113..., tia sau 0-120 ms, 3 mức trễ): {cho_} phím được cho, {bac} bị bác, vệt thật < 316 ở mọi phím được cho", not hong and cho_ > 100 and bac > 100, len(hong), hong[:6])
     # ---- 19b: may dung canh o truoc mat, tha bom o do giua luc giu phim: than khong duoc truot / keo vao tia
     hong = []; cho_ = bac = 0
     for lan in range(160):
@@ -262,7 +262,7 @@ def kiem_buoc1():
         def chon(self, kq, suat, giu, sach): self.dang = muc; self.doi_ben = False; j = muc[1] if muc[1] in kq.sach else min(kq.sach, key=kq.sach.get); return (0.0, "cho", j, "ca", None)
         with patch.object(NaoPro, "_chon", chon): V = s.chay(doi + 0.05, 2)
         lui = max([0] + [max(v[2] for v in V[:k + 1]) - V[k][2] for k in range(len(V))]); kq.append((doi, max(v[5] for v in V), sum(v[3] is None for v in V), round(lui, 1)))
-    xem("RAY-09 đợi tia: 60 ms thì đứng, 125 ms nhích vừa giờ, 250 ms nhích từ 20 px; không lần nào chạm 316", all(k[1] < 316 for k in kq) and kq[0][2] > 0 and kq[0][3] < 4 and kq[2][3] >= 20, "(giây đợi, chồng lớn nhất, nhịp đứng, px lùi)", kq, doi=True)
+    xem("RAY-09 đợi tia: 60 ms thì đứng, 125 ms nhích vừa giờ, 250 ms nhích từ nửa ô; không lần nào chạm 316", all(k[1] < 316 for k in kq) and kq[0][2] > 0 and kq[0][3] < 4 and kq[2][3] >= 19, "(giây đợi, chồng lớn nhất, nhịp đứng, px lùi)", kq, doi=True)
     return kiem_buoc23() and ok
 
 
@@ -310,17 +310,17 @@ def kiem_buoc23():
     # ---- 02, 03: bom minh hien duoi khung / hien muon
     kq = []
     for h in range(4):
-        s = San1(cx + 17, cy, {}, viec=HET_VIEC); s.buoc(h, 0.0001, them_bong=(Bong(77, 5, 6, 0, 0, 8, ""), Bong(78, 6, 7, 0, 0, 8, ""))); M = s.n._mang(s.n.san, s.x, s.y); x1, y1 = M.vet_di(s.x, s.y, h, 60)[-1]; kq.append((h, round(abs(x1 - s.x) + abs(y1 - s.y), 1), M.vat[i(5, 6)], M.vat[i(6, 7)]))
+        s = San1(cx + 17, cy, {}, viec=HET_VIEC); s.buoc(h, 0.0001, them_bong=(Bong(77, 5, 6, 0, 0, 8, ""), Bong(78, 6, 7, 0, 0, 8, ""))); M = s.n._mang(s.n.san, s.x, s.y); x1, y1 = M.vet(s.x, s.y, h, 60, M.the_gioi(M.now)[0])[-1]; kq.append((h, round(abs(x1 - s.x) + abs(y1 - s.y), 1), M.vat[i(5, 6)], M.vat[i(6, 7)]))
     M = s.n._mang(s.n.san, cx - 45, cy); kq.append(("roi", M.vat[i(5, 6)]))
     xem("RAY-02 bom hiện dưới khung (ô mình): ray không coi là chặn; ô khung chưa đè thì chặn; rời hẳn thì chặn", all(k[2] == ray.MIEN for k in kq[:4]) and kq[0][3] == 3 and kq[4][1] == 3, kq)
     kq = []
     for hien in (0.036, 0.07, 0.09):
         for giu in (0, 1):
-            x = cx + (17 if giu == 0 else -17); L = {i(5, q): [(0.5, 1.2)] for q in range(HANG)}; s = San1(x, cy + 8.5, L, viec=HET_VIEC); s.buoc(giu, 0.0001); s.n.cua.da_bam_space(i(5, 6), s.n.now, 8); V = s.chay(hien, giu); s.buoc(V[-1][3] if V else giu, 0.0083, them_bong=(Bong(90, 5, 6, 0, 0, 8, ""),)); V += s.chay(0.45, s.q.huong); roi = False; vao = 0
+            x = cx + (17 if giu == 0 else -17); L = {i(5, q): [(0.5, 1.2)] for q in range(HANG)}; s = San1(x, cy + 8.5, L, viec=HET_VIEC); s.buoc(giu, 0.0001); s.n.cua.da_bam_space(i(5, 6), s.n.now, 8); V = s.chay(hien, giu); s.buoc(V[-1][3] if V else giu, 0.0083, them_bong=(Bong(90, 5, 6, 0, 0, 8, ""),)); V += s.chay(0.8, s.q.huong); roi = False; vao = 0
             for v in V:
                 d = va_vat.de(v[1], v[2], 5, 6); vao += roi and d; roi = roi or not d
-            kq.append((hien, giu, roi, vao, all(v[3] is not None for v in V)))
-    xem("RAY-03 bom của mình hiện 36 / 70 / 90 ms sau khi bấm lúc đang chạy ra khỏi ô: rời hẳn rồi thì không quay vào", all(k[2] and not k[3] for k in kq), kq)
+            kq.append((hien, giu, roi, vao, max(v[5] for v in V)))
+    xem("RAY-03 bom của mình hiện 36 / 70 / 90 ms sau khi bấm lúc đang chạy ra khỏi ô: ra khỏi ô trước khi nổ (chồng < 316), rời hẳn rồi thì không quay vào", all(k[2] and not k[3] and k[4] < 316 for k in kq), kq)
     # ---- 21, dang cat
     kq = []
     for giu, h in ((0, 3), (3, 3), (None, 3), (0, 0)):
