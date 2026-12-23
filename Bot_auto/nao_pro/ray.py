@@ -1299,7 +1299,7 @@ class TheoRay:
 
     def xoa(self):
         """về như mới: gọi lúc bắt đầu trận / hồi sinh; đồng hồ trận lùi hay nhảy quá 1 s thì `nhip` tự gọi"""
-        self.now = None; self.giu = None; self.phim_cu = None; self.hen = None; self.tru = frozenset(); self.kt = None; self.vi_tru = False; self.dat = self.ngay = False; self.bom_duoi = frozenset(); self.tt = ""; self.toi = None; self.cho = (0.0, 0.0); self.cat = 0; self.k_cat = 0;       # phim_cu = (phím trước phím đang giữ, giờ đổi); cat = 1: vừa cắt một ô, chưa qua giao điểm đủ 4 ô; k_cat = đã xét tới điểm nào của tuyến
+        self.now = None; self.giu = None; self.phim_cu = None; self.hen = None; self.tru = frozenset(); self.kt = None; self.vi_tru = False; self.dat = self.ngay = self.tim_lai = False; self.bom_duoi = frozenset(); self.tt = ""; self.toi = None; self.cho = (0.0, 0.0); self.cat = 0; self.k_cat = 0;       # phim_cu = (phím trước phím đang giữ, giờ đổi); cat = 1: vừa cắt một ô, chưa qua giao điểm đủ 4 ô; k_cat = đã xét tới điểm nào của tuyến
         self.t = None; self.ly = ""; self.dem = {}; self.hut = None; self.bo_qua = (None, 0.0); self.lui_cu = None; self.ns = 0; self.viec = None; self.den = None      # den = (đích, giờ bắt đầu ở cuối tuyến mà không có việc mới, ô để chạy vòng quanh, điểm cuối đó, hướng đầu quay của quãng nhích); viec = lần tìm tới đích đang dở (qua nhiều nhịp)
 
     def bo(self):
@@ -1361,6 +1361,18 @@ class TheoRay:
                 do = do or t is DO
         return None, "do" if do else "het"
 
+    def _con_phim(self, m, x, y, giu):
+        """mọi TUYẾN đều cần phím bị bác: còn phím ĐI nào khác bấm nhịp này rồi vẫn còn tuyến sống không (R7; nhịp sau hết bị bác). Đứng yên thì `nhip` đã xét riêng -> tuyến một nhịp | None"""
+        tru = m.tru; m.tru = frozenset()
+        try: h = next((h for h in dict.fromkeys((giu, 0, 1, 2, 3)) if h is not None and h not in tru and m.phim_song(x, y, giu, h) is True), -1)
+        finally: m.tru = tru
+        return None if h == -1 else self._mot_phim(m, x, y, h)
+
+    @staticmethod
+    def _mot_phim(m, x, y, h):
+        """tuyến chỉ dùng cho nhịp này: giữ phím h (None = đứng yên)"""
+        return Tuyen([Diem(-1, x, y, m.now, m.now, None) if h is None else Diem(-1, x + VEC[h][0] * 14.0, y + VEC[h][1] * 14.0, m.now, m.now, h)], None, None, 1)
+
     def _phan_xa(self, m, x, y, giu):
         """tìm chưa xong: chỉ cần sống tới nhịp sau. Chọn đứng yên / giữ phím / một trong 4 hướng theo VỆT THẬT, cái nào yên lâu nhất; không cái nào yên thì None"""
         for toi in (0.15, 0.08, 0.04):
@@ -1368,7 +1380,7 @@ class TheoRay:
             h = next((h for h in ((giu,) if giu is not None else ()) + tuple(h for h in range(4) if h != giu) if h not in m.tru and m.vet_yen(x, y, h, 14.0 if toi > 0.05 else 9.0, m.now + toi) and not any(a <= m.now <= b for a, b in m.lo_dau(x, y, giu, h, 14.0))), -1)
             if h != -1: break
         else: return None
-        return Tuyen([Diem(-1, x, y, m.now, m.now, None) if h is None else Diem(-1, x + VEC[h][0] * 14.0, y + VEC[h][1] * 14.0, m.now, m.now, h)], None, None, 1)
+        return self._mot_phim(m, x, y, h)
 
     def _dem(self, ten): self.dem[ten] = self.dem.get(ten, 0) + 1
 
@@ -1465,6 +1477,7 @@ class TheoRay:
         if self.tru and self.tt not in ("het", "do"):                                          # các phím còn được phép có đi nổi tuyến này không
             h = next((p.h for p in t.d[t.k:] if p.h is not None), None)
             if (h is None or h in self.tru) and (None in self.tru or not m.vung_yen([(x, y), (x, y)], 1, m.now, m.now + 0.15, (0.3, 0.3))): self.tt = "het"
+        if self.tru and self.tt == "het" and (z := self._con_phim(m, x, y, giu)) is not None: t = z; self.t = self.viec = None; self.ly = self.tt = "do"; self.toi = None      # tuyến thì hết nhưng còn phím sống qua nhịp này: chưa phải HẾT, nhịp sau tìm lại
         self.vi_tru = bool(self.tru) and self.tt == "het"                                      # HẾT chỉ vì phím bị bác: chỉ đúng trong nhịp này
         if t is not None: t.tru = self.tru; t.vet = lambda h: m.vet_chong(x, y, giu, h) if m.lua else 0.0
         return t
@@ -1499,7 +1512,11 @@ class TheoRay:
             q, _ = t.diem_doi(x, y, m.now, m.v)
             if q is None and t.d[k].h is None and t.d[k].doi and t.d[k].roi > m.now + DOI_KE: q = k
             if q is None: self.lui_cu = None; t.song = m.sua_song(t, x, y); return t
-            p = t.d[q]; t.doi = p, self._mep(m, p, h, x, y)
+            p = t.d[q]; mep = self._mep(m, p, h, x, y)
+            if mep is None:                                                                       # quanh điểm đợi chỗ nào cũng cháy trước giờ rời: bỏ tuyến, tìm lại một lần từ chỗ đang đứng
+                if not self.tim_lai: self.t = self.viec = None; self.tim_lai = True; self._dem("mep"); z = self._mot_nhip(m, x, y, giu, dich, hen); self.tim_lai = False; return z
+                mep = 3.0
+            t.doi = p, mep
         con = lambda h: (p.x - x) * VEC[h][0] + (p.y - y) * VEC[h][1]
         i = next((i for i, z in enumerate(t.d) if z is p), None); giua = bool(i) and 0 <= t.d[i - 1].n < NO and t.k >= i      # đang đi thẳng giữa ô (bị kẹp hai bên): nhích dọc chính lối đó
         if not giua and (tr := self._truc_duong(p.x, p.y)) is not None and tr != h // 2:         # tới điểm đợi theo hướng VUÔNG GÓC với đường của nó: nhích dọc ĐƯỜNG, không nhích ngang ra giữa ô
@@ -1528,7 +1545,7 @@ class TheoRay:
             if m.vung_yen([(gx - dc * (mep + 5.0), gy - dr * (mep + 5.0)), (gx - dc * (mep - 9.5), gy - dr * (mep - 9.5))], 1, m.now, p.roi, (0.3, 0.3)): return mep
         for mep in (16.0, 9.0):                                                                 # lố qua thì không yên ở đâu cả: chỉ xét chỗ sẽ đứng
             if m.vung_yen([(gx - dc * (mep + 4.0), gy - dr * (mep + 4.0)), (gx - dc * (mep - 3.0), gy - dr * (mep - 3.0))], 1, m.now, p.roi, (0.3, 0.3)): return mep
-        return 3.0                                                                              # nút p thì lần tìm đã xét là yên: đứng càng sát nó càng tốt, đừng đứng ở chỗ biết là sẽ cháy
+        return next((mep for mep in (3.0, 0.0) if m.vung_yen([(gx - dc * mep, gy - dr * mep)] * 2, 1, m.now, p.roi, (0.3, 0.3))), None)      # đứng càng sát nút p càng tốt; ngay nút cũng cháy: None
 
     def _cho_trong_o(self, m, t, x, y, giu, dich):
         """có hẹn mà đã ở trong ô đích, hết tuyến: đặt t.doi / t.lui để LaiRay nhích qua lại TRONG ô tới giờ hẹn -> đã đặt chưa"""

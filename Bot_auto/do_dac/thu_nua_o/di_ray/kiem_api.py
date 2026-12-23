@@ -309,6 +309,28 @@ def r17():
         lau = [next((t for t, u, w in nhich(x, y, h, ben, luot, h_) if dat(u, w)), 9.) for h_ in range(40)]; ca("R17c. " + ten + ": ve dai", sorted(lau)[36] < .4, "giay toi khi vao dai: giua %.2f, p90 %.2f" % (sorted(lau)[20], sorted(lau)[36]))
 
 
+def soi3():
+    """ca tay lay tu soi vong 3"""
+    kq = []
+    for giua in (True, False):                             # C2: dung ngay tren nut, phim dau bi bac: con phim khac song (R7) thi khong duoc bao HET
+        rd = random.Random(21); n = oan = 0
+        for _ in range(2500):
+            lua = [(rd.randrange(NO), a, a + .6) for a in [rd.uniform(.05, .5) for _ in range(70)]]; m = san(lua); x, y = ray.VT[rd.randrange(NO) if giua else rd.randrange(ray._D, ray.TONG)]; g = rd.choice((None, 0, 1, 2, 3)); th = ray.TheoRay(); t = th.nhip(m, x, y, g, None)
+            h = next((p.h for p in t.d if p.h is not None), None) if t is not None else None
+            if th.tt != "co" or h is None: continue
+            th = ray.TheoRay(); t = th.nhip(m, x, y, g, None, tru={h})
+            if th.tt != "het": continue
+            m.tru = frozenset(); n += 1; oan += any(m.phim_song(x, y, g, u, 400) is True for u in range(4) if u != h)
+        kq.append((n, oan))
+    ca("S3-C2. dung ngay tren nut, phim dau bi bac: con phim khac song thi khong bao HET", all(b <= .15 * a + 3 for a, b in kq), "(HET, HET oan): dung giua o %s, tren duong %s" % tuple(kq))
+    xau = n = 0
+    for _ in range(3000):                                  # C3: cho dung doi (_mep) khong duoc la cho biet se chay
+        rd = random.Random(_); m = san([(rd.randrange(NO), a, a + .5) for a in [rd.uniform(-.2, .8) for _ in range(90)]]); q = rd.randrange(ray._D, ray._G); x, y = ray.VT[q]; h = rd.randrange(4); p = ray.Diem(q, x, y, .1, rd.uniform(.2, .8), h); mep = ray.TheoRay._mep(m, p, h, x - 30 * ray.VEC[h][0], y - 30 * ray.VEC[h][1])
+        if mep is None: continue
+        n += 1; xau += not m.vung_yen([(x - ray.VEC[h][0] * mep, y - ray.VEC[h][1] * mep)] * 2, 1, 0., p.roi, (.3, .3))
+    ca("S3-C3. cho dung doi da kiem la yen toi gio roi", n > 500 and not xau, "%d cho, %d cho se chay" % (n, xau))
+
+
 def cat_dau():
     """soi vong 1 #7, ca bo sot den 760b9cc: tim tu cho dung (x, y) voi cat = 1 thi khong duoc cat o nao truoc khi qua mot giao diem du 4 o; thu ca hai ban"""
     L = ray.LOI_C; kq = []
@@ -364,5 +386,5 @@ def gio(F):
 if __name__ == "__main__":
     if "--gio" in sys.argv: gio(sys.argv[2:])
     else:
-        for f in (r1, r2, r3, r4_5, r6, r7, r8, r9, r10, r11, r12, r13, r14, soi2, soi2v, r15, r17, cat_dau, r18): f()
+        for f in (r1, r2, r3, r4_5, r6, r7, r8, r9, r10, r11, r12, r13, r14, soi2, soi2v, r15, r17, soi3, cat_dau, r18): f()
         print("TONG: %d DAT, %d SAI" % (sum(KQ), len(KQ) - sum(KQ)))
