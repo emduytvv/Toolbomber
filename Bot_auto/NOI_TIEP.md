@@ -17,6 +17,9 @@
 
 **Đã xong, chờ dùng:** soi THƯỚC vòng 2 = (B), đã phán (`tai_lieu/phan_tich/20261223_thuoc_ray_soi2.md`); slide hỏi 4 trang `tai_lieu/di_theo_ray_hoi_sau_soi.pdf` (CHƯA gửi: sẽ gộp vào slide gom).
 
+**14:55:** Codex soi THIẾT KẾ vòng 2 xong = (B), đã phán (`tai_lieu/phan_tich/20261223_thiet_ke_di_ray_soi2.md`, commit `f54d600`): phần nối não còn khoảng 20 điểm NẶNG (ai giữ quyền phím, sân thử, lây, chốt ô, quả chen, thứ tự bật khoá); vòng sửa 2 làm MỘT lượt sau khi có luật va vật + số gói 1b (nối phiên sửa `01a2a1b7-9e5f…`); soi vòng 3 là cuối. Đã nhắn agent gói 1b bổ sung (#45 sửa để sống khi lệch quá 1,5 px về phía lửa, #46 bỏ vòng 2 × 2 mặc định, tách giây đợi).
+**15:00:** `cham/tom_kiem.py` + `cham/kiem_nhanh.sh` thêm SO NỀN (#51, commit `3005709`): `KQ_NEN=do_dac/ban_ghi/kiem_nhanh/20261223_0815_nen bash cham/kiem_nhanh.sh <KQ mới> 2` → mã 1 nếu mất ca bàn tay nền đã đạt, tụt gốc nối / sát / phủ quá 2 điểm hoặc 5 % số lần, dính / hết đường thêm. Thử: nền so nền = không tụt; bản lô 27 (`0940_dikhe2`) so nền = TỤT (mất 20 ca, gốc nối 35,2 → 24,0 %, bàn trễ ca 5 dính 5 → 7).
+
 **Việc kế (tự làm, không hỏi giữa chừng)**
 1. Agent va vật xong → đọc bảng luật (câu 5), GỬI cho agent gói 1b (SendMessage `af5afb2b9de10bf5c`) để áp vào bảng cấu hình và chạy lại + làm video; cập nhật B1 của thiết kế.
 2. Thước sửa vòng 2: nối phiên sửa `01a2a1b7-9e3f…` theo phán quyết soi2 + luật va vật + đối chiếu nhãn với vệt bot ray gói 1 → soi vòng 3 (cuối) → chép thành `cham/do_ray.py`.
