@@ -1,4 +1,4 @@
-# NỐI TIẾP · não chuyên nghiệp HLM36 · cập nhật 24/12/2026 02:20 (các mục "16:30" → "24/12 02:20 LÔ 28 ĐÃ ĐÁNH XONG" trong khối 14:45 là mới nhất)
+# NỐI TIẾP · não chuyên nghiệp HLM36 · cập nhật 24/12/2026 03:25 (các mục "16:30" → "24/12 03:25 CODEX VÒNG 3 XONG" trong khối 14:45 là mới nhất)
 
 Đọc file này trước, rồi [CLAUDE.md](../CLAUDE.md) và [CHOT.md](CHOT.md) (mục 3; mục 4 các dòng 21–22/12 về nửa ô). Bản trước: `git show 40bbca6:Bot_auto/NOI_TIEP.md` (từng mốc giờ đêm 21 → sáng 22/12).
 
@@ -215,6 +215,14 @@ Soi vòng 3 (cuối) của cả hai: cần Codex (nối phiên soi `01a2a19c…`
 **24/12 02:45 Slide bản 1 xong; Codex vòng 3 đang chạy**
 - **Slide:** `tai_lieu/lo28_ket_qua.pdf` (10 trang, commit `598baa5`; nguồn `tai_lieu/slide_nguon/lo28/`: `lay.py RA.pkl` rồi `bash in.sh RA.pkl <thư mục tạm>`; chữ ở `viet.py`, trang 5 ở `trang5.py`); video `tai_lieu/di_ray/lo28_20giay.mp4` (không vào git). Claude chính đã xem cả 10 trang. CHƯA gửi người dùng: chờ sửa dòng "Kiểm an toàn chưa đủ" (trang 9) + câu dẫn trang 1 theo kết quả Codex và bàn cổng bù của ray, rồi gửi bằng SendUserFile + hỏi 4 câu (trang 10) bằng option.
 - **Codex vòng 3 (kiểm chéo bản đã đánh lô 28):** PID 50810 từ 02:42, NỐI phiên `01a2a358-fe01-7151-8988-571fca5867c2`, đề `tai_lieu/de_bai/codex_soi_noi_ray_code_v3.txt`, log `do_dac/ban_ghi/codex_log/soi_noi_ray_code3.log`, báo cáo `tai_lieu/phan_tich/20261224_noi_ray_code_soi4_codex.md` (đánh số từ 60). Lệnh nối: `bash <scratchpad>/cxr.sh <id> <tên đề> <tên log>`. Xong: PHÁN từng phát hiện vào file báo cáo, KHÔNG giao sửa (chờ người dùng).
+
+**24/12 03:25 CODEX VÒNG 3 XONG (kết luận B) · số LẮC · bản sửa đang CHUẨN BỊ ở nhánh riêng (chưa ghép, chưa đánh)**
+- **Codex** (`tai_lieu/phan_tich/20261224_noi_ray_code_soi4_codex.md`, có phán quyết; commit `ebf5b06`): đếm lại riêng ra đúng số của Claude chính (68,69 % trên đường; đứng 2,13 / 3,45 / 1,81 %); lõi C = Python (khác 0 / 4.472). **Kết luận (B): giữ `1b89389`, phải sửa trước khi dạy nối.** 3 lỗi an toàn chưa gây dính: #60 (nhớ quãng lùi `lui_cu` 30 ms không theo lịch tia), #61 (tuyến thoát ảo xuyên lõi 25 px: 1 / 4 / 3 lần), #62 (`_de_bom` cấm oan: trong lõi tính tới 24,5, cấm từ xa 15 px). #65–67: còn đứng + LẮC. #68: "dính 0" có lúc nhờ Khiên tay (bật ở 52,86 / 99,66 / 171,80; có mẫu thân chồng tia ≥ 316 px² khi đang có khiên). #71: khoá `phim` trùng tên. #69: `va_vat.py` bước 1 px.
+- **LẮC tại chỗ** (thước mới trong `cham/dung_yen.py`, khớp Codex): % pha đánh đứng · lắc · cộng: lô 26: 4,9 · 7,1 · 12,0 · lô 27: 1,9 · 12,8 · 14,7 · tập 4: 5,2 · 2,8 · 8,0 · tập 5: 10,5 · 6,7 · 17,2 · tập 6: 1,2 · 6,0 · 7,2 · **lô 28: 2,4 · 5,6 · 8,0**. Tức so với lô 27 giảm gần nửa; so với đầu đêm tổng không giảm (đứng đổi thành lắc). Cổng "không đứng yên" CHƯA đạt.
+- **Vì sao còn đứng "kẹt" (người sửa ray):** vạch dọc cụt hai đầu (tường trên, lửa dưới), sang ô trống bên cạnh phải băng qua giữa ô → trái "không vào giữa ô" → đứng. Công tắc `KET_QUA_LAN` (đi qua lại theo lối giữa hàng) đã viết, TẮT. Codex nêu cách thứ ba (đi ngang trên vạch dưới, đỉnh chồng 296 px²). HỎI NGƯỜI DÙNG (slide câu 3).
+- **Bàn cổng bù của ray `1f123b9` (sau lô):** bảy bàn 0 / 0, `so_loi` 26.826 khác 0, 187 cảnh dính 0; 1 cảnh (313) lộ lỗi thước bác phím đang sống → sửa ở `aa3ff01`.
+- **Nhánh chuẩn bị (CHƯA ghép, CHƯA đánh, chờ người dùng duyệt):** `di-ray`: `ca4c0b5` (`KET_QUA_LAN` tắt, sửa nhích vào lõi, `m.dam_loi`) → `aa3ff01` → đang làm #60, #61, #67 (người sửa ray `af5afb2b9de10bf5c`) · `noi-ray-sau28` (tạo từ `1b89389` trong cây `noi-ray`; nhánh `noi-ray` GIỮ NGUYÊN ở `1b89389` = bản lô 28): #62, #71, #69, #66, #64 (người dựng `a29deee02feb8a06b`).
+- **Slide bản 2** đang làm (agent `ad903e90753f17b7c`): thêm lắc, Codex, bàn bù, Khiên tay (lô 28: 5 lần, 3 ích; lô 27: 2 lần), câu 3 đúng ca "vạch cụt hai đầu", đề xuất câu 1 = B (sửa tiếp phần đi). Xong: Claude chính xem lại trang đổi → SendUserFile → hỏi 4 câu bằng option → chờ.
 
 **Việc kế (tự làm, không hỏi giữa chừng)**
 1. Agent va vật xong → đọc bảng luật (câu 5), GỬI cho agent gói 1b (SendMessage `af5afb2b9de10bf5c`) để áp vào bảng cấu hình và chạy lại + làm video; cập nhật B1 của thiết kế.
