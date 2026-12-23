@@ -1,0 +1,101 @@
+Gộp 20261223_202908 · BN 88.267 s · SẠCH: trễ p50 / p95 13 / 18 ms, lệch p95 20 px, im gói lâu nhất 0.08 s, máy chủ sửa vị trí 0 lần, đứt mẫu > 60 ms 0 lần (lâu nhất 0 ms)
+  THIẾU MẪU TÚI · giây 52.542
+
+BN bộ nhớ · GH ghép lệnh với bản ghi · TK bot tự khai. Giây và % thời gian lấy trung vị.
+                                                             GỘP
+
+[KẾT QUẢ]
+BN Thắng suy từ cờ gục                             1/1 (100.0 %)
+BN Mình gục                                          0/1 (0.0 %)
+BN Máy chết                                                    4
+BN Mình chạm khi máy gục                                       4
+BN Máy khác chạm                                               0
+BN Chưa rõ ai hạ                                               0
+BN Giây mình hạ máy đầu                              55.17 (n=1)
+BN Giây thắng                                        88.27 (n=1)
+
+[TẤN CÔNG]
+BN CHÍNH · nhốt do bom mình / phút      6.12 (9 lần / 1.47 phút)
+BN Nhốt · mình                                                 9
+BN Nhốt · máy                                                  6
+BN Nhốt · chung                                                1
+BN Nhốt · mồi                                                  0
+BN Nhốt · chưa rõ                                              5
+BN Bào khiên do bom mình / phút         0.00 (0 lần / 1.47 phút)
+BN Bào · mình                                                  0
+BN Bào · máy                                                   0
+BN Bào · chung                                                 3
+BN Bào · mồi                                                   0
+BN Bào · chưa rõ                                               2
+GH Máy dính · tranh chấp đòn                                   0
+BN Nhốt → gục / mọi nhốt                           4/21 (19.0 %)
+BN Nhốt → gục (s)                                     2.37 (n=4)
+BN Mình chạm hạ / mọi nhốt                         4/21 (19.0 %)
+BN Nhốt → mình chạm hạ (s)                            2.37 (n=4)
+TK Chạm chết / lần nhắm                             2/6 (33.3 %)
+
+[NỐI BOM]
+GH Gốc múa đã nối                                  4/19 (21.1 %)
+GH Lệnh múa rơi                                                0
+GH Quả cuối ≤ 0,35 s                                 0/4 (0.0 %)
+GH Đời quả cuối (s)                                   0.43 (n=4)
+GH Quả cuối phủ mới                                  0/4 (0.0 %)
+GH Mọi quả nối ≤ 0,35 s                              0/6 (0.0 %)
+GH Đời mọi quả nối (s)                                0.47 (n=6)
+GH Mọi quả nối phủ mới                               0/6 (0.0 %)
+GH Phủ mới · chỉ lệnh đúng ô                         0/6 (0.0 %)
+GH Ghép lệch một ô                                             0
+GH Quả nối vào gốc máy                                         2
+GH Lệnh nối rơi                                                0
+GH Có bóng, chưa xác nhận nối                                  0
+TK Vòng 1 / 2 / ≥3 quả                                 2 / 2 / 0
+
+[GIỮ MẠNG]
+BN DÍNH                                                        0
+BN Bị nhốt                                                     0
+BN Mất khiên tự động                                           0
+BN Dính ghép từng lượt (phân nguồn)                            0
+BN Dính do bom mình                                            0
+BN Dính do bom máy                                             0
+BN Dính chưa rõ                                                0
+BN Hết đường (chưa đo)                                         —
+TK Hết đường tự khai                                           0
+BN Kim trừ kèm thoát                                           0
+BN Chết trước khi kịp Kim                                      0
+BN Thoát không trừ Kim                                         0
+TK Pet cứu                                                     0
+
+[NHỊP]
+BN Thời lượng hợp lệ (s)                             88.24 (n=1)
+BN % thời gian có bóng mình                          79.93 (n=1)
+BN Đứng yên tổng (s)                                 12.45 (n=1)
+BN Đứng yên lâu nhất (s)                              1.72 (n=1)
+BN Giây máy dính bom mình đầu tiên                    9.89 (n=1)
+TK Giây đòn đầu ngoài farm                           26.81 (n=1)
+
+[MÓN] Dùng theo túi BN, trừ đổi đồ. Nguồn đầu dòng áp dụng cho hiệu quả.
+BN Lò xo                 Gộp dùng 0 · ích 0 · phí 0 · chưa rõ 0
+BN Khiên đội             Gộp dùng 0 · ích 0 · phí 0 · chưa rõ 0 · hết trong tia 0
+BN Khiên                 Gộp dùng 1 · ích 1 (100.0 %) · phí 0 · chưa rõ 0 · hết trong tia 0
+BN Keo dính              Gộp dùng 3 · ích — · phí — (chưa đo)
+GH Bóng điều khiển       Gộp dùng 3 · có nổ 3 · ích 0 (0.0 %) · gặp khiên 2 · phí 1 · chưa rõ 0 · cùng mẫu 0 · nhốt 0 · chỉ bào 0 · có tranh chấp 0 · tự dính 0
+GH Đinh bẫy              Gộp dùng 3 · có nổ 3 · ích 3 (100.0 %) · gặp khiên 0 · phí 0 · chưa rõ 0 · cùng mẫu 0 · nhốt 3 · chỉ bào 0 · có tranh chấp 0 · tự dính 0
+GH Phi tiêu              Gộp ném 0 · có nổ 0 · nổ do tiêu 0 · ích 0 · gặp khiên 0 · phí 0 · chưa rõ 0 · cùng mẫu 0 · nhốt 0 · chỉ bào 0 · có tranh chấp 0 · tự dính 0
+BN Nhân sâm              Gộp dùng 1 · ích — · phí — (chưa đo) · trước 5 s 1/1 · giây [0.217]
+BN Radar                 Gộp dùng 3 · ích — · phí — (chưa đo) · trước 5 s 1/1 · giây [1.742, 31.141, 60.816]
+BN Khiên tự động         Gộp dùng 0 · ích — · phí — (chưa đo)
+BN Khoan                 Gộp dùng 3 · ích — · phí — (chưa đo) · trước 5 s 1/1 · giây [0.525, 1.133, 1.442]
+BN Vỏ chuối              Gộp dùng 1 · ích — · phí — (chưa đo)
+BN Kim                   Gộp dùng 0 · ích 0 · phí 0 · chưa rõ 0
+BN Bẫy chuột             Gộp dùng 0 · ích — · phí — (chưa đo)
+BN Kính soi              Gộp dùng 0 · ích — · phí — (chưa đo) · trước 5 s 0/1 · giây []
+BN Khiên tự động đôi     Gộp dùng 0 · ích — · phí — (chưa đo)
+BN Món mang mà không dùng (chỉ trận sạch)
+    20261223_202908 Lò xo, Khiên đội, Phi tiêu, Khiên tự động, Kim, Bẫy chuột, Kính soi, Khiên tự động đôi
+
+Dấu SHA-256 của thước
+quy_tac.json 4314f55ab5b25c29a1742968a0f6855db4ed496cfc1f99f79eb9561c5ccdf4f6
+bang_diem.py 584c0e0a6db1f77ffefabb27308b3581f850895004d22158e435b7ac4f3d8059
+sach_mang.py acc198f40ebb5085624d539a3988b93bd8acd25bf18de4479585b0f4d0b18dc5
+ghi.py 8a1dbbee7e2eccf0dc078d62ecc13b4f893a45d2a33a9e456922c6e791111dfe
+doc_game.py a2fcede81ce9d6c334ce8a549af632dba3298cd2c66bf692dcb99071a3b24995
