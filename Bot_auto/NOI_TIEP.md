@@ -1,4 +1,4 @@
-# NỐI TIẾP · não chuyên nghiệp HLM36 · cập nhật 23/12/2026 23:50 (các mục "16:30" → "23:50 QUY TẮC QUA ĐÊM" trong khối 14:45 là mới nhất)
+# NỐI TIẾP · não chuyên nghiệp HLM36 · cập nhật 24/12/2026 00:35 (các mục "16:30" → "24/12 00:35 QUA ĐÊM" trong khối 14:45 là mới nhất)
 
 Đọc file này trước, rồi [CLAUDE.md](../CLAUDE.md) và [CHOT.md](CHOT.md) (mục 3; mục 4 các dòng 21–22/12 về nửa ô). Bản trước: `git show 40bbca6:Bot_auto/NOI_TIEP.md` (từng mốc giờ đêm 21 → sáng 22/12).
 
@@ -184,6 +184,13 @@ Soi vòng 3 (cuối) của cả hai: cần Codex (nối phiên soi `01a2a19c…`
 - **KHÔNG push GitHub, KHÔNG chạy `dong_bo_icloud.sh`** (người dùng: "Chưa, đợi tôi báo dừng").
 - Game: HLM36 PID 10274 đang ở sảnh. Mất phiên / game tắt thì dừng, không tự đăng nhập; chỉ mở lại bằng `dylib/mo_game.sh 1` nếu game tự thoát.
 - **CPU (người dùng 23:47: "cpu quá 50 r kìa"):** lúc đó 9 tiến trình Python nặng (5 cái `yen.py` của người dựng chạy KHÔNG qua `nang.sh`). Đã bật lại bộ canh `do_dac/giu_cpu.py --so 4 --tran 50 --gio 10` (PID 74743, log `do_dac/ban_ghi/giu_cpu_dem.log`, hết ~09:47 ngày 24/12; bộ cũ PID 52288 đã hết giờ). Đã nhắc hai agent: mỗi bên tối đa 2 việc nặng, mọi lệnh nặng qua `nang.sh`, đo giờ thì chạy một mình. Trước trận tập / lô 28: kiểm `ps` không còn Python nặng nào chạy ngoài `nang.sh` (cổng trận chỉ chặn được việc đi qua `nang.sh`).
+
+**24/12 00:35 QUA ĐÊM: bản ứng viên (2) `2b114d0`, trận tập 5, một lỗi chặn lô mới**
+- Ray `4a6e3f2` (nhánh `di-ray`): hết đứng yên khi đợi (lùi dọc vạch rồi về kịp giờ, đi tuần, chỉ đứng khi kẹt); bàn giao mục 13, 14 (`76ce4ed`). Bàn giả: đứng yên 6,19 → 1,04 %; bảy bàn cổng 0 / 0; đảo chiều nhanh 2,23 → 2,63 lần / giây. `QUAY_GIUA_DOAN` để TẮT (cần hỏi người dùng).
+- Ứng viên (2) `2b114d0` (nhánh `noi-ray`): ray `4a6e3f2` + lõi C; sửa 37, 38, 39, #8, #11; luật đợi mới (`toi_doi`, tuần trên vạch, `ray_cho_buoc`, giữ đích 0,4 s); bỏ `_lam_moi`; `ray_bat` ghi lõi C, `ray_dem` mỗi 10 s. Bàn: 187 cảnh dính 0 / hết đường 1; đứng yên lúc ray lái 1,9 / 1,0 % (`c9153b4`: 7,1 / 4,9); p99 phát lại +2,0 / +1,7 ms; gốc nối 25,7 %.
+- **Trận tập 5** (`20261224_001646_pro.jsonl.gz`, `tap_ray_5.log`, `tap_ray_5_thuoc.txt`): dính 0, nhốt 0, 4 máy chết, thắng 169 s; **% trên đường 69,6**; ở liền một ô > 0,3 s 25,0 % (tập 4: 26,8); lõi C có chạy; mẫu → phím p99 11,3 ms. MẠNG KHÔNG SẠCH (im gói 1,53 s) nên `bang_diem.py` không chấm. Còn đứng: `phan_tram_dung` 7,1 (tập 4: 5,2); `ray_dem` có cửa sổ 10 s đứng vì "kẹt" 76–153 nhịp / ~800; `ray_cho_buoc` 25 lần, có lần đợi 3,4–3,9 s; `nhip_het_duong` 103.
+- **LỖI CHẶN LÔ (người soi vòng 3, Claude chính đã mở code):** `ray.py` ~1601–1608: `_mep` trả 0.0 mà ba cách lùi không được thì biến vòng lặp sót `mep = 16.0` → đợi cách nút 16 px ở chỗ sắp cháy (cảnh 675). 37, 38, 39: HẾT. Báo cáo soi vòng 3 đang viết: `tai_lieu/phan_tich/20261224_noi_ray_code_soi3.md`.
+- **Đang chạy (00:35):** người sửa ray `af5afb2b9de10bf5c` sửa lỗi `mep` + ca kiểm → báo mã · người dựng `a29deee02feb8a06b` mổ đứng yên trận tập 5 rồi ghép bản vá ray → ứng viên (3) · người soi `a354eafa19313158f` soi tiếp RAY-19b + luật đợi. **Kế:** ứng viên (3) → 1 trận tập → LÔ 28 (`--so 3`, log `lo28.log`). Bộ canh CPU PID 74743.
 
 **Việc kế (tự làm, không hỏi giữa chừng)**
 1. Agent va vật xong → đọc bảng luật (câu 5), GỬI cho agent gói 1b (SendMessage `af5afb2b9de10bf5c`) để áp vào bảng cấu hình và chạy lại + làm video; cập nhật B1 của thiết kế.

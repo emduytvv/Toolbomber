@@ -1,0 +1,83 @@
+Gộp 20261224_001646 · BN 169.141 s · KHÔNG SẠCH (im gói 1.53 s >= 1.0): trễ p50 / p95 11 / 79 ms, lệch p95 22 px, im gói lâu nhất 1.53 s, máy chủ sửa vị trí 0 lần, đứt mẫu > 60 ms 0 lần (lâu nhất 0 ms)
+
+BN bộ nhớ · GH ghép lệnh với bản ghi · TK bot tự khai. Giây và % thời gian lấy trung vị.
+                                                             GỘP
+
+[KẾT QUẢ]
+BN Thắng suy từ cờ gục                                         —
+BN Mình gục                                                    —
+BN Máy chết                                                    —
+BN Mình chạm khi máy gục                                       —
+BN Máy khác chạm                                               —
+BN Chưa rõ ai hạ                                               —
+BN Giây mình hạ máy đầu                                        —
+BN Giây thắng                                                  —
+
+[TẤN CÔNG]
+BN CHÍNH · nhốt do bom mình / phút                             —
+BN Nhốt · mình                                                 —
+BN Nhốt · máy                                                  —
+BN Nhốt · chung                                                —
+BN Nhốt · mồi                                                  —
+BN Nhốt · chưa rõ                                              —
+BN Bào khiên do bom mình / phút                                —
+BN Bào · mình                                                  —
+BN Bào · máy                                                   —
+BN Bào · chung                                                 —
+BN Bào · mồi                                                   —
+BN Bào · chưa rõ                                               —
+GH Máy dính · tranh chấp đòn                                   —
+BN Nhốt → gục / mọi nhốt                                       —
+BN Nhốt → gục (s)                                              —
+BN Mình chạm hạ / mọi nhốt                                     —
+BN Nhốt → mình chạm hạ (s)                                     —
+TK Chạm chết / lần nhắm                                        —
+
+[NỐI BOM]
+GH Gốc múa đã nối                                              —
+GH Lệnh múa rơi                                                —
+GH Quả cuối ≤ 0,35 s                                           —
+GH Đời quả cuối (s)                                            —
+GH Quả cuối phủ mới                                            —
+GH Mọi quả nối ≤ 0,35 s                                        —
+GH Đời mọi quả nối (s)                                         —
+GH Mọi quả nối phủ mới                                         —
+GH Phủ mới · chỉ lệnh đúng ô                                   —
+GH Ghép lệch một ô                                             —
+GH Quả nối vào gốc máy                                         —
+GH Lệnh nối rơi                                                —
+GH Có bóng, chưa xác nhận nối                                  —
+TK Vòng 1 / 2 / ≥3 quả                                         —
+
+[GIỮ MẠNG]
+BN DÍNH                                                        —
+BN Bị nhốt                                                     —
+BN Mất khiên tự động                                           —
+BN Dính ghép từng lượt (phân nguồn)                            —
+BN Dính do bom mình                                            —
+BN Dính do bom máy                                             —
+BN Dính chưa rõ                                                —
+BN Hết đường (chưa đo)                                         —
+TK Hết đường tự khai                                           —
+BN Kim trừ kèm thoát                                           —
+BN Chết trước khi kịp Kim                                      —
+BN Thoát không trừ Kim                                         —
+TK Pet cứu                                                     —
+
+[NHỊP]
+BN Thời lượng hợp lệ (s)                                       —
+BN % thời gian có bóng mình                                    —
+BN Đứng yên tổng (s)                                           —
+BN Đứng yên lâu nhất (s)                                       —
+BN Giây máy dính bom mình đầu tiên                             —
+TK Giây đòn đầu ngoài farm                                     —
+
+[MÓN] Dùng theo túi BN, trừ đổi đồ. Nguồn đầu dòng áp dụng cho hiệu quả.
+BN Món mang mà không dùng (chỉ trận sạch)
+
+Dấu SHA-256 của thước
+quy_tac.json 4314f55ab5b25c29a1742968a0f6855db4ed496cfc1f99f79eb9561c5ccdf4f6
+bang_diem.py 584c0e0a6db1f77ffefabb27308b3581f850895004d22158e435b7ac4f3d8059
+sach_mang.py acc198f40ebb5085624d539a3988b93bd8acd25bf18de4479585b0f4d0b18dc5
+ghi.py 8a1dbbee7e2eccf0dc078d62ecc13b4f893a45d2a33a9e456922c6e791111dfe
+doc_game.py a2fcede81ce9d6c334ce8a549af632dba3298cd2c66bf692dcb99071a3b24995
