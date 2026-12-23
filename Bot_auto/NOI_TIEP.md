@@ -1,6 +1,59 @@
-# NỐI TIẾP · não chuyên nghiệp HLM36 · cập nhật 23/12/2026 ~11:05
+# NỐI TIẾP · não chuyên nghiệp HLM36 · cập nhật 23/12/2026 13:40
 
 Đọc file này trước, rồi [CLAUDE.md](../CLAUDE.md) và [CHOT.md](CHOT.md) (mục 3; mục 4 các dòng 21–22/12 về nửa ô). Bản trước: `git show 40bbca6:Bot_auto/NOI_TIEP.md` (từng mốc giờ đêm 21 → sáng 22/12).
+
+## ★★★ TÓM TẮT 23/12/2026 13:40 (GIỜ THẬT) — ĐỌC MỤC NÀY LÀ ĐỦ; các mục "★" bên dưới là nhật ký, chỉ tra khi cần
+
+**Chú ý giờ:** các mốc giờ ghi hôm nay SAU 11:05 trong file này, CHOT.md, SO_DO.md, CLAUDE.md ("~11:45" … "~16:40") là giờ Claude ƯỚC, chạy nhanh hơn đồng hồ: mọi việc đó thật ra diễn ra trong khoảng 11:05 → 13:40. Thứ tự đúng, giờ sai. Từ nay lấy giờ bằng lệnh `date`.
+
+**Đang ở đâu:** người dùng đã chốt hướng **"ĐI THEO RAY"** (viết lại tìm đường), xem slide 10 trang, nói "PHÂN TÍCH ỔN RỒI ... BẮT ĐẦY LÀM ĐI". Đang làm gói 0 + gói 1 + soi thiết kế. **Chưa dòng nào của não đang đánh bị sửa**; `bot-auto` vẫn là nền. Người dùng đang ĐIỀU PHỐI cùng: mỗi vòng bàn + đánh giá, giải thích phải có hình.
+
+**Đang chạy lúc 13:40**
+| Việc | Mã | Ra ở đâu |
+|---|---|---|
+| Codex soi thiết kế (vòng 1) | phiên `01a2a19c-d0df-75b1-b43a-80738c754541`, PID bọc 53630 | `tai_lieu/phan_tich/20261223_thiet_ke_di_ray_soi1.md` (đang viết dần; đủ khi có `<!-- DU -->`), log `do_dac/ban_ghi/codex_log/soi_thiet_ke_di_ray.log` |
+| Agent Opus GÓI 1: tìm đường + lái theo ray chạy NGOÀI não, đo, video | `a2cf0c89840a82124` (bắt đầu ~13:10, tối đa ~2 h 30) | cây `/Users/duy/Toolbomber/.claude/worktrees/di-ray` nhánh `di-ray` (`nao_pro/ray.py`, `lai_ray.py` đã có, chưa commit); video `tai_lieu/di_ray/goi1_*.mp4`; bàn giao `tai_lieu/ban_giao/ray_goi1_ban_giao.md` |
+| Bộ canh CPU | PID 52288 (6 giờ từ ~13:05) | `do_dac/ban_ghi/giu_cpu.log` |
+Game (PID 10274, phòng 477) người dùng đang TỰ chơi thử: **không đụng, không chạy trận tập khi chưa hỏi.**
+
+**Người dùng chốt hôm nay** (nguyên văn + chi tiết: CHOT.md mục 3, dòng "★ ĐI THEO ĐƯỜNG NÂNG CAO NHƯ ĐI TRÊN RAY" và các dòng con)
+1. Viết lại tìm đường: bot chạy trên ĐƯỜNG CỐ ĐỊNH như ray, chỉ rẽ ở giao điểm. Không vá tiếp kiểu "tìm theo ô rồi dịch chỗ đứng".
+2. **Mỗi ô có 3 đường: trái, phải, dưới; mép trên không có** (người dùng tự test trong game). Đường là vạch cố định, không phải dải: trái / phải cách đường kẻ cột 3 px, dưới cách đường kẻ hàng 7,5 px (tính theo điểm xếp ô (x, y + 4)). Ô bên / ô chéo là tường, thùng, bom thì mất đường phía đó.
+3. Được rời đường CHỈ khi: hai bên chặn ở đúng đoạn đó · nhặt món · chạm máy bị nhốt + Đinh · **rẽ ở giao điểm thiếu một ô thì cắt qua giữa ô đúng MỘT ô (chọn A)**. Ngoài ra là lỗi, đếm.
+4. Tia KHÔNG BAO GIỜ là lý do vào giữa ô (một bên cháy: ở trên đường; hai ô cùng cháy: chạy dọc theo đường).
+5. Thả bom ngay trên đường; tới sớm được chờ ngắn trên đường (≤ ~0,3 s). Trạng thái thường = luôn đang nối 2–3 gốc; hết thật thì chạy quanh đoạn vừa nối.
+6. Ngang = dọc. KHÔNG thêm luật giữ đích (đích đổi 9,2 lần / s người dùng coi là không liên quan): move phải tự chịu, đổi đích thì tới giao điểm kế mới rẽ.
+7. Thêm thước: rời đường không lý do · đổi hướng mỗi giây · đoạn chạy thẳng mức giữa.
+8. Tách `CHOT_BOSS.md`: boss TẠM HOÃN, tập trung pro.
+
+**Lời dặn về cách làm (mới hôm nay, đã ghi CLAUDE.md)**
+- Giải thích / hỏi điều phức tạp: PHẢI có hình, ví dụ từ trận thật; câu hỏi cách chơi cần hình thì làm slide PDF. Điều quan trọng khác với cách người dùng nghĩ phải BÁO SỚM (ca gốc: nửa ô chỉ 3 phía).
+- MỌI agent Opus high. Hỏi dạng option (AskUserQuestion); người dùng hay trả lời tự do, đọc kỹ.
+- "CHƯA LÀM VẪN ĐANG THẢO LUẬN" = chưa CODE; KHÔNG có nghĩa dừng làm slide / hình (Claude đã hiểu nhầm một lần).
+- **Quy ước vẽ MỚI (người dùng duyệt; SO_DO.md mục L):** vẽ theo điểm (x, y + 4), mỗi ô 3 vạch mảnh, phía dưới đường kẻ hàng không vẽ gì. Hình mẫu `tai_lieu/di_ray/ba_phia_cua_o.png`; script đúng quy ước: `do_dac/thu_nua_o/di_ray/ve_slide.py`, `ve_ba_phia.py`. Script cũ (`video.py`, `cham/mat_do.py`, `di_ray/ve.py`) còn vẽ kiểu cũ. Claude đã vẽ sai đường nâng cao BA lần: mở hình ra kiểm trước khi gửi.
+- Codex trên máy này: `codex` là hàm zsh → trong `bash -c` gọi `$(ls -td ~/.vscode/extensions/openai.chatgpt-*/bin/macos-aarch64/codex | head -1)` + `-s workspace-write`; trước đó GỌI skill `codex-soi`.
+- Đọc PDF bằng công cụ Read không được (thiếu pdftoppm): đổi trang ra PNG bằng Quartz (mẫu ở `scratchpad/kiem_slide`, mất thì viết lại ~15 dòng).
+
+**Số đã đo (lô 27, pha đánh 371 s; lô 26 trong ngoặc)**
+- Thước cũ: nửa ô 51,4 % (28,0). Đổi hướng 18,4 lần / s (14,0); đoạn thẳng mức giữa 8,6 px (10,9); tốc 333 px/s.
+- THƯỚC NHÁP mới `do_dac/thu_nua_o/di_ray/do_ray_nhap.py` (agent `a5bc09144cf71ddf5`, tự kiểm 42 / 42, Claude chính đã chạy lại, CHƯA vào `cham/`): rời đường KHÔNG LÝ DO 341 lần = 55,2 / phút (488 = 50,5); chạy trên đường 3,7 ô thì rời vô lý một lần (1,9); cắt đúng một ô 12; cắt quá một ô 63; "đường cụt" 6 (3); % quãng sát đường cố định 45,8 (dọc 57,7 · ngang 29,8). Số "149 lần" buổi sáng là đếm kiểu cũ (chỉ bậc thang, tha tia + sát giờ). Phụ thuộc ngưỡng (239–477): chỉ để so hai bản cùng thước.
+- Não đổi đích 9,2 lần / s, giữ một đích mức giữa 0,06 s (phát lại; `scratchpad/dich/`). Giao điểm đủ 4 ô 78 %, thiếu đúng 1 ô 18 %.
+- Hình minh hoạ đi theo ray (chưa phải não thật): đoạn 2 đổi hướng 33 → 11 (thật ra ~17 vì 3 chỗ rẽ sát bom không đi được), đoạn 3: 49 → 10.
+
+**File chính của việc này**
+- Thiết kế (đã gom điều chốt, commit `12dc93c`): `tai_lieu/thiet_ke/di_theo_ray.md` (B11 = các gói 0–5). Slide người dùng đã duyệt: `tai_lieu/di_theo_ray_duyet.pdf` (10 trang; nguồn `tai_lieu/slide_nguon/di_ray_viet.py`). Bản ngắn `di_theo_ray_ban_ngan.pdf` còn hình CŨ, đừng dùng.
+- Hình giải thích: `tai_lieu/di_ray/` (`ba_phia_cua_o.png`, `than_cham_bom.png`, `hai_duong_doc_mot_duong_ngang.png` (kiểu vẽ cũ), `doan2/3_ray_ba_duong.png`).
+- Đề bài: `tai_lieu/de_bai/agent_ray_goi1.md`, `agent_thuoc_ray_nhap.md`, `agent_thiet_ke_di_ray_gom.md`, `agent_slide_di_ray.md`, `codex_soi_thiet_ke_di_ray.txt`.
+- Script đo / vẽ: `do_dac/thu_nua_o/di_ray/` (`ray_*.py` của agent thiết kế, `tuyen.py` + `dich.py` của agent hình, `do_ray_nhap.py`), `do_dac/thu_nua_o/ly_do_ngoai_khe/` (`doan.py`, `lydo_bac.py`).
+
+**Việc kế, theo thứ tự**
+1. **Codex soi xong** → đọc báo cáo, PHÁN từng phát hiện (mục "Phán quyết Claude chính" cuối báo cáo). Lỗi kỹ thuật ĐÚNG: giao sửa thiết kế (agent Opus mới / phiên Codex khác). Đụng lối chơi hoặc điều đã chốt: hỏi người dùng (option + hình). Trần 3 vòng.
+2. **Thước:** sau ý Codex (câu 5 của đề soi) → Claude chính duyệt `do_ray_nhap.py`, chép thành `cham/do_ray.py`, ghi vào `ke_hoach_pro_v2.md`.
+3. **Gói 1 nộp** → mở PNG / video kiểm (đúng quy ước 3 đường), số lần chồng tia ≥ 316 px² PHẢI = 0, commit ở nhánh `di-ray`, gửi video cho người dùng (SendUserFile) và BÀN. Hỏi kèm, có hình: ca "đường cụt" (ô bên trống nhưng đường ở đó cụt vì thiếu ô chéo → đi thẳng qua giữa ô đúng đoạn đó; Claude tạm coi là "hai bên chặn"; ca gọn để vẽ: trận 040723 giây 43,43); và có muốn ảnh chụp game THẬT vẽ đè đường không (cần một trận tập ~4 phút khi người dùng dùng game xong).
+4. Người dùng duyệt gói 1 → **gói 2**: nối ray vào não sau công tắc `nua_o.ray` (múa, né, nhặt, đòn lẻ; nối vẫn cách cũ), agent Opus trong nhánh `di-ray` → bàn tay → `cham/kiem_nhanh.sh` (so nền `do_dac/ban_ghi/kiem_nhanh/20261223_0815_nen`) → Codex soi (NỐI phiên `01a2a19c…`) → nhắn người dùng mở game → **lô 28 = 3 trận CHỈ bản mới**, bảng từng món → bàn. Rồi gói 3 (nối trên ray), 4 (bỏ chờ / lắc), 5 (món).
+5. Treo: ba câu của thiết kế (2 hay 3 quả gốc, cỡ vòng chạy lúc hết việc, thả bom xong rẽ ngay) hỏi ở gói 3–4; bot dồn 65 % nửa dưới sân; Bóng điều khiển 0 / 9; `bit.no_lay`; nhánh cũ `di-khe-sua` `d531ce2` và `nua-o-goi2-tach` `3f4a1a1` (chưa gộp; ray thay `di_khe` nên có thể bỏ, phần nối bom xem lại ở gói 3); nợ Codex soi Đinh góc. Người dùng báo dừng mới commit + push + `bash dong_bo_icloud.sh day` (CHƯA push, ~95 commit).
+
+**Mã để nối:** gói 1 `a2cf0c89840a82124` · thước nháp `a5bc09144cf71ddf5` · gom thiết kế `a7854ca10909ce43b` · thiết kế bản đầu `a7b0d3debe02b4171` · slide `aa3a3e32d099e7cd2` · hình đầu `abc19e9249842799f` · Codex soi thiết kế `01a2a19c-d0df-75b1-b43a-80738c754541` (cũ: soi `di_khe` `01a2a046…`, soi nối `01a2a084…`).
 
 ## ★ 23/12 ~16:10 — NGƯỜI DÙNG BẢO BẮT ĐẦU LÀM ("SLIDE 10 TRANG ... PHÂN TÍCH ỔN RỒI ... TỪ NAY CÁC AGETN Ở OPUSHIGH HẾT NÉH,BẮT ĐẦY LÀM ĐI"); ba agent Opus high đang chạy
 
@@ -55,7 +108,7 @@ Nguyên nhân đọc từ `nao_pro/di_khe.py` (bản 76d4c56):
 
 Đề xuất đang bàn: tìm đường thẳng trên MẠNG ĐƯỜNG KẺ (ray), lên đường thì chạy tới giao điểm mới rẽ, rời giữa chừng phải có lý do trong danh sách; nhắm đúng đường kẻ. CHỜ người dùng chọn hướng (viết lại / vá có khoá), duyệt danh sách lý do được rời đường, và nói pro có chạy trên đường ngang không.
 
-## ★★★ TÓM TẮT 23/12/2026 ~11:05 — ĐỌC MỤC NÀY LÀ ĐỦ (mục dưới là nhật ký từng giờ, chỉ tra khi cần)
+## (CŨ, sáng 23/12) TÓM TẮT ~11:05: lô 27 và các nhánh di_khe; chỉ tra khi cần
 
 **Đang ở đâu:** lô 27 đã đánh, đi nửa ô đạt **51,4 %** ở trận thật (đích tạm 50 %). Đang BÀN với người dùng cách sửa tiếp. Không có agent, Codex, bộ lọc hay lô nào đang chạy.
 
