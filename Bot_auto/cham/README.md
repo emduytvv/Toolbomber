@@ -129,3 +129,5 @@ Xong: `<thư mục>/tom_tat.txt`, dòng cuối `XONG ma N` (0 không thấy lỗ
 % thời gian ĐỨNG YÊN theo vị trí trong bản ghi trận thật: mẫu không dịch quá 1 px trong ±40 ms, tính từ lúc `ray_bat` tới hết trận (chưa trừ lúc bị nhốt).
 `python cham/dung_yen.py do_dac/ban_ghi/<trận>_pro.jsonl.gz ...` in: % đứng yên, số đợt ≥ 0,3 s, 5 đợt dài nhất (giây dài, giây bắt đầu).
 Đối chiếu 24/12: trận 231154 ra 5,2 %, trận 001646 ra 10,5 %, khớp script phát lại của người dựng (`yent5.py`). Số nền các trận tập: 192420 6,1 · 202908 6,6 · 212222 2,4 · 231154 5,2 · 001646 10,5.
+Thêm 24/12 ~03:20: `dung_yen.py` in thêm dòng LAC (lắc tại chỗ, định nghĩa của Codex soi #67: ba lượt liền cùng trục, đảo chiều hai lần, mỗi lượt ≥ 2 px và ≤ 0,5 s, nghỉ ≤ 60 ms, cả ba trong khung 20 px). Đối chiếu lô 28: 9,11 / 5,78 / 6,40 s (Codex: 9,13 / 6,04 / 6,46). `tep.gz:GIAY` = tính từ giây đó (trận không có `ray_bat`).
+Số nền đứng yên · lắc (% pha đánh): lô 26 gộp 4,9 · 7,1; lô 27 gộp 1,9 · 12,8; tập 4 (231154) 5,2 · 2,8; tập 5 (001646) 10,5 · 6,7; tập 6 (015659) 1,2 · 6,0; lô 28 gộp 2,3 · 5,6 (từng trận lắc 6,4 / 5,6 / 4,7).
