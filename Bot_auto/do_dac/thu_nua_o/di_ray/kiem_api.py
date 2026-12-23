@@ -311,6 +311,10 @@ def r17():
 
 def soi3():
     """ca tay lay tu soi vong 3"""
+    L = ray.LOI_C; ray.LOI_C = None; n = sai = 0; rd = random.Random(41)      # so_loi.py bat duoc (232748): hoi mot lan luc chua co phim_cu, roi hoi lai tren CUNG Mang sau khi co phim_cu -> phai bang hoi tren Mang moi
+    for _ in range(1500):
+        lua = [(rd.randrange(NO), a, a + .6) for a in [rd.uniform(.0, .15) for _ in range(60)]]; x, y = ray.VT[rd.randrange(ray._D, ray._G)]; x += rd.uniform(-9, 9); g = rd.randrange(4); a = san(lua); b = san(lua); f = lambda m: _chep(m._het(m.tim_dan(None, x, y, g, bac=2, quay=True, khan=1))); f(a); a.phim_cu = b.phim_cu = (rd.randrange(4), .02); n += 1; sai += f(a) != f(b)
+    ray.LOI_C = L; ca("S3-P. nho dem khong giu so cu khi phim_cu doi", not sai, "%d lan hoi, khac %d" % (n, sai))
     kq = []
     for giua in (True, False):                             # C2: dung ngay tren nut, phim dau bi bac: con phim khac song (R7) thi khong duoc bao HET
         rd = random.Random(21); n = oan = 0

@@ -819,10 +819,11 @@ class Mang:
     # ---- bắt đầu từ chỗ bất kỳ
     def bat_dau(self, x, y, giu):
         """-> [(nút, các điểm đi qua, hướng cuối, giá thêm, quay đầu?)]: lên đường gần nhất / đi tiếp đường đang ở"""
-        if self._bd is not None and self._bd[0] == (x, y, giu, self.tru): return self._bd[1]
+        k = (x, y, giu, self.tru, self.phim_cu)                                                 # có cả phim_cu: cùng một Mang mà hỏi trước rồi sau khi TheoRay ghi phim_cu thì các số nhớ ở _xp đã khác
+        if self._bd is not None and self._bd[0] == k: return self._bd[1]
         self._xp = {}; z = self._bat_dau(x, y, giu)
         if self.tru: z = [w for w in z if self._huong_dau(w[1], w[2]) not in self.tru]
-        self._bd = (x, y, giu, self.tru), z; return z
+        self._bd = k, z; return z
 
     @staticmethod
     def _huong_dau(diem, h):

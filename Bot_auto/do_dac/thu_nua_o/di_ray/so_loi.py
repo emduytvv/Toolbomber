@@ -26,10 +26,15 @@ def tim_dan(self, *a, **k):
     finally: T[0] = 0; ray.LOI_C = L
     C["lan tim"] += 1; C["  co tuyen" if isinstance(zc, ray.Tuyen) else "  DO" if zc is ray.DO else "  None / HET"] += 1; C["  san co thung sap vo / bom sap no"] += bool(self._de_vo); C["  san gap"] += bool(self.gap); C["  co bom duoi chan (san thu, vua tha)"] += bool(self.mien)
     if self._de_vo: C["  thung sap vo"] += any(self.vat[i] == 2 for i, _ in self._de_vo)
-    if (chep(zc), nc, uc, kp.get("moi_nut")) != (chep(zp), np_, up, mn): C["KHAC"] += 1; VD.append((a, chep(zp), chep(zc), np_, nc, up, uc))
+    if (chep(zc), nc, uc, kp.get("moi_nut")) != (chep(zp), np_, up, mn): C["KHAC"] += 1; luu(self, a, k, kp); VD.append((a, chep(zp), chep(zc), np_, nc, up, uc))
     for _ in range(nc): yield
     return zc
 ray.Mang.tim_dan = tim_dan
+HOP = []
+def luu(m, a, k, kp):
+    """cat canh khac nhau lai de dung lai: bien RA_KHAC = duong dan .pkl"""
+    f = os.environ.get("RA_KHAC")
+    if f: import pickle; HOP.append(({q: v for q, v in m.__dict__.items() if q in ("vat", "khoang", "mien", "_bom", "_de_vo", "now", "v", "tre_doi", "tre_dung", "phim_cu", "tru", "toc", "gap", "mo", "lua")}, a, {q: v for q, v in kp.items()})); pickle.dump(HOP, open(f, "wb"))
 if kieu == "ban":
     d, c, kw = sys.argv[3:6]; sys.argv = ["x", d, c] + kw.split() + sys.argv[6:]
     import thu_ngau_nhien as t; kw = {k: float(v) for k, v in (z.split("=") for z in kw.split())}; kw["kmax"] = int(kw.get("kmax", 3))
