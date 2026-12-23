@@ -1,0 +1,18 @@
+Hỏi lại về báo cáo vòng 3 của bạn (tai_lieu/phan_tich/20261224_noi_ray_code_soi4_codex.md), KHÔNG soi thêm. CHỈ ĐỌC, ~5 phút. Viết tiếng Việt có dấu, câu ngắn. Đường dẫn tính từ ~/BomberTool/Bot_auto.
+
+Người sửa tái lập được ca hành lang của #62 (x = 284,6; y = 220; bản lô 28 chồng 309 px², bản sửa 0), nhưng KHÔNG tái lập được ca thứ hai của #62 ("phản chứng qua cả não": mở 67, 76–82, 91–97, máy ở 194, bom 81 tuổi 0,5 s tầm 1, thân (290 / 245,1) giữ trái, tia 82 và 97 từ 0,10 tới 0,95 s, San1.chay 120 Hz, trễ 17 ms; cấm oan lúc lệch ngang 25,1 → đảo phải, chồng 390) dù đã thử 72 biến thể bằng bộ dựng ca của `nao_pro/kiem_ray_nao.py`.
+
+Việc: ghi vào CUỐI file báo cáo trên (trước dòng <!-- DU -->, dưới tiêu đề "## Bổ sung #62 ca thứ hai") đúng những thứ sau, không thêm phát hiện mới:
+1. Đường dẫn script bạn đã dùng để dựng ca thứ hai của #62 và ca #61 (020441 giây 47,375), cùng lệnh chạy đầy đủ (biến môi trường, thư mục bản xuất 1b89389). Nếu script đã mất thì viết lại script tối thiểu vào thư mục con mới dưới /private/tmp và ghi đường dẫn.
+2. Cấu hình đầy đủ của ca thứ hai: toàn bộ ô mở / tường / thùng, mọi bom (ô, giờ đặt, giờ nổ, tầm, của ai, có đang miễn không), vị trí và tốc độ thân, phím đang giữ, vị trí máy, lịch tia, trễ, tần số, số nhịp chạy, và nhịp nào thì cửa cấm (giá trị a, b trong `_de_bom`).
+3. Số đo lại ngay bây giờ trên bản xuất 1b89389: chồng lớn nhất (px²) khi có cấm và khi đặt RAY_BO=loi25.
+
+LUẬT AN TOÀN
+- CHỈ ĐỌC code và bản ghi. Không sửa file nào ngoài báo cáo. Không commit git.
+- KHÔNG chạy gì đụng game, không gửi phím / chuột, không mở socket /tmp/sacnuoc_*, không chạy danh_lo.py / phong_lo.py / truoc_tran.py / vong_pro.py --choi.
+- Lệnh nặng (phát lại, bàn tay) qua do_dac/nang.sh, MỖI LỆNH CHẠY XONG LÀ THOÁT: không giữ phiên python -i trong nang.sh (giữ khoá chung, tool không đánh được lô).
+  nang.sh đứng chờ quá 2 phút thì làm phần đọc code trước rồi quay lại; không chạy lệnh nặng ngoài nang.sh.
+- Script tạm ở thư mục con mới dưới /private/tmp, chạy python -I, không đặt tên trùng module dự án. Đừng in nguyên văn log / bản ghi.
+- PY = ~/SacNuocAutoClick/.venv/bin/python.
+
+Giữ nguyên mục "Phán quyết Claude chính" đã có trong file. Dòng cuối cùng của file vẫn là: <!-- DU -->

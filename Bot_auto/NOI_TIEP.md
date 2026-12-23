@@ -224,6 +224,11 @@ Soi vòng 3 (cuối) của cả hai: cần Codex (nối phiên soi `01a2a19c…`
 - **Nhánh chuẩn bị (CHƯA ghép, CHƯA đánh, chờ người dùng duyệt):** `di-ray`: `ca4c0b5` (`KET_QUA_LAN` tắt, sửa nhích vào lõi, `m.dam_loi`) → `aa3ff01` → đang làm #60, #61, #67 (người sửa ray `af5afb2b9de10bf5c`) · `noi-ray-sau28` (tạo từ `1b89389` trong cây `noi-ray`; nhánh `noi-ray` GIỮ NGUYÊN ở `1b89389` = bản lô 28): #62, #71, #69, #66, #64 (người dựng `a29deee02feb8a06b`).
 - **Slide bản 2** đang làm (agent `ad903e90753f17b7c`): thêm lắc, Codex, bàn bù, Khiên tay (lô 28: 5 lần, 3 ích; lô 27: 2 lần), câu 3 đúng ca "vạch cụt hai đầu", đề xuất câu 1 = B (sửa tiếp phần đi). Xong: Claude chính xem lại trang đổi → SendUserFile → hỏi 4 câu bằng option → chờ.
 
+**24/12 03:20 SLIDE BẢN 2 ĐÃ GỬI NGƯỜI DÙNG · cây `noi-ray` đang mở nhánh khác**
+- `tai_lieu/lo28_ket_qua.pdf` (11 trang, commit `8bbc206`) + `tai_lieu/di_ray/lo28_20giay.mp4` đã gửi bằng SendUserFile lúc 03:16, kèm tóm tắt. CHƯA hỏi 4 câu bằng option (người dùng đang ngủ): khi họ dậy thì hỏi đúng 4 câu của trang 11 (câu 1 đề xuất B sửa tiếp phần đi; câu 2 đề xuất A giữ; câu 3 đề xuất A băng qua giữa ô riêng ca vạch cụt hai đầu; câu 4 sao lưu). Trả lời xong ghi CHOT.
+- **CHÚ Ý:** thư mục cây `.claude/worktrees/noi-ray` đang mở nhánh `noi-ray-sau28` (HEAD `cd6e88e`: #62 dùng `Mang.dam_loi`, #66 ngõ cụt đi qua lại, #64 log, #69, #71; ghép ray `aa3ff01`; CHƯA đánh trận nào). Muốn đánh lại đúng bản lô 28 phải `git -C .claude/worktrees/noi-ray switch noi-ray` (= `1b89389`) trước.
+- Codex hỏi lại (cấu hình ca thứ hai của #62 mà người dựng không tái lập được): PID 56822, nối phiên `01a2a358-…`, đề `tai_lieu/de_bai/codex_soi_noi_ray_code_v3_hoi.txt`, ghi vào cuối báo cáo soi4. Đã đủ 3 vòng soi (trần của skill): không mở vòng soi mới khi chưa bàn với người dùng.
+
 **Việc kế (tự làm, không hỏi giữa chừng)**
 1. Agent va vật xong → đọc bảng luật (câu 5), GỬI cho agent gói 1b (SendMessage `af5afb2b9de10bf5c`) để áp vào bảng cấu hình và chạy lại + làm video; cập nhật B1 của thiết kế.
 2. Thước sửa vòng 2: nối phiên sửa `01a2a1b7-9e3f…` theo phán quyết soi2 + luật va vật + đối chiếu nhãn với vệt bot ray gói 1 → soi vòng 3 (cuối) → chép thành `cham/do_ray.py`.
