@@ -3,7 +3,7 @@ Tự dịch bằng `cc` lần đầu nạp (dưới 1 giây), để ở __pycach
 Tắt: ray.LOI_C = None, hoặc biến môi trường RAY_LOI_C=0. So hai bản: kiem_api.py R18."""
 import ctypes as ct, hashlib, itertools, os, platform, subprocess, tempfile
 
-I, DB, VP = ct.c_int, ct.c_double, ct.c_void_p; LY_DO = ""        # LY_DO = vì sao không dùng được bản C
+I, DB, VP = ct.c_int, ct.c_double, ct.c_void_p; LY_DO = ""; BAM = ""        # LY_DO = vì sao không dùng được bản C; BAM = mã băm của bản C đang dùng
 
 
 def _i(L): return (I * max(len(L), 1))(*L)
@@ -25,9 +25,9 @@ def _dich():
 
 def nap(ray):
     """nạp thư viện + bảng cố định của ray.py -> thư viện | None"""
-    global LY_DO
+    global LY_DO, BAM
     if os.environ.get("RAY_LOI_C") == "0": LY_DO = "tat bang RAY_LOI_C=0"; return None
-    try: L = ct.CDLL(_dich())
+    try: tep = _dich(); L = ct.CDLL(tep)
     except Exception as e: LY_DO = "khong dich / nap duoc: %r" % e; return None
     for ten, ra, vao in (("san_moi", VP, [VP] * 6 + [DB] * 4 + [VP]), ("san_bo", None, [VP]), ("tim_moi", VP, [VP, I, I, I, I, I] + [DB] * 7 + [I, I, VP, VP, VP, VP, I, VP, VP, VP, I, VP]), ("tim_bo", None, [VP]), ("tim_buoc", I, [VP]), ("can_trong", I, [VP, VP]), ("dat_trong", None, [VP, VP]),
                          ("lay_trong", VP, [VP]), ("nut_da_mo", I, [VP]), ("chuoi", I, [VP, VP, VP]), ("gio_toi", None, [VP, VP]), ("nap_nut", None, [I] * 4 + [VP] * 9), ("nap_canh", None, [VP] * 6), ("nap_khuon", None, [I] * 6 + [VP] * 2), ("nap_luat", None, [VP] * 8 + [I])): f = getattr(L, ten); f.restype = ra; f.argtypes = vao
@@ -46,7 +46,7 @@ def nap(ray):
     Q = [ray._QUA_G[(p, *o)] for p in (0, 1) for o in itertools.product(range(6), repeat=4)]
     H = [ray.DOI_KE, ray.T_TROI, ray.KEO, ray.YEN_TRUOC, ray.GIA["re"], ray.GIA["o"], ray.GIA["thang"], ray.GIA["quay_dau"], ray.GIA["doi_huong_dau"], ray.GIA_DOI, ray.DOI_RE, ray.CHO_NGAN, ray.TRAN_THOAT, ray.MO_LUOT]
     L.nap_luat(_i([ray._CO_D[p, a, b] for p in (0, 1) for a in range(6) for b in range(6)]), _i([ray._CO_N[a, b] for a in range(6) for b in range(6)]), _i([z[0] for z in Q]), _i([sum(1 << q for q in z[1]) for z in Q]), _d([float(q) for z in ray.BAC for q in z]), _d(ray.LO), _d([q for z in ray.TROI for q in z]), _d([float(q) for q in H]), len(H))
-    return L
+    BAM = os.path.basename(tep).split("_")[2]; return L
 
 
 class SanC:

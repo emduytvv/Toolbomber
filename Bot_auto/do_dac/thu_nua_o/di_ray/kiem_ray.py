@@ -34,7 +34,9 @@ def chay(x, y, giu, dich, lua=(), tuong=(), bom=(), doi=(), hien=(), dai=1.6, ha
     return dict(vet=vet, lon=lon, t0=T0, ph=ph, nguoc=nguoc, cat=cat, qo=qo, dich=dich, x=B.x, y=B.y, th=th, keo=B.keo, m=m)
 
 
-BO = {"4.4 ": "hinh cu sai luat: luc xuat phat khung 40 dang DE qua bom do nen no duoc MIEN (do 183 ban ghi 23/12), re qua duoc, khong phai cat -> thay bang 4.4b",
+BO = {"23.": "nguoi dung doi luat 23/12 ~23:15: 'toi khong muon dung yen nua', 'move lai giua duong nang cao' -> thay bang kiem_api R20",
+      "25.": "nguoi dung doi luat 23/12 ~23:15 (het dung yen khi doi) -> thay bang kiem_api R20",
+      "4.4 ": "hinh cu sai luat: luc xuat phat khung 40 dang DE qua bom do nen no duoc MIEN (do 183 ban ghi 23/12), re qua duoc, khong phai cat -> thay bang 4.4b",
       "14.": "ky vong cu bi nguoi dung thay 23/12 ~16:00 (duoi 0,1 s DUNG YEN, tuc duoc nha phim) -> thay bang 23, 24, 25",
       "2. ": "thuoc cu CONG DON px doc cua NHIEU lan nhich trong mot o, ca doan chay vong sau khi da thoat -> thay bang 2c (tung lan nhich, cung nguong 9 px)"}
 

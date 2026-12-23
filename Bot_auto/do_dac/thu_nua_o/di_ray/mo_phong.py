@@ -217,7 +217,7 @@ def chay(S, dich, hat=1, ngay=False, den=None, biet=False, cu=False):
             if cu: doi = [z for z in doi if z[0] < k]; doi.append([k, h])
             else: PH.bam(h, n["t"])
         if HEN and la.hen: PH.hen(la.hen, n["t"])
-        V.append((n["t"], n["gio"], B.x, B.y, i)); ly.append((th.ly, h, o, viec, th.hut, t.bac if t else None, t.lui if t else None, la.lui, la.doi > dc)); nut = tuple(p.n for p in t.d) if t else ()
+        V.append((n["t"], n["gio"], B.x, B.y, i)); ly.append((th.ly, h, o, viec, th.hut, t.bac if t else None, t.lui if t else None, la.lui, la.doi > dc, getattr(la, "ly_dung", None), t.phai_doi(M.now) if t and hasattr(t, "phai_doi") else None)); nut = tuple(p.n for p in t.d) if t else ()
         tuyen_ghi.append(tuyen_ghi[-1] if tuyen_ghi and tuyen_ghi[-1][0] == nut and tuyen_ghi[-1][1] == (t.k if t else 0) else (nut, t.k if t else 0))
     return dict(tran=S["tran"], hat=hat, ngay=ngay, V=V, ca=ca, lon=lon, TG=TG, bo=dict(bo), hut=dict(hut), ly=ly, dem=dict(th.dem), tuyen=tuyen_ghi, keo=B.keo, keo_l=keo, nhich=la.n_nhich, doi=la.doi, song=getattr(la, "n_song", 0), RE=RE, DUNG=DUNG, LO=LO, phan=phan_doi(LO, VAY), DOI={k: round(v, 2) for k, v in DOI.items()}, o_lau=dung_o([(v[0], v[2], v[3]) for v in V if N[v[4]]["song"]]), o_lau_that=dung_o([(v[0], N[v[4]]["x"], N[v[4]]["y"]) for v in V if N[v[4]]["song"]]))
 

@@ -104,10 +104,11 @@ def r10():
 
 
 def r11():
+    # truoc 23/12 ~23:15 ca nay con doi "phai co nhip dung"; nguoi dung bo dung yen nen chi con doi co_y dung nghia, xem R20
     th = ray.TheoRay(); th.nhip(san(), 277, 100, 2, O(6, 9)); a = th.tt, th.toi; th = ray.TheoRay(); v = san(bom=[O(9, 4), O(9, 6), O(8, 5), O(10, 5)]); [th.nhip(san(bom=[O(9, 4), O(9, 6), O(8, 5), O(10, 5)], now=k * .01), 277, 100, 2, O(9, 5)) for k in range(12)]; b = th.tt, th.toi; th = ray.TheoRay(); th.nhip(san([(i, .03, 1.) for i in range(NO)]), 277, 100, 2, None); c = th.tt
     th = ray.TheoRay(); la = lai_ray.LaiRay(); lua = [(O(c, 6), -.5, .45) for c in range(COT)]; m = san(lua, tuong=tuple(O(c, 4) for c in range(COT)) + (O(5, 5), O(8, 5))); B = mp.Than(277, 220); giu = None; Y = []
     for k in range(30): m = san(lua, tuong=tuple(O(c, 4) for c in range(COT)) + (O(5, 5), O(8, 5)), now=k * .01); giu = la.nhip(th.nhip(m, B.x, B.y, giu, O(6, 8)), B.x, B.y, giu, k * .01, V); Y.append((giu, la.co_y)); B.di(giu, V * .01, "0" * NO, set())
-    ca("R11. trang thai CO / KHONG TOI / HET, co co y dung", a == ("co", True) and b == ("khong_toi", False) and c == "het" and any(h is None for h, _ in Y) and all(y == (h is None) for h, y in Y), "%s %s %s dung %d / 30 nhip" % (a, b, c, sum(h is None for h, _ in Y)))
+    ca("R11. trang thai CO / KHONG TOI / HET, co co y dung", a == ("co", True) and b == ("khong_toi", False) and c == "het" and all(y == (h is None) for h, y in Y), "%s %s %s dung %d / 30 nhip" % (a, b, c, sum(h is None for h, _ in Y)))
 
 
 def r12():
@@ -369,6 +370,25 @@ def r19():
     ca("R19b. phai doi lau thi da thu bac 1 (con sot = het ngan sach nhip; NGAN = 100 thi 0)", n >= 20 and kem <= n * .2, "%d tuyen phai doi, %d tuyen bac 1 toi som hon ma khong lay" % (n, kem))
 
 
+def r20():
+    """nguoi dung 23/12 ~23:15: khong dung yen khi doi, di chuyen TREN VACH (khong vao giua o). Dung = trong +-40 ms than khong dich qua 1 px"""
+    HAI = tuple(O(c, r) for c in (5, 8) for r in range(HANG))      # chi con hai cot 6, 7: buoc phai doi
+    for ten, du in (("doi 0,05 s", .05), ("doi 0,25 s", .25), ("doi 0,8 s", .8)):
+        dung = tong = 0; roi = lon = 0; kip = []
+        for h_ in range(30):
+            th = ray.TheoRay(); la = lai_ray.LaiRay(); B = mp.Than(277, 100); B.bom(set()); PH = mp.Phim(random.Random(h_), 2); rd = random.Random(h_ + 9); giu = 2; t = 0.; so = 0; Q = []; luoi = "".join("1" if i in HAI else "0" for i in range(NO)); den = .36 + du; toi = None
+            while t < den + .5:
+                t += mp.KHUNG; B.di(PH.khung(t), V * mp.KHUNG, luoi, set()); so -= 1; Q.append((t, B.x, B.y)); lon = max(lon, chong(B.x, B.y, [O(c, 6) for c in (6, 7)]) if t < den - .03 else 0.); toi = toi or (t if B.y > 300 else None)
+                if so > 0: continue
+                u = rd.random(); so = 1 if u < .65 else 2 if u < .93 else 3; m = san([(O(c, 6), -.1, den) for c in (6, 7)], tuong=HAI, now=t); h = la.nhip(th.nhip(m, B.x, B.y, giu, O(6, 9)), B.x, B.y, giu, t, V)
+                if h != giu: giu = h; PH.bam(h, t)
+            for k, (t, x, y) in enumerate(Q):
+                if not .1 < t < den: continue
+                tong += 1; dung += all(abs(b - x) + abs(c - y) <= 1. for a, b, c in Q[max(k - 5, 0):k + 6] if abs(a - t) <= .041); roi += abs(abs(x - 280) - 3) > 6.5 and abs((y - 28.5 + 20) % 40 - 20) > 3.5      # vach doc cua ke 280, hoac vach ngang cua hang
+            kip.append((toi or 9.) - den)
+        ca("R20. %s: khong dung yen, khong roi vach" % ten, dung <= .03 * tong and roi <= .01 * tong and lon < 316 and max(kip) < .45, "dung %.1f %% khung, roi vach %d khung, chong lon nhat %.0f, qua hang chay sau luc het doi: giua %.2f lau nhat %.2f s" % (100 * dung / tong, roi, lon, sorted(kip)[15], max(kip)))
+
+
 def cat_dau():
     """soi vong 1 #7, ca bo sot den 760b9cc: tim tu cho dung (x, y) voi cat = 1 thi khong duoc cat o nao truoc khi qua mot giao diem du 4 o; thu ca hai ban"""
     L = ray.LOI_C; kq = []
@@ -424,5 +444,5 @@ def gio(F):
 if __name__ == "__main__":
     if "--gio" in sys.argv: gio(sys.argv[2:])
     else:
-        for f in (r1, r2, r3, r4_5, r6, r7, r8, r9, r10, r11, r12, r13, r14, soi2, soi2v, r15, r17, soi3, r19, cat_dau, r18): f()
+        for f in (r1, r2, r3, r4_5, r6, r7, r8, r9, r10, r11, r12, r13, r14, soi2, soi2v, r15, r17, soi3, r19, r20, cat_dau, r18): f()
         print("TONG: %d DAT, %d SAI" % (sum(KQ), len(KQ) - sum(KQ)))
