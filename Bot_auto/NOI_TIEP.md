@@ -451,6 +451,8 @@ Nguyên nhân đọc từ `nao_pro/di_khe.py` (bản 76d4c56):
 - Dựng và đánh trận TẬP phòng khoá thì chủ động làm, không hỏi. Chỉ tập trên HLM36 (và xyztt).
 
 ## 7. Phiên Codex (nối, không mở mới)
+- **23/12 14:05 (giờ thật), SỬA thước nháp ray:** `01a2a1b7-9e3f-7b70-bd4f-421a67007f1b` (xong 14:20, báo cáo `tai_lieu/phan_tich/20261223_thuoc_ray_sua1.md`, commit `46abea9`). **SỬA thiết kế ray:** `01a2a1b7-9e5f-7330-96d8-8aab8cbea069` (đề `tai_lieu/de_bai/codex_sua_thiet_ke_di_ray.txt`). Soi vòng 2 = NỐI phiên soi `01a2a19c…` (thước: đề `codex_soi_thuoc_ray_v2.txt`, báo cáo `…_thuoc_ray_soi2.md`).
+- **CÚ PHÁP NỐI trên máy này (23/12):** `codex exec resume` KHÔNG nhận `-s`: dùng `-c sandbox_mode="workspace-write"`; lệnh mới (`codex exec`) thì vẫn `-s workspace-write`. Mẫu: `"$CODEX" exec resume -m gpt-6.3-astra -c model_reasoning_effort="high" -c approval_policy="never" -c sandbox_mode="workspace-write" --skip-git-repo-check -o <out> <id phiên> - < <đề>`.
 - **23/12 ~16:40, soi THIẾT KẾ đi theo ray (vòng 1):** `01a2a19c-d0df-75b1-b43a-80738c754541`, đề `tai_lieu/de_bai/codex_soi_thiet_ke_di_ray.txt`, log `do_dac/ban_ghi/codex_log/soi_thiet_ke_di_ray.log`, báo cáo `tai_lieu/phan_tich/20261223_thiet_ke_di_ray_soi1.md`. Nối phiên này cho các vòng soi lại thiết kế / code ray. (Lần chạy đầu hỏng vì `codex` là hàm zsh: phải gọi đường dẫn đầy đủ + `-s workspace-write`, như dòng "MÁY MỚI" dưới.)
 - **MÁY MỚI:** soi gói 2 nối: `01a2a084-acb9-72f0-b204-d4b20c5b0e4d`.
 - **MÁY MỚI:** sửa `di_khe`: `01a2a06b-bdcf-7aa0-8a4d-ab21d2520238`.
