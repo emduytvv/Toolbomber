@@ -206,6 +206,7 @@ Công thức dựng xong ở trận thứ 5; 3 trận sau là kiểm độc lậ
 - Trận đó bot không biết mình đá được: ép vào bom để đứng yên là đá nó đi; 6 / 7 lần hết đường của trận nằm sau mốc này.
 
 ## L. Nửa ô: đứng lệch, bom rơi ô nào, quả nối trễ (21/12/2026, game 3.0.1, HLM36)
+- **VẼ / XEM HÌNH thì vẽ theo THÂN, không theo toạ độ hình (người dùng bắt lỗi 23/12/2026):** hộp thân 32 × 15 px nằm từ y + 4 tới y + 19, tâm thân = (x, y + 11,5). Lệch xuống 8,5 px = tâm thân đúng trên đường kẻ hai hàng. Vẽ ở (x, y) thì đường ngang trông lệch lên 11,5 px. Đã làm đúng ở `do_dac/thu_nua_o/ly_do_ngoai_khe/video.py`, `cham/mat_do.py`.
 Hai nguồn: (1) 13 trận đo trực tiếp bằng `do_dac/do_dinh_luot.py` (11 lượt xong, đọc bằng `do_dac/doc_do_luot.py do_dac/ban_ghi/20261221_*_luot.jsonl.gz`);
 (2) Codex rút từ 86 bản ghi sẵn có (66 trận pro + 20 trận đo, 1,09 triệu mẫu): báo cáo `tai_lieu/phan_tich/20261221_so_nua_o_tu_ban_ghi.md`, bảng thô `do_dac/ban_ghi/so_nua_o_tu_ban_ghi.json`.
 - **Bom rơi ô nào (chắc cao):** ô chứa điểm **(x, y + 4) của vị trí HÌNH** ở mẫu cuối trước khi bấm Space: đúng 11.536 / 11.563. So với tâm ô: ranh ngang ±20 px, ranh dọc −24 (lên) và +16 (xuống).

@@ -16,7 +16,8 @@ def chu(im, s, x, y, co=22, mau=(232, 236, 244), dam=False):
         CGContextSetTextPosition(c, 1, co * .42); CTLineDraw(l, c); NHO[k] = np.frombuffer(bytes(d), np.uint8).reshape(h, w, 4).copy()
     if x < 0 or y < 0 or x >= im.shape[1] or y >= im.shape[0]: return
     a = NHO[k]; h, w = a.shape[:2]; w = min(w, im.shape[1] - x); h = min(h, im.shape[0] - y); v = im[y:y + h, x:x + w].astype(np.float32); al = a[:h, :w, 3:4] / 255.; im[y:y + h, x:x + w] = (v * (1 - al) + a[:h, :w, 2::-1]).clip(0, 255).astype(np.uint8)
-BG, O, TUONG, KE = (43, 31, 26), (58, 44, 38), (115, 98, 90), (78, 62, 54); XANH, CAM, XAM = (129, 230, 122), (40, 150, 255), (170, 160, 150)
+BG, O, TUONG, KE = (43, 31, 26), (58, 44, 38), (115, 98, 90), (78, 62, 54); THAN = 11.5      # tâm hộp THÂN (32 x 15 px, từ y + 4 tới y + 19) thấp hơn toạ độ hình 11,5 px: vẽ theo thân thì đường ngang (lệch xuống 8,5) nằm đúng đường kẻ ô
+XANH, CAM, XAM = (129, 230, 122), (40, 150, 255), (170, 160, 150)
 ra, nhip, ly, tieu = sys.argv[1:5]; G = json.load(open(nhip)); LY = set(ly.split(",")); P = 92; N = 9; Hv = 7; W, H = N * P + 350, Hv * P + 70; FPS = 30; CHAM = 6.0
 vw = cv2.VideoWriter(ra, cv2.VideoWriter_fourcc(*"avc1"), FPS, (W, H)); assert vw.isOpened(); CA = {}
 for so, doan in enumerate(sys.argv[5:], 1):
@@ -25,7 +26,7 @@ for so, doan in enumerate(sys.argv[5:], 1):
     C = CA[t]; V = [s for s in C.S if g0 - .05 <= s["gio"] <= g0 + dai + .05 and any(n["minh"] for n in s["nguoi"])]; R_ = G[t]; rt = [r[0] for r in R_]
     M = [next((n["x"], n["y"]) for n in s["nguoi"] if n["minh"]) for s in V]; L = [R_[max(bisect.bisect_right(rt, s["t"]) - 1, 0)] for s in V]
     mx, my = (min(p[0] for p in M) + max(p[0] for p in M)) / 2, (min(p[1] for p in M) + max(p[1] for p in M)) / 2; c0 = int(min(max(round(mx / 40 - N / 2), 0), 15 - N)); r0 = int(min(max(round(my / 40 - Hv / 2), 0), 13 - Hv)); q = P / 40.
-    X = lambda x, y: (int((x - c0 * 40) * q), int((y - r0 * 40) * q) + 70); tg = [s["gio"] for s in V]; tong = [0., 0., 0.]; cu = None
+    X = lambda x, y: (int((x - c0 * 40) * q), int((y + THAN - r0 * 40) * q) + 70); tg = [s["gio"] for s in V]; tong = [0., 0., 0.]; cu = None
     def ve(i, vet=True):
         s = V[i]; im = np.full((H, W, 3), BG, np.uint8); lu = s["luoi"]
         for r in range(Hv):
@@ -36,7 +37,7 @@ for so, doan in enumerate(sys.argv[5:], 1):
         for r in range(Hv):                                                  # khe chi ve o cho DI DUOC: cot = hai o ke ngang cung trong; hang = o nay va o duoi cung trong (nhu do_buoc2)
             for c in range(N):
                 a, b = c * P, r * P + 70
-                if mo(c, r) and mo(c, r + 1): cv2.rectangle(lop, (a, b + int(26.2 * q)), (a + P, b + int(36 * q)), (150, 60, 140), -1)
+                if mo(c, r) and mo(c, r + 1): cv2.rectangle(lop, (a, b + int((26.2 + THAN) * q)), (a + P, b + int((36 + THAN) * q)), (150, 60, 140), -1)
         for r in range(Hv):
             for c in range(-1, N):
                 a, b = (c + 1) * P, r * P + 70
@@ -55,7 +56,7 @@ for so, doan in enumerate(sys.argv[5:], 1):
             if 0 < p[0] < N * P and 70 < p[1] < H: cv2.circle(im, p, 30, (70, 70, 210), 4 if not n["nhot"] else -1, cv2.LINE_AA); chu(im, "địch" if not n["nhot"] else "nhốt", p[0] - 19, p[1] - 15, 17, (255, 215, 210), True)
         for j in range(1, i + 1):
             r = L[j]; m = XANH if r[5] else CAM if r[6] in LY else XAM; cv2.line(im, X(*M[j - 1]), X(*M[j]), m, 5, cv2.LINE_AA)
-        r = L[i]; m = XANH if r[5] else CAM if r[6] in LY else XAM; p = X(*M[i]); a = int(16 * q); cv2.rectangle(im, (p[0] - a, p[1] - a), (p[0] + a, p[1] + a), m, 3, cv2.LINE_AA); cv2.circle(im, p, 7, m, -1, cv2.LINE_AA)
+        r = L[i]; m = XANH if r[5] else CAM if r[6] in LY else XAM; p = X(*M[i]); a = int(16 * q); b = int(7.5 * q); cv2.rectangle(im, (p[0] - a, p[1] - b), (p[0] + a, p[1] + b), m, 3, cv2.LINE_AA); cv2.circle(im, p, 7, m, -1, cv2.LINE_AA)
         im[:70] = BG; im[:, N * P:] = BG; chu(im, tieu, 18, 6, 26, dam=True); chu(im, "Đoạn %d · trận %s · giây %.2f · chậm %d lần" % (so, t[:2] + ":" + t[2:4], s["gio"], CHAM), 18, 38, 18, (169, 179, 198)); x = N * P + 22
         for k, (ten, mau, sec) in enumerate((("Ở khe (đi nửa ô)", XANH, tong[0]), (TEN, CAM, tong[1]), ("Lý do khác", XAM, tong[2]))):
             y = 96 + k * 66; cv2.rectangle(im, (x, y + 4), (x + 18, y + 22), mau, -1); chu(im, ten, x + 28, y - 2, 20); chu(im, ("%.2f giây" % sec).replace(".", ","), x + 28, y + 24, 20, (169, 179, 198), True)
