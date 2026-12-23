@@ -2,6 +2,14 @@
 
 Đọc file này trước, rồi [CLAUDE.md](../CLAUDE.md) và [CHOT.md](CHOT.md) (mục 3; mục 4 các dòng 21–22/12 về nửa ô). Bản trước: `git show 40bbca6:Bot_auto/NOI_TIEP.md` (từng mốc giờ đêm 21 → sáng 22/12).
 
+## ★ 23/12 ~12:45 — ĐÃ CHỐT HƯỚNG "ĐI THEO RAY", hai agent đang chạy, Claude chính ở lại BÀN với người dùng
+
+- Người dùng chốt (ghi đủ ở CHOT.md mục 3 dòng "★ ĐI THEO ĐƯỜNG NÂNG CAO NHƯ ĐI TRÊN RAY"): viết lại tìm đường (1A); chỉ rời đường vì hai bên chặn / nhặt món / chạm + Đinh; tia không bao giờ là lý do vào giữa ô; thả bom ngay trên đường, chờ ngắn <= 0,3 s; ngang = dọc; thêm ba số thước mới.
+- Người dùng ~12:20: tách CHOT_BOSS.md khỏi CHOT.md, tập trung pro, boss tạm hoãn (đã làm, commit 027c9bc). ~12:35: "sinh agent tách,bạn tập trung thảo luận".
+- Agent Opus thiết kế: mã `a7b0d3debe02b4171`, đề `tai_lieu/de_bai/agent_thiet_ke_di_ray.md`, ra `tai_lieu/thiet_ke/di_theo_ray.md` (nền = bản 22/12 `tim_duong_nang_cao.md`, hồi đó người dùng chọn cách đơn giản hơn nên không dùng).
+- Agent Opus vẽ hình: mã `abc19e9249842799f`, đề `tai_lieu/de_bai/agent_hinh_di_ray.md`, ra `tai_lieu/di_ray/doan2_ray.png`, `doan3_ray.png` (trái vệt thật, phải tuyến ray).
+- Việc kế: agent nộp → Claude chính kiểm (hình phải mở ra xem) → đưa người dùng duyệt thiết kế → mới giao code. Thước mới (ba số) Claude chính viết vào `cham/`.
+
 ## ★ 23/12 ~11:45 — NGƯỜI DÙNG XEM SLIDE: CHƯA ỔN, NGHI LỖI CẤU TRÚC (đang bàn, chưa chốt, chưa sửa code)
 
 Người dùng: đường nâng cao đã vẽ sẵn toạ độ mà bot vẫn vượt ra, đi song song ngoài đường, không có lý do, không có lợi = LỖI; nghi thuật toán bị bản cũ kéo nên cứ vá; muốn GIỚI HẠN không cho rời đường vô lý; nghi tốc độ nhanh quá nên khó điều khiển.
