@@ -324,3 +324,94 @@ Trên bàn giả, % khung chạy ngang trong dải 6,2–10,8 px: 88,1 (`760b9cc
 
 ### Còn nợ
 C4, phần còn lại của N4, V7 (hết đợi sớm 12 ms: có bản thử, chưa so xong); máy Mac thứ hai chưa thử lõi C.
+
+## 15. Từ `87cc535` tới sau lô 28 (24/12)
+
+| Commit | Nội dung | Trong lô 28? |
+|---|---|---|
+| `87cc535` | tách hai nghĩa của `mep = 0` (cảnh 675, 232748 giây 107,2); đi tuần chỉ rời điểm đợi khi còn kịp về | có |
+| `048884e` | luật LÕI 25 px của bom đang miễn, cả lõi C và bàn giả; hết "kẹt" oan ở hàng dưới cùng | có |
+| `a9a78a1` | #52: hai thước cãi nhau thì tự xin tuyến khác; #54: đợi ở giữa ô mà vạch bên yên thì lên vạch | có |
+| `1f123b9` | tuyến sát giờ được về giữa làn rồi chạy thẳng (060749 giây 113,67) | **có, là bản lô 28** |
+| `ca4c0b5` | tay lái không nhích vào lõi; `Mang.dam_loi`; `KET_QUA_LAN` (tắt); sửa bàn giả | **CHƯA GHÉP** |
+| `aa3ff01` | #68: phím định bấm vẫn sống ở biên sát giờ thì giữ, không đổi sang phím chỉ yên được một nhịp (cảnh 313, 56 ms thùng vỡ) | **CHƯA GHÉP** |
+| `e8e73eb` | #60: bỏ sổ nhớ quãng lùi 30 ms; #61: tuyến không còn xuyên lõi 25 px qua góc rẽ, cả Python lẫn lõi C | **CHƯA GHÉP** |
+| `4fb475f` | #67: lắc tại chỗ lúc ray lái, ba nguồn (xem dưới). **Mã cuối** | **CHƯA GHÉP** |
+
+**Lô 28 đã đánh khi `1f123b9` CHƯA qua bàn cổng nào.** Script chạy cổng thiếu quyền thực thi nên không khởi động; tôi đã báo "bắt đầu chạy" mà không kiểm. Cổng chạy bù sau lô, xem bảng dưới.
+
+### Luật lõi 25 px (`048884e`)
+- Tôi đo lại độc lập trên 113 bản ghi: 27 lượt bị chặn, cả 27 dừng ở 25,0 px, lệch ngang lớn nhất 24,5. Khoảng 5 lượt đi qua với bom đã hiện từ 0,2 s chưa giải thích được. Ray coi hết là bị chặn.
+- Bàn giả, bot tự thả bom, 100 cảnh: khung bị lõi chặn 4.446 → 6.
+
+### Lô 28: ray báo "kẹt"
+Chỗ quyết: `LaiRay._tuan`. Các đợt dựng lại được cùng một dạng: vạch dọc có tường ở trên và tia ở dưới, hai bên trống nhưng muốn sang phải băng qua giữa ô. CHOT 23/12 ~23:45 ghi cả "không đứng" lẫn "không vào giữa ô", ca này phải bỏ một. `KET_QUA_LAN = True` thì đi qua lại theo lối giữa hàng, log `la.cho = "ket_lan"`.
+
+| Đoạn | Nhịp nhả phím, tắt | Bật |
+|---|---|---|
+| 020128 giây 48,2 (1,0 s) | 114 / 121 | **0** |
+| 020722 giây 44,95 (0,9 s) | 49 / 110 | **0** |
+| 020128 giây 121,5 · 87,6 | 3 / 46 · 2 / 66 | **0** · **0** |
+| 020441 giây 141,3 (1,0 s) | 146 / 146 | 146 / 146: kẹt thật trong một ô |
+
+020128 giây 139,8 và 020722 giây 142,9 dựng lại thì bản cũ cũng không kẹt, nên chưa kiểm được.
+
+### `ray_loi_bom`
+- Thật: tay lái nhích về vạch nằm trong lõi. Sửa ở `ca4c0b5`: 6 → 0 nhịp trên 5 đoạn của 020441.
+- Giả: `_de_bom` của não cấm cả khi còn cách vạch 25 tới 15 px. Nên đổi sang `m.dam_loi(x, y, h)`.
+
+### Cần người dùng duyệt
+1. `KET_QUA_LAN`: vạch cụt vì tường và tia thì đứng yên trên vạch, hay đi qua lại qua giữa ô?
+2. `QUAY_GIUA_DOAN`: đích đổi thì có cho quay đầu ngay giữa đoạn không (mục 14)?
+
+### #60, #61 (`e8e73eb`)
+- #60: sổ nhớ cho kết quả khác tính mới 170 / 379 lần (`aa3ff01`) → 0 / 379.
+- #61: tuyến xuyên lõi 70 / 2.754 → 0 / 2.753, cả hai lõi.
+
+### #65: đi ngang trên vạch dưới sát lửa: không dùng được
+Đứng đúng vạch dưới chồng 240 px². Lệch xuống 1,5 px: 288–299. 3,5 px: 352–360. 4 px: 368–375. Vượt 316 khi lệch quá khoảng 2,4 px. Thước vệt chấm phím xuống 468–480 vì một lần bấm ngắn nhất cộng trôi đã đi quá 6–8 px cần đi. Tính trên ba cảnh kẹt: 020128 giây 48,2 và 87,6; 020722 giây 45,0.
+
+### #67: lắc tại chỗ (`4fb475f`)
+Định nghĩa của Codex, đo bằng `do_lac.py`. Ba nguồn đã sửa:
+1. Não hỏi `TheoRay.nhip` + `LaiRay.nhip` hai lần trong một nhịp. Lần sau `TheoRay` tính `t.doi` theo đoạn kế, rồi `LaiRay` trả `t.k` về đoạn cũ: nhịp nào cũng lùi một đoạn. Nay `TheoRay.nhip` trả `t.k` về đầu nhịp trước khi tính (`self.dau`). Ca R28c. **Bàn giả chỉ hỏi một lần mỗi nhịp nên không bao giờ thấy lỗi loại này.**
+2. `GIU_LUI = True`: điểm đợi đổi thì chạy nốt chiều đang chạy.
+3. `_len_vach` nhớ vạch đã chọn 60 ms. Ca R28b.
+
+| Bàn giả, 5 hạt × 3 trận | Lắc | Đứng yên |
+|---|---|---|
+| `1f123b9` (lô 28) | 4,71 % | 0,41 % |
+| chỉ 1 + 3 | 4,25 % | 0,47 % |
+| 1 + 2 + 3 (**`4fb475f`**) | **3,65 %** | **0,29 %** |
+| thêm giữ chiều lúc đi tuần (đã bỏ) | 3,52 % | 0,69 % |
+
+Ca chồng ≥ 316: 12 → 7.
+
+| Phát lại qua não `1b89389`, ba trận lô 28 | `1f123b9` | `4fb475f` |
+|---|---|---|
+| 107 đoạn 2 giây rải đều (103 chạy được) | 5,5 %, 58 đợt | 4,8 %, 40 đợt |
+| các đoạn từng lắc trong trận thật | 15,3 %, 50 đợt | 15,0 %, 52 đợt |
+
+Phát lại giảm ít hơn bàn giả nhiều; ở các đoạn từng lắc gần như không đổi.
+
+Phát lại: `chay()` của `canh.py` nhận GIỜ TRẬN (`gio`), không phải `t` của bản ghi. Tôi từng đưa nhầm và ra kết quả "không lắc".
+
+Còn lại:
+- Khoảng 2/3 là lúc buộc phải đợi. Ở vài đoạn lớn nhất đã mở xem, quãng vạch an toàn chỉ khoảng 25 px, đi qua lại là thành lắc. Liên quan câu hỏi `KET_QUA_LAN`.
+- 020722 giây 85,5 và 020441 giây 77,3: cửa của não bác phím bằng `ray_bit`, ray lùi khoảng 5 px rồi xin lại đúng phím đó. Đề nghị não giữ lời bác 0,2–0,3 giây hoặc đổi đích. Chưa thử.
+
+### Cổng
+| Cổng | `1f123b9` (chạy SAU lô 28) | `4fb475f` (mã cuối, chưa ghép) |
+|---|---|---|
+| Bảy bàn, 700 cảnh mỗi bàn: nhịp "bí mà tránh được" | 0 ở cả bảy | 0 ở cả bảy |
+| Cảnh dính lúc đã bí (116v, 056, xấu, 116, 056v, t96, k4) | 2 / 2 / 4 / 2 / 5 / 5 / 3 | 2 / 1 / 3 / 2 / 2 / 2 / 4 |
+| 187 cảnh qua não | dính 0, hết đường 2 (não `2b114d0`) | dính 0, hết đường 1 (não lô 28 `1b89389`) |
+| Bot tự thả bom (`--tha`), 400 cảnh | bí mà tránh được 0, dính lúc đã bí 4 | 0, 4 |
+| Lõi C so với Python (`so_loi.py`) | khác 0 / 26.826 | khác 0 / 10.078 |
+| 5 hạt × 3 trận: chồng ≥ 316 | 12 ca | 7 ca |
+| `kiem_api.py` · `kiem_ray.py` | | 69 đạt, 0 sai · 29 đạt, 1 sai (2c, có từ trước) |
+
+`ca4c0b5`, `aa3ff01`, `e8e73eb` không chạy đủ cổng riêng; `4fb475f` chứa cả ba.
+
+Bàn `do_doi.py` (bot tự thả, 100 cảnh), `1f123b9` → `4fb475f`: đứng yên 2,57 → 2,19 %; lắc 32,7 → 29,2 giây; đợi ở giữa ô 12,8 → 13,6 % thời gian đợi, chưa cải thiện.
+
+Giờ (`4fb475f`, trận 100307, máy đang có việc nặng khác), ms p50 / p99 / lớn nhất: R2 0,46 / 1,62 / 2,62; R4 0,83 / 2,05 / 3,09; R6 0,31 / 0,70 / 1,11; R7 0,59 / 1,38 / 3,42. **Vượt mức lớn nhất cho phép:** R7 (1,5 ms) 11 / 2.470 lần, R4 (3 ms) 1 / 2.470 lần. Bản lô 28 cũng có R7 lớn nhất 2,69.
