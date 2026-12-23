@@ -195,8 +195,9 @@ class Canh:
             hd_cu = hd
             if vet: kq.vet.append((round(r["gio"], 3), o_(o), round(x - tam_px(o)[0]), round(y - tam_px(o)[1]), v.q and v.q.viec, v.q and v.q.dich >= 0 and o_(v.q.dich), v.q and v.q.huong, v.q and v.q.bac, round(min(v.q.du, 9), 2)))
             if dk.sp:
-                kieu = next((b_["kieu"] for a_, b_ in ((y_[1], y_[2]) for y_ in reversed(sk[-6:])) if a_ == "pro_don"), "?"); hang.append((t + TRE_HIEN + (max(rtt - 0.086, 0.0) if tre else 0.0), o, kieu, sum(1 for y_ in sk if y_[1] == "pro_vong_tha") - 1 if kieu.startswith("vong") else None)); kq.su.append((r["gio"], "mình thả", o_(o)))
-                if tre and (cu_ or rtt >= 0.2) and kieu not in ("farm", "mua"): kq.noi_cu.append((round(r["gio"], 2), kieu, o_(o), round(rtt, 3), cu_))      # nối sát / đòn lúc mạng đang trễ: phải là 0
+                ob = o_cua(x, y + 4)      # ô bom = ô chứa (x, y + 4) của HÌNH (SO_DO mục L); trước 23/12/2026 lấy nhầm (x, y)
+                kieu = next((b_["kieu"] for a_, b_ in ((y_[1], y_[2]) for y_ in reversed(sk[-6:])) if a_ == "pro_don"), "?"); hang.append((t + TRE_HIEN + (max(rtt - 0.086, 0.0) if tre else 0.0), ob, kieu, sum(1 for y_ in sk if y_[1] == "pro_vong_tha") - 1 if kieu.startswith("vong") else None)); kq.su.append((r["gio"], "mình thả", o_(ob)))
+                if tre and (cu_ or rtt >= 0.2) and kieu not in ("farm", "mua"): kq.noi_cu.append((round(r["gio"], 2), kieu, o_(ob), round(rtt, 3), cu_))      # nối sát / đòn lúc mạng đang trễ: phải là 0
         L = [k_["k"] for _, ten, k_ in sk if ten == "pro_vong_tha"]; cuoi = {n for n in range(len(L)) if n + 1 == len(L) or L[n + 1] <= L[n]}; kq.phu_cuoi = [sum(self._ct.get(n, False) for n in cuoi if n in self._ct), sum(n in self._ct for n in cuoi)]
         kq.sk = sk; kq.x, kq.y = x, y; kq.don = [(ten, k) for _, ten, k in sk if ten in ("pro_don", "pro_vong_tha")]; return kq
 

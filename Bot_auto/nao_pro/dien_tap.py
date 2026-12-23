@@ -82,6 +82,7 @@ def chay(giay=60, hat=1, ke=False, luoi=None, toc_pt=18.0):
         s = dict(t=t, gio=gio, con=int(180 - gio), man=4, xong=0, luoi=luoi, nguoi=ng, bong=[(b["id"], *o_(b["o"]), 0, 0, b["suc"], "B") for b in bong], tia=[(*o_(j), min(c, 0.64), 1, 0) for j, c in o_tia.items()], do=[], soi=[], soi_con=-1, goi=0, tho={"bong": tb, "bay": tby, "nguoi": nguoi_b}, tui=dict(tui), huong_nhan=VEC[h] if h is not None else (0, 0), phi_tieu=tuple(z[:5] for z in bay))
         dk.sp = 0; dk.ms = []; v.xu_ly(s, {"toi": "B", **{m["id"]: "" for m in may}}, O_DO); i = o_cua(x, y)
         if dk.sp:
+            i = o_cua(x, y + 4)      # ô bom = ô chứa (x, y + 4) của HÌNH (SO_DO mục L)
             if any(b["xa"] for b in bong): hen.append((t + 0.145, "kich"))
             elif i in dinh: hen.append((t + 0.065, "dinh_no", i))
             elif len(bong) < 9: hen.append((t + 0.085, "bong", i, False))
