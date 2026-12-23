@@ -200,7 +200,7 @@ class LaiRay:
         """đợi ở điểm t.doi -> phím | None = đứng yên | False = cứ chạy tiếp như không đợi"""
         p, mep, h = t.doi; con = (p.x - x) * VEC[h][0] + (p.y - y) * VEC[h][1]; tre = TRE_GIUA * v; di = (p.roi - now) * v; khoa = (p.x, p.y, h)      # di = px chạy được từ giờ tới lúc hết đợi
         if self.lui_khoa != khoa: self.lui_khoa = khoa; self.lui = None
-        du = di - con; duong = giu is not None and giu // 2 == h // 2; toi = con <= mep + tre + (v * self.nhip_tb / 2 if duong else 0.0)      # toi = đã tới chỗ phải đảo phím
+        du = di - con; duong = giu is not None and giu // 2 == h // 2; toi = con <= mep + (tre if mep or t.tai_cho else tre / 2) + (v * self.nhip_tb / 2 if duong else 0.0)      # toi = đã tới chỗ phải đảo phím
         sua = SUA_IT if du >= TON_NHICH * v else 0.0          # lượt đợi còn dư đủ một lần nhích: quãng nhích đợi ngắn mấy cũng được sửa lệch (nhích ngang không ăn vào quãng dọc)
         if self.lui == h ^ 1:                                 # đang lui: đủ rồi (kể cả trễ của lần đảo phím sắp tới) thì quay lại
             if con + tre >= t.lui or con + 2 * tre >= di: self.lui = h
@@ -227,6 +227,7 @@ class LaiRay:
             if p is not None and abs(p.x - u) + abs(p.y - w) > max(abs(p.x - x) + abs(p.y - y), di - TRE_GIUA * v): continue      # đi nữa thì không về kịp giờ rời
             if t.khung is not None and not (t.khung[0] <= u <= t.khung[1] and t.khung[2] <= w <= t.khung[3]): ngoai = True; continue
             if t.di_that is not None and t.di_that(g, TUAN_XA) < 4.0: continue                         # trước mặt là vật cản: giữ phím đó cũng là đứng
+            if p is not None and not t.o_dich and t.ve_kip is not None and not t.ve_kip(g, TUAN_XA, p): continue      # đi nữa thì chỗ đó / đường về điểm đợi cháy trước khi kịp quay lại
             if t.nhich_duoc is not None and not t.nhich_duoc(g, TUAN_XA) or t.vet is not None and t.vet(g) >= NGUONG: continue
             if t.truc: self.tuan = g
             return g

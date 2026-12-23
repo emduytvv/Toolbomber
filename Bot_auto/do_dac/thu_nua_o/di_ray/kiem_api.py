@@ -397,6 +397,25 @@ def r21():
     ca("R21. tru khong dinh lai Mang; toi_doi; co cho", a == frozenset() and b is True and [q[0] for q in z][-1] == O(6, 9) and z[-1][2] > .4 and all(q[2] < .02 for q in z[:2]) and C.count("doi_tia") > 30, "toi_doi %s, nhip di qua lai vi doi %d / 60" % ([(q[0], round(q[1], 2), round(q[2], 2)) for q in z], C.count("doi_tia")))
 
 
+def r22():
+    """chi DUNG NUT doi moi yen (_mep = 0): khong duoc doi thanh doi cach nut 16 px (nguoi soi phan ghep, dem 23/12, canh 675)"""
+    goc = ray.TheoRay._mep, ray.Mang.lui; kq = []
+    for truc, x, y, h, n, dich in (("doc", 277., 150., 2, nut_d(6, 5, 0), O(6, 9)), ("ngang", 180., 228.5, 0, nut_n(6, 5), O(11, 5))):
+        px, py = ray.VT[n]; t = ray.Tuyen([ray.Diem(n, px, py, .2, .9, h), ray.Diem(n + (1 if h == 0 else 0), px + 40 * (h == 0), py + 40 * (h == 2), 1., INF, h)], dich); th = ray.TheoRay(); th.t = t; th._nhip = lambda *a: t; hoi = []
+        ray.TheoRay._mep = staticmethod(lambda *a: 0.0); ray.Mang.lui = lambda self, p, h, den, con, x, y, mep, xa=150.: hoi.append((h, mep)) or 0.0
+        try: u = th._mot_nhip(san([(O(0, 0), 5., 6.)]), x, y, h, dich); a = u.doi[1:], u.lui, u.tai_cho; u = th._mot_nhip(san([(O(0, 0), 5., 6.)], now=.01), x + 3 * (h == 0), y + 3 * (h == 2), h, dich); kq.append((truc, a, u.doi[1:], hoi))
+        finally: ray.TheoRay._mep = staticmethod(goc[0]); ray.Mang.lui = goc[1]
+    ca("R22. _mep = 0 (chi dung nut moi yen), khong co quang lui: van doi DUNG NUT, ca nhip dung lai so nho", all(a == ((0.0, h), 0.0, False) and b == (0.0, h) and all(m == 0.0 for _, m in L) for (_, a, b, L), h in zip(kq, (2, 0))), "%s" % kq)
+    m = san([(O(c, 7), .25, .9) for c in range(COT)]); p = ray.Diem(nut_d(6, 5, 0), 277., 220., 0., .9, 2)      # hang 7 chay sau 0,25 s: tuan xuong roi ve khong kip
+    m2 = san([(O(8, 5), .12, .9), (O(8, 6), .12, .9)]); p2 = ray.Diem(nut_n(6, 5), 260., 228.5, 0., .9, 0)
+    ca("R22b. di tuan phai kip VE diem doi truoc khi quang do chay (ca hai truc)", not m.ve_kip(277., 252., 2, 24., p) and m.ve_kip(277., 220., 3, 12., p) and not m2.ve_kip(296., 228.5, 0, 40., p2) and m2.ve_kip(260., 228.5, 1, 12., p2), "")
+    import thu_ngau_nhien as tn
+    tn.THUNG = True
+    try: h, _, _ = tn.chay(675, bd=.116, kt=.03)
+    finally: tn.THUNG = False
+    ca("R22c. canh 675 (116 ms, thung vo): khong dinh", not h, "%d khung dinh" % len(h))
+
+
 def cat_dau():
     """soi vong 1 #7, ca bo sot den 760b9cc: tim tu cho dung (x, y) voi cat = 1 thi khong duoc cat o nao truoc khi qua mot giao diem du 4 o; thu ca hai ban"""
     L = ray.LOI_C; kq = []
@@ -452,5 +471,5 @@ def gio(F):
 if __name__ == "__main__":
     if "--gio" in sys.argv: gio(sys.argv[2:])
     else:
-        for f in (r1, r2, r3, r4_5, r6, r7, r8, r9, r10, r11, r12, r13, r14, soi2, soi2v, r15, r17, soi3, r19, r20, r21, cat_dau, r18): f()
+        for f in (r1, r2, r3, r4_5, r6, r7, r8, r9, r10, r11, r12, r13, r14, soi2, soi2v, r15, r17, soi3, r19, r20, r21, r22, cat_dau, r18): f()
         print("TONG: %d DAT, %d SAI" % (sum(KQ), len(KQ) - sum(KQ)))
