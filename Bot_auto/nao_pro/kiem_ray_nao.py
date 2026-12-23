@@ -179,7 +179,7 @@ def kiem_buoc1():
     kq = []
     for giu in (None, 2, 3):
         s = San1(cx + 17, cy, {i(6, r): [(-0.05, 0.65)] for r in range(HANG)}, so_bong=9); n = s.n; goc = ray_nao.NoiRay.phim
-        with patch.object(ray_nao.NoiRay, "phim", lambda self, m, x, y, g, d, tru=(), hen=None, dat=False: (ray_nao.CO, 0, goc(self, m, x, y, g, d)[2]) if not tru else goc(self, m, x, y, g, d, tru, hen, dat)): q = s.buoc(giu)
+        with patch.object(ray_nao.NoiRay, "phim", lambda self, m, x, y, g, d, tru=(), hen=None, dat=False, ngay=False: (ray_nao.CO, 0, goc(self, m, x, y, g, d)[2]) if not tru else goc(self, m, x, y, g, d, tru, hen, dat, ngay)): q = s.buoc(giu)
         kq.append((giu, q.huong, q.space, n._ray_duyet(s.x, s.y, 0, n.san), n._ray_duyet(s.x, s.y, q.huong, n.san)[0]))
     xem("RAY-L2 phím ray bị cửa bác (sang phải là vào cột đang cháy): phím thay cũng qua đúng cửa đó", all(k[1] != 0 and not k[3][0] and k[4] for k in kq), kq)
     # ---- 17: moi phim bi bac o cho sach, _dat muon bam
