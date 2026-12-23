@@ -81,6 +81,8 @@
   - **Bản thử lô 27 = nhánh `thu-di-khe-2` `76d4c56`** (bật `nua_o.di_khe` + `cham.duyet_duong`, nối TẮT). Đang lọc → `kiem_nhanh/20261223_0940_dikhe2` (so với nền `0815_nen`). Codex soi VÒNG 2 (nối `01a2a046…`, đề `codex_soi_di_khe2.txt`) → `tai_lieu/phan_tich/20261223_di_khe_soi2.md`.
   - Cả hai sạch → NHẮN người dùng mở cửa sổ game → lô 27: `python3 do_dac/chay_roi.py do_dac/ban_ghi/lo27.log bash do_dac/vao_lo.sh --cu 76d4c56 --moi 76d4c56 --so 3 --ten lo27` (chỉ bản mới) → so lô 26 → bàn.
 - **~09:50 (mới nhất): Codex soi vòng 2 `di_khe` = (B).** Lỗi nặng vòng 1 đã hết; còn 4 thế dựng tay dư < 50 ms (0 lần gặp trong 12 trận thật), phím dự phòng, rung ở góc hai trục 30 → 81. Lọc `0940_dikhe2`: dính 0, hết đường 1 (nhẹ, 65 ms), trúng 126 → 116. Nửa ô Codex tự đo trên cảnh mới: 27,6 → **56,5 %**. Máy trúng giảm ở cả ba mẫu: nghi vấn chính của lô 27. Phán quyết trong `..._di_khe_soi2.md`. Agent `af48174393d84017b` sửa tiếp (đề `agent_sua_di_khe_vong2.md`). HỎI người dùng: đánh 3 trận `76d4c56` ngay để xem, hay đợi sửa.
+- **~09:47: LÔ 27 vào trận** (3 trận chỉ bản `76d4c56`, log `do_dac/ban_ghi/lo27.log`), người dùng chọn đánh ngay để xem. Xong: chấm, so lô 26, bàn cùng người dùng.
+- **Gói 2 nối lượt 4 = `nua-o-goi2-tach` `3f4a1a1` (code `f536fcd`), mọi công tắc TẮT, CHƯA gộp.** Nổ lây sửa bằng công tắc riêng `bit.no_lay`: ca Codex nền 4/12 → 0, bật nối 12/12 → 0; đổi 0,5 % nhịp bấm ở 12 trận thật. Lợi nối vẫn trong nhiễu (145 cảnh: vòng 30 → 40 z +1,5; trúng 135 → 146 z +0,9). TRƯỚC khi bật nối phải chạy lại 153220 giây 135 + bộ lọc. `bit.no_lay` nên vào nền riêng sau khi lọc + Codex soi.
 
 ## ★ ĐỔI MÁY 22/12/2026 ~16:45 — ĐỌC MỤC NÀY TRƯỚC (người dùng sang máy Mac kia)
 
