@@ -124,3 +124,8 @@ Xong: `<thư mục>/tom_tat.txt`, dòng cuối `XONG ma N` (0 không thấy lỗ
 - Đổi hướng mỗi giây và đoạn thẳng chỉ in ở cuối bảng để tham khảo (người dùng bỏ hai mốc này). Số "không lý do" từng khúc còn báo oan vài chỗ: không dùng để chấm.
 - Chưa rõ: 100621 giây 120,25 có khúc khung 40 lấn 4,2 px vào ô có bom nằm sẵn (trái luật va vật đã đo); số chính không dùng phép này.
 - Lịch sử soi: `tai_lieu/phan_tich/20261223_thuoc_ray_soi2.md`, `..._soi3.md`, `..._sua3.md`. Tự kiểm 113 dòng.
+
+## dung_yen.py (24/12/2026)
+% thời gian ĐỨNG YÊN theo vị trí trong bản ghi trận thật: mẫu không dịch quá 1 px trong ±40 ms, tính từ lúc `ray_bat` tới hết trận (chưa trừ lúc bị nhốt).
+`python cham/dung_yen.py do_dac/ban_ghi/<trận>_pro.jsonl.gz ...` in: % đứng yên, số đợt ≥ 0,3 s, 5 đợt dài nhất (giây dài, giây bắt đầu).
+Đối chiếu 24/12: trận 231154 ra 5,2 %, trận 001646 ra 10,5 %, khớp script phát lại của người dựng (`yent5.py`). Số nền các trận tập: 192420 6,1 · 202908 6,6 · 212222 2,4 · 231154 5,2 · 001646 10,5.
