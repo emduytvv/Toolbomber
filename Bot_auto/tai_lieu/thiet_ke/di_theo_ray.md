@@ -23,7 +23,7 @@ Bot đang **tìm đường theo Ô**. Nó tính "đi H5C3 → H5C4 → H6C4", r�
 ## A4. Khi có tia
 - Một bên cháy thì vẫn đi trên đường, miễn là đứng đúng vạch. Lệch chừng 2 px về phía lửa là có thể dính, nên lệch là nhích ra ngay. Đừng lao vào góc có ba ô cháy.
 - Hai bên cùng cháy thì đứng đó là dính, vào giữa ô cũng dính. Phải chạy dọc đường qua đoạn khác TRƯỚC khi cháy, hoặc đợi tắt ở chỗ an toàn. **Tia không bao giờ là lý do vào giữa ô.**
-- Buộc phải đợi tia tắt (bạn chọn): **dưới 0,1 giây thì đứng, lâu hơn thì nhích quãng dài**, từ nửa ô trở lên khi còn chỗ, không rung tại chỗ. Cách tốt nhất vẫn là chọn đích không phải đợi.
+- **Không đứng yên nữa (bạn chốt 23/12 ~23:15–23:45, thay “dưới 0,1 giây thì đứng”).** Đích nào phải đợi thì não đổi sang đích hoặc việc khác không phải đợi. Ca đặc biệt không còn lối nào, buộc phải chờ: **đi qua lại trên vạch**, quãng dài, không rung tại chỗ, không vào giữa ô. Chỉ đứng khi mọi chuyển động đều không an toàn.
 
 ## A5. Thả bom, nối bom
 - Thả ngay trên đường, không dừng. Ví dụ, muốn thả ở H8C6 từ đường phải C6 thì bot phải thấy chắc bom rơi đúng C6 và còn lối chạy tới một ô sạch rồi mới thả. Phải tránh cả tia ngang của H8 lẫn tia dọc của C6.
@@ -200,7 +200,7 @@ Cổng để nối là **p99 kèm số nhịp quá 5 ms**, không phải riêng 
 - [SUY] Đổi đích ngay sau chốt thì tệ nhất đợi thêm khoảng 48 px, 153–194 ms.
 
 ## B6. Lái
-- Chạy một trục. Bấm phím mới trước khi nhả phím cũ [ĐO SO_DO.md:50–51]. Ngoài lúc đứng đợi dưới 0,1 giây thì luôn giữ ít nhất một phím.
+- Chạy một trục. Bấm phím mới trước khi nhả phím cũ [ĐO SO_DO.md:50–51]. Luôn giữ ít nhất một phím, trừ lúc bị kẹt (mọi chuyển động đều không an toàn).
 - **Bám đúng vạch là ưu tiên thứ hai, ngay sau an toàn.** Được nhích sửa bao nhiêu lần cũng được, không tính giá đổi hướng, không đợi còn quãng thẳng dài.
 
 | | Sửa để SỐNG | Sửa để BÁM VẠCH |
@@ -213,9 +213,9 @@ Cổng để nối là **p99 kèm số nhịp quá 5 ms**, không phải riêng 
 - **Nhích nhiều có giá.** [1b] Quãng “lên đường từ ngoài” tăng từ 1.804 lên 5.625 px vì trôi quá tay lúc đảo phím. Đây là chỗ mất % trên đường trực tiếp, phải giảm trước khi nối.
 - **Khi cắt:** giữ phím cho game kéo, bấm một lần ở điểm lên lại. Đang bị kéo thì không tiến theo hướng phím; đừng coi là kẹt, đừng gọi gỡ kẹt.
 - **Bù khi rẽ:** nhắm sớm 1,5 px vào N, 2,7 px vào D. Chưa đo lại.
-- **Đợi (người dùng chốt 23/12 ~16:00).** Áp cho đợi tia, đợi giờ nối và trú:
-  1. Còn dưới 0,1 giây: **đứng** ở điểm đạt B2. Cộng khoảng 45 ms vào giờ rời, vì nhả rồi bấm lại bị khựng 39–46 ms [ĐO SO_DO.md:51].
-  2. Lâu hơn: **nhích dọc vạch quãng dài nhất còn an toàn và vừa giờ**, từ 20 px (nửa ô) trở lên khi có chỗ. Đi về 2 × 20 px mất 120–138 ms. Phần dư dưới 0,1 giây thì đứng.
+- **Đợi (người dùng chốt lại 23/12 ~23:15–23:45, thay bản ~16:00).** Áp cho đợi tia, đợi giờ nối và trú:
+  1. **Não tránh đợi trước:** đích phải đợi thì đổi sang đích / việc khác không phải đợi (ray báo qua `Tuyen.phai_doi`, `Mang.toi_doi`).
+  2. Ca đặc biệt không còn lối nào, buộc chờ (kể cả dưới 0,1 giây): **đi qua lại dọc vạch, quãng dài nhất còn an toàn và vừa giờ**; không đứng, không vào giữa ô. Ghi log `ray_cho_buoc`.
   3. Đợi trong ô nối thì P không được ra khỏi ô và cách mép ít nhất 2 px.
   4. Không có quãng nhích nào an toàn mà điểm đứng đạt B2 tới khi tia tắt: được đứng, ghi riêng. An toàn thắng luật nhích.
 - [1b] Đợi thật trên đường 69,6 → 68,1 trên 370 s, tức 18 % giờ: khe tia 13,4 s, trú 8,7, bị tia vây 14,2, đứng hoặc lắc 9,7, nhích quanh đích 27,0. Đổi cách lái không làm giảm được. Muốn giảm thì não phải chọn đích không phải đợi; **chưa làm ở bản đầu**.
@@ -380,7 +380,7 @@ Cảnh hay được nhắc mà NỀN chưa có ca bàn tay: 145019, 150751, 1323
 **Log:** kế hoạch bước 6, cộng với giờ mẫu và tuổi mẫu lúc duyệt, chủ phím, lý do bác, từng lần đổi đích, từng hẹn nhận / bỏ / bấm kèm giờ tới, từng khúc cắt. Không suy từ `qd` thưa.
 
 ## B11. Chặng và lô 28
-**Đã chốt: gộp phần đi và phần NỐI trên ray thành một gói rồi mới đánh lô 28** (3 trận, chỉ bản mới). Không đánh bản “nối còn kiểu cũ”. Thứ tự dựng là bảy bước 0–6 ở kế hoạch mục 2: khung và bàn có va vật → lái né, múa → cửa đặt → đòn lẻ, nhặt, farm, món → nối một quả → nối hai quả → log và chốt. Mỗi bước có mức dừng riêng.
+**Đổi ~21:45 (bạn: “nối trên ray tôi dạy sau, cứ tập trung zô đi nửa ổn đã”): lô 28 chỉ gồm phần ĐI trên đường** (né, múa, đòn lẻ, nhặt, farm). Nối trên ray và cách dùng món bạn dạy sau; code bước nối giữ, khoá `noi` tắt. Cổng lô 28 (~23:35): đi trên đường ổn (60–75 % thời gian), không đứng yên, dính 0; hạ máy, nối, món chỉ báo kèm. (Bản ~16:00 “gộp đi và nối rồi mới đánh” đã bị thay.) Thứ tự dựng bảy bước 0–6 ở kế hoạch mục 2 giữ làm tham khảo; bước 4–5 (nối) dừng.
 
 **Lọc.**
 - **Bàn cảnh, diễn tập và bàn trễ của NỀN không kéo, không trượt thân** [MÃ `do/canh.py:130–134`, `dien_tap.py:71–73`]. Chạy ray trên đó thì khúc cắt sai và mọi số đều vô nghĩa. Phải thêm luật va vật sau `VA_VAT=1`, mặc định tắt ra y hệt cũ, rồi Claude chính chạy lại SỐ NỀN MỚI. So với số nền mới, không so với 35,2 %.
@@ -456,3 +456,4 @@ Bản cũ xem bằng `git show <commit>:Bot_auto/tai_lieu/thiet_ke/di_theo_ray.m
 - `5dab785` (sau soi vòng 1): tách hai bên của D, biên sau trôi, một nơi duyệt phím.
 - `e4d2845` (sau soi vòng 2): B1 theo luật va vật đo được, đặc tả nối não bằng lớp sân và sổ nháp.
 - Lượt này (sau soi vòng 3, kế hoạch dựng và ba câu trả lời ~16:00): đổi kiến trúc sang lớp con cắm ba chỗ; gộp nối rồi mới đánh lô 28; đợi dưới 0,1 giây đứng, lâu hơn nhích dài; số chính là % thời gian trên đường, bỏ mốc đổi hướng và đoạn thẳng; đường cụt và việc game bắt giữa ô thành đã chốt; bỏ “đường dài hơn để tới vừa giờ”; số gói 1b. Chi tiết: `tai_lieu/phan_tich/20261223_thiet_ke_di_ray_sua3.md`.
+- 23/12 ~23:55 (Claude chính, theo các chốt 21:45 → 23:45 trong `CHOT.md`): lô 28 chỉ gồm phần đi; không đứng yên kể cả đợi dưới 0,1 giây (đổi đích trước, buộc chờ thì đi qua lại trên vạch); cổng lô 28 bỏ chỉ số hạ máy. Chưa soi lại tài liệu sau lần sửa này.
