@@ -32,8 +32,16 @@ for so, doan in enumerate(sys.argv[5:], 1):
             for c in range(N):
                 a, b = c * P, r * P + 70; k = lu[(r + r0) * 15 + c + c0]; cv2.rectangle(im, (a + 1, b + 1), (a + P - 2, b + P - 2), TUONG if k == "1" else (60, 95, 140) if k == "2" else O, -1)
         lop = im.copy()
-        for c in range(N + 1): cv2.rectangle(lop, (c * P - int(5 * q), 70), (c * P + int(5 * q), H), (150, 110, 60), -1)
-        im = cv2.addWeighted(lop, .28, im, .72, 0)
+        bom = {b[2] * 15 + b[1] for b in s["bong"]}; mo = lambda c, r: 0 <= c + c0 < 15 and 0 <= r + r0 < 13 and lu[(r + r0) * 15 + c + c0] == "0" and (r + r0) * 15 + c + c0 not in bom
+        for r in range(Hv):                                                  # khe chi ve o cho DI DUOC: cot = hai o ke ngang cung trong; hang = o nay va o duoi cung trong (nhu do_buoc2)
+            for c in range(N):
+                a, b = c * P, r * P + 70
+                if mo(c, r) and mo(c, r + 1): cv2.rectangle(lop, (a, b + int(26.2 * q)), (a + P, b + int(36 * q)), (150, 60, 140), -1)
+        for r in range(Hv):
+            for c in range(-1, N):
+                a, b = (c + 1) * P, r * P + 70
+                if mo(c, r) and mo(c + 1, r): cv2.rectangle(lop, (max(a - int(5 * q), 0), b), (min(a + int(5 * q), N * P), b + P), (190, 130, 40), -1)
+        im = cv2.addWeighted(lop, .42, im, .58, 0)
         for w in s["tia"]:
             c, r = w[0] - c0, w[1] - r0
             if 0 <= c < N and 0 <= r < Hv and w[2] > .2: cv2.rectangle(im, (c * P + 6, r * P + 76), (c * P + P - 7, r * P + 64 + P), (70, 80, 230), -1)
@@ -51,8 +59,8 @@ for so, doan in enumerate(sys.argv[5:], 1):
         im[:70] = BG; im[:, N * P:] = BG; chu(im, tieu, 18, 6, 26, dam=True); chu(im, "Đoạn %d · trận %s · giây %.2f · chậm %d lần" % (so, t[:2] + ":" + t[2:4], s["gio"], CHAM), 18, 38, 18, (169, 179, 198)); x = N * P + 22
         for k, (ten, mau, sec) in enumerate((("Ở khe (đi nửa ô)", XANH, tong[0]), (TEN, CAM, tong[1]), ("Lý do khác", XAM, tong[2]))):
             y = 96 + k * 66; cv2.rectangle(im, (x, y + 4), (x + 18, y + 22), mau, -1); chu(im, ten, x + 28, y - 2, 20); chu(im, ("%.2f giây" % sec).replace(".", ","), x + 28, y + 24, 20, (169, 179, 198), True)
-        cv2.rectangle(im, (x, 300), (x + 18, 318), (90, 66, 45), -1); chu(im, "Dải khe giữa hai cột", x + 28, 294, 18, (169, 179, 198)); chu(im, "Số trên bom: giây còn lại", x, 326, 18, (169, 179, 198))
-        for k, w in enumerate(ghi): chu(im, w, x, 380 + 28 * k, 19)
+        cv2.rectangle(im, (x, 300), (x + 18, 318), (116, 80, 38), -1); chu(im, "Đường nâng cao dọc", x + 28, 294, 18, (169, 179, 198)); cv2.rectangle(im, (x, 332), (x + 18, 350), (97, 51, 81), -1); chu(im, "Đường nâng cao ngang", x + 28, 326, 18, (169, 179, 198)); chu(im, "Số trên bom: giây còn lại", x, 360, 18, (169, 179, 198))
+        for k, w in enumerate(ghi): chu(im, w, x, 410 + 28 * k, 19)
         return im
     TEN = {"vao": "Đang lách vào khe", "du_mong": "Sát giờ, chạy thẳng", "duoi_chay": "Hàng / phía khe cháy", "(khong qua loi)": "Code khác lái"}[ly.split(",")[0]]
     i = 0; khung = int(dai * CHAM * FPS)
