@@ -103,6 +103,7 @@
   | Bom rơi khác ô dự tính, đều là quả nối | 2 / 4 trận | 4 / 3 trận |
   Máy trúng KHÔNG giảm như trận giả lo. Còn dở: rung tăng ~2,5 lần, bom nối rơi khác ô, Bóng điều khiển trúng 0/9.
 - **~10:30: 48,6 % ngoài khe của lô 27 vì gì** (phát lại 3 trận qua đúng bản đã đánh, ghép với dòng 0; script `do_dac/thu_nua_o/ly_do_ngoai_khe/`; điểm % trên 347,5 s): đang lách vào khe 12,6 · đoạn code khác lái (nối, chạm, Đinh...) 11,1 · tia (hàng dưới / phía khe đang hay sắp cháy) 7,9 · sát giờ thoát 5,5 · hai bên bị chặn ở ô này HOẶC ô kế 4,9 · lõi coi là ở khe mà thước không tính 3,1 · lặt vặt 3,6. Có lý do an toàn ~13; phần còn lại sửa được một phần. Ảnh mật độ: `tai_lieu/mat_do_lo27/`. Đang bàn với người dùng.
+- **~10:50: mục 1 "lách vào khe" (12,6 %), đã làm video `tai_lieu/mat_do_lo27/muc1_lach_vao_khe.mp4` (không vào git) + 3 ảnh.** Số: 835 đợt lách, giữa 0,034 s; 33 / 46 s lách xong có lên khe trong 0,15 s. Hụt mép: chạy dọc lệch 14–15 px = 8,9 s trong mục 1, 13,5 s = 3,9 điểm % tính mọi lý do (thước đòi ≥ 15). Đường gãy bậc thang: giữ một hướng giữa 0,03 s, đổi 17–20 lần / s (lô 26: 12–15). Trong 5 s vẫn qua ~22–25 ô, như lô 26 (20–23): bot không đứng một chỗ, nhưng đi gãy khúc. Chờ người dùng đánh giá cách sửa.
 
 ## ★ ĐỔI MÁY 22/12/2026 ~16:45 — ĐỌC MỤC NÀY TRƯỚC (người dùng sang máy Mac kia)
 
