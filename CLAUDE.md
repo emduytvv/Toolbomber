@@ -3,7 +3,8 @@
 ## Đang làm
 
 - **[Bot_auto/](Bot_auto/README.md)**: bot tự chơi bằng **dữ liệu bộ nhớ game** (chỉ đọc). Đang làm não chuyên nghiệp (HLM36); đích: chơi như pro (PvP).
-  Đọc trước: [TIEN_DO.md](Bot_auto/TIEN_DO.md) (tới đâu), [CHOT.md](Bot_auto/CHOT.md) (điều người dùng chốt; điều mới thêm vào đó).
+  Đọc trước: [TIEN_DO.md](Bot_auto/TIEN_DO.md) (tới đâu), [CHOT.md](Bot_auto/CHOT.md) (điều người dùng chốt cho NÃO PRO + luật chung; điều mới thêm vào đó).
+  **Săn boss TẠM HOÃN (người dùng 23/12/2026): tập trung não pro.** Điều chốt riêng về boss / cày vàng nằm ở [CHOT_BOSS.md](Bot_auto/CHOT_BOSS.md), làm pro thì không cần đọc.
 - `train/` (bot nhìn ảnh cũ) **đã dừng**, chỉ tham khảo tư duy: [train/DANG_LAM.md](train/DANG_LAM.md).
 
 ## Người dùng

@@ -3,12 +3,11 @@
 Luật cho bot tự chơi mới (ưu tiên hơn mọi đề xuất / số đo không chắc). Người dùng là người chơi lâu năm, biết chơi pro.
 Lấy từ những gì người dùng đã chốt 15–18/12/2026 (bản gốc kèm ngữ cảnh: `train/tai_lieu/NGUOI_DUNG_CHOT.md`, số trong
 ngoặc), chỉ giữ TƯ DUY + LUẬT GAME, bỏ phần riêng của bot nhìn ảnh cũ. **Điều mới ghi vào đúng mục, kèm ngày; chưa chốt thì mục 10.**
+**File này = NÃO PRO + luật chung (người dùng 23/12/2026 ~12:20: "tách chot pro ra riêng với chot bot ... boss chứ nhầm kh phải bot", tập trung pro, boss tạm hoãn).** Điều chốt riêng về săn boss / cày vàng: [CHOT_BOSS.md](CHOT_BOSS.md), làm pro thì không cần đọc.
 
 ## 1. Mục tiêu
 - **Đích xa:** chơi như người pro, đánh người (PvP) (8, 51).
-- **Đích tạm:** hạ boss **Dark Hero** và **Super Fighter** ("Chiến binh truyền thuyết"); gặp con nào đánh con đó (51, 52).
-- **Thứ tự:** NÉ + DI CHUYỂN + FARM ổn hẳn trên sân test → săn boss (53). **19/12/2026: người dùng xem 2 trận, nói "quá ổn rồi"**
-  → sang chặng đánh, rẽ 2 NÃO, **làm NÃO SĂN BOSS trước** (săn Super Fighter…), não chuyên nghiệp sau.
+- **Đích tạm (người dùng 23/12/2026 ~12:20): NÃO PRO trước; SĂN BOSS TẠM HOÃN, giờ không cần quan tâm.** Đích cũ (hạ boss Dark Hero / Super Fighter, làm não săn boss trước): [CHOT_BOSS.md](CHOT_BOSS.md).
 - **"Né ổn hẳn" = 0 lần dính dame trong 10 trận liên tiếp** trên sân test, kể cả lần khiên tự động / pet / Kim cứu
   (người dùng 18/12/2026). "Có dữ liệu, có hết thông số rồi thì phải ổn hơn
   rất nhiều."
@@ -72,7 +71,11 @@ ngoặc), chỉ giữ TƯ DUY + LUẬT GAME, bỏ phần riêng của bot nhìn 
 - ~~AGENT LÀ FABLE 5.2 HIGH~~ (hết hiệu lực 22/12 ~00:45) **(người dùng 21/12/2026 ~22:10, nguyên văn): "từ từ cho agent kia nó tóm tắt lại cho agent fable 5.2 high làm tiếp, từ nay agent sinh ra ở fable 5.2 high".** Thay dòng "agent Opus high" của ~17:00 cùng ngày (mục 11 và ke_hoach_pro_v2.md). Agent Opus đang chạy thì cho viết bàn giao vào file, agent Fable mới đọc file đó làm tiếp, không làm lại. `model: "fable"`, `effort: "high"`.
 - **★ ĐI THEO ĐƯỜNG NÂNG CAO NHƯ ĐI TRÊN RAY (người dùng 23/12/2026 ~12:00, sau khi xem slide lô 27; nguyên văn: "mình rõ ràng đã vẽ sẵn toạ độ các đường nâng cao rồi ... cứ để nó vượt đường đi những đường khác 1 cách bất thường chả có lý do gì cả,chả mang lại lợi,đây là lỗi chứ gì ... kiểu không giới hạn kh cho nó bước ra đường nâng.cao 1 cách vô lý như z đc à").**
   - **Hướng sửa = 1A: VIẾT LẠI phần tìm đường**, tìm thẳng trên mạng đường nâng cao; không vá tiếp cách "tìm theo ô rồi dịch chỗ đứng". Câu 22/12 "đi nửa ô chỉ khác điểm đứng của ô" KHÔNG được hiểu là đường vẫn theo ô.
-  - **Bot CHỈ được rời đường nâng cao khi:** (1) hai bên đều bị chặn ở đúng đoạn đó; (3) nhặt món; (5) chạm máy bị nhốt, dùng Đinh. Người dùng BỎ hai lý do Claude đề xuất: "tia sắp quét đoạn đang chạy" và "tới chỗ phải thả bom đúng ô" (Claude hiểu: né tia bằng cách chạy theo đường sang đoạn khác, thả bom ngay trên đường; ĐANG HỎI LẠI cho chắc).
+  - **Bot CHỈ được rời đường nâng cao khi:** (1) hai bên đều bị chặn ở đúng đoạn đó; (3) nhặt món; (5) chạm máy bị nhốt, dùng Đinh. Người dùng BỎ hai lý do Claude đề xuất: "tia sắp quét đoạn đang chạy" và "tới chỗ phải thả bom đúng ô".
+  - **TIA KHÔNG BAO GIỜ LÀ LÝ DO VÀO GIỮA Ô (người dùng ~12:15, nguyên văn): "ủa  đứng trên đường nâng cao có ăn dame ô đó đâu mà phải né ra giữa,ủa bạn kh nhận ra cái này à".** → Trên đường chỉ dính khi CẢ HAI ô hai bên cùng cháy; lúc đó giữa ô nào trong hai ô cũng cháy, nên giữa ô không bao giờ an toàn hơn đường. Một bên cháy: cứ ở trên đường. Hai bên cùng cháy: chạy DỌC THEO đường sang đoạn khác. Không có ngoại lệ "lối thoát cuối ở giữa ô" (Claude đã hỏi thừa). Luật cũ của bản 76d4c56 "phía đang cháy / hàng dưới cháy thì không vào đường" (7,9 % thời gian ngoài đường ở lô 27) phải bỏ khi viết lại.
+  - **THẢ BOM NGAY TRÊN ĐƯỜNG (người dùng chọn ~12:15: "Được chờ ngắn trên đường"):** muốn bom rơi ô bên nào thì nhích vài px về bên đó, không rời đường. Tới sớm hơn giờ nối thì được nhích qua lại DỌC THEO đường để chờ, tối đa khoảng 0,3 giây.
+  - **Toạ độ đường nâng cao = các số ĐÃ ĐO SẴN, không tính lại, không hỏi lại người dùng về hộp thân** (người dùng ~12:15: "tôi tưởng bạn quan tâm tời toạ độ các thứ đã tính từ trước sẵn là ra an toàn hay không rồi"). Đường ngang dải an toàn hẹp (lệch xuống 6,2–10,8 px): Claude tự cho nhắm giữa dải, đo ở trận giả rồi báo số.
+  - **THƯỚC MỚI "đi theo đường" (người dùng ~12:10: "um thêm đi"):** thêm ba số bên cạnh % nửa ô: số lần rời đường ngoài ba lý do trên; số lần đổi hướng mỗi giây; đoạn chạy thẳng mức giữa. Nền lô 27: 149 lần trong 371 s (~24 / phút) · 18,4 lần / s · 8,6 px.
   - **Đường NGANG và đường DỌC ưu tiên NHƯ NHAU** (nguyên văn: "ủa ngang dọc như nhau mà,đều nên đi đường ngagn dọc 2 cái đều ưu tiên như nhau").
   - Số đo dẫn tới chốt này: NOI_TIEP.md mục 23/12 ~11:45. Chưa code; thiết kế phải viết ra file, người dùng duyệt rồi mới làm.
 - **★ LỐI CHƠI, người dùng 23/12/2026 ~10:35 (nguyên văn): "tôi nghĩ lắc cũng giống đứng yên thôi ,dễ bị địch move đến dame nên sau này tôi muốn hạn chế ở 1 vị trí,pro phải chủ động tìm đường move liên tục và nối liên tục để luôn trong trnajg thái chủ động".** → Lắc tại chỗ KHÔNG còn là mục tiêu (thay ý "giữ múa lắc nhanh" ngày 22/12): hướng tới đi liên tục sang vị trí mới + nối liên tục, hạn chế ở một chỗ. Chưa code: đang xem ví dụ từng mục ngoài khe rồi bàn cách sửa.
@@ -89,8 +92,6 @@ ngoặc), chỉ giữ TƯ DUY + LUẬT GAME, bỏ phần riêng của bot nhìn 
 - **ĐƯỢC CHẠY 2–3 AGENT SONG SONG (người dùng 22/12/2026 ~07:00, nguyên văn): "giờ được phép chạy 2-3 agent song song để đẩy nhanh tiến độ rồi, nhưng không được nhiều agent quá nhé".** Tính chung cả agent Claude và phiên Codex đang chạy: tối đa 3 cùng lúc. Thay luật "mỗi lúc 1 agent" cũ (mục 11, ke_hoach_pro_v2.md). Hai việc song song không sửa chung một file; cần thì cho agent làm trong git worktree rồi Claude chính gộp.
 - **THẢO LUẬN SAU MỖI VÒNG (người dùng 21/12/2026 ~22:05, nguyên văn): "sau mỗi vòng nên thảo luận với tôi về hiệu quả, nếu ổn thì nói nếu không ổn thì lý do và thảo luận thêm,... rồi mới qua vòng tiếp".** Vòng = một lượt code → lọc → soi → lô trận của một gói. Xong vòng: báo 2 bảng (luật đo ở trên), nói thẳng ổn / không ổn và vì sao, bàn với người dùng, RỒI mới mở vòng kế (sửa tiếp, gói kế, hay gỡ). Đã ghi CLAUDE.md mục Người dùng.
 - **Người dùng 21/12 ~16:22 (nguyên văn): "bị 1 lỗi nữa là cứ mỗi lần tôi click vào game bom là nó tự dừng lại"** → đây là LỖI: người dùng click / đưa cửa sổ game lên trước để XEM thì tool KHÔNG được dừng. Chỉ dừng khi có dấu hiệu người dùng thật sự điều khiển (game nhận phím lạ kéo dài). Hôm 21/12 lô đứt 3 lần vì thế (13:58, 16:10, 16:20).
-- Săn boss: 2 nick BLUEE + xyztt (19/12/2026, mục 11; thay ý 1 nick cũ (52)). Map nào tỉ lệ cũng như nhau, cứ tạo phòng lại
-  liên tục (53).
 
 ## 4. Luật game người dùng xác nhận
 - Tia còn trên ô sau khi nổ VẪN gây dame (~0,5 s): cấm bước vào ô có tia tới khi tan hẳn (10).
@@ -189,11 +190,8 @@ ngoặc), chỉ giữ TƯ DUY + LUẬT GAME, bỏ phần riêng của bot nhìn 
   - Đếm số lần pet đã cứu trong trận (còn 2 / 1 / 0) và tính vào độ liều.
   - Superman bật = 12 s mạnh nhất: lao vào đánh, đừng né suông; tìm đường / tầm bóng dùng chỉ số mới.
   - Pet chỉ là lưới đỡ (40 % không cứu): không cố ý dính vì trông vào pet.
-- **SĂN BOSS TỪ NAY DÙNG PET HÚT VÀNG** (người dùng 19/12/2026 ~10:02, tự đổi cho nick săn boss): pet hút vàng XUNG QUANH nên nhặt nhanh. → Não săn boss KHÔNG còn
-  trông vào pet Thủy Long cứu / Superman (2 dòng trên chỉ còn áp cho HLM36); đường nhặt vàng tính theo tầm hút, không cần đạp từng ô. CẢ 2 NICK giữ pet hút; dòng "bonus vàng %" của pet không có giá trị khi đánh boss, bỏ qua.
 - **Phòng tập của HLM36: KHOÁ**, không cho người lạ vào (người dùng 19/12/2026).
-- **NICK ĐÁNH BOSS CŨNG PHẢI DÙNG PHI TIÊU** (người dùng 19/12/2026 ~11:58; trước đó BLUEE mang 3 Phi tiêu, 3 Lò xo, 3 Khoan mà code không gọi). BLUEE sẽ xếp ô giống HLM36 để
-  chung đường bấm (Claude, làm sau lô 7). Mỗi lô phải rà: món mang mà dùng = 0 thì nêu ra.
+- **Mỗi lô phải rà: món mang mà dùng = 0 thì nêu ra** (người dùng 19/12/2026 ~11:58; phần nick đánh boss cũng dùng Phi tiêu: CHOT_BOSS.md).
 - **KHÔNG ĐƯỢC XỊT ĐINH: đã đặt Đinh thì phải có bom lên nổ** (người dùng 19/12/2026 ~12:00; không phải đi tận dụng Đinh cũ). Canh boss TRƯỚC khi đặt Đinh, đặt xong thả bom ngay,
   đứng yên trong ô khi khiên còn che. Áp cho cả 2 não.
   **Đinh trước bom hay sau bom đều được, tuỳ tình huống, Claude tự phân tích cái nào hiệu quả** (người dùng ~13:05; thay thứ tự cứng khiên → Đinh → bom). Đinh lên ô
@@ -204,7 +202,6 @@ ngoặc), chỉ giữ TƯ DUY + LUẬT GAME, bỏ phần riêng của bot nhìn 
   Gồm cả cách bấm bảng V / Ctrl và cách xếp ô (người dùng nhắc lại ~12:35). **CẤM CHÉP file giữa 2 não**: cần chung thì đặt ở `mon/` rồi cả 2 gọi.
 - **CÁCH DÙNG MÓN LÀ PHẦN CHUNG CỦA 2 NÃO** (người dùng 19/12/2026): kinh nghiệm dùng item phải đồng bộ, không train riêng; chỉ khác tư duy (boss: nhanh;
   chuyên nghiệp: cẩn thận). Thiết kế: [mon_chung.md](tai_lieu/thiet_ke/mon_chung.md).
-- **Săn boss: được dùng HẾT, tuỳ bot** (Sâm, Khiên, Kim, Đinh, Keo, Bẫy, hẹn giờ…) (52). Đồ rẻ: chọn cách nhanh nhất.
 - **KIM PLUS KHÔNG DÙNG ĐƯỢC trong trận: bỏ qua hẳn món này** (người dùng 19/12/2026). Thoát nhốt chỉ tính Kim thường.
 - **ĐỒ MANG CỦA HLM36 (người dùng 19/12/2026 ~10:00):** ô **1–6 là chỗ của món QUAN TRỌNG** (bấm gấp trong lúc đánh); **Radar, Khoan để ở bảng V**. Lò xo (bật nhảy)
   quan trọng, PHẢI mang (Khiên Plus: lúc đầu có, ~12:00 bỏ, xem dưới).
@@ -231,16 +228,14 @@ Bản duyệt: [tai_lieu/thiet_ke/nao_tong_hop.md](tai_lieu/thiet_ke/nao_tong_ho
 
 ## 10. Đang bàn (chưa chốt)
 Tư duy trước, làm sau: bàn xong từng câu thì ghi kết quả vào mục trên, xoá khỏi đây.
-- Thiết kế săn boss: [tai_lieu/thiet_ke/boss_tong_hop.md](tai_lieu/thiet_ke/boss_tong_hop.md) (nghiên cứu nền); **bản ĐÃ DUYỆT 19/12:
-  [tai_lieu/thiet_ke/nao_san_boss.md](tai_lieu/thiet_ke/nao_san_boss.md)**.
+- (Không còn câu nào treo ở đây. Thiết kế săn boss: CHOT_BOSS.md.)
 
 ## 11. HAI NÃO (người dùng 19/12/2026)
-**Não chuyên nghiệp: đã thảo luận 3 lượt, bản tư duy v1 coi như DUYỆT (19/12/2026), đang viết bước 1.** Não săn boss: đang săn thật.
+**Não chuyên nghiệp: đã thảo luận 3 lượt, bản tư duy v1 coi như DUYỆT (19/12/2026); ĐANG LÀM.** Não săn boss: TẠM HOÃN từ 23/12/2026 ([CHOT_BOSS.md](CHOT_BOSS.md)).
 Tư duy người dùng đã nêu + chỗ đang bàn: [tai_lieu/thiet_ke/nao_chuyen_nghiep.md](tai_lieu/thiet_ke/nao_chuyen_nghiep.md).
 Chung: cùng phần đọc bộ nhớ, bản đồ nguy hiểm, cửa an toàn; **cần né thì vẫn né**; cả 2 não được dùng BẤT KỲ item nào khi cần.
 Khác nhau ở cách gây dame:
-- **Não 1: SĂN BOSS (Dark Hero / Super Fighter). Làm trước.** Xả item để dame NHANH: bật khiên, Đinh, Bóng điều khiển… tiêu thoải
-  mái, hạ nhanh để khỏi phải né lâu.
+- **Não 1: SĂN BOSS (Dark Hero / Super Fighter): tạm hoãn từ 23/12/2026**, điều chốt ở [CHOT_BOSS.md](CHOT_BOSS.md).
 - **Não 2: CHUYÊN NGHIỆP (đánh người / máy).** Dame mục tiêu bằng **múa bom**; giữ item cẩn thận, dùng đúng lúc; né bom; quan trọng
   nhất là **tư duy đặt bom liên tục** để tận dụng hết suất bóng.
   **Ưu tiên số 1: quả gốc nào thả ra cũng phải được NỐI SÁT NÚT, hoặc kéo 2–3 quả nối; không đặt ra để đó rồi đặt linh tinh** (người dùng nhắc 2 lần, 19/12/2026; cách làm + số đo: cuối `nao_chuyen_nghiep.md`).
@@ -255,31 +250,4 @@ Khác nhau ở cách gây dame:
   **CÁCH DÙNG BÓNG ĐIỀU KHIỂN (người dùng 21/12 ~19:00, nguyên văn):** "đi nửa ô như bước 2 rồi đặt ra, bước qua ô khác cái là kích nổ luôn. Ví dụ hàng 1 cột 1 nhé: đặt ra rồi move ra hàng 1 cột 2 nổ luôn, move ở nửa ô nên không bị dính dame cùng hàng". → Đặt → lách sang ô kề ở tư thế nửa ô → NỔ NGAY. **Không giữ quả chờ máy quay lại** (bỏ quãng giữ 0,45 s của `kip_cum`). Muốn khỏi hụt thì xét kỹ LÚC ĐẶT (dòng 1 của bước 3), không phải đặt rồi mới chờ.
   **Đinh / kích nổ là bom CỦA MÌNH đặt ra (người dùng ~19:00: "đinh hay kích nổ là bom của mình đặt ra mà, bom địch là sao"):** không chọn chỗ đặt Bóng điều khiển hay Đinh vì có bom địch nằm gần. Cụm để kích = các quả mình kéo ra. Bom địch nổ lây theo là chuyện phụ, không tính vào quyết định (vẫn PHẢI tính vào an toàn của mình).
   **QUY TRÌNH LÀM NÃO PRO v2 (người dùng 20/12/2026 ~08:25):** 7 bước ở [ke_hoach_pro_v2.md](tai_lieu/thiet_ke/ke_hoach_pro_v2.md), làm TỪNG BƯỚC: đề bài → **agent Opus high làm cả tư duy lẫn code** (người dùng đổi lại 21/12/2026 ~17:00, trước đó là Fable 5.2 high) → kiểm bằng trận ghi → 3 trận phòng khoá → **Codex review** → sửa, lặp tới khi ổn → báo số trước / sau → người dùng cho phép mới sang bước kế. **Mỗi lúc 1 việc, không chạy nhiều agent song song** (tốn token, usage không hồi kịp). **Tập và test não pro CHỈ trên 2 nick HLM36 và xyztt; 3 nick cày vàng không liên quan, không dùng bản ghi của chúng để kiểm** (người dùng ~09:10).
-- **"2 tab" = 2 agent, mỗi agent lo 1 não, làm song song; nhưng BÀN NÃO SĂN BOSS TRƯỚC** (người dùng 19/12/2026).
-- **Nick:** não săn boss = **BLUEE + xyztt** (phòng boss phải có 2 nick); não chuyên nghiệp = **HLM36**. Mật khẩu để ở
-  `treo/tai_khoan.json`, không ghi vào .md.
-- **Tìm boss: phòng ĐẠI CHIẾN, map bất kỳ, không cần chọn map**, 2 nick (thay ý Rừng 1 / Golem).
-- **xyztt đổi sang nhân vật "2 tốc độ chạy"** (người dùng 19/12/2026). Claude hiểu: kiểu Siêu Lucy / Siêu Thiên Sứ / Thiên Sứ (2 bóng,
-  chạy nhanh), lấy trong số nhân vật nick đang có.
-- **Boss chết thì rơi vàng. TÚI VÀNG MÀU ĐỎ = 100.000 vàng, MỖI NGƯỜI CHỈ NHẶT ĐƯỢC 1 TÚI** (người dùng 19/12/2026). → Boss gục: mỗi
-  nick lấy 1 túi đỏ trước (2 nick 2 túi khác nhau), có túi rồi thì bỏ túi đỏ còn lại, đi nhặt vàng lẻ. Vẫn né tia.
-  **ĐO LẠI (đã báo người dùng): nhặt được NHIỀU túi đỏ**, mỗi túi thêm ~4.400 vàng cho BLUEE; cái giới hạn mỗi người 1 là Rương Hero → nhặt hết túi đỏ.
-- **Đánh boss: VÔ TRẬN DÙNG SÂM LUÔN để giết cho dễ** (người dùng 19/12/2026).
-- **CHỈ 1 NICK DAME: tìm cách hạ boss bằng riêng BLUEE** (người dùng 19/12/2026 ~11:00). xyztt chỉ né + nhặt vàng, không đánh cùng, không tính chuyện chạy tới cứu BLUEE.
-  → BLUEE phải tự giữ đồ cứu (Kim / khiên) tới cuối trận.
-  → **xyztt chỉ đứng cho đủ người, không quan trọng** (người dùng ~12:40): không mua đồ, không thêm kỹ năng cho nó; dồn công vào BLUEE.
-  → Khiên Plus, Khiên tự động KHÔNG dùng được khi đánh boss (phòng Đại chiến cho 0 cái, kiểm 104 trận): BLUEE chỉ có 2 Khiên + 1 Khiên đội.
-- **20/12/2026, cày vàng 3 nick (MxD đánh, 2 nick phụ):** nick phụ bình thường chỉ né; **boss chưa chết thì nick phụ vào đánh chung: CÒN 1:00 HLM39 vào, CÒN 0:30 MaiNgx vào (chốt 03:24), không để thua hoặc hoà**, vào là bật Sâm + xả item (thay ý "chỉ 1 nick dame" cho đoạn cuối trận).
-  → **ĐỔI 20/12 ~06:50: cày vàng thì CẢ 3 NICK ĐÁNH LUÔN TỪ ĐẦU TRẬN cho nhanh, không chỉ BLUEE** (thay mốc 1:00 / 0:30 và "chỉ 1 nick dame" khi cày 3 nick).
-  Boss gục: nick phụ bấm Sâm, hết trận không còn túi đỏ nào trên sân (có 1 túi đỏ giả cho thêm vàng), rồi nhặt vàng lẻ. ~~Trận thường đứng ~5 giây mới thoát~~ (**BỎ 20/12 ~06:55: không phải boss thì thoát ngay, tạo phòng mới liền, không chờ gì**); 3 nick 3 màu đội KHÁC nhau ở phòng chờ (gặp boss thì game tự gộp chung đội, không phải làm gì); phòng chờ quá 3 giây thì khoá ô trống; không mua đồ cho 2 nick phụ.
-- **20/12 ~09:40 (thay ý "cả 3 nick đánh"): MxD và HLM39 đánh chính song song, full item, dồn dame; MaiNgx chỉ né và nhặt.**
-- **20/12 ~09:45: HLM39 bật Sâm ở giây 15, nối tiếp Sâm của MxD** (2 nick cùng Sâm rồi cùng hết thì dame yếu).
-- **20/12 ~11:40: `hgxhq` (trong trận: MT) thay BLUEE đánh chính cùng HLM39; BLUEE nghỉ, để game mở, không tắt.**
-- **20/12 ~09:45: thêm nick xEmma đi chung, nhiệm vụ như MaiNgx: né, boss gục mới bấm Sâm rồi nhặt.**
-- **20/12 ~09:20: MaiNgx giữ Sâm lại, boss gục bắt đầu nhặt vàng mới bấm Sâm** (vẫn đánh từ đầu trận). MxD và HLM39 vẫn Sâm ngay đầu trận.
-- **20/12 ~06:57, TẠM THỜI: cày vàng gặp Dark Hero thì bỏ qua (thoát ngay), chỉ đánh Super Fighter.** Không bỏ hẳn: công tắc `san_boss/BO_DARK_HERO` (xoá file là đánh lại).
-- **VÀNG CÓ LÀ NHẶT HẾT** (người dùng 19/12/2026): Super Fighter đánh xong là hết trận; **Dark Hero xong còn vào map vàng, phải nhặt sạch cả map**.
-  (Đo: mỗi ngày 5 lượt có thưởng; hết lượt thì game báo không nhận thưởng, 0 vàng → đang cho thoát ngay.)
-- **Tìm trận phải THẬT NHANH, KHÔNG DELAY; sửa xong phần này rồi mới train** (người dùng 19/12/2026).
-- **Super Fighter dùng Kim (nước phủ gần cả bàn): BẬT KHIÊN SẴN trước khi đánh trúng**, nó dùng Kim thì bù thêm khiên ngay.
-  **ĐO LẠI:** chiêu nổ ~2,98 s sau khi nó thoát nhốt, khiên chỉ ~2,97 s và không nối chồng → phải canh bật cho phủ đúng lúc nổ, không bật ngay.
+- **Nick:** não chuyên nghiệp = **HLM36** (nick săn boss: CHOT_BOSS.md). Mật khẩu để ở `treo/tai_khoan.json`, không ghi vào .md.

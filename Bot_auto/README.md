@@ -9,7 +9,8 @@ Tách hẳn khỏi `train/` (bot nhìn ảnh cũ, đã dừng).
 | Đường dẫn | Nội dung |
 |---|---|
 | `TIEN_DO.md` | Trạng thái hiện tại, nick, việc tiếp theo, lệnh chạy |
-| `CHOT.md` | Mọi điều người dùng chốt (mục 11: hai não) |
+| `CHOT.md` | Điều người dùng chốt cho não pro + luật chung (mục 11: hai não) |
+| `CHOT_BOSS.md` | Điều chốt riêng về săn boss / cày vàng (tạm hoãn từ 23/12/2026) |
 | `NHAT_KY.md` | Lịch sử, số liệu từng lô, sự cố |
 | `bo_nho/` | `BOSS.md` (boss), `TOAN_BO.md` (mọi ô nhớ), `TAN_DUNG.md` (ô nào dùng việc gì), `NHAN_VAT.md`, `BONG_BAN.md`, `GHI_CHU.md` (cách dò), `DO_THEM.md` |
 | `do_dac/` | `SO_DO.md` (số đo thật: tốc, giờ nổ, tia, tầm, Radar), bộ ghi trận, phím, dựng phòng, `ban_ghi/` |
