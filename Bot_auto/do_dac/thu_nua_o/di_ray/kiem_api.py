@@ -166,6 +166,30 @@ def soi2():
     ca("S2-N5. tran nut tinh cho ca lan hoi", lon <= 64 + ray.MO_LUOT + ray.TRAN_THOAT * 0, "mo nhieu nhat %d nut khi tran 64" % lon)
 
 
+def soi2v():
+    """V3, V4, V6, V8 cua soi vong 2: V3-V6 da sua tu a09827d nhung chua co ca rieng"""
+    rd = random.Random(11); n = sai = 0
+    for _ in range(3000):                                  # V3: dang chay tuyen CUU, tia tat het: tuyen song lai -> khong duoc bao "het"
+        lua = [(rd.randrange(NO), a, a + .6) for a in [rd.uniform(-.1, .3) for _ in range(130)]]; x, y = ray.VT[rd.randrange(ray._D, ray._G)]; g = rd.choice((None, 0, 1, 2, 3)); th = ray.TheoRay(); t = th.nhip(san(lua), x, y, g, None)
+        if t is None or not t.cuu or th.tt != "het" or not san().kiem(t, x, y, giu=g)[0]: continue
+        n += 1; th.nhip(san(now=.0085), x, y, g, None); sai += th.tt == "het"
+        if n >= 40: break
+    ca("S2-V3. tuyen cuu nay song lai: khong bao HET", n >= 20 and not sai, "%d tuyen cuu, bao HET oan %d" % (n, sai))
+    L, T = ray.LOI_C, ray.TRAN_THOAT; kq = []
+    for ban in (None, L):                                  # V4: doan thoat long ben trong het ngan sach (DO) ma ngoai ra khong con gi -> DO, khong duoc None = HET
+        ray.LOI_C = ban; rd = random.Random(12); oan = do = 0
+        for _ in range(100):
+            o = O(rd.randrange(3, 12), rd.randrange(3, 10)); lua = [(i, rd.uniform(1.1, 1.6), 99.) for i in range(NO) if abs(i % COT - o % COT) + abs(i // COT - o // COT) <= rd.choice((2, 3))]; m = san(lua); d = m.nut_dich(o); x, y = ray.VT[m.nut_dich(o + rd.choice((-2, -1, 1, 2)))[0]]; z = []      # quanh dich chay mai: toi dich roi phai chay xa moi song
+            for tr in (T, 8): ray.TRAN_THOAT = tr; z.append(m._het(m.tim_dan(d, x, y, 2, bac=1, quay=True)))
+            ray.TRAN_THOAT = T; do += z[1] is DO; oan += bool(z[0]) and z[1] is None
+        kq.append((do, oan))
+    ray.LOI_C = L; ca("S2-V4. doan thoat long nhau tim do: tra DO, khong tra HET", all(a > 10 and not b for a, b in kq), "(DO, HET oan) Python, C: %s" % kq)
+    x, y = 6 * 40 + 20., 5 * 40 + 20. + 3; co = lambda *o: {z[0] for z in san(bom=o)._khan(x, y, None)}
+    ca("S2-V6. lech lan ma ben lech bi chan (game keo): khong chay thang sang o ke", O(7, 5) in co() and O(7, 5) not in co(O(6, 6)) and O(7, 5) not in co(O(7, 6)) and O(7, 5) in co(O(6, 4)), "")
+    m = san([(O(7, 5), .02, .6), (O(6, 6), .06, .6)], bom=(O(7, 5), O(6, 6))); w = [m.vet(x, y, 0, 24., z) for z in m.the_gioi(.1)]
+    ca("S2-V8. hai bom no lech gio: co ca san qua truoc da mat, qua sau con", len(w) == 3 and w[0][-1][0] == x and w[1][-1][1] == 220. and w[2][-1] == (x + 24, y), "%s" % [z[-1] for z in w])
+
+
 def r15():
     """ba yeu cau them cua nguoi dung nao (23/12 ~19:00)"""
     rd = random.Random(4); n = kem = thieu = 0
@@ -312,5 +336,5 @@ def gio(F):
 if __name__ == "__main__":
     if "--gio" in sys.argv: gio(sys.argv[2:])
     else:
-        for f in (r1, r2, r3, r4_5, r6, r7, r8, r9, r10, r11, r12, r13, r14, soi2, r15, cat_dau, r18): f()
+        for f in (r1, r2, r3, r4_5, r6, r7, r8, r9, r10, r11, r12, r13, r14, soi2, soi2v, r15, cat_dau, r18): f()
         print("TONG: %d DAT, %d SAI" % (sum(KQ), len(KQ) - sum(KQ)))

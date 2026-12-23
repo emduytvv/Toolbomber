@@ -577,7 +577,7 @@ class Mang:
         return min([g] + [kh[j][0][0] for j in _KE_O[i] if kh[j]]) if u == 2 else g
 
     def the_gioi(self, toi):
-        """các SÂN có thể gặp từ giờ tới giờ `toi`: vật như lúc này; bom đang miễn đã hết miễn (thành tường); bom / thùng sẽ nổ trước `toi` đã mất -> [bytearray ô nào chặn]. Món hại không chặn thân"""
+        """các SÂN có thể gặp từ giờ tới giờ `toi`: vật như lúc này; bom đang miễn đã hết miễn (thành tường); bom / thùng sẽ nổ trước `toi` đã mất, nổ LỆCH GIỜ thì mỗi mốc nổ một sân (quả trước đã mất, quả sau còn) -> [bytearray ô nào chặn]. Món hại không chặn thân"""
         mat = tuple(i for i, g in self._de_vo if g <= toi); z = self._tg.get(mat)
         if z is None:
             goc = bytearray(1 if v in (1, 2, 3) else 0 for v in self.vat); z = [goc]
@@ -585,9 +585,10 @@ class Mang:
                 b = bytearray(goc)
                 for i in self.mien: b[i] = i in self._bom
                 if b != goc: z.append(b)
-            if mat:
+            for t in sorted({g for _, g in self._de_vo if g <= toi}):
                 b = bytearray(goc)
-                for i in mat: b[i] = 0
+                for i, g in self._de_vo:
+                    if g <= t: b[i] = 0
                 z.append(b)
             self._tg[mat] = z
         return z

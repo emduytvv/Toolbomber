@@ -51,7 +51,7 @@ void nap_luat(const int *cod, const int *con, const int *qz, const int *qm, cons
 /* ---- san */
 typedef struct {
     int vat[NO], bd[NO + 1]; unsigned char mien[NO], bom[NO]; K *kh; double vo[NO], now, v, td, tdg, px[3];
-    signed char *co; int *nn[3]; K **nk[3]; double *sq; int ntg; unsigned char tg[3][NO]; double tg_toi;
+    signed char *co; int *nn[3]; K **nk[3]; double *sq; int ntg; unsigned char tg[NO + 2][NO]; double tg_toi;
 } San;
 San *san_moi(const int *vat, const unsigned char *mien, const unsigned char *bom, const int *bd, const double *kh, const double *vo, double now, double v, double td, double tdg, const double *px) {
     San *s = calloc(1, sizeof(San)); memcpy(s->vat, vat, sizeof s->vat); memcpy(s->mien, mien, NO); memcpy(s->bom, bom, NO); memcpy(s->bd, bd, sizeof s->bd); s->kh = chep(kh, sizeof(K) * bd[NO]); memcpy(s->vo, vo, sizeof s->vo);
@@ -187,7 +187,11 @@ static void the_gioi(San *s, double toi) {
     unsigned char g[NO]; int co_mien = 0, khac = 0, co_vo = 0; for (int i = 0; i < NO; i++) { g[i] = s->vat[i] == 1 || s->vat[i] == 2 || s->vat[i] == 3; co_mien |= s->mien[i]; co_vo |= s->vo[i] <= toi && s->vo[i] < INF; }
     memcpy(s->tg[0], g, NO); s->ntg = 1;
     if (co_mien) { memcpy(s->tg[1], g, NO); for (int i = 0; i < NO; i++) if (s->mien[i]) { s->tg[1][i] = s->bom[i]; khac |= s->bom[i] != g[i]; } if (khac) s->ntg = 2; }
-    if (co_vo) { unsigned char *w = s->tg[s->ntg++]; memcpy(w, g, NO); for (int i = 0; i < NO; i++) if (s->vo[i] <= toi && s->vo[i] < INF) w[i] = 0; }
+    for (double t = -INF; co_vo;) {                                             /* moi moc no mot san */
+        double m = INF; for (int i = 0; i < NO; i++) if (s->vo[i] > t && s->vo[i] <= toi && s->vo[i] < m) m = s->vo[i];
+        if (m == INF) break;
+        unsigned char *w = s->tg[s->ntg++]; t = m; memcpy(w, g, NO); for (int i = 0; i < NO; i++) if (s->vo[i] <= t) w[i] = 0;
+    }
     s->tg_toi = toi;
 }
 static inline int chan(const unsigned char *w, int a, int b) { return a < 0 || a >= COT || b < 0 || b >= HANG || w[b * COT + a]; }
@@ -211,7 +215,7 @@ static void bo_vet(San *s, const double *P, int np, double e, int bac, double so
     for (int i = 0; i < d.n; i++) { int o[4], ok = 1; for (int j = 0; j < d.v[i].nb; j++) { int a = d.v[i].o[j] % COT - 4 + c, b = d.v[i].o[j] / COT - 4 + r; if (a < 0 || a >= COT || b < 0 || b >= HANG) ok = 0; else o[j] = b * COT + a; } if (ok) bo_chay(s, d.v[i].nb, o, BAC[bac][3], som, 0.0, z); }
 }
 static void lo_tai(San *s, double x, double y, int h, int bac, double px, double som, L *z) {
-    L q; q.n = 0; the_gioi(s, INF); for (int w = 0; w < s->ntg; w++) { double P[32]; int n = vet(x, y, h, px, s->tg[w], P); bo_vet(s, P, n, bac ? 0.3 : 1.0, bac, som, &q); }
+    L q; q.n = 0; the_gioi(s, INF); double T[8][32]; int nT[8], sT = 0; for (int w = 0; w < s->ntg; w++) { double P[32]; int n = vet(x, y, h, px, s->tg[w], P), cu = 0; for (int j = 0; j < sT && !cu; j++) cu = nT[j] == n && !memcmp(T[j], P, 16 * n); if (cu) continue; if (sT < 8) { nT[sT] = n; memcpy(T[sT++], P, 16 * n); } bo_vet(s, P, n, bac ? 0.3 : 1.0, bac, som, &q); }
     gop(&q); for (int i = 0; i < q.n; i++) them(z, q.k[i].a, q.k[i].b);
 }
 static void lo_(San *s, int n, int h, int bac, int goc, L *z) { if ((n < NO && !goc) || h > 3) return; lo_tai(s, VT[2 * n], VT[2 * n + 1], h, bac, s->px[bac], H_[T_TROI], z); }
