@@ -166,6 +166,28 @@ def soi2():
     ca("S2-N5. tran nut tinh cho ca lan hoi", lon <= 64 + ray.MO_LUOT + ray.TRAN_THOAT * 0, "mo nhieu nhat %d nut khi tran 64" % lon)
 
 
+def r15():
+    """ba yeu cau them cua nguoi dung nao (23/12 ~19:00)"""
+    rd = random.Random(4); n = kem = thieu = 0
+    for _ in range(400):
+        lua = [(rd.randrange(NO), a, a + .6) for a in [rd.uniform(.05, .8) for _ in range(70)]]; x, y = ray.VT[rd.randrange(ray._D, ray._G)]; g = rd.choice((None, 0, 1, 2, 3)); m = san(lua); z = m.thoat(x, y, g, None, 400, it_du=.1); w = m.thoat(x, y, g, None, 400)
+        if z: n += 1; kem += z.du < .09
+        elif z is None and w: thieu += w.du >= .13
+    ca("R15. thoat(it_du): tuyen tra ve du that su >= muc; khong bo sot loi du", n > 100 and kem <= n * .02 and not thieu, "%d tuyen, %d tuyen du < 0,09 s, bo sot %d" % (n, kem, thieu))
+    # vua tha xong: doi dich ngay
+    xa = []
+    for h_ in range(20):
+        th = ray.TheoRay(); la = lai_ray.LaiRay(); B = mp.Than(277, 100); B.bom(set()); PH = mp.Phim(random.Random(h_), 2); giu = 2; o = O(6, 4); t_tha = None; bom = set(); dai = 0.
+        for k in range(200):
+            t = k * mp.KHUNG; B.bom(bom); B.di(PH.khung(t), V * mp.KHUNG, "0" * NO, bom); trong = int((B.y + 4) // 40) * COT + int(B.x // 40) == O(6, 4)
+            if trong and t_tha is None and B.y > 185: t_tha = t; bom = {O(6, 4)}; o = O(6, 1); B.bom(bom)
+            if t_tha is not None and trong: dai = t - t_tha
+            m = ray.Mang([True] * NO, bom, [()] * NO, t, V, set(ray.o_khung(B.x, B.y)) & bom & B.duoi); z = th.nhip(m, B.x, B.y, giu, o, dat=not bom); h = la.nhip(z, B.x, B.y, giu, t, V)
+            if h != giu: giu = h; PH.bam(h, t)
+        xa.append(dai)
+    ca("R16. vua tha xong ma dich o phia sau: di ngay, khong chay qua lai trong o bom", max(xa) < .16, "giay con o trong o bom: giua %.2f, lau nhat %.2f" % (sorted(xa)[10], max(xa)))
+
+
 def gio(F):
     import gc; T = {}; C = {}
     def do(ten, f):                                        # gio CPU cua tien trinh (may dang ban khong lam sai), tat gom rac nhu bot that
@@ -195,5 +217,5 @@ def gio(F):
 if __name__ == "__main__":
     if "--gio" in sys.argv: gio(sys.argv[2:])
     else:
-        for f in (r1, r2, r3, r4_5, r6, r7, r8, r9, r10, r11, r12, r13, r14, soi2): f()
+        for f in (r1, r2, r3, r4_5, r6, r7, r8, r9, r10, r11, r12, r13, r14, soi2, r15): f()
         print("TONG: %d DAT, %d SAI" % (sum(KQ), len(KQ) - sum(KQ)))

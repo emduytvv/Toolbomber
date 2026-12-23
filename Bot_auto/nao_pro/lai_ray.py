@@ -139,7 +139,7 @@ class LaiRay:
     @staticmethod
     def _lech(t, h, x, y, sau=0):
         """như lech_vach, nhưng tuyến có hẹn thì đoạn dọc cuối chỉ nhận đúng vạch t.ben. sau = 1: hỏi cho đoạn kế"""
-        return (x - t.ben[1], DAI_DOC) if h > 1 and t.ben is not None and t.k + sau >= t.ben[0] else lech_vach(h, x, y)
+        return (x - t.ben[1], t.ben[2] or DAI_DOC) if h > 1 and t.ben is not None and t.k + sau >= t.ben[0] else lech_vach(h, x, y)
 
     @staticmethod
     def _con(p, x, y):
