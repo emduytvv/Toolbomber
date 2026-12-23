@@ -1,0 +1,1 @@
+cd /private/tmp/claude-501/s/072625228524/scratchpad/soi2/s; for i in $(seq 1 56); do [ -s p56.txt ] && [ -s v56.txt ] && [ -s u5.txt ] && [ -s d56.txt ] && break; sleep 10; done; for f in p56 v56 u5 d56 dk4 d96 d0; do echo "-- $f"; head -c 2200 $f.txt 2>/dev/null; done
