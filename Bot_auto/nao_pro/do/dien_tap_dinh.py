@@ -6,6 +6,7 @@ class DongHo:
     n = 0; buoc = 25e-6
     def perf_counter(self): self.n += 1; return 1e6 + self.n * self.buoc
     def __getattr__(self, k): return getattr(_time, k)
+if os.environ.get("VA_VAT") == "1" and not hasattr(dien_tap, "va_vat"): sys.exit("VA_VAT=1 nhung dien_tap.py cua ban nay (NAO_CU?) chua co luat va vat")
 DH = DongHo(); np_.time = DH; vong_noi.time = DH
 T = [0, 0, 0]; giay = float(sys.argv[3]) if len(sys.argv) > 3 else 60.0
 for h in range(int(sys.argv[1]), int(sys.argv[2])):

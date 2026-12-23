@@ -17,11 +17,12 @@ from ban import Ban
 from tam import Tam
 
 
+LOP = None                                                  # --ray: mọi ca dựng bằng ray_nao.NaoRay thay cho NaoPro
 def ban_tay(hang, dem=None, **k):
     """như kiem_choi.ban_tay nhưng não pro; dem(nao) chỉnh não trước nhịp cuối"""
     goc = kc.BoNao; nho = []
     def tao(so, ts, xem):
-        n = NaoPro(so, copy.deepcopy(ts), doc_tsp(), lambda ten, **kw: nho.append((ten, kw)), xem); n.tt.goc_that = [9, 8, 10]; return n
+        n = (LOP or NaoPro)(so, copy.deepcopy(ts), doc_tsp(), lambda ten, **kw: nho.append((ten, kw)), xem); n.tt.goc_that = [9, 8, 10]; return n
     kc.BoNao = tao
     try: r = kc.ban_tay(hang, **k)
     finally: kc.BoNao = goc
@@ -3332,8 +3333,11 @@ def kiem_dinh_mang_nhanh():
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("--trung", action="store_true", help="chỉ các ca phép tính trúng (bước 3 gói A)"); ap.add_argument("--ban-tay", action="store_true"); ap.add_argument("--giong", nargs="*"); ap.add_argument("--ban-ghi", nargs="*"); ap.add_argument("--cu", action="store_true", help="chỉ các ca dữ liệu cũ / review lô 6"); ap.add_argument("--nua-o", action="store_true", help="chỉ các ca nửa ô (bước 2 gói B)"); ap.add_argument("--goi-c", action="store_true", help="chỉ các ca món từ tư thế lệch (bước 2 gói C)"); a = ap.parse_args(); ok = True
-    if not a.ban_tay and not a.giong and not a.ban_ghi and not a.cu and not a.nua_o and not a.goi_c and not a.trung: ap.error("cần --ban-tay, --giong FILE hoặc --ban-ghi FILE (không có gì để kiểm)")
+    ap = argparse.ArgumentParser(); ap.add_argument("--trung", action="store_true", help="chỉ các ca phép tính trúng (bước 3 gói A)"); ap.add_argument("--ban-tay", action="store_true"); ap.add_argument("--ray", action="store_true", help="các ca RAY (kiem_ray_nao.py); kèm --ban-tay thì cả bàn tay chạy bằng NaoRay"); ap.add_argument("--giong", nargs="*"); ap.add_argument("--ban-ghi", nargs="*"); ap.add_argument("--cu", action="store_true", help="chỉ các ca dữ liệu cũ / review lô 6"); ap.add_argument("--nua-o", action="store_true", help="chỉ các ca nửa ô (bước 2 gói B)"); ap.add_argument("--goi-c", action="store_true", help="chỉ các ca món từ tư thế lệch (bước 2 gói C)"); a = ap.parse_args(); ok = True
+    if not a.ray and not a.ban_tay and not a.giong and not a.ban_ghi and not a.cu and not a.nua_o and not a.goi_c and not a.trung: ap.error("cần --ban-tay, --giong FILE hoặc --ban-ghi FILE (không có gì để kiểm)")
+    if a.ray:
+        import kiem_ray_nao; ok &= kiem_ray_nao.kiem()                       # chạy TRƯỚC khi nạp ray_nao (ca RAY-T1 hỏi module ray đã nạp chưa)
+        import ray_nao, vong_pro; LOP = ray_nao.NaoRay; vong_pro.doc_tsp = doc_tsp = ray_nao.bat_khoa(doc_tsp)      # cả ca dựng qua VongPro (bàn cảnh)
     if a.ban_tay: ok &= kiem_tay()
     if a.cu or a.ban_tay: ok &= kiem_cu()
     if a.nua_o or a.ban_tay: ok &= kiem_nua_o()

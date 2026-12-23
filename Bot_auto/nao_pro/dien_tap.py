@@ -6,6 +6,7 @@ Trễ theo số đo: bóng hiện 85 ms, món 80 ms, kích 145 ms, Đinh 65 ms, 
 import argparse, os, random, struct, sys
 D = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [D, os.path.join(D, "..", "nao")]
 from collections import Counter
+sys.path.append(os.path.join(D, "do")); import va_vat; sys.path.remove(os.path.join(D, "do"))                        # VA_VAT=1: thân mình đi theo luật va vật ĐO được, xem do/va_vat.py
 from vong_pro import VongPro
 from giu_phim import DieuKhien
 from nguy import trung_nhieu
@@ -67,6 +68,7 @@ def chay(giay=60, hat=1, ke=False, luoi=None, toc_pt=18.0):
                 q = min((t - a) / (z - a), 1.0); tx, ty = tam_px(k); x, y = x0 + (tx - x0) * q, y0 + (ty - y0) * q
                 if q >= 1: bay_den = None; dem["lo_xo_dap"] += 1
             else: bay_den = None; dem["lo_xo_hut"] += 1
+        elif va_vat.BAT: x, y = va_vat.di(x, y, h, 333 * dt, luoi, {b["o"] for b in bong}); i = o_cua(x, y)
         elif h is not None:
             dc, dr = VEC[h]; q = 333 * dt; e = (x - cx) * dc + (y - cy) * dr; j = next((j for g, j in BEN[i] if g == h), None)
             if j is None or luoi[j] != "0" or any(b["o"] == j for b in bong): q = min(q, max(0.0, -e))

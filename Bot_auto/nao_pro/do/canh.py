@@ -11,6 +11,7 @@ from collections import Counter, defaultdict
 D = os.path.dirname(os.path.abspath(__file__)); GOC = os.path.join(D, "..", ".."); NP = os.path.join(os.environ["NAO_CU"], "nao_pro") if os.environ.get("NAO_CU") else os.path.join(D, "..")
 sys.path[:0] = [NP, os.path.join(NP, "..", "nao") if os.path.isdir(os.path.join(NP, "..", "nao")) else os.path.join(GOC, "nao")]
 sys.path.append(os.path.join(GOC, "do_dac"))                                # bản não đóng băng (NAO_CU) không có do_dac cạnh nó: ghi.py lấy ở bản đang chạy
+sys.path.append(D); import va_vat                                         # VA_VAT=1: thân mình đi theo luật va vật ĐO được (kéo, trượt, miễn bom dưới khung); không đặt thì đi như cũ
 import nao_pro as np_, vong_noi, vong_pro
 from doc import NguonPhatLai
 from duong import BEN, COT, VEC, cs, o_, o_cua, o_phu, tam_px
@@ -128,7 +129,8 @@ class Canh:
             if chi_so_ghi: me = me_r
             # ---- mình đi
             h = ph.pop(0) if phim_tre else dk.giu; ph.append(dk.giu) if phim_tre else None; o = o_cua(x, y); cx, cy = tam_px(o); v_ = 33.3 * max(me["toc"], 1) * 0.97
-            if h is not None:
+            if va_vat.BAT: x, y = va_vat.di(x, y, h, v_ * dt, luoi, {z[1] for z in bong.values()}); o = o_cua(x, y)
+            elif h is not None:
                 a, b_ = VEC[h]; q = v_ * dt; e = (x - cx) * a + (y - cy) * b_; j = next((j for g, j in BEN[o] if g == h), None)
                 if j is None or luoi[j] != "0" or any(z[1] == j for z in bong.values()): q = min(q, max(0.0, -e))
                 x += a * q; y += b_ * q; o = o_cua(x, y)
@@ -217,10 +219,10 @@ class Canh:
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("tran", nargs="+"); ap.add_argument("--buoc", type=float, default=2.0); ap.add_argument("--dai", type=float, default=2.5); ap.add_argument("--in", dest="ke", action="store_true"); a = ap.parse_args(); T = Counter(); LY = Counter()
+    ap = argparse.ArgumentParser(); ap.add_argument("tran", nargs="+"); ap.add_argument("--buoc", type=float, default=2.0); ap.add_argument("--dai", type=float, default=2.5); ap.add_argument("--tu", type=float, default=20.0, help="giây của cảnh đầu (dời mốc: 21.5, 22.05)"); ap.add_argument("--den", type=float, default=176.0); ap.add_argument("--in", dest="ke", action="store_true"); a = ap.parse_args(); T = Counter(); LY = Counter()
     for f in a.tran:
-        import glob; c = Canh(sorted(glob.glob(os.path.join(GOC, "do_dac", "ban_ghi", f"2026*_{f}_pro.jsonl.gz")))[0]); g = 20.0
-        while g < 176:
+        import glob; c = Canh(sorted(glob.glob(os.path.join(GOC, "do_dac", "ban_ghi", f"2026*_{f}_pro.jsonl.gz")))[0]); g = a.tu
+        while g < a.den:
             r = c.chay(g, a.dai)
             if r:
                 T["canh"] += 1; T["dinh"] += r.dinh is not None; T["het_duong"] += bool(r.het_duong); T["qua"] += len(r.bong); T["noi"] += r.phu_moi[1]; T["noi_phu_moi"] += r.phu_moi[0]; T["trung"] += r.trung; T["goc_mua"] += r.goc[1]; T["goc_noi"] += r.goc[0]; T["mon_rut"] += sum(b == "pro_rut_chac" for _, b, _ in r.sk); T["goc_som"] += r.goc_som[1]; T["goc_som_noi"] += r.goc_som[0]; T["cum"] += r.goc_cum[1]; T["cum_noi"] += r.goc_cum[0]; T["sat_n"] += len(r.sat); T["sat_ok"] += sum(q <= 0.35 for q in r.sat); T["cuoi_n"] += r.phu_cuoi[1]; T["cuoi_phu_moi"] += r.phu_cuoi[0]; T["nhip_cu"] += r.cu[0]; T["vong_bo"] += sum(b == "pro_vong" and k.get("tha", 0) == 0 for _, b, k in r.sk); T["het_dong_qua"] += sum(b == "pro_vong" and k.get("bac") == "cua_khong_cho_qua_ke" for _, b, k in r.sk); LY.update(f'{k["vi"]}:{k.get("bac", "")}:{k.get("tha", 0)}' for _, b, k in r.sk if b == "pro_vong")

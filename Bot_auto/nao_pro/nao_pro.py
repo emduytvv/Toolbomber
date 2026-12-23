@@ -145,10 +145,14 @@ class HetLoiNem(Exception):
 
 
 class NaoPro(VongNoi, BoNao):
+    LOP_CUA = CuaPro                                                        # ray_nao.NaoRay thay bằng CuaRay
+    def _huong_nhe(self, q): return q.huong                                 # phím của nhịp nhẹ: giữ phím nhịp trước (NaoRay hỏi bộ lái ray)
+    def vung_mon(self, mon, x, y, h): return False                          # thân lệch khỏi giữa ô mà vẫn được MỞ món này (NaoRay: đang trên đường nâng cao)
+
     def __init__(self, so, ts, tsp, su_kien=None, xem=False):
         self.tsp, self.sk = tsp, su_kien or (lambda *a, **k: None); self.danh = tsp["danh"]; self.bam = []; super().__init__(so, ts, xem)
         if self.danh:
-            self.tt = TinPro(ts); self.tt.tsp = tsp; self.cua = CuaPro(so, ts, tsp, self.tt); self.td = TinhDon(tsp); self.mon = MonDanh(self); self.cua.lay_mon = self._lay_mon; self.d_pha = {k: {**ts["diem"], **tsp["diem_" + k]} for k in ("farm", "danh")}; self.dnc = duong_nc.thong_so(self.cua.nl); self.dno = duong_nc.thong_so_diem(self.cua.nl); self.xoa()
+            self.tt = TinPro(ts); self.tt.tsp = tsp; self.cua = self.LOP_CUA(so, ts, tsp, self.tt); self.td = TinhDon(tsp); self.mon = MonDanh(self); self.cua.lay_mon = self._lay_mon; self.d_pha = {k: {**ts["diem"], **tsp["diem_" + k]} for k in ("farm", "danh")}; self.dnc = duong_nc.thong_so(self.cua.nl); self.dno = duong_nc.thong_so_diem(self.cua.nl); self.xoa()
             if self.dno and self.dno["tru"]: self._boc_tru()
 
     def xoa(self):
@@ -329,7 +333,7 @@ class NaoPro(VongNoi, BoNao):
         self.ban, self.tam, self.now = ban, tam, s["t"]; tt = self.tt; tt.cap_nhat(s, ban, sks, tam)
         self._ghi_mang()
         if tt.ngung_noi: return None      # Bỏ hướng và lệnh hoãn, tính đủ để chạy ra khỏi tia.
-        self.suc = max(m.suc, 1); san = self.san = self.cua.moi_nhip(ban, tam, self.now); h = q.huong
+        self.suc = max(m.suc, 1); san = self.san = self.cua.moi_nhip(ban, tam, self.now); h = self._huong_nhe(q)
         if not self.cua.duyet_di(x, y, h, san, len(q.duong) > 1 or q.dich != i0)[0] or q.viec == "cho" and san.khoang[q.dich]: return None
         if self.dno and self.dno.get("quet_chung", True) and not self._mot_quet(x, y, san.v, giu, h): return None      # SỬA SAU SOI 2 #1: phím giữ lại ở nhịp nhẹ cũng là phím cuối gần tia -> quét như nhịp đủ; chạm thì tính đủ
         if tha and self.dno and self.dno.get("tren_nhe"):

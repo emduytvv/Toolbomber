@@ -13,6 +13,7 @@ from choi import VongChoi, DungLai, in_log
 from duong import VEC, o_cua
 from giu_phim import MA_PHIM
 from nao_pro import NaoPro
+from chon_nao import tao_nao
 import phong_khoa, an_toan
 sys.path.append(os.path.join(D, "..", "cham")); import sach_mang      # thước "mạng sạch" do Claude chính giữ (cham/quy_tac.json), không phải thông số não
 from nap_mon import nap_mon
@@ -253,7 +254,7 @@ class VatPhamPro(VatPham):
 
 class VongPro(VongChoi):
     def __init__(self, dk, cs=None, ten_nguon="", su_kien=None, xem=False, tsp=None):
-        super().__init__(dk, cs, ten_nguon, su_kien, xem); self.bm = BamMon(dk, self._sk); self.cb = CanhBang(dk, self.chup, self._sk, self.bm) if self.chup else None; self.o_do = (); self.tsp = tsp or doc_tsp(); self.nao = NaoPro(self.so, self.ts, self.tsp, self._sk, xem)
+        super().__init__(dk, cs, ten_nguon, su_kien, xem); self.bm = BamMon(dk, self._sk); self.cb = CanhBang(dk, self.chup, self._sk, self.bm) if self.chup else None; self.o_do = (); self.tsp = tsp or doc_tsp(); self.nao = tao_nao(self.so, self.ts, self.tsp, self._sk, xem)
         self.so_nhot = 0; self.nhot_cu = False; self.t_mau = 0.0; self.dut = []; self.tai = os.getloadavg()[0]; self.rtt = []; self.n_cu = 0
         if self.tsp["danh"]: self.vp = VatPhamPro(self.ts); self.vp.nao = self.nao; self.vp.bam_ten = lambda mon: self._bam(mon, self.o_do)
         _bv.noi_vong(self, lambda: bool(self.nao.mon.buoc or self.nao.mon.dl.dang or self.nao.mon.kip or self.nao.cua.xa))      # bảng V mở thì hoãn Space, không nuốt (4 trận cuối mất 6 / 723 lệnh đặt); đang dở đòn thì khoan mở bảng

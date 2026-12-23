@@ -658,7 +658,7 @@ class MonDanh:
 
     # ---- 1 nhịp, gọi từ _dat: trả (Space?, lý do) hoặc None nếu không dính gì tới món ----
     def nhip(self, x, y, h, i0, suat, muc):
-        n = self.nao; now = n.now; cua = n.cua; td = n.td; ts = self.ts; self.luot += 1; cx, cy = tam_px(i0); giua = max(abs(x - cx), abs(y - cy)) <= 20 - n.tsp["bien_space"]
+        n = self.nao; now = n.now; cua = n.cua; td = n.td; ts = self.ts; self.luot += 1; cx, cy = tam_px(i0); giua = max(abs(x - cx), abs(y - cy)) <= 20 - n.tsp["bien_space"] or n.vung_mon("remote", x, y, h)
         # -- đang có Bóng điều khiển: mọi Space đều là KÍCH
         if self.kip or cua.xa:
             du_gio = not self.kip or now - self.kip.get("bam", -9.0) >= ts.get("kich_sau_dat", 0.0)      # GÓI C việc 3a: Space sớm hơn 120 ms sau phím ĐẶT thì 13 / 38 lần phải bấm lại, từ 120 ms 0 / 110 (SO_DO mục L)
@@ -712,7 +712,7 @@ class MonDanh:
         if loai == 1 and self.con("dart") > 0 and h is not None and n.giu_h == h: return self._nem(x, y, h, i0)
         if loai == 2 and self.ld.dang_boi: return None                        # gói B việc 3: cú bồi không dùng Đinh (đòn nhiều bước; bấm khiên trước khi biết P)
         if loai == 2 and self.ts["luot"]["bat"] and self.con("pin") > 0 and suat > 0 and k <= 0 and i0 not in n.san.bong and not cua.dinh and not n._sat_noi() and self.mo_luot(i0, suat): return False, "mo_dinh_luot"      # ưu tiên kiểu không tốn khiên
-        if loai == 2 and self.ld.ra is None and self.con("pin") > 0 and suat > 0 and max(abs(x - cx), abs(y - cy)) <= ts["lech_dinh"] and i0 not in n.san.bong and (k > ts["khien_can"] + 0.4 or self.khi.du_khien() and k <= 0 and now - self.khien_tay > self.dai_khien + 0.13) and now - self.khien_tay > (0 if k else ts["cach_dinh"]):      # gói B: cú bồi không mở Đinh kiểu khiên (tốn khiên trước khi biết P)
+        if loai == 2 and self.ld.ra is None and self.con("pin") > 0 and suat > 0 and (max(abs(x - cx), abs(y - cy)) <= ts["lech_dinh"] or n.vung_mon("pin", x, y, h)) and i0 not in n.san.bong and (k > ts["khien_can"] + 0.4 or self.khi.du_khien() and k <= 0 and now - self.khien_tay > self.dai_khien + 0.13) and now - self.khien_tay > (0 if k else ts["cach_dinh"]):      # gói B: cú bồi không mở Đinh kiểu khiên (tốn khiên trước khi biết P)
             dg = td.danh_gia([i0], now + 0.3, 0.12, n.suc); kq = self._xet_dinh(i0, 0.3); mo = self._hoi(self.khi.dinh, kq, dg)
             if mo and self.ld.hon("pin", kq): return None                     # gói B việc 1c
             self._ghi_xet("pin", i0, kq, "" if mo else kq and kq.ly_do or "cach_cu", False, dg[0])
