@@ -72,6 +72,7 @@
   - `di_khe`: agent Opus `af48174393d84017b` làm tiếp bản sửa (nhánh `di-khe-sua`, đề `tai_lieu/de_bai/agent_sua_di_khe_tiep.md`). Xong → lọc → nối phiên soi `01a2a046…` vòng 2 → lô 27.
   - Gói 2 nối: agent `adcf345296014518c` ĐÃ NỘP `cc36417` (code `d2be519`). Bản thử `thu-noi-5` `f578b8c` (bật bốn công tắc) đang lọc → `kiem_nhanh/20261223_0835_noi5`; Codex soi `01a2a084-acb9-72f0-b204-d4b20c5b0e4d` (đề `codex_soi_goi2_noi.txt`) → `tai_lieu/phan_tich/20261223_goi2_noi_soi2.md`. Mẫu chưa dùng để chỉnh chỉ 19 → 24 vòng (z +1,0): lợi CHƯA chắc.
   - Lỗi có sẵn của nền (hạt 1017): `_diem_chot_huong` cho đứng yên 0,3 s trong ô sắp cháy; cách sửa `nua_o.dno.thoat_dung` 0,45 có code, TẮT, chưa đo.
+- **~08:45: người dùng RẢNH, muốn thảo luận + đánh giá cùng từng vòng (CHOT mục 3): KHÔNG tự qua vòng nữa.**
 
 ## ★ ĐỔI MÁY 22/12/2026 ~16:45 — ĐỌC MỤC NÀY TRƯỚC (người dùng sang máy Mac kia)
 
