@@ -1,0 +1,45 @@
+Bạn là PHIÊN CODEX SỬA não HLM36 (KHÁC phiên đã soi). Việc: sửa BẢN THIẾT KẾ "đi theo ray" (chỉ sửa văn bản thiết kế, KHÔNG sửa code) theo báo cáo soi. ~60 phút. Viết tiếng Việt có dấu, câu ngắn, ĐỦ CÂU (người code sẽ làm theo từng dòng: không viết nén kiểu ghi chú). Đường dẫn tính từ ~/BomberTool/Bot_auto.
+
+ĐỌC TRƯỚC: tai_lieu/phan_tich/20261223_thiet_ke_di_ray_soi1.md (đọc hết, nhất là mục "Phán quyết Claude chính" ở cuối); tai_lieu/thiet_ke/di_theo_ray.md (bản phải sửa); tai_lieu/de_bai/agent_thiet_ke_di_ray.md và agent_thiet_ke_di_ray_gom.md (đề bài gốc); CHOT.md mục 3 khối "ĐI THEO ĐƯỜNG NÂNG CAO NHƯ ĐI TRÊN RAY"; do_dac/SO_DO.md mục 3 và mục L; code não ở nhánh thu-di-khe-2 (76d4c56: nao_pro/nao_pro.py, di_khe.py, duong_nc.py, cua_pro.py, vong_noi.py, nua_o.py) và nao/viec.py, nao/cua.py, nao/duong.py, mon/di_dung.py.
+BẢN ĐANG CÓ: commit 541265e (thiết kế @12dc93c). Bản để so: chính nó (ghi mục "Thay đổi sau soi vòng 1" ở cuối file).
+
+VIỆC PHẢI SỬA: CHỈ các phát hiện Claude chính đánh ĐÚNG: 2, 4, 4a, 5, 6, 7, 8, 9, 10, 11, 11a, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 22a, 23, 28 (phần gọi tên ba con số), 29, 30, và các dòng TRÁI / THIẾU ở mục 6 theo phán quyết. Ghi lại ngắn từng việc để khỏi hiểu lệch:
+1. B1 (mạng đường): định nghĩa lại nút cho khớp bảng cắt (#4): tách điểm cắt của từng ca, nút theo BÊN của đoạn dọc; sửa mốc giờ / quãng ca thật 100307 (#4a); ghi lại các số liên thông là PHẢI ĐO LẠI. Phần động học của bốn ca cắt (game kéo, biên 1 px / 4 px so với trôi 4,4–5,6 px, #2) CHƯA sửa số: ghi rõ đang CHỜ SỐ GÓI 1 và CHỜ THỬ GAME THẬT, nêu điều phải đo.
+2. B2 (an toàn): sửa chứng minh "đường không bao giờ kém giữa ô" cho đúng phạm vi (đoạn D / N, không phải tại G); bỏ bán kính ±2,8 / 5,9, thay bằng công thức và các số 5,12 / 1,13 / 8,87 / 2,87 (#5); kiểm an toàn tính tại mọi mốc đổi ô, đổi dốc, bật / tắt tia, không lấy mẫu 4 px; nêu biên thật sau trôi p95 ở từng loại nút và hệ quả khi vừa rẽ vào đường có một bên đang cháy (#16); bỏ mốc chung "25 px, 75 ms" khi thoát bom vừa thả, thay bằng phép tính 285 + 13h / 195 + 19h và quãng 39 px (#23).
+3. B3 (tìm đường): trạng thái phải lưu (bên, hướng vào, khe, quyền cắt, giờ bấm); so giờ thật trước, số rẽ sau (#17); chỉ miễn đường ra cho CHÍNH quả vừa đặt, sửa chỗ T:100 trái T:75 (#23); nhịp quá 2 ms không được giữ tuyến đã hết an toàn (#15); luật cho khoảng 0,30–0,48 s tới giờ nối (#17); bỏ kết quả cũ khi sân đổi.
+4. B5 (đích đổi, giữ tuyến): mốc chốt hướng = muộn nhất còn lái được, tính từ ĐIỂM BẤM ĐẦU của khúc rẽ hoặc khúc cắt (trước G 8,5 / 11,5 / 17 / 17 px), kể cả G cụt, mép sân, hai G thiếu ô liền nhau (#13, #14); sửa con số chờ tệ nhất thành 153–194 ms; `nguy` tính trước "điểm cuối còn quay kịp", gồm trễ phím p95 28,5 ms và lệnh đang trôi (#15); huỷ cắt khi ô kề bị bịt; giữ cờ "vừa cắt" qua lần đổi đích; quả chen và việc có hạn dưới ~100 ms có đường ưu tiên, không đợi G kế như đổi đích thường (#22a); ghi rõ phải đo cảnh đích đảo A → B → A.
+5. B6 (lái): tách "ngưỡng tính lại tuyến" khỏi "kiểm sống từng nhịp"; nhích hụt 0 px hoặc quá tay thì xét `nguy` ngay (#16). Các hằng số bù (1,5 / 2,7 px) và 8 px: CHỜ SỐ GÓI 1, không tự đổi.
+6. B7–B9 (nối vào não): viết lại thành đặc tả luồng điều khiển, có file:dòng:
+   a. MỘT nơi duy nhất quyết hướng + Space cho pha đánh khi bật ray; đặt trước `super().quyet` (#18); thứ tự: ngoài trận / bị nhốt / cứu nguy / việc game bắt ở giữa ô / ray. Một lần duyệt cuối cho cả hướng + Space trước khi ghi phím; đổi hướng sau duyệt thì duyệt lại (#19).
+   b. `duyet_ray`: liệt kê TỪNG điều kiện của `duyet_di` phải giữ, tính theo thân (ô cấm, giữa / cuối lệnh, `cam_qua`, `du_qua`, cấm chờ trên vùng sẽ nổ, còn đường lui sau khi trượt, phân biệt sân gấp) (#7).
+   c. Bảng "hàm bị bỏ → nghĩa vụ chuyển sang ray": mỗi hàm ở B8 một dòng, nghĩa vụ an toàn nào phải có trong `ray.py` / `lai_ray.py` / `duyet_ray`, ca bàn tay nào canh nó (#8, #9, #10, #12). Giữ phép thử trượt vào tia cho mọi phím của ray; giữ ngưỡng 256 ở điểm chờ và 316 lúc xê dịch; quyền ở lại trên đường tới khi tan tia khi `tim2` rỗng. KHÔNG khôi phục `_duoi_chay`.
+   d. Thả bom: chỉ thay phần hỏi đường thoát của `duyet_dat` / `duyet_don` / `duyet_tai`; liệt kê các cửa giữ nguyên (#11); cửa món giữ nguyên (#11a); bảng "ô thả → điểm trên ray" sửa theo #23 (`o_cua` theo y, P theo y + 4).
+   e. `lai_ray` nhận gì từ việc đang làm: điểm, hạn, bên thả, quyền điều khiển, lý do rời (#21); bàn giao hai chiều giữa ray và các việc còn tự lái (#20, #22): từ x, y thật, phím đang trôi, bom chờ, khiên, hạn; kiểm trước khi nhận; không còn lối thì bỏ hẹn.
+   f. Cứu nguy (mục 6, C:75): đi mạng ray; cách cứu cũ chỉ là lưới cuối khi ray không còn tuyến sống, mỗi lần dùng ghi mã và ĐẾM LÀ LỖI. Tia không phải lý do về giữa ô.
+   g. Công tắc: MỘT khoá tổng `nua_o.ray` + khoá con theo việc; tắt = y hệt nền (#30).
+7. B10 (đo): gọi tên riêng ba con số nửa ô (% giờ dòng 0 của `do_buoc2`, % px có đường, % mọi px) (#28); số chính của "rời đường không lý do" = số ô chạy trên đường cho mỗi lần rời, kèm % giờ ở ngoài không lý do (#24, #25), mức đích ĐỂ TRỐNG, ghi "đặt sau số gói 1, bàn với người dùng"; bảng món: Bóng điều khiển nền 0 trúng nên ghi riêng lệnh, ô bom hiện, lây, ích (#29); não phải ghi log từng lần đổi đích, chủ phím, hẹn (#27).
+8. B11 (chặng): viết HAI phương án và đánh dấu CHỜ NGƯỜI DÙNG: (A, Claude chính đề xuất) gộp gói 2 + 3: lô thật đầu tiên khi cả múa lẫn nối đã chạy trên ray, lý do #22 (79 / 139 lần chuyển sang nối ở ngoài hộp, mất 51–59 ms); (B) như cũ. Mỗi gói: chạy lại đủ 347 bàn tay + 187 cảnh + diễn tập, so tắt với nền 12dc93c (#30). Thêm việc "thử cắt góc trong game thật" trước gói nối não.
+9. Điểm CHỜ NGƯỜI DÙNG khác (mục 6, C:74), viết cả hai cách, không tự chọn: (i) việc game bắt ở giữa ô (khoan, đẩy thùng, Lò xo, `ra_kip`): cho phép và đếm riêng, hay tính lỗi; (ii) "đường cụt": đi thẳng qua giữa ô (lý do 1) hay phải đổi sang đường bên kia.
+10. Phần A (cho người chơi): CHỈ sửa chỗ nào trái với phần B sau khi sửa (A4–A7); giữ giọng, giữ độ dài (≤ 45 dòng), không thêm thuật ngữ kỹ thuật.
+Phát hiện bị bác (SAI) hoặc GỢI Ý: KHÔNG làm (mức thử ≥ 3,8; chỉ số kết quả thêm ở #28). Thấy lỗi mới ngoài danh sách: ghi vào báo cáo, không tự sửa.
+KHÔNG làm: không đổi điều người dùng đã chốt (mỗi ô ba đường trái / phải / dưới với toạ độ ±17 và +8,5; bốn lý do rời đường; giao điểm thiếu một ô thì cắt đúng một ô, cách A; tia không bao giờ là lý do vào giữa ô; không khoá đích; ngang dọc ngang quyền; thả bom trên đường, chờ ≤ 0,3 s); không khôi phục khoá đích; không đặt mức đích mới cho thước; không viết code, không sửa file nào ngoài bản thiết kế; không đọc / đụng cây gói 1.
+
+Được sửa: tai_lieu/thiet_ke/di_theo_ray.md.   Được đổi thông số: không có. Ngoài danh sách = KHÔNG đụng; buộc phải đụng thì dừng và báo.
+CẤM sửa (thước chấm, Claude chính giữ): Bot_auto/cham/ (cả quy_tac.json, kiem_nhanh.sh), nao_pro/dat_lo.py, nao_pro/dem_*.py, nao_pro/mo_tran.py,
+  nao_pro/do/loai_goc.py, nao_pro/do/gon.py, nao_pro/an_toan.py, truoc_tran.py, danh_lo.py, phong_lo.py, phong_khoa.py, bộ kiểm có sẵn (kiem_pro, kiem_canh,
+  dien_tap*, do/canh.py, do/tre.py) trừ việc THÊM ca bàn tay mới, san_boss/, nao_boss_moi/, nao/, mon/ (trừ khi đề cho), CLAUDE.md, CHOT.md, TIEN_DO.md, NOI_TIEP.md.
+  Ca bàn tay cũ: không sửa, không xoá.
+  Thêm: KHÔNG đụng thư mục .claude/worktrees/ (cây gói 1 đang có agent làm), không đụng do_dac/thu_nua_o/di_ray/do_ray_nhap.py (phiên khác đang sửa), không sửa mọi file .py.
+
+SỐ PHẢI ĐẠT: KHÔNG có ngưỡng tuyệt đối; so với bản thiết kế @12dc93c.
+  Tự kiểm được: bảng đối chiếu ở cuối báo cáo: mỗi phát hiện ĐÚNG một dòng → mục và dòng của bản thiết kế đã sửa; mỗi con số mới trong thiết kế có phép tính hoặc lệnh đo đi kèm; mọi tên hàm / file:dòng dẫn ra phải có thật (grep lại).
+  Không tự chấm: bàn cảnh / diễn tập / trễ (cham/kiem_nhanh.sh, Claude chính chạy), trận thật, Codex soi lại.
+  Không đạt thì KHÔNG tự chỉnh thông số cho đẹp: báo số thật.
+
+Kiểm dài: KHÔNG tự chạy kiem_nhanh / 160 lượt. Không ngồi chờ bằng sleep / vòng lặp.
+Lệnh nặng qua do_dac/nang.sh, mỗi lệnh chạy xong là thoát. Script tạm ở thư mục con mới dưới /private/tmp, chạy python -I, có `if __name__ == "__main__":`, không trùng tên module dự án.
+Không chạy / mở game, không gửi phím / chuột, không commit git, không tạo .bak, không in mật khẩu.
+PY = ~/SacNuocAutoClick/.venv/bin/python.
+
+BÁO CÁO: tai_lieu/phan_tich/20261223_thiet_ke_di_ray_sua1.md. VIẾT SỚM rồi bổ sung. Gồm: diff theo mục của bản thiết kế; từng việc làm thế nào; mọi thay đổi NGOÀI đề;
+  bảng đối chiếu phát hiện → chỗ đã sửa; danh sách điểm CHỜ GÓI 1 và CHỜ NGƯỜI DÙNG; điều còn lo; việc còn dở. Dòng cuối cùng: <!-- DU -->

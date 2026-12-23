@@ -1,6 +1,26 @@
-# NỐI TIẾP · não chuyên nghiệp HLM36 · cập nhật 23/12/2026 13:40
+# NỐI TIẾP · não chuyên nghiệp HLM36 · cập nhật 23/12/2026 14:10
 
 Đọc file này trước, rồi [CLAUDE.md](../CLAUDE.md) và [CHOT.md](CHOT.md) (mục 3; mục 4 các dòng 21–22/12 về nửa ô). Bản trước: `git show 40bbca6:Bot_auto/NOI_TIEP.md` (từng mốc giờ đêm 21 → sáng 22/12).
+
+## ★★★★ CẬP NHẬT 23/12/2026 14:10 (giờ thật) — CODEX SOI THIẾT KẾ XONG: KẾT LUẬN (C), ĐANG SỬA; đọc mục này TRƯỚC mục 13:40
+
+**Codex soi thiết kế vòng 1 xong** (phiên soi `01a2a19c-d0df-75b1-b43a-80738c754541`): `tai_lieu/phan_tich/20261223_thiet_ke_di_ray_soi1.md`, 30 phát hiện + bảng từng dòng chốt, kết luận **(C) chưa dựng được nguyên văn**. Claude chính đã PHÁN (mục cuối file đó, commit `541265e`): gần như ĐÚNG hết; không nhận mức thử ≥ 3,8 ở #25 và các chỉ số kết quả thêm ở #28 (gợi ý).
+Ba nhóm chính: (1) mạng 3 đường mỗi ô ĐẠT (11.536 / 11.563 quả đúng ô theo điểm P); (2) bảng cắt một ô chỉ dư 1–4 px so với ô chéo, trôi sau bù còn 4,4–5,6 px, chưa có lần nào bấm trọn trong game → cần mô phỏng có "game kéo" và THỬ GAME THẬT (ô xuất phát hình chữ L là giao điểm thiếu ô có sẵn); (3) nối vào não: thiết kế bỏ sót hàng loạt cửa an toàn cũ (`duyet_di`, trượt vào tia, kéo, trú, bịt đường, cửa món), chưa có MỘT nơi quyết phím, `nguy` phải tính trước điểm cuối còn quay kịp, mốc chốt hướng phải tính từ điểm bấm đầu của khúc cắt.
+
+**Đang chạy lúc 14:10**
+| Việc | Mã | Ra ở đâu |
+|---|---|---|
+| Codex SỬA thước nháp (#24–#27) | phiên sửa `01a2a1b7-9e3f-7b70-bd4f-421a67007f1b`, PID bọc 59605, đề `tai_lieu/de_bai/codex_sua_thuoc_ray.txt` | `do_dac/thu_nua_o/di_ray/do_ray_nhap.py`; báo cáo `tai_lieu/phan_tich/20261223_thuoc_ray_sua1.md`; log `do_dac/ban_ghi/codex_log/sua_thuoc_ray.log` |
+| Codex SỬA bản thiết kế (B1–B11 trừ số chờ gói 1) | phiên sửa `01a2a1b7-9e5f-7330-96d8-8aab8cbea069`, PID bọc 59611, đề `tai_lieu/de_bai/codex_sua_thiet_ke_di_ray.txt` | `tai_lieu/thiet_ke/di_theo_ray.md`; báo cáo `tai_lieu/phan_tich/20261223_thiet_ke_di_ray_sua1.md`; log `…/sua_thiet_ke_di_ray.log` |
+| Agent Opus high: slide PDF hỏi người dùng (đường cụt, việc game bắt giữa ô, gộp gói 2 + 3, cắt một ô cần thử game) | `add5c38663ace5838`, đề `tai_lieu/de_bai/agent_slide_hoi_sau_soi.md` | `tai_lieu/di_theo_ray_hoi_sau_soi.pdf`, PNG `tai_lieu/di_ray/hoi_sau_soi_trang_N.png` |
+| Agent Opus high GÓI 1 (vẫn chạy; ~13:47 đã nhắn thêm các phát hiện #2–#5, #13–#16 để đưa vào mô phỏng, tối đa +25 phút) | `a2cf0c89840a82124` | như mục 13:40 |
+
+**Việc kế (theo thứ tự)**
+1. Slide hỏi xong → Claude chính mở PNG kiểm → gửi người dùng + HỎI (option): (a) gộp gói 2 + 3 rồi mới đánh lô 28 (đề xuất, lý do #22: 79 / 139 lần chuyển sang nối ở ngoài hộp, về giữa ô mất 51–59 ms); (b) việc game bắt ở giữa ô (khoan, đẩy thùng, Lò xo, `ra_kip`) cho phép + đếm riêng hay tính lỗi; (c) "đường cụt" đi thẳng qua giữa ô hay lách; (d) xin mượn game ~5 phút thử cắt góc ở ô xuất phát + chụp ảnh game thật vẽ đè đường. Trả lời xong ghi CHOT.md.
+2. Thước sửa xong → chạy `--tu-kiem`, chạy lại lô 26 / 27, đọc báo cáo → nối phiên SOI `01a2a19c…` kiểm (vòng 2) → duyệt thành `cham/do_ray.py`, ghi `ke_hoach_pro_v2.md`.
+3. Thiết kế sửa xong → đọc, đối chiếu bảng "phát hiện → chỗ sửa" → điền phần CHỜ GÓI 1 (bảng cắt B1, hằng số lái B6) và CHỜ NGƯỜI DÙNG → nối phiên SOI kiểm (vòng 2; trần 3 vòng).
+4. Gói 1 nộp → kiểm video / số (chồng ≥ 316 px² phải = 0) → gửi người dùng xem, BÀN → rồi mới giao code nối não.
+Đã quyết không hỏi (đúng chốt "ngoài lý do = lỗi, đếm"): cứu nguy đi mạng ray, cách cứu cũ chỉ là lưới cuối và mỗi lần dùng ĐẾM LÀ LỖI.
 
 ## ★★★ TÓM TẮT 23/12/2026 13:40 (GIỜ THẬT) — ĐỌC MỤC NÀY LÀ ĐỦ; các mục "★" bên dưới là nhật ký, chỉ tra khi cần
 

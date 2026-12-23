@@ -63,7 +63,7 @@ Hộp thật đè bom chéo đã có ≥35 ms, không miễn dưới chân, ba �
 **(C) Chưa dựng được nguyên văn.** Sửa nặng trước theo thứ tự B1–B3 và B5–B6 (góc, giờ, thoát), B7–B9 (một nơi duyệt phím và thả, chuyển việc), B10–B11 (bốn lý do và lọc trước lô). Sửa A4–A7 cho cùng luật. Mức vừa gồm mốc hình, hạn nối, số đo trung gian và hiệu quả món. Giữ ba vạch, tìm trực tiếp, không khoá đích.
 <!-- DU -->
 
-## Phán quyết Claude chính (23/12 ~14:10)
+## Phán quyết Claude chính (23/12 ~14:00)
 Cách kiểm: đọc lại T dòng 43–334; tính tay diện tích ở #2, #5, #16, #23; đối chiếu quãng / giờ ở #13, #14; mở `nao/cua.py:74–102`, `nao/viec.py:197–225`, `mon/di_dung.py:29–46`, `nao_pro/cua_pro.py:160–172`, `nao_pro/nua_o.py:20–57`, `do_ray_nhap.py:93–125, 200–216, 420–430`; grep thấy đủ `_truot_tia` 1404, `_phim_duoc` 1413, `_diem_chot_huong` 1417, `_mot_quet` 1698, `_boc_tru` 1743, `_tru_song` 1876, `_khong_di_bua` 309, `_nhip_tha` 320, `_rut_chac` 897, `_chen_duoc` 2056 trong N; `quet_phim` 520, `truot_vao_tia` 563 trong duong_nc.py. Các ca lịch sử (trận, giây) không dựng lại: nhận theo báo cáo soi cũ đã dẫn.
 
 1. ĐÚNG (đạt).

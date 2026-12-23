@@ -1,0 +1,47 @@
+Bạn là PHIÊN CODEX SỬA hạ tầng đo của não HLM36 (KHÁC phiên đã soi). Việc: sửa thước nháp "đi theo ray" theo báo cáo soi. ~40 phút. Viết tiếng Việt có dấu, câu ngắn. Đường dẫn tính từ ~/BomberTool/Bot_auto.
+
+ĐỌC TRƯỚC: tai_lieu/phan_tich/20261223_thiet_ke_di_ray_soi1.md (đọc hết mục 5 và mục "Phán quyết Claude chính" ở cuối); tai_lieu/de_bai/agent_thuoc_ray_nhap.md (đề bài gốc của thước); tai_lieu/thiet_ke/di_theo_ray.md mục B1 và B10; do_dac/SO_DO.md mục L; CHOT.md mục 3 khối "ĐI THEO ĐƯỜNG NÂNG CAO NHƯ ĐI TRÊN RAY".
+BẢN ĐANG CÓ: commit 541265e, file do_dac/thu_nua_o/di_ray/do_ray_nhap.py (530 dòng, tự kiểm 42 dòng đang đúng hết). Bản để so: chính nó trước khi sửa (chạy lấy số TRƯỚC rồi mới sửa).
+
+VIỆC PHẢI SỬA: CHỈ các phát hiện Claude chính đánh ĐÚNG: 24, 25 (phần dạng thước), 26, 27 (phần thước). Ghi lại ngắn từng việc để khỏi hiểu lệch:
+1. (#24, #25) Thêm số in ra, giữ số cũ: (a) % giờ pha đánh ở NGOÀI đường không lý do; (b) số ô chạy trên đường cho mỗi lần rời không lý do = (px trên đường ÷ 40) ÷ số lần, đây là số CHÍNH; (c) lần / phút như cũ. Px trên đường quá ít để chấm thì in "THIẾU MẪU", không in điểm đẹp. Không rời lần nào thì in 0 lỗi. In tên bản thước (mã commit hoặc hằng PHIEN_BAN) ở đầu ra để khoá bản.
+2. (#26) Sửa cách đếm, từng ý:
+   a. Bước nhảy: đứt mảng khi > 12 px như B10, bỏ `max(12, 480·dt + 6)`.
+   b. Lệch nông < 3 px và khúc < 6 px: không bỏ im lặng; đếm vào nhóm riêng "lệch nhỏ" và in ra.
+   c. Miễn chặn dưới chân: chỉ cho quả CỦA MÌNH vừa đặt, tới khi thân rời nó. Bom của máy hiện dưới chân không được miễn.
+   d. `co_duong`: kiểm cả chính ô của P, không chỉ ô kề.
+   e. Nhóm "hai bên bị chặn" (i): tách "đường cụt" thành nhóm RIÊNG (ô bên trống nhưng đường ở đó không nối tiếp được), in riêng, không gộp vào (i).
+   f. Đi thẳng qua giữa ô theo trục ngang (N → O → N) không được đòi tiến dọc ≥ 20 px: điều kiện phải theo trục đang chạy.
+   g. Cắt một ô: P chỉ được ra ngoài Q tối đa 7,5 + 2 = 9,5 px (đang cho 10); đường trước và đường sau phải KHÁC trục (cùng trục không phải là cắt, xếp nhóm khác); đúng MỘT ô chéo với Q bị chặn và ba ô kia đi được (thiếu hai ô không tính là cắt hợp lệ); kiểm đúng Q, đúng điểm rời / lên lại theo bảng B1 (dung sai ghi rõ).
+   h. "Hai lần cắt liền": xét từng G thật trên vệt giữa hai lần cắt (có qua G đủ 4 ô không), không so mã đoạn.
+   i. Điểm của khúc rời nằm trên một vạch khác: không bỏ qua; ghi rõ cách xử lý.
+   j. Phân loại cuối mỗi khúc rời thành đúng MỘT nhóm: hai bên chặn · đường cụt · nhặt · chạm / Đinh · việc cần giữa ô (khoan, đẩy thùng, Lò xo, ra_kip, Bóng điều khiển) · cắt đúng · cắt quá một ô · lệch nhỏ · mất vệt · không lý do.
+3. (#27) Miễn theo QUÃNG thực hiện lý do, không miễn cả khúc rời:
+   a. Nhặt: chỉ khi chính mình nhặt (món mất lúc P ở ô món hoặc thân đè món); món mất do máy thì không miễn.
+   b. Chạm / Đinh: chỉ quãng sát sự kiện (đề xuất ≤ 1 ô trước và sau, ghi số bạn chọn và vì sao). Ca 100621 giây 125,584–126,725 dài 340 px không được miễn trọn.
+   c. Bóng điều khiển: không nằm trong bốn lý do; đưa vào nhóm "việc cần giữa ô", in riêng.
+   d. Thêm hai số: số lần và giây "quay lại vùng hai ô trong 0,5 s" (lắc qua biên ô); giữ số "một ô > 0,3 s".
+4. Tự kiểm (`--tu-kiem`): giữ 42 dòng cũ đúng (dòng nào phải đổi kết quả vì luật mới thì ghi rõ dòng nào, vì sao), thêm ca cho từng ý 2a–2j, 3a–3c. Ca mới phải SAI trên bản đang có.
+5. Chạy lại lô 26 (040054 040409 040723 041037) và lô 27 (095952 100307 100621): bảng TRƯỚC / SAU cho mọi số; giải thích số nào đổi vì ý nào.
+Phát hiện bị bác (SAI) hoặc GỢI Ý: KHÔNG làm (mức thử ≥ 3,8 ở #25: không đặt đích; chỉ số kết quả ở #28: không thêm). Thấy lỗi mới ngoài danh sách: ghi vào báo cáo, không tự sửa.
+KHÔNG làm: không đặt đích / ngưỡng đạt; không gọi não, không phát lại; không đổi quy ước "đang trên đường" (17 ± 2,5 và 8,5 ± 2,3) trừ khi báo cáo nêu số chứng minh nó sai; không chép vào cham/.
+
+Được sửa: do_dac/thu_nua_o/di_ray/do_ray_nhap.py.   Được đổi thông số: không có. Ngoài danh sách = KHÔNG đụng; buộc phải đụng thì dừng và báo.
+CẤM sửa (thước chấm, Claude chính giữ): Bot_auto/cham/ (cả quy_tac.json, kiem_nhanh.sh), nao_pro/dat_lo.py, nao_pro/dem_*.py, nao_pro/mo_tran.py,
+  nao_pro/do/loai_goc.py, nao_pro/do/gon.py, nao_pro/an_toan.py, truoc_tran.py, danh_lo.py, phong_lo.py, phong_khoa.py, bộ kiểm có sẵn (kiem_pro, kiem_canh,
+  dien_tap*, do/canh.py, do/tre.py) trừ việc THÊM ca bàn tay mới, san_boss/, nao_boss_moi/, nao/, mon/ (trừ khi đề cho), CLAUDE.md, CHOT.md, TIEN_DO.md, NOI_TIEP.md.
+  Ca bàn tay cũ: không sửa, không xoá.
+  Thêm: KHÔNG đụng thư mục .claude/worktrees/ (cây gói 1 đang có agent làm), không đụng tai_lieu/thiet_ke/di_theo_ray.md (phiên khác đang sửa).
+
+SỐ PHẢI ĐẠT: KHÔNG có ngưỡng tuyệt đối; so với bản trước khi sửa trên cùng bảy trận.
+  Tự kiểm được: `~/SacNuocAutoClick/.venv/bin/python do_dac/thu_nua_o/di_ray/do_ray_nhap.py --tu-kiem` đúng hết + ca mới của bạn (ca mới phải SAI trên bản đang có).
+  Không tự chấm: việc duyệt thước vào cham/ (Claude chính), Codex soi lại.
+  Không đạt thì KHÔNG tự chỉnh thông số cho đẹp: báo số thật.
+
+Kiểm dài: KHÔNG tự chạy kiem_nhanh / 160 lượt. Không ngồi chờ bằng sleep / vòng lặp.
+Lệnh nặng qua do_dac/nang.sh, mỗi lệnh chạy xong là thoát. Script tạm ở thư mục con mới dưới /private/tmp, chạy python -I, có `if __name__ == "__main__":`, không trùng tên module dự án.
+Không chạy / mở game, không gửi phím / chuột, không commit git, không tạo .bak, không in mật khẩu.
+PY = ~/SacNuocAutoClick/.venv/bin/python.
+
+BÁO CÁO: tai_lieu/phan_tich/20261223_thuoc_ray_sua1.md. VIẾT SỚM rồi bổ sung. Gồm: diff theo file : hàm; từng việc làm thế nào; mọi thay đổi NGOÀI đề (kể cả thông số);
+  số tự kiểm (số thật + lệnh); bảng trước / sau lô 26 và lô 27; điều còn lo; việc còn dở. Dòng cuối cùng: <!-- DU -->
