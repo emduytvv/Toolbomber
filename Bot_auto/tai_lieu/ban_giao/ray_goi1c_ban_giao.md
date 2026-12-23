@@ -1,6 +1,6 @@
 # Bàn giao RAY: sửa sau soi vòng 1 + vòng 2, gói 1c, gói 1d · 23/12/2026 · agent Opus high
 
-Nhánh `di-ray`, commit cuối **`760b9cc`** (chưa push). Mọi số đo ở `co_hen=False` (mặc định).
+Nhánh `di-ray`. Mục 1–12 viết cho **`760b9cc`**; **các commit sau đó ở mục 13** (chưa push). Mọi số đo ở `co_hen=False` (mặc định).
 
 **Sau `9d1adb8` có 4 commit, KHÔNG đổi chữ ký cũ, chỉ thêm tham số tuỳ chọn:**
 | Commit | Nội dung |
@@ -189,3 +189,138 @@ th.bo(), th.xoa(), la.xoa(), th.dang_cat()
 - Có sửa file bằng script thay chuỗi (khớp đúng một lần) thay vì chỉ Edit / Write. Nhóm A–D của vòng 1 nằm chung commit `8b8a398`.
 
 Tạm: `/private/tmp/claude-501/s/072625228524/scratchpad/ray_goi1c/` (`fz/A13_*`, `kq_A13/`, `NR/` bản chép não).
+
+## 13. Các commit sau `760b9cc` (23/12 ~20:00–23:15)
+
+**Đính chính mục 5:** dòng #7 ("cắt hai lần liền: đã sửa") ở `760b9cc` là SAI. Khi tìm từ chỗ đang đứng, cờ "vừa cắt" không được truyền: 500 / 2.164 tuyến vẫn cắt lần hai. Sửa ở `c329f3c`, ca 20b: 0 / 1.057.
+
+| Commit | Nội dung |
+|---|---|
+| `c329f3c` | lõi C của phần tìm đường (`ray_loi.c`, cầu nối `ray_loi.py`); sửa cờ "vừa cắt"; `lo_dau` không bỏ sót sân có bom hết miễn |
+| `2733811` | V8: vật nổ lệch giờ thì mỗi mốc nổ một sân; ca riêng cho V3, V4, V6, V8 (bản `9d1adb8` sai cả bốn ca) |
+| `b3a3886` | tuyến tới sau hạn hẹn bị loại; kéo về vạch ô hẹn khi lệch tới 9,5 px; nhích đợi ngắn vẫn sửa lệch; đứng đúng trên nút vẫn được quay đầu; `dat` chỉ ngắm 48 px cuối |
+| `44abb3b` | C2, C3 của soi vòng 3 |
+| `b246fa8`, `b3dd9ea` | C0. Bản `b246fa8` còn hại, dùng từ `b3dd9ea` |
+| `3ae8264` | sửa một chỗ nhớ đệm sai của bản Python (mục 13a) |
+| `16d8d04` | chất lượng đi: hết "ray tự khoá", bậc 1 khi bậc 0 bắt đợi lâu, ngân sách nhịp 12 / 16 |
+
+Chữ ký cũ không đổi. Thêm: `Mang.vet_chong(..., bac=0)`, `Tuyen.bac_thuoc(h)`, `Tuyen.phai_doi(now)`, `TheoRay.song_tren(m, x, y, giu, sach)` (hỏi rẻ trước `thoat`), `ray.trang_thai_loi()`.
+Không làm phần "sân thử dùng lại số của sân chính": đã viết thử, có lõi C rồi thì không nhanh hơn (R2 p99 1,16 so 1,20 ms) nên gỡ hẳn.
+
+### 13a. Lõi C có bằng bản Python không
+**Có, trên mọi lần đã thử, so bằng đúng từng số thực, không có sai số cho phép.** Mỗi lần tìm chạy cả hai bản trên cùng sân rồi so: nút, toạ độ, giờ tới, giờ rời, hướng, bậc, giờ khởi hành, số nút mở, số lần nhường.
+
+| Nguồn (`so_loi.py`, code `3ae8264`; tệp C không đổi từ đó) | Số lần tìm | Khác |
+|---|---|---|
+| Bàn thử ngẫu nhiên, 700 cảnh, nửa có thùng vỡ | 34.258 | 0 |
+| Cảnh 4 trận thật qua não (đủ việc đang bật) | 32.197 | 0 |
+| Sân thật + sân thử: bom giả, sân gấp, giờ tương lai, thùng sắp vỡ | 15.073 | 0 |
+| **Tổng** | **81.528** | **0** |
+
+- **Cả bot cũng y nguyên:** bảy bàn cổng ra tệp kết quả giống từng byte; 5 hạt × 3 trận, thường và `--biet` (30 lượt, 323.750 nhịp) giống mọi trường trừ giờ tính. Đo ở `3ae8264`, lúc hai bản cùng ngân sách.
+- **Lượt đầu có 1 lần khác trên 95.089.** Lỗi ở bản PYTHON: hỏi `thoat` trước, rồi `nhip` trên cùng `Mang`, thì nó dùng số nhớ từ lúc chưa biết phím cũ còn trôi. Lõi C đúng. Sửa ở `3ae8264`, ca S3-P: 35 / 1.500 → 0.
+- **Dựng:** `cc -O2 -ffp-contract=off -shared` (máy này: Apple clang 21), tự dịch lần đầu nạp (~0,6 s), để ở `nao_pro/__pycache__/ray_loi_<băm>_<máy>.dylib`, KHÔNG vào git. Mã băm tính từ `ray_loi.c` + cờ dịch.
+
+| Đã thử | Kết quả |
+|---|---|
+| Thiếu `cc`, chưa có thư viện | về Python |
+| Thiếu `cc`, có thư viện đúng băm | dùng C |
+| Sửa `ray_loi.c`, chỉ còn thư viện cũ, thiếu `cc` | về Python, không nạp bản cũ |
+| Sửa `ray_loi.c`, có `cc` | tự dịch lại |
+| Thư viện hỏng, hoặc `ray_loi.c` không dịch được | về Python (thư viện hỏng thì phải xoá tay, không tự dịch lại) |
+
+- **Về Python thì bot QUYẾT KHÁC** (từ `16d8d04`): ngân sách nhịp chỉ 4 / 10 thay cho 12 / 16, vì Python chậm hơn nhiều. **Trận thật phải là lõi C.** `ray.trang_thai_loi()` → `{"loi": "C" | "Python", "ngan", "bam", "vi"}` để ghi vào `ray_bat` (có ở commit sau `16d8d04`; với `16d8d04` thì xem `ray.LOI_C is not None`).
+- Chưa thử trên máy Mac thứ hai: chạy `kiem_api.py` ở đó một lần (ca R18).
+
+### 13b. C0 (tuyến sát giờ bị chính thước vệt bác)
+| Bàn của người soi, cảnh 3000–3299 + 4042 | Cảnh dính | Nhịp bậc 2 bị thước bác |
+|---|---|---|
+| tắt C0 | 3 (3046, 3223, **4042**: 415 px²) | 17 / 35 |
+| `b3dd9ea` trở đi | 2 (3046, 3223) | 2 / 32 |
+
+**Cách sửa trong đề (nới thước cho cả tuyến) có hại:** phím "đứng yên" cũng được nới, bot đứng phí giờ. Bản đó dính thêm ba cảnh (58, 376, 601), đều tránh được. Nay chỉ nới cho **đúng phím kế tiếp của tuyến**. Cửa phím của não phải gọi `vet_chong(..., h, bac=t.bac_thuoc(h))` với đúng `h` đang xét.
+
+### 13c. Giờ tính (giờ CPU, tắt gom rác, máy đang bận, trận 100307)
+| ms p50 / p99 / lớn nhất | bản Python `3ae8264` | lõi C `16d8d04` | mức cần |
+|---|---|---|---|
+| R2 `nhip` | 0,58 / 4,94 / 10,0 | **0,41 / 1,20 / 2,3** | p99 2,5 |
+| R4 `thoat` | 1,09 / 6,02 / 10,0 | **0,30 / 1,32 / 2,2** | 3 / 6 |
+| R6 `toi` | 1,39 / 6,78 / 9,2 | **0,30 / 0,67 / 0,9** | 3 / 6 |
+| R7 `phim_song` | 0,66 / 3,56 / 7,6 | **0,39 / 1,12 / 2,8** | p99 1,5 |
+
+Nhịp não trên bàn cảnh (`fd7c165`, việc `cho,mua,don,nhat,farm` + cửa + món, 4 cảnh × 5 s mỗi trận):
+| p99 / lớn nhất (ms) | nền | ray `760b9cc` | `16d8d04` |
+|---|---|---|---|
+| 232433 | 6,6 / 16,9 | 11,7 / 17,8 | **7,6 / 9,5** |
+| 060749 | 7,2 / 11,5 | 9,4 / 15,5 | **7,5 / 9,9** |
+
+Hơn nền 1,0 và 0,3 ms. Đây là giờ CPU trên bàn, **không phải mẫu → phím trong trận thật**; số đó phải lấy từ trận tập.
+
+## 14. Hết đứng yên khi đợi (`245c181`, `4a6e3f2`; 23/12 ~23:50)
+**Dùng `4a6e3f2`.** Nó chỉ thêm trường và hàm so với `245c181`: 6 lượt mô phỏng ra y nguyên, nên số đo ở `245c181` dùng chung.
+
+**Cách chạy mới:** phải đợi là lùi ngay dọc vạch, hết quãng an toàn rồi về kịp giờ, đợi dưới 0,1 s cũng vậy. Không có quãng định sẵn thì đi tuần dọc vạch, mỗi nhịp hỏi thước vệt. Không vào giữa ô. Tuyến khác không phải đợi được ưu tiên dù dài hơn (giá đợi tăng gấp đôi). Tới đích 0,1 s mà chưa có đích mới thì chạy vòng.
+
+| Bàn giả, 5 hạt × 3 trận (1.848 giây) | `3ae8264` | `245c181` |
+|---|---|---|
+| **% thời gian đứng yên** (không dịch quá 1 px trong ±40 ms) | 6,19 | **1,04** |
+| – đợi tia | 4,46 | 0 |
+| – chờ ở đích | 1,28 | 0 |
+| – kẹt, mọi chiều trên vạch đều dính | (tính vào đợi tia) | 0,87 |
+| – khác | 0,45 | 0,17 |
+| **% thời gian trên đường** | 85,8 | **86,7** |
+| đảo chiều A → B → A trong 0,5 s (lần mỗi giây) | 2,23 | **2,63** |
+| ca chồng ≥ 316 (15 lượt) | 8 | 12 |
+| – khi biết trước đòn của bot thật (`--biet`) | 3 | 1 |
+
+- **Cắm vào bản ứng viên `c9153b4`** (28 cảnh × 5 s, chỉ tính lúc ray lái): đứng yên 7,1 % → 1,6 %. Số 1,6 đo trước lần sửa cuối (không giữ phím vào tường), chưa đo lại.
+- **Đi qua lại có tăng.** Phần lớn là quãng ngắn (giữa 14 px) do đợi dưới 0,1 s. Muốn giảm nữa thì não đổi đích sớm.
+- **Ca chồng 8 → 12 chưa kết luận được là xấu đi.** Các bản trong đêm dao động 7–13. 11 trong 12 ca rơi vào bốn mốc đòn không báo trước đã gặp ở các bản cũ (giây 37,0; 45,0; 48,5; 53,0), ca còn lại ở giây 68,4 cũng đã gặp. Ca `--biet` duy nhất (100621 giây 69,6, 480 px², 16 khung) tôi chưa mổ.
+
+### Cho người dựng não
+| Cần | Gọi |
+|---|---|
+| tuyến còn phải đợi bao lâu | `t.phai_doi(now)` |
+| hỏi nhiều đích, đích không phải đợi xếp trước | `m.toi_doi([ô, ...], x, y, giu)` → `[(ô, giờ tới, giây đợi)]`; `(ô, None \| DO, None)` = không tới / chưa rõ |
+| log `ray_cho_buoc` | `la.cho`: `"doi_tia"` / `"o_dich"` / `None` |
+| vì sao đứng | `la.ly_dung`: `"ket"` / `"trong_o"` (ở ô sắp thả, nhích là ra khỏi ô) / `"thuoc_bac"` / `None` |
+| lõi đang chạy | `ray.trang_thai_loi()` |
+
+- `co_y` giữ nghĩa cũ: phím `None` là cố ý.
+- `nhip(tru=)` không còn để dấu trên `Mang` (mục 38 của người soi phần ghép).
+- **Bỏ được bản vá `_lam_moi`:** ray tự xem lại tuyến đang đợi mỗi 50 ms. Khác bản vá: ray vẫn giữ luật không cắt ô hai lần liền; `_lam_moi` xoá cờ đó nên có lúc chọn tuyến cắt lần hai.
+- `QUAY_GIUA_DOAN` (mặc định TẮT): đích đổi thì quay đầu ngay giữa đoạn. Bật lên, đo ở `16d8d04` trên 28 cảnh: tiến tới đích 157 → 182 px/s. Trái điều đã chốt trong `di_theo_ray.md` ("giữa đường chỉ quay đầu khi bị chặn hoặc sắp hết lối") nên cần người dùng duyệt.
+
+### Bảy bàn cổng (700 cảnh mỗi bàn, chạy bằng lõi C)
+| Bàn | `3ae8264`: báo SỐNG / bí mà tránh được / đã bí | `16d8d04` | `245c181` |
+|---|---|---|---|
+| 56 ms | 0 / 0 / 4 | 0 / 0 / 4 | **0 / 0** / 3 |
+| 116 ms | 0 / 0 / 4 | 0 / 0 / 3 | **0 / 0** / 2 |
+| 116 ms, trễ tới 4 khung | 0 / 0 / 3 | 0 / 0 / 3 | **0 / 0** / 2 |
+| 116 ms, tốc 0,96 | 0 / 0 / 4 | chưa chạy | **0 / 0** / 5 |
+| 56 ms, 4 khung, tốc 0,96 | 0 / 0 / 6 | 0 / 0 / 5 | **0 / 0** / 6 |
+| 56 ms, thùng vỡ | 0 / 0 / 4 | chưa chạy | **0 / 0** / 3 |
+| 116 ms, thùng vỡ | 0 / 0 / 2 | chưa chạy | **0 / 0** / 2 |
+
+- `16d8d04` mới chạy bốn bàn và chưa có đủ 5 hạt × 3 trận: tôi dừng nó để nhường máy cho bản này.
+- **Một cảnh cần xem thêm:** bàn 116 ms có thùng vỡ, cảnh 675, dính lúc đã bí 480 px², 29 khung. Script gắn nhãn "có thể tránh được" (0,25 s trước đó còn lối, không có bom mới). Chưa mổ.
+
+### Giờ tính (CPU, tắt gom rác, lúc đo máy có khoảng 4 việc nặng khác)
+R2 p50 / p99 / lớn nhất 0,43 / 1,34 / 2,4 ms; R4 0,30 / 1,37 / 2,3; R7 0,40 / 1,13 / 2,2.
+Nhịp não trong `c9153b4`, p99: 232433 nền 6,8, ray 8,1; 060749 nền 7,4, ray 8,4. Hơn nền 1,3 và 1,0 ms.
+
+### Đang chạy, CHƯA có kết quả lúc nộp
+Thư mục `/private/tmp/claude-501/s/072625228524/scratchpad/ray_goi1c/`:
+- `bz/w10.txt`: cảnh 3000–3299 + 4042 của người soi trên `4a6e3f2`.
+- `bz/san.txt`, `bz/ban.txt`: so lại lõi C trên `4a6e3f2` (tệp C không đổi từ `3ae8264`, chỉ đổi giá đợi).
+- `c6_Q1lammoi_*.txt` và `c6_Q0_*.txt`: 187 cảnh qua não `c9153b4`, ray mới (tắt `_lam_moi`) và bản đang có. **Đây là phép kiểm dính trong não của bản này, phải xem trước khi đánh.** Xong thì có `z3.xong`.
+
+### Lệch xuống ~6 px lúc chạy ngang (trận 192420)
+**Không phải lỗi lái ở mức 6 px.** 1,0 trong khoảng 1,4 giây ấy là một lần nhích đợi duy nhất, thân nằm đúng mép dải 6,2 px. Thước tính `506,2 − 500 = 6,19999…` nên coi là ngoài dải. Nên cho thước dung sai 0,01 px. Phần thật còn lại: nhích đợi quãng ngắn thì không được sửa lệch; đã sửa ở `b3a3886`.
+Trên bàn giả, % khung chạy ngang trong dải 6,2–10,8 px: 88,1 (`760b9cc`) → 87,4 (`245c181`). **Không tăng**, vì bàn giả gần như không có ca này.
+
+### Ca tay
+`kiem_api.py` 50 đạt, **1 sai**: R16 (vừa thả xong thì đi ngay), 1 / 20 hạt ở lại ô bom 0,17 s, mức cho phép 0,16. `kiem_ray.py` 29 đạt, **1 sai**: 2c, có từ trước. Ca 23 và 25 đòi đứng yên nên hết hiệu lực, thay bằng R20; R11 bỏ phần đòi có nhịp đứng.
+
+### Còn nợ
+C4, phần còn lại của N4, V7 (hết đợi sớm 12 ms: có bản thử, chưa so xong); máy Mac thứ hai chưa thử lõi C.
