@@ -86,14 +86,16 @@ def chay(seed, dai=5., kmax=3, bd=.116, kt=.03, toc=1.0, vet=False, moi_nhip=Non
 
 def phan_loai(seed, t0, **kw):
     """ca dinh luc da bao bi: tai cac moc 1,2 .. 0,1 s truoc luc dinh, tim RONG NHAT (bac 1, 2, quay dau, khong tran) tu cho dung -> moc muon nhat con loi song"""
-    ra = []; cu = [frozenset()]
+    ra = []; cu = [frozenset(), None]
     def nhin(m, x, y, giu, th, r):
         bom = frozenset(m._bom)
-        if t0 - 1.2 <= m.now < t0: ra.append((round(t0 - m.now, 3), any(m.tim(None, x, y, giu, bac=b, quay=True) is not None for b in (0, 1)), th.ly, [(i % 15, i // 15) for i in bom - cu[0]]))
-        cu[0] = bom
+        if t0 - 1.2 <= m.now < t0: ra.append((round(t0 - m.now, 3), any(m.tim(None, x, y, giu, bac=b, quay=True) is not None for b in (0, 1)), th.ly, [(i % 15, i // 15) for i in bom - cu[0]], [(i % 15, i // 15) for i in range(NO) if cu[1] and m.khoang[i] and m.khoang[i][0][0] < m.now + .6 and (not cu[1][i] or cu[1][i][0][0] - m.khoang[i][0][0] > .05)]))
+        cu[0] = bom; cu[1] = m.khoang
     chay(seed, moi_nhip=nhin, **kw); con = [z for z in ra if z[1]]; k = len(ra)
     while k and ra[k - 1][2] in ("bi", "do"): k -= 1
     moi = [q for z in ra[max(k - 1, 0):k + 1] for q in z[3]]
+    tia = [q for z in ra[k:k + 1] for q in z[4]]
+    if not moi and tia: return "KHONG TRANH DUOC: %d o co tia moi trong lich dung nhip bat dau bi (bom hien roi no lay ngay giua hai lan doc): %s" % (len(tia), tia[:4])
     return "KHONG TRANH DUOC: bom moi %s hien dung luc bat dau bi, noi day vao dot sap no" % moi if moi and k < len(ra) else "TRANH DUOC?: con loi lan cuoi %s s truoc, bat dau bi %s s truoc, khong co bom moi" % (con[-1][0] if con else None, ra[k][0] if k < len(ra) else None)
 
 
