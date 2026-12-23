@@ -229,10 +229,11 @@ def kiem_buoc1():
         for h in (None, 0, 1, 2, 3):
             if not n._ray_duyet(x, y, h, n.san)[0]: bac += 1; continue
             cho_ += 1
+            bot = ray.BAC[n._bac_vet(n.san, h).get("bac", 0)][3]               # phim ke tiep cua tuyen bac 2 (het loi khac): tuyen va cua cung bot 40 ms bien TRUOC gio chay (C0), gio chay that khong doi
             for tre in TRE3 if giu != h else (0.0,):
                 u, w = x, y; t = s.s["t"]; T = tre + 0.0585; lon = 0.0
                 for k in range(60):
-                    d = T * k / 60; u, w = va_vat.di(u, w, giu if d < tre else h, 333.8 * T / 60, s.s["luoi"], set()); lon = max(lon, ray.chong(u, w, [z for z in ray.o_than(u, w) if any(p <= t + d <= q for p, q in n.san.khoang[z])]))      # theo dung lich cua san dang xet (het loi thi la san gap)
+                    d = T * k / 60; u, w = va_vat.di(u, w, giu if d < tre else h, 333.8 * T / 60, s.s["luoi"], set()); lon = max(lon, ray.chong(u, w, [z for z in ray.o_than(u, w) if any(p + bot <= t + d <= q for p, q in n.san.khoang[z])]))      # theo dung lich cua san dang xet (het loi thi la san gap)
                 if lon >= 316: hong.append((lan, chan, loai, round(dx, 1), round(dy, 1), giu, h, tre, round(lon)))
     xem(f"RAY-19 cửa phím quanh ô 97 (chặn 112 / 98 / 82 / 113..., tia sau 0-120 ms, 3 mức trễ): {cho_} phím được cho, {bac} bị bác, vệt thật < 316 ở mọi phím được cho", not hong and cho_ > 100 and bac > 100, len(hong), hong[:6])
     # ---- 19b: may dung canh o truoc mat, tha bom o do giua luc giu phim: than khong duoc truot / keo vao tia

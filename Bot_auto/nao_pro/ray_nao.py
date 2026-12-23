@@ -38,16 +38,9 @@ def bat_khoa(doc_tsp):
     return doc
 
 
-class LaiNoi(lai_ray.LaiRay):
-    """TAM, doi lai_ray sua: dang doi hen trong o dich ma than o vach BEN KIA ke (cach vach ngam 16,25 toi ~8 px) thi LaiRay._sua_luc_doi (muc 7,0 px) khong keo ve -> nhich o o ben toi het hen, khong bam duoc (RAY-V1)"""
-    def _sua_luc_doi(self, t, h, x, y, now, v, xa):
-        if t.ben is None or abs(self._lech(t, h, x, y)[0]) <= 7.0: return super()._sua_luc_doi(t, h, x, y, now, v, xa)
-        g = self._bam_vach(t, h, x, y, now, v, xa); return h if g is None else g
-
-
 class NoiRay:
     """goi API R1-R8 cua ray.py (9d1adb8)"""
-    def __init__(self): self.theo = ray.TheoRay(); self.lai = LaiNoi()      # vong choi khong hen gio bam duoc: co_hen = False
+    def __init__(self): self.theo = ray.TheoRay(); self.lai = lai_ray.LaiRay()      # vong choi khong hen gio bam duoc: co_hen = False
 
     def bo(self):
         """quen tuyen, nhip sau nhan lai tu cho than that"""
@@ -422,12 +415,13 @@ class NaoRay(NaoPro):
     def _ray_quet(self, san, M, x, y, giu, h):
         """MOT THUOC chung voi ray (Mang.vet_chong: tre phim, keo, truot, vat sap no mat); roi thu lai voi o truoc mat vua bi bom moi bit, MOI LUC: khong co tia trong tam truot cua buoc do thi vet_chong tra 0 ngay; may xa van phai thu, nguon bit co the la bom an / du lieu may cu (Codex soi 1 #7: 330 px2) -> "" | ly do"""
         if not M.lua: return ""
-        bac = self._bac_vet(san, h)
-        if M.vet_chong(x, y, giu, h, **bac) >= ray.NGUONG: return "vet"
-        for g in {h, giu} - {None}:                                          # o truoc mat theo phim moi va theo phim cu con an
+        bac = self._bac_vet(san, h); k = ("quet", id(M), x, y, giu, h, bac.get("bac", 0)); z = self.rs.nho.get(k)
+        if z is not None and z[0] is M: return z[1]                          # cung ban, cung than, cung phim trong nhip: phim thay vua thu lai duoc hoi lan nua o cua
+        vi = "vet" if M.vet_chong(x, y, giu, h, **bac) >= ray.NGUONG else ""
+        for g in {h, giu} - {None} if not vi else ():                        # o truoc mat theo phim moi va theo phim cu con an
             c, r = int(x // 40) + ray.VEC[g][0], int(y // 40) + ray.VEC[g][1]
-            if 0 <= c < ray.COT and 0 <= r < ray.HANG and M.vat[r * ray.COT + c] == 0 and M.vet_chong(x, y, giu, h, bit=r * ray.COT + c, **bac) >= ray.NGUONG: return "bit"
-        return ""
+            if 0 <= c < ray.COT and 0 <= r < ray.HANG and M.vat[r * ray.COT + c] == 0 and M.vet_chong(x, y, giu, h, bit=r * ray.COT + c, **bac) >= ray.NGUONG: vi = "bit"; break
+        self.rs.nho[k] = M, vi; return vi
 
     def _ray_duyet(self, x, y, h, san, qua=False):
         """cua di khi ray lai: moi phim, ke ca phim du phong, qua cung mot cua -> (duoc, ly do)"""
