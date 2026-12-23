@@ -200,12 +200,18 @@ def main():
     # 5 bom hien ngay truoc mat: dang chay xuong duong C7|C8, bom hien o (6, 6) luc than o hang 5
     R = [chay(277, 100, 2, O(6, 9), hien=[(.32, O(6, 6))], hat=h, dai=2.0) for h in H]
     ca("5. bom hien ngay truoc mat: tranh duoc, toi dich, khong dam vao bom", all(int((r["y"] + 4) // 40) >= 7 and r["cat"] <= 1 for r in R), "quay dau %s" % sorted({len(r["nguoc"]) for r in R}))
-    # 6 dich doi giua doan: dang chay phai tren duong duoi hang 5, dich doi nguoc lai luc giua o
-    gd = []
-    for h in H:
-        r = chay(100, 228.5, 0, O(12, 5), doi=[(.25 + h * .003, O(1, 5))], hat=h, dai=.8)
-        for t, x, y, ly in r["nguoc"][:1]: gd.append(min(abs(x - k * 40) for k in range(1, 15)))
-    ca("6. dich doi giua doan: chi quay o giao diem", gd and max(gd) <= 14, "%d / %d hat co quay dau; cach duong ke cot luc bam: xa nhat %.1f px" % (len(gd), HAT, max(gd or [99])))
+    # 6 dich doi giua doan: dang chay phai tren duong duoi hang 5, dich doi nguoc lai luc giua o. Nguoi dung doi luat 24/12 ~06:20: "Quay dau ngay giua doan" (truoc do: chi quay o giao diem, nay chi con khi QUAY_GIUA_DOAN tat)
+    def dich_doi():
+        gd = []; tre = []
+        for h in H:
+            r = chay(100, 228.5, 0, O(12, 5), doi=[(.25 + h * .003, O(1, 5))], hat=h, dai=.8)
+            for t, x, y, ly in r["nguoc"][:1]: gd.append(min(abs(x - k * 40) for k in range(1, 15))); tre.append(t - .25 - h * .003)
+        return gd, tre
+    gd, tre = dich_doi(); ca("6. dich doi giua doan: quay dau ngay", len(gd) == HAT and max(tre) <= .06, "%d / %d hat quay dau, cham nhat %.3f s" % (len(gd), HAT, max(tre or [9])))
+    ray.QUAY_GIUA_DOAN = False
+    try: gd, tre = dich_doi()
+    finally: ray.QUAY_GIUA_DOAN = True
+    ca("6b. cong tac tat: chi quay o giao diem", gd and max(gd) <= 14, "%d / %d hat co quay dau; cach duong ke cot luc bam: xa nhat %.1f px" % (len(gd), HAT, max(gd or [99])))
     # 7 hai tuyen ngang gio: tu (3, 3) toi (9, 9)
     r = chay(3 * 40 + 37, 3 * 40 + 28.5, 0, O(9, 9), tre=False); h_ = [p.h for p in r["t0"].d]; re = sum(a != b for a, b in zip(h_, h_[1:])); ca("7. hai tuyen ngang gio: chon it re", re <= 2, "so lan re %d, tuyen %s" % (re, "".join(sorted({"%d" % p.h for p in r["t0"].d if p.h is not None}))))
     # 8 ba o chay quanh giao diem (1 o sach): van la nguy (Codex #5)
