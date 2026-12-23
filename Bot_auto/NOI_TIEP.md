@@ -1,4 +1,4 @@
-# NỐI TIẾP · não chuyên nghiệp HLM36 · cập nhật 23/12/2026 22:50 (các mục "16:30" → "22:50" trong khối 14:45 là mới nhất)
+# NỐI TIẾP · não chuyên nghiệp HLM36 · cập nhật 23/12/2026 23:15 (các mục "16:30" → "23:15" trong khối 14:45 là mới nhất)
 
 Đọc file này trước, rồi [CLAUDE.md](../CLAUDE.md) và [CHOT.md](CHOT.md) (mục 3; mục 4 các dòng 21–22/12 về nửa ô). Bản trước: `git show 40bbca6:Bot_auto/NOI_TIEP.md` (từng mốc giờ đêm 21 → sáng 22/12).
 
@@ -157,6 +157,14 @@ Soi vòng 3 (cuối) của cả hai: cần Codex (nối phiên soi `01a2a19c…`
 - Ngoại lệ #7 (không bác phím vì "bịt" khi không máy nào kịp tới trong 0,3 s VÀ không còn phím nào khác sạch + sống): Claude chính DUYỆT TẠM, chờ Codex.
 - **Codex soi lại:** PID 44637, NỐI phiên `01a2a358-fe01-7151-8988-571fca5867c2`, đề `tai_lieu/de_bai/codex_soi_noi_ray_code_v2.txt`, log `do_dac/ban_ghi/codex_log/soi_noi_ray_code2.log`, báo cáo `tai_lieu/phan_tich/20261223_noi_ray_code_soi2.md`.
 - **Nhánh `di-ray` tới `16d8d04`** (người sửa CHƯA nộp bàn giao): `b246fa8` + `b3dd9ea` C0 (`vet_chong(bac=)`, `Tuyen.bac_thuoc(h)`) · `3ae8264` `so_loi.py` so lõi C với Python (95.089 lần tìm, 1 lần khác do bản Python dùng số cũ, đã sửa) · `16d8d04` chất lượng đi (tự xin tuyến khác khi thước bác phím lâu; bậc 0 đợi lâu thì thử bậc 1; `Tuyen.phai_doi`). Người dựng đang thử `16d8d04` + `RAY_LOI_C=1 / 0` trong BẢN CHÉP (bảng cổng, giờ, so quyết định từng nhịp) → đạt thì commit BẢN ỨNG VIÊN vào `noi-ray` và báo.
+
+**23:15 BẢN ỨNG VIÊN LÔ 28 = `noi-ray` `c9153b4` (ray `16d8d04` + lõi C); TRẬN TẬP XÁC NHẬN ĐANG CHẠY; CODEX HẾT LƯỢT, agent soi thay đang soi**
+- Người dựng tự báo (`c9153b4`; JSON đã là bộ lô 28, chỉ cần `RAY_BAT=1`, lõi C tự bật): 187 cảnh `VA_VAT=1` dính 0, hết đường 1 (nền 0 / 2) · gốc nối 54 / 176 = 30,7 % (báo kèm; nền 34,4) · ca A 0 / 0, ca B 0 / 5 (nền 0 / 10) · diễn tập 10 hạt 0 / 0 · p99 phát lại trận 1 / 2 / 3: +1,2 / +2,0 / +1,2 ms so nền (sát cổng) · ca RAY 56 đạt, 1 sai (RAY-V1, ca nối trên ray, khoá `noi` tắt) · lõi C so vòng kín 28.240 nhịp: quyết định giống từng dòng KHI cùng ngân sách tìm; không có lõi C thì bản Python dùng ngân sách nhỏ hơn và quyết KHÁC (cần ghi trạng thái lõi C vào log `ray_bat`: chưa làm).
+- Phần ĐI (nền → ứng viên): 59 cảnh trên vạch 37,6 → 76,2 %, đứng yên 1,7 → 8,0 %, múa 180 → 139 quả; 61 cảnh khác: 36,7 → 74,2 %, đứng yên 2,8 → 5,6 %, múa 177 → 171. Giữ bản vá `_lam_moi` (ray chưa tự xem lại giờ đợi khi sân đổi: đã nhờ người sửa ray).
+- **Chưa ai soi:** ray sau `760b9cc` (lõi C, C0, chất lượng đi; người sửa `af5afb2b9de10bf5c` chưa nộp bàn giao, đã đòi) và phần ghép sau `e98663b`.
+- **Soi lại phần ghép (`e98663b`):** Codex hết lượt 22:46 (tới 02:41 ngày 24/12), mới xong 3 mục (#7 HẾT, #9a HẾT, #4 CÒN mức vừa); agent Opus `a354eafa19313158f` soi thay, viết tiếp `tai_lieu/phan_tich/20261223_noi_ray_code_soi2.md` từ mục 37.
+- **Trận tập 4 (xác nhận):** PID 88201, log `do_dac/ban_ghi/tap_ray_4.log`, lệnh `cd <cây noi-ray>/Bot_auto && CONG_CHO=3600 RAY_BAT=1 python3 do_dac/chay_roi.py … cong_tran.sh … vong_pro.py --choi 10274 --so 1`. Xong: chép bản ghi sang cây chính, chấm `cham/do_ray.py --tran <giờ>` + `cham/bang_diem.py`.
+- **Lô 28 đánh khi:** trận tập 4 dính 0 và p99 mẫu → phím không hơn nền quá ~2 ms (nền ~5) + bản soi thay không còn mục nào chặn. Lệnh lô: như trận tập, `--so 3`, log `do_dac/ban_ghi/lo28.log`.
 
 **Việc kế (tự làm, không hỏi giữa chừng)**
 1. Agent va vật xong → đọc bảng luật (câu 5), GỬI cho agent gói 1b (SendMessage `af5afb2b9de10bf5c`) để áp vào bảng cấu hình và chạy lại + làm video; cập nhật B1 của thiết kế.
