@@ -76,6 +76,7 @@
 - **~08:55: gốc nối tụt ở bộ lọc (35,2 → 24,8 %) KHÔNG lặp lại.** Agent `a8b07e0fb67166440` (đã nộp, code e3651dc, bàn giao `tai_lieu/ban_giao/di_khe_sua1_ban_giao.md`): cùng 4 trận, dời giờ 1,5 s thì 65/216 → 84/225 (tăng); gộp 139/426 → 137/439 = 32,6 → 31,2 %. Còn phải canh: vòng 2 quả ở mốc +2,05 s 33 → 24.
   - Chạm Ghost: công tắc riêng `cham.duyet_duong` (TẮT trong file): 123 lần chạy dính 2 → 0, hết đường 11 → 5, chỉ mất cú chạm từng kết thúc bằng dính. **Bản thử lô 27 = bật `nua_o.di_khe` + `cham.duyet_duong`.** 125856 g91,2 do `di_khe` căn lúc bị chậm: đã sửa (`CAN_LAU`).
   - Chưa sửa: quả múa cạnh ô sắp nổ g153,52 (`_duyet_mot_o`, `san_them`), chỉ gặp ở nền nối bật.
+- **~09:20: gói 2 NỐI: lọc `20261223_0835_noi5` SẠCH mọi bàn, nhưng CODEX SOI = (C), KHÔNG vào lô.** Báo cáo + phán quyết `tai_lieu/phan_tich/20261223_goi2_noi_soi2.md`. Nặng: `san_them` quên nổ lây sang bom có sẵn khi giả máy thả (lỗi có sẵn của nền). Lợi chưa chứng minh trên cảnh mới: vòng 11 → 16, trúng 41 → 37. Agent `adcf345296014518c` sửa `san_them` + mục 3, 4 (công tắc riêng).
 
 ## ★ ĐỔI MÁY 22/12/2026 ~16:45 — ĐỌC MỤC NÀY TRƯỚC (người dùng sang máy Mac kia)
 
