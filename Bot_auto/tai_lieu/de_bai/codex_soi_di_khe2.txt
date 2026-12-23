@@ -1,0 +1,33 @@
+Bạn vẫn là PHIÊN CODEX SOI não HLM36. Việc: soi VÒNG 2 bản sửa lõi đi nửa ô `di_khe`, trước lô 27. CHỈ ĐỌC. ~30 phút. Viết tiếng Việt có dấu, câu ngắn. Đường dẫn tính từ ~/BomberTool/Bot_auto.
+
+ĐỌC TRƯỚC: báo cáo vòng 1 của bạn tai_lieu/phan_tich/20261223_di_khe_soi1.md và mục "Phán quyết Claude chính" ở cuối; đề sửa tai_lieu/de_bai/codex_sua_di_khe.txt; báo cáo sửa tai_lieu/phan_tich/20261223_di_khe_sua1.md (phiên Codex khác bắt đầu, agent Opus làm tiếp); bàn giao chạm Ghost tai_lieu/ban_giao/di_khe_sua1_ban_giao.md.
+KHÔNG báo lại phát hiện đã bị bác hoặc ghi "để sau", trừ khi có số mới. Nói rõ phát hiện ĐÚNG nào đã hết THẬT, bằng số bạn tự đo.
+PHẠM VI: 4a0ebf0 → 147bfaa (`git diff 4a0ebf0 147bfaa -- Bot_auto/nao_pro`, chạy từ ~/BomberTool). Bản SẮP ĐÁNH: nhánh `thu-di-khe-2` 76d4c56, bật `nua_o.di_khe` + `cham.duyet_duong`, bốn công tắc nối tắt; cây ở /private/tmp/claude-501/s/072625228524/scratchpad/wt_noi3/Bot_auto (đang chạy bộ lọc, CẤM sửa). Nền để so = bot-auto. Trận giả nay thả bom theo (x, y+4).
+
+CÂU HỎI (trả lời theo thứ tự, mỗi câu có số thật + file:dòng)
+1. 6k, 6l hết THẬT chưa? Chạy lại ca của bạn (tia sau 226, 228, 230 ms) và lưới KHÁC lưới người sửa. Người sửa tự thấy 4 mốc mới (dư < 55 ms, 308 → 370 và 311 → 350 px²): có đáng chặn lô không, tần suất thế nào trên cảnh thật?
+2. 6a, 1a, 2, 5b, 6i, 6j, 4c: từng cái hết thật chưa? 3 ca trễ ô đầu (B236, 237, 239) còn trễ 15-18 ms: có làm mất vòng nối hay chết không?
+3. 17 ca bàn tay còn SAI lúc bật: ca nào báo nguy thật? Các ca bị ghim cờ tắt có ca nào giấu lỗi không?
+4. ĐÁNG LO NHẤT: lượt máy nằm trong vùng nổ 49 → 37 lúc bật (62 cảnh), trong khi vòng đủ 2 quả 15 → 19. Có thật không, vì sao? Đo thêm trên cảnh CHƯA dùng (013513 014633 015302 013827, giờ đầu 40,7 + 13k): nửa ô theo hàm cham/do_buoc2.py dòng 0, vòng đủ 2 quả, máy trúng, số bom, bom mỗi lượt trúng, dính, hết đường. Lần vết 4 lượt trúng bị mất.
+5. `cham.duyet_duong`: có bỏ mất cú chạm giết máy an toàn không? Có đứng chờ ở chỗ nguy không?
+6. Phanh sát ranh có làm thân khựng / rung ở góc rẽ hay đổi hướng thừa không (đếm đổi hướng / giây, số nhịp đứng yên so với tắt)? Người dùng sẽ xem trực tiếp trong game.
+7. Bom rơi sai ô lúc chạy XUỐNG với lệch xuống >= 8 px (soi gói 2: 4/31): `di_khe` làm tình huống này nhiều lên bao nhiêu?
+8. Tắt cả hai công tắc = y hệt bot-auto không? Có lỗi NẶNG nào chặn đánh lô TẬP 3 trận không? CÓ / KHÔNG.
+
+LUẬT SOI
+- Đề bài / thiết kế im lặng KHÔNG có nghĩa là được phép: chỗ không nói thì xét theo điều người chơi pro kỳ vọng. Xếp mức nặng theo tác động trong trận, không theo việc đề có nhắc hay không.
+- Soi cả cái "đạt" và trận THẮNG: thắng chậm, món xịt, bom phí, nước đi thừa đều là lỗi. Kiểm lỗi lô trước đã hết THẬT chưa bằng số.
+- Mỗi phát hiện đánh số, ghi: file:dòng | mức NẶNG (sai cách chơi, chết, sai số đo, sai thước) / VỪA (chạy đúng nhưng phí, chậm, khó sửa) / GỢI Ý | lý do + số thật (trận, giây) | cách sửa đề xuất. KHÔNG tự sửa.
+- Không có lỗi mới thì phải nói đã soi những gì.
+- Trước KẾT LUẬN, mục "GẠT RA NGOÀI": mọi thứ bạn không soi hoặc không kiểm được, mỗi thứ một dòng kèm lý do. Rỗng nghĩa là không gạt gì.
+
+LUẬT AN TOÀN
+- CHỈ ĐỌC code và bản ghi. Không sửa file nào ngoài báo cáo. Không commit git.
+- KHÔNG chạy gì đụng game, không gửi phím / chuột, không mở socket /tmp/sacnuoc_*, không chạy danh_lo.py / phong_lo.py / truoc_tran.py / vong_pro.py --choi.
+- Lệnh nặng (phát lại, bàn tay) qua do_dac/nang.sh, MỖI LỆNH CHẠY XONG LÀ THOÁT: không giữ phiên python -i trong nang.sh (giữ khoá chung, tool không đánh được lô).
+  nang.sh đứng chờ quá 2 phút thì làm phần đọc code trước rồi quay lại; không chạy lệnh nặng ngoài nang.sh.
+- Script tạm ở thư mục con mới dưới /private/tmp, chạy python -I, không đặt tên trùng module dự án. Đừng in nguyên văn log / bản ghi.
+- PY = ~/SacNuocAutoClick/.venv/bin/python.
+
+BÁO CÁO: tai_lieu/phan_tich/20261223_di_khe_soi2.md (tối đa ~40 dòng). VIẾT FILE SỚM (sau 1–2 câu đầu) rồi bổ sung từng câu (tài khoản có thể hết lượt giữa chừng).
+Cuối báo cáo: mục GẠT RA NGOÀI, rồi KẾT LUẬN: (A) giữ / (B) giữ nhưng phải sửa thêm (liệt kê theo mức nặng) / (C) lùi về nền (tắt di_khe). Dòng cuối cùng: <!-- DU -->

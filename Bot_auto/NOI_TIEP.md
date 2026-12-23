@@ -77,6 +77,9 @@
   - Chạm Ghost: công tắc riêng `cham.duyet_duong` (TẮT trong file): 123 lần chạy dính 2 → 0, hết đường 11 → 5, chỉ mất cú chạm từng kết thúc bằng dính. **Bản thử lô 27 = bật `nua_o.di_khe` + `cham.duyet_duong`.** 125856 g91,2 do `di_khe` căn lúc bị chậm: đã sửa (`CAN_LAU`).
   - Chưa sửa: quả múa cạnh ô sắp nổ g153,52 (`_duyet_mot_o`, `san_them`), chỉ gặp ở nền nối bật.
 - **~09:20: gói 2 NỐI: lọc `20261223_0835_noi5` SẠCH mọi bàn, nhưng CODEX SOI = (C), KHÔNG vào lô.** Báo cáo + phán quyết `tai_lieu/phan_tich/20261223_goi2_noi_soi2.md`. Nặng: `san_them` quên nổ lây sang bom có sẵn khi giả máy thả (lỗi có sẵn của nền). Lợi chưa chứng minh trên cảnh mới: vòng 11 → 16, trúng 41 → 37. Agent `adcf345296014518c` sửa `san_them` + mục 3, 4 (công tắc riêng).
+- **~09:18 (mới nhất): BẢN SỬA `di_khe` XONG = `147bfaa` (nhánh `di-khe-sua`).** 62 cảnh máy mới: nửa ô 28,8 → **51,5 %**, dính / hết đường 0 / 0, vòng 2 quả 15 → 19, lưới 6k 0 mốc mới. ĐÁNG LO: lượt máy trong vùng nổ 49 → 37. Còn 17 ca bàn tay SAI lúc bật (đã nêu lý do); 3 ca trễ ô đầu 15–18 ms: Claude chính chấp nhận, chờ Codex xét.
+  - **Bản thử lô 27 = nhánh `thu-di-khe-2` `76d4c56`** (bật `nua_o.di_khe` + `cham.duyet_duong`, nối TẮT). Đang lọc → `kiem_nhanh/20261223_0940_dikhe2` (so với nền `0815_nen`). Codex soi VÒNG 2 (nối `01a2a046…`, đề `codex_soi_di_khe2.txt`) → `tai_lieu/phan_tich/20261223_di_khe_soi2.md`.
+  - Cả hai sạch → NHẮN người dùng mở cửa sổ game → lô 27: `python3 do_dac/chay_roi.py do_dac/ban_ghi/lo27.log bash do_dac/vao_lo.sh --cu 76d4c56 --moi 76d4c56 --so 3 --ten lo27` (chỉ bản mới) → so lô 26 → bàn.
 
 ## ★ ĐỔI MÁY 22/12/2026 ~16:45 — ĐỌC MỤC NÀY TRƯỚC (người dùng sang máy Mac kia)
 
