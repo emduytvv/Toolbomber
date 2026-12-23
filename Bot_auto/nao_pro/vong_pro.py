@@ -13,7 +13,7 @@ from choi import VongChoi, DungLai, in_log
 from duong import VEC, o_cua
 from giu_phim import MA_PHIM
 from nao_pro import NaoPro
-from chon_nao import tao_nao
+from chon_nao import ap_env, tao_nao
 import phong_khoa, an_toan
 sys.path.append(os.path.join(D, "..", "cham")); import sach_mang      # thước "mạng sạch" do Claude chính giữ (cham/quy_tac.json), không phải thông số não
 from nap_mon import nap_mon
@@ -25,7 +25,7 @@ BAN = hashlib.md5(b"".join(open(os.path.join(x, f), "rb").read() for x in (D, NA
 
 
 def doc_tsp():
-    with open(os.path.join(D, "thong_so_pro.json"), encoding="utf-8") as f: return json.load(f)
+    with open(os.path.join(D, "thong_so_pro.json"), encoding="utf-8") as f: return ap_env(json.load(f))      # biến môi trường RAY_* (chon_nao.py); không đặt thì đúng như JSON
 
 
 class GhiOThem:
