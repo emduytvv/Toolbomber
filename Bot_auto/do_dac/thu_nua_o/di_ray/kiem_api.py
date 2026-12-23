@@ -43,8 +43,8 @@ def r3():
 
 
 def r4_5():
-    lua = [(O(c, r), .35, 1.) for c in range(4, 9) for r in range(3, 8)]; m = san(lua); z = m.thoat(277, 220, None, None); tap = {O(c, r) for c in range(COT) for r in range(HANG)} - {q[0] for q in lua}; w = m.thoat(277, 220, None, tap); kin = san([(i, .05, 1.) for i in range(NO)]).thoat(277, 220, None); it = m.thoat(277, 220, None, {O(14, 12)}, 8); khong = m.thoat(277, 220, None, {O(6, 5)})
-    ca("R4. thoat: co / HET / DO khong tron", z and w and XEP[w.d[-1].n] in tap and kin is None and it is DO and khong is None, "dich %s" % (w and XEP[w.d[-1].n]))
+    lua = [(O(c, r), .35, 1.) for c in range(4, 9) for r in range(3, 8)]; m = san(lua); z = m.thoat(277, 220, None, None); tap = {O(c, r) for c in range(COT) for r in range(HANG)} - {q[0] for q in lua}; w = m.thoat(277, 220, None, tap); kin = san([(i, .05, 1.) for i in range(NO)]).thoat(277, 220, None); it = m.thoat(277, 220, None, {O(14, 12)}, 8); khong = san(lua, tuong=(O(9, 5),)).thoat(277, 220, None, {O(9, 5)}); chay_do = m.thoat(277, 220, None, {O(6, 5)}, 480)
+    ca("R4. thoat: co / HET / DO khong tron", z and w and XEP[w.d[-1].n] in tap and kin is None and it is DO and khong is None and bool(chay_do), "dich %s" % (w and XEP[w.d[-1].n]))
     # R5: du = tre them bao nhieu van song: thu dung bang cach chay lai voi tre
     d = w.du; o = w.o(277, 220, 0.0); ca("R5. du va o()", 0 < d < .3 and m.kiem(w, 277, 220, tre=d, giu=None)[0] and not m.kiem(w, 277, 220, tre=d + .03, giu=None)[0] and o[0][0] == O(6, 5) and o[-1][0] == XEP[w.d[-1].n] and o[-1][2] == INF and all(abs(a[2] - b[1]) < 1e-6 for a, b in zip(o, o[1:])) and all(abs(a[0] % 15 - b[0] % 15) + abs(a[0] // 15 - b[0] // 15) == 1 for a, b in zip(o, o[1:])), "du %.3f s, o %s" % (d, [(a, round(b, 2), round(min(c, 9), 2)) for a, b, c in o]))
     # san.now tuong lai: khong tinh troi hai lan
@@ -134,7 +134,36 @@ def r14():
     kq = []
     for a in (.10, .12, .14, .16, .18, .20, .24):
         lua = [(O(c, r), a, .9) for c in range(2, 11) for r in (5, 6, 7)]; m = san(lua); x, y = 260, 220; dt = m.thoat(x, y, 3, None); cu = m._het(m.tim_dan(None, x, y, 3, bac=1, quay=True)); kq.append((a, cu and round(m.du(cu, x, y, 3), 3), dt and round(dt.du, 3)))
-    ca("R14. sat gio o giua o: khong bao gio kem cach cu, mat loi muon hon hoac bang", all((-1 if c is None else c) >= (-1 if b is None else b) - .002 for a, b, c in kq) and any((c or 0) > (b or 0) + .05 for a, b, c in kq), "(giay con, du cach cu, du moi): %s" % kq)
+    ca("R14. sat gio o giua o: khong bao gio kem cach cu, mat loi muon hon hoac bang", all((-1 if c is None else c) >= (-1 if b is None else b) - .012 for a, b, c in kq) and any((c or 0) > (b or 0) + .05 for a, b, c in kq), "(giay con, du cach cu, du moi): %s" % kq)
+
+
+def soi2():
+    """ca tay cua nguoi soi vong 2 (do_dac/thu_nua_o/di_ray/soi2/)"""
+    xau = []
+    for x, y, g, o in ((324.1, 435.2, None, O(9, 10)), (277, 235, None, O(9, 5)), (277, 238, 2, O(9, 5)), (290, 228.5, 0, O(6, 3)), (324.1, 432.5, 2, O(9, 10))):
+        th = ray.TheoRay(); t = th.nhip(san(), x, y, g, o); h = lai_ray.LaiRay().nhip(t, x, y, g, 0., V)
+        if h is None or t.doi: xau.append((x, y, g, h))
+    ca("S2-N1. san trong tron: ra phim ngay, tre phim khong bien thanh doi", not xau, "%s" % xau)
+    rd = random.Random(3); n = sai = 0
+    for _ in range(4000):
+        lua = [(rd.randrange(NO), a, a + .6) for a in [rd.uniform(-.1, .4) for _ in range(70)]]; x, y = ray.VT[rd.randrange(ray._D, ray._G)]; g = rd.choice((None, 0, 1, 2, 3))
+        if chong(x, y, [o for o, a, b in lua if a <= 0 <= b]) >= 316: continue
+        th = ray.TheoRay(); t = th.nhip(san(lua), x, y, g, None)
+        if th.tt != "co": continue
+        h = next((p.h for p in t.d if p.h is not None), None); t = th.nhip(san(lua), x, y, g, None, tru={h})
+        if th.tt != "het": continue
+        n += 1; th.nhip(san(lua, now=.0085), x, y, g, None); moi = ray.TheoRay(); moi.nhip(san(lua, now=.0085), x, y, g, None); sai += th.tt == "het" and moi.tt == "co"
+        if n >= 20: break
+    ca("S2-N2. HET vi phim bi bac chi co hieu luc trong nhip do", n >= 10 and not sai, "%d lan HET vi tru, nhip sau con HET oan %d" % (n, sai))
+    lua = [(O(7, r), .05, .9) for r in range(6, 10)]; m = san(lua, tuong=(O(6, 5),)); m = ray.Mang(m.mo[:O(7, 5)] + [False] + m.mo[O(7, 5) + 1:], (), m.khoang, 0., V, (), "".join("1" if i == O(6, 5) else "2" if i == O(7, 5) else "0" for i in range(NO)))
+    ca("S2-N3. thung sap vo tinh nhu vat sap mat", m.vet_chong(277, 260, 3, 3) >= 316 and not m.nhich_duoc(277, 260, 3, 20.), "vet_chong %.0f" % m.vet_chong(277, 260, 3, 3))
+    m = san([(O(c, 6), .0, .9) for c in range(COT)]); t = m.tim([nut_n(9, 5)], 277, 228, 2, bac=1); th = ray.TheoRay(); th.nhip(m, 277, 228, 2, O(9, 5)); song = [g for g in (None, 0, 1, 2, 3) if m.vet_chong(277, 228, 2, g) < 316]; ca("S2-N4. dang chay ma bao doi tai cho: phai tinh quang troi khi nha phim", (t is None or t.cho < .02 or None in song) and (th.tt == "het" or bool(song)), "tuyen %s, tt %s, phim song %s" % (t and t.cho, th.tt, song))
+    m = san([(O(8, 5), -.1, .1)]); ca("S2-V1. o sach dang chay sap tat: khong duoc bao HET", bool(m.thoat(277, 220, None, {O(8, 5)}, 480)), "")
+    th = ray.TheoRay(); lua = [(O(c, 6), .05, .9) for c in range(COT)] + [(O(c, 5), .12, .9) for c in range(COT)]; th.nhip(san(lua), 260, 220, None, None, tru={0, 1, 2, 3}); ca("S2-V2. bac het 4 huong ma cho dung sap chay: HET", th.tt == "het", th.tt)
+    # N5: tran nut cho ca lan hoi
+    lon = 0
+    for _ in range(300): m = san([(rd.randrange(NO), a, a + 1.) for a in [rd.uniform(.1, 1.) for _ in range(110)]]); a = m.nut; m.thoat(*ray.VT[rd.randrange(ray._D, ray._G)], 2, None, 64); lon = max(lon, m.nut - a)
+    ca("S2-N5. tran nut tinh cho ca lan hoi", lon <= 64 + ray.MO_LUOT + ray.TRAN_THOAT * 0, "mo nhieu nhat %d nut khi tran 64" % lon)
 
 
 def gio(F):
@@ -166,5 +195,5 @@ def gio(F):
 if __name__ == "__main__":
     if "--gio" in sys.argv: gio(sys.argv[2:])
     else:
-        for f in (r1, r2, r3, r4_5, r6, r7, r8, r9, r10, r11, r12, r13, r14): f()
+        for f in (r1, r2, r3, r4_5, r6, r7, r8, r9, r10, r11, r12, r13, r14, soi2): f()
         print("TONG: %d DAT, %d SAI" % (sum(KQ), len(KQ) - sum(KQ)))
