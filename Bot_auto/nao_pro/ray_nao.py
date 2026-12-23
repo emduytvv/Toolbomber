@@ -118,6 +118,13 @@ class NoiRay:
                 if ray.chong(a, b, [i for i in o if any(u <= s <= w for u, w in m.khoang[i])]) >= ray.NGUONG: du = s - g; break
         return du
 
+    t_can = -9.0
+    def can_dat(self, x, y, h, now):
+        """TAM, doi ray co muc bam vach rieng cho o SAP DAT: dang chay doc, o o can tha ma than lech qua 18 px thi P cach ranh cot < 2 px, bom_chac bac mai (do 23/12: 157 / 180 nhip sat_ranh tren vach doc la vi vay) -> nhich mot nhip ve phia giua o, doi 36 ms thay vi tri moi"""
+        ex = x - 40 * int(x // 40) - 20
+        if h not in (2, 3) or not 18.0 < abs(ex) or now - self.t_can < 0.036: return h
+        self.t_can = now; return 1 if ex > 0 else 0
+
     def dang_cat(self):
         """TAM, doi R8: than dang giua khuc cat mot o (diem dang toi khong nam tren duong, khong phai doan nhap duong dau tuyen)"""
         t = self.theo.t; return t is not None and 0 < t.k < len(t.d) and t.d[t.k].n < 0
@@ -183,7 +190,7 @@ class CuaRay(CuaPro):
 
     def duyet_dat(self, x, y, h, suat, lech=False):
         """HAI CHIEU: duong theo o thieu du ma ray con loi toi o sach du muc thi duoc (SanRayThu); cua cho ma ray HET loi tren dung san thu do (ca cac o bom co the roi) thi bac"""
-        if not self._bat_cua(): return super().duyet_dat(x, y, h, suat, lech)
+        if lech or not self._bat_cua(): return super().duyet_dat(x, y, h, suat, lech)      # tha lech (chi con khi bo lai cu lai viec noi): loi ra la goc duoi rieng cua no, ray khong biet
         n = self.nao
         if n.rs.noi.dang_cat(): self.thu_ke = (); return False, "ray_dang_cat", None
         r = self._hoi_ray(super().duyet_dat, h, x, y, h, suat, lech)
@@ -262,9 +269,9 @@ class NaoRay(NaoPro):
 
     def _ray_phim(self, dich, x, y, giu):
         """hoi bo lai ray DUNG MOT LAN cho moi (cho dung, dich, phim dang giu) cua nhip"""
-        dich = dich if dich is not None and dich >= 0 else None; k = (self.now, x, y, dich, giu, id(self.san)); p = self.rs.phim
+        dich = dich if dich is not None and dich >= 0 else None; k = (self.now, x, y, dich, giu, id(self.san)); p = self.rs.phim; dat = self.dang[0] in ("mua", "don", "farm") and dich == o_cua(x, y)
         if p is None or p.k != k:
-            M = self._mang(self.san, x, y); tt, h, t = self.rs.noi.phim(M, x, y, giu, dich); p = self.rs.phim = SimpleNamespace(k=k, tt=tt, h=h, t=t, san=self.san)
+            M = self._mang(self.san, x, y); tt, h, t = self.rs.noi.phim(M, x, y, giu, dich); h = self.rs.noi.can_dat(x, y, h, self.now) if dat and tt == CO else h; p = self.rs.phim = SimpleNamespace(k=k, tt=tt, h=h, t=t, san=self.san)
         self.rs.da_lai = True; self.cua.tren_duong = self._tren_vach(x, y); self._dnc_dc = False; return p.h
 
     def _huong(self, duong, i0, x, y, v, giu):
