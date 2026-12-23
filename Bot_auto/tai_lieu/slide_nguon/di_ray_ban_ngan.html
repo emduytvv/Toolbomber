@@ -1,0 +1,64 @@
+<!doctype html><meta charset=utf-8><link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap"><style>@page{size:1920px 1080px;margin:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{margin:0}section{break-after:page;break-inside:avoid}section:last-of-type{break-after:auto}section{width:1920px;height:1080px;overflow:hidden}section{background:#1A1F2B;color:#E8ECF4;font-family:'Be Vietnam Pro',Arial,sans-serif;padding:96px 128px;box-sizing:border-box;display:flex;flex-direction:column}
+h1,h2,h3,p,table{margin:0}
+h2{font-size:56px;font-weight:800;line-height:1.15;letter-spacing:-0.5px}
+h3{font-size:32px;font-weight:600;line-height:1.3}
+p,td,th{font-size:32px;line-height:1.42}
+td{color:#E8ECF4}
+.mo{color:#A9B3C6}
+.duoi{color:#A9B3C6;font-size:32px;margin-top:10px}
+.bia{justify-content:center}
+.bia h1{font-size:120px;font-weight:800;line-height:1.1;letter-spacing:-2px;width:1560px}
+.bia .duoi{font-size:38px;margin-top:36px;width:1300px}
+.nho{font-size:24px;color:#A9B3C6}
+table{border-collapse:collapse;width:1664px;margin-top:36px}
+th{text-align:left;font-weight:600;color:#A9B3C6;padding:12px 20px;border-bottom:2px solid #4A5468}
+td{padding:17px 20px;border-bottom:1px solid #313A4C}
+td.dam{font-weight:800;color:#7AE681}
+.haimap{display:flex;column-gap:48px;margin-top:28px}
+.haimap div{width:752px}
+.haimap img{border-radius:8px;margin-top:12px}
+.haicot{display:flex;column-gap:52px;margin-top:30px}
+.haicot img{border-radius:8px}
+.loi{width:690px;display:flex;flex-direction:column;row-gap:24px}
+.chugiai{display:flex;column-gap:36px;margin-top:16px}
+.chugiai p{font-size:24px;color:#A9B3C6}
+.xanh{color:#7AE681}.cam{color:#FF9F3F}.xam{color:#B9BEC9}
+.cot{display:grid;grid-template-columns:760px 1fr;column-gap:28px;row-gap:18px;margin-top:34px;align-items:center}
+.thanh{display:flex;align-items:center;column-gap:18px}
+.o{height:52px;border-radius:0 5px 5px 0;background:#5B7FA8}
+.o.noi{background:#FF9F3F}
+.thanh p{font-weight:600}
+.the{background:#262C3A;border-radius:14px;padding:30px 34px;box-sizing:border-box;display:flex;flex-direction:column;row-gap:12px}
+.bathe{display:flex;column-gap:28px;margin-top:34px}
+.bathe .the{width:536px}
+.hoi{background:#FFF1D9;color:#1E2431;margin-top:28px}
+.so{font-size:56px;font-weight:800;line-height:1.1;color:#FF9F3F}
+.anh{margin-top:26px;border-radius:8px;display:block}
+.hai{display:flex;column-gap:40px;margin-top:40px}
+.hai .the{width:812px;row-gap:18px}
+.the h3{font-size:38px;font-weight:800}
+.do{color:#FF7A6B}
+ul{margin:0;padding-left:34px}li{font-size:32px;line-height:1.42;margin-top:10px}
+</style><section class="bia"><h1>Đi theo ray:<br>giải thích bằng hình</h1><p class="duoi">Bản ngắn, ghép từ các hình đã có. Phần "rẽ ở giao điểm bị chặn" đang vẽ, sẽ gửi sau. Chưa sửa code nào.</p></section>
+<section><h2>Tìm đường theo ô và theo ray khác nhau thế nào</h2>
+<div class="hai">
+<div class="the"><h3 class="cam">Theo ô (bot hiện nay)</h3><p>Sân là 195 ô. Đường đi là một chuỗi ô: ô này, sang ô kế, sang ô kế.</p><p>Đứng chỗ nào trong ô thì tới ô nào tính ô đó, và tính lại hơn 100 lần mỗi giây.</p><p class="mo">Kết quả ở lô 27: đổi hướng 18 lần mỗi giây, đoạn chạy thẳng mức giữa chưa tới 1/4 ô.</p></div>
+<div class="the"><h3 class="xanh">Theo ray (cách mới)</h3><p>Sân là các đường cố định nằm giữa hai cột, hai hàng. Chỗ hai đường gặp nhau là giao điểm.</p><p>Đường đi là một chuỗi giao điểm. Bot chỉ chạy thẳng tới giao điểm kế, và chỉ rẽ ở giao điểm.</p><p class="mo">Giữa hai giao điểm không có gì để tính lại, nên không lệch lên lệch xuống được.</p></div>
+</div>
+<p class="duoi" style="margin-top:34px">Hình vẽ cùng một tình huống theo hai cách đang được làm, sẽ có ở bản đầy đủ.</p></section>
+<section><h2>Nửa ô đi được 3 phía của ô: trái, phải, dưới</h2><img class="anh" src="file:///Users/duy/Toolbomber/Bot_auto/tai_lieu/di_ray/hai_duong_doc_mot_duong_ngang.png" style="height:770px">
+<p class="nho" style="margin-top:14px">Số đo ngày 21/12 trên hơn 11.000 quả bom. Bạn đã tự test trong game ngày 23/12 và cũng ra 3 phía.</p></section>
+<section><h2>Đoạn 2: bot đã đi, và nếu đi theo ray</h2><img class="anh" src="file:///Users/duy/Toolbomber/Bot_auto/tai_lieu/di_ray/doan2_ray.png" style="height:760px">
+<p class="nho" style="margin-top:14px">Trận 1, giây 84,1 đến 86,5. Đổi hướng 33 lần còn 11. Quãng đường 813 px còn 653 px. Bên phải là tuyến minh hoạ theo luật mới, đẹp hơn thực tế vì biết trước mốc kế; chưa phải não chạy thật.</p></section>
+<section><h2>Đoạn 3: bot đã đi, và nếu đi theo ray</h2><img class="anh" src="file:///Users/duy/Toolbomber/Bot_auto/tai_lieu/di_ray/doan3_ray.png" style="height:760px">
+<p class="nho" style="margin-top:14px">Trận 3, giây 114,1 đến 116,5. Đổi hướng 49 lần còn 10. Quãng đường 812 px còn 514 px. Bên phải là tuyến minh hoạ theo luật mới, đẹp hơn thực tế vì biết trước mốc kế; chưa phải não chạy thật.</p></section>
+<section><h2>Đã chốt hôm nay, và câu còn lại</h2>
+<table><tr><th>Việc</th><th>Tình trạng</th></tr>
+<tr><td>Viết lại tìm đường: đi trên đường cố định, chỉ rẽ ở giao điểm</td><td class="dam">Đã chốt</td></tr>
+<tr><td>Chỉ rời đường vì: hai bên chặn, nhặt món, chạm máy bị nhốt và Đinh</td><td class="dam">Đã chốt</td></tr>
+<tr><td>Tia không bao giờ là lý do vào giữa ô</td><td class="dam">Đã chốt</td></tr>
+<tr><td>Thả bom ngay trên đường, tới sớm được chờ ngắn trên đường</td><td class="dam">Đã chốt</td></tr>
+<tr><td>Giữa hai cột 2 đường, giữa hai hàng 1 đường</td><td class="dam">Bạn đã test: 3 phía</td></tr>
+<tr><td>Không thêm luật giữ đích; sửa ở thuật toán move</td><td class="dam">Đã chốt</td></tr>
+<tr><td>Rẽ ở giao điểm có một ô bị chặn: cắt qua giữa ô, hay đi vòng</td><td class="cam" style="font-weight:800">Chờ hình</td></tr>
+</table></section>
