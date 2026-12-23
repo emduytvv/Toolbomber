@@ -1,4 +1,4 @@
-# NỐI TIẾP · não chuyên nghiệp HLM36 · cập nhật 23/12/2026 19:40 (các mục "16:30" → "19:40" trong khối 14:45 là mới nhất)
+# NỐI TIẾP · não chuyên nghiệp HLM36 · cập nhật 23/12/2026 19:50 (các mục "16:30" → "19:50" trong khối 14:45 là mới nhất)
 
 Đọc file này trước, rồi [CLAUDE.md](../CLAUDE.md) và [CHOT.md](CHOT.md) (mục 3; mục 4 các dòng 21–22/12 về nửa ô). Bản trước: `git show 40bbca6:Bot_auto/NOI_TIEP.md` (từng mốc giờ đêm 21 → sáng 22/12).
 
@@ -111,6 +111,11 @@ Soi vòng 3 (cuối) của cả hai: cần Codex (nối phiên soi `01a2a19c…`
 - MỘT trận, bản còn lỗi đã biết: chưa phải số để kết luận. Đã giao người dựng mổ hai lần dính, 258 lần đổi chủ phím, 13,3 % lệch sát vạch.
 - Lệnh trận tập (qua cổng, hạn chờ 1 giờ vì việc nặng của agent chiếm chỗ lâu): `cd <cây noi-ray>/Bot_auto && CONG_CHO=3600 RAY_BAT=1 RAY_VIEC=cho,mua python3 do_dac/chay_roi.py /Users/duy/Toolbomber/Bot_auto/do_dac/ban_ghi/tap_ray_N.log bash /Users/duy/Toolbomber/Bot_auto/do_dac/cong_tran.sh $HOME/SacNuocAutoClick/.venv/bin/python -u nao_pro/vong_pro.py --choi 10274 --so 1` → chép bản ghi `_pro` mới từ cây `noi-ray` sang cây chính → `do_dac/nang.sh PY cham/do_ray.py --tran <giờ>` + `do_dac/nang.sh PY -B cham/bang_diem.py <file>`.
 - **Việc kế:** người sửa ray nộp N1–N4 + V1–V3 + ba yêu cầu mới (`thoat` dư ≥ mức, lệch ≤ 18 px ở ô thả, thả xong đổi đích ngay) → soi vòng 3 (agent `a354eafa19313158f`) → người dựng đổi bản, đóng bước 1–3, bước 4–5 (nối trên ray) → 3 trận tập → soi code gói nối → LÔ 28 → slide.
+
+**19:50 RAY `760b9cc` NỘP (sửa sau soi vòng 2 + ba yêu cầu của người dựng); SOI VÒNG 3 (CUỐI) ĐANG CHẠY**
+- Bàn giao `tai_lieu/ban_giao/ray_goi1c_ban_giao.md` (commit `371f8be`). Người sửa tự báo: bàn thử ngẫu nhiên 7 bàn × 700 cảnh "dính lúc báo SỐNG" = 0, "bí mà tránh được" = 0 (tự gán nhãn, mới xem 5 cảnh) · bot ray trên bàn giả ĐÃ CHỈNH: % thời gian trên đường 75,5 (1b) → 84,9 (`9d1adb8`) → **86,6** (`760b9cc`) · cắm vào bản chép `07621bd` 187 cảnh: dính 1 → **0**, hết đường 5 → **2** (nền 2), gốc nối 29,6 → **35,1 %** (nền 34,4) · tham số mới `thoat(it_du=)`, `nhip(dat=, ngay=)`, `toi(dat=)`, `tu_san(vo=)`; `dat=True` đưa điểm bom cách ranh ≥ 2 px từ 58 % lên 96 % số nhịp.
+- **CHƯA ĐẠT: giờ tính** (R4 6,3 / 11,0; R6 7,3 / 9,1; R7 3,8 / 5,9; R2 2,9–3,6 / 11,5 ms). Trận tập thật đo mẫu → phím p99 9,7 ms (nền ~5), nuốt phím 2. Claude chính cho phép sân thử dùng lại phần đã tính của sân chính THEO NỘI DUNG + phép thử bằng nhau ≥ 5.000 lần hỏi + công tắc; mức cần: R4, R6 p99 ≤ 3 ms, R7 ≤ 1,5 ms, R2 ≤ 2,5 ms.
+- **Đang chạy (19:50):** người soi `a354eafa19313158f` soi vòng 3 `760b9cc` → `tai_lieu/phan_tich/20261223_ray_code_soi3.md` · người sửa ray `af5afb2b9de10bf5c` làm giờ tính + V7, V8 · người dựng `a29deee02feb8a06b` đổi sang `760b9cc`, đóng bước 1 (báo ngay để chạy lại trận tập), mổ trận tập (hai lần dính, 258 lần đổi chủ phím), đóng bước 2–3, gộp bước 4 từ bản nháp `…/scratchpad/kh_noi_ray/cay4`, rồi bước 5.
 
 **Việc kế (tự làm, không hỏi giữa chừng)**
 1. Agent va vật xong → đọc bảng luật (câu 5), GỬI cho agent gói 1b (SendMessage `af5afb2b9de10bf5c`) để áp vào bảng cấu hình và chạy lại + làm video; cập nhật B1 của thiết kế.
