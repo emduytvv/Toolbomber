@@ -183,6 +183,7 @@ Soi vòng 3 (cuối) của cả hai: cần Codex (nối phiên soi `01a2a19c…`
 - **Sau lô 28: DỪNG, chờ người dùng xem.** Không đánh lô 29. Trong lúc chờ: chấm (`cham/do_ray.py`, `cham/bang_diem.py`), bảng từng món, SLIDE PDF kết quả (có hình / video trận thật), Codex kiểm chéo sau 02:41 (nối phiên `01a2a358-…`, gọi skill `codex-soi` trước).
 - **KHÔNG push GitHub, KHÔNG chạy `dong_bo_icloud.sh`** (người dùng: "Chưa, đợi tôi báo dừng").
 - Game: HLM36 PID 10274 đang ở sảnh. Mất phiên / game tắt thì dừng, không tự đăng nhập; chỉ mở lại bằng `dylib/mo_game.sh 1` nếu game tự thoát.
+- **CPU (người dùng 23:47: "cpu quá 50 r kìa"):** lúc đó 9 tiến trình Python nặng (5 cái `yen.py` của người dựng chạy KHÔNG qua `nang.sh`). Đã bật lại bộ canh `do_dac/giu_cpu.py --so 4 --tran 50 --gio 10` (PID 74743, log `do_dac/ban_ghi/giu_cpu_dem.log`, hết ~09:47 ngày 24/12; bộ cũ PID 52288 đã hết giờ). Đã nhắc hai agent: mỗi bên tối đa 2 việc nặng, mọi lệnh nặng qua `nang.sh`, đo giờ thì chạy một mình. Trước trận tập / lô 28: kiểm `ps` không còn Python nặng nào chạy ngoài `nang.sh` (cổng trận chỉ chặn được việc đi qua `nang.sh`).
 
 **Việc kế (tự làm, không hỏi giữa chừng)**
 1. Agent va vật xong → đọc bảng luật (câu 5), GỬI cho agent gói 1b (SendMessage `af5afb2b9de10bf5c`) để áp vào bảng cấu hình và chạy lại + làm video; cập nhật B1 của thiết kế.
