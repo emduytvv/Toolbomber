@@ -48,6 +48,7 @@ LO_NHICH = 8.5                                             # px: nhích trong m�
 TRE_HAN = 0.015                                            # s: tuyến đang chạy tới đích muộn hơn hạn hẹn quá mức này thì coi là trễ (số lẻ của một nhịp)
 DAT_GAN = 48.0                                            # px: `dat` chỉ ngắm vạch lệch vào trong ô khi còn cách điểm cuối từng này
 VACH_DAT, DAI_DAT = 16.25, 1.75                             # px: ở ô SẮP THẢ, vạch dọc ngắm lệch tâm 16,25 thay cho 17 và giữ trong ±1,75 = 14,5-18: bom cách ranh cột >= 2 px mà vẫn trong dải thước (người dựng não 23/12: 22.373 lệnh thả)
+LEN_GIU = False                                                    # đang lên một vạch thì theo tiếp vạch đó 60 ms (_len_vach). TẮT (24/12): bật thì cảnh 060434 giây 121 lắc 0,41 s, tắt 0,31 s; phát lại ba trận lô 28 bật / tắt như nhau (8,9 / 8,8 giây lắc)
 QUANH, VONG_SAU = 20.0, 0.1                              # tới đích mà đích chưa đổi: nhích dọc đường quanh điểm đích trong chừng này px; quá chừng này giây vẫn không có việc mới thì mới chạy vòng
 TROI_DAO, TROI_LAC = 15.0, 20.0                            # px thân còn trôi khi đảo phím lúc nhích: đảo rất nhiều lần nên phải chịu được ca chậm nhất đo được (5 khung = 14 px), không chỉ p95 (7 px) | thêm một nhịp đọc nữa cho lắc tại chỗ
 SAI_SONG = 1.5                                           # px: lệch về phía hàng sắp cháy quá mức này thì sửa ngay (sua_song)
@@ -1493,7 +1494,7 @@ class TheoRay:
                 q = (x, VT[n][1]) if n >= _N else (VT[n][0], y); d = abs(q[0] - x) + abs(q[1] - y)
                 if 2 * d / m.v + 0.06 < den - m.now and m.vung_yen([(x, y), q], 1, m.now, den): L.append((d, _huong((x, y), q)))
         ds = [h for _, h in sorted(L) if h not in m.tru and self._di_duoc(m, x, y, h) >= 4.0]; cu, luc = self.len_cu
-        if cu in ds and m.now - luc < 0.06: ds = [cu]                                             # đang trên đường tới một vạch: theo tiếp vạch đó. Thước bác một nhịp thì nhịp đó thôi lên vạch, đừng quay sang vạch bên kia (212222 giây 60,4: đổi vạch 17 lần trong 0,55 s)
+        if LEN_GIU and cu in ds and m.now - luc < 0.06: ds = [cu]                                             # đang trên đường tới một vạch: theo tiếp vạch đó. Thước bác một nhịp thì nhịp đó thôi lên vạch, đừng quay sang vạch bên kia (212222 giây 60,4: đổi vạch 17 lần trong 0,55 s)
         h = next((h for h in ds if m.vet_chong(x, y, self.giu, h) < NGUONG), None)
         if h is not None: self.len_cu = h, m.now
         return h
