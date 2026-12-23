@@ -51,6 +51,11 @@ Không có tăng tốc: 50 ms đầu không chậm hơn lúc chạy đều. Vị
 - Nhả trước 30 ms rồi mới bấm: khựng 39–46 ms. Đúng ý "luôn giữ ≥ 1 phím".
 
 ## 4. Vật cản
+- **KHUNG VA VẬT 40 × 40 px quanh vị trí hình (x, y)** (đo 23/12/2026 từ 183 bản ghi 19–23/12, 2,52 triệu mẫu, game 3.0.2 cho cùng kết quả; báo cáo `tai_lieu/phan_tich/20261223_luat_va_vat.md`, hình `tai_lieu/di_ray/luat_va_vat_2.png`, script `do_dac/thu_nua_o/di_ray/va_*.py`). Khung này TO HƠN thân trúng tia (32 × 15) và không lấn được vào ô có tường / thùng / bom nằm sẵn dù 1 px (tường: lớn nhất 2 px, cỡ nhiễu). Hệ quả:
+  - Chạy lệch tâm (ngang hay dọc, lệch bao nhiêu cũng vậy, 1 px cũng bị) mà ô chéo PHÍA TRƯỚC bên lệch bị chặn: tới đúng GIỮA ô thì game kéo thân về giữa làn rồi mới cho đi tiếp (hơn 14.600 lần kéo, 2 lần qua; đối xứng bốn hướng). Mất = lệch / tốc: 8,5 px ≈ 26 ms, 17 px ≈ 51 ms ở 333 px/s (p95 +8 ms). Ô chéo PHÍA SAU bị chặn: từ giữa ô trở đi lên đường được ngay (2.800 / 2.810).
+  - Ô ngay BÊN (phía lệch) bị chặn: không bao giờ đứng lệch về phía đó được.
+  - **Bom hiện ra lúc khung đang đè ô của nó (bom mình hoặc bom MÁY): chưa rời hẳn thì đi hướng nào cũng được** (chạy dọc cạnh 6.611 / 6.708, đâm thẳng vào 516 / 531); đã rời hẳn thì cứng như tường (1.598 / 1.598 bị chặn). Bom đang lăn / bay: chưa đo.
+  - Trượt sang làn bên khi ô TRƯỚC MẶT bị chặn, ô chéo trống (số đo lại): ép ngang lệch xuống ≥ 1 px là trượt (550 / 552); lệch lên 1–14 px đứng yên (10 / 373), ≥ ~17 px trượt (4 / 4), 15–17 px chưa đủ mẫu; ép dọc lệch ≥ 6 px trượt cả hai bên (337 / 338). **NỢ: `mon/thong_so_mon.json` `di_dung.truot.ngang_len` = 9,5 px có vẻ sai (nên ~16); chưa sửa.**
 - Tường, thùng, mép bàn: dừng **đúng tâm ô đang đứng** (0,0 px, ~30 lần).
 - Bóng đã rời chân: như tường, dừng ở tâm ô kề. Nhưng lệch tâm ≥ ~10 px và làn bên trống thì bị trượt vòng qua làn bên.
 - Đẩy thùng: giữ phím **~0,26 s (0,255–0,285, n 6)** thì thùng nhảy 1 ô. **Thuyền Chiến 15: chỉ hình `O/Tile04/Box03` đẩy được**
