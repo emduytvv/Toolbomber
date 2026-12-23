@@ -30,7 +30,7 @@ while :; do
   done
   [ $du = 1 ] && break
   [ $(( $(date +%s) - t0 )) -gt ${CONG_CHO:-900} ] && { log "qua ${CONG_CHO:-900} s van chua chiem du cho: thoi"; exit 10; }
-  sleep 1
+  sleep 0.2      # nhanh hon vong 1 s cua nang.sh de gianh duoc cho vua trong (23/12 19:19: 900 s khong gianh noi cho thu 6)
 done
 log "da giu du cho; doi khoa dang danh trong"
 while :; do
