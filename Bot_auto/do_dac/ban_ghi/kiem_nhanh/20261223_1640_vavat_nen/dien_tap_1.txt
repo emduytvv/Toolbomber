@@ -1,0 +1,10 @@
+hat 1027 dinh 0 het duong 1
+   38.84 pro_don {'so': 32, 'kieu': 'vong2', 'o': 140, 'gio': 43.84, 'truoc': 0.3, 'p': 0.14, 'nham': [], 'goc': [33, 35], 'goc_dich': 0, 'gan': 2.8, 'tu_rinh': True, 'keo_som': 0, 'du': 0.047, 'lech': (-5, 0), 'thung': 0, 'v': 2.48, 'ke': True, 'pha': 'danh', 'muon': 0.0, 'cum': 2, 'toc': 320}
+   38.84 pro_tha_lech_khong {'gio': 43.836, 'goc': 94, 'id_goc': 33, 'tao': 1037.2918999998333, 'o': 140, 'du': 2, 'tha': 2, 'vi': 'khong_kip_toi_goc', 'ket': 'xong'}
+   38.84 pro_vong {'gio': 43.84, 'vi': 'xong', 'tha': 2, 'du': 2, 'o': 140, 'p': 0.14, 'x': 2.48, 'bac': ''}
+   38.84 pro_duong_khong {'gio': 43.84, 'o': 140, 'vi': 'hai_tia', 'viec': 'cho'}
+   38.86 pro_rut_chac {'gio': 43.86, 'tu': 140, 'toi': 111, 'bo': ('cho', 179), 'cu': [155, 156, 157, 158, 159, 160], 'huy': None, 'goc': None, 'may': ['m2']}
+   38.94 pro_duong_khong {'gio': 43.94, 'o': 125, 'vi': 'het_lan', 'viec': 'cho'}
+   38.99 pro_het_duong {'gio': 43.99}
+XONG 1020 1040 dinh 0 het duong 1 vang 0
+MA 0 GIAY 1310
