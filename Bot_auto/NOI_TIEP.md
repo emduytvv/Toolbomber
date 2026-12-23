@@ -1,6 +1,19 @@
-# NỐI TIẾP · não chuyên nghiệp HLM36 · cập nhật 23/12/2026 14:10
+# NỐI TIẾP · não chuyên nghiệp HLM36 · cập nhật 23/12/2026 14:30
 
 Đọc file này trước, rồi [CLAUDE.md](../CLAUDE.md) và [CHOT.md](CHOT.md) (mục 3; mục 4 các dòng 21–22/12 về nửa ô). Bản trước: `git show 40bbca6:Bot_auto/NOI_TIEP.md` (từng mốc giờ đêm 21 → sáng 22/12).
+
+## ★★★★★ CẬP NHẬT 23/12/2026 14:30 (giờ thật) — GÓI 1 NỘP, THƯỚC + THIẾT KẾ ĐÃ SỬA; ĐANG BÀN VỚI NGƯỜI DÙNG; đọc mục này TRƯỚC
+
+**Gói 1 xong** (agent `a2cf0c89840a82124`): code ở nhánh `di-ray` commit `ff0e828` (`nao_pro/ray.py` 674 dòng, `lai_ray.py` 89 dòng, mô phỏng, ca tay, video; CHƯA soi, CHƯA nối não). Bàn giao `tai_lieu/ban_giao/ray_goi1_ban_giao.md`. Video `tai_lieu/di_ray/goi1_20giay.mp4`, `goi1_doan2.mp4`, `goi1_doan3.mp4` (+ PNG) ĐÃ GỬI người dùng 14:28, chờ họ xem và bàn.
+- Số (chạy thử ngoài trận, hạt 1, 371 s, thật → ray): đổi hướng 18,3 → 6,6 / s; đoạn thẳng mức giữa 8,6 → 30,6 px; quãng đường sát đường 45,7 → 75,3 % (dọc 80,5, ngang 68,6); quay đầu liền nhau 1.937 → 275; rời "không lý do" theo thước 72 → 28 / phút. 18 ca tay đạt.
+- CHƯA ĐẠT: chồng ≥ 316 px² còn 3 ca ở hạt 1 (đều do Đinh của bot thật, lịch không báo trước: giả của cách chạy thử); cho biết trước 0,4 s thì hạt 1 còn 0, 9 lượt còn 1 ca bị bịt bốn phía (095952 giây 173,73); 1 lỗi thật của ray trong 15 lượt (hạt 5, 095952 giây 38,29, 336 px² một khung, trôi quá tay lúc rẽ). Giờ tính p99 13 ms, lớn nhất ~80 ms (mức 2 ms): phải sửa trước khi nối não.
+- Điều mới: (1) "đường cụt" KHÔNG hiếm với bot ray: 108 / 138 lần đi thẳng qua giữa ô (30 lần kẹp thật), cắt một ô 116 lần; (2) game kéo ngay ở tâm ô nên ca cắt 2, 4 ở ngoài đường 48,5 px, không phải 28,5 (thước "≤ 40 px" sẽ báo nhầm); (3) đợi tia tổng 72 / 371 s, dưới 0,2 s thì đứng nhả phím (trái "luôn giữ ≥ 1 phím"); (4) thước và ray hiểu khác nhau về khúc rời ghép (173 lần thước gọi "không lý do": 72 đi thẳng giữa ô, 37 cắt, 32 lên đường, 32 lệch 3–6 px); (5) bot ray có mặt đúng ô lúc bot thật thả bom chỉ 19 %: video cho thấy CÁCH ĐI, không chứng minh nối kịp.
+
+**Thước nháp** đã sửa (commit `46abea9`, tự kiểm 70 / 70): lô 27 = 2,8 ô trên đường cho mỗi lần rời không lý do, 444 lần, 45,7 % giờ ở ngoài; lô 26 = 1,6 ô, 594 lần, 69,8 %. Codex soi vòng 2 đang chạy (nối phiên soi, PID bọc 64714, báo cáo `tai_lieu/phan_tich/20261223_thuoc_ray_soi2.md`).
+**Thiết kế** đã sửa (commit `5dab785`, 334 → 553 dòng, báo cáo `tai_lieu/phan_tich/20261223_thiet_ke_di_ray_sua1.md`), CHƯA soi lại: nối phiên soi sau khi nó xong phần thước; trước đó điền số gói 1 vào các chỗ "CHỜ SỐ GÓI 1".
+**Slide hỏi** (agent `add5c38663ace5838`): đã có PDF + 4 PNG, đã nhắn sửa trang 1 (đường cụt không hiếm với bot ray). Xong thì mở kiểm, gửi người dùng, hỏi bằng option.
+
+**Việc kế:** bàn với người dùng về video gói 1 → hỏi ba câu trên slide + cách đợi tia → ghi CHOT → điền thiết kế, soi vòng 2 → giao code nối não (agent Opus high ở nhánh `di-ray`; trước đó sửa giờ tính p99 và hai ca dính của `ray.py`).
 
 ## ★★★★ CẬP NHẬT 23/12/2026 14:10 (giờ thật) — CODEX SOI THIẾT KẾ XONG: KẾT LUẬN (C), ĐANG SỬA; đọc mục này TRƯỚC mục 13:40
 
