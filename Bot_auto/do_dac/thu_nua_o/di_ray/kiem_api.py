@@ -350,6 +350,25 @@ def soi3():
     ca("S3-G. song_tren (hoi re truoc thoat) khong bao song oan", n > 200 and not sai, "bao song %d / 1500, thoat khong co %d" % (n, sai))
 
 
+def r19():
+    """chat luong di (23/12 ~21:50)"""
+    # ray tu khoa: thuoc vet bac phim cua tuyen ma tuyen van "song" -> tay lai dung mai. Gia lap bang mot thuoc luon bac phim dau cua tuyen
+    m0 = san(); th = ray.TheoRay(); la = lai_ray.LaiRay(); k = None; dung = 0; goc = ray.Mang.vet_chong
+    try:
+        t = th.nhip(m0, 277, 235, None, O(6, 9)); k = next(p.h for p in t.d if p.h is not None); th = ray.TheoRay(); ray.Mang.vet_chong = lambda self, x, y, giu, h, *a, **b: 400. if h == k else 0.; h = None
+        for i in range(12):
+            m = san(lua=[(O(0, 0), 9., 9.5)], now=i * .0095); t = th.nhip(m, 277, 235, None, O(6, 9)); h = la.nhip(t, 277, 235, None, m.now, V); dung += h is None
+    finally: ray.Mang.vet_chong = goc
+    ca("R19. phim cua tuyen bi thuoc bac lau: tu xin tuyen khac, khong dung mai", dung <= 5 and th.dem.get("tu_xin", 0) >= 1, "dung %d / 12 nhip, tu xin %d lan" % (dung, th.dem.get("tu_xin", 0)))
+    # bac 0 bat doi lau ma bac 1 di duoc ngay
+    rd = random.Random(51); n = kem = 0
+    for _ in range(800):
+        lua = [(rd.randrange(NO), a, a + .9) for a in [rd.uniform(-.3, .3) for _ in range(60)]]; m = san(lua); x, y = ray.VT[rd.randrange(ray._D, ray._G)]; d = rd.randrange(NO); th = ray.TheoRay(); t = th.nhip(m, x, y, rd.randrange(4), d)
+        if t is None or t.dich != d or th.tt != "co" or t.phai_doi(0.) <= ray.DOI_NHIEU: continue
+        z = m._het(m.tim_dan(m.nut_dich(d), x, y, th.giu, bac=1, quay=True)); n += 1; kem += bool(z) and z.toi_luc() < t.toi_luc() - ray.DOI_NHIEU - .01
+    ca("R19b. phai doi lau thi da thu bac 1 (con sot = het ngan sach nhip; NGAN = 100 thi 0)", n >= 20 and kem <= n * .2, "%d tuyen phai doi, %d tuyen bac 1 toi som hon ma khong lay" % (n, kem))
+
+
 def cat_dau():
     """soi vong 1 #7, ca bo sot den 760b9cc: tim tu cho dung (x, y) voi cat = 1 thi khong duoc cat o nao truoc khi qua mot giao diem du 4 o; thu ca hai ban"""
     L = ray.LOI_C; kq = []
@@ -405,5 +424,5 @@ def gio(F):
 if __name__ == "__main__":
     if "--gio" in sys.argv: gio(sys.argv[2:])
     else:
-        for f in (r1, r2, r3, r4_5, r6, r7, r8, r9, r10, r11, r12, r13, r14, soi2, soi2v, r15, r17, soi3, cat_dau, r18): f()
+        for f in (r1, r2, r3, r4_5, r6, r7, r8, r9, r10, r11, r12, r13, r14, soi2, soi2v, r15, r17, soi3, r19, cat_dau, r18): f()
         print("TONG: %d DAT, %d SAI" % (sum(KQ), len(KQ) - sum(KQ)))

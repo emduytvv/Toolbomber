@@ -52,7 +52,11 @@ class LaiRay:
         if now == self.t_cu and self._dau is not None: self.__dict__.update(self._dau[0]); t is self._dau[1] and [setattr(t, a, b) for a, b in self._dau[2].items()]
         else: self._dau = None; self._dau = {k: z for k, z in self.__dict__.items() if k != "_dau"}, t, dict(k=t.k, moi=t.moi, lech=t.lech) if t is not None else {}
         h = self._nhip(t, x, y, giu, now, v); self.thay = False
-        if t is not None and (h in t.tru or t.vet is not None and t.vet(h) >= NGUONG): h = self._doi_phim(t, h, giu)
+        if t is not None:
+            bac = t.vet is not None and t.vet(h) >= NGUONG
+            if not bac: t.bac_tu = None
+            elif h is not None and h not in t.tru and (t.bac_tu is None or t.bac_tu[0] != h): t.bac_tu = h, now      # TheoRay đọc: bị bác lâu thì xin tuyến khác
+            if bac or h in t.tru: h = self._doi_phim(t, h, giu)
         self.co_y = h is None and t is not None; return h
 
     def _doi_phim(self, t, h, giu):
