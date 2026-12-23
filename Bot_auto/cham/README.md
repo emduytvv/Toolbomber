@@ -114,3 +114,13 @@ Xong: `<thư mục>/tom_tat.txt`, dòng cuối `XONG ma N` (0 không thấy lỗ
 
 ## do_buoc3.py (21/12/2026)
 Đo từng dòng của bước 3 (ba món kích nổ) từ bản ghi: `PY cham/do_buoc3.py --cu <trận> --moi <trận> [--tung-cu]`. Kết quả từng cú lấy của `bang_diem.kich`; các phép đo thêm (dòng 2–8) chưa thẩm định, chỉ để so hai bản.
+
+## do_ray.py (23/12/2026): thước "đi theo đường nâng cao", SỐ CHÍNH của lô 28
+`do_dac/nang.sh PY cham/do_ray.py --tran <trận> ...` (hoặc `--lo 27`, `--tu-kiem`). Chỉ đọc bản ghi trận.
+- **SỐ CHÍNH = "% thời gian trên đường nâng cao"** (người dùng chốt 23/12 ~16:00): giây ở đúng trên đường ÷ MỌI giây pha đánh (còn tối đa 14 thùng). Đứng trên đường tính, băng ngang không tính.
+- Luôn đọc kèm hai dòng chặn gian (% giờ ở liền một ô > 0,3 s; số ô khác nhau mỗi 10 s), vì đứng yên hay lắc trên vạch vẫn được 100 %.
+- **Số nền:** lô 26 = 24,5 %; lô 27 = 45,3 %; bot ray chạy riêng ngoài não (gói 1b, 5 hạt) = 74,5 % (72,6–77,3).
+- Dải đường đã KHOÁ (`DAI_COT`, `DAI_HANG`): lấp khe 1 px đã đổi 0,8–2,9 điểm, nên đổi dải là phải đổi `PHIEN_BAN` và đo lại mọi số nền.
+- Đổi hướng mỗi giây và đoạn thẳng chỉ in ở cuối bảng để tham khảo (người dùng bỏ hai mốc này). Số "không lý do" từng khúc còn báo oan vài chỗ: không dùng để chấm.
+- Chưa rõ: 100621 giây 120,25 có khúc khung 40 lấn 4,2 px vào ô có bom nằm sẵn (trái luật va vật đã đo); số chính không dùng phép này.
+- Lịch sử soi: `tai_lieu/phan_tich/20261223_thuoc_ray_soi2.md`, `..._soi3.md`, `..._sua3.md`. Tự kiểm 113 dòng.
