@@ -1371,7 +1371,9 @@ class TheoRay:
         dc, dr = VEC[h]; gx, gy = (p.x, y) if h < 2 else (x, p.y)
         for mep in (16.0, 9.0, 3.0):
             if m.vung_yen([(gx - dc * (mep + 5.0), gy - dr * (mep + 5.0)), (gx - dc * (mep - 9.5), gy - dr * (mep - 9.5))], 1, m.now, p.roi, (0.3, 0.3)): return mep
-        return 16.0
+        for mep in (16.0, 9.0):                                                                 # lố qua thì không yên ở đâu cả: chỉ xét chỗ sẽ đứng
+            if m.vung_yen([(gx - dc * (mep + 4.0), gy - dr * (mep + 4.0)), (gx - dc * (mep - 3.0), gy - dr * (mep - 3.0))], 1, m.now, p.roi, (0.3, 0.3)): return mep
+        return 3.0                                                                              # nút p thì lần tìm đã xét là yên: đứng càng sát nó càng tốt, đừng đứng ở chỗ biết là sẽ cháy
 
     def _cho_trong_o(self, m, t, x, y, giu, dich):
         """có hẹn mà đã ở trong ô đích, hết tuyến: đặt t.doi / t.lui để LaiRay nhích qua lại TRONG ô tới giờ hẹn -> đã đặt chưa"""
