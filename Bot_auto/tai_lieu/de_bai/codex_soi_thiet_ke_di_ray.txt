@@ -1,0 +1,31 @@
+Bạn là PHIÊN CODEX SOI não HLM36. Việc: soi đề bài, thiết kế. CHỈ ĐỌC. ~30 phút. Viết tiếng Việt có dấu, câu ngắn. Đường dẫn tính từ ~/BomberTool/Bot_auto.
+
+ĐỌC TRƯỚC: tai_lieu/de_bai/agent_thiet_ke_di_ray.md và tai_lieu/de_bai/agent_thiet_ke_di_ray_gom.md (hai đề bài gốc của việc được soi); CHOT.md mục 3 dòng "★ ĐI THEO ĐƯỜNG NÂNG CAO NHƯ ĐI TRÊN RAY" và MỌI dòng con của nó (điều người dùng chốt 23/12, thắng mọi thứ khác), dòng "★ LỐI CHƠI", mục 4 các dòng nửa ô 21–22/12, mục 5; do_dac/SO_DO.md mục L; NOI_TIEP.md các mục ngày 23/12 ở đầu file; code liên quan: nao/duong.py, nao/cua.py, nao/viec.py, nao_pro/nao_pro.py, nao_pro/cua_pro.py, nao_pro/vong_noi.py, nao_pro/nua_o.py, nao_pro/duong_nc.py, mon/di_dung.py; bản đã đánh lô 27: `git show thu-di-khe-2:Bot_auto/nao_pro/di_khe.py`; bản mẫu và thước nháp: do_dac/thu_nua_o/di_ray/ray_thu_ray.py, tuyen.py, do_ray_nhap.py.
+PHẠM VI: file thiết kế tai_lieu/thiet_ke/di_theo_ray.md (commit 12dc93c), cả PHẦN A lẫn PHẦN B. Không soi code gói 1 đang được một agent viết ở cây .claude/worktrees/di-ray (đừng đọc, đừng đụng).
+
+CÂU HỎI (trả lời theo thứ tự, mỗi câu có số thật + file:dòng)
+1. MẠNG ĐƯỜNG (B1): luật "mỗi ô 3 đường cố định (trái, phải, dưới), mép trên không có", điều kiện có đường, điều kiện rẽ đủ 4 ô, và bảng 4 ca "cắt một ô ở giao điểm thiếu ô" có đúng với vật lý game đã đo không (mon/di_dung.py truot / diem_truot, nao_pro/nua_o.py chong, SO_DO mục L)? Ca nào trong bảng mà thân (hộp 32 × 15 px từ y + 4 tới y + 19) đè lên ô bị chặn, hoặc bị game kéo đi khác với bảng? Kiểm bằng bản ghi lô 27 (do_dac/ban_ghi/20261223_095952 / 100307 / 100621 *_pro.jsonl.gz): nêu ít nhất 3 ca thật mỗi loại nếu có (trận, giây, toạ độ).
+2. AN TOÀN (B2): công thức "tổng diện tích thân trên các ô có tia theo giờ < 316 px²" dùng San.khoang có bỏ sót gì so với các cửa hiện có (duyet_di, _phim_duoc, nổ lây, biên giờ, trễ máy chủ, bom đã bấm chưa hiện, quả thiếu tầm) không? Liệt kê từng cửa / hàm cũ sẽ KHÔNG còn được gọi khi bật ray (B8), và với mỗi cái: ca dính nào trong lịch sử (kiem_pro --ban-tay, các ca ghi trong NOI_TIEP / báo cáo soi cũ ở tai_lieu/phan_tich/) nó từng chặn mà thiết kế mới chưa có gì thay.
+3. TÌM ĐƯỜNG, GIỮ TUYẾN, LÁI (B3, B5, B6): đọc như người sẽ DỰNG. Đích của não đổi 9,2 lần / s (NOI_TIEP 23/12) mà bot chỉ rẽ ở giao điểm và không quay đầu giữa đoạn: có ca nào bot kẹt hoặc không kịp thoát tia không (tính với tốc 290–333 px/s, đoạn 40 px, trễ phím 8,5–28,5 ms)? Đoạn trước mặt an toàn lúc quyết nhưng cháy trước khi tới giao điểm thì thiết kế làm gì, có đủ không? Các mức 20 ms / 40 ms / 6 px và mức bù rẽ có chọi nhau hoặc chọi số đã đo không?
+4. NỐI VÀO CÁC VIỆC, BỎ CODE CŨ (B7, B8, B9): liệt kê file:dòng MỌI chỗ hiện đang trả phím hoặc tự lái thân (nao_pro/nao_pro.py, nao/viec.py, nao_pro/vong_noi.py, nao/cua.py, nao_pro/cua_pro.py) và đối chiếu với bảng B7: chỗ nào thiết kế chưa nói tới? Gói 2 để "ray cho múa, né, nhặt, đòn lẻ; nối vẫn cách cũ": lúc chuyển từ ray sang cách cũ và ngược lại (thân đang ở trên đường, cách cũ cần gì) có ca nào dính hoặc hết đường không?
+5. THƯỚC, ĐÍCH, CHIA GÓI (B10, B11): đích nào không đạt được hoặc không đo được từ bản ghi? Thước nháp do_dac/thu_nua_o/di_ray/do_ray_nhap.py cho nền lô 27 "rời đường không lý do" = 357 lần (57,8 / phút), không phải 149: đích "≤ 2 / phút" còn nghĩa không, nên đặt số nào và theo đơn vị nào (lần / phút hay "mấy ô thì rời một lần")? Luật đếm của thước nháp có chỗ nào trái CHOT hoặc trái thiết kế? Gói nào thiếu cách lọc; thứ tự gói có chỗ nào phải đảo?
+6. KHỚP ĐIỀU ĐÃ CHỐT: lập bảng từng dòng chốt 23/12 trong CHOT.md mục 3 (dòng ★ ĐI THEO ĐƯỜNG... và các dòng con) → mục thiết kế tương ứng → KHỚP / TRÁI / THIẾU, kèm file:dòng của thiết kế.
+
+LUẬT SOI
+- Đề bài / thiết kế im lặng KHÔNG có nghĩa là được phép: chỗ không nói thì xét theo điều người chơi pro kỳ vọng. Xếp mức nặng theo tác động trong trận, không theo việc đề có nhắc hay không.
+- Soi cả cái "đạt" và trận THẮNG: thắng chậm, món xịt, bom phí, nước đi thừa đều là lỗi. Kiểm lỗi lô trước đã hết THẬT chưa bằng số.
+- Đọc như người sẽ DỰNG: liệt kê mọi câu còn phải hỏi mới dựng được; chỉ ra hai yêu cầu / hai ngưỡng chọi nhau; số phải đạt có đạt được không (ít nhất một bản cũ đạt trên dữ liệu có sẵn).
+- Mỗi phát hiện đánh số, ghi: file:dòng | mức NẶNG (sai cách chơi, chết, sai số đo, sai thước) / VỪA (chạy đúng nhưng phí, chậm, khó sửa) / GỢI Ý | lý do + số thật (trận, giây) | cách sửa đề xuất. KHÔNG tự sửa.
+- Không có lỗi mới thì phải nói đã soi những gì.
+- Trước KẾT LUẬN, mục "GẠT RA NGOÀI": mọi thứ bạn không soi hoặc không kiểm được, mỗi thứ một dòng kèm lý do. Rỗng nghĩa là không gạt gì.
+
+LUẬT AN TOÀN
+- CHỈ ĐỌC code và bản ghi. Không sửa file nào ngoài báo cáo. Không commit git.
+- KHÔNG chạy gì đụng game, không gửi phím / chuột, không mở socket /tmp/sacnuoc_*, không chạy danh_lo.py / phong_lo.py / truoc_tran.py / vong_pro.py --choi.
+- Lệnh nặng (phát lại, bàn tay) qua do_dac/nang.sh, MỖI LỆNH CHẠY XONG LÀ THOÁT: không giữ phiên python -i trong nang.sh (giữ khoá chung, tool không đánh được lô).
+  nang.sh đứng chờ quá 2 phút thì làm phần đọc code trước rồi quay lại; không chạy lệnh nặng ngoài nang.sh.
+- Script tạm ở thư mục con mới dưới /private/tmp, chạy python -I, không đặt tên trùng module dự án. Đừng in nguyên văn log / bản ghi.
+- PY = ~/SacNuocAutoClick/.venv/bin/python.
+
+BÁO CÁO: tai_lieu/phan_tich/20261223_thiet_ke_di_ray_soi1.md (tối đa ~60 dòng vì có bảng câu 6). VIẾT FILE SỚM (sau 1–2 câu đầu) rồi bổ sung từng câu (tài khoản có thể hết lượt giữa chừng).
+Cuối báo cáo: mục GẠT RA NGOÀI, rồi KẾT LUẬN: (A) dựng được như viết / (B) dựng được nhưng phải sửa thêm (liệt kê theo mức nặng) / (C) chưa dựng được, phải viết lại mục nào. Dòng cuối cùng: <!-- DU -->
