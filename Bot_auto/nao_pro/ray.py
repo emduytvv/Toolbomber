@@ -26,10 +26,10 @@ TROI = ((3.0, 12.0), (3.0, 5.6), (0.0, 1.5)); QUA = (11.0, 10.0, 3.0); LO = (0.0
 T_TROI = 0.07     # s: phải chịu được chỗ lệch đó trong chừng này trước khi nhích sửa xong
 TRE_DOI = 0.0285                                           # s: p95 từ lúc đổi phím tới lúc thân thôi đi theo phím cũ
 TRE_DUNG = 0.045                                           # s: đứng yên (đã nhả phím) rồi bấm lại thì game khựng 39-46 ms mới đi (SO_DO.md mục 3)
-NGAN_DO = 6                                               # lượt thêm trong nhịp khi tìm chỗ sống chưa xong mà không có lối sẵn
+NGAN_DO = 14                                               # lượt thêm trong nhịp khi tìm chỗ sống chưa xong mà không có lối sẵn
 # CHIA NHỊP (đếm nút chứ không bấm giờ, để chạy lại ra đúng kết quả cũ): tim_dan nhả quyền sau mỗi MO_LUOT nút
 MO_LUOT = 8
-NGAN, NGAN_GAP = 4, 6                               # lượt mỗi nhịp: để tìm tuyến tới đích | thêm khi tuyến đã hết an toàn (tìm chỗ sạch gần nhất)
+NGAN, NGAN_GAP = 4, 10                               # lượt mỗi nhịp: để tìm tuyến tới đích | thêm khi tuyến đã hết an toàn (tìm chỗ sạch gần nhất)
 TRAN_THOAT = 160                                           # nút: đoạn thoát nối sau khi tới đích còn cháy
 TRAN, TRAN_GAN, TRAN_CUU = 480, 48, 60                     # nút: một lần tìm mở quá mức này thì lấy tuyến tới đích tốt nhất đã thấy | trần cho đoạn vòng ngắn | trần cho tuyến cứu lúc đường cùng
 XE_LICH = 0.02                                             # s: lịch tia xê quá mức này (hay có đợt mới, vật cản đổi) thì bỏ kết quả tìm dở
