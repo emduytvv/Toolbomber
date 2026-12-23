@@ -102,6 +102,7 @@
   | Đảo A→B→A ≤ 0,1 s (`scratchpad/tim/rung.py`, tự viết, gồm cả lắc cố ý) | 1,30 / s | **3,23 / s** (100307: 4,3) |
   | Bom rơi khác ô dự tính, đều là quả nối | 2 / 4 trận | 4 / 3 trận |
   Máy trúng KHÔNG giảm như trận giả lo. Còn dở: rung tăng ~2,5 lần, bom nối rơi khác ô, Bóng điều khiển trúng 0/9.
+- **~10:30: 48,6 % ngoài khe của lô 27 vì gì** (phát lại 3 trận qua đúng bản đã đánh, ghép với dòng 0; script `do_dac/thu_nua_o/ly_do_ngoai_khe/`; điểm % trên 347,5 s): đang lách vào khe 12,6 · đoạn code khác lái (nối, chạm, Đinh...) 11,1 · tia (hàng dưới / phía khe đang hay sắp cháy) 7,9 · sát giờ thoát 5,5 · hai bên bị chặn ở ô này HOẶC ô kế 4,9 · lõi coi là ở khe mà thước không tính 3,1 · lặt vặt 3,6. Có lý do an toàn ~13; phần còn lại sửa được một phần. Ảnh mật độ: `tai_lieu/mat_do_lo27/`. Đang bàn với người dùng.
 
 ## ★ ĐỔI MÁY 22/12/2026 ~16:45 — ĐỌC MỤC NÀY TRƯỚC (người dùng sang máy Mac kia)
 
