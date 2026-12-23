@@ -1,4 +1,4 @@
-"""BAN THU NGAU NHIEN cua ray (theo fz2.py cua nguoi soi code vong 1, 23/12/2026): san co tuong / thung, bom hien dan (ngoi 2,975 s, no lay), dich doi lien tuc, phim tre theo phan bo do duoc, than di bang mo_phong.Than (luat va vat 23/12). Khong dung game.
+"""BAN THU NGAU NHIEN cua ray (theo fz2.py cua nguoi soi code vong 1, 23/12/2026): san co tuong / thung, bom hien dan (ngoi 2,975 s, no lay), dich doi lien tuc, khung doc + phim tre theo mo hinh do tu game that (mo_phong.Phim), than di bang mo_phong.Than (luat va vat 23/12). Khong dung game.
     PY -I thu_ngau_nhien.py DAU CUOI [bd=.116 kt=.03 kmax=3 toc=1.0] [--goc THU_MUC co nao_pro/ + do_dac/...] [--phan-loai]
 CONG: "dinh luc ray bao SONG" phai = 0 o bd = .056 va .116, ca toc = .96 (toc nao < toc that) va kmax = 4.
 --phan-loai: ca dinh luc ray da bao BI thi hoi: 0,6 s truoc luc dinh (va luc bat dau bi) con cach song nao khong (tim rong nhat, khong tran) -> "tranh duoc" / "khong tranh duoc"."""
@@ -32,7 +32,7 @@ def phu(luoi, o, tam=6):
 
 def chay(seed, dai=5., kmax=3, bd=.116, kt=.03, toc=1.0, vet=False, moi_nhip=None):
     """mot canh -> (cac khung dinh, nhat ky tung nhip, vet neu can)"""
-    luoi, s, BB, dich = canh(seed); rd = random.Random(seed + 7); B = mp.Than(s % COT * 40 + 20., s // COT * 40 + 20.); th = TheoRay(); la = lai_ray.LaiRay(); hl = giu = None; dq = []; t = tn = 0.; hits = []; D_ = []; L = []; con = []; qi = 0; tia = []; P = {}
+    luoi, s, BB, dich = canh(seed); rd = random.Random(seed + 7); B = mp.Than(s % COT * 40 + 20., s // COT * 40 + 20.); th = TheoRay(); la = lai_ray.LaiRay(True) if mp.HEN else lai_ray.LaiRay(); hl = giu = None; PH = mp.Phim(random.Random(seed + 77), co_hen=mp.HEN); t = tn = 0.; so = 0; hits = []; D_ = []; L = []; con = []; qi = 0; tia = []; P = {}
     f = lambda o: P.setdefault(o, phu(luoi, o))
     while t < dai:
         t += mp.KHUNG
@@ -49,14 +49,15 @@ def chay(seed, dai=5., kmax=3, bd=.116, kt=.03, toc=1.0, vet=False, moi_nhip=Non
                 con.remove(z)
                 for q, k in f(z[0]): tia.append((q, no[z[0]] + .033 * max(k - 1, 0), no[z[0]] + .033 * max(k - 1, 0) + .55))
         tia = [z for z in tia if z[2] > t]
-        while dq and dq[0][0] <= 0: hl = dq.pop(0)[1]
-        for z in dq: z[0] -= 1
+        hl = PH.khung(t)
         bom = {z[0] for z in con}; B.bom(bom); B.di(hl, V * mp.KHUNG, luoi, bom); S = chong(B.x, B.y, {o for o, a, b in tia if a <= t <= b})
         if S >= 316: hits.append((round(t, 3), round(B.x, 1), round(B.y, 1), round(S), th.ly))
-        if t < tn:
+        so -= 1
+        if so > 0:
             if vet: L.append((round(t, 3), hl, round(B.x, 1), round(B.y, 1), round(S)))
             continue
-        tn = t + rd.uniform(.007, .013); o = [d for a, d in dich if a <= t][-1]; kh = [[] for _ in range(NO)]
+        if mp.HEN: giu = PH.nhip(t, giu)
+        u = rd.random(); so = 1 if u < .65 else 2 if u < .93 else 3; o = [d for a, d in dich if a <= t][-1]; kh = [[] for _ in range(NO)]
         for q, a, b in tia: kh[q].append((a - bd, b + kt))
         for z, a in no.items():
             if z in bom:
@@ -67,11 +68,9 @@ def chay(seed, dai=5., kmax=3, bd=.116, kt=.03, toc=1.0, vet=False, moi_nhip=Non
         D_.append((t, th.ly, r.bac if r else None, bool(r and (r.bi or r.cuu)), r is None, h, B.x, B.y, giu))
         if vet: L.append((round(t, 3), hl, round(B.x, 1), round(B.y, 1), round(S), th.ly, "bac", r and r.bac, "song", r and r.song, "phim", h, "doi", r and r.doi, "lui", r and r.lui, "k", r and r.k, getattr(th, "vi", ""), r and r.d[r.k:r.k + 4]))
         if h != giu:
-            k = 0; u = rd.random()
-            for k, p in mp.TRE:
-                u -= p
-                if u < 0: break
-            k = 5 if giu is None and hl is None else min(k, kmax); giu = h; dq = [z for z in dq if z[0] < k] + [[k, h]]      # dang dung yen bam lai: khung 5 khung
+            giu = h; PH.bam(h, t); them = rd.random() < .02 and kmax > 3                       # kmax = 4: them 2 % cu bam an tre 4 khung
+            if them: PH.doi[-1] = (t + 4 * mp.KHUNG + .001, h, PH.doi[-1][2])
+        if mp.HEN and la.hen: PH.hen(la.hen, t)
     return hits, D_, L
 
 

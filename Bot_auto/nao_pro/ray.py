@@ -334,7 +334,7 @@ class Diem:
 
 class Tuyen:
     """d = [Diem]; k = điểm đang chạy tới (LaiRay tăng); kd = chỉ số điểm đầu tiên nằm ở ô đích; bac = bậc an toàn đã dùng; dich = ô đích; bi = không tìm được đường an toàn"""
-    def __init__(self, d, dich, kd=None, bac=0, bi=False): self.d, self.dich, self.kd, self.bac, self.bi = d, dich, kd if kd is not None else len(d) - 1, bac, bi; self.k = 0; self.lech = False; self.cho = None; self.goc = None; self.no = 0; self.moi = True; self.cuu = False; self.nhich_duoc = self.yen = None; self.lui = 0.0; self.doi = None; self.song = None      # song = phím phải nhích ngay để sống (Mang.sua_song); doi = (điểm phải đợi, px tối thiểu phải cách nó khi đảo phím, hướng chạy tới nó) | None, TheoRay ghi mỗi nhịp; lui = px xa điểm đó nhất được lùi tới (0 = không nhích được); cho = giờ rời chỗ xuất phát `goc`; no = đích mới chưa có tuyến (đếm nhịp để thử lại); moi = LaiRay chưa chạy nhịp nào
+    def __init__(self, d, dich, kd=None, bac=0, bi=False): self.d, self.dich, self.kd, self.bac, self.bi = d, dich, kd if kd is not None else len(d) - 1, bac, bi; self.k = 0; self.lech = False; self.cho = None; self.goc = None; self.no = 0; self.moi = True; self.cuu = False; self.nhich_duoc = self.yen = self.con_gio = None; self.lui = 0.0; self.doi = None; self.song = None; self.hen = None; self.da_re = False      # hen = điểm mà LaiRay đã HẸN GIỜ bấm rẽ; da_re = phím hẹn đó đã gửi, TheoRay đã chuyển k sang đoạn kế; song = phím phải nhích ngay để sống (Mang.sua_song); doi = (điểm phải đợi, px tối thiểu phải cách nó khi đảo phím, hướng chạy tới nó) | None, TheoRay ghi mỗi nhịp; lui = px xa điểm đó nhất được lùi tới (0 = không nhích được); cho = giờ rời chỗ xuất phát `goc`; no = đích mới chưa có tuyến (đếm nhịp để thử lại); moi = LaiRay chưa chạy nhịp nào
     def vua_cat(self):
         """1 = từ lần cắt một ô gần nhất tới cuối tuyến chưa qua giao điểm nào (cấm cắt lần nữa)"""
         for q in range(len(self.d) - 1, 0, -1):
@@ -1050,9 +1050,14 @@ class TheoRay:
         doc = abs(x - 40.0 * round(x / 40.0)) <= 6.5; ngang = abs((y - 28.5 + 20.0) % 40.0 - 20.0) <= 3.5; return None if doc == ngang else 1 if doc else 0
 
     def nhip(self, m, x, y, giu, dich):
+        t = self.t; da_re = False
+        if t is not None and t.hen is not None:                                                # phím rẽ hẹn giờ ở nhịp trước đã gửi chưa
+            if t.hen == t.k and t.k + 1 < len(t.d) and giu is not None and giu == t.d[t.k + 1].h != t.d[t.k].h: t.k += 1; da_re = True
+            t.hen = None
         self._nho_nhip(m, x, y, giu); cu = self.t; t = self._nhip(m, x, y, giu, dich)
+        if t is not None and da_re and t.k < len(t.d) and t.d[t.k].h == giu: t.da_re = True
         if self.t is not None and self.t is not cu: self.k_cat = self.t.k                      # tuyến nối vào tuyến cũ giữ nguyên k; tuyến mới bắt đầu từ 0
-        if t is not None: t.nhich_duoc = lambda h, px=15.0, le=0.0: m.nhich_duoc(x, y, h, px, le); t.yen = lambda: m.vung_yen([(x, y), (x, y)], 1, m.now, m.now + 0.12, (0.3, 0.3))
+        if t is not None: t.nhich_duoc = lambda h, px=15.0, le=0.0: m.nhich_duoc(x, y, h, px, le); t.con_gio = lambda s: not m.lua or m.kiem(t, x, y, tre=s)[0]; t.yen = lambda: m.vung_yen([(x, y), (x, y)], 1, m.now, m.now + 0.12, (0.3, 0.3))
         if t is None: self.lui_cu = None; return None
         t.doi = None; t.lui = 0.0; xa = 150.0; k = min(t.k, len(t.d) - 1); h = t.d[k].h; con = 0.0
         if h is None: h = next((p.h for p in t.d[k:] if p.h is not None), giu)                        # điểm đang đứng ngay trên đó: theo hướng sắp chạy

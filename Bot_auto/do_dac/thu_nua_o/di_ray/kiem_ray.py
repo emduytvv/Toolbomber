@@ -9,17 +9,18 @@ V = 333.8; O = lambda c, r: r * COT + c; HAT = 40; KQ = []
 
 def chay(x, y, giu, dich, lua=(), tuong=(), bom=(), doi=(), hien=(), dai=1.6, hat=0, tre=True):
     """lua = [(o, tu, toi)] gio chay THAT (lich bao cho ray = som hon 0,116 s nhu San); doi = [(gio, dich moi)]; hien = [(gio, o bom moi)]. -> dict(vet, lon, nut da qua, tuyen dau, ...)"""
-    rd = random.Random(hat); th = ray.TheoRay(); la = lai_ray.LaiRay(); B = mp.Than(x, y); luoi = "".join("1" if i in tuong else "0" for i in range(NO)); bom = set(bom); hl = giu; dq = []; t = 0.0; tn = 0.0; vet = [(0.0, x, y)]; lon = 0.0; T0 = None; ph = [(0.0, giu)]; nguoc = []; cat = 0; qo = 0; kt = None
+    rd = random.Random(hat); th = ray.TheoRay(); la = lai_ray.LaiRay(True) if mp.HEN else lai_ray.LaiRay(); B = mp.Than(x, y); luoi = "".join("1" if i in tuong else "0" for i in range(NO)); bom = set(bom); hl = giu; PH = mp.Phim(random.Random(hat + 500), giu, not tre, mp.HEN); t = 0.0; so = 0; vet = [(0.0, x, y)]; lon = 0.0; T0 = None; ph = [(0.0, giu)]; nguoc = []; cat = 0; qo = 0; kt = None
     kh = [[] for _ in range(NO)]
     for o, a, b in lua: kh[o].append((a - .116, b + .03))
     kh = [ray._gop(k) for k in kh]
     while t < dai:
         t += mp.KHUNG
-        while dq and dq[0][0] <= 0: hl = dq.pop(0)[1]
-        for z in dq: z[0] -= 1
+        hl = PH.khung(t)
         B.bom(bom); B.di(hl, V * mp.KHUNG, luoi, bom); lon = max(lon, chong(B.x, B.y, {o for o, a, b in lua if a <= t <= b})); vet.append((t, B.x, B.y))
-        if t < tn: continue
-        tn = t + rd.uniform(.007, .013)
+        so -= 1
+        if so > 0: continue
+        u = rd.random(); so = 1 if u < .65 or not tre else 2 if u < .93 else 3
+        if mp.HEN: giu = PH.nhip(t, giu)
         for g, o in list(hien):
             if t >= g: bom.add(o)
         for g, o in doi:
@@ -28,13 +29,8 @@ def chay(x, y, giu, dich, lua=(), tuong=(), bom=(), doi=(), hien=(), dai=1.6, ha
         if tu is not None and (n := [p.n for p in tu.d]) != kt: kt = n; cat = max(cat, sum(a.n >= 0 and b.n < 0 for a, b in zip(tu.d, tu.d[1:]))); qo = max(qo, sum(0 <= q < NO for q in n))
         if h != giu:
             if h is not None and giu is not None and h == giu ^ 1: nguoc.append((round(t, 3), round(B.x, 1), round(B.y, 1), th.ly))
-            giu = h; k = 0
-            if tre:
-                u = rd.random()
-                for k, p in mp.TRE:
-                    u -= p
-                    if u < 0: break
-            dq = [z for z in dq if z[0] < k] + [[k, h]]; ph.append((t, h))
+            giu = h; PH.bam(h, t); ph.append((t, h))
+        if mp.HEN and la.hen: PH.hen(la.hen, t)
     return dict(vet=vet, lon=lon, t0=T0, ph=ph, nguoc=nguoc, cat=cat, qo=qo, dich=dich, x=B.x, y=B.y, th=th, keo=B.keo, m=m)
 
 

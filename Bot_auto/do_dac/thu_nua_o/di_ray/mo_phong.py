@@ -6,6 +6,7 @@ import sys, os, json, pickle, random, time, bisect, argparse, collections
 D = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.abspath(os.path.join(D, "../../../nao_pro"))]; sys.dont_write_bytecode = True
 import ray, lai_ray
 from ray import COT, HANG, VEC, chong, o_than, o_khung
+HEN = os.environ.get("HEN") == "1"                          # tay lai duoc HEN GIO bam phim (LaiRay.co_hen)
 KHUNG = 1 / 120.0; TOC = 33.38; TRE = ((0, .39), (1, .54), (2, .03), (3, .035), (4, .005))
 ROI = {"cham", "khoan", "day", "ngoai", "dinh", "dinh_luot", "lo_xo", "nem", "bong_dk"}      # viec phai roi duong / viec khac lai: goi 1 chua lam -> dung o nut sach gan nhat, dem giay
 TRUOT_NGANG_XUONG, TRUOT_NGANG_LEN, TRUOT_DOC = 1.0, 1e9, 6.0      # px lech de game tu truot sang lan ben khi lan minh bi chan (do 23/12, 20261223_luat_va_vat.md: ngang lech xuong >= 1 truot 550 / 552, lech len 1-14 dung, 15-17 chua biet; doc >= 6 truot 337 / 338)
@@ -68,6 +69,53 @@ class Than:
         s.x += dc * q; s.y += dr * q
 
 
+# CHỈNH THEO GAME THẬT (23/12 ~17:00, do_dac/thu_nua_o/di_ray/do_khung_game.py: 3 trận lô 27 + 3 trận thử tay lái, 46.900 mẫu, 5.439 lần đổi phím):
+#   khung game đều 8,33 ms, nhưng công cụ ĐỌC cách 1 khung (65 %, 4-12 ms) / 2 khung (28 %, 13-23 ms) / 3 khung (7 %) -> một nhịp thân nhảy 2,8 / 5,6 / 8,3 px ở tốc 10
+#   đọc xong tới lúc phím gửi đi: 1,4-7,7 ms (giữa 4,1). Phím vào khung game bắt đầu sau đó đủ lâu: kịp khung kế 12 % khi còn < 3 ms, 75 % khi còn 3-6 ms, 94 % khi còn 6-9 ms; ~3 % trễ thêm 2-4 khung
+#   -> khung đi theo phím cũ sau khi bấm: 0: 48 %, 1: 46, 2: 1,3, 3: 1,6, 4: 0,4
+CP_MS = ((0.0, .5), (.05, 1.4), (.25, 3.3), (.5, 4.1), (.75, 5.1), (.9, 6.2), (.97, 7.7), (1.0, 11.0))
+AN_MS = ((0.0, 0.0), (.12, 1.5), (.45, 3.0), (.75, 4.5), (.92, 7.5), (.967, 9.0), (.98, 17.0), (.996, 28.0), (1.0, 36.0))
+HAN_HEN = 0.006                                           # s
+DUNG_MS = (39.0, 46.0)                                     # đang đứng yên bấm lại: game khựng chừng này (SO_DO mục 3)
+
+
+def so_khung(dt):
+    """số khung game giữa hai lần đọc cách nhau dt giây"""
+    ms = 1000 * dt; return 1 if ms < 13 else 2 if ms < 23.5 else 3 if ms < 31 else int(round(ms / 8.33))
+
+
+def _bang(B, u):
+    for (a, x), (b, y) in zip(B, B[1:]):
+        if u <= b: return x + (y - x) * (u - a) / (b - a)
+    return B[-1][1]
+
+
+class Phim:
+    """phím gửi -> hướng game đang nhận, theo mô hình đo ở trên. bam(h, t): quyết ở nhịp đọc lúc t; khung(t): hướng của khung game bắt đầu lúc t"""
+    def __init__(s, rd, h=None, ngay=False, co_hen=False): s.co_hen = co_hen; s.rd, s.h, s.ngay = rd, h, ngay; s.doi = []; s.cuoi = h
+    def _gui(s, h, gui):
+        """gửi phím h lúc `gui` -> vào hàng: (giờ ăn, phím, giờ gửi)"""
+        a = gui + (0.0 if s.ngay else (s.rd.uniform(*DUNG_MS) if s.h is None and s.cuoi is None else _bang(AN_MS, s.rd.random())) / 1000)
+        if s.doi: a = max(a, s.doi[-1][0] + 1e-6)              # phím sau không ăn trước phím trước
+        s.doi.append((a, h, gui)); s.cuoi = h
+    def bam(s, h, t): s._gui(h, t + (0.0 if s.ngay else _bang(CP_MS, s.rd.random()) / 1000))
+    def hen(s, L, t):
+        """L = LaiRay.hen: [(phím, giây kể từ lúc đọc t)]"""
+        for h, g in L: s._gui(h, t + g + s.rd.uniform(0.0, .0006))
+    def nhip(s, t, giu):
+        """đầu nhịp đọc lúc t: phím hẹn đến hạn trong 6 ms nữa coi như đã bấm, còn lại bỏ -> phím đang giữ"""
+        s.doi = [z for z in s.doi if z[2] <= t + HAN_HEN]
+        s.cuoi = s.doi[-1][1] if s.doi else s.h; return s.cuoi if s.co_hen else giu
+    def khung(s, t):
+        while s.doi and s.doi[0][0] <= t + 1e-9: s.h = s.doi.pop(0)[1]
+        return s.h
+
+
+def cac_khung(t0, t1):
+    """giờ bắt đầu từng khung game giữa hai lần đọc t0 -> t1 (đọc thấy kết quả của khung cuối ngay lúc t1)"""
+    k = so_khung(t1 - t0); return [t1 - KHUNG * (k - 1 - j) for j in range(k)]
+
+
 def lich_bom(n, kh):
     """lich nguy tinh tu bom dang thay (no 2,975 s sau khi hien, no lay; bien nhu San: som hon 0,116 s) + tia dang chay, gop voi lich san co. Tam lay 8 (khong biet thi rong)"""
     now = n["now"]; luoi = n["luoi"]; ra = [[tuple(z) for z in k] for k in kh]
@@ -101,11 +149,11 @@ def don_minh(S):
     return [(a, q, z[0] - .116, z[1] + .05) for a, q, z in ra]
 
 
-def chay(S, dich, hat=1, ngay=False, den=None, biet=False):
-    """-> dict(V=[(t, gio, x, y, chi so nhip)], F=[(t, S px2)] tung khung, ...)"""
-    N = S["N"]; rd = random.Random(hat); th = ray.TheoRay(); la = lai_ray.LaiRay(); i0 = next(i for i, n in enumerate(N) if n["song"] and n["gio"] < 179.5); n = N[i0]; B = Than(n["x"], n["y"]); giu = None; hl = None; doi = []
+def chay(S, dich, hat=1, ngay=False, den=None, biet=False, cu=False):
+    """-> dict(V=[(t, gio, x, y, chi so nhip)], F=[(t, S px2)] tung khung, ...). cu = mo hinh phim cu (khung 8,33 ms dem tu dau tran + bang TRE), chi de so voi so cu"""
+    N = S["N"]; rd = random.Random(hat); th = ray.TheoRay(); la = lai_ray.LaiRay(True) if HEN else lai_ray.LaiRay(); i0 = next(i for i, n in enumerate(N) if n["song"] and n["gio"] < 179.5); n = N[i0]; B = Than(n["x"], n["y"]); giu = None; hl = None; doi = []
     tg = [d[0] for d in dich]; V = []; ca = []; TG = []; bo = collections.Counter(); hut = collections.Counter(); ly = []; lon = 0.0; tk = n["t"]; dinh = None; tuyen_ghi = []; keo = [];
-    DM = don_minh(S) if biet else []; DOI = collections.Counter(); LO = []; VAY = []; khe = tk; vay = None; RE = []; re_ = truc_cu = None; DUNG = []; dung = 0
+    PH = Phim(random.Random(hat + 1000), None, ngay, HEN); DM = don_minh(S) if biet else []; DOI = collections.Counter(); LO = []; VAY = []; khe = tk; vay = None; RE = []; re_ = truc_cu = None; DUNG = []; dung = 0
     def do_tre():
         if ngay: return 0
         u = rd.random()
@@ -117,8 +165,13 @@ def chay(S, dich, hat=1, ngay=False, den=None, biet=False):
         n = N[i]
         if i == i0 or n["now"] != N[i - 1]["now"]: t_now = n["t"]
         if n["gio"] >= 179.5 or den and n["gio"] > den or n["t"] - t_now > .15: break      # dong ho tran dung (het tran): lich tia khong con chay nua, cham tiep la sai
-        while tk + KHUNG <= n["t"]:                                             # cac khung giua hai nhip: than di, cham tia that
-            tk += KHUNG; m = N[max(i - 1, i0)]; bom = {b[1] for b in m["bom"]}; B.bom(bom)
+        ds = []
+        if not cu: ds = cac_khung(N[i - 1]["t"], n["t"]) if i > i0 else []
+        else:
+            while tk + KHUNG * (len(ds) + 1) <= n["t"]: ds.append(tk + KHUNG * (len(ds) + 1))
+        for tk in ds:                                                           # cac khung giua hai nhip: than di, cham tia that
+            m = N[max(i - 1, i0)]; bom = {b[1] for b in m["bom"]}; B.bom(bom)
+            if not cu: hl = PH.khung(tk)
             while doi and doi[0][0] <= 0: hl = doi.pop(0)[1]
             for z in doi: z[0] -= 1
             kc = B.keo; B.di(hl, TOC * max(m["toc"], 1) * KHUNG, m["luoi"], bom); s = chong(B.x, B.y, set(m["tia"]))
@@ -138,6 +191,7 @@ def chay(S, dich, hat=1, ngay=False, den=None, biet=False):
             for _, q, u, w in dm: kh[q].append((u, w))
             kh = [ray._gop(k) for k in kh]
         M = ray.Mang(n["di"], b, kh, n["now"], TOC * max(n["toc"], 1), (de & b) | {q for q in ot if not n["di"][q] and n["luoi"][q] == "0"}, n["luoi"])      # mien: bom khung 40 dang de (chua roi han), mon hai duoi chan
+        if HEN: giu = PH.nhip(n["t"], giu)
         dc = la.doi; lc = getattr(la, "s_lac", 0.0); t = th.nhip(M, B.x, B.y, giu, o); h = la.nhip(t, B.x, B.y, giu, n["now"], M.v); TG.append(time.perf_counter() - a)
         if th.hut: hut[th.hut] += 1
         if h is None: DOI["nha_het"] += dt; DOI["nha_" + th.ly] += dt
@@ -160,18 +214,20 @@ def chay(S, dich, hat=1, ngay=False, den=None, biet=False):
         elif h is not None and dung: DUNG.append(n["t"] - dung); dung = 0
         if h != giu:
             k = 5 if giu is None and hl is None and not ngay else do_tre(); giu = h      # dang DUNG YEN (phim da nha han) ma bam lai: khung 39-46 ms (SO_DO muc 3) = 5 khung
-            doi = [z for z in doi if z[0] < k]; doi.append([k, h])
+            if cu: doi = [z for z in doi if z[0] < k]; doi.append([k, h])
+            else: PH.bam(h, n["t"])
+        if HEN and la.hen: PH.hen(la.hen, n["t"])
         V.append((n["t"], n["gio"], B.x, B.y, i)); ly.append((th.ly, h, o, viec, th.hut, t.bac if t else None, t.lui if t else None, la.lui, la.doi > dc)); nut = tuple(p.n for p in t.d) if t else ()
         tuyen_ghi.append(tuyen_ghi[-1] if tuyen_ghi and tuyen_ghi[-1][0] == nut and tuyen_ghi[-1][1] == (t.k if t else 0) else (nut, t.k if t else 0))
     return dict(tran=S["tran"], hat=hat, ngay=ngay, V=V, ca=ca, lon=lon, TG=TG, bo=dict(bo), hut=dict(hut), ly=ly, dem=dict(th.dem), tuyen=tuyen_ghi, keo=B.keo, keo_l=keo, nhich=la.n_nhich, doi=la.doi, song=getattr(la, "n_song", 0), RE=RE, DUNG=DUNG, LO=LO, phan=phan_doi(LO, VAY), DOI={k: round(v, 2) for k, v in DOI.items()}, o_lau=dung_o([(v[0], v[2], v[3]) for v in V if N[v[4]]["song"]]), o_lau_that=dung_o([(v[0], N[v[4]]["x"], N[v[4]]["y"]) for v in V if N[v[4]]["song"]]))
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("san"); ap.add_argument("dich"); ap.add_argument("ra"); ap.add_argument("--hat", type=int, default=1); ap.add_argument("--ngay", action="store_true"); ap.add_argument("--biet", action="store_true"); ap.add_argument("--den", type=float); ap.add_argument("--luat", choices=("cu", "do")); ap.add_argument("--vat-ly", choices=("cu", "do")); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("san"); ap.add_argument("dich"); ap.add_argument("ra"); ap.add_argument("--hat", type=int, default=1); ap.add_argument("--ngay", action="store_true"); ap.add_argument("--biet", action="store_true"); ap.add_argument("--cu", action="store_true"); ap.add_argument("--den", type=float); ap.add_argument("--luat", choices=("cu", "do")); ap.add_argument("--vat-ly", choices=("cu", "do")); a = ap.parse_args()
     global VAT_LY; B_ = {"cu": ray.LUAT_CU, "do": getattr(ray, "LUAT_DO", ray.LUAT_CU)}      # --luat = bang bot ray dung; --vat-ly = bang "game" mo phong dung
     if a.luat: ray.dat_luat(B_[a.luat])
     if a.vat_ly: VAT_LY = B_[a.vat_ly]
-    S = pickle.load(open(a.san, "rb")); r = chay(S, json.load(open(a.dich)), a.hat, a.ngay, a.den, a.biet); pickle.dump(r, open(a.ra, "wb")); T = sorted(r["TG"]); q = lambda p: 1000 * T[min(int(len(T) * p), len(T) - 1)]
+    S = pickle.load(open(a.san, "rb")); r = chay(S, json.load(open(a.dich)), a.hat, a.ngay, a.den, a.biet, a.cu); pickle.dump(r, open(a.ra, "wb")); T = sorted(r["TG"]); q = lambda p: 1000 * T[min(int(len(T) * p), len(T) - 1)]
     print(r["tran"], "hat", a.hat, "NGAY" if a.ngay else "BIET" if a.biet else "tre", "| nhip", len(T), "| chong lon nhat %.0f" % r["lon"], "| ca >= 316:", len(r["ca"]), "| ms p50 %.2f p90 %.2f p99 %.2f max %.1f" % (q(.5), q(.9), q(.99), q(1)), "| bo", {k: round(v, 1) for k, v in r["bo"].items()}, "| hut", r["hut"], "| ly", r["dem"], "| game keo %.0f px" % r["keo"], "| doi %.1f s" % r["doi"], r["DOI"], "| phan", r["phan"], "| sua song", r["song"], "| o lau", r["o_lau"], "that", r["o_lau_that"], "| nhich", r["nhich"])
     for c in r["ca"]: print("   CA", {k: (round(v, 3) if isinstance(v, float) else v) for k, v in c.items()})
 
