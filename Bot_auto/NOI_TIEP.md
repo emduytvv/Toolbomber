@@ -1,4 +1,4 @@
-# NỐI TIẾP · não chuyên nghiệp HLM36 · cập nhật 23/12/2026 20:35 (các mục "16:30" → "20:35" trong khối 14:45 là mới nhất)
+# NỐI TIẾP · não chuyên nghiệp HLM36 · cập nhật 23/12/2026 20:55 (các mục "16:30" → "20:55" trong khối 14:45 là mới nhất)
 
 Đọc file này trước, rồi [CLAUDE.md](../CLAUDE.md) và [CHOT.md](CHOT.md) (mục 3; mục 4 các dòng 21–22/12 về nửa ô). Bản trước: `git show 40bbca6:Bot_auto/NOI_TIEP.md` (từng mốc giờ đêm 21 → sáng 22/12).
 
@@ -123,6 +123,12 @@ Soi vòng 3 (cuối) của cả hai: cần Codex (nối phiên soi `01a2a19c…`
 - **Bước 1 đóng ở `cfe994d`** (`cho,mua`, `VA_VAT=1`, 187 cảnh): dính 0, hết đường 1 (nền 2), gốc nối 57 / 174 = 32,8 % (nền 72 / 209 = 34,4; số gốc múa ít đi, chưa rõ vì sao); nhịp não p99 8,4 ms (nền 8,1, tắt gom rác). `dat=True` chỉ bật khi thân đã ở trong ô thả. Bước 4–5 đã có code trong cây, khoá `noi` tắt: bản nháp `96fc169` 187 cảnh dính 0, hết đường 2, gốc nối 31,8 % (CHƯA đạt, cho phép −2 điểm); bật mọi khoá p99 ~16,8 ms (quá nặng).
 - **TRẬN TẬP 2** (`cfe994d`, `cho,mua`, 4 máy Cực khó; `do_dac/ban_ghi/20261223_202908_pro.jsonl.gz`, `tap_ray_2_thuoc.txt`, `tap_ray_2_bang_diem.txt`, `tap_ray_2.log`): thắng giây 88,3, máy chết 4, **dính 0**, nhốt 0 · % thời gian trên đường **51,7** (pha đánh chỉ 44 s) · ở liền một ô > 0,3 s 17,3 % · song song sát vạch ngoài dải 16,9 % giờ · nhốt do bom mình 6,12 / phút · Đinh 3 / 3 · Bóng điều khiển 3 dùng / 0 ích / 2 gặp khiên · Phi tiêu 0 · `ray_chu` 109, `ray_mong` 55 · **mẫu → phím p50 / p99 / lớn nhất 3,8 / 12,7 / 28 ms** (trận 1: 3,7 / 9,7 / 25).
 - Gộp hai trận tập theo giây pha đánh: (58,2 × 109 + 51,7 × 44) ÷ 153 = **56,3 %** (lô 27: 45,3). Hai trận đều thắng, hạ 4 máy.
+
+**20:55 SOI CODE RAY VÒNG 3 (CUỐI) = (B): còn C0 (hiếm) + giờ tính; "đánh lô được sau khi sửa C0 và giờ mẫu → phím đạt"** (commit `2e26d2a`; `tai_lieu/phan_tich/20261223_ray_code_soi3.md` có phán quyết; script `do_dac/thu_nua_o/di_ray/soi3/`)
+- Bản soi `760b9cc`: bảy bàn thử "dính lúc báo SỐNG" = 0; N1, N3, V1, V3–V6 hết; N2 hết phần lây; N4 còn 11 / 5.780. Cột "bí": 13 / 14 ca không tránh được, 1 ca tránh được do **C0** (tuyến bậc 2 bị chính `vet_chong` bác, thân đảo tại chỗ; 12 / 26 nhịp bậc 2). C1 = giờ tính. C4 xử lý phía não (bậc 2, dư < 0,03 s = sắp hết lối). Người soi KHUYÊN KHÔNG dùng lại phần đã tính của sân chính (chỉ 13 % mục nhớ dùng được) → Claude chính RÚT phép đã cho lúc 19:50; thay bằng `kiem` tuyến đang chạy trên sân thử trước khi gọi `thoat`.
+- **Hết trần 3 vòng soi.** Còn lại: C0 (kiểm bằng cảnh 4042 + 300 cảnh của người soi, không mở vòng 4) và giờ tính (cổng: p99 mẫu → phím trong TRẬN TẬP THẬT không hơn nền quá 2 ms; nền ~5; trận tập 1 / 2 là 9,7 / 12,7 ms).
+- **Nhánh `di-ray` sau `760b9cc` (CHƯA ai soi):** `c329f3c` LÕI C `nao_pro/ray_loi.c` (459 dòng) + `ray_loi.py` cho phần tìm đường (tắt `RAY_LOI_C=0`, thiếu `cc` thì về Python) · `2733811` V8 · `b3a3886` hẹn có hạn thật, kéo về khi thân ở vạch bên kia kẻ · `44abb3b` C2, C3. Claude chính yêu cầu bằng chứng lõi C = bản Python (≥ 20.000 lần tìm, khác 0 lần) trước khi dùng trong trận; trận tập chạy `RAY_LOI_C=0` cho tới lúc đó.
+- **Đang chạy (20:55):** người sửa ray `af5afb2b9de10bf5c` (C0, bằng chứng lõi C, giờ tính) · người dựng `a29deee02feb8a06b` (gốc nối bước 4–5 đang 31,8 so với nền 34,4; giờ tính khi bật mọi khoá p99 16,8 ms; ca A hết đường 4; bộ khoá `cho,mua,don,nhat,farm` + `cua` + `mon` cho trận tập 3).
 
 **Việc kế (tự làm, không hỏi giữa chừng)**
 1. Agent va vật xong → đọc bảng luật (câu 5), GỬI cho agent gói 1b (SendMessage `af5afb2b9de10bf5c`) để áp vào bảng cấu hình và chạy lại + làm video; cập nhật B1 của thiết kế.
