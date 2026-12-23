@@ -90,6 +90,53 @@ def r9():
     ca("R9. hen_phim: gui dung gio, phim sap den han coi nhu da bam, hen cu bi bo", ok1 and ok2 and giu == 3 and len(gui) == 3 and not hp.L, "gui %s" % gui)
 
 
+def r10():
+    """phim bi cua cua nao bac: xin phim khac cung nhip"""
+    th = ray.TheoRay(); la = lai_ray.LaiRay(); m = san(); t = th.nhip(m, 277, 100, None, O(6, 9)); h = la.nhip(t, 277, 100, None, 0., V); L = [h]; bac = set()
+    for _ in range(3): bac.add(h); t = th.nhip(m, 277, 100, None, O(6, 9), tru=bac); h = la.nhip(t, 277, 100, None, 0., V); L.append(h)
+    t = th.nhip(san(now=.01), 277, 100, None, O(6, 9)); h2 = la.nhip(t, 277, 100, None, .01, V); ca("R10. tru: phim bi bac khong duoc tra lai; nhip sau binh thuong", L[0] == 2 and len(set(L)) == 4 and h2 is not None, "phim lan luot %s, nhip sau %s" % (L, h2))
+    # phim giua nhip nhich bi bac cung khong lam lech trang thai: goi hai lan cung nhip khong co tru thi ra y nhu mot lan
+    rd = random.Random(2); khac = 0; th = ray.TheoRay(); la = lai_ray.LaiRay(); th2 = ray.TheoRay(); la2 = lai_ray.LaiRay(); B = mp.Than(277, 100); B.bom(set()); giu = None; dich = O(6, 9)
+    for k in range(300):
+        if k % 40 == 0: dich = rd.randrange(NO)
+        now = k * .01; m = san(now=now); m2 = san(now=now); h = la.nhip(th.nhip(m, B.x, B.y, giu, dich), B.x, B.y, giu, now, V); t2 = th2.nhip(m2, B.x, B.y, giu, dich); g = [la2.nhip(t2, B.x, B.y, giu, now, V) for _ in (0, 1)][-1]; khac += g != h; giu = h; B.di(giu, V * .01, "0" * NO, set())
+    ca("R10b. hoi lai cung nhip khong doi ket qua", khac == 0, "%d nhip khac" % khac)
+
+
+def r11():
+    th = ray.TheoRay(); th.nhip(san(), 277, 100, 2, O(6, 9)); a = th.tt, th.toi; th = ray.TheoRay(); v = san(bom=[O(9, 4), O(9, 6), O(8, 5), O(10, 5)]); [th.nhip(san(bom=[O(9, 4), O(9, 6), O(8, 5), O(10, 5)], now=k * .01), 277, 100, 2, O(9, 5)) for k in range(12)]; b = th.tt, th.toi; th = ray.TheoRay(); th.nhip(san([(i, .03, 1.) for i in range(NO)]), 277, 100, 2, None); c = th.tt
+    th = ray.TheoRay(); la = lai_ray.LaiRay(); lua = [(O(c, 6), -.5, .45) for c in range(COT)]; m = san(lua, tuong=tuple(O(c, 4) for c in range(COT)) + (O(5, 5), O(8, 5))); B = mp.Than(277, 220); giu = None; Y = []
+    for k in range(30): m = san(lua, tuong=tuple(O(c, 4) for c in range(COT)) + (O(5, 5), O(8, 5)), now=k * .01); giu = la.nhip(th.nhip(m, B.x, B.y, giu, O(6, 8)), B.x, B.y, giu, k * .01, V); Y.append((giu, la.co_y)); B.di(giu, V * .01, "0" * NO, set())
+    ca("R11. trang thai CO / KHONG TOI / HET, co co y dung", a == ("co", True) and b == ("khong_toi", False) and c == "het" and any(h is None for h, _ in Y) and all(y == (h is None) for h, y in Y), "%s %s %s dung %d / 30 nhip" % (a, b, c, sum(h is None for h, _ in Y)))
+
+
+def r12():
+    """thuoc chung: so vet_chong voi than mo phong bam phim ay (moi muc tre), tren san ngau nhien co tuong, bom"""
+    rd = random.Random(5); n = thieu = 0; xa = 0.0
+    for _ in range(500):
+        tuong = tuple(i for i in range(NO) if rd.random() < .15); bom = [i for i in range(NO) if i not in tuong and rd.random() < .05]; lua = [(rd.randrange(NO), a, a + .6) for a in [rd.uniform(-.2, .1) for _ in range(60)]]; m = san(lua, bom, tuong=tuong); D_ = [q for q in range(ray._D, ray._G) if m.co(q) == 1]
+        if not D_: continue
+        x, y = ray.VT[rd.choice(D_)]; giu, h = rd.randrange(4), rd.choice((None, 0, 1, 2, 3)); z = m.vet_chong(x, y, giu, h); luoi = "".join("1" if i in tuong else "0" for i in range(NO)); lon = 0.0
+        for tre in (0, 1, 3):
+            B = mp.Than(x, y); B.cu = set(bom); B.bom(set(bom))
+            for k in range(1, 5): B.di(giu if k <= tre else h, V * mp.KHUNG, luoi, set(bom)); lon = max(lon, chong(B.x, B.y, {o for o, a, b in lua if a <= k * mp.KHUNG <= b}))
+        n += 1; thieu += z < ray.NGUONG <= lon; xa = max(xa, lon - z)
+    a = san([(O(7, r), .0, .9) for r in range(HANG)]); b = a.vet_chong(260, 228.5, 0, 0); c = san([(O(6, r), .0, .9) for r in range(HANG)], [O(7, 6)]).vet_chong(260, 228.5, 0, 0) if False else 0
+    ca("R12. vet_chong: khong bao gio bao nhe hon than that toi muc doi ket luan", n > 300 and thieu == 0, "%d lan, bo sot %d, thieu nhieu nhat %.0f px2" % (n, thieu, xa)); m = san([(O(c, 5), .0, .9) for c in range(COT)]); ca("R12b. bit: o cheo gia bi bom bit thi bi keo vao hang chay", m.vet_chong(410, 228.5, 0, 0) < ray.NGUONG <= m.vet_chong(410, 228.5, 0, 0, bit=O(11, 6)), "%.0f -> %.0f" % (m.vet_chong(410, 228.5, 0, 0), m.vet_chong(410, 228.5, 0, 0, bit=O(11, 6))))
+
+
+def r13():
+    s = San_(); m = ray.Mang.tu_san(s, (), 277, 220, lan=[O(6, 5), O(7, 5), O(8, 5)]); a = ray.Mang.tu_san(s, {O(6, 5)}, 277, 220); ca("R13. bom dang lan: chan ca duong, khong mien", m.vat[O(6, 5)] == m.vat[O(7, 5)] == m.vat[O(8, 5)] == 3 and not m.co(nut_d(6, 5, 0)) and a.co(nut_d(6, 5, 0)) == 2, "")
+
+
+def r14():
+    """dung giua o, hang nay sap chay: len vach ngay o day khong kip, chay thang sang o ke thi kip"""
+    kq = []
+    for a in (.10, .12, .14, .16, .18, .20, .24):
+        lua = [(O(c, r), a, .9) for c in range(2, 11) for r in (5, 6, 7)]; m = san(lua); x, y = 260, 220; dt = m.thoat(x, y, 3, None); cu = m._het(m.tim_dan(None, x, y, 3, bac=1, quay=True)); kq.append((a, cu and round(m.du(cu, x, y, 3), 3), dt and round(dt.du, 3)))
+    ca("R14. sat gio o giua o: khong bao gio kem cach cu, mat loi muon hon hoac bang", all((-1 if c is None else c) >= (-1 if b is None else b) - .002 for a, b, c in kq) and any(b is None and c is not None for a, b, c in kq), "(giay con, du cach cu, du moi): %s" % kq)
+
+
 def gio(F):
     T = {}; C = {}
     def do(ten, f):
@@ -119,5 +166,5 @@ def gio(F):
 if __name__ == "__main__":
     if "--gio" in sys.argv: gio(sys.argv[2:])
     else:
-        for f in (r1, r2, r3, r4_5, r6, r7, r8, r9): f()
+        for f in (r1, r2, r3, r4_5, r6, r7, r8, r9, r10, r11, r12, r13, r14): f()
         print("TONG: %d DAT, %d SAI" % (sum(KQ), len(KQ) - sum(KQ)))

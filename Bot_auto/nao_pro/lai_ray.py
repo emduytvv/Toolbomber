@@ -8,7 +8,7 @@ SỐ CHÍNH là % quãng đường SÁT VẠCH (người dùng 23/12 ~16:00); s�
   - SỬA LỆCH, hai loại: để SỐNG (t.song, Mang.sua_song: lệch về phía sẽ cháy) thì sửa ngay; để BÁM VẠCH: ra khỏi dải sát vạch là nhích về, bấm đủ số nhịp ứng với px lệch, bao nhiêu lần cũng được, cách nhau đủ để thấy lần trước đã ăn (CHO_THAY).
   - ĐỢI ở một điểm (chờ tia tắt) (người dùng: "Dưới 0,1 giây đứng, lâu hơn nhích dài"): đợi < DUNG_YEN giây thì đứng yên ở chỗ an toàn trên đường; lâu hơn thì quay lui NGAY, lui đúng nửa quãng dư (dài nhất có thể) rồi chạy tới, đến nơi vừa lúc hết đợi;
     không có quãng nào >= ray.NHICH_IT px thì đứng yên, không rung tại chỗ. Chỗ đứng mà sắp cháy thì bấm phím đi ra phía yên."""
-from ray import NHICH_IT, TRE_GIUA, DOI_KE, TROI_LAC, NO, _N, _G
+from ray import NGUONG, NHICH_IT, TRE_GIUA, DOI_KE, TROI_LAC, NO, _N, _G
 
 BU_QUAY = 0.008                                           # s bù khi quay đầu ở giao điểm
 KHUNG = 1 / 120.0                                         # s: một khung game
@@ -41,12 +41,27 @@ class LaiRay:
     def xoa(self):
         """về như mới: gọi lúc bắt đầu trận / hồi sinh; đồng hồ lùi hay nhảy quá 1 s thì `nhip` tự gọi"""
         self.hen = []; self.co_y = False                                     # True = nhịp vừa rồi trả None vì CỐ Ý đứng yên (đợi tia), không phải mất phím: nơi gọi đừng coi là "mất phím, bỏ khúc đã chốt"
-        self.giu = None; self.hen_ve = None; self.t_re = -9.0; self.t_song = -9.0; self.n_song = 0; self.t_cu = None; self.nhip_tb = 0.0095; self.n_nhich = 0; self.sua = None; self.an = True; self.cho_ngang = False; self.cu = None; self.truoc = (0.0, 0.0)      # sua = (phím vuông góc, giờ bắt đầu, đã thấy thân dạt chưa); an = lần đổi phím trước đã thấy ăn
+        self._dau = None; self.thay = False; self.n_thay = 0; self.giu = None; self.hen_ve = None; self.t_re = -9.0; self.t_song = -9.0; self.n_song = 0; self.t_cu = None; self.nhip_tb = 0.0095; self.n_nhich = 0; self.sua = None; self.an = True; self.cho_ngang = False; self.cu = None; self.truoc = (0.0, 0.0)      # sua = (phím vuông góc, giờ bắt đầu, đã thấy thân dạt chưa); an = lần đổi phím trước đã thấy ăn
         self.doi = 0.0; self.lui = None; self.goc = 0.0; self.lui_khoa = None; self.s_ne = 0.0; self.n_nha = 0
 
     def nhip(self, t, x, y, giu, now, v):
+        """-> phím | None. co_y = True: None là CỐ Ý đứng yên; co_y = False mà None: không có tuyến, cũng không có phím nào đang giữ. Gọi lại cùng nhịp (sau TheoRay.nhip(tru=...)) thì tính lại từ đầu nhịp.
+        thay = True: phím tuyến muốn bấm bị thước vệt thật (Mang.vet_chong, cùng thước với cửa của não) bác nên đã đổi phím khác"""
         if self.t_cu is not None and not -1e-6 <= now - self.t_cu <= 1.0: self.xoa()
-        h = self._nhip(t, x, y, giu, now, v); self.co_y = h is None and t is not None; return h
+        if now == self.t_cu and self._dau is not None: self.__dict__.update(self._dau[0]); t is self._dau[1] and [setattr(t, a, b) for a, b in self._dau[2].items()]
+        else: self._dau = None; self._dau = {k: z for k, z in self.__dict__.items() if k != "_dau"}, t, dict(k=t.k, moi=t.moi, lech=t.lech) if t is not None else {}
+        h = self._nhip(t, x, y, giu, now, v); self.thay = False
+        if t is not None and (h in t.tru or t.vet is not None and t.vet(h) >= NGUONG): h = self._doi_phim(t, h, giu)
+        self.co_y = h is None and t is not None; return h
+
+    def _doi_phim(self, t, h, giu):
+        """phím h bị bác: phím khác qua được thước vệt thật, ưu tiên phím chính của tuyến, phím đang giữ, đứng yên. Không phím nào qua thì phím ít hại nhất trong các phím không bị nơi gọi bác"""
+        chinh = t.d[min(t.k, len(t.d) - 1)].h; ds = [g for g in dict.fromkeys((h if chinh is None else chinh, h, giu, None, 0, 1, 2, 3)) if g not in t.tru]
+        if not ds: return h
+        V = [(t.vet(g) if t.vet is not None else 0.0) for g in ds]; g = next((g for g, z in zip(ds, V) if z < NGUONG), None if h is None else -1)
+        if g == -1 or g is None and V[ds.index(None)] >= NGUONG: g = h if h in ds and V[ds.index(h)] <= min(V) + 1.0 else ds[V.index(min(V))]
+        if g != h: self.thay = True; self.n_thay += 1; self.hen = []; self.sua = None
+        return g
 
     def _nhip(self, t, x, y, giu, now, v):
         self.hen = []; self.giu = giu
