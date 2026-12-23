@@ -40,6 +40,9 @@ def phan_doi(LO, VAY=()):
     return {k: round(v, 1) for k, v in sorted(ra.items())}
 
 
+LOI = 25.0                                                 # px | 0 = ban gia cu, khong co luat 25 px
+
+
 class Than:
     """than nhan vat di theo phim nhu game: dung o tam o khi truoc mat bi chan, lan ben phia lech bi chan thi bi keo ve giua lan, lan minh chan ma lan ben trong thi truot sang"""
     def __init__(s, x, y): s.x, s.y = x, y; s.duoi = set(); s.keo = 0.0
@@ -48,6 +51,11 @@ class Than:
         o = set(o_khung(s.x, s.y)); s.duoi &= o & bom; s.duoi |= {b for b in bom - s.cu if b in o} if hasattr(s, "cu") else o & bom; s.cu = set(bom)
     def di(s, h, q, luoi, bom):
         if h is None or q <= 0: return
+        if LOI and s.duoi:                                       # luat 25 px (do 24/12): ngoai LOI qua dang mien ma chay vao thi dung im o vach 25
+            for b in s.duoi & set(bom):
+                X, Y = b % COT * 40 + 20.0, b // COT * 40 + 20.0; a = (X - s.x) * VEC[h][0] + (Y - s.y) * VEC[h][1]
+                if a >= LOI - .01 and abs((X - s.x) * VEC[h][1]) + abs((Y - s.y) * VEC[h][0]) < LOI: q = min(q, max(a - LOI, 0.))
+            if q <= 1e-9: s.chan25 = getattr(s, "chan25", 0) + 1; return
         c, r = int(s.x // 40), int(s.y // 40); cx, cy = c * 40 + 20, r * 40 + 20; dc, dr = VEC[h]; e = (s.x - cx) * dc + (s.y - cy) * dr
         chan = lambda a, b: not (0 <= a < COT and 0 <= b < HANG) or luoi[b * COT + a] != "0" or (b * COT + a) in bom and (b * COT + a) not in s.duoi
         if e < 0: d = min(q, -e); s.x += dc * d; s.y += dr * d; q -= d      # chua toi giua o: di tu do

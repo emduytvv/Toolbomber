@@ -7,7 +7,8 @@ A = [a for a in sys.argv[1:] if not a.startswith("--")]; D = os.path.dirname(os.
 sys.path[:0] = [G + "/nao_pro", G + "/do_dac/thu_nua_o/di_ray"]; sys.dont_write_bytecode = True
 import ray, lai_ray, mo_phong as mp
 from ray import NO, COT, HANG, VEC, Mang, TheoRay, chong
-V = 333.8; o_khung = ray.o_khung; THUNG = "--thung" in sys.argv      # --thung: thung vo khi trung tia
+V = 333.8; o_khung = ray.o_khung; THA = "--tha" in sys.argv      # --tha: bot tu tha bom o o dang dung khoang 1 giay mot qua, chi khi con loi du >= 0,1 s (de gap luat LOI 25 px quanh qua vua tha)
+THUNG = "--thung" in sys.argv      # --thung: thung vo khi trung tia
 
 
 def canh(seed):
@@ -32,6 +33,7 @@ def phu(luoi, o, tam=6):
 
 def chay(seed, dai=5., kmax=3, bd=.116, kt=.03, toc=1.0, vet=False, moi_nhip=None):
     """mot canh -> (cac khung dinh, nhat ky tung nhip, vet neu can)"""
+    chay.tha = .3; chay.ep = 0; chay.khung = 0
     luoi, s, BB, dich = canh(seed); rd = random.Random(seed + 7); B = mp.Than(s % COT * 40 + 20., s // COT * 40 + 20.); th = TheoRay(); la = lai_ray.LaiRay(True) if mp.HEN else lai_ray.LaiRay(); hl = giu = None; PH = mp.Phim(random.Random(seed + 77), co_hen=mp.HEN); t = tn = 0.; so = 0; hits = []; D_ = []; L = []; con = []; qi = 0; tia = []; P = {}; oan = chay.oan = []
     f = lambda o: P[o] if o in P else P.setdefault(o, phu(luoi, o)); vo = []                  # vo = [(gio, o thung)] thung bi tia cham, sap thanh o trong
     while t < dai:
@@ -57,7 +59,7 @@ def chay(seed, dai=5., kmax=3, bd=.116, kt=.03, toc=1.0, vet=False, moi_nhip=Non
         for z in [z for z in vo if z[0] <= t]: vo.remove(z); luoi = luoi[:z[1]] + "0" + luoi[z[1] + 1:]; P.clear()
         tia = [z for z in tia if z[2] > t]
         hl = PH.khung(t)
-        bom = {z[0] for z in con}; B.bom(bom); B.di(hl, V * mp.KHUNG, luoi, bom); S = chong(B.x, B.y, {o for o, a, b in tia if a <= t <= b})
+        bom = {z[0] for z in con}; B.bom(bom); x0, y0 = B.x, B.y; B.di(hl, V * mp.KHUNG, luoi, bom); chay.khung += 1; chay.ep += hl is not None and abs(B.x - x0) + abs(B.y - y0) < .01; chay.d25 = getattr(B, 'chan25', 0); S = chong(B.x, B.y, {o for o, a, b in tia if a <= t <= b})
         if S >= 316: hits.append((round(t, 3), round(B.x, 1), round(B.y, 1), round(S), th.ly))
         so -= 1
         if so > 0:
@@ -72,6 +74,13 @@ def chay(seed, dai=5., kmax=3, bd=.116, kt=.03, toc=1.0, vet=False, moi_nhip=Non
         kh = [ray._gop(k) for k in kh]
         m = Mang([c == "0" for c in luoi], bom, kh, t, V * toc, {q for q in o_khung(B.x, B.y) if q in bom and q in B.duoi}, luoi); r = th.nhip(m, B.x, B.y, giu, o); h = la.nhip(r, B.x, B.y, giu, t, V * toc)
         if moi_nhip: moi_nhip(m, B.x, B.y, giu, th, r)
+        if THA and t >= chay.tha:
+            b0 = int((B.y + 4) // 40) * COT + int(B.x // 40)
+            if b0 not in bom and luoi[b0] == "0":
+                k2 = [list(k) for k in kh]
+                for q, k in f(b0): k2[q].append((t + 2.975 + .033 * max(k - 1, 0) - bd, t + 2.975 + .033 * max(k - 1, 0) + .55 + kt))
+                m2 = Mang([c == "0" for c in luoi], bom | {b0}, [ray._gop(k) for k in k2], t, V * toc, {q for q in o_khung(B.x, B.y) if q in bom and q in B.duoi} | {b0}, luoi)
+                if m2.thoat(B.x, B.y, giu, None, 400, it_du=.1): con.append([b0, t + 2.975]); chay.so_tha += 1; chay.tha = t + rd.uniform(.6, 1.4)
         if TRANH and (r is None or getattr(th, "tt", "") == "het" or r.bi or r.cuu):           # ray bao HET: tim du (khong tran) thi co loi khong
             m3 = Mang([c == "0" for c in luoi], bom, kh, t, V * toc, {q for q in o_khung(B.x, B.y) if q in bom and q in B.duoi}, luoi); m3.phim_cu = getattr(m, "phim_cu", None)
             if any(z.cho < t + .3 and m3.kiem(z, B.x, B.y, giu=giu)[0] for z in (m3.tim(None, B.x, B.y, giu, bac=b, quay=True) for b in (0, 1, 2)) if z): oan.append(round(t, 3))
@@ -99,13 +108,14 @@ def phan_loai(seed, t0, **kw):
     return "KHONG TRANH DUOC: bom moi %s hien dung luc bat dau bi, noi day vao dot sap no" % moi if moi and k < len(ra) else "TRANH DUOC?: con loi lan cuoi %s s truoc, bat dau bi %s s truoc, khong co bom moi" % (con[-1][0] if con else None, ra[k][0] if k < len(ra) else None)
 
 
+chay.so_tha = chay.tong_ep = chay.tong_khung = chay.tong_25 = 0
 TRANH = "--tranh" in sys.argv                              # --tranh: them cot "bi ma tranh duoc"
 
 
 def main():
     kw = {k: float(v) for k, v in (z.split("=") for z in A[2:])}; kw["kmax"] = int(kw.get("kmax", 3)); C = collections.Counter(); R = []; OAN = []
     for s in range(int(A[0]), int(A[1])):
-        h, D_, _ = chay(s, **kw); C["canh"] += 1; C["nhip BI MA TRANH DUOC"] += len(chay.oan); chay.oan and OAN.append((s, chay.oan[:6])); C["nhip"] += len(D_); C["phim None"] += sum(d[5] is None for d in D_); C["khong tuyen"] += sum(d[4] for d in D_); C["nhip bi"] += sum(d[3] for d in D_); C["nhip do"] += sum(d[1] == "do" for d in D_); dot = []
+        h, D_, _ = chay(s, **kw); C["canh"] += 1; C["khung giu phim ma than khong di"] += chay.ep; C["trong do bi loi 25 px chan"] += chay.d25; C["khung"] += chay.khung; C["nhip BI MA TRANH DUOC"] += len(chay.oan); chay.oan and OAN.append((s, chay.oan[:6])); C["nhip"] += len(D_); C["phim None"] += sum(d[5] is None for d in D_); C["khong tuyen"] += sum(d[4] for d in D_); C["nhip bi"] += sum(d[3] for d in D_); C["nhip do"] += sum(d[1] == "do" for d in D_); dot = []
         for z in h:
             if not dot or z[0] - dot[-1][-1][0] > .1: dot.append([z])
             else: dot[-1].append(z)

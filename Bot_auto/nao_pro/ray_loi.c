@@ -8,6 +8,8 @@
 #define HANG 13
 #define NO 195
 #define INF INFINITY
+#define LOI_BOM 25.0      /* = ray.LOI */
+#define TONG_MAX 2048
 #define NGUONG 316.0
 #define MIEN 5
 #define MAXK 1024
@@ -51,7 +53,7 @@ void nap_luat(const int *cod, const int *con, const int *qz, const int *qm, cons
 /* ---- san */
 typedef struct {
     int vat[NO], bd[NO + 1]; unsigned char mien[NO], bom[NO]; K *kh; double vo[NO], now, v, td, tdg, px[3];
-    signed char *co; int *nn[3]; K **nk[3]; double *sq; int ntg; unsigned char tg[NO + 2][NO]; double tg_toi;
+    signed char *co; int *nn[3]; K **nk[3]; double *sq; int ntg; unsigned char tg[NO + 2][NO]; double tg_toi; unsigned char lm[TONG_MAX];
 } San;
 San *san_moi(const int *vat, const unsigned char *mien, const unsigned char *bom, const int *bd, const double *kh, const double *vo, double now, double v, double td, double tdg, const double *px) {
     San *s = calloc(1, sizeof(San)); memcpy(s->vat, vat, sizeof s->vat); memcpy(s->mien, mien, NO); memcpy(s->bom, bom, NO); memcpy(s->bd, bd, sizeof s->bd); s->kh = chep(kh, sizeof(K) * bd[NO]); memcpy(s->vo, vo, sizeof s->vo);
@@ -59,6 +61,7 @@ San *san_moi(const int *vat, const unsigned char *mien, const unsigned char *bom
     for (int b = 0; b < 3; b++) { s->nn[b] = malloc(4 * TONG); memset(s->nn[b], -1, 4 * TONG); s->nk[b] = calloc(TONG, sizeof(K *)); }
     s->tg_toi = NAN; return s;
 }
+void san_loi(San *s, const unsigned char *lm) { memcpy(s->lm, lm, TONG); }      /* nut nam trong loi cua qua dang mien nao */
 void san_bo(San *s) {
     for (int b = 0; b < 3; b++) { for (int i = 0; i < TONG; i++) free(s->nk[b][i]); free(s->nk[b]); free(s->nn[b]); }
     free(s->kh); free(s->co); free(s->sq); free(s);
@@ -184,7 +187,7 @@ static void cam_doan_bac(San *s, const double *P, int np, int bac, L *z) { cam_d
 /* ---- vet that */
 static void the_gioi(San *s, double toi) {
     if (s->tg_toi == toi) return;
-    unsigned char g[NO]; int co_mien = 0, khac = 0, co_vo = 0; for (int i = 0; i < NO; i++) { g[i] = s->vat[i] == 1 || s->vat[i] == 2 || s->vat[i] == 3; co_mien |= s->mien[i]; co_vo |= s->vo[i] <= toi && s->vo[i] < INF; }
+    unsigned char g[NO]; int co_mien = 0, khac = 0, co_vo = 0; for (int i = 0; i < NO; i++) { g[i] = s->vat[i] == 1 || s->vat[i] == 2 || s->vat[i] == 3; co_mien |= s->mien[i]; co_vo |= s->vo[i] <= toi && s->vo[i] < INF; if (s->mien[i] && s->bom[i]) g[i] = 2; }
     memcpy(s->tg[0], g, NO); s->ntg = 1;
     if (co_mien) { memcpy(s->tg[1], g, NO); for (int i = 0; i < NO; i++) if (s->mien[i]) { s->tg[1][i] = s->bom[i]; khac |= s->bom[i] != g[i]; } if (khac) s->ntg = 2; }
     for (double t = -INF; co_vo;) {                                             /* moi moc no mot san */
@@ -194,10 +197,16 @@ static void the_gioi(San *s, double toi) {
     }
     s->tg_toi = toi;
 }
-static inline int chan(const unsigned char *w, int a, int b) { return a < 0 || a >= COT || b < 0 || b >= HANG || w[b * COT + a]; }
+static inline int chan(const unsigned char *w, int a, int b) { return a < 0 || a >= COT || b < 0 || b >= HANG || w[b * COT + a] == 1; }
 static int vet(double x, double y, int h, double px, const unsigned char *w, double *ra) {
-    int n = 1, dc = VC[h], dr = VR[h]; ra[0] = x; ra[1] = y;
+    int n = 1, dc = VC[h], dr = VR[h], nl = 0; double lx[NO], ly[NO]; ra[0] = x; ra[1] = y;
+    if (memchr(w, 2, NO)) for (int i = 0; i < NO; i++) if (w[i] == 2) { lx[nl] = i % COT * 40 + 20.0; ly[nl++] = i / COT * 40 + 20.0; }
     while (px > 1e-6 && n < 15) {
+        if (nl) {
+            double gan = INF; for (int i = 0; i < nl; i++) { double a = (lx[i] - x) * dc + (ly[i] - y) * dr; if (a >= LOI_BOM - 0.01 && fabs((lx[i] - x) * dr) + fabs((ly[i] - y) * dc) < LOI_BOM) gan = be(gan, a - LOI_BOM); }
+            if (gan <= 0.01) break;
+            if (gan < px) px = gan;
+        }
         int c = fdiv40(x), r = fdiv40(y); double e = (x - c * 40 - 20) * dc + (y - r * 40 - 20) * dr, d;
         if (e < 0) { d = be(px, -e); x += dc * d; y += dr * d; px -= d; ra[2 * n] = x; ra[2 * n++ + 1] = y; continue; }
         double le = h < 2 ? y - r * 40 - 20 : x - c * 40 - 20; int g = le > 0 ? 1 : -1, bc = h < 2 ? c : c + g, br = h < 2 ? r + g : r, ket = chan(w, bc, br) || chan(w, bc + dc, br + dr);
@@ -434,7 +443,7 @@ static void mo_nut(Tim *q, int k) {
     int cn = co_(s, n), dau = cha < 0, ct = n >= NO && n < _Gn && h < 4 && con_toi(s, n, h); if (cat && n >= _Gn && cn == 1) cat = 0;
     double sn = som_quanh(s, n), v = s->v;
     for (int i = 0; i < SO_KE[n]; i++) {
-        Canh *e = &KE[4 * n + i]; int m2 = e->m, cm = co_(s, m2), giua = 0; if (!cm || (cm == 2 && cn != 2 && !dau)) continue;
+        Canh *e = &KE[4 * n + i]; int m2 = e->m, cm = co_(s, m2), giua = 0; if (!cm || (cm == 2 && cn != 2 && !dau) || (s->lm[m2] & ~s->lm[n])) continue;
         if (e->h == (h ^ 1) && ct) continue;
         if (n >= _Gn && cn > 1 && !qua(s, n, h, e->h)) continue;
         if (n < NO) { if (!qua_o(s, n, h, e->h)) continue; }

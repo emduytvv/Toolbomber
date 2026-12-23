@@ -64,6 +64,7 @@ class LaiRay:
         """phím h bị bác: phím khác qua được thước vệt thật, ưu tiên phím chính của tuyến, phím đang giữ, đứng yên. Không phím nào qua thì phím ít hại nhất trong các phím không bị nơi gọi bác"""
         chinh = t.d[min(t.k, len(t.d) - 1)].h; ds = [g for g in dict.fromkeys((h if chinh is None else chinh, h, giu, *(() if chinh is None else (chinh ^ 1,)), None, 0, 1, 2, 3)) if g not in t.tru]
         if not ds: return h
+        if t.di_that is not None: ds.sort(key=lambda g: g is not None and t.di_that(g, 8.0) < 2.0)      # phím đâm vào vật cản / lõi bom = đứng: xếp sau cùng
         V = []
         for g in ds:
             V.append(t.vet(g) if t.vet is not None else 0.0)
