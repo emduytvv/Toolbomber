@@ -153,7 +153,7 @@ class NaoRay(NaoPro):
     rs = None
     def xoa(self):
         super().xoa(); self.q_cu = self.cho_tha = None; self.giu_mat = (-9.0, None)
-        self.rs = SimpleNamespace(bat=False, noi=NoiRay(), phim=None, duyet={}, nho={}, chu="cu", cuu=None, da_lai=False, t_ep=-9.0, t_cuu=-9.0)
+        self.rs = SimpleNamespace(bat=False, noi=NoiRay(), phim=None, duyet={}, nho={}, chu="cu", cuu=None, da_lai=False, t_ep=-9.0, t_cuu=-9.0, tt_gap="")
 
     def _ray_viec(self): return (self.tsp["nua_o"].get("ray") or {}).get("viec") or ()
     def _ray_lai(self):
@@ -208,12 +208,12 @@ class NaoRay(NaoPro):
 
     # ---- duyet phim
     def _ray_quet(self, san, M, x, y, giu, h):
-        """hai thuoc: quet phim cua NaoPro (nha phim cu o moi moc, toc cao nhat) va vet that co keo / truot; may dung sat o truoc mat thi thu ca luc no vua tha bom o do"""
+        """hai thuoc: quet phim cua NaoPro (nha phim cu o moi moc, toc cao nhat) va vet that co keo / truot; may cach o truoc mat < 60 px (kip toi trong ~0,15 s ke ca tre vi tri) thi thu ca luc no vua tha bom o do"""
         if self.dnc and self.dno and not duong_nc.quet_phim(san, self.dnc, self.cua.nl, self.dno, x, y, san.v, giu, h, san.now, max(self.dt_mau, self.dnc["nhip_dai"]))[0]: return "quet"
         if NoiRay.vet(M, x, y, giu, h) >= ray.NGUONG: return "vet"
-        if h is not None:
-            c, r = int(x // 40) + ray.VEC[h][0], int(y // 40) + ray.VEC[h][1]; j = r * ray.COT + c
-            if 0 <= c < ray.COT and 0 <= r < ray.HANG and M.vat[j] == 0 and any(abs(n.x2 - c * 40 - 20) < 26 and abs(n.y2 - r * 40 - 20) < 26 for n in self.ban.may if n.song and not n.guc and not n.nhot) and NoiRay.vet(M, x, y, giu, h, j) >= ray.NGUONG: return "bit"
+        for g in {h, giu} - {None}:                                          # o truoc mat theo phim moi va theo phim cu con an
+            c, r = int(x // 40) + ray.VEC[g][0], int(y // 40) + ray.VEC[g][1]; j = r * ray.COT + c
+            if 0 <= c < ray.COT and 0 <= r < ray.HANG and M.vat[j] == 0 and any(max(abs(n.x2 - c * 40 - 20), abs(n.y2 - r * 40 - 20)) < 60 for n in self.ban.may if n.song and not n.guc and not n.nhot) and NoiRay.vet(M, x, y, giu, h, j) >= ray.NGUONG: return "bit"
         return ""
 
     def _ray_duyet(self, x, y, h, san):
@@ -285,11 +285,11 @@ class NaoRay(NaoPro):
                 o = NoiRay.cac_o(t)[-1][0] if t is not None else i0
                 if self.now - rs.t_cuu > 0.5: self.sk("ray_gap", gio=round(self.ban.mau.gio, 2), tt=tt, o=i0, toi=o, huong=u)
                 rs.t_cuu = self.now; self.dang = ("cho", o); return QuyetDinh(u, False, "cho", o, (i0, o) if o != i0 else (i0,), (o,), 1, 0.0, False, suat, 0, "ray: lối sống trên sân gấp" if tt == CO else "ray: chưa tìm xong, giữ lối đang có", "ray_gap" + (":" + vi if vi else ""))
-        rs.cuu = (h, t) if t is not None and t.cuu else None; return super()._cuu_nguy(x, y, giu, suat, v, vi)
+        rs.cuu = (h, t) if t is not None and t.cuu else None; rs.tt_gap = tt; return super()._cuu_nguy(x, y, giu, suat, v, vi)
 
     def _cuu_diem(self, x, y, giu, suat, v, vi=""):
         rs = self.rs
         if rs.bat and rs.cuu is not None:                                    # het loi that: tuyen cuu cua ray (it giay trong tia nhat)
             h, t = rs.cuu; i0 = o_cua(x, y); o = NoiRay.cac_o(t)[-1][0]; return QuyetDinh(h, False, "cuu_nguy", o, (i0, o), (o,), 2, 0.0, False, suat, 0, "HẾT ĐƯỜNG: tuyến cứu theo ray", "het_duong" + (":" + vi if vi else ""))
-        if rs.bat: self.sk("cuu_cu", gio=round(self.ban.mau.gio, 2), o=o_cua(x, y), vi=vi); rs.da_lai = False      # luoi cuoi: moi lan dung DEM LA LOI
+        if rs.bat: self.sk("cuu_cu", gio=round(self.ban.mau.gio, 2), o=o_cua(x, y), vi=vi, ray=rs.tt_gap); rs.da_lai = False      # luoi cuoi: moi lan dung DEM LA LOI
         return super()._cuu_diem(x, y, giu, suat, v, vi)

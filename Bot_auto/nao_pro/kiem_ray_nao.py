@@ -1,5 +1,5 @@
 """Ca RAY cua goi noi ray vao nao: python nao_pro/kiem_pro.py --ray. RAY-T1: khoa tat / bat chon dung lop. RAY-T2: than trong ban co va vat (do/va_vat.py) di dung bon ca cat, truot, mien bom.
-BUOC 1 (lai ne / mua): RAY-04, 07, 08, 09, 13, 17, 19, L1, L2, L3. "ĐỢI" = ca phu thuoc loi chua sua cua ray.py (in ra, khong tinh la SAI); ban ray moi toi thi dat DOI_RAY = False."""
+BUOC 1 (lai ne / mua): RAY-04, 07, 08, 09, 13, 17, 19, 19b, L1, L2, L3, P1. "ĐỢI" = ca phu thuoc loi chua sua cua ray.py (in ra, khong tinh la SAI); ban ray moi toi thi dat DOI_RAY = False."""
 DOI_RAY = True
 import os, subprocess, sys
 D = os.path.dirname(os.path.abspath(__file__))
@@ -230,6 +230,31 @@ def kiem_buoc1():
                     d = T * k / 60; u, w = va_vat.di(u, w, giu if d < tre else h, 333.8 * T / 60, s.s["luoi"], set()); lon = max(lon, ray.chong(u, w, [z for z in ray.o_than(u, w) if any(p <= t + d <= q for p, q in n.san.khoang[z])]))      # theo dung lich cua san dang xet (het loi thi la san gap)
                 if lon >= 316: hong.append((lan, chan, loai, round(dx, 1), round(dy, 1), giu, h, tre, round(lon)))
     xem(f"RAY-19 cửa phím quanh ô 97 (chặn 112 / 98 / 82 / 113..., tia sau 0-120 ms, 3 mức trễ): {cho_} phím được cho, {bac} bị bác, vệt thật < 316 ở mọi phím được cho", not hong and cho_ > 150 and bac > 150, len(hong), hong[:6])
+    # ---- 19b: may dung canh o truoc mat, tha bom o do giua luc giu phim: than khong duoc truot / keo vao tia
+    hong = []; cho_ = bac = 0
+    for lan in range(160):
+        x0, s_ = tam(7, 6)[0], rd.choice((1, -1)); doc = rd.random() < 0.6; h0 = rd.choice((2, 3)) if doc else rd.choice((0, 1)); x, y = (x0 + 17 * s_, tam(7, 6)[1] + rd.uniform(-19, 19)) if doc else (x0 + rd.uniform(-19, 19), tam(7, 6)[1] + 8.5)
+        c, r = int(x // 40) + va_vat.VEC[h0][0], int(y // 40) + va_vat.VEC[h0][1]
+        if va_vat.de(x, y, c, r): continue
+        t = rd.choice((-0.05, 0.03)); L = {i(7 + s_, q): [(t, 0.7)] for q in range(HANG)} if doc else {i(q, int(y // 40) + 1): [(t, 0.7)] for q in range(COT)}
+        s = San1(x, y, L, may=((c, r), (14, 12))); giu = rd.choice((None, h0, h0 ^ 1)); s.buoc(giu, 0.0001); n = s.n
+        if n.san is not n.cua.san: continue
+        for h in (None, 0, 1, 2, 3):
+            if not n._ray_duyet(x, y, h, n.san)[0]: bac += 1; continue
+            cho_ += 1
+            for tre in TRE3 if giu != h else (0.0,):
+                for hien in (0.0, 0.02, 0.05):
+                    u, w = x, y; t = s.s["t"]; T = tre + 0.0585; lon = 0.0
+                    for k in range(60):
+                        d = T * k / 60; u, w = va_vat.di(u, w, giu if d < tre else h, 333.8 * T / 60, s.s["luoi"], {r * COT + c} if d >= hien else set()); lon = max(lon, ray.chong(u, w, [z for z in ray.o_than(u, w) if any(p <= t + d <= q for p, q in n.san.khoang[z])]))
+                    if lon >= 316: hong.append((lan, doc, (round(x - x0, 1), round(y - 260, 1)), giu, h, tre, hien, round(lon)))
+    xem(f"RAY-19b máy đứng ngay trước mặt thả bom giữa lúc giữ phím (hiện sau 0 / 20 / 50 ms), làn bên đang cháy: {cho_} phím được cho, {bac} bị bác, thân không bị trượt vào tia", not hong and cho_ > 60 and bac > 60, len(hong), hong[:6])
+    # ---- P1: tu GIUA o, tia chu thap cua o minh sau 0,19 s (canh sau khi nem Phi tieu, 161448): di ra theo ray, khong cham
+    kq = []
+    for tre in TRE3:
+        for con in (0.19, 0.25):
+            L = {**{i(5, q): [(con, con + 0.7)] for q in range(HANG)}, **{i(q, 6): [(con, con + 0.7)] for q in range(COT)}}; s = San1(cx, cy, L); V = s.chay(con + 0.3, None, tre); kq.append((con, tre, max(v[5] for v in V), sum(v[4] == "cuu_nguy" for v in V)))
+    xem("RAY-P1 đứng giữa ô, tia chữ thập qua ô mình sau 190 / 250 ms: thoát theo ray, chồng < 316, không cứu nguy", all(k[2] < 316 and not k[3] for k in kq), "(còn s, trễ phím, px² lớn nhất, nhịp cứu nguy)", kq, doi=True)
     # ---- 09: doi tren duong. Ban ray 27ff8c1 chua co luat dung < 0,1 s
     kq = []
     for doi in (0.06, 0.125, 0.25):
