@@ -65,6 +65,7 @@
   - Đang chạy: Codex SỬA `01a2a06b-bdcf-7aa0-8a4d-ab21d2520238` (đề `tai_lieu/de_bai/codex_sua_di_khe.txt`, cây `scratchpad/wt_sua_khe` nhánh `di-khe-sua`, từ `e3651dc`) → `..._di_khe_sua1.md`; lọc NỀN lại `kiem_nhanh/20261223_0815_nen` vì trận giả vừa sửa ô bom rơi theo (x, y + 4): số lọc trước 08:10 KHÔNG so được với số sau.
   - Lọc `0705_dikhe` (4a0ebf0 bật, trận giả cũ): dính 0, hết đường 0, diễn tập sạch; gốc nối 74/210 → 53/214 (tụt), quả nối 141 → 147, vòng 2 quả 35 → 36: agent `a8b07e0fb67166440` đang lần vết.
   - Kế: sửa xong → lọc → NỐI phiên soi `01a2a046…` vòng 2 → sạch thì lô 27 = 3 trận chỉ bản mới, so lô 26.
+- **~08:20: gói 2 NỐI lượt 3 = nhánh `nua-o-goi2-tach` `d2be519` (công tắc TẮT, CHƯA gộp).** Agent báo: 458 cảnh ba mốc, vòng 2 quả 92 → 122 (z +2,6), dính 0 → 0, hết đường 7 → 4; bàn tay 351/351 cả tắt lẫn bật. Chốt ăn mất lợi = "mất mục tiêu thì rời ngay", đã thu hẹp. Số trên bàn giả CŨ (trước sửa ô bom 08:10): phải đo lại. Vào sau `di_khe`, thành lô riêng.
 
 ## ★ ĐỔI MÁY 22/12/2026 ~16:45 — ĐỌC MỤC NÀY TRƯỚC (người dùng sang máy Mac kia)
 
