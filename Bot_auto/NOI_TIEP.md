@@ -1,4 +1,4 @@
-# NỐI TIẾP · não chuyên nghiệp HLM36 · cập nhật 23/12/2026 21:50 (các mục "16:30" → "21:50" trong khối 14:45 là mới nhất)
+# NỐI TIẾP · não chuyên nghiệp HLM36 · cập nhật 23/12/2026 22:25 (các mục "16:30" → "22:25" trong khối 14:45 là mới nhất)
 
 Đọc file này trước, rồi [CLAUDE.md](../CLAUDE.md) và [CHOT.md](CHOT.md) (mục 3; mục 4 các dòng 21–22/12 về nửa ô). Bản trước: `git show 40bbca6:Bot_auto/NOI_TIEP.md` (từng mốc giờ đêm 21 → sáng 22/12).
 
@@ -142,6 +142,14 @@ Soi vòng 3 (cuối) của cả hai: cần Codex (nối phiên soi `01a2a19c…`
 - **Đã giao 21:45:** người dựng `a29deee02feb8a06b`: làm phần ĐI cho ổn (đứng yên 10–15 % → tách lý do, đưa về gần 0; đích nhảy → giữ đoạn đầu tuyến; đổi chủ phím; vào ô đích mà không thả; C0; lõi C khi có bằng chứng) → nộp bản ứng viên + bảng cổng · người sửa ray `af5afb2b9de10bf5c`: C0, bằng chứng lõi C = Python, giờ tính, lệch xuống ~6 px lúc chạy ngang, đứng yên phần do ray; không làm tiếp phần chỉ phục vụ nối.
 - **Codex soi code phần ghép** (`fd7c165`) đang chạy: PID 3640, phiên `01a2a358-fe01-7151-8988-571fca5867c2` (mục 7).
 - **Đường tới lô 28:** bản ứng viên của người dựng + bản ray cuối (C0, lõi C đã chứng minh) → Claude chính phán báo cáo Codex, giao sửa (phiên Codex KHÁC hoặc người dựng), bàn tay + `VA_VAT=1 KQ_NEN=do_dac/ban_ghi/kiem_nhanh/20261223_1640_vavat_nen bash cham/kiem_nhanh.sh <KQ> 2` từ cây `noi-ray` → 1 trận tập xác nhận → **LÔ 28 = 3 trận** (`cd <cây noi-ray>/Bot_auto && CONG_CHO=3600 RAY_BAT=1 RAY_VIEC=cho,mua,don,nhat,farm RAY_CUA=1 RAY_MON=1 python3 do_dac/chay_roi.py <log> bash /Users/duy/Toolbomber/Bot_auto/do_dac/cong_tran.sh $HOME/SacNuocAutoClick/.venv/bin/python -u nao_pro/vong_pro.py --choi 10274 --so 3`) → chấm `cham/do_ray.py` + `cham/bang_diem.py` + bảng từng món → SLIDE PDF kết quả cho người dùng xem trận và duyệt.
+
+**22:25 CODEX SOI CODE PHẦN GHÉP (vòng 1, `fd7c165`) = (B): "chưa bật lô 28"; 4 lỗi AN TOÀN + đứng / thả / giờ** (commit `16cdda0`; `tai_lieu/phan_tich/20261223_noi_ray_code_soi1.md` có phán quyết)
+- Đạt: khoá tắt = nền (6 / 6 tổ hợp); một hướng mỗi nhịp; Đinh 9 / 9 khớp tâm.
+- **NẶNG an toàn (cổng lô 28):** #10 `_ray_thoat` dùng kết quả NHỚ qua nhịp cho cả xác nhận bắt buộc (nhớ báo CÓ, tìm mới HẾT) · #9a cửa đi của ray bỏ `qua` + `cam_qua` · #8 phím đã nhích / thay được miễn `phim_song`, thiếu bậc C0, cứu gấp lui sớm · #7 thử bịt chỉ khi máy gần (ca dựng có tia sát làn trượt: 330 px²; Claude chính RÚT phần đã duyệt "kiểu gần").
+- **NẶNG khác:** #17a hẹn 300 ms đặt lại MỖI nhịp trong ô thả (bỏ thì nhả 278 → 138 nhịp) · #16 chọn ô thả không có lối · #19 giờ tính · #22 Bóng điều khiển rơi sang ô bên vì phím còn giữ (T3 giây 54,22) · #27 rời vạch lúc bộ lái cũ giữ phím.
+- **#13 ĐÍNH CHÍNH:** "tổng bom đặt 34" (trận tập 3) là bộ đếm `nao/mo_xe.py` chỉ đếm một kiểu bóng; thật là 68 ID bóng mình (T1 / T2: 118 / 72). Câu "trận 3 đặt ít bom hơn" Claude chính đã nói với người dùng là SAI → đã đính chính. Ghi nợ sửa bộ đếm.
+- **Ai sửa:** người dựng `a29deee02feb8a06b` (đang viết lại đúng các hàm đó; lệch quy trình "sửa = phiên Codex khác", đã ghi trong phán quyết). Nhóm A (an toàn) xong → NỐI phiên Codex soi `01a2a358-fe01-7151-8988-571fca5867c2` soi lại (cú pháp nối ở mục 7; phải gọi skill `codex-soi` trước, dấu dùng 2 giờ từ ~21:45).
+- **Lô 28:** đợi nhóm A + Codex soi lại + bản ray cuối (C0, lõi C có bằng chứng) + 1 trận tập xác nhận.
 
 **Việc kế (tự làm, không hỏi giữa chừng)**
 1. Agent va vật xong → đọc bảng luật (câu 5), GỬI cho agent gói 1b (SendMessage `af5afb2b9de10bf5c`) để áp vào bảng cấu hình và chạy lại + làm video; cập nhật B1 của thiết kế.
