@@ -10,6 +10,7 @@
 | Gom điều chốt vào thiết kế | `a7854ca10909ce43b` | `tai_lieu/de_bai/agent_thiet_ke_di_ray_gom.md` | `tai_lieu/thiet_ke/di_theo_ray.md` |
 | Gói 0: thước NHÁP (chỉ đọc bản ghi) | `a5bc09144cf71ddf5` | `tai_lieu/de_bai/agent_thuoc_ray_nhap.md` | `do_dac/thu_nua_o/di_ray/do_ray_nhap.py` |
 
+**~16:40:** thiết kế đã gom (commit `12dc93c`), Codex ĐANG SOI (phiên `01a2a19c…`, PID bọc 53630). Thước nháp đã nộp `do_dac/thu_nua_o/di_ray/do_ray_nhap.py` (lô 27: đổi hướng 18,3 / s; đoạn thẳng 8,6 px; rời đường KHÔNG LÝ DO 357 lần = 57,8 / phút theo luật mới, không phải 149; "mấy ô thì rời một lần" 3,9 ô, lô 26 là 2,0), agent đang đọc thêm tin bổ sung rồi báo lại; Claude chính CHƯA duyệt, chưa vào `cham/`. Gói 1 còn chạy.
 Khi nộp: (1) thiết kế gom xong → Claude chính GỌI skill `codex-soi` rồi cho Codex soi thiết kế; (2) thước nháp → Claude chính duyệt, sửa, chép vào `cham/do_ray.py`; (3) gói 1 → Claude chính MỞ ảnh / video kiểm, đọc số (số lần >= 316 px² phải 0), commit ở nhánh `di-ray`, rồi đưa người dùng xem video và BÀN trước khi qua gói 2. Chưa gói nào đụng não đang đánh. Bộ canh CPU `giu_cpu.py` bật ~16:05, PID 52288, 6 giờ. Mọi agent từ nay Opus high (CLAUDE.md).
 
 ## ★ 23/12 ~15:50 — MỌI CÂU CÁCH CHƠI CỦA "ĐI THEO RAY" ĐÃ CHỐT; CHƯA CODE, chờ người dùng bảo bắt đầu
@@ -377,6 +378,7 @@ Nguyên nhân đọc từ `nao_pro/di_khe.py` (bản 76d4c56):
 - Dựng và đánh trận TẬP phòng khoá thì chủ động làm, không hỏi. Chỉ tập trên HLM36 (và xyztt).
 
 ## 7. Phiên Codex (nối, không mở mới)
+- **23/12 ~16:40, soi THIẾT KẾ đi theo ray (vòng 1):** `01a2a19c-d0df-75b1-b43a-80738c754541`, đề `tai_lieu/de_bai/codex_soi_thiet_ke_di_ray.txt`, log `do_dac/ban_ghi/codex_log/soi_thiet_ke_di_ray.log`, báo cáo `tai_lieu/phan_tich/20261223_thiet_ke_di_ray_soi1.md`. Nối phiên này cho các vòng soi lại thiết kế / code ray. (Lần chạy đầu hỏng vì `codex` là hàm zsh: phải gọi đường dẫn đầy đủ + `-s workspace-write`, như dòng "MÁY MỚI" dưới.)
 - **MÁY MỚI:** soi gói 2 nối: `01a2a084-acb9-72f0-b204-d4b20c5b0e4d`.
 - **MÁY MỚI:** sửa `di_khe`: `01a2a06b-bdcf-7aa0-8a4d-ab21d2520238`.
 - **MÁY MỚI, tài khoản 23/12 ~07:20:** soi `di_khe` (nối phiên này cho các vòng soi lại): `01a2a046-9928-7ea1-b31b-40fafbe4e0b1`.
