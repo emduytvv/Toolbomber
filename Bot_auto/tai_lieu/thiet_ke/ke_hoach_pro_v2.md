@@ -21,7 +21,7 @@ Nguồn: [thao_luan_slide_20261220.md](thao_luan_slide_20261220.md) (mục 5 là
 - **Không kết luận bằng thắng / thua của 3 trận** (mẫu quá ít): so bằng những thứ xảy ra hàng chục lần mỗi trận. Số lưng chừng thì đánh thêm 3 trận, script đếm thêm, Codex chỉ soi pha xấu mới.
 - **Kiểm trong máy (phòng giả) chỉ để lọc lỗi, không đúng 100 %** (người dùng 20/12 ~14:20): mỗi vòng sửa 40 lượt diễn tập chạy 4 luồng song song (2 luồng khi người dùng đang trong trận game khác), cộng bàn cảnh 187 cảnh + bàn có lag; 160 lượt chỉ 1 lần trước khi chốt bước; không chạy cùng lúc trận thật. **Agent không ngồi chờ phép kiểm dài**: cho chạy rời, báo lại, nghỉ; Claude chính đặt lệnh chờ nền rồi gọi lại. Luật này cũng ghi ở CLAUDE.md.
 - **Sau khi agent Opus soát quy trình (20/12 ~14:35, [20261220_soat_quy_trinh.md](../phan_tich/20261220_soat_quy_trinh.md)), người dùng chốt ~14:45:**
-  - **Mỗi lô thử = 6 trận, XEN KẼ bản cũ và bản mới** (3 + 3, cùng buổi, cùng điều kiện máy), thay cho 3 trận bản mới.
+  - (ĐÃ BỎ 21/12, nhắc lại 23/12: nay 3 trận CHỈ bản mới, so số đã có, CHOT mục 3) **Mỗi lô thử = 6 trận, XEN KẼ bản cũ và bản mới** (3 + 3, cùng buổi, cùng điều kiện máy), thay cho 3 trận bản mới.
   - **Trước mỗi lô tool tự kiểm máy** (tải, game khác đang mở, mạng, đúng nick, đúng kênh). **Máy bận thì BÁO người dùng để họ tắt bớt**, không lặng lẽ chờ, không đánh bừa.
   - **Thước chấm phải NHIỀU thông số** (người dùng: "phải nhiều thông số hơn chứ"), không chỉ 1–2 ngưỡng. BẢNG ĐIỂM bản làm việc (in cho bản cũ và bản mới cạnh nhau):
     - Kết quả: thắng / thua, hạ mấy máy, hạ máy đầu ở giây nào, thắng ở giây nào.

@@ -49,7 +49,7 @@
   | Nhốt do bom mình / phút | 2,42 | 1,33 |
   | Máy chết / thắng | 8 / 0 | 7 / 0 |
   | Sân ≤ 14 thùng (giây) | 40, 53, 31, 33 | 35, 30, 40, 36 |
-- **~04:28: GÓI 2 NỐI xong + gộp (c5d68e6, mọi công tắc TẮT).** Bộ ba `tron_diem` + `tha_khe` + `hen_chac`: 458 cảnh giả vòng 2 quả 93 → 131 (z +3,0), quả cuối 144/250 → 200/307, hết đường 6 → 4, dính 0; nửa ô không tăng. Bản thử = nhánh `thu-noi-3` `3487a29` (bật bộ ba). Đang lọc `kiem_nhanh/20261223_0425_noi3`; agent soi `ad1b3062033827dcb` → `tai_lieu/phan_tich/20261223_goi2_noi_soi1.md`. Sạch → **lô 27 xen kẽ `--cu c5d68e6 --moi 3487a29 --so 12`** (nối nhiễu lớn nên ≥ 6 trận mỗi bên).
+- **~04:28: GÓI 2 NỐI xong + gộp (c5d68e6, mọi công tắc TẮT).** Bộ ba `tron_diem` + `tha_khe` + `hen_chac`: 458 cảnh giả vòng 2 quả 93 → 131 (z +3,0), quả cuối 144/250 → 200/307, hết đường 6 → 4, dính 0; nửa ô không tăng. Bản thử = nhánh `thu-noi-3` `3487a29` (bật bộ ba). Đang lọc `kiem_nhanh/20261223_0425_noi3`; agent soi `ad1b3062033827dcb` → `tai_lieu/phan_tich/20261223_goi2_noi_soi1.md`. (kế hoạch lô 27 xen kẽ cũ: BỎ, xem dòng mới nhất.)
 - ~04:29: soi Đinh góc XONG = (B), không có lỗi NẶNG chặn đánh tập. Nợ trước khi đánh NGƯỜI: 3 mục VỪA trong `tai_lieu/phan_tich/20261223_dinh_goc_soi1.md` (nổ lây ô bên lúc đứng góc; máy sát ô bên khi bấm Đinh; tia hàng dưới chạm thân mà không thấy).
 - ~04:55: lọc bản nối `3487a29` KHÔNG sạch: dính 1 (232433 g95,05), hết đường 3 (232433 g94,94; 232748 một cảnh; 060434 g29,81 pha farm); nối lên (gốc 35,2 → 40,5 %, quả cuối 52,6 → 59,1 %). Giao lại agent gói 2 `adcf345296014518c` sửa. CHƯA đánh lô 27.
 - **Đang chạy ~04:16:** agent soi Đinh góc `a1dcde867e5f3f8c4` (Claude thay Codex) · agent gói 2 nối `adcf345296014518c` · agent LÕI ĐI NỬA Ô viết lại `a8b07e0fb67166440` (đề `tai_lieu/de_bai/agent_di_khe_loi_moi.md`: mặc định là khe; gốc cũ: `chon_huong` lệch > 6 px là lái về tâm). Người dùng đi ngủ ~04:15, dặn cứ làm. Vào lô dùng `do_dac/vao_lo.sh` (giữ chỗ + tự đăng nhập lại).
@@ -60,7 +60,7 @@
   - Chưa đạt: 3 lần sạch → dính ở 060749 lúc phím trễ 2–3 nhịp (2 lần ở nền nối tắt là nhánh "chạm Ghost" có sẵn chạy vào ô đang cháy); 47 ca bàn tay SAI lúc bật chưa lần vết từng ca. Lúc tắt: 360 đạt, 0 sai.
   - Đang chạy: lọc bản bật (`thu-di-khe` `4e249f0`) → `kiem_nhanh/20261223_0705_dikhe`; agent viết `a8b07e0fb67166440` sửa hai chỗ dính; agent soi độc lập `a991282da712ccc3f` (đề `tai_lieu/de_bai/soi_di_khe_claude.md`) → `tai_lieu/phan_tich/20261223_di_khe_soi1.md`.
   - Lọc bản nối 4 (`20261223_0635_noi4`): 187 cảnh 0 / 0, diễn tập hết đường 1, bàn tay lúc bật 6 SAI → agent `adcf345296014518c` đang làm rõ. Bản nối vào SAU `di_khe`.
-  - Kế: ba việc trên sạch → gộp → **lô 27 xen kẽ, cũ = bot-auto hiện tại, mới = + di_khe, 12 trận**. Canh: dính, `ket_ranh`, `pro_o_ngo` (bom rơi sai ô), vòng 2 quả.
+  - Kế: ba việc trên sạch → gộp → **lô 27 = 3 trận CHỈ bản mới (+ di_khe), so với lô 26 (não hiện tại, đã có số cùng máy); KHÔNG xen kẽ, KHÔNG đánh lại bản cũ (CHOT mục 3)**. Canh: dính, `ket_ranh`, `pro_o_ngo` (bom rơi sai ô), vòng 2 quả.
 
 ## ★ ĐỔI MÁY 22/12/2026 ~16:45 — ĐỌC MỤC NÀY TRƯỚC (người dùng sang máy Mac kia)
 
