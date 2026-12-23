@@ -348,6 +348,9 @@ def kiem_buoc23():
     xem("RAY-10 sân 15 → 14 thùng lúc có hẹn, đã bấm một quả, đang bay, đang Đinh lướt: ray bật đúng nhịp đó, không mất hẹn, đang bay / lướt thì bài ấy giữ phím", all(not k[1] and k[2] and k[4] and k[6] for k in kq) and kq[2][3] == "nhay" and kq[3][3] == "dinh" and kq[2][5] == kq[3][5] == "cu", kq)
     s = San1(cx + 17, cy, {}, viec=HET_VIEC); n = s.n; s.buoc(2); n.giu_mat = (n.now + 9, 1); n.cho_tha = (1, "mua", 1, None); t = n.rs.noi; n.xoa()
     xem("RAY-11 đổi trận: q_cu, giu_mat, cho_tha và tuyến ray của trận cũ bị xoá, ray tắt tới khi sân mới còn ≤ 14 thùng", n.q_cu is None and n.cho_tha is None and n.giu_mat[1] is None and not n.rs.bat and n.rs.noi is not t and n.rs.noi.theo.t is None, n.q_cu, n.giu_mat, n.rs.bat)
+    H = [list("." * COT) for _ in range(HANG)]; H[6][11] = "x"; H[2][2] = "x"
+    s = San1(cx, cy, {}, H=["".join(z) for z in H], bong=[(9, 6, 2.6, 5), (2, 4, 0.5, 5)], viec=HET_VIEC); s.buoc(2); a = s.n.thung_sap_vo()
+    xem("RAY-T4 danh sách thùng sắp vỡ lấy từ lịch nổ: thùng trong tầm quả nổ sau 0,4 s có, thùng của quả còn 2,5 s thì chưa", list(a) == [i(11, 6)] and 0 < a[i(11, 6)] - s.n.now < 0.5, a, s.n.now)
     # ---- 18: mat phim giua chung (bang V / nha het): nhan lai tu mau that
     s = San1(cx + 17, cy, {i(5, q): [(0.35, 1.0)] for q in range(HANG)}, viec=HET_VIEC); V = s.chay(0.05, 2)
     for _ in range(12): s.buoc(None)                                         # 0,1 s phim bi nuot, than dung yen
