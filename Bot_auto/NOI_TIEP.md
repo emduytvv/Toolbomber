@@ -1,4 +1,4 @@
-# NỐI TIẾP · não chuyên nghiệp HLM36 · cập nhật 23/12/2026 18:50 (các mục "16:30" → "18:50" trong khối 14:45 là mới nhất)
+# NỐI TIẾP · não chuyên nghiệp HLM36 · cập nhật 23/12/2026 19:40 (các mục "16:30" → "19:40" trong khối 14:45 là mới nhất)
 
 Đọc file này trước, rồi [CLAUDE.md](../CLAUDE.md) và [CHOT.md](CHOT.md) (mục 3; mục 4 các dòng 21–22/12 về nửa ô). Bản trước: `git show 40bbca6:Bot_auto/NOI_TIEP.md` (từng mốc giờ đêm 21 → sáng 22/12).
 
@@ -103,6 +103,14 @@ Soi vòng 3 (cuối) của cả hai: cần Codex (nối phiên soi `01a2a19c…`
 - Đã giao agent `af5afb2b9de10bf5c` sửa (N1, N2, N4, N3, V1–V3, rồi N5) + cổng thêm "bí mà tránh được" = 0; xong thì soi VÒNG 3 (cuối) bằng agent `a354eafa19313158f`. Đã báo người dựng `a29deee02feb8a06b` các điều cần tránh khi đọc số.
 - **Quyết định:** LÔ 28 đợi ray sửa + soi vòng 3. TRẬN TẬP 4 máy Cực khó bật ray vẫn chạy ngay khi bước 1 nối não đóng được (ghi rõ "ray còn N1–N5").
 - Nhánh `noi-ray`: `61dcc5a` (18:12) đã đổi sang ray `9d1adb8`, `NoiRay` gọi API thật, một thước `vet_chong` chung, xin phím khác khi cửa bác; đang chạy lọc cảnh con để đóng bước 1.
+
+**19:40 TRẬN TẬP ĐẦU TIÊN BẬT RAY (4 máy Cực khó): THẮNG, 58,2 % TRÊN ĐƯỜNG, DÍNH 2** (commit `20ef579`)
+- Bản: `noi-ray` `07621bd` (bước 1, CHƯA đạt cổng bàn lọc: 187 cảnh dính 1, hết đường 5 so với nền 2, gốc nối 29,6 so với 34,4 %), `RAY_VIEC=cho,mua`, ray `9d1adb8` (còn N1–N5). Nối, đòn lẻ, nhặt, farm vẫn do bộ lái cũ.
+- Bản ghi `do_dac/ban_ghi/20261223_192420_pro.jsonl.gz`; bảng `tap_ray_1_thuoc.txt`, `tap_ray_1_bang_diem.txt`; log `tap_ray_1.log`. Trận sạch.
+- **Số:** % thời gian trên đường **58,2** (lô 27: 45,3; lô 26: 24,5) · ở liền một ô > 0,3 s 20,3 % (lô 27: 17,5) · ô khác nhau mỗi 10 s 42 · ngoài đường không lý do 26,8 % giờ · song song sát vạch nhưng ngoài dải 13,3 % giờ · **máy chết 4, thắng giây 156,9** · nhốt do bom mình 2,68 / phút · Đinh 3 dùng / 3 ích · Bóng điều khiển 3 dùng / 0 ích / 2 gặp khiên · Phi tiêu 0 · **dính 2** (giây 51,2 lúc farm, nổ lây; giây 94,5 lúc việc `cho`, chưa rõ nguồn) · `ray_chu` 258 lần đổi chủ phím trong 109 s.
+- MỘT trận, bản còn lỗi đã biết: chưa phải số để kết luận. Đã giao người dựng mổ hai lần dính, 258 lần đổi chủ phím, 13,3 % lệch sát vạch.
+- Lệnh trận tập (qua cổng, hạn chờ 1 giờ vì việc nặng của agent chiếm chỗ lâu): `cd <cây noi-ray>/Bot_auto && CONG_CHO=3600 RAY_BAT=1 RAY_VIEC=cho,mua python3 do_dac/chay_roi.py /Users/duy/Toolbomber/Bot_auto/do_dac/ban_ghi/tap_ray_N.log bash /Users/duy/Toolbomber/Bot_auto/do_dac/cong_tran.sh $HOME/SacNuocAutoClick/.venv/bin/python -u nao_pro/vong_pro.py --choi 10274 --so 1` → chép bản ghi `_pro` mới từ cây `noi-ray` sang cây chính → `do_dac/nang.sh PY cham/do_ray.py --tran <giờ>` + `do_dac/nang.sh PY -B cham/bang_diem.py <file>`.
+- **Việc kế:** người sửa ray nộp N1–N4 + V1–V3 + ba yêu cầu mới (`thoat` dư ≥ mức, lệch ≤ 18 px ở ô thả, thả xong đổi đích ngay) → soi vòng 3 (agent `a354eafa19313158f`) → người dựng đổi bản, đóng bước 1–3, bước 4–5 (nối trên ray) → 3 trận tập → soi code gói nối → LÔ 28 → slide.
 
 **Việc kế (tự làm, không hỏi giữa chừng)**
 1. Agent va vật xong → đọc bảng luật (câu 5), GỬI cho agent gói 1b (SendMessage `af5afb2b9de10bf5c`) để áp vào bảng cấu hình và chạy lại + làm video; cập nhật B1 của thiết kế.
