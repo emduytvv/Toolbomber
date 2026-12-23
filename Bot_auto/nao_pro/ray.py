@@ -286,7 +286,8 @@ def _bo_that(kho, khoa, goc):
     return z
 
 
-_NHO_VET = {}
+_NHO_VET, _NHO_LO = {}, {}
+_QUANH = [[(r + b) * COT + c + a if 0 <= c + a < COT and 0 <= r + b < HANG else -1 for b in (-1, 0, 1) for a in (-1, 0, 1)] for r in range(HANG) for c in range(COT)]      # 9 ô quanh mỗi ô
 
 
 def _bo_vet(L, e):
@@ -401,7 +402,7 @@ class Mang:
         self.vat = vat = [0 if m else 1 for m in self.mo]                          # mã vật từng ô, xem VAT
         for i, m in enumerate(self.mo):
             if not m: vat[i] = MIEN if i in self.mien else 3 if i in bong else 1 if luoi is None else {"1": 1, "2": 2}.get(luoi[i], 4)
-        self._bo = {}; self._nut = {}; self._canh = {}; self._co = [None] * TONG; self._troi = {}; self._bd = None; self._xp = {}; self._tg = {}; self._bom = set(bong); self._de_vo = [i for i, u in enumerate(vat) if khoang[i] and (u in (2, 3) or u == MIEN and i in self._bom)]; self.lua = _mat(i for i, k in enumerate(khoang) if k)      # lua = mặt nạ các ô có lịch tia
+        self._bo = {}; self._nut = {}; self._canh = {}; self._co = [None] * TONG; self._troi = {}; self._bd = None; self._xp = {}; self._cd = {}; self._tg = {}; self._bom = set(bong); self._de_vo = [i for i, u in enumerate(vat) if khoang[i] and (u in (2, 3) or u == MIEN and i in self._bom)]; self.lua = _mat(i for i, k in enumerate(khoang) if k)      # lua = mặt nạ các ô có lịch tia
 
     @classmethod
     def tu_san(cls, san, cho=(), x=None, y=None, mien=(), troi=1.0):
@@ -560,7 +561,14 @@ class Mang:
         if n < NO or h > 3 or not MAT_GAN[n] & self.lua: return KHONG
         k = (n, h, bac, "lo"); z = self._troi.get(k)
         if z is None:
-            z = self._troi[k] = self._lo_tai(*VT[n], h, bac)
+            z = []; px = round(LO[bac] * self.v, 2); da = set(); x, y = VT[n]; c, r = int(x // 40), int(y // 40); O = _QUANH[r * COT + c]
+            for w in self.the_gioi(INF):                                                       # vệt chỉ dài <= 12 px nên chỉ phụ thuộc 9 ô quanh nút: nhớ các bộ ô theo hình đó
+                g = (n, h, bac, px, tuple([w[i] if i >= 0 else 1 for i in O])); bo_ = _NHO_LO.get(g)
+                if bo_ is None:
+                    if len(_NHO_LO) > 60000: _NHO_LO.clear()
+                    bo_ = _NHO_LO[g] = tuple(_bo_vet(self.vet(x, y, h, px, w), 0.3 if bac else 1.0))
+                if bo_ not in da: da.add(bo_); z += [(a - T_TROI, b) for bo in bo_ for a, b in self._khoang_bo(bo, BAC[bac][3])]
+            z = self._troi[k] = _gop(z)
         return z
 
     def _lo_tai(self, x, y, h, bac):
@@ -670,6 +678,11 @@ class Mang:
 
     def cam_doan(self, diem, bac, lech=None):
         """như cam_canh cho một đoạn bất kỳ (từ chỗ đang đứng)"""
+        k = (*diem, bac, lech); z = self._cd.get(k)
+        if z is None: z = self._cd[k] = self._cam_doan(diem, bac, lech)
+        return z
+
+    def _cam_doan(self, diem, bac, lech):
         xs, ys = [p[0] for p in diem], [p[1] for p in diem]; o = o_vung(min(xs) - 20, min(ys), max(xs) + 20, max(ys) + 23)
         chay = {i for i in o if self.khoang[i]}
         if not chay: return []
@@ -778,9 +791,10 @@ class Mang:
             if g is None: return None
             nap(tu[0], g, tu[2], tu[1], tu[1], None, tu[1], None, tu[3] if len(tu) > 3 else 0)
         else:
-            for n, diem, h, them, nguoc in self.bat_dau(x, y, giu):
-                if nguoc and not quay: continue
-                dai, T, cam, dung = self._xuat_phat(n, diem, h, x, y, giu, bac); K = self.nguy(n, bac)
+            BD = [z for z in self.bat_dau(x, y, giu) if quay or not z[4]]
+            for i, (n, diem, _, them, _) in enumerate(BD): u = uoc(n); dem += 1; heappush(dong, (round(now + sum(abs(a[0] - b[0]) + abs(a[1] - b[1]) for a, b in zip(diem, diem[1:])) / v + them + u, 5), u, dem, i))      # cách lên đường nào tới lượt mới tính tia cho nó (đắt)
+            def mo_bd(i):
+                n, diem, h, them, nguoc = BD[i]; dai, T, cam, dung = self._xuat_phat(n, diem, h, x, y, giu, bac); K = self.nguy(n, bac)
                 for g in range(len(K) + 1):                    # được đợi tại chỗ nếu chỗ đang đứng còn an toàn
                     roi = _som(max(now, K[g - 1][1] - dai / v + 1e-6) if g else now, cam)      # khe mở sau một đợt tia: tính như không trễ (tới sớm nhất); giờ phải qua trước đợt sau: tính cả trễ T
                     if roi > now and any(a < roi and b > now for a, b in dung) or roi > now + toi_da: break
@@ -791,6 +805,7 @@ class Mang:
         xong = set(); luot = 0; lua = self.lua; co = self.co; ha = {}
         while dong:
             k = heappop(dong)[3]
+            if type(k) is int: mo_bd(k); continue
             if k in xong: continue
             luot += 1
             if luot % MO_LUOT == 0:

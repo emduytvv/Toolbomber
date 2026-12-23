@@ -56,7 +56,7 @@ class LaiRay:
         self._nhin(t.d[min(t.k, len(t.d) - 1)].h if t is not None else None, x, y, now)
         if t is None: self.n_nha += giu is None; return giu      # không có tuyến nào cả (bị bịt kín): giữ nguyên phím
         if t.song is not None and not t.moi and now - self.t_song > 0.022 and (t.nhich_duoc is None or t.nhich_duoc(t.song)):      # SỬA ĐỂ SỐNG: ngay, không giới hạn lần (cách nhau đủ để thấy lần trước ăn chưa)
-            self.t_song = now; self._bam(now, True); self.sua = None; self.n_song += 1; self.doi += self.nhip_tb if t.doi else 0.0; return t.song
+            self.t_song = now; self._bam(now, True); self.sua = None; self.n_song += 1; self._ve_song(t, giu, now); self.doi += self.nhip_tb if t.doi else 0.0; return t.song
         if t.doi is not None:                                 # phải đợi ở đoạn đang chạy
             h = self._nhich_doi(t, x, y, giu, now, v)
             if h is not False:
@@ -66,6 +66,10 @@ class LaiRay:
         else: self.lui = None
         h = self._chay(t, x, y, giu, now, v)
         return h if h is not None else self._dung(t, t.d[-1].h if t.d[-1].h is not None else giu if giu is not None else 0)
+
+    def _ve_song(self, t, giu, now):
+        """vừa bấm nhích để sống: có hẹn giờ thì định luôn lúc trả phím (2 khung sau lúc đọc = dạt 1-2 khung), khỏi đợi nhịp đọc sau có khi cách 3 khung"""
+        if self.co_hen and giu is not None and giu // 2 != t.song // 2: self.hen_ve = now + 2 * KHUNG + HEN_SAU; self.sua = (t.song, now, False); self.hen = [(giu, 2 * KHUNG + HEN_SAU)]
 
     def _chay(self, t, x, y, giu, now, v):
         """chạy theo tuyến, không có gì phải đợi ở đoạn này -> phím | None = đã ở ngay điểm cuối"""

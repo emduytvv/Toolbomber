@@ -34,7 +34,16 @@ def chay(x, y, giu, dich, lua=(), tuong=(), bom=(), doi=(), hien=(), dai=1.6, ha
     return dict(vet=vet, lon=lon, t0=T0, ph=ph, nguoc=nguoc, cat=cat, qo=qo, dich=dich, x=B.x, y=B.y, th=th, keo=B.keo, m=m)
 
 
-def ca(ten, dk, chu=""): KQ.append(bool(dk)); print(("DAT " if dk else "SAI "), ten, "|", chu)
+BO = {"4.4 ": "hinh cu sai luat: luc xuat phat khung 40 dang DE qua bom do nen no duoc MIEN (do 183 ban ghi 23/12), re qua duoc, khong phai cat -> thay bang 4.4b",
+      "14.": "ky vong cu bi nguoi dung thay 23/12 ~16:00 (duoi 0,1 s DUNG YEN, tuc duoc nha phim) -> thay bang 23, 24, 25",
+      "2. ": "thuoc cu CONG DON px doc cua NHIEU lan nhich trong mot o, ca doan chay vong sau khi da thoat -> thay bang 2c (tung lan nhich, cung nguong 9 px)"}
+
+
+def ca(ten, dk, chu=""):
+    """ky vong cu khong sua; ca nao het hieu luc thi in BO + ly do + ket qua that, khong tinh vao tong"""
+    ly = next((v for k, v in BO.items() if ten.startswith(k)), None)
+    if ly: print("BO  ", ten, "|", "van dat" if dk else "khong dat", "|", chu, "| VI:", ly); return
+    KQ.append(bool(dk)); print(("DAT " if dk else "SAI "), ten, "|", chu)
 def o_xep(R): return {int((y + 4) // 40) * COT + int(x // 40) for _, x, y in R["vet"]}
 def lech_giua(R, truc):
     """quang dai nhat (px) chay theo truc do o GIUA o, ngoai duong, tinh toi luc TOI o dich; nhich mot nhip vuong goc (< 9 px) khong tinh"""
@@ -43,6 +52,17 @@ def lech_giua(R, truc):
         if int((y + 4) // 40) * COT + int(x // 40) == R["dich"]: break
         d = abs(y - b) if truc == "y" else abs(x - a); ngoai = abs(x % 40 - 20) < 10 if truc == "y" else abs((y - 28.5 + 20) % 40 - 20) > 7
         dai = dai + d if ngoai else 0.0 if d > .1 else dai; tot = max(tot, dai)
+    return tot
+
+
+def khuc_giua(R):
+    """khuc LIEN dai nhat (px) chay doc o giua o; da chay ngang >= 6 px thi la khuc khac"""
+    dai = tot = ng = 0.0
+    for (_, a, b), (_, x, y) in zip(R["vet"], R["vet"][1:]):
+        if abs(y - b) > .1: dai = dai + abs(y - b) if abs(x % 40 - 20) < 10 else 0.0; ng = 0.0; tot = max(tot, dai)
+        else:
+            ng += abs(x - a)
+            if ng >= 6: dai = 0.0
     return tot
 
 
@@ -228,6 +248,8 @@ def main():
     R = [chay(277, 220, None, None, [(O(c, r), .35, 1.1) for c in (6, 7) for r in (4, 5, 6)], hat=h) for h in H]
     for r in R: r["vet"] = [v for v in r["vet"] if v[0] <= .35]
     ca("2b. hai ben cung chay, cham toi luc toi cho sach", max(r["lon"] for r in R) < 316 and (hs := hat_sai(R, lambda r: lech_giua(r, "y") < 9)) <= 2, "hat lech luat %d / 40; chong lon nhat %.0f" % (hs, max(r["lon"] for r in R)))
+    R = [chay(277, 220, None, None, [(O(c, r), .35, 1.1) for c in (6, 7) for r in (4, 5, 6)], hat=h) for h in H]
+    ca("2c. hai ben cung chay, ca 1,6 s: khong chay doc giua o, tung khuc", max(r["lon"] for r in R) < 316 and (hs := hat_sai(R, lambda r: r["qo"] == 0 and khuc_giua(r) < 9)) <= 2, "hat lech luat %d / 40; khuc dai nhat giua cac hat %.0f px; chong lon nhat %.0f" % (hs, sorted(khuc_giua(r) for r in R)[20], max(r["lon"] for r in R)))
     # 4.4b ca 4 dung hinh: o ca 4.4 cu, qua bom bit duong ben kia nam o (5, 5) / (7, 5), khung 40 dang DE no luc xuat phat nen theo luat do 23/12 no duoc MIEN (re qua duoc, khong phai cat). O day bom do nam o hang 6, khung khong de
     for s in (1, -1):
         R = [chay(260 - 35 * s, 188.5, 0 if s > 0 else 1, O(6, 8), bom=(O(6 + s, 4), O(6 - s, 6)), hat=h) for h in H]; Z = [r for r in R if r["cat"]]; ngoai = [khuc_ngoai(r) for r in Z]

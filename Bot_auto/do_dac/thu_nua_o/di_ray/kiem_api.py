@@ -77,6 +77,19 @@ def r8():
     m2 = san([(O(9, 5), .3, .8), (O(6, 9), .2, .9)]); a, b = (repr(m2.tim([nut_n(12, 8)], 277, 100, 2).d) for _ in (0, 1)); nguon = open(ray.__file__).read(); ca("R8. dang_cat hoi duoc; khong dong ho, khong ngau nhien", i and kq[:3] == [False, True, True] and not any(kq[3:]) and a == b and "import time" not in nguon and "random" not in nguon and "perf_counter" not in nguon, "")
 
 
+def r9():
+    """hen_phim.HenPhim: dong ho gia; phim hen gui dung gio, mau moi toi som thi bo hen cu"""
+    import hen_phim
+    class G:                                               # mau moi toi luc 10,020 roi 10,045
+        t = 10.0; mau = [10.020, 10.045]
+        def cho(s, dk, han):
+            if s.mau and s.mau[0] <= s.t + han: s.t = max(s.t, s.mau.pop(0)); return dict(t=s.t)
+            s.t += han; return None
+    g = G(); gui = []; hp = hen_phim.HenPhim(lambda h: gui.append((round(g.t, 4), h)), lambda: g.t, lambda q: setattr(g, "t", g.t + q)); a = hp.cuoi_nhip(0, 0, [(2, .0088), (0, .0172), (3, .024)], 10.0); s = hp.cho(g, None, 1.0); giu = hp.dau_nhip(s["t"], 0)
+    ok1 = [z[1] for z in gui] == [2, 0] and abs(gui[0][0] - 10.0088) < 2e-4 and giu == 3; g.t += .004; hp.cuoi_nhip(3, giu, [(1, .035)], s["t"]); ok2 = gui[-1] == (10.024, 3); s = hp.cho(g, None, 1.0); giu = hp.dau_nhip(s["t"], 3); hp.cuoi_nhip(3, giu, [], s["t"])
+    ca("R9. hen_phim: gui dung gio, phim sap den han coi nhu da bam, hen cu bi bo", ok1 and ok2 and giu == 3 and len(gui) == 3 and not hp.L, "gui %s" % gui)
+
+
 def gio(F):
     T = {}; C = {}
     def do(ten, f):
@@ -106,5 +119,5 @@ def gio(F):
 if __name__ == "__main__":
     if "--gio" in sys.argv: gio(sys.argv[2:])
     else:
-        for f in (r1, r2, r3, r4_5, r6, r7, r8): f()
+        for f in (r1, r2, r3, r4_5, r6, r7, r8, r9): f()
         print("TONG: %d DAT, %d SAI" % (sum(KQ), len(KQ) - sum(KQ)))
