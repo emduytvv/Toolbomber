@@ -1383,7 +1383,7 @@ class TheoRay:
     def xoa(self):
         """về như mới: gọi lúc bắt đầu trận / hồi sinh; đồng hồ trận lùi hay nhảy quá 1 s thì `nhip` tự gọi"""
         self.now = None; self.giu = None; self.phim_cu = None; self.hen = None; self.tru = frozenset(); self.kt = None; self.vi_tru = False; self.dq = None; self.xem = -9.0; self.dat = self.ngay = self.tim_lai = self.lai_vach = False; self.bom_duoi = frozenset(); self.tt = ""; self.toi = None; self.cho = (0.0, 0.0); self.cat = 0; self.k_cat = 0;       # phim_cu = (phím trước phím đang giữ, giờ đổi); cat = 1: vừa cắt một ô, chưa qua giao điểm đủ 4 ô; k_cat = đã xét tới điểm nào của tuyến
-        self.t = None; self.ly = ""; self.dem = {}; self.hut = None; self.bo_qua = (None, 0.0); self.lui_cu = None; self.ns = 0; self.viec = None; self.den = None      # den = (đích, giờ bắt đầu ở cuối tuyến mà không có việc mới, ô để chạy vòng quanh, điểm cuối đó, hướng đầu quay của quãng nhích); viec = lần tìm tới đích đang dở (qua nhiều nhịp)
+        self.t = None; self.ly = ""; self.dem = {}; self.hut = None; self.bo_qua = (None, 0.0); self.lui_cu = None; self.len_cu = (None, -9.0); self.dau = None; self.ns = 0; self.viec = None; self.den = None      # den = (đích, giờ bắt đầu ở cuối tuyến mà không có việc mới, ô để chạy vòng quanh, điểm cuối đó, hướng đầu quay của quãng nhích); viec = lần tìm tới đích đang dở (qua nhiều nhịp)
 
     def bo(self):
         """R3: quên tuyến (việc khác vừa lái thân đi chỗ khác); nhịp sau nhận lại từ chỗ bất kỳ, kể cả giữa ô. Giữ lại phím vừa đổi và cờ "vừa cắt" """
@@ -1492,7 +1492,11 @@ class TheoRay:
             if n >= NO and m.co(n) in (1, 2) and not (m._lb and m._lm[n] & ~m.trong_loi(x, y)):
                 q = (x, VT[n][1]) if n >= _N else (VT[n][0], y); d = abs(q[0] - x) + abs(q[1] - y)
                 if 2 * d / m.v + 0.06 < den - m.now and m.vung_yen([(x, y), q], 1, m.now, den): L.append((d, _huong((x, y), q)))
-        return next((h for _, h in sorted(L) if h not in m.tru and self._di_duoc(m, x, y, h) >= 4.0 and m.vet_chong(x, y, self.giu, h) < NGUONG), None)
+        ds = [h for _, h in sorted(L) if h not in m.tru and self._di_duoc(m, x, y, h) >= 4.0]; cu, luc = self.len_cu
+        if cu in ds and m.now - luc < 0.06: ds = [cu]                                             # đang trên đường tới một vạch: theo tiếp vạch đó. Thước bác một nhịp thì nhịp đó thôi lên vạch, đừng quay sang vạch bên kia (212222 giây 60,4: đổi vạch 17 lần trong 0,55 s)
+        h = next((h for h in ds if m.vet_chong(x, y, self.giu, h) < NGUONG), None)
+        if h is not None: self.len_cu = h, m.now
+        return h
 
     def _ve_vach(self, m, t, x, y):
         """đang phải đợi mà thân không ở trên vạch nào: các phím đi về vạch dùng được gần nhất của ô mình, gần trước. Ô không có vạch nào (hai bên là tường): đường của nó chính là lối giữa ô, ghi trục đó vào t.truc"""
@@ -1620,6 +1624,7 @@ class TheoRay:
             h = self.t.bac_tu[0]; self.t.bac_tu = None; self._dem("tu_xin"); z = self.nhip(m, x, y, giu, dich, hen, {h}, dat, ngay)
             if self.tt in ("co", "khong_toi"): return z
         if self.vi_tru and not tru: self.t = self.viec = None; self.k_cat = 0; self.vi_tru = False; self.ly = ""      # nhịp trước HẾT vì phím bị bác: bỏ tuyến cứu ấy, hỏi lại từ đầu
+        if not tru and self.dau is not None and self.dau[0] == m.now and self.dau[1] is self.t: self.t.k = self.dau[2]      # hỏi lại cùng nhịp: tính lại từ ĐẦU nhịp. LaiRay của lần hỏi trước có thể đã sang đoạn kế; để nguyên thì t.doi tính theo đoạn kế mà LaiRay lại trả k về đoạn cũ, nhịp nào cũng lùi một đoạn, thân lắc tại chỗ (lô 28, 020722 giây 154,45)
         self.dat = dat; b = m._bom & m.mien; ngay = (ngay or bool(b - self.bom_duoi)) and not self.dang_cat(); self.bom_duoi = b
         m.tru = self.tru = frozenset(tru); t = self.t; self.ngay = ngay and t is not None and t.dich != dich
         if self.ngay: self.t = self.viec = self.den = None; self.k_cat = 0; t = None
@@ -1636,6 +1641,7 @@ class TheoRay:
         if self.tru and self.tt == "het" and (z := self._con_phim(m, x, y, giu)) is not None: t = z; self.t = self.viec = None; self.ly = self.tt = "do"; self.toi = None      # tuyến thì hết nhưng còn phím sống qua nhịp này: chưa phải HẾT, nhịp sau tìm lại
         self.vi_tru = bool(self.tru) and self.tt == "het"                                      # HẾT chỉ vì phím bị bác: chỉ đúng trong nhịp này
         if t is not None: t.tru = self.tru; t.vet = lambda h: m.vet_chong(x, y, giu, h, bac=t.bac_thuoc(h)) if m.lua else 0.0; t.sat_phim = None; t.vet_sat = lambda h: m.vet_chong(x, y, giu, h, bac=2) if m.lua else 0.0; t.con_song = lambda h: self._con_song(m, x, y, giu, h)
+        self.dau = (m.now, t, t.k) if t is not None else None                                   # đầu nhịp này của tuyến, xem đầu hàm
         m.tru = frozenset()                                                                     # phím bị bác chỉ có nghĩa trong lần gọi này: để lại trên Mang thì phim_song / thoat hỏi sau đó báo HẾT oan
         return t
 

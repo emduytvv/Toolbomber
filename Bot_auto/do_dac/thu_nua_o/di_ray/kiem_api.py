@@ -535,6 +535,43 @@ def r27():
     ca("R27c. #60: san them tia thi quang lui tinh lai ngay, khong dung so nho", n > 300 and not khac, "%d lan dang doi, khac %d" % (n, khac))
 
 
+def r28():
+    """soi 4 #67, lac tai cho: dang bat buoc phai doi ma dich doi lien tuc thi dang chay chieu nao chay not chieu do; dang len mot vach thi theo tiep vach do"""
+    from do_lac import dot
+    HAI = tuple(O(c, r) for c in (5, 8) for r in range(HANG)); luoi = "".join("1" if i in HAI else "0" for i in range(NO)); lac = tong = 0.; lon = 0
+    for h_ in range(12):
+        th = ray.TheoRay(); la = lai_ray.LaiRay(); B = mp.Than(277, 180); B.bom(set()); PH = mp.Phim(random.Random(h_), 2); rd = random.Random(h_ + 9); giu = 2; t = 0.; so = 0; Q = []; dich = O(6, 9); sau = .3
+        while t < 1.4:
+            t += mp.KHUNG; B.di(PH.khung(t), V * mp.KHUNG, luoi, set()); so -= 1; Q.append((t, B.x, B.y)); lon = max(lon, chong(B.x, B.y, [O(c, r) for c in (6, 7) for r in (2, 6)]))
+            if t > sau: sau = t + rd.uniform(.03, .06); dich = rd.choice([O(c, r) for c in (6, 7) for r in (0, 9, 11)])      # nao doi dich lien tuc, dich tren hay dich duoi deu phai doi tia
+            if so > 0: continue
+            u = rd.random(); so = 1 if u < .65 else 2 if u < .93 else 3; m = san([(O(c, r), -.1, 1.5) for c in (6, 7) for r in (2, 6)], tuong=HAI, now=t); h = la.nhip(th.nhip(m, B.x, B.y, giu, dich), B.x, B.y, giu, t, V)
+            if h != giu: giu = h; PH.bam(h, t)
+        lac += sum(b - a for a, b in dot(Q)); tong += t
+    ca("R28. #67: dang doi, dich doi moi 0,03-0,06 s (tren / duoi): khong lac tai cho", lac <= .03 * tong and lon < 316, "lac %.1f %% thoi gian, chong lon nhat %.0f" % (100 * lac / tong, lon))
+    goc = ray.Mang.vet_chong; th = ray.TheoRay(); th.giu = None; R = []      # giua o, hai vach doc hai ben deu yen; thuoc bac / cho luan phien phim dang theo (351 -> 310 px2 sau 26 ms, tran 212222 giay 60,4)
+    try:
+        for i in range(12):
+            ray.Mang.vet_chong = lambda self, x, y, giu, h, *a, **b: 400. if R and h == R[0] and i % 3 == 1 else 0.
+            R.append(th._len_vach(san([(O(0, 6), -.1, 2.)], now=i * .0085), None, 262., 215., 2.))
+    finally: ray.Mang.vet_chong = goc
+    ca("R28b. #67: dang len mot vach, thuoc bac mot nhip: khong quay sang vach ben kia", R[0] is not None and len({h for h in R if h is not None}) == 1, "cac phim %s" % R)
+    G = ray.NGAN, ray.NGAN_GAP; ray.NGAN = ray.NGAN_GAP = 100000      # hoi hai lan thi viec tim dang do duoc hai phan ngan sach: khong tinh la khac
+    rd = random.Random(4); khac = nhip = 0                 # nao that hoi 2 lan / nhip (hoi lai cung cau hoi): phai ra dung cac phim nhu hoi 1 lan
+    for ca_ in range(60):
+        lua = [(O(rd.randrange(COT), rd.randrange(HANG)), rd.uniform(.0, 1.), 0) for _ in range(35)]; lua = [(i, a, a + .6) for i, a, _ in lua]; dich = [rd.randrange(NO) for _ in range(6)]; kq = []
+        for lan in (1, 2):
+            th = ray.TheoRay(); la = lai_ray.LaiRay(); B = mp.Than(277, 228.5); B.bom(set()); giu = None; K = []
+            for i in range(150):
+                t = i * mp.KHUNG; B.di(giu, V * mp.KHUNG, "0" * NO, set()); m = lambda: san(lua, now=t)
+                for _ in range(lan): h = la.nhip(th.nhip(m(), B.x, B.y, giu, dich[i // 25]), B.x, B.y, giu, t, V)
+                giu = h; K.append(h)
+            kq.append(K)
+        nhip += len(K); khac += next((i for i, (a, b) in enumerate(zip(*kq)) if a != b), None) is not None
+    ray.NGAN, ray.NGAN_GAP = G
+    ca("R28c. #67: hoi hai lan cung nhip = hoi mot lan (k cua tuyen khong bi tra lui)", not khac, "%d / 60 tran khac nhau" % khac)
+
+
 def cat_dau():
     """soi vong 1 #7, ca bo sot den 760b9cc: tim tu cho dung (x, y) voi cat = 1 thi khong duoc cat o nao truoc khi qua mot giao diem du 4 o; thu ca hai ban"""
     L = ray.LOI_C; kq = []
@@ -590,5 +627,5 @@ def gio(F):
 if __name__ == "__main__":
     if "--gio" in sys.argv: gio(sys.argv[2:])
     else:
-        for f in (r1, r2, r3, r4_5, r6, r7, r8, r9, r10, r11, r12, r13, r14, soi2, soi2v, r15, r17, soi3, r19, r20, r21, r22, r23, r24, r25, r26, r27, cat_dau, r18): f()
+        for f in (r1, r2, r3, r4_5, r6, r7, r8, r9, r10, r11, r12, r13, r14, soi2, soi2v, r15, r17, soi3, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, cat_dau, r18): f()
         print("TONG: %d DAT, %d SAI" % (sum(KQ), len(KQ) - sum(KQ)))
