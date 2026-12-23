@@ -1,0 +1,13 @@
+Đã viết [báo cáo soi vòng 3](./Bot_auto/tai_lieu/phan_tich/20261224_noi_ray_code_soi4_codex.md), đủ 55 dòng, phát hiện #60–73.
+
+**Kết luận B — Giữ `1b89389`, phải sửa trước khi dạy nối.**
+
+- Trên đường **68,69%**, dính 0. Đứng yên 9,033 giây, chưa đạt cổng.
+- C và Python khớp cả 8.295 câu hỏi. Cả hai vẫn có lối thoát ảo xuyên lõi bom.
+- Có phản chứng cấm nhầm phím gây chồng tia 390 px² trên bàn thử.
+- #54 vẫn còn ở cảnh gốc dù ca kiểm mới đạt.
+- Bộ RAY đạt 64/64. Bộ `--ray --ban-tay` đạt 344, sai 67.
+
+Ưu tiên sửa #62, #61, #60 về an toàn, sau đó #65–67 về đứng và lắc.
+
+Không sửa mã nguồn, bản ghi hay commit. Không chạy game. Các giới hạn phát lại đã ghi trong báo cáo.
