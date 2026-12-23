@@ -80,6 +80,7 @@
 - **~09:18 (mới nhất): BẢN SỬA `di_khe` XONG = `147bfaa` (nhánh `di-khe-sua`).** 62 cảnh máy mới: nửa ô 28,8 → **51,5 %**, dính / hết đường 0 / 0, vòng 2 quả 15 → 19, lưới 6k 0 mốc mới. ĐÁNG LO: lượt máy trong vùng nổ 49 → 37. Còn 17 ca bàn tay SAI lúc bật (đã nêu lý do); 3 ca trễ ô đầu 15–18 ms: Claude chính chấp nhận, chờ Codex xét.
   - **Bản thử lô 27 = nhánh `thu-di-khe-2` `76d4c56`** (bật `nua_o.di_khe` + `cham.duyet_duong`, nối TẮT). Đang lọc → `kiem_nhanh/20261223_0940_dikhe2` (so với nền `0815_nen`). Codex soi VÒNG 2 (nối `01a2a046…`, đề `codex_soi_di_khe2.txt`) → `tai_lieu/phan_tich/20261223_di_khe_soi2.md`.
   - Cả hai sạch → NHẮN người dùng mở cửa sổ game → lô 27: `python3 do_dac/chay_roi.py do_dac/ban_ghi/lo27.log bash do_dac/vao_lo.sh --cu 76d4c56 --moi 76d4c56 --so 3 --ten lo27` (chỉ bản mới) → so lô 26 → bàn.
+- **~09:50 (mới nhất): Codex soi vòng 2 `di_khe` = (B).** Lỗi nặng vòng 1 đã hết; còn 4 thế dựng tay dư < 50 ms (0 lần gặp trong 12 trận thật), phím dự phòng, rung ở góc hai trục 30 → 81. Lọc `0940_dikhe2`: dính 0, hết đường 1 (nhẹ, 65 ms), trúng 126 → 116. Nửa ô Codex tự đo trên cảnh mới: 27,6 → **56,5 %**. Máy trúng giảm ở cả ba mẫu: nghi vấn chính của lô 27. Phán quyết trong `..._di_khe_soi2.md`. Agent `af48174393d84017b` sửa tiếp (đề `agent_sua_di_khe_vong2.md`). HỎI người dùng: đánh 3 trận `76d4c56` ngay để xem, hay đợi sửa.
 
 ## ★ ĐỔI MÁY 22/12/2026 ~16:45 — ĐỌC MỤC NÀY TRƯỚC (người dùng sang máy Mac kia)
 
