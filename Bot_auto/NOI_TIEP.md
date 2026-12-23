@@ -229,6 +229,12 @@ Soi vòng 3 (cuối) của cả hai: cần Codex (nối phiên soi `01a2a19c…`
 - **CHÚ Ý:** thư mục cây `.claude/worktrees/noi-ray` đang mở nhánh `noi-ray-sau28` (HEAD `cd6e88e`: #62 dùng `Mang.dam_loi`, #66 ngõ cụt đi qua lại, #64 log, #69, #71; ghép ray `aa3ff01`; CHƯA đánh trận nào). Muốn đánh lại đúng bản lô 28 phải `git -C .claude/worktrees/noi-ray switch noi-ray` (= `1b89389`) trước.
 - Codex hỏi lại (cấu hình ca thứ hai của #62 mà người dựng không tái lập được): PID 56822, nối phiên `01a2a358-…`, đề `tai_lieu/de_bai/codex_soi_noi_ray_code_v3_hoi.txt`, ghi vào cuối báo cáo soi4. Đã đủ 3 vòng soi (trần của skill): không mở vòng soi mới khi chưa bàn với người dùng.
 
+**24/12 04:29 Nhánh chuẩn bị sau lô 28 (CHƯA ghép vào bản lô, CHƯA đánh)**
+- Slide bản 3 đã gửi (commit `c9781e5`): câu 3 còn A (băng qua giữa ô, đề xuất) / B (đứng); cách đi ngang trên vạch dưới sát lửa bị loại (lệch > 2,4 px là vượt 316).
+- Ray `di-ray`: `ca4c0b5` → `aa3ff01` → `e8e73eb` (#60 bỏ sổ nhớ 30 ms: 170 / 379 lần dùng sổ khác tính mới → 0; #61 lọc góc rẽ trước nút đầu: 70 / 2.754 tuyến xuyên lõi → 0) → **`4fb475f`** (#67: não hỏi ray hai lần một nhịp không còn lùi đoạn; `GIU_LUI`; theo tiếp vạch đang lên). Bàn giả: lắc 4,71 → 3,65 %, đứng 0,41 → 0,29 %; phát lại ba trận lô 28 chỉ giảm ít (5,5 → 4,7 %). Cổng riêng của `4fb475f` đang chạy.
+- Não `noi-ray-sau28`: `cd6e88e` → `17423c6` (#62: hai ca Codex 309 → 0 và 390 → 170,9 px², ca X40 / X43 / X44; #66 ngõ cụt đứng 2,08 → 0,83 s; #64, #69, #71). Đang: ghép `4fb475f` + cổng đầy đủ + thử giữ lời bác `ray_bit` 0,2–0,3 s (sau công tắc). Lắc còn lại: ~2/3 là lúc buộc đợi mà quãng vạch an toàn chỉ ~25 px (chờ người dùng trả lời câu 3).
+- Codex hết lượt tới 07:42 (sau khi trả lời câu hỏi lại #62). Đã đủ 3 vòng soi.
+
 **Việc kế (tự làm, không hỏi giữa chừng)**
 1. Agent va vật xong → đọc bảng luật (câu 5), GỬI cho agent gói 1b (SendMessage `af5afb2b9de10bf5c`) để áp vào bảng cấu hình và chạy lại + làm video; cập nhật B1 của thiết kế.
 2. Thước sửa vòng 2: nối phiên sửa `01a2a1b7-9e3f…` theo phán quyết soi2 + luật va vật + đối chiếu nhãn với vệt bot ray gói 1 → soi vòng 3 (cuối) → chép thành `cham/do_ray.py`.
