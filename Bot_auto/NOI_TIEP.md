@@ -2,6 +2,16 @@
 
 Đọc file này trước, rồi [CLAUDE.md](../CLAUDE.md) và [CHOT.md](CHOT.md) (mục 3; mục 4 các dòng 21–22/12 về nửa ô). Bản trước: `git show 40bbca6:Bot_auto/NOI_TIEP.md` (từng mốc giờ đêm 21 → sáng 22/12).
 
+## ★ 23/12 ~16:10 — NGƯỜI DÙNG BẢO BẮT ĐẦU LÀM ("SLIDE 10 TRANG ... PHÂN TÍCH ỔN RỒI ... TỪ NAY CÁC AGETN Ở OPUSHIGH HẾT NÉH,BẮT ĐẦY LÀM ĐI"); ba agent Opus high đang chạy
+
+| Việc | Mã agent | Đề bài | Ra |
+|---|---|---|---|
+| Gói 1: `nao_pro/ray.py` + `lai_ray.py` chạy NGOÀI não trên sân thật lô 27, đo, video | `a2cf0c89840a82124` | `tai_lieu/de_bai/agent_ray_goi1.md` | cây `/Users/duy/Toolbomber/.claude/worktrees/di-ray` (nhánh `di-ray`); video `tai_lieu/di_ray/goi1_*.mp4`; bàn giao `tai_lieu/ban_giao/ray_goi1_ban_giao.md` |
+| Gom điều chốt vào thiết kế | `a7854ca10909ce43b` | `tai_lieu/de_bai/agent_thiet_ke_di_ray_gom.md` | `tai_lieu/thiet_ke/di_theo_ray.md` |
+| Gói 0: thước NHÁP (chỉ đọc bản ghi) | `a5bc09144cf71ddf5` | `tai_lieu/de_bai/agent_thuoc_ray_nhap.md` | `do_dac/thu_nua_o/di_ray/do_ray_nhap.py` |
+
+Khi nộp: (1) thiết kế gom xong → Claude chính GỌI skill `codex-soi` rồi cho Codex soi thiết kế; (2) thước nháp → Claude chính duyệt, sửa, chép vào `cham/do_ray.py`; (3) gói 1 → Claude chính MỞ ảnh / video kiểm, đọc số (số lần >= 316 px² phải 0), commit ở nhánh `di-ray`, rồi đưa người dùng xem video và BÀN trước khi qua gói 2. Chưa gói nào đụng não đang đánh. Bộ canh CPU `giu_cpu.py` bật ~16:05, PID 52288, 6 giờ. Mọi agent từ nay Opus high (CLAUDE.md).
+
 ## ★ 23/12 ~15:50 — MỌI CÂU CÁCH CHƠI CỦA "ĐI THEO RAY" ĐÃ CHỐT; CHƯA CODE, chờ người dùng bảo bắt đầu
 
 Đã chốt (đủ ở CHOT.md mục 3 dòng "★ ĐI THEO ĐƯỜNG NÂNG CAO NHƯ ĐI TRÊN RAY"): viết lại tìm đường theo ray; mỗi ô 3 đường cố định (trái, phải, dưới); rời đường chỉ vì hai bên chặn / nhặt món / chạm + Đinh / RẼ Ở GIAO ĐIỂM THIẾU MỘT Ô thì cắt đúng một ô (A); tia không bao giờ là lý do vào giữa ô; thả bom trên đường, chờ ngắn <= 0,3 s; ngang = dọc; không thêm luật giữ đích; ba số thước mới.
