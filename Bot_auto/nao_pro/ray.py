@@ -394,7 +394,7 @@ class Diem:
 
 class Tuyen:
     """d = [Diem]; k = điểm đang chạy tới (LaiRay tăng); kd = chỉ số điểm đầu tiên nằm ở ô đích; bac = bậc an toàn đã dùng; dich = ô đích; bi = không tìm được đường an toàn"""
-    def __init__(self, d, dich, kd=None, bac=0, bi=False): self.d, self.dich, self.kd, self.bac, self.bi = d, dich, kd if kd is not None else len(d) - 1, bac, bi; self.k = 0; self.lech = False; self.cho = None; self.goc = None; self.no = 0; self.moi = True; self.cuu = False; self.nhich_duoc = self.yen = self.con_gio = self.ra_duoc = None; self._du = None; self.tinh_du = None; self.luc = None; self.ben = None; self.it = INF; self.tru = frozenset(); self.vet = None; self.len_vach = None; self.o_dich = self.tai_cho = False; self.ve_kip = None; self.truc = self.ve = (); self.di_that = None; self.khung = None; self.bac_tu = None; self.lui = 0.0; self.doi = None; self.song = None; self.hen = None; self.da_re = False      # hen = điểm mà LaiRay đã HẸN GIỜ bấm rẽ; da_re = phím hẹn đó đã gửi, TheoRay đã chuyển k sang đoạn kế; song = phím phải nhích ngay để sống (Mang.sua_song); doi = (điểm phải đợi, px tối thiểu phải cách nó khi đảo phím, hướng chạy tới nó) | None, TheoRay ghi mỗi nhịp; lui = px xa điểm đó nhất được lùi tới (0 = không nhích được); cho = giờ rời chỗ xuất phát `goc`; no = đích mới chưa có tuyến (đếm nhịp để thử lại); moi = LaiRay chưa chạy nhịp nào
+    def __init__(self, d, dich, kd=None, bac=0, bi=False): self.d, self.dich, self.kd, self.bac, self.bi = d, dich, kd if kd is not None else len(d) - 1, bac, bi; self.k = 0; self.lech = False; self.cho = None; self.goc = None; self.no = 0; self.moi = True; self.cuu = False; self.nhich_duoc = self.yen = self.con_gio = self.ra_duoc = None; self._du = None; self.tinh_du = None; self.luc = None; self.ben = None; self.it = INF; self.tru = frozenset(); self.vet = None; self.len_vach = None; self.o_dich = self.tai_cho = False; self.ve_kip = self.dam_loi = None; self.truc = self.ve = (); self.di_that = None; self.khung = None; self.bac_tu = None; self.lui = 0.0; self.doi = None; self.song = None; self.hen = None; self.da_re = False      # hen = điểm mà LaiRay đã HẸN GIỜ bấm rẽ; da_re = phím hẹn đó đã gửi, TheoRay đã chuyển k sang đoạn kế; song = phím phải nhích ngay để sống (Mang.sua_song); doi = (điểm phải đợi, px tối thiểu phải cách nó khi đảo phím, hướng chạy tới nó) | None, TheoRay ghi mỗi nhịp; lui = px xa điểm đó nhất được lùi tới (0 = không nhích được); cho = giờ rời chỗ xuất phát `goc`; no = đích mới chưa có tuyến (đếm nhịp để thử lại); moi = LaiRay chưa chạy nhịp nào
     def bac_thuoc(self, h):
         """bậc phải đưa vào Mang.vet_chong(bac=) khi xét phím h lúc đang theo tuyến này: 2 nếu tuyến sống nhờ bớt biên VÀ h đúng là phím kế tiếp của tuyến, còn lại 0. Cửa phím của não phải dùng ĐÚNG số này.
         Phím khác (nhất là đứng yên) giữ biên đủ: tuyến bậc 2 không còn giây nào để phí"""
@@ -765,6 +765,10 @@ class Mang:
     def trong_loi(self, x, y):
         """mặt nạ các quả đang được miễn mà thân ở (x, y) nằm TRONG lõi (còn đi được mọi hướng)"""
         return sum([1 << k for k, (X, Y) in enumerate(self._lb) if abs(x - X) < LOI and abs(y - Y) < LOI])
+
+    def dam_loi(self, x, y, h, con=4.0):
+        """bấm h ở (x, y) thì có phải ĐÂM VÀO LÕI quả đang miễn không: thân ở ngoài lõi, quả ở phía trước, và chỉ còn dưới `con` px là bị chặn đứng. Còn xa hơn thì chạy tới gần rồi rẽ là chuyện bình thường (nút trên vạch ở cách tâm bom 31,5 px vẫn dùng được)"""
+        dc, dr = VEC[h]; return any(LOI - 0.01 <= (X - x) * dc + (Y - y) * dr < LOI + con and abs((X - x) * dr) + abs((Y - y) * dc) < LOI for X, Y in self._lb)
 
     def _quang_trong(self, cho, gan, xa, tu=None):
         """khung va vật 40 x 40 của thân đi suốt quãng cho(gan) .. cho(xa) có không chạm vật nào (ra ngoài sân = như tường); bom được miễn thì suốt quãng phải còn đè nó: rời hẳn là không vào lại được"""
@@ -1628,7 +1632,7 @@ class TheoRay:
         self._nho_nhip(m, x, y, giu); cu = self.t; t = self._nhip(m, x, y, giu, dich)
         if t is not None and da_re and t.k < len(t.d) and t.d[t.k].h == giu: t.da_re = True
         if self.t is not None and self.t is not cu: self.k_cat = self.t.k                      # tuyến nối vào tuyến cũ giữ nguyên k; tuyến mới bắt đầu từ 0
-        if t is not None: t.nhich_duoc = lambda h, px=15.0, le=0.0: m.nhich_duoc(x, y, h, px, le); t.ra_duoc = lambda h, px: m.ra_duoc(x, y, giu, h, px); t.ve_kip = lambda h, px, p: m.ve_kip(x, y, h, px, p); t.di_that = lambda h, px: self._di_duoc(m, x, y, h, px); t.con_gio = lambda s: not m.lua or m.kiem(t, x, y, tre=s)[0]; t.yen = lambda: m.vung_yen([(x, y), (x, y)], 1, m.now, m.now + 0.12, (0.3, 0.3))
+        if t is not None: t.nhich_duoc = lambda h, px=15.0, le=0.0: m.nhich_duoc(x, y, h, px, le); t.ra_duoc = lambda h, px: m.ra_duoc(x, y, giu, h, px); t.dam_loi = lambda h, con: m.dam_loi(x, y, h, con); t.ve_kip = lambda h, px, p: m.ve_kip(x, y, h, px, p); t.di_that = lambda h, px: self._di_duoc(m, x, y, h, px); t.con_gio = lambda s: not m.lua or m.kiem(t, x, y, tre=s)[0]; t.yen = lambda: m.vung_yen([(x, y), (x, y)], 1, m.now, m.now + 0.12, (0.3, 0.3))
         if t is None: self.lui_cu = None; return None
         t.ben = None; t.it = INF; tr = self._truc_duong(x, y); t.khung = None
         t.truc = (tr,) if tr is not None else (0, 1) if abs(x - 40.0 * round(x / 40.0)) <= 6.5 else ()      # các trục có vạch đi qua chỗ đang đứng (LaiRay._tuan chỉ đi trên đó)

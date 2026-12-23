@@ -471,6 +471,28 @@ def r25():
     ca("R25. sat gio: con duong song thang giua lan thi khong bao HET, bam ve giua lan ngay", all(a != "het" and h == 3 for a, h, g, _ in ngan), "%s" % ngan)
 
 
+def r26():
+    """sau lo 28 (24/12): dam_loi; nhich ve vach khong dam vao loi; KET_QUA_LAN"""
+    m = ray.Mang([True] * NO, {O(6, 5)}, [()] * NO, 0., V, {O(6, 5)}); a = m.dam_loi(260 + 27, 224, 1), m.dam_loi(260 + 38, 224, 1), m.dam_loi(260 + 24, 224, 1), m.dam_loi(260 + 27, 224, 0)
+    ca("R26. dam_loi: chi khi con duoi 4 px toi vach 25 va dang chay vao", a == (True, False, False, False), "%s" % (a,))
+    dam = n = 0                                            # than lech khoi vach ve phia ngoai loi, vach nam TRONG loi: tay lai khong duoc nhich vao
+    for h_ in range(20):
+        th = ray.TheoRay(); la = lai_ray.LaiRay(); B = mp.Than(286., 180.); B.bom({O(6, 5)}); B.duoi = {O(6, 5)}; PH = mp.Phim(random.Random(h_), 3); giu = 3; t = 0.
+        while t < .5:
+            t += mp.KHUNG; B.di(PH.khung(t), V * mp.KHUNG, "0" * NO, {O(6, 5)}); mi = set(ray.o_khung(B.x, B.y)) & {O(6, 5)} & B.duoi; m = ray.Mang([True] * NO, {O(6, 5)}, [()] * NO, t, V, mi); h = la.nhip(th.nhip(m, B.x, B.y, giu, O(6, 7)), B.x, B.y, giu, t, V); n += 1; dam += h is not None and m.dam_loi(B.x, B.y, h, .5)
+            if h != giu: giu = h; PH.bam(h, t)
+    ca("R26b. tay lai khong de phim vao loi", dam <= .01 * n, "%d / %d nhip" % (dam, n))
+    def ket(bat):
+        cu = lai_ray.KET_QUA_LAN; lai_ray.KET_QUA_LAN = bat; th = ray.TheoRay(); la = lai_ray.LaiRay(); B = mp.Than(517., 100.); B.bom(set()); PH = mp.Phim(random.Random(1), None); giu = None; t = 0.; X = []; tuong = (O(13, 1), O(12, 1), O(14, 1)); luoi = "".join("1" if i in tuong else "0" for i in range(NO))      # lo 28, 020128 giay 48,31: tren la tuong, hang duoi dang chay, hai o ben trong
+        try:
+            while t < .8:
+                t += mp.KHUNG; B.di(PH.khung(t), V * mp.KHUNG, luoi, set()); X.append(B.x); m = san([(O(c, 3), -.1, 2.) for c in range(COT)] + [(O(11, 2), -.1, 2.)], tuong=tuong, now=t); h = la.nhip(th.nhip(m, B.x, B.y, giu, O(13, 2)), B.x, B.y, giu, t, V)
+                if h != giu: giu = h; PH.bam(h, t)
+        finally: lai_ray.KET_QUA_LAN = cu
+        return sum(max(X[max(k - 5, 0):k + 6]) - min(X[max(k - 5, 0):k + 6]) <= 1. for k in range(12, len(X) - 6)) / (len(X) - 18)
+    a, b = ket(False), ket(True); ca("R26c. tuong tren, tia duoi: KET_QUA_LAN tat thi dung (mac dinh, cho duyet), bat thi di qua lai", b < .1 <= a, "phan khung dung yen: tat %.2f, bat %.2f" % (a, b))
+
+
 def cat_dau():
     """soi vong 1 #7, ca bo sot den 760b9cc: tim tu cho dung (x, y) voi cat = 1 thi khong duoc cat o nao truoc khi qua mot giao diem du 4 o; thu ca hai ban"""
     L = ray.LOI_C; kq = []
@@ -526,5 +548,5 @@ def gio(F):
 if __name__ == "__main__":
     if "--gio" in sys.argv: gio(sys.argv[2:])
     else:
-        for f in (r1, r2, r3, r4_5, r6, r7, r8, r9, r10, r11, r12, r13, r14, soi2, soi2v, r15, r17, soi3, r19, r20, r21, r22, r23, r24, r25, cat_dau, r18): f()
+        for f in (r1, r2, r3, r4_5, r6, r7, r8, r9, r10, r11, r12, r13, r14, soi2, soi2v, r15, r17, soi3, r19, r20, r21, r22, r23, r24, r25, r26, cat_dau, r18): f()
         print("TONG: %d DAT, %d SAI" % (sum(KQ), len(KQ) - sum(KQ)))
