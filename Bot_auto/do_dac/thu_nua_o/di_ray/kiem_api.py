@@ -134,15 +134,15 @@ def r14():
     kq = []
     for a in (.10, .12, .14, .16, .18, .20, .24):
         lua = [(O(c, r), a, .9) for c in range(2, 11) for r in (5, 6, 7)]; m = san(lua); x, y = 260, 220; dt = m.thoat(x, y, 3, None); cu = m._het(m.tim_dan(None, x, y, 3, bac=1, quay=True)); kq.append((a, cu and round(m.du(cu, x, y, 3), 3), dt and round(dt.du, 3)))
-    ca("R14. sat gio o giua o: khong bao gio kem cach cu, mat loi muon hon hoac bang", all((-1 if c is None else c) >= (-1 if b is None else b) - .002 for a, b, c in kq) and any(b is None and c is not None for a, b, c in kq), "(giay con, du cach cu, du moi): %s" % kq)
+    ca("R14. sat gio o giua o: khong bao gio kem cach cu, mat loi muon hon hoac bang", all((-1 if c is None else c) >= (-1 if b is None else b) - .002 for a, b, c in kq) and any((c or 0) > (b or 0) + .05 for a, b, c in kq), "(giay con, du cach cu, du moi): %s" % kq)
 
 
 def gio(F):
-    T = {}; C = {}
-    def do(ten, f):
-        a = time.perf_counter(); z = f(); T.setdefault(ten, []).append(time.perf_counter() - a); C.setdefault(ten, [0, 0, 0]); C[ten][0 if z is not None and z is not DO else 1 if z is None else 2] += 1; return z
+    import gc; T = {}; C = {}
+    def do(ten, f):                                        # gio CPU cua tien trinh (may dang ban khong lam sai), tat gom rac nhu bot that
+        a = time.process_time(); z = f(); T.setdefault(ten, []).append(time.process_time() - a); C.setdefault(ten, [0, 0, 0]); C[ten][0 if z is not None and z is not DO else 1 if z is None else 2] += 1; return z
     for f in F:
-        S = pickle.load(open(f, "rb"))["N"]; th = ray.TheoRay(); rd = random.Random(1)
+        S = pickle.load(open(f, "rb"))["N"]; gc.collect(); gc.freeze(); gc.disable(); th = ray.TheoRay(); rd = random.Random(1)
         for k, n in enumerate(S[::5]):
             if not n["song"]: continue
             s = San_(); s.luoi, s.di, s.bong, s.khoang, s.now, s.v = n["luoi"], n["di"], set(n["bong"]), n["khoang"], n["now"], n["v"]; x, y, giu = n["x"], n["y"], n["giu"]; m = do("R1 Mang.tu_san", lambda: ray.Mang.tu_san(s, n["cho"], x, y)); o0 = int((y + 4) // 40) * COT + int(x // 40)

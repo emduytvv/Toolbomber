@@ -227,7 +227,8 @@ def main():
     global VAT_LY; B_ = {"cu": ray.LUAT_CU, "do": getattr(ray, "LUAT_DO", ray.LUAT_CU)}      # --luat = bang bot ray dung; --vat-ly = bang "game" mo phong dung
     if a.luat: ray.dat_luat(B_[a.luat])
     if a.vat_ly: VAT_LY = B_[a.vat_ly]
-    S = pickle.load(open(a.san, "rb")); r = chay(S, json.load(open(a.dich)), a.hat, a.ngay, a.den, a.biet, a.cu); pickle.dump(r, open(a.ra, "wb")); T = sorted(r["TG"]); q = lambda p: 1000 * T[min(int(len(T) * p), len(T) - 1)]
+    S = pickle.load(open(a.san, "rb")); import gc; gc.collect(); gc.freeze(); gc.disable()      # bot that cung tat gom rac trong tran (nao/choi.py:193); khong tat thi vai nhip bi cong 6-15 ms khong phai cua ray
+    r = chay(S, json.load(open(a.dich)), a.hat, a.ngay, a.den, a.biet, a.cu); pickle.dump(r, open(a.ra, "wb")); T = sorted(r["TG"]); q = lambda p: 1000 * T[min(int(len(T) * p), len(T) - 1)]
     print(r["tran"], "hat", a.hat, "NGAY" if a.ngay else "BIET" if a.biet else "tre", "| nhip", len(T), "| chong lon nhat %.0f" % r["lon"], "| ca >= 316:", len(r["ca"]), "| ms p50 %.2f p90 %.2f p99 %.2f max %.1f" % (q(.5), q(.9), q(.99), q(1)), "| bo", {k: round(v, 1) for k, v in r["bo"].items()}, "| hut", r["hut"], "| ly", r["dem"], "| game keo %.0f px" % r["keo"], "| doi %.1f s" % r["doi"], r["DOI"], "| phan", r["phan"], "| sua song", r["song"], "| o lau", r["o_lau"], "that", r["o_lau_that"], "| nhich", r["nhich"])
     for c in r["ca"]: print("   CA", {k: (round(v, 3) if isinstance(v, float) else v) for k, v in c.items()})
 
