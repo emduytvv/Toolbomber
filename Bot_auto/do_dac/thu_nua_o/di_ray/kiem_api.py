@@ -417,6 +417,10 @@ def r22():
     try: h, _, _ = tn.chay(675, bd=.116, kt=.03)
     finally: tn.THUNG = False
     ca("R22c. canh 675 (116 ms, thung vo): khong dinh", not h, "%d khung dinh" % len(h))
+    tn.THUNG = True
+    try: h, _, _ = tn.chay(313, bd=.056, kt=.03)
+    finally: tn.THUNG = False
+    ca("R22d. canh 313 (56 ms, thung vo): thuoc bac phim song, phim thay the het loi -> giu phim song", not h, "%d khung dinh" % len(h))
 
 
 def r23():

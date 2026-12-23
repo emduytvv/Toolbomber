@@ -45,7 +45,7 @@ class LaiRay:
         """về như mới: gọi lúc bắt đầu trận / hồi sinh; đồng hồ lùi hay nhảy quá 1 s thì `nhip` tự gọi"""
         self.hen = []; self.co_y = False                                     # True = nhịp vừa rồi trả None vì CỐ Ý đứng yên (đợi tia), không phải mất phím: nơi gọi đừng coi là "mất phím, bỏ khúc đã chốt"
         self._dau = None; self.thay = False; self.n_thay = 0; self.giu = None; self.hen_ve = None; self.t_re = -9.0; self.t_song = -9.0; self.n_song = 0; self.t_cu = None; self.nhip_tb = 0.0095; self.n_nhich = 0; self.sua = None; self.an = True; self.cho_ngang = False; self.cu = None; self.truoc = (0.0, 0.0)      # sua = (phím vuông góc, giờ bắt đầu, đã thấy thân dạt chưa); an = lần đổi phím trước đã thấy ăn
-        self.doi = 0.0; self.lui = None; self.goc = 0.0; self.lui_khoa = None; self.s_ne = 0.0; self.n_nha = 0; self.tuan = self.lan = None; self.cho = None; self.ly_dung = None      # cho = nhịp này đi qua lại / tuần trên vạch vì: "doi_tia" (bắt buộc phải chờ tia, tuyến không còn lối khác) | "o_dich" (tới nơi mà chưa có đích mới) | None = đang đi đường của mình; tuan = chiều đang đi tuần; ly_dung = vì sao nhịp này phải đứng: ket | trong_o | thuoc_bac | None = không đứng
+        self.doi = 0.0; self.lui = None; self.goc = 0.0; self.lui_khoa = None; self.s_ne = 0.0; self.n_nha = 0; self.n_sat = 0; self.tuan = self.lan = None; self.cho = None; self.ly_dung = None      # cho = nhịp này đi qua lại / tuần trên vạch vì: "doi_tia" (bắt buộc phải chờ tia, tuyến không còn lối khác) | "o_dich" (tới nơi mà chưa có đích mới) | None = đang đi đường của mình; tuan = chiều đang đi tuần; ly_dung = vì sao nhịp này phải đứng: ket | trong_o | thuoc_bac | None = không đứng
 
     def nhip(self, t, x, y, giu, now, v):
         """-> phím | None. co_y = True: None là CỐ Ý đứng yên; co_y = False mà None: không có tuyến, cũng không có phím nào đang giữ. Gọi lại cùng nhịp (sau TheoRay.nhip(tru=...)) thì tính lại từ đầu nhịp.
@@ -60,7 +60,8 @@ class LaiRay:
                 if t.bac_tu is not None and (now - t.bac_tu[2] > BAC_QUEN or h is not None and h != t.bac_tu[0] and h // 2 != t.bac_tu[0] // 2): t.bac_tu = None      # được cho một nhịp chưa phải là hết bị bác: hai thước cãi nhau thì phím cứ được cho / bị bác luân phiên, thân lắc tại chỗ
             elif h is not None and h not in t.tru: t.bac_tu = (h, now, now) if t.bac_tu is None or t.bac_tu[0] != h else (h, t.bac_tu[1], now)      # TheoRay đọc: bị bác lâu thì xin tuyến khác
             if bac or h in t.tru:
-                h = self._doi_phim(t, h, giu)
+                cu = h; h = self._doi_phim(t, h, giu)
+                if bac and cu not in t.tru and h != cu and t.con_song is not None and not t.bi and not t.cuu and t.vet_sat(cu) < NGUONG and t.con_song(h) is False and t.con_song(cu) is True: h = cu; t.sat_phim = (cu,); self.thay = False; self.n_thay -= 1; self.n_sat += 1      # phím thay thế chỉ yên được một nhịp rồi hết lối, còn phím định bấm (kể cả đứng yên) vẫn qua thước ở biên sát giờ VÀ sau đó còn tuyến sống: giữ phím định bấm (cảnh 313, 56 ms thùng vỡ)
                 if h is None: self.ly_dung = "thuoc_bac"
         self.co_y = h is None and t is not None; return h
 
