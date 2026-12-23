@@ -832,7 +832,7 @@ def kiem_chen():
                 if giu_vong is None: q = n.quyet(ban, tam, s, sks, giu)
                 else:
                     with patch.object(n.cua, "duyet_tai", return_value=giu_vong): q = n.quyet(ban, tam, s, sks, giu)
-            ds.append((t - t0, o_cua(x, y), q, n.kh is not None))
+            ds.append((t - t0, o_cua(x, y), q, n.kh is not None, q.du if LOP is None or not n.rs.da_lai else (lambda M, z: q.du if z is None else max(q.du, M.du(z, x, y, giu)))(n._mang(n.san, x, y), n.rs.noi.theo.t)))      # --ray: du cua TUYEN RAY dang di (du theo o do duong khac, dai hon)
             if q.space and t_bam is None: t_bam = (t, o_cua(x, y))
             giu = q.huong
             if giu_vong is not None and t_bam and t - t_bam[0] > 0.02: break
@@ -845,7 +845,7 @@ def kiem_chen():
         duoi_vong = [round(z[0], 3) for z in sau if z[2].dich == 104]
         het = [k for k, _ in sk if k == "pro_het_duong"] + [z[2].viec for z in sau if z[2].viec == "cuu_nguy"]
         den = next((z for z in sau if z[1] == 115), None)                     # tới ô trú 115 (ngoài mọi tia) trước khi gốc nổ
-        du = [z[2].du for z in sau if den is None or z[0] <= den[0]]
+        du = [z[4] for z in sau if den is None or z[0] <= den[0]]
         vi = [z["vi"] for k, z in sk if k == "pro_vong"]
         nhan = [z for k, z in sk if k == "pro_chen"]; lac = [(round(z[0], 3), z[1]) for z in (sau if den is None else [q for q in sau if q[0] <= den[0]]) if z[1] not in (102, 117, 116, 115)]      # trên đường ra không được lạc sang ô khác (103 = đảo hướng như trận thật)
         xem("chen giây 153,16: thả chen ở 102 lúc đang nối 104 thì bỏ vòng (pro_vong chen), không nhịp nào còn nhắm 104, đi đúng lối 117 -> 116 -> 115 cửa vừa thấy (pro_chen giu_loi), dư nhỏ nhất >= du_don, không hết đường",

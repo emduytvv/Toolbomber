@@ -130,7 +130,8 @@ class VongNoi:
         if self._cho_duyet:
             (t0, tot, st), self._cho_duyet = self._cho_duyet, None; v = tot[1]; ke = v.day[1] if len(v.day) > 1 else v.ra[0]
             if now - t0 > (0.06 if st is None else 0.12): return
-            if len(v.day) > 1:                                              # dãy 2 quả: mỗi nhịp chỉ 1 lần hỏi cửa (~2,3 ms), không thì p99 nhịp lên 18-21 ms
+            if st is None and not self._vong_kip(v): v2 = None
+            elif len(v.day) > 1:                                            # dãy 2 quả: mỗi nhịp chỉ 1 lần hỏi cửa (~2,3 ms), không thì p99 nhịp lên 18-21 ms
                 v2, st = self._lich_hai(v, st or (0, 0, None))
                 if st is not None: self._cho_duyet = (t0, tot, st); return
             else: v2 = v if self._hoi_tai(v.day[0], v.gio[0], ke, v.ra[-1], True, 130) >= self.tsp["du_don"] else None
@@ -286,6 +287,12 @@ class VongNoi:
         """sắp tới giờ thả quả nối: đừng thả gì khác (Space vừa bấm là phải nghỉ 0,12 s, lỡ giờ nối), đừng quét việc khác"""
         return self.kh is not None and (self.kh["k"] > 0 or -0.12 < self.kh["tha"] - self.now < 0.2)
 
+    def _vong_kip(self, v): return True                                      # thân tới ô đầu của vòng sắp nhận có kịp giờ bấm không (NaoRay hỏi ray; ở đây bộ tìm đã lọc theo giờ tới của ô)
+    def _toi_noi(self, kq, i, kh):
+        """giờ sớm nhất bấm được ở ô nối i | None = không kịp"""
+        mep = 14 / self.san.v; nd = [v[0] for k, v in kq.moi_nut() if k >> 4 == i and v[0] < kh["tha"] + self.tsp["vong"]["tre_nhat"] + mep]      # thả được từ lúc qua mép ô ~5 px, không cần tới tâm
+        return max(min(nd) - mep, self.now) if nd else None
+
     def _uv_noi(self, kq, nen, ds):
         kh = self.kh
         if not kh: return
@@ -294,9 +301,9 @@ class VongNoi:
             du = max((kq.du(j) for j in kq.sach), default=0.0)                  # 132145 giây 77,8 và 132359 giây 84,7: cố chờ quả 3 thêm 0,1 s -> hết đường, dính
             if self._g2("tron_diem") and du < c["du_rut"]: du = max([du] + [r["du"] for r in self._tru_o.values()])      # chỗ trú theo điểm của sân chính (rút khỏi kq lúc chọn việc)
             if du < c["du_rut"] or now > self._han_bam(kh, c["tre_cuoi"]): self._bo_vong("rut"); return
-        d = self.d; i = kh["o"]; T = O_PX / self.san.v; nd = [v[0] for k, v in kq.moi_nut() if k >> 4 == i and v[0] < kh["tha"] + tn + 14 / self.san.v]      # thả được từ lúc qua mép ô ~5 px, không cần tới tâm
-        if nd:
-            t = max(min(nd) - 14 / self.san.v, now); ranh = kh["tha"] - t                                # giây rảnh nếu chạy thẳng vào ngay bây giờ
+        d = self.d; i = kh["o"]; T = O_PX / self.san.v; t = self._toi_noi(kq, i, kh)
+        if t is not None:
+            ranh = kh["tha"] - t                                # giây rảnh nếu chạy thẳng vào ngay bây giờ
             if kh["k"] or ranh <= c["vao_som"] or kh["tha"] - now < 0.15:
                 ds.append((nen.get(i, 0.0) + d["co_viec"] + d["noi"] * (0.7 + 0.3 * min(max(kh["x"], 0.0), 2.0)) + 3.0 + (c["do_dang"] if self._g2("hen_chac") and kh["k"] and not any(z[1] == "cham" for z in ds) else 0.0), "noi", i, f"vòng: nối {kh['k'] + 1}/{len(kh['day'])}, gốc còn {kh['no'] - now:.2f} s, kẹt {kh['p']:.2f}", (0, t, kh["no"], max(t, kh["tha"])))); return
         for k, z in enumerate(ds):                                          # chưa tới giờ: làm gì cũng được miễn quay lại kịp; đứng chờ thì chờ ở ô sạch gần ô nối
