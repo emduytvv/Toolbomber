@@ -330,6 +330,21 @@ def soi3():
         n += 1; xau += not m.vung_yen([(x - ray.VEC[h][0] * mep, y - ray.VEC[h][1] * mep)] * 2, 1, 0., p.roi, (.3, .3))
     ca("S3-C3. cho dung doi da kiem la yen toi gio roi", n > 500 and not xau, "%d cho, %d cho se chay" % (n, xau))
 
+    n = cu = nay = 0                                       # C0: tuyen bac 2 (sat gio, da bot 40 ms bien): thuoc vet phai theo dung bac, khong duoc bac phim cua chinh tuyen (canh that: 4042 cua soi3/fz6.py)
+    rd = random.Random(31)
+    for _ in range(6000):
+        lua = [(rd.randrange(NO), a, a + .6) for a in [rd.uniform(.02, .16) for _ in range(70)]]; m = san(lua); x, y = ray.VT[rd.randrange(ray._D, ray._G)]; g = rd.choice((None, 0, 1, 2, 3)); th = ray.TheoRay(); t = th.nhip(m, x, y, g, None)
+        if t is None or t.bac != 2 or th.tt != "co": continue
+        h = next((p.h for p in t.d[t.k:] if p.h is not None), None)
+        if h is not None and not (t.cho and t.cho > .012): n += 1; cu += m.vet_chong(x, y, g, h) >= 316; nay += t.vet(h) >= 316
+    ca("S3-C0. tuyen bac 2: thuoc vet theo dung bac cua tuyen", n >= 20 and cu >= 5 and nay <= cu * .2, "%d nhip bac 2, thuoc bien du bac phim cua tuyen %d, theo bac %d" % (n, cu, nay))
+    n = sai = 0                                            # hoi re truoc thoat: song_tren = True thi thoat (khong tran) phai co
+    for _ in range(1500):
+        lua = [(rd.randrange(NO), a, a + .6) for a in [rd.uniform(.3, 1.5) for _ in range(40)]]; m = san(lua); q = rd.randrange(ray._D, ray._G); x, y = ray.VT[q]; g = rd.choice((0, 1, 2, 3)); th = ray.TheoRay(); th.nhip(m, x, y, g, rd.randrange(NO)); o = int((y + 4) // 40) * COT + int(x // 40)
+        m2 = ray.Mang.tu_san(San_(lua + [(o + d, 2.86, 3.4) for d in (0, 1, -1, COT, -COT) if 0 <= o + d < NO], [o]), (), x, y, mien={o})
+        if th.song_tren(m2, x, y, g): n += 1; sai += not m2.thoat(x, y, g, None, 5000)
+    ca("S3-G. song_tren (hoi re truoc thoat) khong bao song oan", n > 200 and not sai, "bao song %d / 1500, thoat khong co %d" % (n, sai))
+
 
 def cat_dau():
     """soi vong 1 #7, ca bo sot den 760b9cc: tim tu cho dung (x, y) voi cat = 1 thi khong duoc cat o nao truoc khi qua mot giao diem du 4 o; thu ca hai ban"""

@@ -1,5 +1,5 @@
 """CẦU NỐI ray.py <-> ray_loi.c (lõi tìm đường viết bằng C, cho kết quả y hệt bản Python trong ray.py, nhanh hơn ~10 lần).
-Tự dịch bằng `cc` lần đầu nạp (dưới 1 giây), để ở __pycache__ (không vào git), tên theo mã băm của ray_loi.c nên sửa C là tự dịch lại. Không có `cc` / dịch hỏng / luật va vật khác mặc định thì trả None: ray.py dùng bản Python như cũ.
+Tự dịch bằng `cc` lần đầu nạp (dưới 1 giây), để ở __pycache__ (không vào git), tên theo mã băm của ray_loi.c + cờ dịch nên sửa C là tự dịch lại, không bao giờ nạp nhầm bản cũ. Không có `cc` / dịch hỏng / luật va vật khác mặc định thì trả None: ray.py dùng bản Python như cũ.
 Tắt: ray.LOI_C = None, hoặc biến môi trường RAY_LOI_C=0. So hai bản: kiem_api.py R18."""
 import ctypes as ct, hashlib, itertools, os, platform, subprocess, tempfile
 
@@ -10,12 +10,15 @@ def _i(L): return (I * max(len(L), 1))(*L)
 def _d(L): return (DB * max(len(L), 1))(*L)
 
 
+CO_DICH = ("-O2", "-ffp-contract=off", "-shared")       # KHÔNG -ffast-math, không gộp nhân-cộng: số thực phải ra đúng từng bit như Python
+
+
 def _dich():
     D = os.path.dirname(os.path.abspath(__file__)); c = os.path.join(D, "ray_loi.c"); ma = open(c, "rb").read(); kho = os.path.join(D, "__pycache__"); os.makedirs(kho, exist_ok=True)
-    f = os.path.join(kho, "ray_loi_%s_%s.dylib" % (hashlib.sha1(ma).hexdigest()[:12], platform.machine()))
+    f = os.path.join(kho, "ray_loi_%s_%s.dylib" % (hashlib.sha1(ma + " ".join(CO_DICH).encode()).hexdigest()[:12], platform.machine()))
     if not os.path.exists(f):
         fd, t = tempfile.mkstemp(suffix=".dylib", dir=kho); os.close(fd)
-        try: subprocess.run(["cc", "-O2", "-ffp-contract=off", "-shared", "-arch", platform.machine(), "-o", t, c], check=True, capture_output=True, timeout=60); os.replace(t, f)
+        try: subprocess.run(["cc", *CO_DICH, "-arch", platform.machine(), "-o", t, c], check=True, capture_output=True, timeout=60); os.replace(t, f)
         finally: os.path.exists(t) and os.unlink(t)
     return f
 

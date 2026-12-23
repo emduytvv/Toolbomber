@@ -388,6 +388,10 @@ class Diem:
 class Tuyen:
     """d = [Diem]; k = điểm đang chạy tới (LaiRay tăng); kd = chỉ số điểm đầu tiên nằm ở ô đích; bac = bậc an toàn đã dùng; dich = ô đích; bi = không tìm được đường an toàn"""
     def __init__(self, d, dich, kd=None, bac=0, bi=False): self.d, self.dich, self.kd, self.bac, self.bi = d, dich, kd if kd is not None else len(d) - 1, bac, bi; self.k = 0; self.lech = False; self.cho = None; self.goc = None; self.no = 0; self.moi = True; self.cuu = False; self.nhich_duoc = self.yen = self.con_gio = self.ra_duoc = None; self._du = None; self.tinh_du = None; self.luc = None; self.ben = None; self.it = INF; self.tru = frozenset(); self.vet = None; self.lui = 0.0; self.doi = None; self.song = None; self.hen = None; self.da_re = False      # hen = điểm mà LaiRay đã HẸN GIỜ bấm rẽ; da_re = phím hẹn đó đã gửi, TheoRay đã chuyển k sang đoạn kế; song = phím phải nhích ngay để sống (Mang.sua_song); doi = (điểm phải đợi, px tối thiểu phải cách nó khi đảo phím, hướng chạy tới nó) | None, TheoRay ghi mỗi nhịp; lui = px xa điểm đó nhất được lùi tới (0 = không nhích được); cho = giờ rời chỗ xuất phát `goc`; no = đích mới chưa có tuyến (đếm nhịp để thử lại); moi = LaiRay chưa chạy nhịp nào
+    @property
+    def bac_thuoc(self):
+        """bậc phải đưa vào Mang.vet_chong(bac=) khi xét phím của tuyến này: 2 nếu tuyến đang sống nhờ bớt biên, còn lại 0. Cửa phím của não phải dùng ĐÚNG số này"""
+        return 2 if self.bac == 2 and not self.bi and not self.cuu else 0
     def vua_cat(self):
         """1 = từ lần cắt một ô gần nhất tới cuối tuyến chưa qua giao điểm nào (cấm cắt lần nữa)"""
         for q in range(len(self.d) - 1, 0, -1):
@@ -654,11 +658,12 @@ class Mang:
             cu.append(L); z += self._cac_khoang(_bo_vet(L, 0.3 if bac else 1.0), BAC[bac][3], som)
         return _gop(z)
 
-    def vet_chong(self, x, y, giu, h, bit=None, nhip=0.030):
+    def vet_chong(self, x, y, giu, h, bit=None, nhip=0.030, bac=0):
         """THƯỚC CHUNG cho cửa phím của não và của ray: bấm h NGAY (None = nhả) rồi giữ hết một nhịp dài nhất `nhip` s, sau đó còn trôi: px² chồng tia LỚN NHẤT trên vệt thật, theo giờ. Tính phím cũ còn ăn 0 / 8,5 / 28,5 ms (đang đứng: khựng tới 45 ms), kéo, trượt, vật sắp nổ mất.
-        bit = ô (hay các ô) coi như vừa bị bom mới bịt. >= NGUONG là phím này dính"""
-        now = self.now; v = self.toc; td = self.tre_doi; dai = max(td, self.tre_dung if giu is None and h is not None else 0.0) + nhip + td
-        tia = {i: [(a - now, b - now) for a, b in self.khoang[i] if a < now + dai and b > now] for i in o_vung(x - 16 - v * dai, y + 4 - v * dai, x + 16 + v * dai, y + 19 + v * dai)}; tia = {i: k for i, k in tia.items() if k}
+        bit = ô (hay các ô) coi như vừa bị bom mới bịt. >= NGUONG là phím này dính.
+        bac = bậc an toàn của tuyến đang chạy (Tuyen.bac_thuoc): tuyến bậc 2 (sát giờ, hết lối khác) đã bớt BAC[2][3] s biên trước giờ cháy thì thước cũng phải bớt đúng chừng ấy, không thì bác chính phím của tuyến"""
+        now = self.now; v = self.toc; td = self.tre_doi; bot = 0.0 if self.gap else BAC[bac][3]; dai = max(td, self.tre_dung if giu is None and h is not None else 0.0) + nhip + td
+        tia = {i: [(a + bot - now, b - now) for a, b in self.khoang[i] if a + bot < now + dai and b > max(now, a + bot)] for i in o_vung(x - 16 - v * dai, y + 4 - v * dai, x + 16 + v * dai, y + 19 + v * dai)}; tia = {i: k for i, k in tia.items() if k}
         if not tia: return 0.0
         TRE = ((giu, 0.0),) if giu == h or not td else tuple((giu, s) for s in (0.0, 0.0085, td if giu is not None else self.tre_dung))
         if self.phim_cu is not None: TRE += (self.phim_cu,)
@@ -1361,6 +1366,12 @@ class TheoRay:
                 do = do or t is DO
         return None, "do" if do else "het"
 
+    def song_tren(self, m, x, y, giu, sach=None):
+        """HỎI RẺ trước khi gọi m.thoat trên SÂN THỬ m (~0,1 ms): tuyến đang chạy còn sống trên sân đó và kết thúc ở ô sạch (thuộc `sach` nếu có) -> True | False = chưa biết, phải gọi thoat"""
+        t = self.t
+        if t is None or t.bi or t.cuu or t.k >= len(t.d) or t.d[-1].n < 0 or sach is not None and XEP[t.d[-1].n] not in sach or m.khoang[XEP[t.d[-1].n]]: return False
+        return m.kiem(t, x, y, giu=giu)[0]
+
     def _con_phim(self, m, x, y, giu):
         """mọi TUYẾN đều cần phím bị bác: còn phím ĐI nào khác bấm nhịp này rồi vẫn còn tuyến sống không (R7; nhịp sau hết bị bác). Đứng yên thì `nhip` đã xét riêng -> tuyến một nhịp | None"""
         tru = m.tru; m.tru = frozenset()
@@ -1479,7 +1490,7 @@ class TheoRay:
             if (h is None or h in self.tru) and (None in self.tru or not m.vung_yen([(x, y), (x, y)], 1, m.now, m.now + 0.15, (0.3, 0.3))): self.tt = "het"
         if self.tru and self.tt == "het" and (z := self._con_phim(m, x, y, giu)) is not None: t = z; self.t = self.viec = None; self.ly = self.tt = "do"; self.toi = None      # tuyến thì hết nhưng còn phím sống qua nhịp này: chưa phải HẾT, nhịp sau tìm lại
         self.vi_tru = bool(self.tru) and self.tt == "het"                                      # HẾT chỉ vì phím bị bác: chỉ đúng trong nhịp này
-        if t is not None: t.tru = self.tru; t.vet = lambda h: m.vet_chong(x, y, giu, h) if m.lua else 0.0
+        if t is not None: t.tru = self.tru; b = t.bac_thuoc; t.vet = lambda h: m.vet_chong(x, y, giu, h, bac=b) if m.lua else 0.0
         return t
 
     def _mot_nhip(self, m, x, y, giu, dich, hen=None):
