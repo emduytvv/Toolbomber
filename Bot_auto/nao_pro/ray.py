@@ -24,6 +24,7 @@ BAC = ((2.5, 1.5, 0.02, 0.0), (0.3, 0.3, 0.01, 0.0), (0.3, 0.3, 0.0, 0.04))
 # lúc RẼ thân còn trôi theo phím cũ: (px hụt, px lố) so với đường mới, theo bậc an toàn; quay đầu ở giao điểm thì lố QUA px (đo lô 26 + 27: trôi giữa 2,7, p95 6,6-7,1; bù 1,5 / 2,7)
 TROI = ((3.0, 12.0), (3.0, 5.6), (0.0, 1.5)); QUA = (11.0, 10.0, 3.0); T_TROI = 0.07      # s: phải chịu được chỗ lệch đó trong chừng này trước khi nhích sửa xong
 TRE_DOI = 0.0285                                           # s: p95 từ lúc đổi phím tới lúc thân thôi đi theo phím cũ
+TRE_DUNG = 0.045                                           # s: đứng yên (đã nhả phím) rồi bấm lại thì game khựng 39-46 ms mới đi (SO_DO.md mục 3)
 # CHIA NHỊP (đếm nút chứ không bấm giờ, để chạy lại ra đúng kết quả cũ; ~20 us / nút ở `nice`): tim_dan nhả quyền sau mỗi MO_LUOT nút
 MO_LUOT = 8
 NGAN, NGAN_GAP = 4, 10                               # lượt mỗi nhịp: để tìm tuyến tới đích | thêm khi tuyến đã hết an toàn (tìm chỗ sạch gần nhất)
@@ -31,12 +32,12 @@ TRAN, TRAN_GAN, TRAN_CUU = 480, 48, 60                     # nút: một lần t
 XE_LICH = 0.02                                             # s: lịch tia xê quá mức này (hay có đợt mới, vật cản đổi) thì bỏ kết quả tìm dở
 CHO_NGAN = 0.3                                            # s: đợi trên đường quá mức này thì coi như rất đắt (CHOT: nhích chờ tối đa ~0,3 s)
 GIA_DOI = 1.5                                              # giá một giây ĐỢI so với một giây chạy: > 1 thì tuyến khác không phải đợi được chọn dù tới muộn hơn
-NHICH_IT, TRE_GIUA, DOI_KE = 12.0, 0.0085, 0.012           # đợi = nhích dọc đường, đi và về mỗi lượt ít nhất chừng này px; s trễ phím mức giữa; s: đợi ngắn hơn mức này coi như không đợi (chạy tới luôn; nằm trong biên cuối tia của lịch)
+NHICH_IT, TRE_GIUA, DOI_KE = 20.0, 0.0085, 0.012           # đợi lâu = nhích dọc đường, mỗi lượt ít nhất NỬA Ô (người dùng 23/12), không có quãng đó thì đứng yên; s trễ phím mức giữa; s: đợi ngắn hơn mức này coi như không đợi (chạy tới luôn; nằm trong biên cuối tia của lịch)
 QUANH, VONG_SAU = 20.0, 0.3                              # tới đích mà đích chưa đổi: nhích dọc đường quanh điểm đích trong chừng này px; quá chừng này giây vẫn không có việc mới thì mới chạy vòng
 TROI_DAO, TROI_LAC = 15.0, 20.0                            # px thân còn trôi khi đảo phím lúc nhích: đảo rất nhiều lần nên phải chịu được ca chậm nhất đo được (5 khung = 14 px), không chỉ p95 (7 px) | thêm một nhịp đọc nữa cho lắc tại chỗ
 SAI_SONG = 1.5                                           # px: lệch về phía hàng sắp cháy quá mức này thì sửa ngay (sua_song)
 KEO = 0.027                                            # s: khúc cắt game tự kéo thân, có thể lâu hơn tự chạy (25-78 ms so với 51): chừa thêm khi kiểm tia
-GIA = {"re": 0.003, "o": 0.010, "doi_huong_dau": 0.002, "quay_dau": 0.020}      # giây cộng vào giá để phân xử khi ngang giờ; không phải giờ thật
+GIA = {"re": 0.003, "o": 0.010, "thang": 0.120, "doi_huong_dau": 0.002, "quay_dau": 0.020}      # giây cộng vào giá để phân xử khi ngang giờ; không phải giờ thật
 
 # ---------------------------------------------------------------- LUẬT VA VẬT: vật cản nào làm mất đường nào. CHỈ SỬA Ở ĐÂY
 # Khoá (đường, vật) -> (ô bên, ô chéo trước, ô chéo sau): 1 = CÒN đường, 0 = MẤT. Mọi vị trí tính theo ô mà điểm xếp ô (x, y + 4) đang ở và hướng đang chạy:
@@ -313,7 +314,7 @@ class Diem:
 
 class Tuyen:
     """d = [Diem]; k = điểm đang chạy tới (LaiRay tăng); kd = chỉ số điểm đầu tiên nằm ở ô đích; bac = bậc an toàn đã dùng; dich = ô đích; bi = không tìm được đường an toàn"""
-    def __init__(self, d, dich, kd=None, bac=0, bi=False): self.d, self.dich, self.kd, self.bac, self.bi = d, dich, kd if kd is not None else len(d) - 1, bac, bi; self.k = 0; self.lech = False; self.cho = None; self.goc = None; self.no = 0; self.moi = True; self.cuu = False; self.nhich_duoc = None; self.lui = 0.0; self.doi = None; self.song = None      # song = phím phải nhích ngay để sống (Mang.sua_song); doi = (điểm phải đợi, px tối thiểu phải cách nó khi đảo phím, hướng chạy tới nó) | None, TheoRay ghi mỗi nhịp; lui = px xa điểm đó nhất được lùi tới (0 = không nhích được); cho = giờ rời chỗ xuất phát `goc`; no = đích mới chưa có tuyến (đếm nhịp để thử lại); moi = LaiRay chưa chạy nhịp nào
+    def __init__(self, d, dich, kd=None, bac=0, bi=False): self.d, self.dich, self.kd, self.bac, self.bi = d, dich, kd if kd is not None else len(d) - 1, bac, bi; self.k = 0; self.lech = False; self.cho = None; self.goc = None; self.no = 0; self.moi = True; self.cuu = False; self.nhich_duoc = self.yen = None; self.lui = 0.0; self.doi = None; self.song = None      # song = phím phải nhích ngay để sống (Mang.sua_song); doi = (điểm phải đợi, px tối thiểu phải cách nó khi đảo phím, hướng chạy tới nó) | None, TheoRay ghi mỗi nhịp; lui = px xa điểm đó nhất được lùi tới (0 = không nhích được); cho = giờ rời chỗ xuất phát `goc`; no = đích mới chưa có tuyến (đếm nhịp để thử lại); moi = LaiRay chưa chạy nhịp nào
     def vua_cat(self):
         """1 = từ lần cắt một ô gần nhất tới cuối tuyến chưa qua giao điểm nào (cấm cắt lần nữa)"""
         for q in range(len(self.d) - 1, 0, -1):
@@ -495,7 +496,8 @@ class Mang:
         """phải đợi ở điểm p (đang chạy tới theo hướng h, còn `con` px) tới giờ `den`: nhích dọc đường được tới chỗ cách p bao nhiêu px mà vẫn trống và an toàn suốt lúc đợi; 0 = không có quãng nào đủ NHICH_IT px.
         mep = px phải cách p khi đảo phím (p nằm sát tia thì 16; đợi ngay chỗ xuất phát thì 0). Tính theo ĐỘ LỆCH THẬT của thân, không theo đường lý tưởng"""
         dc, dr = VEC[h]; gx, gy = (p.x, y) if h < 2 else (x, p.y); cho = lambda q: (gx - dc * q, gy - dr * q); con = max(con, 0.0)
-        xa = min(con + max((den - self.now) * self.v - con, 2 * NHICH_IT) / 2, con + 150.0, max(con, mep) + toi_da)          # lùi đúng nửa quãng dư rồi chạy lại: mỗi lần đợi chỉ quay đầu 2 lần
+        du = max((den - self.now) * self.v - con, 28.0) / 2; it_ = min(NHICH_IT, du)                 # đợi 0,10-0,14 s thì đi về chỉ vừa 14-20 px: vẫn nhích quãng đó
+        xa = min(con + du, con + 150.0, max(con, mep) + toi_da)          # lùi đúng nửa quãng dư rồi chạy lại: mỗi lần đợi chỉ quay đầu 2 lần
         def trong(gan, xa):                                    # các ô khung 40 chạm tới có trống không (ra ngoài sân = như tường)
             u, w = cho(xa + 9.0)
             if not (20.0 <= u <= COT * 40 - 20 and 20.0 <= w <= HANG * 40 - 20): return False
@@ -503,8 +505,8 @@ class Mang:
             return all(self.mo[i] or i in self.mien for o in O for i in o) and all(i in o for i in de for o in O)      # bom được miễn thì suốt quãng nhích phải còn đè nó: rời hẳn là không vào lại được
         def duoc(gan, xa, bac): return trong(gan, xa) and self.vung_yen([cho(xa + TROI_DAO), cho(gan - TROI_DAO)], bac, self.now, den)
         for bac in (0, 1):                                                                      # bậc 0 đòi chịu được lệch thêm 2,5 px; đứng cạnh cột cháy thì chỉ đạt bậc 1, vẫn hơn lắc tại chỗ
-            for gan, lon in ((con, xa), (mep, min(xa, con + NHICH_IT))):                          # lùi ngay từ đây; không được thì chạy tới gần p rồi mới lùi
-                it = gan + NHICH_IT
+            for gan, lon in ((con, xa), (mep, min(xa, max(con, mep) + it_))):                       # lùi ngay từ đây; không được thì chạy tới gần p rồi mới lùi
+                it = gan + it_
                 if lon < it or not duoc(gan, it, bac): continue
                 if duoc(gan, lon, bac): return lon
                 while lon - it > 8.0:                                                           # quãng càng dài càng khó: chia đôi
@@ -585,6 +587,7 @@ class Mang:
             if n >= NO and h < 4 and (tr := self._troi_dau(diem, n, bac)): cam = _gop(cam + tr)      # vừa lên đường thì cũng còn trôi
             if ("dung", bac) not in self._xp: self._xp["dung", bac] = self.cam_doan([(x, y), (x, y)], bac)
             if h < 4 and giu is not None and _huong(diem[0], diem[1]) != giu and dai > 0.7: T += TRE_DOI; cam = _gop([(a - TRE_DOI, b) for a, b in cam])      # đổi phím: thân còn đi theo phím cũ một lúc rồi mới theo tuyến này
+            elif giu is None and dai > 0.7: T += TRE_DUNG; cam = _gop([(a - TRE_DUNG, b) for a, b in cam])      # đang đứng: bấm lại còn khựng; có thể khựng ít hơn nên giờ sớm nhất vẫn tính như không khựng
             z = self._xp[k] = dai, T, cam, self._xp["dung", bac] if cam else []
         return z
 
@@ -600,7 +603,7 @@ class Mang:
     def tim_dan(self, dich, x=None, y=None, giu=None, tu=None, bac=0, quay=False, can_sach=True, gia_re=None, toi_da=4.0, tran=0):
         """như `tim`, là bộ sinh: cứ mở xong MO_LUOT nút thì `yield` một lần để người gọi dừng được giữa chừng; kết quả ở StopIteration.value.
         tran = mở quá chừng này nút thì thôi, trả tuyến tới đích tốt nhất đã thấy (không có thì None); 0 = tìm tới cùng"""
-        now, v = self.now, self.v; ung = None; it = 2 * NHICH_IT / v + 2 * TRE_GIUA; dong = []; S = {}; tot = {}; re_ = GIA["re"] if gia_re is None else gia_re; dem = 0
+        now, v = self.now, self.v; ung = None; dong = []; S = {}; tot = {}; re_ = GIA["re"] if gia_re is None else gia_re; dem = 0
         if dich is not None:
             dich = set(dich)
             if not dich: return None
@@ -608,9 +611,6 @@ class Mang:
             def uoc(n): a, b = VT[n]; return ((x0 - a if a < x0 else a - x1 if a > x1 else 0.0) + (y0 - b if b < y0 else b - y1 if b > y1 else 0.0)) / v
         else:
             def uoc(n): return 0.0
-        def doi(t, roi, cam):
-            """đợi thì phải đủ lâu để nhích đi nhích lại NHICH_IT px (không bao giờ nhả hết phím): đợi ngắn hơn thì tính tròn lên"""
-            return _som(t + it, cam) if t + DOI_KE < roi < t + it else roi
         def nap(n, g, h, t, gia, cha, roi, diem=None, cat=0):
             nonlocal dem, ung
             k = (n, g, h, cat); cu = S.get(k)
@@ -636,7 +636,7 @@ class Mang:
                 if nguoc and not quay: continue
                 dai, T, cam, dung = self._xuat_phat(n, diem, h, x, y, giu, bac); K = self.nguy(n, bac)
                 for g in range(len(K) + 1):                    # được đợi tại chỗ nếu chỗ đang đứng còn an toàn
-                    roi = doi(now, _som(max(now, K[g - 1][1] - T + 1e-6) if g else now, cam), cam)
+                    roi = _som(max(now, K[g - 1][1] - dai / v + 1e-6) if g else now, cam)      # khe mở sau một đợt tia: tính như không trễ (tới sớm nhất); giờ phải qua trước đợt sau: tính cả trễ T
                     if roi > now and any(a < roi and b > now for a, b in dung) or roi > now + toi_da: break
                     if g < len(K) and roi + T >= K[g][0]: continue
                     if h < 4: h0 = _huong(diem[0], diem[1]); them_ = them + (GIA["quay_dau"] if nguoc else GIA["doi_huong_dau"] if giu is not None and h0 != giu else 0.0)
@@ -671,14 +671,14 @@ class Mang:
                 elif m < NO:
                     if m not in (dich or ()):
                         if not any(self._qua_o(m, h2, q) for q, w, *_ in KE[m] if w != n and self.co(w)): continue
-                    them = GIA["o"]
+                    them = GIA["thang"]
                 T = dai / v; cam = self.cam_canh(ma, goc, bac) if mat & lua else KHONG; Km = self.nguy(m, bac); re2 = h < 4 and h2 != h
                 if re2 and n >= NO and (tr := self.troi(n, h, bac, h2) + self.truot(n, h)): cam = _gop(cam + tr)
                 if not cam and not Km:                                                          # quanh đây không có tia: đi ngay
                     if t < het: nap(m, 0, h2, t + T, gia + T + them + ((GIA["quay_dau"] if h2 == h ^ 1 else re_) if re2 else 0.0), k, t, None, cat)
                     continue
                 for j in range(len(Km) + 1):
-                    roi = doi(t, _som(max(t, Km[j - 1][1] - T + 1e-6) if j else t, cam), cam)
+                    roi = _som(max(t, Km[j - 1][1] - T + 1e-6) if j else t, cam)
                     if roi >= het or roi > t + toi_da or n < NO and roi > t + DOI_KE and cha is not None: break      # không đợi ở giữa ô
                     if j < len(Km) and roi + T >= Km[j][0]: continue
                     nap(m, j, h2, roi + T, gia + (roi - t) * GIA_DOI + max(0.0, roi - t - CHO_NGAN) + T + them + ((GIA["quay_dau"] if h2 == h ^ 1 else re_) if re2 else 0.0), k, roi, None, cat)
@@ -688,7 +688,7 @@ class Mang:
                 T = dai / v; cam = self.cam_canh(ma, goc, bac, KEO) if mat & lua else KHONG; Km = self.nguy(m, bac)
                 if tr := self.troi(m, h3, bac): cam = _gop(cam + [(a - T, b - T) for a, b in tr])
                 for j in range(len(Km) + 1):
-                    roi = doi(t, _som(max(t, Km[j - 1][1] - T + 1e-6) if j else t, cam), cam)
+                    roi = _som(max(t, Km[j - 1][1] - T + 1e-6) if j else t, cam)
                     if roi >= het or roi > t + toi_da: break
                     if j < len(Km) and roi + T + KEO >= Km[j][0]: continue
                     nap(m, j, h3, roi + T, gia + (roi - t) * GIA_DOI +max(0.0, roi - t - CHO_NGAN) + T + GIA["o"], k, roi, q, 1)
@@ -751,11 +751,11 @@ class Mang:
         z = Tuyen(L[::-1], None, None, bac); z.cho = dau; z.goc = goc; return z
 
     # ---- kiểm lại một tuyến đang chạy
-    def kiem(self, tuyen, x, y, lech=None):
-        """chạy hết phần còn lại của tuyến từ (x, y) ngay bây giờ có an toàn theo giờ, có còn trống không -> (được, lý do). Dùng LỆCH THẬT của thân ở đoạn đang chạy"""
-        t = self.now if tuyen.cho is None or tuyen.k else max(self.now, tuyen.cho); bac = tuyen.bac; v = self.v; d = tuyen.d; k = tuyen.k; px, py = x, y; dau = True
+    def kiem(self, tuyen, x, y, lech=None, tre=0.0):
+        """chạy hết phần còn lại của tuyến từ (x, y) ngay bây giờ (muộn thêm `tre` giây) có an toàn theo giờ, có còn trống không -> (được, lý do). Dùng LỆCH THẬT của thân ở đoạn đang chạy"""
+        t = self.now + tre if tuyen.cho is None or tuyen.k else max(self.now, tuyen.cho) + tre; bac = tuyen.bac; v = self.v; d = tuyen.d; k = tuyen.k; px, py = x, y; dau = True
         if t > self.now and any(a < t and b > self.now for a, b in self.cam_doan([(x, y), (x, y)], max(bac, 1), (0.3, 0.3))): return False, "tia_cho"
-        if t > self.now + DOI_KE and tuyen.goc is not None: px, py = tuyen.goc                       # đang nhích quanh chỗ xuất phát: tới giờ rời thì đã về lại đó
+        if t > self.now + tre + DOI_KE and tuyen.goc is not None: px, py = tuyen.goc                      # đang nhích quanh chỗ xuất phát: tới giờ rời thì đã về lại đó
         q1 = k
         for q in range(k, len(d)):
             if not dau and q <= q1: continue
@@ -879,7 +879,7 @@ class TheoRay:
 
     def nhip(self, m, x, y, giu, dich):
         t = self._nhip(m, x, y, giu, dich)
-        if t is not None: t.nhich_duoc = lambda h, px=15.0, le=0.0: m.nhich_duoc(x, y, h, px, le)
+        if t is not None: t.nhich_duoc = lambda h, px=15.0, le=0.0: m.nhich_duoc(x, y, h, px, le); t.yen = lambda: m.vung_yen([(x, y), (x, y)], 1, m.now, m.now + 0.12, (0.3, 0.3))
         if t is None: self.lui_cu = None; return None
         t.doi = None; t.lui = 0.0; xa = 150.0; k = min(t.k, len(t.d) - 1); h = t.d[k].h; con = 0.0
         if h is None: h = next((p.h for p in t.d[k:] if p.h is not None), giu)                        # điểm đang đứng ngay trên đó: theo hướng sắp chạy
@@ -925,7 +925,7 @@ class TheoRay:
             moi = self._doi_dich(m, t, x, y, dich, dn)
             if moi is not None: self.t = moi; self._ghi("doi_dich"); return moi
         if t is not None:
-            t.no += t.no > 0; ok, vi = self._kiem(m, t, x, y); con = abs(t.d[-1].x - x) + abs(t.d[-1].y - y); cuoi = t.k >= len(t.d) - 1 and con <= (QUANH + 18.0 if self.den and self.den[3] is t.d[-1] else self.GAN)      # đang nhích quanh điểm cuối thì xa hơn vẫn là đang ở đó
+            t.no += t.no > 0; ok, vi = self._kiem(m, t, x, y, giu is None); con = abs(t.d[-1].x - x) + abs(t.d[-1].y - y); cuoi = t.k >= len(t.d) - 1 and con <= (QUANH + 18.0 if self.den and self.den[3] is t.d[-1] else self.GAN)      # đang nhích quanh điểm cuối thì xa hơn vẫn là đang ở đó
             if ok: t.bi = False
             if ok and not cuoi: self._ghi("giu"); return t
             if ok:                                                                            # hết tuyến mà chưa có đoạn sau (tới đích rồi / không có đích / đích mới còn đang tìm): nhích quanh đây, lâu quá mới chạy vòng
@@ -962,8 +962,9 @@ class TheoRay:
         self.t = n; self._ghi(ly); return n
 
     @staticmethod
-    def _kiem(m, t, x, y):
-        """tuyến lấy ở bậc gấp mà nay kiểm ở bậc thường đã đạt thì trả về bậc thường"""
+    def _kiem(m, t, x, y, dung=False):
+        """tuyến lấy ở bậc gấp mà nay kiểm ở bậc thường đã đạt thì trả về bậc thường. dung = đang đứng yên: bấm lại còn khựng TRE_DUNG, có thể khựng ít hơn -> phải sống cả hai mức"""
+        if dung and t.bac < 2 and not (z := m.kiem(t, x, y, tre=TRE_DUNG))[0]: return z
         if t.bac < 2: return m.kiem(t, x, y)
         t.bac = 1; z = m.kiem(t, x, y)
         if z[0]: return z

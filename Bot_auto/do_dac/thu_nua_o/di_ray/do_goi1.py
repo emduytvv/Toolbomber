@@ -14,7 +14,7 @@ def mang(N, diem):
     """diem = [(i, x, y)] -> cac mang mau cho thuoc; chi luc bot THAT con song, khong nhot (hai ben cung khoang gio)"""
     ra = []; cu = []; mien = set(); bc = None
     for i, x, y in diem:
-        n = N[i]; bom = {b[1] for b in n["bom"]}; de = set(o_than(x, y)); mien = (mien & bom & de) | (set() if bc is None else (bom - bc) & de); bc = bom
+        n = N[i]; bom = {b[1] for b in n["bom"]}; de = set(ray.o_khung(x, y)); mien =(mien & bom & de) | (set() if bc is None else (bom - bc) & de); bc = bom
         if not n["song"] or cu and n["t"] - cu[-1].t > th.HO:
             if len(cu) > 1: ra.append(cu)
             cu = []
@@ -93,7 +93,7 @@ def quay_cap(ms, dang):
 
 def gon(S, hats, duoi):
     """BANG GON goi 1b: gop moi hat x 3 tran thanh mot cot; so dem chia deu cho so hat"""
-    Z = []; C = collections.Counter(); ct = []; ms_ = []; K = collections.Counter(); ca = []
+    Z = []; RE = []; DUNG = []; C = collections.Counter(); ct = []; ms_ = []; K = collections.Counter(); ca = []
     for t in TRAN:
         N = pickle.load(open("%s/san_%s.pkl" % (S, t), "rb"))["N"]
         for h in hats:
@@ -103,10 +103,17 @@ def gon(S, hats, duoi):
             for k, v in r["DOI"].items(): K["doi_" + k] += v
             K["o_lau"] += r["o_lau"][0]; K["o_lau_luot"] += r["o_lau"][1]; K["o_lau_that"] += r["o_lau_that"][0]; K["khong_toi"] += r["hut"].get("khong_toi_dich", 0); K["bi"] += r["dem"].get("bi", 0); K["nhip"] += len(r["TG"]); K["giay"] += sum(min(q[0] - p[0], .1) for p, q in zip(r["V"], r["V"][1:]) if N[p[4]]["song"])
             for l, (so, px) in dem_ly(r).items(): K["lan_" + l] += so; K["px_" + l] += px
-            ca += [(t, h, c["gio"], round(c["px2"]), c["khung"]) for c in r["ca"]]
-    n = len(hats); ms_.sort(); q = lambda p: 1000 * ms_[min(int(p * len(ms_)), len(ms_) - 1)]
-    for x in th.gop(Z):
-        if x[0].strip()[:2] in ("1.", "2.", "3b") or "chạy dọc" in x[0] or "chạy ngang" in x[0] or "≥ 1 ô" in x[0] or ">= 1 ô" in x[0] or "KHÔNG CÓ LÝ DO" in x[0] or "cắt QUÁ" in x[0]: print("%-66s %s" % (x[0][:66], x[1]))
+            ca += [(t, h, c["gio"], round(c["px2"]), c["khung"]) for c in r["ca"]]; RE += r["RE"]; DUNG += r["DUNG"]
+    n = len(hats); ms_.sort(); q = lambda p: 1000 * ms_[min(int(p * len(ms_)), len(ms_) - 1)]; G = th.gop(Z); b = next(i for i, x in enumerate(G) if x[0].startswith("3b")); cuoi = next(i for i, x in enumerate(G) if x[0].startswith("4a"))
+    # SO CHINH (nguoi dung 23/12 ~16:00): % tren duong. Doi huong, doan thang de cuoi, chi tham khao
+    for x in G[b:cuoi]:
+        if x[0].startswith("3b") or "chạy dọc" in x[0] or "chạy ngang" in x[0] or "MỌI quãng" in x[0] or "Ngoài đường không lý do" in x[0] or "SỐ CHÍNH" in x[0] or "lần · /phút" in x[0] or "PHẦN" in x[0] or "TỔNG" in x[0] or "KHÔNG CÓ LÝ DO" in x[0] or "kéo dài" in x[0] or "v cắt" in x[0] or "iv cắt" in x[0]: print("%-66s %s" % (x[0][:66], x[1]))
+    for ten, tr in (("ngang", 0), ("doc", 1)):
+        L = [e for a, e in RE if a == tr]; A = sorted(abs(e) for e in L)
+        if A: print("sai so sau re, vao duong %-5s: %d lan | |lech| giua %.1f p90 %.1f p95 %.1f px | trong dai thuoc (%.1f px) %.0f %% | hut / lo trung binh %.2f" % (ten, len(A), A[len(A) // 2], A[int(.9 * len(A))], A[int(.95 * len(A))], 2.5 if tr else 2.3, 100 * sum(e <= (2.5 if tr else 2.3) for e in A) / len(A), sum(L) / len(L)))
+    print("dung yen (nha phim), moi hat: < 0,1 s: %.1f lan (%.1f s) | >= 0,1 s: %.1f lan (%.1f s), dai nhat %.2f" % tuple(z / m for z, m in ((sum(d < .1 for d in DUNG), n), (sum(d for d in DUNG if d < .1), n), (sum(d >= .1 for d in DUNG), n), (sum(d for d in DUNG if d >= .1), n), (max(DUNG or [0]), 1))))
+    for x in G[:b]:
+        if x[0].strip()[:2] in ("1.", "2."): print("(tham khao) %-54s %s" % (x[0][:54], x[1]))
     print("moi hat (3 tran):", {k: round(v / n, 1) for k, v in sorted(K.items())}); print("khuc:", {k: round(v / n, 1) for k, v in C.items()})
     for so in (1, 2, 3, 4, 0):
         L = sorted(z[1] for z in ct if z[0] == so)

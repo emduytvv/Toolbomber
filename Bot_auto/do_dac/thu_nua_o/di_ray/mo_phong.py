@@ -105,7 +105,7 @@ def chay(S, dich, hat=1, ngay=False, den=None, biet=False):
     """-> dict(V=[(t, gio, x, y, chi so nhip)], F=[(t, S px2)] tung khung, ...)"""
     N = S["N"]; rd = random.Random(hat); th = ray.TheoRay(); la = lai_ray.LaiRay(); i0 = next(i for i, n in enumerate(N) if n["song"] and n["gio"] < 179.5); n = N[i0]; B = Than(n["x"], n["y"]); giu = None; hl = None; doi = []
     tg = [d[0] for d in dich]; V = []; ca = []; TG = []; bo = collections.Counter(); hut = collections.Counter(); ly = []; lon = 0.0; tk = n["t"]; dinh = None; tuyen_ghi = []; keo = [];
-    DM = don_minh(S) if biet else []; DOI = collections.Counter(); LO = []; VAY = []; khe = tk; vay = None
+    DM = don_minh(S) if biet else []; DOI = collections.Counter(); LO = []; VAY = []; khe = tk; vay = None; RE = []; re_ = truc_cu = None; DUNG = []; dung = 0
     def do_tre():
         if ngay: return 0
         u = rd.random()
@@ -150,10 +150,20 @@ def chay(S, dich, hat=1, ngay=False, den=None, biet=False):
         elif vay is None and n["t"] - khe > O_LAU:                              # doi qua 0,3 s: co giao diem nao cach >= 60 px chay toi duoc NGAY ma khong phai doi khong? khong co = bi tia vay
             xa = [g for g in range(ray._G, ray.TONG) if 60 <= abs(ray.VT[g][0] - B.x) + abs(ray.VT[g][1] - B.y) <= 130 and M.co(g) == 1]; z = M.tim(xa, B.x, B.y, giu, bac=1, quay=True, can_sach=False) if xa else None
             vay = z is None or z.cho > n["now"] + .012 or any(p.roi < 1e17 and p.roi > p.den + .012 for p in z.d); VAY.append((khe, vay))
-        if h != giu: giu = h; k = do_tre(); doi = [z for z in doi if z[0] < k]; doi.append([k, h])
+        # SAI SO SAU RE: vua re sang doan truc khac, 5-8 khung sau (chua kip nhich sua) than lech vach bao nhieu px (duong doc: vach gan nhat trong hai vach ben ke)
+        dk = t.d[t.k] if t is not None and t.k < len(t.d) else None; tren = dk is not None and dk.h is not None and (dk.n >= ray._G or ray._N <= dk.n < ray._G and dk.h < 2 or ray._D <= dk.n < ray._N and dk.h > 1)
+        if not tren: re_ = None
+        elif re_ is None or re_[1] != dk.h // 2: re_ = [n["t"], dk.h // 2, truc_cu is not None and truc_cu != dk.h // 2]
+        elif re_[2] and n["t"] - re_[0] >= .036: re_[2] = False; RE.append((re_[1], B.y - dk.y if dk.h < 2 else min((B.x - 40 * round(B.x / 40) - e for e in (3, -3)), key=abs)))
+        if dk is not None and dk.h is not None: truc_cu = dk.h // 2
+        if h is None and not dung: dung = n["t"]
+        elif h is not None and dung: DUNG.append(n["t"] - dung); dung = 0
+        if h != giu:
+            k = 5 if giu is None and hl is None and not ngay else do_tre(); giu = h      # dang DUNG YEN (phim da nha han) ma bam lai: khung 39-46 ms (SO_DO muc 3) = 5 khung
+            doi = [z for z in doi if z[0] < k]; doi.append([k, h])
         V.append((n["t"], n["gio"], B.x, B.y, i)); ly.append((th.ly, h, o, viec, th.hut, t.bac if t else None, t.lui if t else None, la.lui, la.doi > dc)); nut = tuple(p.n for p in t.d) if t else ()
         tuyen_ghi.append(tuyen_ghi[-1] if tuyen_ghi and tuyen_ghi[-1][0] == nut and tuyen_ghi[-1][1] == (t.k if t else 0) else (nut, t.k if t else 0))
-    return dict(tran=S["tran"], hat=hat, ngay=ngay, V=V, ca=ca, lon=lon, TG=TG, bo=dict(bo), hut=dict(hut), ly=ly, dem=dict(th.dem), tuyen=tuyen_ghi, keo=B.keo, keo_l=keo, nhich=la.n_nhich, doi=la.doi, song=getattr(la, "n_song", 0), LO=LO, phan=phan_doi(LO, VAY), DOI={k: round(v, 2) for k, v in DOI.items()}, o_lau=dung_o([(v[0], v[2], v[3]) for v in V if N[v[4]]["song"]]), o_lau_that=dung_o([(v[0], N[v[4]]["x"], N[v[4]]["y"]) for v in V if N[v[4]]["song"]]))
+    return dict(tran=S["tran"], hat=hat, ngay=ngay, V=V, ca=ca, lon=lon, TG=TG, bo=dict(bo), hut=dict(hut), ly=ly, dem=dict(th.dem), tuyen=tuyen_ghi, keo=B.keo, keo_l=keo, nhich=la.n_nhich, doi=la.doi, song=getattr(la, "n_song", 0), RE=RE, DUNG=DUNG, LO=LO, phan=phan_doi(LO, VAY), DOI={k: round(v, 2) for k, v in DOI.items()}, o_lau=dung_o([(v[0], v[2], v[3]) for v in V if N[v[4]]["song"]]), o_lau_that=dung_o([(v[0], N[v[4]]["x"], N[v[4]]["y"]) for v in V if N[v[4]]["song"]]))
 
 
 def main():
