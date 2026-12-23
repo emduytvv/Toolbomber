@@ -53,7 +53,7 @@ void nap_luat(const int *cod, const int *con, const int *qz, const int *qm, cons
 /* ---- san */
 typedef struct {
     int vat[NO], bd[NO + 1]; unsigned char mien[NO], bom[NO]; K *kh; double vo[NO], now, v, td, tdg, px[3];
-    signed char *co; int *nn[3]; K **nk[3]; double *sq; int ntg; unsigned char tg[NO + 2][NO]; double tg_toi; unsigned char lm[TONG_MAX];
+    signed char *co; int *nn[3]; K **nk[3]; double *sq; int ntg; unsigned char tg[NO + 2][NO]; double tg_toi; unsigned char lm[TONG_MAX], cx[4 * TONG_MAX];
 } San;
 San *san_moi(const int *vat, const unsigned char *mien, const unsigned char *bom, const int *bd, const double *kh, const double *vo, double now, double v, double td, double tdg, const double *px) {
     San *s = calloc(1, sizeof(San)); memcpy(s->vat, vat, sizeof s->vat); memcpy(s->mien, mien, NO); memcpy(s->bom, bom, NO); memcpy(s->bd, bd, sizeof s->bd); s->kh = chep(kh, sizeof(K) * bd[NO]); memcpy(s->vo, vo, sizeof s->vo);
@@ -61,7 +61,7 @@ San *san_moi(const int *vat, const unsigned char *mien, const unsigned char *bom
     for (int b = 0; b < 3; b++) { s->nn[b] = malloc(4 * TONG); memset(s->nn[b], -1, 4 * TONG); s->nk[b] = calloc(TONG, sizeof(K *)); }
     s->tg_toi = NAN; return s;
 }
-void san_loi(San *s, const unsigned char *lm) { memcpy(s->lm, lm, TONG); }      /* nut nam trong loi cua qua dang mien nao */
+void san_loi(San *s, const unsigned char *lm, const unsigned char *cx) { memcpy(s->lm, lm, TONG); memcpy(s->cx, cx, 4 * TONG); }      /* nut nam trong loi cua qua dang mien nao */
 void san_bo(San *s) {
     for (int b = 0; b < 3; b++) { for (int i = 0; i < TONG; i++) free(s->nk[b][i]); free(s->nk[b]); free(s->nn[b]); }
     free(s->kh); free(s->co); free(s->sq); free(s);
@@ -456,7 +456,7 @@ static void mo_nut(Tim *q, int k) {
     }
     if (cat || n < NO || cn != 1) return;
     for (int i = 0; i < SO_CAT[n]; i++) {
-        Cat *e = &CAT[4 * n + i]; if (e->h2 == (h ^ 1)) continue; int zg = co_(s, e->gd); if (!(zg == 0 || (zg > 1 && !qua(s, e->gd, e->h3, e->h2))) || co_(s, e->m) != 1) continue;
+        Cat *e = &CAT[4 * n + i]; if (e->h2 == (h ^ 1) || s->cx[4 * n + i]) continue; int zg = co_(s, e->gd); if (!(zg == 0 || (zg > 1 && !qua(s, e->gd, e->h3, e->h2))) || co_(s, e->m) != 1) continue;
         double T = e->dai / v, som = be(be(sn, som_quanh(s, e->m)), som_quanh(s, e->r * COT + e->c));
         if (t + T + H_[KEO] + H_[YEN_TRUOC] < som) { if (t < het) { nap(q, e->m, 0, e->h3, t + T, gia + T + H_[GIA_O], k, t, -1, 4 * n + i, 1); if (som < INF) de_danh(q, 3, k, t, gia, cha, het, 1, 4 * n + i, H_[GIA_O], e->m, T, som); } }
         else di_cat(q, k, t, gia, het, 4 * n + i, H_[GIA_O], 0);
