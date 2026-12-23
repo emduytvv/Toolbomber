@@ -1,4 +1,4 @@
-# NỐI TIẾP · não chuyên nghiệp HLM36 · cập nhật 24/12/2026 05:45 (các mục "16:30" → "24/12 05:45 HẾT VIỆC QUA ĐÊM" trong khối 14:45 là mới nhất)
+# NỐI TIẾP · não chuyên nghiệp HLM36 · cập nhật 24/12/2026 05:45 (các mục "16:30" → "24/12 05:45 HẾT VIỆC QUA ĐÊM" và "NGƯỜI DÙNG ĐÃ TRẢ LỜI 4 CÂU" trong khối 14:45 là mới nhất)
 
 Đọc file này trước, rồi [CLAUDE.md](../CLAUDE.md) và [CHOT.md](CHOT.md) (mục 3; mục 4 các dòng 21–22/12 về nửa ô). Bản trước: `git show 40bbca6:Bot_auto/NOI_TIEP.md` (từng mốc giờ đêm 21 → sáng 22/12).
 
@@ -245,6 +245,12 @@ Soi vòng 3 (cuối) của cả hai: cần Codex (nối phiên soi `01a2a19c…`
 - Trạng thái code: bản LÔ 28 = nhánh `noi-ray` `1b89389` (ray `1f123b9`), không đổi. Bản chuẩn bị = nhánh `noi-ray-sau28` `9dd292f` (đang mở trong cây `noi-ray`; ghép ray `4fb475f`), CHƯA đánh. Ray `di-ray` đầu nhánh `c305d6d` (sau `4fb475f`: tắt `LEN_GIU`), CHƯA ghép, CHƯA chạy lại cổng.
 - RAY-52 còn sai một cảnh (212222 từ giây 53, lắc 0,48 s; do `GIU_LUI`): người sửa ray đề nghị giữ `GIU_LUI` bật (bàn giả lắc 3,65 % so với 4,48 % khi tắt; phát lại lô 28: 8,8 so với 10,2 giây) và ghi rõ ca sai; ca này nhạy giờ bắt đầu (80 giờ bắt đầu: 16 / 17 / 20 / 21 lượt lắc > 0,4 s tuỳ bản), nên nên đo trên lưới giờ dày. Quyết định: Claude chính, sau khi người dùng trả lời câu 1 và 3.
 - **Khi người dùng trả lời:** ghi CHOT.md nguyên văn. Câu 1 = sửa tiếp: ghép ray đầu nhánh vào `noi-ray-sau28`, (câu 3 = A thì bật `KET_QUA_LAN`), chạy lại cổng, 1 trận tập qua `do_dac/cong_tran.sh`, chấm bằng `cham/do_ray.py` + `cham/dung_yen.py` (đứng + lắc) + `cham/bang_diem.py`. Câu 4 = đẩy: commit + push + `bash dong_bo_icloud.sh day` (mp4 nằm ngoài git). Codex có lượt lại 07:42; đã đủ 3 vòng soi.
+
+**24/12 06:24 NGƯỜI DÙNG ĐÃ TRẢ LỜI 4 CÂU (CHOT `417b192`) → đang làm BẢN ỨNG VIÊN (4)**
+- Trả lời: (1) Sửa tiếp phần đi (ghép bản sửa, 1 trận tập, báo lại) · (2) QUAY ĐẦU NGAY giữa đoạn khi đích đổi (bật `QUAY_GIUA_DOAN`; thay chốt cũ) · (3) BĂNG QUA GIỮA Ô khi vạch cụt hai đầu (bật `KET_QUA_LAN`; chỉ riêng ca này) · (4) Đẩy lên bây giờ.
+- **Sao lưu:** commit `412b5d4` (log Codex, kiểm nhanh, bản ghi thiếu, nguồn slide; thêm `tai_lieu/di_ray/` và `mat_do_lo27/` vào `dong_bo_icloud.sh`). iCloud: `bash dong_bo_icloud.sh day` XONG (06:3x). **GitHub: lệnh `git push origin bot-auto di-ray noi-ray noi-ray-sau28` BỊ CHẶN bởi kiểm tra quyền tự động (kho có file mật khẩu nick): CHƯA đẩy; cần người dùng bấm cho phép hoặc tự chạy lệnh đó.** Không lách bằng cách khác.
+- **Đang chạy:** người sửa ray `af5afb2b9de10bf5c`: bật hai công tắc trên `di-ray` sau `c305d6d` (`GIU_LUI` bật, `LEN_GIU` tắt), ca tay cho hai luật mới, cổng đủ → nhắn mã · người dựng `a29deee02feb8a06b`: chuẩn bị phía não + log đếm quay đầu / băng qua giữa ô, chờ mã ray → ghép vào `noi-ray-sau28` → cổng → nộp ứng viên (4).
+- **Kế:** có mã ray → báo người dựng → ứng viên (4) → 1 TRẬN TẬP (`cd <cây noi-ray>/Bot_auto && CONG_CHO=3600 RAY_BAT=1 python3 do_dac/chay_roi.py <Bot_auto>/do_dac/ban_ghi/tap_ray_7.log bash <Bot_auto>/do_dac/cong_tran.sh $HOME/SacNuocAutoClick/.venv/bin/python -u nao_pro/vong_pro.py --choi 10274 --so 1`) → chấm (`cham/do_ray.py --tran`, `cham/dung_yen.py` đứng + lắc, `cham/bang_diem.py`) → báo người dùng (so lô 28: 68,7 % · đứng 2,4 · lắc 5,6). Thiết kế `di_theo_ray.md` cần cập nhật hai luật mới. Thước `cham/do_ray.py`: thêm nhóm "băng qua giữa ô vì vạch cụt" (được phép) khi bản ghi có sự kiện.
 
 **Việc kế (tự làm, không hỏi giữa chừng)**
 1. Agent va vật xong → đọc bảng luật (câu 5), GỬI cho agent gói 1b (SendMessage `af5afb2b9de10bf5c`) để áp vào bảng cấu hình và chạy lại + làm video; cập nhật B1 của thiết kế.
