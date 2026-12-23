@@ -3335,8 +3335,8 @@ def kiem_dinh_mang_nhanh():
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--trung", action="store_true", help="chỉ các ca phép tính trúng (bước 3 gói A)"); ap.add_argument("--ban-tay", action="store_true"); ap.add_argument("--ray", action="store_true", help="các ca RAY (kiem_ray_nao.py); kèm --ban-tay thì cả bàn tay chạy bằng NaoRay"); ap.add_argument("--giong", nargs="*"); ap.add_argument("--ban-ghi", nargs="*"); ap.add_argument("--cu", action="store_true", help="chỉ các ca dữ liệu cũ / review lô 6"); ap.add_argument("--nua-o", action="store_true", help="chỉ các ca nửa ô (bước 2 gói B)"); ap.add_argument("--goi-c", action="store_true", help="chỉ các ca món từ tư thế lệch (bước 2 gói C)"); a = ap.parse_args(); ok = True
     if not a.ray and not a.ban_tay and not a.giong and not a.ban_ghi and not a.cu and not a.nua_o and not a.goi_c and not a.trung: ap.error("cần --ban-tay, --giong FILE hoặc --ban-ghi FILE (không có gì để kiểm)")
+    if a.ray or a.ban_tay: import kiem_ray_nao; ok &= kiem_ray_nao.kiem()      # các ca RAY dựng sẵn NaoRay, không phụ thuộc khoá trong JSON
     if a.ray:
-        import kiem_ray_nao; ok &= kiem_ray_nao.kiem()                       # chạy TRƯỚC khi nạp ray_nao (ca RAY-T1 hỏi module ray đã nạp chưa)
         import ray_nao, vong_pro; LOP = ray_nao.NaoRay; vong_pro.doc_tsp = doc_tsp = ray_nao.bat_khoa(doc_tsp)      # cả ca dựng qua VongPro (bàn cảnh)
     if a.ban_tay: ok &= kiem_tay()
     if a.cu or a.ban_tay: ok &= kiem_cu()
@@ -3373,6 +3373,7 @@ if __name__ == "__main__":
         s2, _ = VongPro._mot_kieu(None, s, {"toi": "A", "m1": "B"}, None); VongPro.kieu_minh = set(); dung = [b[6] for b in s1["bong"]] == ["A", "A", ""] and [b[6] for b in s2["bong"]] == ["A", "B", ""]
         print("ĐẠT " if dung else "SAI ", "skin bóng 2 kiểu: bóng kiểu thứ hai vẫn là của mình, bóng máy và bóng người khác thì không"); ok &= dung
         import kiem_luot; hong = []; kiem_luot.kiem(lambda ten, dung, *ct: (print("ĐẠT " if dung else "SAI ", ten, *(() if dung else ct)), dung or hong.append(ten))); ok &= not hong
+    if a.ray or a.ban_tay: ok &= kiem_ray_nao.kiem_canh_ray()                 # để CUỐI: bàn cảnh thay đồng hồ của não
     if a.giong: ok &= giong(a.giong)
     if a.ban_ghi: ok &= not cham(a.ban_ghi)      # có SAI_THAT là bài kiểm THẤT BẠI
     sys.exit(0 if ok else 1)

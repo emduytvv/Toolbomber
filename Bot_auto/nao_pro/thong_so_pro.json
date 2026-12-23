@@ -55,7 +55,7 @@
   "pet": {"ma": "Pet051", "cho": 0.12, "toi_da": 2, "dich_kip": 0.45},
   "khoan": {"den_gio": 9, "toi_da": 3, "cho": 0.3},
   "sam_dai": 14.99, "sam_sap_het": 2.8,
-  "nua_o": {"ray": {"bat": false, "viec": [], "cua": false, "noi": false, "mon": false,
+  "nua_o": {"ray": {"bat": false, "viec": ["cho", "mua"], "cua": false, "noi": false, "mon": false,
       "_": "ĐI THEO RAY (tai_lieu/thiet_ke/ke_hoach_noi_ray.md). bat: khoá tổng, false = não cũ, không nạp code ray (chon_nao.py). viec: việc giao ray lái; cua: cửa đặt biết lối ray; noi: vòng nối theo giờ ray; mon: mở Bóng điều khiển / Đinh khiên từ trên vạch"},
     "duong_nang_cao": true,
     "dnc": {"doc": true, "ngang": true, "dung": true, "farm": true, "thoat": true, "co_vong": false, "sat_tia": true, "thong_tha": ["cho"], "dx": 17.0, "dy": [8.5, 11.5], "tra": 2.0, "tra_thong_tha": 18.0, "tre_p95": 0.0285},
