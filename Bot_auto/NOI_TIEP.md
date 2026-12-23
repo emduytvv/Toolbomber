@@ -48,6 +48,10 @@ Soi vòng 3 (cuối) của cả hai: cần Codex (nối phiên soi `01a2a19c…`
 | SOI vòng 3 (cuối) THƯỚC + đề xuất MỘT số "% trên đường" để báo người dùng | `a724ae4cf1998ae05`, đề `agent_soi_thuoc_ray_v3.md` | `tai_lieu/phan_tich/20261223_thuoc_ray_soi3.md` |
 | GÓI NỐI NÃO bước 0: KẾ HOẠCH DỰNG (chưa code) | `a29deee02feb8a06b`, đề `agent_ke_hoach_noi_ray.md` | `tai_lieu/thiet_ke/ke_hoach_noi_ray.md` |
 | GÓI 1c (nối tiếp agent gói 1b): đợi kiểu mới, BÁM VẠCH là ưu tiên một, giờ tính lớn nhất ≤ 5 ms, video `goi1c_20giay` | `af5afb2b9de10bf5c` (được commit vào nhánh `di-ray`) | `tai_lieu/ban_giao/ray_goi1c_ban_giao.md` |
+**16:15 NGƯỜI DÙNG CHO DÙNG GAME: "Dùng được, cứ tự chạy"** (game HLM36 PID 10274 đang mở sẵn, mở đúng bằng dylib). Bỏ lệnh cấm "không đụng game" ghi ở các mục trước; trận tập và lô 28 tự chạy khi sẵn sàng, không hỏi lại (người dùng muốn tự chơi thì sẽ nhắn dừng). Chỉ MỘT việc dùng game mỗi lúc.
+| Việc thêm | Mã | Ra ở đâu |
+|---|---|---|
+| THỬ TAY LÁI RAY TRONG GAME THẬT (trận tập, đầu trận trong hốc xuất phát; có chế độ thử không bấm) | `ad3717bfac574fe80`; đề `tai_lieu/de_bai/agent_thu_tay_lai_game.md` | `tai_lieu/phan_tich/20261223_thu_tay_lai_game.md`, `do_dac/thu_nua_o/di_ray/thu_game_ray.py`, hình `tai_lieu/di_ray/thu_game_N.png` |
 **Việc kế:** (a) soi code ray xong → phán → chuyển phát hiện ĐÚNG cho agent gói 1c (SendMessage); (b) soi thước xong → phán → sửa nốt (agent thước `a5b429a376ab9c961`) → Claude chính chép thành `cham/do_ray.py` + ghi `ke_hoach_pro_v2.md`; (c) soi thiết kế + kế hoạch dựng xong → phán, trả lời câu hỏi của người dựng, cập nhật thiết kế theo ba câu trả lời + số gói 1b (agent thiết kế `a742e8de108054392`) → nhắn agent `a29deee02feb8a06b` CODE gói nối não theo từng bước, mỗi bước bàn tay + `KQ_NEN=…0815_nen bash cham/kiem_nhanh.sh` → soi code → nhắn người dùng mở game → LÔ 28 (3 trận chỉ bản mới) → slide kết quả để duyệt.
 
 **Việc kế (tự làm, không hỏi giữa chừng)**
