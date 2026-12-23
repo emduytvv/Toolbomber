@@ -1,4 +1,4 @@
-# NỐI TIẾP · não chuyên nghiệp HLM36 · cập nhật 24/12/2026 00:35 (các mục "16:30" → "24/12 00:35 QUA ĐÊM" trong khối 14:45 là mới nhất)
+# NỐI TIẾP · não chuyên nghiệp HLM36 · cập nhật 24/12/2026 02:05 (các mục "16:30" → "24/12 02:05 ỨNG VIÊN (3)" trong khối 14:45 là mới nhất)
 
 Đọc file này trước, rồi [CLAUDE.md](../CLAUDE.md) và [CHOT.md](CHOT.md) (mục 3; mục 4 các dòng 21–22/12 về nửa ô). Bản trước: `git show 40bbca6:Bot_auto/NOI_TIEP.md` (từng mốc giờ đêm 21 → sáng 22/12).
 
@@ -191,6 +191,14 @@ Soi vòng 3 (cuối) của cả hai: cần Codex (nối phiên soi `01a2a19c…`
 - **Trận tập 5** (`20261224_001646_pro.jsonl.gz`, `tap_ray_5.log`, `tap_ray_5_thuoc.txt`): dính 0, nhốt 0, 4 máy chết, thắng 169 s; **% trên đường 69,6**; ở liền một ô > 0,3 s 25,0 % (tập 4: 26,8); lõi C có chạy; mẫu → phím p99 11,3 ms. MẠNG KHÔNG SẠCH (im gói 1,53 s) nên `bang_diem.py` không chấm. Còn đứng: `phan_tram_dung` 7,1 (tập 4: 5,2); `ray_dem` có cửa sổ 10 s đứng vì "kẹt" 76–153 nhịp / ~800; `ray_cho_buoc` 25 lần, có lần đợi 3,4–3,9 s; `nhip_het_duong` 103.
 - **LỖI CHẶN LÔ (người soi vòng 3, Claude chính đã mở code):** `ray.py` ~1601–1608: `_mep` trả 0.0 mà ba cách lùi không được thì biến vòng lặp sót `mep = 16.0` → đợi cách nút 16 px ở chỗ sắp cháy (cảnh 675). 37, 38, 39: HẾT. Báo cáo soi vòng 3 đang viết: `tai_lieu/phan_tich/20261224_noi_ray_code_soi3.md`.
 - **Đang chạy (00:35):** người sửa ray `af5afb2b9de10bf5c` sửa lỗi `mep` + ca kiểm → báo mã · người dựng `a29deee02feb8a06b` mổ đứng yên trận tập 5 rồi ghép bản vá ray → ứng viên (3) · người soi `a354eafa19313158f` soi tiếp RAY-19b + luật đợi. **Kế:** ứng viên (3) → 1 trận tập → LÔ 28 (`--so 3`, log `lo28.log`). Bộ canh CPU PID 74743.
+
+**24/12 02:05 ỨNG VIÊN (3) `1b89389` → TRẬN TẬP 6 ĐẠT → ĐANG ĐÁNH LÔ 28**
+- **Luật va mới đo được: LÕI 25 PX của ô bom đang được miễn** (`tai_lieu/phan_tich/20261224_luat_25px.md`): thân đã cách tâm bom ≥ 25 px thì không vào lại được dù khung 40 còn đè. Hai người đo độc lập ra cùng luật (17 / 17 và 27 / 27 lượt bị chặn dừng ở 25,0). Là nguyên nhân chính đứng yên trận tập 5 (10,5 %). PHẢI BÁO người dùng có hình (slide sáng).
+- Ray: `87cc535` (mep, lỗi 51) → `048884e` (luật 25 px vào mạng đường + lõi C, kẹt oan) → `a9a78a1` (52, 54) → **`1f123b9`** (tuyến sát giờ được chạy thẳng giữa làn). Bàn cổng riêng của `1f123b9` người sửa ray còn chạy.
+- Ứng viên (3) `1b89389` (nhánh `noi-ray`, ray `1f123b9`): cấm phím vào lõi 25 px (`ray_loi_bom`), đích đợi ít nhất, đang chạy thoát không nhường nối / chạm (`RAY_BO=thoat`), `va_vat.py` có luật 25 px (`VA_LOI=0` = luật cũ). Bàn có luật 25 px: 187 cảnh dính 0 / hết đường 2 (nền 0 / 2); đứng yên lúc ray lái 1,3 / 0,4 %; đợi ở giữa ô 13,0 / 11,7 % thời gian đợi (TĂNG); gốc nối 24,8 % (nền 34,0); quả thả 635 (nền 763); p99 phát lại 9,0 ms (nền 7,5).
+- **Trận tập 6** (`20261224_015659_pro.jsonl.gz`, `tap_ray_6.log`, `tap_ray_6_thuoc.txt`, `tap_ray_6_bang_diem.txt`; mạng SẠCH): dính 0, nhốt 0, nuốt phím 0; **% trên đường 65,9**; **đứng yên 1,2 %** (`cham/dung_yen.py`; tập 4: 5,2, tập 5: 10,5), 0 đợt ≥ 0,3 s; ở liền một ô > 0,3 s 14,3 % (tập 4: 26,8); mẫu → phím p99 11,6 ms; máy chết 1, hết giờ 180 s không thắng. ĐẠT cổng → **LÔ 28 đang đánh từ 02:01** (PID 41001, log `do_dac/ban_ghi/lo28.log`, `--so 3`).
+- Thước mới `cham/dung_yen.py` (đứng yên theo vị trí, ≤ 1 px trong ±40 ms, từ lúc `ray_bat`). Nợ ghi từ soi vòng 3: #53 (cửa bóm bịt bác phím lúc ray còn lối dư 0,02–0,03 s: 2 cảnh hết đường), #11, #36, cửa đặt khi có máy sát bên (212222 giây 49), đợi giữa ô, `QUAY_GIUA_DOAN` (hỏi người dùng).
+- **Sau lô 28:** chấm (`cham/do_ray.py --tran`, `cham/bang_diem.py`, `cham/dung_yen.py`, bảng món), SLIDE PDF (agent Opus high), Codex kiểm chéo sau 02:41 (skill `codex-soi`, nối phiên `01a2a358-…`), DỪNG chờ người dùng.
 
 **Việc kế (tự làm, không hỏi giữa chừng)**
 1. Agent va vật xong → đọc bảng luật (câu 5), GỬI cho agent gói 1b (SendMessage `af5afb2b9de10bf5c`) để áp vào bảng cấu hình và chạy lại + làm video; cập nhật B1 của thiết kế.
