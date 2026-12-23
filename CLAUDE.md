@@ -13,6 +13,8 @@
 - Người dùng là người chơi pro: chỗ chưa rõ về cách chơi thì **hỏi**, nhưng **đọc ghi chú trước** (không hỏi lại cái đã ghi).
 - **CHỦ ĐỘNG HỎI (người dùng 21/12/2026):** gặp khó khăn, thấy điều gì cần thay đổi (luật, cách chơi, cách làm, thước đo), hoặc có thắc mắc thì hỏi ngay để người dùng bổ sung thông tin; không tự đoán, không im lặng làm tiếp, không đợi hỏng rồi mới nói.
   Hỏi kèm: đang vướng gì, số / ảnh đã thấy, đề xuất của mình. Vừa hỏi vừa làm tiếp phần không phụ thuộc câu trả lời. Trả lời xong ghi vào CHOT.md. Lỗi kỹ thuật nhỏ thì vẫn tự sửa.
+- **GIẢI THÍCH / HỎI ĐIỀU PHỨC TẠP: KÈM HÌNH, có ví dụ bằng hình ảnh game / trận thật** (người dùng 23/12/2026: "cái nào giải thích phức tạp thì mô tả bằng cả hình ảnh game ví dụ tôi mới dễ hiểu"). Câu hỏi cách chơi cần hình thì làm slide PDF có hình rồi mới hỏi; không giải thích hộp thân, px, toạ độ chỉ bằng chữ.
+- **ĐIỀU QUAN TRỌNG ĐO RA MÀ KHÁC VỚI CÁCH NGƯỜI DÙNG ĐANG NGHĨ (giới hạn của game, luật hình học) PHẢI BÁO SỚM, nói rõ, có hình** (người dùng 23/12/2026: "lẽ ra phần này quan trọng bạn phải báo sớm"; ca gốc: nửa ô chỉ đi được 3 phía của ô, ghi ở CHOT từ 21/12 mà chưa từng đưa hình cho người dùng). Ghi vào file chưa đủ: phải nói thẳng với người dùng.
 - **Tư duy trước, làm sau**: kỹ năng mới / đổi cách làm thì bàn + chốt tư duy vào file trước, người dùng duyệt rồi mới code.
 - Món ở phím 1–6 người dùng đổi tuỳ lúc: **không gán cứng**.
 - **Báo kết quả lô trận: LUÔN kèm bảng từng món trước / sau** (Đinh, Phi tiêu, Bóng điều khiển: dùng, trúng, gặp khiên, hụt), không chỉ dính / nhốt / máy chết (mẫu: CHOT.md mục 3).
