@@ -2,6 +2,25 @@
 
 Đọc file này trước, rồi [CLAUDE.md](../CLAUDE.md) và [CHOT.md](CHOT.md) (mục 3; mục 4 các dòng 21–22/12 về nửa ô). Bản trước: `git show 40bbca6:Bot_auto/NOI_TIEP.md` (từng mốc giờ đêm 21 → sáng 22/12).
 
+## ★ 23/12 ~11:45 — NGƯỜI DÙNG XEM SLIDE: CHƯA ỔN, NGHI LỖI CẤU TRÚC (đang bàn, chưa chốt, chưa sửa code)
+
+Người dùng: đường nâng cao đã vẽ sẵn toạ độ mà bot vẫn vượt ra, đi song song ngoài đường, không có lý do, không có lợi = LỖI; nghi thuật toán bị bản cũ kéo nên cứ vá; muốn GIỚI HẠN không cho rời đường vô lý; nghi tốc độ nhanh quá nên khó điều khiển.
+
+Đo lô 27, pha đánh 371 s (`do_dac/thu_nua_o/ly_do_ngoai_khe/doan.py`, `lydo_bac.py`; lô 26 trong ngoặc):
+- Tốc giữa 333 px/s = 8,3 ô/s, một khung 2,8 px. Đổi hướng 18,4 lần/s (14,0); đoạn thẳng giữa 8,6 px (10,9); 63 % đoạn < 12 px; chỉ 10 % đoạn dài >= 1 ô; 18 % quãng đường nằm trong đoạn >= 2 ô.
+- Nhích ngang rồi chạy tiếp cùng hướng: 916 lần = 148/phút (99). Trong đó ngoài → ngoài 369, ngoài → trên đường 265, TRÊN ĐƯỜNG → NGOÀI 217, trên → trên 65.
+- 217 lần rời đường: não ghi hai bên chặn 33, hàng dưới cháy 12, dư mỏng 23; còn 149 (69 %) không có lý do chặn / tia nào (não tưởng vẫn trên đường 49, code khác lái 35, đang lách 18, cửa bác 12, quãng ngắn 11, việc riêng 8...).
+- Chạy DỌC: 55 % thời gian lệch >= 15 px (trên đường), 13 % ở 12–15 px (hụt một khung), 14 % ở 0–3 px (giữa ô). Chạy NGANG: ~38 % trên đường hàng, 29 % ở giữa hàng.
+
+Nguyên nhân đọc từ `nao_pro/di_khe.py` (bản 76d4c56):
+1. Đường vẫn tìm THEO Ô (San.tim); đường nâng cao chỉ là "chỗ đứng trong ô", quyết lại mỗi 8 ms, không có khoá giữ đường.
+2. Vào đường phải đủ điều kiện (dư >= 0,3 s, căn <= 0,15 s, quãng đủ dài, phía không cháy, 4 cửa); thiếu một cái là "giữ độ lệch đang có" = chạy song song ngoài đường.
+3. Chạy ngang chỉ biết đường PHÍA DƯỚI hàng mình; đường phía trên thuộc ô hàng trên nên không bao giờ được chọn (trái chốt "một bên chặn sang bên kia").
+4. Nhắm lệch 17 px (lùi 3 px vào trong ô mình) thay vì đúng đường kẻ: dung sai phía gần chỉ 5 px = chưa tới 2 khung.
+5. Đường hàng an toàn với tia của CẢ hai hàng chỉ rộng 4,8 px (thân cao 15 px; đường cột rộng 10 px): ở tốc này khó giữ.
+
+Đề xuất đang bàn: tìm đường thẳng trên MẠNG ĐƯỜNG KẺ (ray), lên đường thì chạy tới giao điểm mới rẽ, rời giữa chừng phải có lý do trong danh sách; nhắm đúng đường kẻ. CHỜ người dùng chọn hướng (viết lại / vá có khoá), duyệt danh sách lý do được rời đường, và nói pro có chạy trên đường ngang không.
+
 ## ★★★ TÓM TẮT 23/12/2026 ~11:05 — ĐỌC MỤC NÀY LÀ ĐỦ (mục dưới là nhật ký từng giờ, chỉ tra khi cần)
 
 **Đang ở đâu:** lô 27 đã đánh, đi nửa ô đạt **51,4 %** ở trận thật (đích tạm 50 %). Đang BÀN với người dùng cách sửa tiếp. Không có agent, Codex, bộ lọc hay lô nào đang chạy.
