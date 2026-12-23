@@ -1,8 +1,43 @@
-# NỐI TIẾP · não chuyên nghiệp HLM36 · cập nhật 22/12/2026 ~16:45 để đổi máy
+# NỐI TIẾP · não chuyên nghiệp HLM36 · cập nhật 23/12/2026 ~11:05
 
 Đọc file này trước, rồi [CLAUDE.md](../CLAUDE.md) và [CHOT.md](CHOT.md) (mục 3; mục 4 các dòng 21–22/12 về nửa ô). Bản trước: `git show 40bbca6:Bot_auto/NOI_TIEP.md` (từng mốc giờ đêm 21 → sáng 22/12).
 
-## ★★ ĐANG LÀM (22/12/2026 ~22:40, máy mới) — ĐỌC TRƯỚC
+## ★★★ TÓM TẮT 23/12/2026 ~11:05 — ĐỌC MỤC NÀY LÀ ĐỦ (mục dưới là nhật ký từng giờ, chỉ tra khi cần)
+
+**Đang ở đâu:** lô 27 đã đánh, đi nửa ô đạt **51,4 %** ở trận thật (đích tạm 50 %). Đang BÀN với người dùng cách sửa tiếp. Không có agent, Codex, bộ lọc hay lô nào đang chạy.
+
+**Chờ người dùng trả lời 2 câu** (trang 9 của `tai_lieu/lo27_nua_o_muc1.pdf`):
+1. Mục 1: bot chạy một mạch trên đường nâng cao, tới giao điểm hai đường mới rẽ, bớt bậc thang: đúng ý chưa?
+2. Bot dồn 65 % thời gian về nửa dưới sân: có xấu không? (có thể vẽ thêm mật độ của 4 máy để so)
+
+**Người dùng chốt sáng nay (nguyên văn ở CHOT.md mục 3):**
+- Mỗi vòng xong phải BÀN rồi mới qua vòng kế. Người dùng phải XEM TRẬN THẬT mới đánh giá; số chỉ là một phần. Trước khi vào lô thì nhắn để người dùng mở cửa sổ game.
+- Lô = 3 trận CHỈ bản mới, so số đã có. Không xen kẽ, không đánh lại bản cũ.
+- **Lối chơi:** lắc tại chỗ giống đứng yên, dễ bị địch áp sát. Phải đi liên tục sang chỗ mới và nối liên tục để giữ thế chủ động.
+- 48,6 % ngoài đường nâng cao đi TỪNG MỤC, mỗi mục có video / ảnh trận thật cho người dùng xem.
+- Slide luôn là file PDF (`tai_lieu/slide_nguon/in_pdf.md`). Hình vẽ theo TÂM THÂN (x, y + 11,5) (SO_DO mục L).
+
+**Lô 27** (095952 100307 100621, bản `76d4c56`) so lô 26 (bd03e2f, 4 trận): nửa ô 28,0 → 51,4 % (dọc 49, ngang 38) · dính 0 / 0 · hết đường 1 / 1 · thắng 0 → 1 · nhốt mỗi phút 1,33 → 1,84 · gốc nối 21,8 → 22,6 % · quả cuối ≤ 0,35 s 39 → 42 % · Đinh 12·11·0·1 → 9·9·0·0 · Bóng điều khiển 12·1·3·8 → 9·0·3·6 · Phi tiêu 1·0·1·0 → 0. Chưa ổn: đảo hướng qua lại 1,3 → 3,2 lần / s; bom nối rơi khác ô dự tính 4 lần / 3 trận; Bóng điều khiển 0/9.
+
+**48,6 % còn lại (điểm %):** 1. đang lách vào khe 12,6 · 2. code khác lái (nối, chạm, Đinh) 11,1 · 3. hàng dưới / phía khe cháy 7,9 · 4. sát giờ 5,5 · hai bên chặn ở ô này hoặc ô kế 4,9 · lặt vặt 3,6 · não coi là ở khe mà thước không tính 3,1.
+- Mục 1 đã làm video + slide: hụt mép (chạy dọc lệch 14–15 px, thước đòi 15) = 3,9 %; đi bậc thang (giữ một hướng ~0,03 s, đổi 17–20 lần / s). Đề xuất: nhắm sâu thêm 1–2 px; đường bằng nhau thì chọn ít góc rẽ; chỉ đổi hướng khi có lý do.
+- "Hai bên chặn ở ô kế" bỏ khe sớm một ô: trái ý đã chốt (chỉ đi giữa đúng đoạn kẹt), nên sửa.
+- CÒN PHẢI LÀM: video mục 2, 3, 4. Công cụ `do_dac/thu_nua_o/ly_do_ngoai_khe/`: `ly_do.py` (phát lại lấy lý do từng nhịp) → `dot.py` (ra `nhip.json` + đoạn nhiều nhất) → `video.py`. File tạm ở `/private/tmp/claude-501/s/072625228524/scratchpad/lydo/`; mất thì chạy lại.
+
+**Code (bot-auto CHƯA có `di_khe`; mọi nhánh đã commit, CHƯA push, 59+ commit):**
+| Nhánh | Là gì | Tình trạng |
+|---|---|---|
+| `thu-di-khe-2` `76d4c56` | Bản ĐÃ ĐÁNH lô 27: bật `nua_o.di_khe` + `cham.duyet_duong` | Lọc: dính 0, hết đường 1 nhẹ; Codex soi vòng 2 = (B) |
+| `di-khe-sua` `d531ce2` | Bản sửa mới nhất (công tắc tắt): bớt rung, đường thoát lúc dư mỏng | Agent báo 99 cảnh giả: nửa ô 54,5 %, trúng 123 (bản lô 27 110, tắt 131), đảo hướng 3.951 → 2.769, dính 0. CHƯA lọc, CHƯA Codex soi. Tụt: 5 ca thả lệch B59 |
+| `nua-o-goi2-tach` `3f4a1a1` | Nối bom + sửa nổ lây (`bit.no_lay`), năm công tắc TẮT | Codex soi bản trước đó = (C). Lợi nối trong nhiễu. Trước khi bật: chạy lại 153220 giây 135, lọc, soi |
+
+**Kế tiếp:** người dùng chốt mục 1 → sửa hụt mép + bậc thang + bỏ khe sớm trên `di-khe-sua` → lọc `cham/kiem_nhanh.sh` (so nền `kiem_nhanh/20261223_0815_nen`) → Codex soi vòng 3 (vòng CUỐI) → nhắn người dùng → lô 28 = 3 trận → bàn. Song song: video mục 2–4. Sau đó: `bit.no_lay` cho nền, rồi nối bom, Bóng điều khiển.
+
+**Người và phiên (nối, không mở mới):** agent sửa `di_khe` `af48174393d84017b` · agent nối bom `adcf345296014518c` · agent viết lõi `a8b07e0fb67166440` · Codex soi `di_khe` `01a2a046-9928-7ea1-b31b-40fafbe4e0b1` · Codex soi nối `01a2a084-acb9-72f0-b204-d4b20c5b0e4d`. Codex hết lượt thì Claude làm thay; trước mỗi `codex exec` gọi skill `codex-soi`.
+
+**Nhớ:** CPU ≤ 50 %: bộ canh `do_dac/giu_cpu.py` đã hết giờ, chạy việc nặng thì bật lại (`caffeinate` hết ~11:00). Vào lô: `python3 do_dac/chay_roi.py do_dac/ban_ghi/loN.log bash do_dac/vao_lo.sh --cu <M> --moi <M> --so 3 --ten loN`. Chỉ push + `dong_bo_icloud.sh day` khi người dùng báo dừng. Không commit hộ `san_boss/`, `TIEN_DO.md`. Còn nợ: Codex soi Đinh góc và 3 mục VỪA của nó (`20261223_dinh_goc_soi1.md`) trước khi đánh NGƯỜI.
+
+## ★★ ĐANG LÀM (22/12/2026 ~22:40, máy mới) — NHẬT KÝ
 - Tư duy nửa ô đã duyệt: `tai_lieu/thiet_ke/tu_duy_nua_o_TONG_HOP.md` (người dùng chốt gì: CHOT mục 4 + 8, dòng 22/12 từ ~20:40).
 - Đang chạy: agent Opus gói 1 đi + né `a06b9a789a1c2c60e` (cây chính, đề `tai_lieu/de_bai/agent_nua_o_goi1.md`); agent Opus Đinh không khiên `a099c8f3639f616ab` (git worktree, đề `agent_dinh_khong_khien.md`); Codex soi tư duy (đề `codex_soi_tu_duy_nua_o.txt`, báo cáo `tai_lieu/phan_tich/20261222_tu_duy_nua_o_soi1.md`).
 - **Người dùng ~23:00 đi ngủ, dặn: "giờ cứ chủ động làm nhé tôi treo đi ngủ, cần gì thắc mắc thì hỏi lại luôn".** Codex đã đổi tài khoản, dùng được. Trần CPU 50 % vẫn giữ (bộ canh `do_dac/giu_cpu.py` đang chạy); máy được giữ thức bằng `caffeinate` tới ~11:00.
