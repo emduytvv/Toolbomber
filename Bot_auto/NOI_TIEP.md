@@ -56,6 +56,11 @@
 - **~06:35 23/12 (mới nhất):** gói 2 nối bản sửa `e2f333f` đã gộp = `d1c3112`, bốn công tắc (`tron_diem`, `tha_khe`, `hen_chac`, `bang_chac`) vẫn TẮT. Ba ca của bộ lọc 0425 đã gỡ, nhưng lợi nối (quả cuối điểm ≥ 0,08, ba mốc giờ) tụt từ 93 → 119 còn **93 → 108 (z +1,3, trong nhiễu)**: CHƯA đáng đánh lô 27.
   - Ca dính 060749 g65,92 là lỗi BÀN GIẢ: quả 131 thiếu pw bị `canh.py` gán tầm 8, tầm thật 2. Đã sửa `canh.py` (`6b741f9`, đo từ tia thật; kiểm chéo với quả có pw đúng ~92 % số quả đo được).
   - Đang chạy: lọc đủ bàn bản bật bốn công tắc (`thu-noi-4` `8801e77`) → `kiem_nhanh/20261223_0635_noi4`; agent `adcf345296014518c` tách chốt nào ăn mất lợi + đo `bang_chac` một mình; agent lõi nửa ô `a8b07e0fb67166440`.
+- **~07:10 23/12 (mới nhất): LÕI ĐI NỬA Ô `nua_o.di_khe` xong bản đầu = nhánh `di-khe-loi-moi` `4a0ebf0` (TẮT, CHƯA gộp vào bot-auto).** Trận giả 285 cảnh, nền nối tắt: nửa ô 29,7 → **57,9 %**, dính 0 → 0, hết đường 2 → 2, vòng 2 quả 69 → 66. Mốc giờ +2,05 s: vòng 2 quả 34 → 24 (z −1,5): phải canh nối ở lô thật.
+  - Chưa đạt: 3 lần sạch → dính ở 060749 lúc phím trễ 2–3 nhịp (2 lần ở nền nối tắt là nhánh "chạm Ghost" có sẵn chạy vào ô đang cháy); 47 ca bàn tay SAI lúc bật chưa lần vết từng ca. Lúc tắt: 360 đạt, 0 sai.
+  - Đang chạy: lọc bản bật (`thu-di-khe` `4e249f0`) → `kiem_nhanh/20261223_0705_dikhe`; agent viết `a8b07e0fb67166440` sửa hai chỗ dính; agent soi độc lập `a991282da712ccc3f` (đề `tai_lieu/de_bai/soi_di_khe_claude.md`) → `tai_lieu/phan_tich/20261223_di_khe_soi1.md`.
+  - Lọc bản nối 4 (`20261223_0635_noi4`): 187 cảnh 0 / 0, diễn tập hết đường 1, bàn tay lúc bật 6 SAI → agent `adcf345296014518c` đang làm rõ. Bản nối vào SAU `di_khe`.
+  - Kế: ba việc trên sạch → gộp → **lô 27 xen kẽ, cũ = bot-auto hiện tại, mới = + di_khe, 12 trận**. Canh: dính, `ket_ranh`, `pro_o_ngo` (bom rơi sai ô), vòng 2 quả.
 
 ## ★ ĐỔI MÁY 22/12/2026 ~16:45 — ĐỌC MỤC NÀY TRƯỚC (người dùng sang máy Mac kia)
 
