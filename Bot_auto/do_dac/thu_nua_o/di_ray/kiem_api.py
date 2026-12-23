@@ -1,0 +1,110 @@
+"""CA TAY + GIO TINH cho cac ham hoi nhanh R1-R8 cua ray.py (ke_hoach_noi_ray.md muc 4). Khong dung game.
+    PY -I kiem_api.py                         ca tay
+    PY -I kiem_api.py --gio SAN_TRAN.pkl ...  bang gio p50 / p99 / lon nhat tren san that (mo_phong_san.py), goi moi ham mot lan moi 5 nhip"""
+import sys, os, random, pickle, time
+D = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [D, os.path.abspath(os.path.join(D, "../../../nao_pro"))]; sys.dont_write_bytecode = True
+import ray, lai_ray, mo_phong as mp
+from ray import COT, HANG, NO, INF, DO, chong, nut_d, nut_n, nut_g, XEP
+from kiem_ray import san, ca, KQ, O, V
+
+
+class San_:
+    """San toi thieu nhu nao/duong.py"""
+    def __init__(s, lua=(), bom=(), now=0.0, gap=False, luoi=None, cam_qua=()):
+        s.luoi = luoi or "0" * NO; s.di = [c == "0" for c in s.luoi]; s.bong = set(bom); s.khoang = [[] for _ in range(NO)]; s.now = now; s.v = V; s.gap_bien = gap; s.cam_qua = set(cam_qua)
+        for o, a, b in lua: s.khoang[o].append((a, b))
+
+
+def r1():
+    s = San_([(O(6, 5), .3, .9)], [O(6, 5)]); a = ray.Mang.tu_san(s, (), 277, 228.5); s2 = San_([(O(6, 5), .3, .9)], [O(6, 5)], now=.5); s2.luoi = "2" + s2.luoi[1:]; s2.di[0] = False; b = ray.Mang.tu_san(s2, (), 277, 228.5, troi=0.0); s3 = San_([], [], gap=True); c = ray.Mang.tu_san(s3, {O(6, 5)}, 100, 100, mien={O(6, 5)})
+    ca("R1. san thu / san gap / now tuong lai; khong giu chung", a.co(nut_d(6, 5, 0)) == 2 and a.nguy(nut_d(6, 5, 0)) and b.now == .5 and b.tre_doi == 0 and b.vat[0] == 2 and a.vat[0] == 0 and c.gap and c.co(nut_d(6, 5, 0)) == 2 and a._co is not b._co and s.khoang[O(6, 5)] == [(.3, .9)], "")
+
+
+def r2():
+    """toi som roi o lai trong o toi gio hen. O rong 40, phai cach mep 2 px va chua troi p95 9,5 px hai dau: quang dinh san 19 px, quang that giua ~25; hat gap toan phim an som thi chi 19. Phim tre 4 khung (~1 %) co the ra khoi o 1-3 px mot khung"""
+    for ten, x0, y0, dich, bom, hen, dk in (("duong doc, du cho", 277, 100, O(6, 5), (), 1.2, lambda t, d: d >= 20), ("duong duoi, du cho", 100, 188.5, O(6, 4), (O(5, 3), O(7, 3), O(5, 6), O(7, 6)), 1.2, lambda t, d: d >= 20), ("con duoi 0,1 s thi dung", 277, 100, O(6, 5), (), None, lambda t, d: d < 9)):
+        xau = ra = 0; dai = []
+        for h_ in range(40):
+            th = ray.TheoRay(); la = lai_ray.LaiRay(); B = mp.Than(x0, y0); PH = mp.Phim(random.Random(h_), None); rd = random.Random(h_ + 9); giu = None; t = 0.; so = 0; luoi = "0" * NO; vao = None; W = []; den = hen or (abs(XEP[nut_d(6, 5, 0)] // COT * 40 + 20 - y0) - 26) / V + .1; B.bom(set(bom))
+            while t < den - .001:
+                t += mp.KHUNG; B.di(PH.khung(t), V * mp.KHUNG, luoi, set(bom)); trong = int((B.y + 4) // 40) * COT + int(B.x // 40) == dich
+                if vao is not None: W.append((B.x, B.y)); ra += not trong
+                elif trong and th.ly in ("quanh_dich", "dung"): vao = t
+                so -= 1
+                if so > 0: continue
+                u = rd.random(); so = 1 if u < .65 else 2 if u < .93 else 3; m = ray.Mang([True] * NO, set(bom), [()] * NO, t, V); z = th.nhip(m, B.x, B.y, giu, dich, (den - .02, den)); h = la.nhip(z, B.x, B.y, giu, t, V)
+                if h != giu: giu = h; PH.bam(h, t)
+            d = max(max(w[k] for w in W) - min(w[k] for w in W) for k in (0, 1)) if W else 0; dai.append(d); xau += not dk(t, d)
+        ca("R2. hen, " + ten, xau <= 6 and ra <= 5, "hat lech %d / 40, khung ra khoi o %d, quang nhich giua %.0f px" % (xau, ra, sorted(dai)[20]))
+
+
+def r3():
+    th = ray.TheoRay(); m = san(); th.nhip(m, 277, 100, 2, O(6, 9)); th.bo(); t = th.nhip(san(now=.02), 260, 220, 0, O(9, 5)); p = [(q.x, q.y) for q in t.d]; ca("R3. bo() roi nhan lai tu giua o", th.ly == "moi" and t.d[-1].n in m.nut_dich(O(9, 5)) and all(abs(a[0] - b[0]) < .1 or abs(a[1] - b[1]) < .1 for a, b in zip([(260, 220)] + p, p)), "tuyen %s" % p[:3])
+
+
+def r4_5():
+    lua = [(O(c, r), .35, 1.) for c in range(4, 9) for r in range(3, 8)]; m = san(lua); z = m.thoat(277, 220, None, None); tap = {O(c, r) for c in range(COT) for r in range(HANG)} - {q[0] for q in lua}; w = m.thoat(277, 220, None, tap); kin = san([(i, .05, 1.) for i in range(NO)]).thoat(277, 220, None); it = m.thoat(277, 220, None, {O(14, 12)}, 8); khong = m.thoat(277, 220, None, {O(6, 5)})
+    ca("R4. thoat: co / HET / DO khong tron", z and w and XEP[w.d[-1].n] in tap and kin is None and it is DO and khong is None, "dich %s" % (w and XEP[w.d[-1].n]))
+    # R5: du = tre them bao nhieu van song: thu dung bang cach chay lai voi tre
+    d = w.du; o = w.o(277, 220, 0.0); ca("R5. du va o()", 0 < d < .3 and m.kiem(w, 277, 220, tre=d, giu=None)[0] and not m.kiem(w, 277, 220, tre=d + .03, giu=None)[0] and o[0][0] == O(6, 5) and o[-1][0] == XEP[w.d[-1].n] and o[-1][2] == INF and all(abs(a[2] - b[1]) < 1e-6 for a, b in zip(o, o[1:])) and all(abs(a[0] % 15 - b[0] % 15) + abs(a[0] // 15 - b[0] // 15) == 1 for a, b in zip(o, o[1:])), "du %.3f s, o %s" % (d, [(a, round(b, 2), round(min(c, 9), 2)) for a, b, c in o]))
+    # san.now tuong lai: khong tinh troi hai lan
+    m2 = san(lua, now=.05); a = ray.Mang([True] * NO, (), m2.khoang, .05, V, troi=0.0).thoat(277, 220, 3); b = ray.Mang([True] * NO, (), m2.khoang, .05, V).thoat(277, 220, 3); ca("R4b. troi = 0 (cau hoi gia su) thoat som hon cu bam that", a and (not b or a.d[-1].den <= b.d[-1].den + 1e-6), "")
+
+
+def r6():
+    m = san(); L = m.toi(O(9, 5), 277, 220, 2); a = {b: t for _, _, b, t in L}; dung = all(abs(t - m.tim([n], 277, 220, 2, bac=1, can_sach=False).d[-1].den) < .012 for n, t in ((nut_d(8, 5, 1), a["trai"]), (nut_d(9, 5, 0), a["phai"]), (nut_n(9, 5), a["duoi"])))
+    m2 = san(bom=[O(10, 5)]); b = {k: t for _, _, k, t in m2.toi(O(9, 5), 277, 220, 2)}; c = {k: t for _, _, k, t in m.toi(O(9, 5), 277, 220, 2, han=.1)}; d = [t for *_, t in m.toi(O(14, 12), 37, 20, 2, tran=16)]
+    ca("R6. gio toi tung diem bam", dung and b["phai"] is None and b["trai"] is not None and all(v is None for v in c.values()) and all(t is DO for t in d if t is not None) and any(t is DO for t in d), "trai %.2f phai %.2f duoi %.2f" % (a["trai"], a["phai"], a["duoi"]))
+
+
+def r7():
+    lua = [(O(c, 6), .0, .9) for c in range(COT)]; m = san(lua); ca("R7. phim_song", m.phim_song(277, 225, 2, 2) is False and m.phim_song(277, 180, 3, 3) is True and san([(i, .03, .9) for i in range(NO)]).phim_song(277, 220, None, 0) is False and m.phim_song(277, 218, 3, 3) is True, "")
+    # ngau nhien: phim nao duoc bao song thi cam phim do 1 nhip + troi, khong khung nao >= 316 truoc khi doi phim duoc
+    rd = random.Random(3); n = xau = 0
+    for _ in range(400):
+        lua = [(rd.randrange(NO), a, a + .6) for a in [rd.uniform(0, .5) for _ in range(40)]]; m = san(lua); x, y = ray.VT[rd.choice(range(ray._D, ray._G))]; giu = rd.choice((None, 0, 1, 2, 3)); h = rd.randrange(4)
+        if m.phim_song(x, y, giu, h) is not True: continue
+        n += 1
+        for tre in (0, 1, 2, 3):
+            B = mp.Than(x, y)
+            for k in range(1, 5): B.di(giu if k <= tre else h, V * mp.KHUNG, "0" * NO, set()) if k <= max(tre, 1) + 1 else None; xau += chong(B.x, B.y, {o for o, a, b in lua if a <= k * mp.KHUNG <= b}) >= 316
+    ca("R7b. phim bao song thi khong dinh trong nhip do", n > 100 and not xau, "%d lan bao song, %d khung dinh" % (n, xau))
+
+
+def r8():
+    m = san(bom=[O(7, 5), O(5, 4)]); t = m.tim([nut_n(5, 5)], 277, 180, 2); i = next(k for k in range(1, len(t.d)) if t.d[k].n < 0) if any(p.n < 0 for p in t.d[1:]) else None
+    if i: kq = []; [(setattr(t, "k", k), kq.append(t.dang_cat())) for k in (i - 1, i, i + 1, i + 2) if k < len(t.d)]
+    m2 = san([(O(9, 5), .3, .8), (O(6, 9), .2, .9)]); a, b = (repr(m2.tim([nut_n(12, 8)], 277, 100, 2).d) for _ in (0, 1)); nguon = open(ray.__file__).read(); ca("R8. dang_cat hoi duoc; khong dong ho, khong ngau nhien", i and kq[:3] == [False, True, True] and not any(kq[3:]) and a == b and "import time" not in nguon and "random" not in nguon and "perf_counter" not in nguon, "")
+
+
+def gio(F):
+    T = {}; C = {}
+    def do(ten, f):
+        a = time.perf_counter(); z = f(); T.setdefault(ten, []).append(time.perf_counter() - a); C.setdefault(ten, [0, 0, 0]); C[ten][0 if z is not None and z is not DO else 1 if z is None else 2] += 1; return z
+    for f in F:
+        S = pickle.load(open(f, "rb"))["N"]; th = ray.TheoRay(); rd = random.Random(1)
+        for k, n in enumerate(S[::5]):
+            if not n["song"]: continue
+            s = San_(); s.luoi, s.di, s.bong, s.khoang, s.now, s.v = n["luoi"], n["di"], set(n["bong"]), n["khoang"], n["now"], n["v"]; x, y, giu = n["x"], n["y"], n["giu"]; m = do("R1 Mang.tu_san", lambda: ray.Mang.tu_san(s, n["cho"], x, y)); o0 = int((y + 4) // 40) * COT + int(x // 40)
+            if n["dich"] is not None and 0 <= n["dich"] < NO: do("R2 TheoRay.nhip", lambda: th.nhip(m, x, y, giu, n["dich"]))
+            # san thu: them mot qua o o dang dung (nhu cua dat hoi)
+            b = San_(); b.luoi, b.di, b.bong, b.now, b.v = s.luoi, s.di, s.bong | {o0}, s.now, s.v; b.khoang = list(map(list, s.khoang)); c, r = o0 % COT, o0 // COT
+            for dc, dr in ((0, 0), *ray.VEC):
+                for q in range(1, 9):
+                    u, w = c + dc * q, r + dr * q
+                    if not (0 <= u < COT and 0 <= w < HANG) or b.luoi[w * COT + u] != "0": break
+                    b.khoang[w * COT + u] = ray._gop([tuple(z) for z in b.khoang[w * COT + u]] + [(b.now + 2.86, b.now + 3.6)])
+            mb = ray.Mang.tu_san(b, (), x, y, mien={o0}); xau = {i for i in range(NO) if b.khoang[i] or not b.di[i] or i in b.bong}; do("R4 + R5 thoat (san thu)", lambda: mb.thoat(x, y, giu, set(range(NO)) - xau))
+            g = [i for i in range(NO) if s.di[i] and i not in s.bong and abs(i % COT - c) + abs(i // COT - r) in (2, 3, 4)]
+            if g: o = rd.choice(g); do("R6 toi", lambda: next((z[3] for z in m.toi(o, x, y, giu, m.now + 1.5) if z[3] is not None), None))
+            h = rd.randrange(4); do("R7 phim_song", lambda: m.phim_song(x, y, giu, h) or None)
+    MUC = {"R1": (.2, .5), "R2": (2, 5), "R4": (1.5, 3), "R6": (1, 3), "R7": (.5, 1.5)}
+    for ten, L in T.items():
+        L.sort(); q = lambda p: 1000 * L[min(int(p * len(L)), len(L) - 1)]; a, b = MUC[ten[:2]]; print("%-26s %6d lan | ms p50 %.3f p99 %.2f lon nhat %.2f | cho phep %.1f / %.1f, qua muc lon nhat %d lan | co %d, het / khong %d, DO %d" % (ten, len(L), q(.5), q(.99), q(1), a, b, sum(1000 * z > b for z in L), *C[ten]))
+
+
+if __name__ == "__main__":
+    if "--gio" in sys.argv: gio(sys.argv[2:])
+    else:
+        for f in (r1, r2, r3, r4_5, r6, r7, r8): f()
+        print("TONG: %d DAT, %d SAI" % (sum(KQ), len(KQ) - sum(KQ)))

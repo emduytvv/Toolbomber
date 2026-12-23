@@ -86,7 +86,7 @@ class LaiRay:
             if h2 == h or h is None:
                 if con > 0 and h is not None: return self._giu(t, p, h, x, y, now, v)
                 t.k += 1; continue
-            n = (0 if con - BU_QUAY * v <= nua else -1) if h2 == h ^ 1 else self._re_luc_nay(p, h, h2, con, x, y, v)
+            n = (0 if con - BU_QUAY * v <= nua else -1) if h2 == h ^ 1 else self._re_luc_nay(p, h, h2, con, x, y, v, t)
             if n > 0: self.hen = [(h2, n * KHUNG + HEN_SAU)]; t.hen = t.k; self.sua = None; return h
             if n: return self._giu(t, p, h, x, y, now, v)
             t.k += 1; self._bam(now); self.sua = None
@@ -94,12 +94,12 @@ class LaiRay:
             if q.doi and c2 <= 16.0 and q.roi > now + max(c2, 0.0) / v + DOI_KE: self.doi += self.nhip_tb; return self._dung(t, h2)      # đoạn kế chỉ vài px mà tới đó phải đợi: chưa bấm sang, kẻo trôi qua luôn chỗ đợi
         return d[-1].h if d else None
 
-    def _re_luc_nay(self, p, h, h2, con, x, y, v):
+    def _re_luc_nay(self, p, h, h2, con, x, y, v, t):
         """-> 0 bấm rẽ NHỊP NÀY | n > 0: hẹn bấm sau n khung | -1 đợi nhịp sau. con = px còn tới vạch"""
         if con > (5.5 if self.co_hen else 4.5) * v * KHUNG: return -1
         if con <= 0: return 0
         doc = h2 > 1 and abs(abs(p.x - 40.0 * round(p.x / 40.0)) - 3.0) < 0.1      # vào đường dọc: rơi vào vạch nào trong hai vạch bên kẻ cũng được. Vào giữa ô (khúc cắt) / đường dưới: đúng một vạch
-        return self._doi_luc_nay((lambda q: lech_vach(2, p.x + VEC[h][0] * q, y)) if doc else (lambda q: (q, DAI_NGANG)), -con, v)
+        return self._doi_luc_nay((lambda q: self._lech(t, 2, p.x + VEC[h][0] * q, y, 1)) if doc else (lambda q: (q, DAI_NGANG)), -con, v)
 
     def _doi_luc_nay(self, lech, dau, v):
         """đổi phím lúc nào: trong lúc phím mới chưa ăn thân còn đi theo phím cũ -> so xác suất thân dừng trong dải sát vạch. lech(q) = (px lệch, dải) khi thân ở toạ độ q dọc hướng đang đi; dau = toạ độ hiện tại. -> 0 bấm ngay | n > 0 hẹn sau n khung | -1 đợi nhịp sau"""
@@ -115,6 +115,11 @@ class LaiRay:
         return 0 if ngay >= cho(dau, 1) else -1
 
     @staticmethod
+    def _lech(t, h, x, y, sau=0):
+        """như lech_vach, nhưng tuyến có hẹn thì đoạn dọc cuối chỉ nhận đúng vạch t.ben. sau = 1: hỏi cho đoạn kế"""
+        return (x - t.ben[1], DAI_DOC) if h > 1 and t.ben is not None and t.k + sau >= t.ben[0] else lech_vach(h, x, y)
+
+    @staticmethod
     def _con(p, x, y):
         h = p.h
         return 0.0 if h is None else (p.x - x) * VEC[h][0] + (p.y - y) * VEC[h][1]
@@ -123,7 +128,7 @@ class LaiRay:
         """đang chạy thẳng: giữ phím, lệch khỏi dải sát vạch thì nhích về (_bam_vach). Lệch hẳn (bị đẩy, bị kéo) thì xin tính lại"""
         ray_ = p.n >= _G or _N <= p.n < _G and h < 2 or NO <= p.n < _N and h > 1             # đoạn này nằm trên đường (không phải khúc cắt / đi thẳng giữa ô)
         le = y - p.y if h < 2 else x - p.x
-        if h > 1 and ray_ and abs(le) <= 12.0: le = lech_vach(h, x, y)[0]                       # đang ở vạch bên kia kẻ cũng là đúng đường
+        if h > 1 and ray_ and abs(le) <= 12.0: le = self._lech(t, h, x, y)[0]                       # đang ở vạch bên kia kẻ cũng là đúng đường
         if abs(le) > LECH_TUYEN and now - self.t_re > 0.06: t.lech = True
         if not ray_ or t.lech: self.sua = None; return h
         xa = 0.0
@@ -134,7 +139,7 @@ class LaiRay:
 
     def _bam_vach(self, t, h, x, y, now, v, xa):
         """phím vuông góc phải bấm nhịp này để về vạch | None"""
-        le, dai = lech_vach(h, x, y)
+        le, dai = self._lech(t, h, x, y)
         if self.sua is not None:                              # đang nhích: giữ tới khi THẤY thân dạt rồi mới tính lúc trả phím (trả sớm hơn thì hai lần đổi phím triệt tiêu nhau, không nhích được px nào)
             g, t0, thay = self.sua; dat = abs(y - self.truoc[1]) if h < 2 else abs(x - self.truoc[0]); thay = thay or dat > 0.5
             if self.hen_ve is not None:                       # nhích HẸN GIỜ: đã định sẵn giờ trả phím từ lúc bấm (nhích đúng số khung)
@@ -142,14 +147,14 @@ class LaiRay:
                 if self.hen_ve - now > 0.001: self.hen = [(h, self.hen_ve - now)]; return g
                 self.sua = self.hen_ve = None; self._bam(now, True); return None
             het = g // 2 == h // 2 or now - t0 > CHO_THAY or t.nhich_duoc is not None and not t.nhich_duoc(g, 9.0)
-            if not het and not (thay and self._doi_luc_nay(lambda qua: lech_vach(h, x + VEC[g][0] * qua, y + VEC[g][1] * qua), 0.0, v) == 0): self.sua = (g, t0, thay); return g
+            if not het and not (thay and self._doi_luc_nay(lambda qua: self._lech(t, h, x + VEC[g][0] * qua, y + VEC[g][1] * qua), 0.0, v) == 0): self.sua = (g, t0, thay); return g
             self.sua = None; self._bam(now, not thay); return None
         if not dai < abs(le) <= LECH_TUYEN or xa < SUA_IT or not self.an: return None
         g = (3 if le > 0 else 2) if h < 2 else (1 if le > 0 else 0)
         if t.nhich_duoc is not None and not t.nhich_duoc(g, 15.0, 6.0) or t.con_gio is not None and not t.con_gio(TON_NHICH): return None      # chạy thoát sát giờ: nhích mất 2-4 khung là không kịp
         self.n_nhich += 1
         if self.co_hen:                                       # bấm sau 1 khung, trả sau đúng số khung cần dạt: hai lần bấm đều trúng khung
-            f = v * KHUNG; q = lambda n: lech_vach(h, x + VEC[g][0] * n * f, y + VEC[g][1] * n * f); n = min((1, 2, 3, 4), key=lambda n: abs(q(n)[0])); a = KHUNG + HEN_SAU
+            f = v * KHUNG; q = lambda n: self._lech(t, h, x + VEC[g][0] * n * f, y + VEC[g][1] * n * f); n = min((1, 2, 3, 4), key=lambda n: abs(q(n)[0])); a = KHUNG + HEN_SAU
             self.hen = [(g, a), (h, a + n * KHUNG)]; self.sua = (g, now, False); self.hen_ve = now + a + n * KHUNG; return h
         self.sua = (g, now, False); return g
 
@@ -167,20 +172,20 @@ class LaiRay:
         """đợi ở điểm t.doi -> phím | None = đứng yên | False = cứ chạy tiếp như không đợi"""
         p, mep, h = t.doi; con = (p.x - x) * VEC[h][0] + (p.y - y) * VEC[h][1]; tre = TRE_GIUA * v; di = (p.roi - now) * v; khoa = (p.x, p.y, h)      # di = px chạy được từ giờ tới lúc hết đợi
         if self.lui_khoa != khoa: self.lui_khoa = khoa; self.lui = None
-        du = di - con; duong = giu is not None and giu // 2 == h // 2
+        du = di - con; duong = giu is not None and giu // 2 == h // 2; toi = con <= mep + tre + (v * self.nhip_tb / 2 if duong else 0.0)      # toi = đã tới chỗ phải đảo phím
         if self.lui == h ^ 1:                                 # đang lui: đủ rồi (kể cả trễ của lần đảo phím sắp tới) thì quay lại
             if con + tre >= t.lui or con + 2 * tre >= di: self.lui = h
             return self._sua_luc_doi(t, self.lui, x, y, now, v, t.lui - con)
-        it = min(NHICH_IT, du / 2)                            # quãng nhích ngắn nhất: nửa ô; đợi 0,10-0,12 s thì đi về chỉ vừa 17-20 px, vẫn nhích
-        if du >= (2 * NHICH_IT if self.lui == h else DUNG_YEN * v) and t.lui >= mep + it and (t.lui >= con + it or con <= mep + tre):      # đợi lâu và có quãng dài: lui
+        it = min(NHICH_IT, du / 2, t.it)                            # quãng nhích ngắn nhất: nửa ô; đợi 0,10-0,12 s thì đi về chỉ vừa 17-20 px, vẫn nhích
+        if du >= (2 * min(NHICH_IT, t.it) if self.lui == h else DUNG_YEN * v) and t.lui >= mep + it and (t.lui >= con + it or toi):      # đợi lâu và có quãng dài: lui
             self.lui = h ^ 1; self.goc = con; self.sua = None; return self.lui
-        if con > mep + tre + (v * self.nhip_tb / 2 if duong else 0.0): return self._sua_luc_doi(t, h, x, y, now, v, con - mep)      # còn xa: chạy tới gần đã
+        if not toi: return self._sua_luc_doi(t, h, x, y, now, v, con - mep)      # còn xa: chạy tới gần đã
         if du <= DOI_KE * v: return False
         self.sua = None; return self._dung(t, h)
 
     def _sua_luc_doi(self, t, h, x, y, now, v, xa):
         """đang nhích đợi dọc đường mà lệch vạch thì cũng sửa (chỉ khi đang ở gần một đường, không phải lối giữa ô)"""
-        g = self._bam_vach(t, h, x, y, now, v, xa) if abs(lech_vach(h, x, y)[0]) <= 7.0 else None; return h if g is None else g
+        g = self._bam_vach(t, h, x, y, now, v, xa) if abs(self._lech(t, h, x, y)[0]) <= 7.0 else None; return h if g is None else g
 
     def _dung(self, t, h):
         """đứng yên (nhả phím) nếu chỗ này còn yên; sắp cháy thì bấm phím đi ra phía yên, ưu tiên trục h"""
@@ -189,4 +194,7 @@ class LaiRay:
         for px, le in ((TROI_LAC, 6.0), (TROI_LAC, 0.0), (12.0, 0.0)):
             for g in (h ^ 1, h, *((2, 3) if h < 2 else (0, 1))):
                 if t.nhich_duoc is None or t.nhich_duoc(g, px, le): return g
+        for px in (12.0, 20.0, 28.0, 40.0):                   # chỗ này sắp cháy thật: không còn hướng nào yên suốt, tìm hướng CHẠY KỊP ra chỗ yên
+            for g in (h, h ^ 1, *((2, 3) if h < 2 else (0, 1))):
+                if t.ra_duoc is not None and t.ra_duoc(g, px): return g
         self.n_nha += 1; return None

@@ -76,11 +76,15 @@ def chay(seed, dai=5., kmax=3, bd=.116, kt=.03, toc=1.0, vet=False, moi_nhip=Non
 
 def phan_loai(seed, t0, **kw):
     """ca dinh luc da bao bi: tai cac moc 1,2 .. 0,1 s truoc luc dinh, tim RONG NHAT (bac 1, 2, quay dau, khong tran) tu cho dung -> moc muon nhat con loi song"""
-    ra = []
+    ra = []; cu = [frozenset()]
     def nhin(m, x, y, giu, th, r):
-        if t0 - 1.2 <= m.now < t0: ra.append((round(t0 - m.now, 2), any(m.tim(None, x, y, giu, bac=b, quay=True) is not None for b in (0, 1)), th.ly))
-    chay(seed, moi_nhip=nhin, **kw); con = [z for z in ra if z[1]]; dau_bi = next((z[0] for z in ra if z[2] == "bi"), None)
-    return "con loi lan cuoi %s s truoc, bat dau bi %s s truoc" % (con[-1][0] if con else None, dau_bi)
+        bom = frozenset(m._bom)
+        if t0 - 1.2 <= m.now < t0: ra.append((round(t0 - m.now, 3), any(m.tim(None, x, y, giu, bac=b, quay=True) is not None for b in (0, 1)), th.ly, [(i % 15, i // 15) for i in bom - cu[0]]))
+        cu[0] = bom
+    chay(seed, moi_nhip=nhin, **kw); con = [z for z in ra if z[1]]; k = len(ra)
+    while k and ra[k - 1][2] in ("bi", "do"): k -= 1
+    moi = [q for z in ra[max(k - 1, 0):k + 1] for q in z[3]]
+    return "KHONG TRANH DUOC: bom moi %s hien dung luc bat dau bi, noi day vao dot sap no" % moi if moi and k < len(ra) else "TRANH DUOC?: con loi lan cuoi %s s truoc, bat dau bi %s s truoc, khong co bom moi" % (con[-1][0] if con else None, ra[k][0] if k < len(ra) else None)
 
 
 def main():
@@ -92,9 +96,9 @@ def main():
             else: dot[-1].append(z)
         for q in dot:
             tr = [d for d in D_ if q[0][0] - .3 <= d[0] <= q[0][0] + 1e-6]; bi = any(d[3] or d[4] for d in tr); C["DINH luc da bao bi" if bi else "DINH luc bao SONG"] += 1; R.append((s, bi, q[0], len(q), max(z[3] for z in q), collections.Counter((d[1], d[2]) for d in tr).most_common(4)))
-    print({k: v for k, v in kw.items()}, dict(C))
-    for r in R:
-        if not r[1] or "--phan-loai" in sys.argv: print("  ", "SONG" if not r[1] else "bi", r[0], r[2:], phan_loai(r[0], r[2][0], **kw) if r[1] else "")
+    L = [(r, phan_loai(r[0], r[2][0], **kw) if r[1] and "--phan-loai" in sys.argv else "") for r in R]; C["bi: khong tranh duoc"] = sum(l.startswith("KHONG") for r, l in L); C["bi: TRANH DUOC?"] = sum(l.startswith("TRANH") for r, l in L); print({k: v for k, v in kw.items()}, dict(C))
+    for r, l in L:
+        if not r[1] or "--phan-loai" in sys.argv: print("  ", "SONG" if not r[1] else "bi", r[0], r[2:], l)
 
 
 if __name__ == "__main__": main()
