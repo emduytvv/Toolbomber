@@ -131,3 +131,7 @@ Xong: `<thư mục>/tom_tat.txt`, dòng cuối `XONG ma N` (0 không thấy lỗ
 Đối chiếu 24/12: trận 231154 ra 5,2 %, trận 001646 ra 10,5 %, khớp script phát lại của người dựng (`yent5.py`). Số nền các trận tập: 192420 6,1 · 202908 6,6 · 212222 2,4 · 231154 5,2 · 001646 10,5.
 Thêm 24/12 ~03:20: `dung_yen.py` in thêm dòng LAC (lắc tại chỗ, định nghĩa của Codex soi #67: ba lượt liền cùng trục, đảo chiều hai lần, mỗi lượt ≥ 2 px và ≤ 0,5 s, nghỉ ≤ 60 ms, cả ba trong khung 20 px). Đối chiếu lô 28: 9,11 / 5,78 / 6,40 s (Codex: 9,13 / 6,04 / 6,46). `tep.gz:GIAY` = tính từ giây đó (trận không có `ray_bat`).
 Số nền đứng yên · lắc (% pha đánh): lô 26 gộp 4,9 · 7,1; lô 27 gộp 1,9 · 12,8; tập 4 (231154) 5,2 · 2,8; tập 5 (001646) 10,5 · 6,7; tập 6 (015659) 1,2 · 6,0; lô 28 gộp 2,3 · 5,6 (từng trận lắc 6,4 / 5,6 / 4,7).
+
+## do_ray.py bản sua4 (24/12/2026 ~07:00)
+Sửa lỗi số thực ở mép dải (người soi lô 28, phát hiện 87 trong `tai_lieu/phan_tich/20261224_lo28_ngoai_duong.md`): thân đứng đúng mép 6,2 px tính ra 6,1999999 nên bị coi là ngoài đường. Nay mọi mép cộng / trừ 0,01 (`SAI`); định nghĩa dải KHÔNG đổi (dọc 14,5–20; ngang 6,2–10,8). Tự kiểm vẫn đúng hết.
+Số nền đo lại (cũ → mới, % thời gian trên đường): lô 26: 24,5 → 24,8 · lô 27: 45,3 → 45,5 · lô 28: 68,7 → 69,7 (từng trận 72,4 / 63,2 / 71,6) · tập 4 / 5 / 6: 73,4 / 69,6 / 65,9 → 73,7 / 70,2 / 66,6. File: `do_dac/ban_ghi/lo2627_thuoc_sua4.txt`, `lo28_thuoc_sua4.txt`, `tap456_thuoc_sua4.txt`. Slide lô 28 (in trước khi sửa) ghi số cũ 68,7.

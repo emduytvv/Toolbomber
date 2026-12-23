@@ -67,7 +67,7 @@ sys.path.insert(0, str(R / "cham"))
 import bang_diem as bd
 import do_buoc2 as d2
 
-PHIEN_BAN = "ray-20261223-sua3"
+PHIEN_BAN = "ray-20261224-sua4"      # sua4 (24/12): mep dai cong / tru 0,01 cho sai so so thuc (soi lo 28 #87: than dung dung mep 6,2 px tinh ra 6,1999999 nen bi coi la ngoai; lo 28 mat oan 3,7 s). Dinh nghia dai KHONG doi.
 LO = {"26": "040054 040409 040723 041037".split(), "27": "095952 100307 100621".split()}
 COT, HANG, CON_THUNG = 15, 13, 14
 HO, DUNG, NHUC = .10, .06, .5          # s hở là đứt vệt; s dừng là hết đoạn thẳng; px nhỏ hơn coi như đứng
@@ -84,9 +84,10 @@ HO_G = 12.                            # px hở được phép khi rẽ ở giao
 # DẢI ĐƯỜNG ĐÃ KHOÁ (Claude chính, 23/12/2026 16:25). Đổi dải = đổi thước: phải đổi PHIEN_BAN và đo lại mọi số nền.
 # Dọc: |lệch ngang| so với giữa cột = vạch 17 ± 2,5, kéo tới tận kẻ cột (20; + 0,01 cho sai số số thực). Hai vạch hai bên kẻ cách nhau 6 px,
 # mỗi dải chỉ ± 2,5 thì hở 1 px ngay trên kẻ. Mỗi điểm chỉ thuộc một ô nên hai dải chạm nhau mà không chồng. Ngang: lệch xuống 8,5 ± 2,3.
-DAI_COT, DAI_HANG = (14.5, 20.01), (6.2, 10.8)
-TEN_DAI = f"dọc {DAI_COT[0]:g}–{DAI_COT[1]:.0f} px từ giữa cột, ngang {DAI_HANG[0]:g}–{DAI_HANG[1]:g} px dưới giữa hàng".replace(".", ",")
-KIEU = {"a": dict(cot=(15., 20.01), hang=(6.2, 16.)), "b": dict(cot=DAI_COT, hang=DAI_HANG)}      # a = dải thước cũ, chỉ để đối chiếu
+SAI = 0.01                                                      # sai so so thuc o mep dai: mep nao cung tinh la TRONG dai
+DAI_COT, DAI_HANG = (14.5 - SAI, 20. + SAI), (6.2 - SAI, 10.8 + SAI)
+TEN_DAI = f"dọc {DAI_COT[0]:.1f}–{DAI_COT[1]:.0f} px từ giữa cột, ngang {DAI_HANG[0]:.1f}–{DAI_HANG[1]:.1f} px dưới giữa hàng".replace(".", ",")
+KIEU = {"a": dict(cot=(15. - SAI, 20. + SAI), hang=(6.2 - SAI, 16.)), "b": dict(cot=DAI_COT, hang=DAI_HANG)}      # a = dải thước cũ, chỉ để đối chiếu
 NHIN, DUNG_YEN = .04, 1.               # số chính: hướng đi = trục dịch nhiều hơn trong ± NHIN giây; dịch dưới DUNG_YEN px là đang đứng
 NHOM = {"i": "hai bên bị chặn", "cut": "đường cụt", "ii": "nhặt món", "iii": "chạm máy nhốt / Đinh (có sự kiện)",
         "xit": "Đinh xịt (mở rồi bỏ, chưa đặt)", "gi": "việc cần giữa ô", "iv": "cắt ĐÚNG một ô", "v": "cắt không đúng",
@@ -878,7 +879,7 @@ def doi_chieu(ten, z):
         truc = "x" if abs(dx) >= abs(dy) else "y"; v = dx if truc == "x" else dy; dau = 1 if v > 0 else -1
         if cu and cu[2] == truc and cu[3] == dau: cu[1] = b[0]; cu[4] += abs(v); cu[6] = (b[2], b[3])
         else: cu = [a[0], b[0], truc, dau, abs(v), (a[2], a[3]), (b[2], b[3]), cu is not None]; D.append(cu)
-    def tren(p, truc): _, _, dx, dy = d2.vi_tri(*p); return abs(dx) >= 15. if truc == "y" else 6.2 <= dy < 16.
+    def tren(p, truc): _, _, dx, dy = d2.vi_tri(*p); return abs(dx) >= 15. - SAI if truc == "y" else 6.2 - SAI <= dy < 16.
     bac = [b for a, b, c in zip(D, D[1:], D[2:]) if b[7] and c[7] and a[2] == c[2] and a[3] == c[3] and b[2] != a[2] and b[4] < 24 and a[4] >= 6 and c[4] >= 6 and tren(a[6], a[2]) and not tren(b[6], a[2])]
     L = z["roi"]["b"]; N = z["nong"]["b"]; trung = collections.Counter()
     def gan(l, b): return l["t0"] - .02 <= b[1] and b[0] <= l["t1"] + .02
