@@ -11,6 +11,7 @@ Luật (CHOT.md mục 3, dòng "ĐI THEO ĐƯỜNG NÂNG CAO NHƯ ĐI TRÊN RAY"
 Toạ độ (x, y) = vị trí HÌNH như mọi file não. Nút (c = cột, r = hàng):
   O giữa ô · DT / DP hai đường dọc ở kẻ c | c+1 (DT bên trái kẻ = "đường phải" của ô c; DP bên phải kẻ = "đường trái" của ô c+1) · N đường dưới của ô (c, r) · GT / GP giao điểm của DT / DP với đường dưới hàng r."""
 from copy import copy
+from math import floor
 from heapq import heappush, heappop
 from itertools import combinations
 
@@ -175,6 +176,19 @@ def _doan_chay(diem, ex, ey, chay):
     return ra
 
 
+_NHO_DOAN = {}
+
+
+def _bo_doan(diem, ex, ey):
+    """hình học thuần của một đoạn (không đọc lịch tia): [(số của bộ ô, px đầu, px cuối)]. Cùng một chỗ thân thì nhiều sân, nhiều bậc, nhiều lần hỏi trong nhịp dùng chung"""
+    k = (*diem, ex, ey); z = _NHO_DOAN.get(k)
+    if z is None:
+        if len(_NHO_DOAN) > 6000: _NHO_DOAN.clear()
+        xs, ys = [p[0] for p in diem], [p[1] for p in diem]
+        z = _NHO_DOAN[k] = [(_id_bo(b), d0, d1) for b, (d0, d1) in _doan_chay(diem, ex, ey, set(o_vung(min(xs) - 20, min(ys), max(xs) + 20, max(ys) + 23))).items()]
+    return z
+
+
 _KHUON = {}                                                # khuôn nguy của từng loại cạnh, tính 1 lần ở ô (5, 5) rồi dời
 _KHUON_NUT = {}
 _KHUON_TROI = {}                                          # (loại nút, hướng tới, bậc, hướng đi tiếp) -> các bộ ô làm dính khi thân trôi quá / hụt lúc rẽ
@@ -265,7 +279,7 @@ def _mat_na():
         ten, c, r = _ten_nut(n)
         MAT_NUT.append(_mat(i for k in _KHUON_NUT[ten] for bo in k for i in (_dich_bo(bo, c, r) or ())))
         MAT_TROI.append(_mat(i for h in range(4) for b in range(3) for h2 in range(5) for bo in _KHUON_TROI[ten, h, b, h2] for i in (_dich_bo(bo, c, r) or ())) if n >= NO else 0)
-        MAT_GAN.append(_mat(o_vung(VT[n][0] - 40, VT[n][1] - 36, VT[n][0] + 40, VT[n][1] + 43)))
+        O_GAN.append(tuple(o_vung(VT[n][0] - 40, VT[n][1] - 36, VT[n][0] + 40, VT[n][1] + 43))); MAT_GAN.append(_mat(o_vung(VT[n][0] - 40, VT[n][1] - 36, VT[n][0] + 40, VT[n][1] + 43)))
         KE[n] = [(h, m, dai, ma, goc, bo_canh(ma, goc), tuple(w for w in (n, m) if _D <= w < _N and h < 2 or _N <= w < _G and h > 1)) for h, m, dai, ma, goc in KE[n]]
         CAT[n] = [(*z, bo_canh(z[3], z[4])) for z in CAT[n]]
 
@@ -274,33 +288,46 @@ def o_vung(x0, y0, x1, y1):
     return [r * COT + c for r in range(max(int(y0 // 40), 0), min(int(y1 // 40), HANG - 1) + 1) for c in range(max(int(x0 // 40), 0), min(int(x1 // 40), COT - 1) + 1)]
 
 
-MAT_NUT, MAT_TROI, MAT_GAN = [], [], []
+MAT_NUT, MAT_TROI, MAT_GAN, O_GAN = [], [], [], []
+YEN_TRUOC = 0.3                                            # s: ô quanh đó chưa cháy trong chừng này sau lúc tới thì mọi biên (0,02 + T_TROI + trễ phím + quãng trôi 24 px + 2 khung) đều không chạm
 KHONG = []                                                 # "không khoảng nào", dùng chung: KHÔNG được sửa tại chỗ
 _mat_na()
 _NHO = {}
 
 
+_ID_BO, _O_BO, _M_BO = {}, [], []                          # mỗi bộ ô một số thứ tự: tra bằng số nhanh hơn băm lại cả bộ mỗi lần
+
+
+def _id_bo(bo):
+    i = _ID_BO.get(bo)
+    if i is None: i = _ID_BO[bo] = len(_O_BO); _O_BO.append(bo); _M_BO.append(_mat(bo))
+    return i
+
+
 def _bo_that(kho, khoa, goc):
-    """khuôn (bộ ô, px đầu, px cuối) | (bộ ô,) đã dời về ô `goc`; nhớ mãi vì mạng cố định"""
+    """khuôn (bộ ô, px đầu, px cuối) | (bộ ô,) đã dời về ô `goc` -> [(số của bộ, px đầu, px cuối)] | [số của bộ]; nhớ mãi vì mạng cố định"""
     k = (khoa, goc); z = _NHO.get(k)
     if z is None:
-        z = _NHO[k] = [(b_, *w[1:]) for w in kho() if (b_ := _dich_bo(w[0], *goc))]
+        L = [(_id_bo(b_), *w[1:]) for w in kho if (b_ := _dich_bo(w[0], *goc))]; z = _NHO[k] = L if L and len(L[0]) > 1 else tuple([w[0] for w in L])
     return z
 
 
-_NHO_VET, _NHO_LO = {}, {}
+_NHO_VET, _NHO_LO, _BO_NUT, _BO_TROI = {}, {}, {}, {}
+_RA_O = [[((r + b) * COT + c + a, ((c * 40 + 40 - VT[n][0]) if a > 0 else (VT[n][0] - c * 40) if a < 0 else (r * 40 + 36 - VT[n][1]) if b > 0 else (VT[n][1] + 4 - r * 40))) for a, b in VEC if 0 <= c + a < COT and 0 <= r + b < HANG] for n in range(TONG) for c, r in ((XEP[n] % COT, XEP[n] // COT),)]      # mỗi nút: (ô kề, px từ nút tới ranh với ô đó, theo điểm xếp ô)
 _KE_O = [[(r + b) * COT + c + a for a, b in VEC if 0 <= c + a < COT and 0 <= r + b < HANG] for r in range(HANG) for c in range(COT)]
 _QUANH = [[(r + b) * COT + c + a if 0 <= c + a < COT and 0 <= r + b < HANG else -1 for b in (-1, 0, 1) for a in (-1, 0, 1)] for r in range(HANG) for c in range(COT)]      # 9 ô quanh mỗi ô
 
 
 def _bo_vet(L, e):
-    """các bộ ô làm dính trên vệt L (lệch thêm e px). Nhớ theo hình vệt trong ô: cùng hình thì chỉ dời ô"""
-    c, r = int(L[0][0] // 40), int(L[0][1] // 40); k = (e, tuple((round(x - c * 40, 2), round(y - r * 40, 2)) for x, y in L)); z = _NHO_VET.get(k)
+    """số của các bộ ô làm dính trên vệt L (lệch thêm e px). Nhớ theo hình vệt trong ô: cùng hình thì chỉ dời ô"""
+    c, r = int(L[0][0] // 40), int(L[0][1] // 40); k = (e, tuple([(floor((x - c * 40) * 100.0 + 0.5) / 100.0, floor((y - r * 40) * 100.0 + 0.5) / 100.0) for x, y in L])); z = _NHO_VET.get(k)
     if z is None:
         if len(_NHO_VET) > 20000: _NHO_VET.clear()
         q = [(x + 160, y + 160) for x, y in k[1]]; xs, ys = [p[0] for p in q], [p[1] for p in q]
-        z = _NHO_VET[k] = [tuple((i % COT - 4, i // COT - 4) for i in bo) for bo in _doan_chay(q, e, e, set(o_vung(min(xs) - 20, min(ys), max(xs) + 20, max(ys) + 23)))]
-    return [b for bo in z if (b := _dich_bo(bo, c, r))]
+        z = _NHO_VET[k] = [tuple((i % COT - 4, i // COT - 4) for i in bo) for bo in _doan_chay(q, e, e, set(o_vung(min(xs) - 20, min(ys), max(xs) + 20, max(ys) + 23)))], {}
+    ra = z[1].get((c, r))
+    if ra is None: ra = z[1][c, r] = tuple([_id_bo(b) for bo in z[0] if (b := _dich_bo(bo, c, r))])
+    return ra
 
 
 def _giao(L):
@@ -327,6 +354,12 @@ def _som(t, cam):
         if t < a: return t
         if t <= b: t = b + 1e-6
     return t
+
+
+def _khoa(x): return floor(x * 1e5 + 0.5)                     # giá quy ra số nguyên phần trăm nghìn giây: ngang nhau tới 5 số lẻ thì phân xử bằng thước khác
+
+
+def _o_xep(x, y): return min(max(int((y + 4) // 40), 0), HANG - 1) * COT + min(max(int(x // 40), 0), COT - 1)
 
 
 def gia_doi(s): return s + max(0.0, s - DOI_RE) * (GIA_DOI - 1.0) + max(0.0, s - CHO_NGAN)
@@ -397,6 +430,12 @@ class Tuyen:
     def so_re(self): h = [p.h for p in self.d[self.k:]]; return sum(a != b for a, b in zip(h, h[1:]))
 
 
+def _uoc_o(XA, n):
+    """px ít nhất phải đi từ nút n tới một ô đích, XA[i] = số ô phải đi từ ô i tới ô đích gần nhất: kề ô đích thì là quãng tới ranh với nó, xa hơn thì băng trọn các ô ở giữa"""
+    d = XA[XEP[n]]
+    return 0.0 if d <= 0 else (d - 1) * 40.0 if d > 1 else min([q for j, q in _RA_O[n] if XA[j] <= 0])
+
+
 class Mang:
     """HỎI NHANH cho nơi gọi (R1-R8, ke_hoach_noi_ray.md mục 4): tu_san | thoat | toi | phim_song | Tuyen.du, .o(), .dang_cat() | TheoRay.nhip(hen=), .bo(). Tìm chưa xong thì trả DO (sai khi hỏi `if`), tìm hết mà không có thì None: không bao giờ trộn. Đếm nút, không đồng hồ, không ngẫu nhiên.
     mạng đường của MỘT nhịp. di[i] = ô i đi được (không tường / thùng / món hại); bong = ô có bom (kể cả lệnh Space chưa hiện); khoang[i] = [(từ, tới)] giờ ô i nguy; v = px/s; mien = ô có bom mà khung 40 đang đè (o_khung), hoặc món hại dưới chân: được đi ra, đi dọc, rẽ; rời hẳn thì mất"""
@@ -405,12 +444,12 @@ class Mang:
         gap = lịch đã thu biên sẵn (sân gấp của San): cấm bậc an toàn 2, vì bậc đó còn thu thêm 40 ms.
         troi = phần trễ phím phải tính cho cú bấm đầu: 1 = bấm THẬT ngay bây giờ; 0 = câu hỏi "giả sử" (nơi gọi đã đẩy thân đi trước, hoặc now ở tương lai): không có phím nào đang trôi, không được cộng lần nữa"""
         self.toc = toc or v; self.tru = frozenset(); self.gap = gap; self.tre_doi, self.tre_dung = TRE_DOI * troi, TRE_DUNG * troi; self.phim_cu = None      # phim_cu = (phím bấm TRƯỚC phím đang giữ, còn có thể ăn chừng này giây) | None, TheoRay ghi
-        self.now, self.v, self.khoang = now, v, khoang; self.mien = frozenset(mien); self.mo = [bool(d) for d in di]
+        self.now, self.v, self.khoang = now, v, [tuple(k) if k else KHONG for k in khoang]; self.mien = frozenset(mien); self.mo = [bool(d) for d in di]
         for i in bong: self.mo[i] = False
         self.vat = vat = [0 if m else 1 for m in self.mo]                          # mã vật từng ô, xem VAT
         for i, m in enumerate(self.mo):
             if not m: vat[i] = MIEN if i in self.mien else 3 if i in bong else 1 if luoi is None else {"1": 1, "2": 2}.get(luoi[i], 4)
-        self.nut = 0; self._bo = {}; self._nut = {}; self._canh = {}; self._co = [None] * TONG; self._troi = {}; self._bd = None; self._xp = {}; self._cd = {}; self._xa_ = {}; self._sh = {}; self._tg = {}; self._bom = set(bong); self._de_vo = [(i, g) for i, u in enumerate(vat) if (u in (2, 3) or u == MIEN and i in self._bom) and (g := self._gio_vo(i, u)) < INF]; self.lua = _mat(i for i, k in enumerate(khoang) if k)      # lua = mặt nạ các ô có lịch tia
+        self.nut = 0; self._bo = {}; self._nut = {}; self._canh = {}; self._co = [None] * TONG; self._troi = {}; self._bd = None; self._xp = {}; self._cd = {}; self._xa_ = {}; self._sq = {}; self._cr = {}; self._noi_ke = {}; self._sc = None; self._sh = {}; self._tg = {}; self._bom = set(bong); self._de_vo = [(i, g) for i, u in enumerate(vat) if (u in (2, 3) or u == MIEN and i in self._bom) and (g := self._gio_vo(i, u)) < INF]; self.lua = _mat(i for i, k in enumerate(khoang) if k)      # lua = mặt nạ các ô có lịch tia
 
     @classmethod
     def tu_san(cls, san, cho=(), x=None, y=None, mien=(), troi=1.0, lan=(), toc=None, vo=None):
@@ -472,20 +511,32 @@ class Mang:
         z = self.co(n); return z == 1 or z > 1 and self.qua(n, h, h)
 
     # ---- tia
-    def _khoang_bo(self, bo, noi):
-        k = (bo, noi); z = self._bo.get(k)
+    def _khoang_bo(self, i, noi):
+        """bộ ô số i cùng cháy lúc nào"""
+        k = 2 * i + 1 if noi else 2 * i; z = self._bo.get(k)
         if z is None:
-            L = [self.khoang[i] for i in bo]; z = self._bo[k] = [(a + noi, b) for a, b in _giao(L) if b > a + noi] if all(L) else []
+            if _M_BO[i] & ~self.lua: z = KHONG                                                # có ô không có lịch tia: không bao giờ cháy đủ bộ
+            else: bo = _O_BO[i]; z = [(a + noi, b) for a, b in (self.khoang[bo[0]] if len(bo) == 1 else _giao([self.khoang[i] for i in bo])) if b > a + noi]
+            self._bo[k] = z
         return z
+
+    def _cac_khoang(self, ids, noi, som):
+        """[(từ - som, tới)] của mọi bộ ô trong ids"""
+        ra = []; co = self._bo; le = 1 if noi else 0
+        for i in ids:
+            z = co.get(2 * i + le)
+            if z is None: z = self._khoang_bo(i, noi)
+            if z: ra += [(a - som, b) for a, b in z]
+        return ra
 
     def nguy(self, n, bac=0):
         """các khoảng giờ mà ĐỨNG ở nút n là dính"""
         if not MAT_NUT[n] & self.lua: return KHONG
         k = (n, bac); z = self._nut.get(k)
         if z is None:
-            _, _, du, noi = BAC[bac]; ten, c, r = _ten_nut(n); z = []
-            for b_, in _bo_that(lambda: [(bo,) for bo in _KHUON_NUT[ten][min(bac, 1)]], (ten, min(bac, 1)), (c, r)): z += [(a - du, b) for a, b in self._khoang_bo(b_, noi)]
-            z = self._nut[k] = _gop(z)
+            _, _, du, noi = BAC[bac]; ids = _BO_NUT.get(k)
+            if ids is None: ten, c, r = _ten_nut(n); ids = _BO_NUT[k] = _bo_that([(bo,) for bo in _KHUON_NUT[ten][min(bac, 1)]], (ten, min(bac, 1)), (c, r))
+            z = self._nut[k] = _gop(self._cac_khoang(ids, noi, du))
         return z
 
     def troi(self, n, h, bac, h2=4):
@@ -493,7 +544,9 @@ class Mang:
         if not MAT_TROI[n] & self.lua: return KHONG
         k = (n, h, bac, h2); z = self._troi.get(k)
         if z is None:
-            ten, c, r = _ten_nut(n); noi = BAC[bac][3]; z = self._troi[k] = _gop([(a - T_TROI, b) for b_, in _bo_that(lambda: [(bo,) for bo in _KHUON_TROI[ten, h, bac, h2]], (ten, h, bac, h2), (c, r)) for a, b in self._khoang_bo(b_, noi)])
+            ids = _BO_TROI.get(k)
+            if ids is None: ten, c, r = _ten_nut(n); ids = _BO_TROI[k] = _bo_that([(bo,) for bo in _KHUON_TROI[ten, h, bac, h2]], (ten, h, bac, h2), (c, r))
+            z = self._troi[k] = _gop(self._cac_khoang(ids, BAC[bac][3], T_TROI))
         return z
 
     def _troi_dau(self, diem, n, bac):
@@ -584,8 +637,8 @@ class Mang:
                 g = (n, h, bac, px, tuple([w[i] if i >= 0 else 1 for i in O])); bo_ = _NHO_LO.get(g)
                 if bo_ is None:
                     if len(_NHO_LO) > 60000: _NHO_LO.clear()
-                    bo_ = _NHO_LO[g] = tuple(_bo_vet(self.vet(x, y, h, px, w), 0.3 if bac else 1.0))
-                if bo_ not in da: da.add(bo_); z += [(a - T_TROI, b) for bo in bo_ for a, b in self._khoang_bo(bo, BAC[bac][3])]
+                    bo_ = _NHO_LO[g] = _bo_vet(self.vet(x, y, h, px, w), 0.3 if bac else 1.0)
+                if bo_ not in da: da.add(bo_); z += self._cac_khoang(bo_, BAC[bac][3], T_TROI)
             z = self._troi[k] = _gop(z)
         return z
 
@@ -595,7 +648,7 @@ class Mang:
         for w in self.the_gioi(INF):
             L = self.vet(x, y, h, LO[bac] * self.v, w)
             if L in cu: continue
-            cu.append(L); z += [(a - som, b) for bo in _bo_vet(L, 0.3 if bac else 1.0) for a, b in self._khoang_bo(bo, BAC[bac][3])]
+            cu.append(L); z += self._cac_khoang(_bo_vet(L, 0.3 if bac else 1.0), BAC[bac][3], som)
         return _gop(z)
 
     def vet_chong(self, x, y, giu, h, bit=None, nhip=0.030):
@@ -624,19 +677,18 @@ class Mang:
 
     def lo_dau(self, x, y, giu, h0, dai):
         """đang giữ phím `giu` ở (x, y) mà bấm h0 NGAY: thân còn đi theo phím cũ (và theo phím trước đó nữa, `phim_cu`, nếu nó chưa chắc đã hết ăn) tới tre_doi giây rồi mới chạy theo h0, lệch đi chừng ấy -> các khoảng giờ KHÔNG được bấm"""
-        P = tuple((p, s) for p, s in ((giu, self.tre_doi), self.phim_cu or (None, 0.0)) if p is not None and p != h0 and s > 0.001); k = ("lo_dau", x, y, h0, P, dai > 24.0); z = self._xp.get(k)
+        P = tuple((p, s) for p, s in ((giu, self.tre_doi), self.phim_cu or (None, 0.0)) if p is not None and p != h0 and s > 0.001); dai = min(dai, 24.0); k = ("lo_dau", x, y, h0, P, dai); z = self._xp.get(k)
         if z is None:
             z = []; v = self.v; o = o_vung(x - 36, y - 16, x + 36, y + 39)
             if P and any(self.khoang[i] for i in o):
                 for p, s in P:
-                    cu = []
+                    cu = []; cu2 = []
                     for w in self.the_gioi(self.now + 0.1):
                         L = self.vet(x, y, p, s * v, w)
-                        if L in cu: continue
-                        cu.append(L); xs, ys = [q[0] for q in L], [q[1] for q in L]; ch = {i for i in o_vung(min(xs) - 20, min(ys), max(xs) + 20, max(ys) + 23) if self.khoang[i]}
-                        z += [(a - s - 0.02, b) for bo in _doan_chay(L, 0.3, 0.3, ch) for a, b in self._khoang_bo(bo, 0.0)] if ch else []
-                        for f in (1.0, 0.5):                       # đã lệch tới đây rồi mới đi theo h0: chừng 24 px đầu còn lệch
-                            xe, ye = L[-1] if f == 1.0 else self.vet(x, y, p, s * v * f, w)[-1]; m = min(dai, 24.0); z += [(a - s, b) for a, b in self.cam_doan(self.vet(xe, ye, h0, m, w), 1, (0.0, 0.0))]
+                        if L not in cu: cu.append(L); z += [(a - s - 0.02, b) for i, _, _ in _bo_doan(L, 0.3, 0.3) for a, b in self._khoang_bo(i, 0.0)]
+                        for f in (1.0, 0.5):                       # đã lệch tới đây rồi mới đi theo h0: chừng 24 px đầu còn lệch. Trôi như nhau nhưng đi tiếp theo h0 thì mỗi sân một khác (bom hết miễn thì kéo)
+                            xe, ye = L[-1] if f == 1.0 else self.vet(x, y, p, s * v * f, w)[-1]; R = self.vet(xe, ye, h0, dai, w)
+                            if R not in cu2: cu2.append(R); z += [(a - s, b) for a, b in self.cam_doan(R, 1, (0.0, 0.0))]
             z = self._xp[k] = _gop(z)
         return z
 
@@ -723,12 +775,17 @@ class Mang:
         return not any(b > t and a < t + dai for a, b in self.cam_doan([diem[-1], diem[-1]], max(bac, 1), (0.3, 0.3)))
 
     def _cam(self, bo_, bac, them=0.0):
-        """[(bộ ô, px đầu, px cuối)] -> các khoảng giờ KHÔNG được khởi hành"""
-        _, _, du, noi = BAC[bac]; v = self.v; return _gop([(a - du - them - d1 / v, b - d0 / v) for b_, d0, d1 in bo_ for a, b in self._khoang_bo(b_, noi)])
+        """[(số của bộ ô, px đầu, px cuối)] -> các khoảng giờ KHÔNG được khởi hành"""
+        _, _, du, noi = BAC[bac]; v = self.v; ra = []; co = self._bo; le = 1 if noi else 0
+        for i, d0, d1 in bo_:
+            z = co.get(2 * i + le)
+            if z is None: z = self._khoang_bo(i, noi)
+            if z: ra += [(a - du - them - d1 / v, b - d0 / v) for a, b in z]
+        return _gop(ra)
 
     def cam_canh(self, ma, goc, bac, them=0.0):
         k = (ma, goc, bac); z = self._canh.get(k)
-        if z is None: z = self._canh[k] = self._cam(_bo_that(lambda: _KHUON[ma][min(bac, 1)], (ma, min(bac, 1)), goc), bac, them)
+        if z is None: z = self._canh[k] = self._cam(_bo_that(_KHUON[ma][min(bac, 1)], (ma, min(bac, 1)), goc), bac, them)
         return z
 
     def vung_yen(self, diem, bac, tu, toi, lech=None):
@@ -736,7 +793,7 @@ class Mang:
         xs, ys = [p[0] for p in diem], [p[1] for p in diem]; chay = {i for i in o_vung(min(xs) - 20, min(ys), max(xs) + 20, max(ys) + 23) if any(a < toi and b > tu for a, b in self.khoang[i])}
         if not chay: return True
         ex, ey = lech or tuple(min(e, 1.0) for e in BAC[bac][:2]); _, _, du, noi = BAC[bac]
-        return not any(a - du < toi and b > tu for bo in _doan_chay(diem, ex, ey, chay) for a, b in self._khoang_bo(bo, noi))
+        return not any(a - du < toi and b > tu for i, _, _ in _bo_doan(diem, ex, ey) for a, b in self._khoang_bo(i, noi))
 
     def cam_doan(self, diem, bac, lech=None):
         """như cam_canh cho một đoạn bất kỳ (từ chỗ đang đứng)"""
@@ -747,9 +804,9 @@ class Mang:
     def _cam_doan(self, diem, bac, lech):
         xs, ys = [p[0] for p in diem], [p[1] for p in diem]; o = o_vung(min(xs) - 20, min(ys), max(xs) + 20, max(ys) + 23)
         chay = {i for i in o if self.khoang[i]}
-        if not chay: return []
+        if not chay: return KHONG
         ex, ey = BAC[bac][:2] if lech is None else lech; ex = min(ex, 1.0) if lech is None else ex; ey = min(ey, 1.0) if lech is None else ey
-        return self._cam([(b, d0, d1) for b, (d0, d1) in _doan_chay(diem, ex, ey, chay).items()], bac)
+        return self._cam(_bo_doan(diem, ex, ey), bac)
 
     # ---- bắt đầu từ chỗ bất kỳ
     def bat_dau(self, x, y, giu):
@@ -807,9 +864,24 @@ class Mang:
         if self.co(i) and not (tren_doc or tren_ngang): ra.append((i, [(x, y), (c * 40 + 20, y), (c * 40 + 20, r * 40 + 20)] if abs(x - c * 40 - 20) >= abs(fy) else [(x, y), (x, r * 40 + 20), (c * 40 + 20, r * 40 + 20)], 4, (0.25 if ra else GIA["o"]) + 2 * GIA["re"], False))      # có đường ở ngay bên thì lên đường, không cắt qua giữa ô
         return ra
 
+    def _gio_xp(self, diem, h, giu):
+        """(px, giây kể cả trễ phím) của một đoạn xuất phát; cùng phép tính với _xuat_phat"""
+        dai = sum([abs(a[0] - b[0]) + abs(a[1] - b[1]) for a, b in zip(diem, diem[1:])]); T = dai / self.v
+        if dai > 0.7:
+            h0 = _huong(diem[0], diem[1])
+            if abs(diem[1][0] - diem[0][0]) + abs(diem[1][1] - diem[0][1]) <= 0.7 and len(diem) > 2: h0 = _huong(diem[1], diem[2])
+            if giu is None: T += self.tre_dung
+            elif h0 != giu: T += self.tre_doi
+        elif giu is not None and h < 4 and h != giu: T += self.tre_doi
+        return dai, T
+
+    def _som_vung(self, x0, y0, x1, y1):
+        """giờ sớm nhất có ô nào trong vùng cháy (kể cả đợt đã qua / đang cháy: khi đó không được đi tắt)"""
+        kh = self.khoang; return min([kh[i][0][0] for i in o_vung(x0, y0, x1, y1) if kh[i]], default=INF)
+
     def _xuat_phat(self, n, diem, h, x, y, giu, bac):
         """đoạn xuất phát tới nút n: (px, giây kể cả trễ đổi phím, các khoảng giờ không được khởi hành, các khoảng giờ không được đứng đợi ở đây). Nhớ lại vì mỗi nhịp có thể hỏi nhiều lần"""
-        k = (n, h, bac, diem[1]); z = self._xp.get(k)
+        k = (n, h, bac, *diem); z = self._xp.get(k)
         if z is None:
             dai = sum(abs(a[0] - b[0]) + abs(a[1] - b[1]) for a, b in zip(diem, diem[1:])); T = dai / self.v; cam = self.cam_doan(diem, bac)
             hs = next((_huong(a, b) for a, b in zip(diem[-2::-1], diem[:0:-1]) if abs(a[0] - b[0]) + abs(a[1] - b[1]) > 0.7), h)      # hướng THẬT lúc tới nút
@@ -838,22 +910,42 @@ class Mang:
             except StopIteration as e: return e.value
 
     def tim_dan(self, dich, x=None, y=None, giu=None, tu=None, bac=0, quay=False, can_sach=True, gia_re=None, toi_da=4.0, tran=0, cat=0, luc=None, moi_nut=None, han=INF, loc=None, khan=0):
+        """xem _tim_py (bản gốc). Có lõi C thì chạy bằng lõi C, kết quả y hệt (ray_loi.py)"""
+        if self.gap: bac = min(bac, 1)
+        if LOI_C is not None and not BEN_CON and LUAT is LUAT_CU:
+            z = yield from ray_loi.tim(_MINH, self, dich, x, y, giu, tu, bac, quay, can_sach, GIA["re"] if gia_re is None else gia_re, toi_da, tran, cat, luc, moi_nut, han, loc, khan)
+            if z != "loi": return z
+            if moi_nut: moi_nut.clear()
+        return (yield from self._tim_py(dich, x, y, giu, tu, bac, quay, can_sach, gia_re, toi_da, tran, cat, luc, moi_nut, han, loc, khan))
+
+    def _xa_ke(self): return [max(q - 1, 0) for q in self._xa()]                                # nút sạch có thể nằm ở ô KỀ ô sạch
+
+    def _cac_bd(self, x, y, giu, quay, khan): return [z for z in self.bat_dau(x, y, giu) + (self._khan(x, y, giu, 0.05 if khan == 1 else 0.0) if khan else []) if quay or not z[4]]
+
+    def _tim_py(self, dich, x=None, y=None, giu=None, tu=None, bac=0, quay=False, can_sach=True, gia_re=None, toi_da=4.0, tran=0, cat=0, luc=None, moi_nut=None, han=INF, loc=None, khan=0):
         """như `tim`, là bộ sinh: cứ mở xong MO_LUOT nút thì `yield` một lần để người gọi dừng được giữa chừng; kết quả ở StopIteration.value.
         tran = mở quá chừng này nút thì thôi, trả tuyến tới đích tốt nhất đã thấy (không có thì DO: tìm CHƯA xong, khác None = đã tìm hết mà không có); 0 = tìm tới cùng.
         cat = 1: vừa cắt một ô, chưa qua giao điểm đủ 4 ô nào (bắt đầu từ (x, y)): cấm cắt tiếp. luc = giờ bắt đầu (mặc định bây giờ).
         moi_nut = {} thì không dừng ở nút đích đầu tiên: ghi giờ tới sớm nhất của TỪNG nút trong `dich` vào đó, tới khi đủ (R6). han = bỏ mọi đường không thể tới đích trước giờ này. loc = (dich None) chỉ nhận chỗ sạch thuộc các ô này. khan = 1: được chạy thẳng sang ô kề rồi mới lên vạch (_khan), 2: coi cách đó ngang giá"""
         if self.gap: bac = min(bac, 1)
-        now, v = self.now if luc is None else luc, self.v; ung = None; dong = []; S = {}; tot = {}; xong = set(); re_ = GIA["re"] if gia_re is None else gia_re; dem = 0
+        now, v = self.now if luc is None else luc, self.v; ung = None; dong = []; S = {}; tot = {}; xong = set(); re_ = GIA["re"] if gia_re is None else gia_re; dem = 0; cat0 = cat      # cat0: cờ "vừa cắt" lúc xuất phát (biến cat bị dùng lại trong vòng lặp)
         if dich is not None:
             dich = set(dich)
             if not dich: return None
             x0, x1 = min(VT[n][0] for n in dich), max(VT[n][0] for n in dich); y0, y1 = min(VT[n][1] for n in dich), max(VT[n][1] for n in dich)
             XA = self._xa(frozenset([XEP[n] for n in dich]))
-            if XA[XEP[tu[0]] if tu is not None else min(max(int((y + 4) // 40), 0), HANG - 1) * COT + min(max(int(x // 40), 0), COT - 1)] == 99: return None      # đích nằm ở vùng bị bịt kín: biết ngay, khỏi tìm khắp sân
-            def uoc(n): a, b = VT[n]; return max(XA[XEP[n]] * 40.0 - 40.0, (x0 - a if a < x0 else a - x1 if a > x1 else 0.0) + (y0 - b if b < y0 else b - y1 if b > y1 else 0.0)) / v
+            if XA[XEP[tu[0]] if tu is not None else _o_xep(x, y)] == 99: return None      # đích nằm ở vùng bị bịt kín: biết ngay, khỏi tìm khắp sân
+            UOC = {}
+            def uoc(n):
+                z = UOC.get(n)
+                if z is None: a, b = VT[n]; z = UOC[n] = max(_uoc_o(XA, n), (x0 - a if a < x0 else a - x1 if a > x1 else 0.0) + (y0 - b if b < y0 else b - y1 if b > y1 else 0.0)) / v
+                return z
         else:                                                                                  # chỗ sạch gần nhất: ước quãng tới ô sạch gần nhất theo số ô phải đi (không bao giờ ước quá)
-            XA, tru = (self._xa(loc), 1) if loc is not None else (self._xa(), 2)
-            def uoc(n): return max(XA[XEP[n]] - tru, 0) * 40.0 / v
+            XA = self._xa(loc) if loc is not None else self._xa_ke(); UOC = {}
+            def uoc(n):
+                z = UOC.get(n)
+                if z is None: z = UOC[n] = _uoc_o(XA, n) / v
+                return z
         def nap(n, g, h, t, gia, cha, roi, diem=None, cat=0):
             nonlocal dem, ung
             k = (n, g, h, cat); cu = S.get(k)
@@ -865,7 +957,7 @@ class Mang:
             u = uoc(n)
             if t + u > han: return
             xong.discard(k)                                                                    # ước theo số ô nhảy bậc nên có thể mở nút trước khi có đường rẻ nhất: có đường rẻ hơn thì mở lại
-            S[k] = (t, gia, cha, roi, diem); dem += 1; heappush(dong, (round(gia + u, 5), u, dem, k))      # ngang giá thì mở nút gần đích trước: đỡ phải mở cả sân
+            S[k] = (t, gia, cha, roi, diem); dem += 1; heappush(dong, (_khoa(gia + u), u, dem, k))      # ngang giá thì mở nút gần đích trước: đỡ phải mở cả sân
             if tran and dich is not None and n in dich and (ung is None or gia < ung[0]) and g >= len(self.nguy(n, bac)) and cha is not None and self._dung_duoc(n, h, t, bac): ung = (gia, k)
         def khe(n, t):
             K = self.nguy(n, bac)
@@ -878,21 +970,49 @@ class Mang:
             if g is None: return None
             nap(tu[0], g, tu[2], tu[1], tu[1], None, tu[1], None, tu[3] if len(tu) > 3 else 0)
         else:
-            BD = [z for z in self.bat_dau(x, y, giu) + (self._khan(x, y, giu, 0.05 if khan == 1 else 0.0) if khan else []) if quay or not z[4]]
-            for i, (n, diem, _, them, _) in enumerate(BD): u = uoc(n); dem += 1; heappush(dong, (round(now + sum(abs(a[0] - b[0]) + abs(a[1] - b[1]) for a, b in zip(diem, diem[1:])) / v + them + u, 5), u, dem, i))      # cách lên đường nào tới lượt mới tính tia cho nó (đắt)
+            BD = self._cac_bd(x, y, giu, quay, khan)
+            for i, (n, diem, _, them, _) in enumerate(BD): u = uoc(n); dem += 1; heappush(dong, (_khoa(now + sum(abs(a[0] - b[0]) + abs(a[1] - b[1]) for a, b in zip(diem, diem[1:])) / v + them + u), u, dem, i))      # cách lên đường nào tới lượt mới tính tia cho nó (đắt)
             def mo_bd(i):
-                n, diem, h, them, nguoc = BD[i]; dai, T, cam, dung = self._xuat_phat(n, diem, h, x, y, giu, bac); K = self.nguy(n, bac)
+                n, diem, h, them, nguoc = BD[i]; dai, T = self._gio_xp(diem, h, giu); xs, ys = [p[0] for p in diem], [p[1] for p in diem]
+                if now + T + YEN_TRUOC < self._som_vung(min(xs) - 44, min(ys) - 40, max(xs) + 44, max(ys) + 47): cam = dung = K = KHONG      # quanh đoạn này chưa ô nào cháy trong lúc đi: đi ngay
+                else: dai, T, cam, dung = self._xuat_phat(n, diem, h, x, y, giu, bac); K = self.nguy(n, bac)
                 for g in range(len(K) + 1):                    # được đợi tại chỗ nếu chỗ đang đứng còn an toàn
                     roi = _som(max(now, K[g - 1][1] - dai / v + 1e-6) if g else now, cam)      # khe mở sau một đợt tia: tính như không trễ (tới sớm nhất); giờ phải qua trước đợt sau: tính cả trễ T
                     if roi > now and any(a < roi and b > now for a, b in dung) or roi > now + toi_da: break
                     if g < len(K) and roi + T >= K[g][0]: continue
                     if h < 4: h0 = _huong(diem[0], diem[1]); them_ = them + (GIA["quay_dau"] if nguoc else GIA["doi_huong_dau"] if giu is not None and h0 != giu else 0.0)
                     else: them_ = them
-                    nap(n, g, h, roi + T, roi + T + them_, None, roi, diem); break
-        luot = 0; lung = False; lua = self.lua; co = self.co; ha = {}
+                    nap(n, g, h, roi + T, roi + T + them_, None, roi, diem, cat0); break
+        luot = 0; lung = False; co = self.co; ha = {}; noi_ke = self._noi_ke; dd = dich or ()
+        def di(k, t, gia, cha, het, cat, e, them, j0):        # đi cạnh e từ trạng thái k, thử từng khe thứ j >= j0 của nút tới
+            n, _, h, _ = k; h2, m, T, *_ = e; cam = self._cam_re(n, h, bac, e); Km = self.nguy(m, bac)
+            for j in range(j0, len(Km) + 1):
+                roi = _som(max(t, Km[j - 1][1] - T + 1e-6) if j else t, cam)
+                if roi > t + DOI_KE and not self._doi_duoc(S, k, t, roi, bac): break
+                if roi >= het or roi > t + toi_da or n < NO and roi > t + DOI_KE and cha is not None: break      # không đợi ở giữa ô
+                if j < len(Km) and roi + T >= Km[j][0]: continue
+                nap(m, j, h2, roi + T, gia + gia_doi(roi - t) + T + them, k, roi, None, cat)
+        def di_cat(k, t, gia, cha, het, cat, e, them, j0):     # CẮT MỘT Ô
+            n, _, h, _ = k; m, q, dai, ma, goc, gd, h2, h3, mat = e; T = dai / v; cam = self.cam_canh(ma, goc, bac, KEO) if mat & self.lua else KHONG; Km = self.nguy(m, bac)
+            if tr := self.troi(m, h3, bac): cam = _gop(cam + [(a - T, b - T) for a, b in tr])
+            if h < 4 and (tr := self.lo(n, h, bac)): cam = _gop(cam + tr)
+            if tr := self.lo(goc[1] * COT + goc[0], h2, bac, True): dq = (abs(q[1][0] - q[0][0]) + abs(q[1][1] - q[0][1])) / v; cam = _gop(cam + [(a - dq, b - dq) for a, b in tr])      # góc giữa ô: thân lố qua tâm rồi mới rẽ
+            for j in range(j0, len(Km) + 1):
+                roi = _som(max(t, Km[j - 1][1] - T + 1e-6) if j else t, cam)
+                if roi >= het or roi > t + toi_da or roi > t + DOI_KE and not self._doi_duoc(S, k, t, roi, bac): break
+                if j < len(Km) and roi + T + KEO >= Km[j][0]: continue
+                nap(m, j, h3, roi + T, gia + gia_doi(roi - t) + T + them, k, roi, q, 1)
+        def de_danh(f, k, t, gia, cha, het, cat, e, them, m, T, som):
+            """quanh cạnh này chỉ bắt đầu cháy từ `som`: đã đi NGAY; còn cách ĐỢI hết đợt cháy rồi mới đi thì để dành, tới lượt (giá ít nhất = đợi tới lúc cháy) mới tính"""
+            nonlocal dem
+            cho = som - T - t
+            if cho < toi_da: u = uoc(m); dem += 1; heappush(dong, (_khoa(gia + gia_doi(max(cho, 0.0)) + T + them + u), u, dem, [f, k, t, gia, cha, het, cat, e, them]))
         while dong:
             k = heappop(dong)[3]
             if type(k) is int: mo_bd(k); continue
+            if type(k) is list:
+                if S[k[1]][1] >= k[3] - 1e-9: k[0](*k[1:], 1)                                   # trạng thái ấy chưa bị thay bằng cách tới rẻ hơn
+                continue
             if k in xong: continue
             luot += 1; self.nut += 1
             if luot % MO_LUOT == 0:
@@ -909,53 +1029,70 @@ class Mang:
                 z = yield from self.tim_dan(None, tu=(n, t, h if h < 4 else 0, cat), bac=bac, tran=TRAN_THOAT)      # còn cháy sau đó (hoặc không dừng được ở đó): phải có đoạn thoát
                 lung |= z is DO
                 if z and len(z.d) > 1: a = self._dung(S, k, None, bac); a.d[-1].roi = z.d[0].roi; a.d += z.d[1:]; return a
-            het = K[g][0] if not sach else INF; cn = co(n)
+            het = K[g][0] if not sach else INF
             if sach and ((n, cat) not in ha or gia < ha[n, cat][0]): ha[n, cat] = gia, t                              # từ giờ này trở đi nút n sạch hẳn: tới lại muộn hơn, đắt hơn thì khỏi xét (khỏi tính tia của cạnh)
-            if n >= _G and cn == 1: cat = 0                                               # qua một giao điểm đủ 4 ô: được cắt lần nữa
-            for h2, m, dai, ma, goc, mat, vg in KE[n]:
-                cm = co(m)
-                if not cm or cm == 2 and cn != 2 and cha is not None: continue
-                if (hm := ha.get((m, cat))) is not None and gia + dai / v >= hm[0] + 2 * re_ and t + dai / v >= hm[1]: continue
-                if h2 == h ^ 1 and NO <= n < _G and self._con_toi(n, h): continue      # quay đầu chỉ ở giao điểm (đầu tuyến đã xét riêng), hoặc khi trước mặt là ngõ cụt
-                if n >= _G and cn > 1 and not self.qua(n, h, h2): continue                  # giao điểm không trống đủ ô: chỉ những hướng LUAT cho
-                if BEN_CON and vg and not self.ho(*vg): continue
-                them = 0.0
-                if n < NO:
-                    if not self._qua_o(n, h, h2): continue
-                elif m < NO:
-                    if m not in (dich or ()):
-                        if not any(self._qua_o(m, h2, q) for q, w, *_ in KE[m] if w != n and self.co(w)): continue
-                    them = GIA["thang"]
-                T = dai / v; cam = self.cam_canh(ma, goc, bac) if mat & lua else KHONG; Km = self.nguy(m, bac); re2 = h < 4 and h2 != h
-                if re2 and n >= NO and (tr := self.troi(n, h, bac, h2) + self.lo(n, h, bac)): cam = _gop(cam + tr)
-                if not cam and not Km:                                                          # quanh đây không có tia: đi ngay
-                    if t < het: nap(m, 0, h2, t + T, gia + T + them + ((GIA["quay_dau"] if h2 == h ^ 1 else re_) if re2 else 0.0), k, t, None, cat)
-                    continue
-                for j in range(len(Km) + 1):
-                    roi = _som(max(t, Km[j - 1][1] - T + 1e-6) if j else t, cam)
-                    if roi > t + DOI_KE and not self._doi_duoc(S, k, t, roi, bac): break
-                    if roi >= het or roi > t + toi_da or n < NO and roi > t + DOI_KE and cha is not None: break      # không đợi ở giữa ô
-                    if j < len(Km) and roi + T >= Km[j][0]: continue
-                    nap(m, j, h2, roi + T, gia + gia_doi(roi - t) + T + them + ((GIA["quay_dau"] if h2 == h ^ 1 else re_) if re2 else 0.0), k, roi, None, cat)
-            if n < NO or cat or cn != 1: continue
-            for m, q, dai, ma, goc, gd, h2, h3, mat in CAT[n]:                             # CẮT MỘT Ô: chỉ khi giao điểm ở góc đó thiếu ô; không cắt hai lần liền
-                if h2 == h ^ 1 or not self.phai_cat(gd, h2, h3) or co(m) != 1 or not self.ho(m): continue
-                T = dai / v; cam = self.cam_canh(ma, goc, bac, KEO) if mat & lua else KHONG; Km = self.nguy(m, bac)
-                if tr := self.troi(m, h3, bac): cam = _gop(cam + [(a - T, b - T) for a, b in tr])
-                if h < 4 and (tr := self.lo(n, h, bac)): cam = _gop(cam + tr)
-                if tr := self.lo(goc[1] * COT + goc[0], h2, bac, True): dq = (abs(q[1][0] - q[0][0]) + abs(q[1][1] - q[0][1])) / v; cam = _gop(cam + [(a - dq, b - dq) for a, b in tr])      # góc giữa ô: thân lố qua tâm rồi mới rẽ
-                for j in range(len(Km) + 1):
-                    roi = _som(max(t, Km[j - 1][1] - T + 1e-6) if j else t, cam)
-                    if roi >= het or roi > t + toi_da or roi > t + DOI_KE and not self._doi_duoc(S, k, t, roi, bac): break
-                    if j < len(Km) and roi + T + KEO >= Km[j][0]: continue
-                    nap(m, j, h3, roi + T, gia + gia_doi(roi - t) + T + GIA["o"], k, roi, q, 1)
-                    if not cam and j == 0 and not Km: break
+            if cat and n >= _G and co(n) == 1: cat = 0                                    # qua một giao điểm đủ 4 ô: được cắt lần nữa
+            z = noi_ke.get((n, h, cha is None)) or self._ke(n, h, cha is None); sn = z[2]
+            for e in z[0]:
+                h2, m, T, _, _, _, quay_, giua, _ = e
+                if giua and m not in dd: continue                                         # vào giữa ô mà không đi thẳng qua được: chỉ khi đó là đích
+                if (hm := ha.get((m, cat))) is not None and gia + T >= hm[0] + 2 * re_ and t + T >= hm[1]: continue
+                them = (GIA["thang"] if n >= NO > m else 0.0) + (GIA["quay_dau"] if quay_ == 2 else re_ if quay_ else 0.0); som = min(sn, self._som_quanh(m))
+                if t + T + YEN_TRUOC < som:                                                     # chưa ô nào quanh hai nút cháy trong lúc này: đi ngay, khỏi tính tia
+                    if t < het: nap(m, 0, h2, t + T, gia + T + them, k, t, None, cat); som < INF and (n >= NO or cha is None) and de_danh(di, k, t, gia, cha, het, cat, e, them, m, T, som)
+                else: di(k, t, gia, cha, het, cat, e, them, 0)
+            if cat: continue
+            for e in z[1]:                                                                  # CẮT MỘT Ô: chỉ khi giao điểm ở góc đó thiếu ô; không cắt hai lần liền
+                m, T = e[0], e[2] / v; som = min(sn, self._som_quanh(m), self._som_quanh(e[4][1] * COT + e[4][0]))
+                if t + T + KEO + YEN_TRUOC < som:
+                    if t < het: nap(m, 0, e[7], t + T, gia + T + GIA["o"], k, t, e[1], 1); som < INF and de_danh(di_cat, k, t, gia, cha, het, 1, e, GIA["o"], m, T, som)
+                else: di_cat(k, t, gia, cha, het, 1, e, GIA["o"], 0)
         return DO if lung else None                                                            # có đích đã tới được mà đoạn thoát sau đó chưa tìm xong: chưa phải HẾT
+
+    def _ke(self, n, h, dau):
+        """các cạnh đi tiếp được từ nút n khi tới theo hướng h, chỉ theo VẬT CẢN (không đọc tia) -> ([cạnh], [khúc cắt], giờ sớm nhất quanh n cháy). dau = trạng thái đầu tuyến. Cạnh = (hướng, nút tới, giây, mã khuôn, ô gốc, mặt nạ ô, 0 thẳng | 1 rẽ | 2 quay đầu, vào giữa ô mà không đi thẳng qua được, mặt nạ cả rẽ)"""
+        co = self.co; v = self.v; cn = co(n); L = []; C = []; con_toi = NO <= n < _G and h < 4 and self._con_toi(n, h)
+        for h2, m, dai, ma, goc, mat, vg in KE[n]:
+            cm = co(m)
+            if not cm or cm == 2 and cn != 2 and not dau: continue
+            if h2 == h ^ 1 and con_toi: continue                                              # quay đầu chỉ ở giao điểm (đầu tuyến đã xét riêng), hoặc khi trước mặt là ngõ cụt
+            if n >= _G and cn > 1 and not self.qua(n, h, h2): continue                       # giao điểm không trống đủ ô: chỉ những hướng LUAT cho
+            if BEN_CON and vg and not self.ho(*vg): continue
+            giua = False
+            if n < NO:
+                if not self._qua_o(n, h, h2): continue
+            elif m < NO: giua = not any(self._qua_o(m, h2, q) for q, w, *_ in KE[m] if w != n and co(w))
+            re2 = h < 4 and h2 != h; L.append((h2, m, dai / v, ma, goc, mat, (2 if h2 == h ^ 1 else 1) if re2 else 0, giua, mat | MAT_TROI[n] | MAT_GAN[n] if re2 and n >= NO else mat))
+        if n >= NO and cn == 1:
+            for e in CAT[n]:
+                m, _, _, _, _, gd, h2, h3, _ = e
+                if h2 != h ^ 1 and self.phai_cat(gd, h2, h3) and co(m) == 1 and self.ho(m): C.append(e)
+        z = self._noi_ke[n, h, dau] = L, C, self._som_quanh(n); return z
+
+    def _cam_re(self, n, h, bac, e):
+        """các khoảng giờ không được rời nút n (tới theo hướng h) đi cạnh e: tia trên cạnh, cộng trôi và lố nếu là chỗ rẽ"""
+        h2, _, _, ma, goc, mat, re2, _, mk = e; k = (n, h, h2, bac); z = self._cr.get(k)
+        if z is None:
+            if not mk & self.lua: z = KHONG
+            else:
+                z = self.cam_canh(ma, goc, bac) if mat & self.lua else KHONG
+                if re2 and n >= NO and (tr := self.troi(n, h, bac, h2) + self.lo(n, h, bac)): z = _gop(z + tr)
+            self._cr[k] = z
+        return z
+
+    def _som_quanh(self, n):
+        """giờ sớm nhất có ô nào quanh nút n cháy (kể cả đợt đã qua / đang cháy: khi đó không được đi tắt)"""
+        z = self._sq.get(n)
+        if z is None: kh = self.khoang; z = self._sq[n] = min([kh[i][0][0] for i in O_GAN[n] if kh[i]], default=INF)
+        return z
 
     def _doi_duoc(self, S, k, t, roi, bac):
         """tới nút rồi ĐỢI ở đó từ t tới roi: LaiRay dừng trước nút 16 px, nên chỉ lo LỐ QUA nút khi đoạn thẳng cuối ngắn hơn quãng dừng đó"""
-        n, _, h, _ = k; z = self.lo(n, h, bac)
-        if not z or not any(a < roi - T_TROI and b > t for a, b in z): return True
+        n, _, h, _ = k; z = self._troi.get((n, h, bac, "lo")); roi -= T_TROI
+        if z is None: z = self.lo(n, h, bac)
+        for a, b in z:
+            if a < roi and b > t: break
+        else: return True
         dai = 0.0
         while k is not None and k[2] == h:
             cha, diem = S[k][2], S[k][4]
@@ -981,7 +1118,7 @@ class Mang:
         """sân này nhưng mọi đợt tia tới sớm hơn `s` giây (tắt vẫn như cũ): tuyến sống ở đó thì ở sân thật còn trễ thêm được chừng `s`"""
         z = self._sh.get(s)
         if z is None:
-            z = self._sh[s] = copy(self); z.khoang = [[(a - s, b) for a, b in k] if k else k for k in self.khoang]; z._bo = {}; z._nut = {}; z._canh = {}; z._troi = {}; z._bd = None; z._xp = {}; z._cd = {}; z._xa_ = {}; z._tg = {}; z._sh = {}; z._de_vo = [(i, g - s) for i, g in self._de_vo]
+            z = self._sh[s] = copy(self); z.khoang = [tuple([(a - s, b) for a, b in k]) if k else k for k in self.khoang]; z._bo = {}; z._nut = {}; z._canh = {}; z._troi = {}; z._bd = None; z._xp = {}; z._cd = {}; z._xa_ = {}; z._tg = {}; z._sh = {}; z._sc = None; z._sq = {}; z._cr = {}; z._noi_ke = {}; z._de_vo = [(i, g - s) for i, g in self._de_vo]
         return z
 
     def thoat(self, x, y, giu, sach=None, tran=120, cat=0, luc=None, it_du=0.0):
@@ -1483,3 +1620,8 @@ class TheoRay:
             if e is None or m.co(e[1]) != 1 or d + e[2] > xa: return ra
             d += e[2]; n = e[1]
             if not m.nguy(n) and loai(n) == "G": ra.append((d, n))
+
+
+import sys as _sys, ray_loi                                # cuối tệp: ray_loi đọc các bảng cố định ở trên
+_MINH = _sys.modules.get(__name__)
+LOI_C = ray_loi.nap(_MINH) if _MINH is not None else None                                 # lõi C của tim_dan | None = dùng bản Python (_tim_py)

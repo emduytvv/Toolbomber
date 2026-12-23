@@ -1,5 +1,5 @@
 """CA TAY + GIO TINH cho cac ham hoi nhanh R1-R8 cua ray.py (ke_hoach_noi_ray.md muc 4). Khong dung game.
-    PY -I kiem_api.py                         ca tay
+    PY -I kiem_api.py [SAN_TRAN.pkl ...]      ca tay; co file san thi R18 (loi C = ban Python) lay them canh tu tran that
     PY -I kiem_api.py --gio SAN_TRAN.pkl ...  bang gio p50 / p99 / lon nhat tren san that (mo_phong_san.py), goi moi ham mot lan moi 5 nhip"""
 import sys, os, random, pickle, time
 D = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [D, os.path.abspath(os.path.join(D, "../../../nao_pro"))]; sys.dont_write_bytecode = True
@@ -188,6 +188,101 @@ def r15():
     ca("R16. vua tha xong ma dich o phia sau: di ngay, khong chay qua lai trong o bom", max(xa) < .16, "giay con o trong o bom: giua %.2f, lau nhat %.2f" % (sorted(xa)[10], max(xa)))
 
 
+def _nguon(n, hat=1, F=()):
+    """n cau hoi (San_, x, y, giu, cu, dich, bac...) lay tu san ngau nhien + tran that: san thuong, san thu co bom gia, san gap, `now` tuong lai, thung sap vo"""
+    rd = random.Random(hat); that = [pickle.load(open(f, "rb"))["N"] for f in F]; ra = []
+    while len(ra) < n:
+        s = San_()
+        if that and rd.random() < .6:
+            z = rd.choice(rd.choice(that))
+            if not z["song"]: continue
+            s.luoi, s.di, s.bong, s.khoang, s.now, s.v = z["luoi"], z["di"], set(z["bong"]) | set(z["cho"]), [list(k) for k in z["khoang"]], z["now"], z["v"]; x, y, giu = z["x"], z["y"], z["giu"]
+        else:
+            p = rd.choice((0., .05, .15, .3)); s.luoi = "".join(rd.choice("12") if rd.random() < p else "0" for _ in range(NO)); s.di = [c == "0" for c in s.luoi]; s.bong = {i for i in range(NO) if s.di[i] and rd.random() < rd.choice((0, .03, .08))}; s.now = rd.uniform(0, 500); s.v = rd.choice((333.8, 320.4, 267.0))
+            for _ in range(rd.choice((0, 10, 40, 90, 160))): i = rd.randrange(NO); t = s.now + rd.uniform(-.6, 2.); s.khoang[i] = ray._gop(s.khoang[i] + [(t, t + rd.uniform(.3, .8))])
+            for i in range(NO):
+                if not s.di[i]: s.khoang[i] = []
+            q = rd.choice([i for i in range(NO) if s.di[i]]); x, y = (q % COT * 40 + 20 + rd.uniform(-19, 19), q // COT * 40 + 20 + rd.uniform(-19, 19)) if rd.random() < .4 else (lambda a: (a[0] + rd.uniform(-5, 5), a[1] + rd.uniform(-4, 4)))(ray.VT[rd.randrange(ray._D, ray._G)]); x = min(max(x, 20.), 580.); y = min(max(y, 20.), 500.); giu = rd.choice((None, 0, 1, 2, 3))
+        kieu = rd.randrange(5); mien = set()
+        if kieu == 1:                                      # san thu: bom gia o o dang dung, keo no som bom nam trong tam
+            c, r = int(x // 40), int((y + 4) // 40); o0 = r * COT + c; s.bong = s.bong | {o0}; mien = {o0}; t = s.now + rd.choice((2.86, 1.2))
+            for dc, dr in ((0, 0), *ray.VEC):
+                for k in range(1, 7):
+                    u, w = c + dc * k, r + dr * k
+                    if not (0 <= u < COT and 0 <= w < HANG) or s.luoi[w * COT + u] != "0": break
+                    s.khoang[w * COT + u] = ray._gop(list(s.khoang[w * COT + u]) + [(t, t + .75)])
+        elif kieu == 2: s.gap_bien = True; s.khoang = [ray._gop([(a + .04, b - .02) for a, b in k if b - a > .1]) for k in s.khoang]
+        elif kieu == 3: s.now += rd.uniform(.02, .3)
+        vo = {i: s.now + rd.uniform(0, .5) for i in range(NO) if s.luoi[i] == "2" and rd.random() < .2} if kieu == 4 else None
+        ra.append((s, x, y, giu, (rd.randrange(4), rd.uniform(.002, .028)) if rd.random() < .3 else None, mien, vo, 0. if kieu == 3 else 1., rd.randrange(10 ** 9)))
+    return ra
+
+
+def _chep(z):
+    """ket qua -> thu so sanh duoc bang == (so thuc phai trung tung bit)"""
+    if isinstance(z, ray.Tuyen): return ("T", z.bac, z.cho, z.goc, [(p.n, p.x, p.y, p.den, p.roi, p.h) for p in z.d])
+    return repr(z)
+
+
+def _hoi(m, x, y, giu, hat, ray_=ray):
+    """mot loat cau hoi tren mot san -> danh sach ket qua"""
+    rd = random.Random(hat); co = [i for i in range(NO) if m.mo[i]]; ra = []
+    if not co: return ra
+    gan = [i for i in co if abs(i % COT - x // 40) + abs(i // COT - y // 40) <= 5] or co; sach = {i for i in co if not m.khoang[i]}
+    def dan(*a, **k):
+        g = m.tim_dan(*a, **k); n = 0
+        while True:
+            try: next(g); n += 1
+            except StopIteration as e: return _chep(e.value), n
+    m0 = m.nut; w = rd.choice(ray._DAY[rd.choice(gan)])
+    ra += [dan(m.nut_dich(rd.choice(gan)), x, y, giu, bac=b, quay=rd.random() < .5, tran=rd.choice((0, 48, 480)), cat=rd.randrange(2)) for b in (0, 2)]
+    ra.append(dan(None, x, y, giu, bac=1, quay=True, khan=rd.randrange(3), tran=rd.choice((0, 24, 200)))); ra.append(dan(m.nut_dich(rd.choice(gan)), tu=(w, m.now + rd.uniform(0, .3), rd.randrange(4), rd.randrange(2)), bac=1, tran=200))
+    z = m.thoat(x, y, giu, sach, rd.choice((40, 120))); ra.append((_chep(z), z.du if z else None)); z = m.thoat(x, y, giu, None, 120, it_du=.1); ra.append(_chep(z)); ra.append(repr(m.toi(rd.choice(gan), x, y, giu, m.now + 1.5))); ra.append(repr(m.phim_song(x, y, giu, rd.randrange(4))))
+    ra += [m.vet_chong(x, y, giu, h) for h in (None, rd.randrange(4))]; ra.append(m.nut - m0); return ra
+
+
+def _so(n, bat, F):
+    """n san, moi san ~10 cau hoi: chay voi `bat` tat roi bat, dem lan khac"""
+    khac = tong = 0; vd = None
+    for s, x, y, giu, cu, mien, vo, troi, hat in _nguon(n, 7, F):
+        kq = []
+        for co in (False, True):
+            bat(co); m = ray.Mang.tu_san(s, (), x, y, mien=mien, troi=troi, vo=vo); m.phim_cu = cu; kq.append(_hoi(m, x, y, giu, hat))
+        for i, (a, b) in enumerate(zip(*kq)):
+            tong += 1
+            if a != b: khac += 1; vd = vd or (hat, i, a, b)
+    bat(True); return tong, khac, vd
+
+
+SAN = [a for a in sys.argv[1:] if a.endswith(".pkl")]
+
+
+def cat_dau():
+    """soi vong 1 #7, ca bo sot den 760b9cc: tim tu cho dung (x, y) voi cat = 1 thi khong duoc cat o nao truoc khi qua mot giao diem du 4 o; thu ca hai ban"""
+    L = ray.LOI_C; kq = []
+    for ban in (None, L):
+        ray.LOI_C = ban; rd = random.Random(5); n = sai = 0
+        for _ in range(1500):
+            b = {rd.randrange(NO) for _ in range(30)}; m = san(bom=b); a, z = rd.randrange(NO), rd.randrange(NO)
+            if a in b or z in b or not m.nut_dich(a) or not m.nut_dich(z): continue
+            t = m._het(m.tim_dan(m.nut_dich(z), *ray.VT[m.nut_dich(a)[0]], 2, bac=1, quay=True, cat=1))
+            if not t: continue
+            n += 1
+            for i, w in enumerate(t.d):
+                if w.n >= ray._G and m.co(w.n) == 1: break
+                if i and w.n < 0 and t.d[i - 1].n >= 0: sai += 1; break
+        kq.append((n, sai))
+    ray.LOI_C = L; ca("20b. vua cat xong, tim lai TU CHO DUNG: khong cat lan hai", all(n > 500 and not s for n, s in kq), "(tuyen, cat lien) Python, C: %s" % kq)
+
+
+def r18():
+    """loi C = ban Python"""
+    if ray.LOI_C is None: ca("R18. loi C", False, "khong nap duoc: " + ray.ray_loi.LY_DO); return
+    L = ray.LOI_C
+    def bat(co): ray.LOI_C = L if co else None
+    t, k, vd = _so(700, bat, SAN); ca("R18. loi C = ban Python, tung bit", t >= 5000 and not k, "%d lan hoi, khac %d %s" % (t, k, str(vd)[:900] if vd else ""))
+
+
 def gio(F):
     import gc; T = {}; C = {}
     def do(ten, f):                                        # gio CPU cua tien trinh (may dang ban khong lam sai), tat gom rac nhu bot that
@@ -217,5 +312,5 @@ def gio(F):
 if __name__ == "__main__":
     if "--gio" in sys.argv: gio(sys.argv[2:])
     else:
-        for f in (r1, r2, r3, r4_5, r6, r7, r8, r9, r10, r11, r12, r13, r14, soi2, r15): f()
+        for f in (r1, r2, r3, r4_5, r6, r7, r8, r9, r10, r11, r12, r13, r14, soi2, r15, cat_dau, r18): f()
         print("TONG: %d DAT, %d SAI" % (sum(KQ), len(KQ) - sum(KQ)))
