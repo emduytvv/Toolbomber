@@ -26,10 +26,10 @@ TROI = ((3.0, 12.0), (3.0, 5.6), (0.0, 1.5)); QUA = (11.0, 10.0, 3.0); LO = (0.0
 T_TROI = 0.07     # s: phải chịu được chỗ lệch đó trong chừng này trước khi nhích sửa xong
 TRE_DOI = 0.0285                                           # s: p95 từ lúc đổi phím tới lúc thân thôi đi theo phím cũ
 TRE_DUNG = 0.045                                           # s: đứng yên (đã nhả phím) rồi bấm lại thì game khựng 39-46 ms mới đi (SO_DO.md mục 3)
-NGAN_DO = 14                                               # lượt thêm trong nhịp khi tìm chỗ sống chưa xong mà không có lối sẵn
+NGAN_DO = 6                                               # lượt thêm trong nhịp khi tìm chỗ sống chưa xong mà không có lối sẵn
 # CHIA NHỊP (đếm nút chứ không bấm giờ, để chạy lại ra đúng kết quả cũ): tim_dan nhả quyền sau mỗi MO_LUOT nút
 MO_LUOT = 8
-NGAN, NGAN_GAP = 4, 10                               # lượt mỗi nhịp: để tìm tuyến tới đích | thêm khi tuyến đã hết an toàn (tìm chỗ sạch gần nhất)
+NGAN, NGAN_GAP = 4, 6                               # lượt mỗi nhịp: để tìm tuyến tới đích | thêm khi tuyến đã hết an toàn (tìm chỗ sạch gần nhất)
 TRAN_THOAT = 160                                           # nút: đoạn thoát nối sau khi tới đích còn cháy
 TRAN, TRAN_GAN, TRAN_CUU = 480, 48, 60                     # nút: một lần tìm mở quá mức này thì lấy tuyến tới đích tốt nhất đã thấy | trần cho đoạn vòng ngắn | trần cho tuyến cứu lúc đường cùng
 XE_LICH = 0.02                                             # s: lịch tia xê quá mức này (hay có đợt mới, vật cản đổi) thì bỏ kết quả tìm dở
@@ -596,9 +596,12 @@ class Mang:
             san = [bytearray(w) for w in san]
             for w in san:
                 for i in ((bit,) if isinstance(bit, int) else bit): w[i] = 1
+        da = set()
         for w in san:
             for cu, tre in TRE:
-                d1 = self.vet(x, y, cu, v * tre, w) if tre and cu is not None else [(x, y)]; T = tre + nhip + td; d2 = self.vet(*d1[-1], h, v * (T - tre), w) if h is not None else [d1[-1]]
+                d1 = self.vet(x, y, cu, v * tre, w) if tre and cu is not None else [(x, y)]; T = tre + nhip + td; d2 = self.vet(*d1[-1], h, v * (T - tre), w) if h is not None else [d1[-1]]; k = (tre, *d1, *d2)
+                if k in da: continue                                                          # sân này đi cùng một vệt với sân trước
+                da.add(k)
                 for t in [T * k / 16 for k in range(17)] + [z for z in moc if z < T]:
                     px, py = _tren(d1, v * t) if t < tre else _tren(d2, v * (t - tre)); o = [i for i in o_than(px, py) if i in tia and any(a <= t <= b for a, b in tia[i])]
                     if o: lon = max(lon, chong(px, py, o))
@@ -1127,7 +1130,7 @@ class TheoRay:
 
     def xoa(self):
         """về như mới: gọi lúc bắt đầu trận / hồi sinh; đồng hồ trận lùi hay nhảy quá 1 s thì `nhip` tự gọi"""
-        self.now = None; self.giu = None; self.phim_cu = None; self.hen = None; self.tru = frozenset(); self.kt = None; self.tt = ""; self.toi = None; self.cho = (0.0, 0.0); self.cat = 0; self.k_cat = 0; self.loi_san = None; self.dem_nhip = 0      # phim_cu = (phím trước phím đang giữ, giờ đổi); cat = 1: vừa cắt một ô, chưa qua giao điểm đủ 4 ô; k_cat = đã xét tới điểm nào của tuyến; loi_san = tuyến sống dự phòng
+        self.now = None; self.giu = None; self.phim_cu = None; self.hen = None; self.tru = frozenset(); self.kt = None; self.het = None; self.tt = ""; self.toi = None; self.cho = (0.0, 0.0); self.cat = 0; self.k_cat = 0; self.loi_san = None; self.dem_nhip = 0      # phim_cu = (phím trước phím đang giữ, giờ đổi); cat = 1: vừa cắt một ô, chưa qua giao điểm đủ 4 ô; k_cat = đã xét tới điểm nào của tuyến; loi_san = tuyến sống dự phòng
         self.t = None; self.ly = ""; self.dem = {}; self.hut = None; self.bo_qua = (None, 0.0); self.lui_cu = None; self.ns = 0; self.viec = None; self.den = None      # den = (đích, giờ bắt đầu ở cuối tuyến mà không có việc mới, ô để chạy vòng quanh, điểm cuối đó, hướng đầu quay của quãng nhích); viec = lần tìm tới đích đang dở (qua nhiều nhịp)
 
     def bo(self):
@@ -1183,7 +1186,7 @@ class TheoRay:
     def _giu_loi_san(self, m, x, y, giu):
         """nhịp rảnh (tuyến đang chạy còn sống, ngân sách còn): vài nhịp một lần tìm sẵn một lối sống KHÁC tuyến đang chạy, để lúc tuyến hỏng đột ngột mà tìm chưa xong thì có ngay"""
         self.dem_nhip += 1
-        if self.dem_nhip % 4 or self.viec is not None or not m.lua or self.ns < 2: return
+        if self.dem_nhip % 8 or self.viec is not None or not m.lua or self.ns < 2: return
         xong, z = self._chay(m.tim_dan(None, x, y, giu, bac=1, quay=True, tran=TRAN_GAN, cat=self.cat)); self.loi_san = z if xong and z else self.loi_san
 
     def _phan_xa(self, m, x, y, giu):
@@ -1387,6 +1390,7 @@ class TheoRay:
                     return n
                 self._ghi("dung"); return t
             self.vi = vi
+        if self.ly == "bi" and t is not None and t.cuu and not self.tru and self.het is not None and m.now - self.het[0] < 0.03 and t.k < len(t.d) - 1 and not self._san_doi(self.het[1], m): self._ghi("bi"); return t      # vừa tìm HẾT mà không còn lối sống, sân chưa đổi: chạy tiếp tuyến cứu, 30 ms sau mới tìm lại
         self.viec = None; bo = dn is not None and self.bo_qua[0] == dich and m.now <= self.bo_qua[1]; het = True; moi = None      # tuyến cũ hỏng / chưa có: phải có tuyến sống NGAY nhịp này
         bo = bo or self.ly in ("bi", "do") and dn is not None                                 # nhịp trước đã đường cùng / tìm dở: dồn ngân sách tìm chỗ sống, khoan tìm đích
         song = "het"
@@ -1402,7 +1406,7 @@ class TheoRay:
             self._ghi("do"); z = self._phan_xa(m, x, y, giu)
             if z is not None: self.t = None; return z
         if moi is None:
-            self._ghi("bi")
+            self._ghi("bi"); self.het = m.now, m
             if t is not None and t.cuu and t.k < len(t.d) - 1 and m.kiem(t, x, y)[1] != "chan": t.bi = True; return t      # đang chạy tuyến cứu: chạy cho hết, không đổi ý
             z = m.cuu(x, y, giu)
             if z is not None: z.dich = dich; z.bi = True; self.t = z; return z

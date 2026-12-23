@@ -58,8 +58,11 @@ class LaiRay:
         """phím h bị bác: phím khác qua được thước vệt thật, ưu tiên phím chính của tuyến, phím đang giữ, đứng yên. Không phím nào qua thì phím ít hại nhất trong các phím không bị nơi gọi bác"""
         chinh = t.d[min(t.k, len(t.d) - 1)].h; ds = [g for g in dict.fromkeys((h if chinh is None else chinh, h, giu, None, 0, 1, 2, 3)) if g not in t.tru]
         if not ds: return h
-        V = [(t.vet(g) if t.vet is not None else 0.0) for g in ds]; g = next((g for g, z in zip(ds, V) if z < NGUONG), None if h is None else -1)
-        if g == -1 or g is None and V[ds.index(None)] >= NGUONG: g = h if h in ds and V[ds.index(h)] <= min(V) + 1.0 else ds[V.index(min(V))]
+        V = []
+        for g in ds:
+            V.append(t.vet(g) if t.vet is not None else 0.0)
+            if V[-1] < NGUONG: break
+        else: g = h if h in ds and V[ds.index(h)] <= min(V) + 1.0 else ds[V.index(min(V))]
         if g != h: self.thay = True; self.n_thay += 1; self.hen = []; self.sua = None
         return g
 
