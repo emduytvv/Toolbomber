@@ -262,7 +262,7 @@ def _hoi(m, x, y, giu, hat, ray_=ray):
     ra += [dan(m.nut_dich(rd.choice(gan)), x, y, giu, bac=b, quay=rd.random() < .5, tran=rd.choice((0, 48, 480)), cat=rd.randrange(2)) for b in (0, 2)]
     ra.append(dan(None, x, y, giu, bac=1, quay=True, khan=rd.randrange(3), tran=rd.choice((0, 24, 200)))); ra.append(dan(m.nut_dich(rd.choice(gan)), tu=(w, m.now + rd.uniform(0, .3), rd.randrange(4), rd.randrange(2)), bac=1, tran=200))
     z = m.thoat(x, y, giu, sach, rd.choice((40, 120))); ra.append((_chep(z), z.du if z else None)); z = m.thoat(x, y, giu, None, 120, it_du=.1); ra.append(_chep(z)); ra.append(repr(m.toi(rd.choice(gan), x, y, giu, m.now + 1.5))); ra.append(repr(m.phim_song(x, y, giu, rd.randrange(4))))
-    ra += [m.vet_chong(x, y, giu, h) for h in (None, rd.randrange(4))]; ra.append(m.nut - m0); return ra
+    ra += [m.vet_chong(x, y, giu, h) for h in (None, rd.randrange(4))]; o = rd.choice(gan); ra += [dan(m.nut_dich(o), x, y, giu, bac=b, quay=True, tran=400, han=m.now + q) for b, q in ((0, rd.uniform(.05, .5)), (2, rd.uniform(.2, 1.)))]; ra.append(m.nut - m0); return ra
 
 
 def _so(n, bat, F):
@@ -279,6 +279,34 @@ def _so(n, bat, F):
 
 
 SAN = [a for a in sys.argv[1:] if a.endswith(".pkl")]
+
+
+def r17():
+    """nguoi dung nao 23/12 ~20:20: han hen, vach ben kia luc doi hen, lech vach luc nhich doi"""
+    rd = random.Random(8); n = tre = sot = kt = song = 0
+    for _ in range(1500):                                  # tuyen toi sau han phai bi loai; con loi kip (R6) thi phai chon loi kip, khong co thi "khong_toi" ma tuyen tra ve van song
+        lua = [(rd.randrange(NO), a, a + .6) for a in [rd.uniform(.2, 1.2) for _ in range(rd.choice((0, 30, 70)))]]; m = san(lua); x, y = ray.VT[rd.randrange(ray._D, ray._G)]; g = rd.choice((0, 1, 2, 3)); o = rd.randrange(NO)
+        if int((y + 4) // 40) * COT + int(x // 40) == o or not m.nut_dich(o): continue
+        T = [z[3] for z in m.toi(o, x, y, g, None, 2000)]; som = min([z for z in T if z is not None and z is not DO], default=None)
+        if som is None or DO in T: continue
+        han = som + rd.choice((-.05, .03, .15)); th = ray.TheoRay(); t = th.nhip(m, x, y, g, o, (han - .02, han)); n += 1
+        if han < som: kt += th.tt in ("khong_toi", "het", "do"); song += th.tt != "khong_toi" or t is not None and m.kiem(t, x, y, giu=g)[0]; sot += th.tt == "co"
+        else: tre += th.tt == "co" and t.toi_luc() > han + ray.TRE_HAN; sot += th.tt == "khong_toi" and han > som + .1
+    ca("R17. han hen: khong chay tuyen toi SAU han; khong kip thi bao khong_toi, tuyen van song", n > 800 and not tre and sot <= n * .01 and song >= kt, "%d hen: tuyen tre %d, bao sai %d, khong kip %d" % (n, tre, sot, kt))
+    kq = []
+    for hen in (None, (.4, .5)): th = ray.TheoRay(); la = lai_ray.LaiRay(); m = san(); t = th.nhip(m, 300, 228.5, 0, O(5, 5), hen); kq.append((la.nhip(t, 300, 228.5, 0, 0., V), t.toi_luc(), th.tt))
+    ca("R17b. dang chay sang phai ma o hen o phia sau, di vong thi tre: quay dau ngay", kq[0][1] > .5 and kq[1][0] == 1 and kq[1][1] <= .5 and kq[1][2] == "co", "(phim, toi luc, tt) khong hen %s, co hen %s" % tuple(kq))
+    # hai ca lai rieng (t.doi dat tay): tay lai co keo than ve vach khong
+    def nhich(x, y, h, ben, luot, hat):
+        rd = random.Random(hat); la = lai_ray.LaiRay(); B = mp.Than(x, y); B.bom(set()); PH = mp.Phim(random.Random(hat), h); giu = h; t = 0.; so = 0; ra = []; p = ray.Diem(-1, x + luot / 2 * (h < 2), y + luot / 2 * (h > 1), 0., 1., h); q = ray.Diem(-1, p.x, p.y, 0., 1., h); T = ray.Tuyen([q], None); T.moi = False
+        while t < .9:
+            t += mp.KHUNG; B.di(PH.khung(t), V * mp.KHUNG, "0" * NO, set()); so -= 1; ra.append((t, B.x, B.y))
+            if so > 0: continue
+            u = rd.random(); so = 1 if u < .65 else 2 if u < .93 else 3; T.doi = (p, 0., h); T.lui = T.it = luot; T.ben = ben; g = la.nhip(T, B.x, B.y, giu, t, V)
+            if g != giu: giu = g; PH.bam(g, t)
+        return ra
+    for ten, x, y, h, ben, luot, dat in (("doi hen, than o vach ben kia ke, lech 7,75 px", 236., 215., 2, (0, 243.75, 1.75), 20., lambda x, y: abs(x - 243.75) <= 2.5), ("nhich doi luot 12 px tren duong duoi, lech 2,31 px", 260., 226.19, 0, None, 12., lambda x, y: 6.2 <= y - 220 <= 10.8), ("nhich doi luot 12 px tren duong duoi, lech 5 px", 260., 223.5, 0, None, 12., lambda x, y: 6.2 <= y - 220 <= 10.8)):
+        lau = [next((t for t, u, w in nhich(x, y, h, ben, luot, h_) if dat(u, w)), 9.) for h_ in range(40)]; ca("R17c. " + ten + ": ve dai", sorted(lau)[36] < .4, "giay toi khi vao dai: giua %.2f, p90 %.2f" % (sorted(lau)[20], sorted(lau)[36]))
 
 
 def cat_dau():
@@ -336,5 +364,5 @@ def gio(F):
 if __name__ == "__main__":
     if "--gio" in sys.argv: gio(sys.argv[2:])
     else:
-        for f in (r1, r2, r3, r4_5, r6, r7, r8, r9, r10, r11, r12, r13, r14, soi2, soi2v, r15, cat_dau, r18): f()
+        for f in (r1, r2, r3, r4_5, r6, r7, r8, r9, r10, r11, r12, r13, r14, soi2, soi2v, r15, r17, cat_dau, r18): f()
         print("TONG: %d DAT, %d SAI" % (sum(KQ), len(KQ) - sum(KQ)))

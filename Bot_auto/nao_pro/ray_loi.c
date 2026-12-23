@@ -272,11 +272,11 @@ static int dung_that(Tim *q, int bd, double t, double dai) {
 }
 static void nap(Tim *q, int n, int g, int h, double t, double gia, int cha, double roi, int bd, int cut, int cat) {
     int i = tim_o(q, n, g, h, cat), k = q->bam[i]; if (k >= 0 && gia >= q->S[k].gia - 1e-9) return;
+    double u = uoc(q, n); if (t + u > q->han) return;
     if (n >= NO) {
-        int j = tim_o(q, n, g, 7, cat), b = q->bam[j]; if (b >= 0 && gia > q->S[b].gia + 2 * q->re + 1e-6) return;
+        int j = tim_o(q, n, g, 7, cat), b = q->bam[j]; if (b >= 0 && cha >= 0 && gia > q->S[b].gia + 2 * q->re + 1e-6) return;
         if (b < 0) { them_tt(q, j, (TT){n, g, 7, cat, -1, -1, -1, 0, 0, gia, 0}); i = tim_o(q, n, g, h, cat); k = q->bam[i]; } else if (gia < q->S[b].gia) q->S[b].gia = gia;
     }
-    double u = uoc(q, n); if (t + u > q->han) return;
     TT x = {n, g, h, cat, cha, bd, cut, 0, t, gia, roi}; if (k >= 0) q->S[k] = x; else k = them_tt(q, i, x);
     Dong d = {khoa(gia + u), u, ++q->dem, 0, k}; day(q, d);
     if (q->tran && q->co_dich && q->dich[n] && (q->ung < 0 || gia < q->ung_gia)) { K *kk; int m; nguy_(q->s, n, q->bac, &kk, &m); if (g >= m && cha >= 0 && dung_duoc(q->s, n, h, t, q->bac)) { q->ung = k; q->ung_gia = gia; } }
