@@ -2,6 +2,15 @@
 
 Đọc file này trước, rồi [CLAUDE.md](../CLAUDE.md) và [CHOT.md](CHOT.md) (mục 3; mục 4 các dòng 21–22/12 về nửa ô). Bản trước: `git show 40bbca6:Bot_auto/NOI_TIEP.md` (từng mốc giờ đêm 21 → sáng 22/12).
 
+## ★ 23/12 ~14:25 — THIẾT KẾ XONG (chờ duyệt), ĐANG LÀM SLIDE CÓ HÌNH cho câu "rẽ ở giao điểm bị chặn"
+
+- Thiết kế: `tai_lieu/thiet_ke/di_theo_ray.md` (agent `a7b0d3debe02b4171` đã nộp; phần A Claude chính đã đọc, phần B CHƯA kiểm, Codex CHƯA soi: soi một lần sau khi người dùng trả lời câu giao điểm, trước khi giao code).
+- Hình: `tai_lieu/di_ray/doan2_ray.png`, `doan3_ray.png` (đổi hướng 33 → 11, 49 → 10; tuyến minh hoạ), `hai_duong_doc_mot_duong_ngang.png`.
+- Người dùng ~13:05–14:10 (đủ ở CHOT.md mục 3): đường = đường cố định (dọc 2, ngang 1); tự test trong game: nửa ô chỉ 3 phía, trách "phải báo sớm"; KHÔNG thêm luật giữ đích (đích đổi 9,2 lần / s đo bằng phát lại `scratchpad/dich/`, người dùng coi là không liên quan, lỗi ở thuật toán move); giải thích phức tạp phải có hình + ví dụ game (đã ghi CLAUDE.md).
+- Agent Opus làm slide: mã `aa3a3e32d099e7cd2`, đề `tai_lieu/de_bai/agent_slide_di_ray.md`, ra `tai_lieu/di_theo_ray_duyet.pdf`. Nộp thì Claude chính MỞ TỪNG TRANG kiểm rồi gửi người dùng, hỏi câu A / B / C.
+- Game đang do người dùng tự chơi thử (phòng 477, PID 10274): KHÔNG đụng. Muốn ảnh chụp game thật vẽ đè đường thì cần một trận tập, phải hỏi người dùng lúc họ xong.
+- Còn nợ: thước mới ba số vào `cham/` (Claude chính); ba câu của thiết kế (số quả gốc, cỡ vòng chạy, địch bỏ đi) để tới gói nối bom.
+
 ## ★ 23/12 ~12:45 — ĐÃ CHỐT HƯỚNG "ĐI THEO RAY", hai agent đang chạy, Claude chính ở lại BÀN với người dùng
 
 - Người dùng chốt (ghi đủ ở CHOT.md mục 3 dòng "★ ĐI THEO ĐƯỜNG NÂNG CAO NHƯ ĐI TRÊN RAY"): viết lại tìm đường (1A); chỉ rời đường vì hai bên chặn / nhặt món / chạm + Đinh; tia không bao giờ là lý do vào giữa ô; thả bom ngay trên đường, chờ ngắn <= 0,3 s; ngang = dọc; thêm ba số thước mới.
