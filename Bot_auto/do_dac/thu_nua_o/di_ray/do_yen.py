@@ -26,7 +26,7 @@ def n2(self,t,x,y,giu,now,v):
         if h is not None and o!=dich: gx=(dich%15*40+20-x),(dich//15*40+20-y); u=ray.VEC[h]; D["phim huong RA XA dich"]+=u[0]*gx[0]+u[1]*gx[1]<-1
         if PR[0] and PR[0][3]==dich and 0<now-PR[0][2]<.05 and PR[0][5]!=dich: a=PR[0]; f=lambda x,y:abs(dich%15*40+20-x)+abs(dich//15*40+20-y); TIEN[0]+=f(a[0],a[1])-f(x,y); TIEN[1]+=now-a[2]
         PR[0]=(x,y,now,dich,h,o)
-    K[0]=(now,x,y,h,l,th.tt,dich); return h
+    K[0]=(now,x,y,h,l,th.tt,dich,getattr(self,"ly_dung",None)); return h
 lai_ray.LaiRay.nhip=n2
 CV=canh.Canh(glob.glob(B+"/do_dac/ban_ghi/*%s_pro.jsonl.gz"%T)[0]); q0=canh.nao_pro.NaoPro.quyet if hasattr(canh,"nao_pro") else None
 import nao_pro; q0=nao_pro.NaoPro.quyet; L=[]; sau=[0]
@@ -46,3 +46,19 @@ for a,b in zip(L,L[1:]):
     TT[a[1][5]]+=dt
 print(R,T,"giay ray lai %.1f, tra phim None %.1f (%.1f %%)"%(tong,yen,100*yen/max(tong,1e-9)),"| tt",{k:round(v,1) for k,v in TT.items()}); [print("   %-45s %.2f s  %.1f %%"%(k,v,100*v/tong)) for k,v in C.most_common()]
 print("  TIEN toi dich %.0f px/s tren %.1f s |"%(TIEN[0]/TIEN[1],TIEN[1]),"nhip %d"%D[0],{k:"%.1f%%"%(100*v/D[0]) for k,v in D.most_common() if k!=0})
+
+# dung yen theo VI TRI: trong +-40 ms than khong dich qua 1 px, tinh ca nhip truoc / sau ray khong lai
+Q=[]; tg=dg=0.; LD=collections.Counter()
+def xet(Q):
+    global tg,dg
+    for k,(t,x,y,ly,ray_) in enumerate(Q[:-1]):
+        dt=Q[k+1][0]-t
+        if not ray_ or not 0<dt<.1: continue
+        tg+=dt
+        if all(abs(b-x)+abs(c-y)<=1. for a,b,c,_,_ in Q[max(k-12,0):k+13] if abs(a-t)<=.04): dg+=dt; LD[ly or "co phim"]+=dt
+for z in L:
+    if z is None: xet(Q); Q=[]; continue
+    p=z[3]
+    if z[1] is not None: Q.append((z[1][0],z[1][1],z[1][2],z[1][7] or (z[1][4] and "tra None: "+z[1][4]),True))
+    elif p is not None and z[0] is not None and hasattr(p,"x"): Q.append((z[0],p.x,p.y,None,False))
+print("  DUNG YEN theo vi tri: %.1f %% cua %.1f s ray lai"%(100*dg/max(tg,1e-9),tg),{k:"%.1f"%(100*v/tg) for k,v in LD.most_common(6)})

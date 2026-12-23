@@ -6,8 +6,8 @@ SỐ CHÍNH là % quãng đường SÁT VẠCH (người dùng 23/12 ~16:00); s�
   - Mỗi lúc một trục.
   - RẼ: phím mới ăn sau 0-4 khung (P_TRE, đo được). Bấm ở nhịp mà xác suất thân rơi vào dải sát vạch là cao nhất, so với đợi thêm một nhịp (_re_luc_nay).
   - SỬA LỆCH, hai loại: để SỐNG (t.song, Mang.sua_song: lệch về phía sẽ cháy) thì sửa ngay; để BÁM VẠCH: ra khỏi dải sát vạch là nhích về, bấm đủ số nhịp ứng với px lệch, bao nhiêu lần cũng được, cách nhau đủ để thấy lần trước đã ăn (CHO_THAY).
-  - ĐỢI ở một điểm (chờ tia tắt) (người dùng: "Dưới 0,1 giây đứng, lâu hơn nhích dài"): đợi < DUNG_YEN giây thì đứng yên ở chỗ an toàn trên đường; lâu hơn thì quay lui NGAY, lui đúng nửa quãng dư (dài nhất có thể) rồi chạy tới, đến nơi vừa lúc hết đợi;
-    không có quãng nào >= ray.NHICH_IT px thì đứng yên, không rung tại chỗ. Chỗ đứng mà sắp cháy thì bấm phím đi ra phía yên."""
+  - ĐỢI ở một điểm (chờ tia tắt) (người dùng 23/12 ~23:15: "tôi không muốn đứng yên nữa", "move lại giữa đường nâng cao"): đợi bao lâu cũng quay lui NGAY dọc vạch, lui đúng nửa quãng dư (dài nhất có thể) rồi chạy tới, đến nơi vừa lúc hết đợi;
+    không có quãng lùi định sẵn thì đi tuần dọc vạch theo thước an toàn từng nhịp (_tuan); mọi chiều đều không an toàn mới đứng. Chỗ đứng mà sắp cháy thì bấm phím đi ra phía yên."""
 from ray import NGUONG, NHICH_IT, TRE_GIUA, DOI_KE, TROI_LAC, NO, _N, _G
 
 BU_QUAY = 0.008                                           # s bù khi quay đầu ở giao điểm
@@ -21,9 +21,8 @@ DAI_NGANG, DAI_DOC = 2.3, 2.5                             # px: còn trong chừ
 SUA_IT = 12.0                                             # px: đoạn thẳng còn ít hơn chừng này thì thôi nhích về vạch (sắp rẽ rồi, lần rẽ tới tự đặt lại)
 CHO_THAY = 0.036                                          # s: sau khi rẽ / nhích thì chờ THẤY thân đổi hướng rồi mới nhích tiếp (_nhin); quá chừng này mà không thấy thì coi như cú bấm không ăn
 TON_NHICH = 0.07                                          # s: một lần nhích làm tuyến chậm 2-4 khung, cộng trễ phím và biên của `kiem` lúc đang giữ phím nhích; tuyến không còn dư ngần ấy thì thôi nhích để bám vạch
-LECH_BEN = 9.5                                            # px: đang đợi hẹn mà lệch vạch của ô hẹn tới mức này vẫn kéo về: hai vạch cách nhau 6, ngắm `dat` thêm 0,75, mép dải 2,5 = 9,25
 LECH_TUYEN = 11.0                                         # px: lệch khỏi đoạn đang chạy quá mức này thì báo tính lại tuyến
-DUNG_YEN = 0.1                                            # s: phải đợi ít hơn mức này thì đứng yên
+TUAN_XA = 12.0                                            # px: đi tuần thì trước mặt phải còn an toàn từng này mới đi tiếp chiều đó (một nhịp chậm nhất 8 px + trôi giữa 3 px)
 VEC = ((1, 0), (-1, 0), (0, 1), (0, -1))
 
 
@@ -43,7 +42,7 @@ class LaiRay:
         """về như mới: gọi lúc bắt đầu trận / hồi sinh; đồng hồ lùi hay nhảy quá 1 s thì `nhip` tự gọi"""
         self.hen = []; self.co_y = False                                     # True = nhịp vừa rồi trả None vì CỐ Ý đứng yên (đợi tia), không phải mất phím: nơi gọi đừng coi là "mất phím, bỏ khúc đã chốt"
         self._dau = None; self.thay = False; self.n_thay = 0; self.giu = None; self.hen_ve = None; self.t_re = -9.0; self.t_song = -9.0; self.n_song = 0; self.t_cu = None; self.nhip_tb = 0.0095; self.n_nhich = 0; self.sua = None; self.an = True; self.cho_ngang = False; self.cu = None; self.truoc = (0.0, 0.0)      # sua = (phím vuông góc, giờ bắt đầu, đã thấy thân dạt chưa); an = lần đổi phím trước đã thấy ăn
-        self.doi = 0.0; self.lui = None; self.goc = 0.0; self.lui_khoa = None; self.s_ne = 0.0; self.n_nha = 0
+        self.doi = 0.0; self.lui = None; self.goc = 0.0; self.lui_khoa = None; self.s_ne = 0.0; self.n_nha = 0; self.tuan = None; self.cho = None; self.ly_dung = None      # cho = nhịp này đi qua lại / tuần trên vạch vì: "doi_tia" (bắt buộc phải chờ tia, tuyến không còn lối khác) | "o_dich" (tới nơi mà chưa có đích mới) | None = đang đi đường của mình; tuan = chiều đang đi tuần; ly_dung = vì sao nhịp này phải đứng: ket | trong_o | thuoc_bac | None = không đứng
 
     def nhip(self, t, x, y, giu, now, v):
         """-> phím | None. co_y = True: None là CỐ Ý đứng yên; co_y = False mà None: không có tuyến, cũng không có phím nào đang giữ. Gọi lại cùng nhịp (sau TheoRay.nhip(tru=...)) thì tính lại từ đầu nhịp.
@@ -56,12 +55,14 @@ class LaiRay:
             bac = t.vet is not None and t.vet(h) >= NGUONG
             if not bac: t.bac_tu = None
             elif h is not None and h not in t.tru and (t.bac_tu is None or t.bac_tu[0] != h): t.bac_tu = h, now      # TheoRay đọc: bị bác lâu thì xin tuyến khác
-            if bac or h in t.tru: h = self._doi_phim(t, h, giu)
+            if bac or h in t.tru:
+                h = self._doi_phim(t, h, giu)
+                if h is None: self.ly_dung = "thuoc_bac"
         self.co_y = h is None and t is not None; return h
 
     def _doi_phim(self, t, h, giu):
         """phím h bị bác: phím khác qua được thước vệt thật, ưu tiên phím chính của tuyến, phím đang giữ, đứng yên. Không phím nào qua thì phím ít hại nhất trong các phím không bị nơi gọi bác"""
-        chinh = t.d[min(t.k, len(t.d) - 1)].h; ds = [g for g in dict.fromkeys((h if chinh is None else chinh, h, giu, None, 0, 1, 2, 3)) if g not in t.tru]
+        chinh = t.d[min(t.k, len(t.d) - 1)].h; ds = [g for g in dict.fromkeys((h if chinh is None else chinh, h, giu, *(() if chinh is None else (chinh ^ 1,)), None, 0, 1, 2, 3)) if g not in t.tru]
         if not ds: return h
         V = []
         for g in ds:
@@ -72,7 +73,7 @@ class LaiRay:
         return g
 
     def _nhip(self, t, x, y, giu, now, v):
-        self.hen = []; self.giu = giu
+        self.hen = []; self.giu = giu; self.ly_dung = self.cho = None
         if t is not None and t.da_re: t.da_re = False; self._bam(now); self.sua = None      # phím rẽ hẹn giờ từ nhịp trước đã gửi (TheoRay đã chuyển sang đoạn kế)
         if self.t_cu is not None and 0.002 < now - self.t_cu < 0.03: self.nhip_tb += 0.1 * (now - self.t_cu - self.nhip_tb)
         self.t_cu = now
@@ -83,12 +84,12 @@ class LaiRay:
         if t.doi is not None:                                 # phải đợi ở đoạn đang chạy
             h = self._nhich_doi(t, x, y, giu, now, v)
             if h is not False:
-                self.doi += self.nhip_tb; t.moi = False
+                self.doi += self.nhip_tb; t.moi = False; self.cho = "o_dich" if t.o_dich else "doi_tia" if t.phai_doi(now) > DOI_KE else None
                 if h is not None and (giu is None or h // 2 != giu // 2) and self.sua is None and self.an: self._bam(now)
                 return h
         else: self.lui = None
         h = self._chay(t, x, y, giu, now, v)
-        return h if h is not None else self._dung(t, t.d[-1].h if t.d[-1].h is not None else giu if giu is not None else 0)
+        return h if h is not None else self._tuan(t, t.d[-1].h if t.d[-1].h is not None else giu if giu is not None else 0, x, y, giu, v)
 
     def _ve_song(self, t, giu, now):
         """vừa bấm nhích để sống: có hẹn giờ thì định luôn lúc trả phím (2 khung sau lúc đọc = dạt 1-2 khung), khỏi đợi nhịp đọc sau có khi cách 3 khung"""
@@ -118,7 +119,7 @@ class LaiRay:
             if n: return self._giu(t, p, h, x, y, now, v)
             t.k += 1; self._bam(now); self.sua = None
             q = d[t.k]; c2 = self._con(q, x, y)
-            if q.doi and c2 <= 16.0 and q.roi > now + max(c2, 0.0) / v + DOI_KE: self.doi += self.nhip_tb; return self._dung(t, h2)      # đoạn kế chỉ vài px mà tới đó phải đợi: chưa bấm sang, kẻo trôi qua luôn chỗ đợi
+            if q.doi and c2 <= 16.0 and q.roi > now + max(c2, 0.0) / v + DOI_KE: self.doi += self.nhip_tb; return self._tuan(t, h2, x, y, giu, v, q, (q.roi - now) * v)      # đoạn kế chỉ vài px mà tới đó phải đợi: chưa bấm sang, kẻo trôi qua luôn chỗ đợi
         return d[-1].h if d else None
 
     def _re_luc_nay(self, p, h, h2, con, x, y, v, t):
@@ -204,16 +205,32 @@ class LaiRay:
         if self.lui == h ^ 1:                                 # đang lui: đủ rồi (kể cả trễ của lần đảo phím sắp tới) thì quay lại
             if con + tre >= t.lui or con + 2 * tre >= di: self.lui = h
             return self._sua_luc_doi(t, self.lui, x, y, now, v, max(t.lui - con, sua))
-        it = min(NHICH_IT, du / 2, t.it)                            # quãng nhích ngắn nhất: nửa ô; đợi 0,10-0,12 s thì đi về chỉ vừa 17-20 px, vẫn nhích
-        if du >= (2 * min(NHICH_IT, t.it) if self.lui == h else DUNG_YEN * v) and t.lui >= mep + it and (t.lui >= con + it or toi):      # đợi lâu và có quãng dài: lui
+        it = min(NHICH_IT, du / 2, t.it)                            # quãng lùi ngắn nhất còn đáng lùi; bình thường lùi hết quãng dư (đợi ngắn) hoặc hết quãng an toàn t.lui (đợi lâu)
+        if du > (2 * min(NHICH_IT, t.it) if self.lui == h else DOI_KE * v) and t.lui >= mep + it and (toi or self.lui != h and t.lui >= con + max(it, t.it if t.it < 1e9 else 0.0)):      # phải đợi là lùi ngay, không đứng (người dùng 23/12 ~23:15)
             self.lui = h ^ 1; self.goc = con; self.sua = None; return self.lui
         if not toi: return self._sua_luc_doi(t, h, x, y, now, v, max(con - mep, sua))      # còn xa: chạy tới gần đã
         if du <= DOI_KE * v: return False
-        self.sua = None; return self._dung(t, h)
+        self.sua = None; return self._tuan(t, h, x, y, giu, v, p, di)
 
     def _sua_luc_doi(self, t, h, x, y, now, v, xa):
-        """đang nhích đợi dọc đường mà lệch vạch thì cũng sửa (chỉ khi đang ở gần một đường, không phải lối giữa ô). Có hẹn (t.ben) mà thân ở vạch BÊN KIA kẻ thì cũng kéo về vạch của ô hẹn"""
-        g = self._bam_vach(t, h, x, y, now, v, xa) if abs(self._lech(t, h, x, y)[0]) <= (LECH_BEN if h > 1 and t.ben is not None else 7.0) else None; return h if g is None else g
+        """đang nhích đợi dọc đường mà lệch vạch thì cũng sửa (chỉ khi đang ở gần một đường, không phải lối giữa ô: tâm ô cách vạch dọc 17 px, cách vạch dưới 8,5 px). Có hẹn (t.ben) mà thân ở vạch BÊN KIA kẻ thì cũng kéo về vạch của ô hẹn"""
+        g = self._bam_vach(t, h, x, y, now, v, xa) if abs(self._lech(t, h, x, y)[0]) <= (LECH_TUYEN if h > 1 else 7.0) else None; return h if g is None else g
+
+    def _tuan(self, t, h, x, y, giu, v, p=None, di=0.0):
+        """phải đợi mà không có quãng lùi định sẵn, hoặc đã tới nơi mà chưa có việc mới: ĐI TUẦN dọc vạch, chiều đang chạy chạy hết quãng an toàn rồi mới đảo; không rời vạch, không vào giữa ô. p, di: phải quay về kịp điểm p, còn di px chạy được.
+        Chỉ đứng khi mọi chiều trên vạch đều không an toàn (ly_dung = "ket"), hoặc đang ở ô sắp thả mà nhích là ra khỏi ô ("trong_o")"""
+        if t.truc and (self.tuan is None or self.tuan // 2 not in t.truc): self.tuan = giu if giu is not None and giu // 2 in t.truc else h if h // 2 in t.truc else 2 * t.truc[0] if t.truc else h
+        g0 = self.tuan; ngoai = False
+        for g in (g0, g0 ^ 1, *(k for a in t.truc if a != g0 // 2 for k in (2 * a, 2 * a + 1))) if t.truc else t.ve:      # không ở trên vạch nào: về vạch đã
+            if g in t.tru: continue
+            u, w = x + VEC[g][0] * TUAN_XA, y + VEC[g][1] * TUAN_XA
+            if p is not None and abs(p.x - u) + abs(p.y - w) > max(abs(p.x - x) + abs(p.y - y), di - TRE_GIUA * v): continue      # đi nữa thì không về kịp giờ rời
+            if t.khung is not None and not (t.khung[0] <= u <= t.khung[1] and t.khung[2] <= w <= t.khung[3]): ngoai = True; continue
+            if t.di_that is not None and t.di_that(g, TUAN_XA) < 4.0: continue                         # trước mặt là vật cản: giữ phím đó cũng là đứng
+            if t.nhich_duoc is not None and not t.nhich_duoc(g, TUAN_XA) or t.vet is not None and t.vet(g) >= NGUONG: continue
+            if t.truc: self.tuan = g
+            return g
+        g = self._dung(t, h); self.ly_dung = None if g is not None else "trong_o" if ngoai else "ket"; return g
 
     def _dung(self, t, h):
         """đứng yên (nhả phím) nếu chỗ này còn yên; sắp cháy thì bấm phím đi ra phía yên, ưu tiên trục h"""

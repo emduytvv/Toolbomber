@@ -245,6 +245,10 @@ def kiem_buoc1():
         t = rd.choice((-0.05, 0.03)); L = {i(7 + s_, q): [(t, 0.7)] for q in range(HANG)} if doc else {i(q, int(y // 40) + 1): [(t, 0.7)] for q in range(COT)}
         s = San1(x, y, L, may=((c, r), (14, 12))); giu = rd.choice((None, h0, h0 ^ 1)); s.buoc(giu, 0.0001); n = s.n
         if n.san is not n.cua.san: continue
+        def vet19(h, tre, hien):
+            u, w = x, y; t = s.s["t"]; T = tre + 0.0585; lon = 0.0
+            for k in range(60): d = T * k / 60; u, w = va_vat.di(u, w, giu if d < tre else h, 333.8 * T / 60, s.s["luoi"], {r * COT + c} if d >= hien else set()); lon = max(lon, ray.chong(u, w, [z for z in ray.o_than(u, w) if any(p <= t + d <= q for p, q in n.san.khoang[z])]))
+            return lon
         for h in (None, 0, 1, 2, 3):
             if not n._ray_duyet(x, y, h, n.san)[0]: bac += 1; continue
             cho_ += 1
@@ -253,8 +257,8 @@ def kiem_buoc1():
                     u, w = x, y; t = s.s["t"]; T = tre + 0.0585; lon = 0.0
                     for k in range(60):
                         d = T * k / 60; u, w = va_vat.di(u, w, giu if d < tre else h, 333.8 * T / 60, s.s["luoi"], {r * COT + c} if d >= hien else set()); lon = max(lon, ray.chong(u, w, [z for z in ray.o_than(u, w) if any(p <= t + d <= q for p, q in n.san.khoang[z])]))
-                    if lon >= 316: hong.append((lan, doc, (round(x - x0, 1), round(y - 260, 1)), giu, h, tre, hien, round(lon)))
-    xem(f"RAY-19b máy đứng ngay trước mặt thả bom giữa lúc giữ phím (hiện sau 0 / 20 / 50 ms), làn bên đang cháy: {cho_} phím được cho, {bac} bị bác, thân không bị trượt vào tia", not hong and cho_ > 60 and bac > 60, len(hong), hong[:6])
+                    if lon >= 316 and min(vet19(g_, tre, hien) for g_ in (None, 0, 1, 2, 3)) < 316: hong.append((lan, doc, (round(x - x0, 1), round(y - 260, 1)), giu, h, tre, hien, round(lon)))
+    xem(f"RAY-19b máy đứng ngay trước mặt thả bom giữa lúc giữ phím (hiện sau 0 / 20 / 50 ms), làn bên đang cháy: {cho_} phím được cho, {bac} bị bác, thân không bị trượt vào tia ở ca nào còn phím tránh được (phím nào cũng dính = thân trôi theo phím CŨ trước khi phím mới kịp ăn)", not hong and cho_ > 60 and bac > 60, len(hong), hong[:6])
     # ---- P1: tu GIUA o, tia chu thap cua o minh sau 0,19 s (canh sau khi nem Phi tieu, 161448): di ra theo ray, khong cham
     kq = []
     for tre in TRE3:
@@ -425,6 +429,7 @@ def kiem_buoc23():
             kq.append((ten_, tre, max(v[5] for v in V), "pro_het_duong" in [k for k, _ in s.sk], (round(V[-1][1] - X), round(V[-1][2] - Y))))
     xem("RAY-C2 12 cảnh an toàn (11 cảnh của gói 1 nửa ô + hai cột cùng cháy lúc thoát) × trễ phím 0 / 8,5 / 28,5 ms, đi bằng ray trên thân có va vật: chồng tia < 316 mọi nhịp, không hết đường", all(k[2] < 316 and not k[3] for k in kq), [k for k in kq if k[2] >= 316 or k[3]])
     # ---- X: cac ca Codex soi vong 1 (20261223_noi_ray_code_soi1.md)
+    import random
     s = San1(317, 254, {98: [(-0.01, 0.49)]}, viec=HET_VIEC); s.buoc(2); n = s.n; M = n._mang(n.san, 317, 254); q = n._ray_quet(n.san, M, 317, 254, 2, 2); d = n.cua.duyet_di(317, 254, 2, n.san, True)
     xem("RAY-X7 đang chạy xuống ở vạch, ô bên cháy, máy ở XA: nếu bom hiện ngay ô trước mặt thì trượt vào tia (330 px²) -> cửa bác phím xuống dù không máy nào kịp tới", q == "bit" and not d[0], q, d)
     kq = []
@@ -453,6 +458,31 @@ def kiem_buoc23():
     xem("RAY-X22 Bóng điều khiển (T3 giây 54,22): ô 154, thân lệch 9,8 / 15,8 px đang chạy phải -> chưa được mở; đứng giữa ô, chạy dọc trên vạch -> được; khoá tắt: không đổi", [k[1] for k in kq] == [True, True, False, False, False], kq)
     v_ = San1(cx, cy, {}, viec=("cho", "noi"), noi=False).n
     xem("RAY-X32 danh sách việc có chữ noi mà khoá noi tắt: nối vẫn của bộ lái cũ", "noi" not in v_._ray_viec() and not v_._noi_ray(), v_._ray_viec())
+    # ---- X37-39: soi vong 2
+    from types import SimpleNamespace
+    s = San1(cx + 17, cy, {}, viec=HET_VIEC); s.buoc(0); n = s.n; ng_ = []; g0 = ray_nao.NoiRay.phim
+    with patch.object(ray_nao.NoiRay, "phim", lambda self, m, x, y, g, d, tru=(), hen=None, dat=False, ngay=False: (ng_.append(ngay), g0(self, m, x, y, g, d, tru, hen, dat, ngay))[1]):
+        for du_ in (0.06, 0.5):
+            n.rs.phim = None; n.rs.nho = {}; n.dang = ("cho", i(4, 6)); n.kq = SimpleNamespace(sach={i(4, 6): n.now}, du=lambda j: du_); n._ray_phim(i(4, 6), s.x, s.y, 0)
+    xem("RAY-X37 rút về chỗ sạch mà đường theo ô chỉ dư 0,06 s: ray được lệnh quay đầu ngay; dư 0,5 s thì không ép", ng_[0] is True and ng_[-1] is False, ng_)
+    rd = random.Random(3); oan = khac = 0
+    for _ in range(1200):
+        kh = [[] for _ in range(ray.NO)]
+        for _ in range(130): o = rd.randrange(ray.NO); a_ = rd.uniform(.03, .6); kh[o] = ray._gop(kh[o] + [(a_, a_ + .6)])
+        q_ = rd.randrange(ray._D, ray._G); x, y = ray.VT[q_]; g = rd.randrange(4); m = ray.Mang([True] * ray.NO, set(), kh, 0.0, 333.8); th = ray.TheoRay(); t = th.nhip(m, x, y, g, None)
+        if t is None or t.d[min(t.k, len(t.d) - 1)].h is None: continue
+        h = t.d[t.k].h; th.nhip(m, x, y, g, None, tru={h})
+        for q in range(4):
+            if q == h: continue
+            tho = m.phim_song(x, y, g, q); cu = m.tru; a_ = ray_nao._song(m, x, y, g, q); m.tru = frozenset(); b_ = m.phim_song(x, y, g, q); khac += a_ is not b_ and a_ != b_ or m.tru != frozenset(); m.tru = cu; oan += b_ is True and tho is not True
+    xem("RAY-X38 hỏi 'phím này còn sống không' sau khi một phím vừa bị bác: trả lời không dính phím bị bác (ray tới 16d8d04 hỏi thẳng thì sai oan; từ 4a6e3f2 ray tự xoá)", khac == 0, khac, oan)
+    kq = []
+    for x, y, giu, tia, viec in ((317, 260, 3, 98, i(7, 6)), (311.5, 268, 0, 112, i(10, 6))):
+        s = San1(x, y, {tia: [(-0.01, 0.49)]}, viec=HET_VIEC); s.buoc(giu)
+        def chon(self, kq_, suat, giu_, sach, v_=viec): self.dang = ("cho", v_); self.doi_ben = False; return (0.0, "cho", v_ if v_ in kq_.sach else min(kq_.sach, key=kq_.sach.get), "ca", None)
+        with patch.object(NaoPro, "_chon", chon), patch.object(NaoPro, "_dat", lambda self, *a: (0, False, "")): q = s.buoc(giu)
+        n = s.n; n.rs.nho = {}; kq.append((giu, n._ray_duyet(s.x, s.y, giu, n.san, True), q.huong))
+    xem("RAY-X39 hai ca 'bom bịt' của bàn tay (chờ 97 đang lên, tia 98; 97 → 100, tia 112): cửa BÁC giữ nguyên phím nguy, phím chốt là phím khác", all(k[1] == (False, "ray_bit") and k[2] != k[0] for k in kq), kq)
     # ---- BUOC 4: noi mot qua. Vong dat tay, moi thu khac la code that (_uv_noi, lai, hen); bam = cua chac o bao roi dung o trong khoang [tha - som, han]
     def noi(dx, dy, giu, o, tha, no=0.75, toi_da=0.6, sau_bam=None, tre=0.0085, L=None, o2=None, tha2=None):
         s = San1(cx + dx, cy + dy, L or {}, viec=HET_VIEC, noi=True); n = s.n; c = n.tsp["vong"]; t0 = s.t0; bam = []
