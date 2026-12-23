@@ -24,6 +24,7 @@ Bot đang **tìm đường theo Ô**. Nó tính "đi H5C3 → H5C4 → H6C4", r�
 - Một bên cháy thì vẫn đi trên đường, miễn là đứng đúng vạch. Lệch chừng 2 px về phía lửa là có thể dính, nên lệch là nhích ra ngay. Đừng lao vào góc có ba ô cháy.
 - Hai bên cùng cháy thì đứng đó là dính, vào giữa ô cũng dính. Phải chạy dọc đường qua đoạn khác TRƯỚC khi cháy, hoặc đợi tắt ở chỗ an toàn. **Tia không bao giờ là lý do vào giữa ô.**
 - **Không đứng yên nữa (bạn chốt 23/12 ~23:15–23:45, thay “dưới 0,1 giây thì đứng”).** Đích nào phải đợi thì não đổi sang đích hoặc việc khác không phải đợi. Ca đặc biệt không còn lối nào, buộc phải chờ: **đi qua lại trên vạch**, quãng dài, không rung tại chỗ, không vào giữa ô. Chỉ đứng khi mọi chuyển động đều không an toàn.
+- **Vạch đang đứng bị cụt hai đầu** (ví dụ tường phía trên, lửa phía dưới) mà ô bên cạnh còn trống, phải chờ lửa tắt: **băng qua giữa ô sang ô trống rồi đi qua lại ở đó** (bạn chọn 24/12 ~06:20; công tắc `KET_QUA_LAN`). Đây là chỗ DUY NHẤT việc đợi được qua giữa ô. Lô 28 chưa có luật này nên bot đứng (trận 020128 giây 48,3: 0,73 giây).
 
 ## A5. Thả bom, nối bom
 - Thả ngay trên đường, không dừng. Ví dụ, muốn thả ở H8C6 từ đường phải C6 thì bot phải thấy chắc bom rơi đúng C6 và còn lối chạy tới một ô sạch rồi mới thả. Phải tránh cả tia ngang của H8 lẫn tia dọc của C6.
@@ -38,7 +39,7 @@ Bot đang **tìm đường theo Ô**. Nó tính "đi H5C3 → H5C4 → H6C4", r�
 **Hai việc đã chốt thêm** (nêu ở slide 23/12, bạn không bác). Đường đang chạy bị cụt mà bên kia vẫn trống: đi thẳng qua giữa ô, đếm riêng. Khoan, đẩy thùng, Lò xo bắt bot đứng giữa ô: cho phép, đếm riêng.
 
 ## A7. Đang chạy mà đổi đích thì sao
-Bot không khoá đích. Ví dụ, địch rời H5C6 thì bot đổi chỗ thả và rẽ ở giao điểm gần nhất còn kịp lái. Giữa đường chỉ quay đầu khi bị chặn hoặc sắp hết lối an toàn. Vừa thả bom hoặc sắp lỡ giờ thì xét lối ra ngay.
+Bot không khoá đích. Ví dụ, địch rời H5C6 thì bot đổi chỗ thả và rẽ ở giao điểm gần nhất còn kịp lái. **Đích đổi lúc đang chạy giữa đoạn thì quay đầu ngay** (bạn chọn 24/12 ~06:20, thay câu cũ “giữa đường chỉ quay đầu khi bị chặn hoặc sắp hết lối an toàn”; công tắc `QUAY_GIUA_DOAN`). Đang cắt một ô thì cắt xong đã; đang chạy thoát thì an toàn trước. Vừa thả bom hoặc sắp lỡ giờ thì xét lối ra ngay.
 
 ## A8. Còn hai câu, hỏi khi làm vòng quanh và giữ gốc (sau lô 28)
 1. **Đang có 2 quả gốc nằm sẵn, vẫn còn bom trong tay.** (A, đề xuất) thả thêm quả gốc thứ 3 nếu sau đó còn ít nhất 1 quả để nối; (B) dừng ở 2 gốc; (C) thả tới 3 gốc dù hết bom.
@@ -457,3 +458,4 @@ Bản cũ xem bằng `git show <commit>:Bot_auto/tai_lieu/thiet_ke/di_theo_ray.m
 - `e4d2845` (sau soi vòng 2): B1 theo luật va vật đo được, đặc tả nối não bằng lớp sân và sổ nháp.
 - Lượt này (sau soi vòng 3, kế hoạch dựng và ba câu trả lời ~16:00): đổi kiến trúc sang lớp con cắm ba chỗ; gộp nối rồi mới đánh lô 28; đợi dưới 0,1 giây đứng, lâu hơn nhích dài; số chính là % thời gian trên đường, bỏ mốc đổi hướng và đoạn thẳng; đường cụt và việc game bắt giữa ô thành đã chốt; bỏ “đường dài hơn để tới vừa giờ”; số gói 1b. Chi tiết: `tai_lieu/phan_tich/20261223_thiet_ke_di_ray_sua3.md`.
 - 23/12 ~23:55 (Claude chính, theo các chốt 21:45 → 23:45 trong `CHOT.md`): lô 28 chỉ gồm phần đi; không đứng yên kể cả đợi dưới 0,1 giây (đổi đích trước, buộc chờ thì đi qua lại trên vạch); cổng lô 28 bỏ chỉ số hạ máy. Chưa soi lại tài liệu sau lần sửa này.
+- 24/12 ~06:30 (Claude chính, theo bốn lựa chọn của bạn sau lô 28, `CHOT.md` khối “SAU LÔ 28”): đích đổi thì quay đầu ngay giữa đoạn; vạch cụt hai đầu thì băng qua giữa ô. Luật va mới “lõi 25 px” của bom vừa thả: `tai_lieu/phan_tich/20261224_luat_25px.md` (chưa viết vào B1). Chưa soi lại tài liệu sau lần sửa này.
