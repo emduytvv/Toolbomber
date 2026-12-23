@@ -67,6 +67,11 @@
   - Kế: sửa xong → lọc → NỐI phiên soi `01a2a046…` vòng 2 → sạch thì lô 27 = 3 trận chỉ bản mới, so lô 26.
 - **~08:20: gói 2 NỐI lượt 3 = nhánh `nua-o-goi2-tach` `d2be519` (công tắc TẮT, CHƯA gộp).** Agent báo: 458 cảnh ba mốc, vòng 2 quả 92 → 122 (z +2,6), dính 0 → 0, hết đường 7 → 4; bàn tay 351/351 cả tắt lẫn bật. Chốt ăn mất lợi = "mất mục tiêu thì rời ngay", đã thu hẹp. Số trên bàn giả CŨ (trước sửa ô bom 08:10): phải đo lại. Vào sau `di_khe`, thành lô riêng.
 - **~08:30: CODEX LẠI HẾT LƯỢT** giữa phiên sửa `di_khe` (code đã viết, chưa đo; WIP commit ở nhánh `di-khe-sua`). Theo người dùng ("Dùng claude làm thay luôn"): agent Opus mới làm tiếp, đề `tai_lieu/de_bai/agent_sua_di_khe_tiep.md`. Codex có lại thì nối phiên soi `01a2a046…` làm vòng 2.
+- **~08:40 23/12 (mới nhất): CODEX CÓ LẠI (~08:29).** Chia việc: Opus sửa, Codex soi (đỡ tốn lượt, không sửa chung file).
+  - **Lọc NỀN trên bàn giả mới** (`20261223_0815_nen`): bàn tay 347/0; diễn tập dính 0, hết đường 2; 187 cảnh 0 / 0, gốc nối 74/210 = 35,2 %, quả cuối 50/95 = 52,6 %, phủ máy mới 58/103. Dùng làm số so cho mọi lượt lọc sau.
+  - `di_khe`: agent Opus `af48174393d84017b` làm tiếp bản sửa (nhánh `di-khe-sua`, đề `tai_lieu/de_bai/agent_sua_di_khe_tiep.md`). Xong → lọc → nối phiên soi `01a2a046…` vòng 2 → lô 27.
+  - Gói 2 nối: agent `adcf345296014518c` ĐÃ NỘP `cc36417` (code `d2be519`). Bản thử `thu-noi-5` `f578b8c` (bật bốn công tắc) đang lọc → `kiem_nhanh/20261223_0835_noi5`; Codex soi `01a2a084-acb9-72f0-b204-d4b20c5b0e4d` (đề `codex_soi_goi2_noi.txt`) → `tai_lieu/phan_tich/20261223_goi2_noi_soi2.md`. Mẫu chưa dùng để chỉnh chỉ 19 → 24 vòng (z +1,0): lợi CHƯA chắc.
+  - Lỗi có sẵn của nền (hạt 1017): `_diem_chot_huong` cho đứng yên 0,3 s trong ô sắp cháy; cách sửa `nua_o.dno.thoat_dung` 0,45 có code, TẮT, chưa đo.
 
 ## ★ ĐỔI MÁY 22/12/2026 ~16:45 — ĐỌC MỤC NÀY TRƯỚC (người dùng sang máy Mac kia)
 
@@ -251,6 +256,7 @@
 - Dựng và đánh trận TẬP phòng khoá thì chủ động làm, không hỏi. Chỉ tập trên HLM36 (và xyztt).
 
 ## 7. Phiên Codex (nối, không mở mới)
+- **MÁY MỚI:** soi gói 2 nối: `01a2a084-acb9-72f0-b204-d4b20c5b0e4d`.
 - **MÁY MỚI:** sửa `di_khe`: `01a2a06b-bdcf-7aa0-8a4d-ab21d2520238`.
 - **MÁY MỚI, tài khoản 23/12 ~07:20:** soi `di_khe` (nối phiên này cho các vòng soi lại): `01a2a046-9928-7ea1-b31b-40fafbe4e0b1`.
 - **MÁY MỚI (22/12 ~22:40): các phiên dưới nằm ở máy cũ, không nối được từ đây.** Soi tư duy nửa ô: `01a29e56-24f5-7112-947d-9342be307ea5` (dùng nối tiếp cho soi code gói 1). Codex máy này mặc định chỉ đọc: phải thêm `-s workspace-write`; `codex` là hàm zsh nên trong `bash -c` gọi bằng đường dẫn đầy đủ `$(ls -td ~/.vscode/extensions/openai.chatgpt-*/bin/macos-aarch64/codex | head -1)`.

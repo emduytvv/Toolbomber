@@ -1,0 +1,32 @@
+Bạn là PHIÊN CODEX SOI não HLM36. Việc: soi diff theo đề bài (gói 2 nối bom, lượt 3, trước khi vào lô trận tập). CHỈ ĐỌC. ~40 phút. Viết tiếng Việt có dấu, câu ngắn. Đường dẫn tính từ ~/BomberTool/Bot_auto.
+
+ĐỌC TRƯỚC: đề gốc tai_lieu/de_bai/agent_nua_o_goi2.md; bàn giao người làm: `git show cc36417:Bot_auto/tai_lieu/ban_giao/nua_o_goi2_ban_giao.md` (mục LƯỢT SỬA và LƯỢT 3); báo cáo soi trước (do agent Opus soi thay, chưa Codex nào soi) tai_lieu/phan_tich/20261223_goi2_noi_soi1.md cả phần Phán quyết; CHOT.md mục 4, 5; do_dac/SO_DO.md mục L.
+PHẠM VI: toàn bộ gói 2, f63cd4e → cc36417 (`git diff f63cd4e cc36417 -- Bot_auto/nao_pro/cua_pro.py Bot_auto/nao_pro/vong_noi.py Bot_auto/nao_pro/nao_pro.py Bot_auto/nao_pro/thong_so_pro.json`, chạy từ ~/BomberTool); ưu tiên phần mới 4ce5876 → cc36417. Bản sắp đánh: nhánh `thu-noi-5`, bật tron_diem + tha_khe + hen_chac + bang_chac, cây có sẵn ở /private/tmp/claude-501/s/072625228524/scratchpad/wt_noi3/Bot_auto (đang chạy bộ lọc, CẤM sửa). Nền để so = bot-auto (bốn công tắc tắt).
+
+CÂU HỎI (trả lời theo thứ tự, mỗi câu có số thật + file:dòng)
+1. Trốn theo ĐIỂM (`diem_tru`, `_chon_tru`, cửa trốn): thân có an toàn tới khi tia tắt hẳn không, tính nổ lây, máy thả thêm một quả, trôi phím, kéo về tâm khi chéo bịt, trễ mạng (máy này rtt ~11 ms, máy cũ ~40)? Dựng lưới ca sát giờ (dư 0-100 ms): có ca nào nền thoát mà bản mới dính không?
+2. Chốt "mất mục tiêu thì rời ngay" vừa thu hẹp còn dư < 0,06 s: người viết thừa nhận KHÔNG có ca nào chứng minh nó tự cứu được. Tìm ca mà ở lại chờ là chết còn rời ngay thì sống, hoặc nói rõ là không tìm được sau khi thử những gì.
+3. `_chon_tru`: đường rút còn dư < 0,06 s thì điểm trú được thay. Có đổi qua đổi lại giữa hai đích (rung phím) hay bỏ lối thật để vào điểm máy bịt được không?
+4. `tha_khe`: bom có rơi đúng ô khi bấm lệch 17-19 px đang chạy, nhất là chạy XUỐNG gần +16 và chạy LÊN lúc lệch xuống >= 8 px? Trận giả nay thả theo (x, y+4).
+5. Lợi có thật không: người viết báo vòng đủ 2 quả 92 → 122 trên 458 cảnh của BÀN CŨ, đã nhìn cùng bộ cảnh nhiều lần. Tự đo tắt / bật trên cảnh CHƯA dùng để chỉnh: 013513 014633 015302 013827 (lô 25), bàn mới, khoảng 40 cảnh. Báo vòng đủ 2 quả (quả cuối điểm >= 0,08), quả cuối <= 0,35 s, gốc nối, trúng, dính, hết đường, số bom tốn cho mỗi máy trúng.
+6. `bang_chac` (không băng qua ô sắp nổ khi chỗ đứng còn yên) có làm mất đòn / farm chậm không?
+7. Tắt bốn công tắc + `thoat_dung` = y hệt 4ce5876 không? Sáu ca bàn tay ghim công tắc tắt: có ca nào thật ra là báo nguy không?
+8. Có lỗi NẶNG nào chặn đánh lô TẬP không? CÓ / KHÔNG.
+
+LUẬT SOI
+- Đề bài / thiết kế im lặng KHÔNG có nghĩa là được phép: chỗ không nói thì xét theo điều người chơi pro kỳ vọng. Xếp mức nặng theo tác động trong trận, không theo việc đề có nhắc hay không.
+- Soi cả cái "đạt" và trận THẮNG: thắng chậm, món xịt, bom phí, nước đi thừa đều là lỗi. Kiểm lỗi lô trước đã hết THẬT chưa bằng số.
+- Mỗi phát hiện đánh số, ghi: file:dòng | mức NẶNG (sai cách chơi, chết, sai số đo, sai thước) / VỪA (chạy đúng nhưng phí, chậm, khó sửa) / GỢI Ý | lý do + số thật (trận, giây) | cách sửa đề xuất. KHÔNG tự sửa.
+- Không có lỗi mới thì phải nói đã soi những gì.
+- Trước KẾT LUẬN, mục "GẠT RA NGOÀI": mọi thứ bạn không soi hoặc không kiểm được, mỗi thứ một dòng kèm lý do. Rỗng nghĩa là không gạt gì.
+
+LUẬT AN TOÀN
+- CHỈ ĐỌC code và bản ghi. Không sửa file nào ngoài báo cáo. Không commit git.
+- KHÔNG chạy gì đụng game, không gửi phím / chuột, không mở socket /tmp/sacnuoc_*, không chạy danh_lo.py / phong_lo.py / truoc_tran.py / vong_pro.py --choi.
+- Lệnh nặng (phát lại, bàn tay) qua do_dac/nang.sh, MỖI LỆNH CHẠY XONG LÀ THOÁT: không giữ phiên python -i trong nang.sh (giữ khoá chung, tool không đánh được lô).
+  nang.sh đứng chờ quá 2 phút thì làm phần đọc code trước rồi quay lại; không chạy lệnh nặng ngoài nang.sh.
+- Script tạm ở thư mục con mới dưới /private/tmp, chạy python -I, không đặt tên trùng module dự án. Đừng in nguyên văn log / bản ghi.
+- PY = ~/SacNuocAutoClick/.venv/bin/python.
+
+BÁO CÁO: tai_lieu/phan_tich/20261223_goi2_noi_soi2.md (tối đa ~40 dòng). VIẾT FILE SỚM (sau 1–2 câu đầu) rồi bổ sung từng câu (tài khoản có thể hết lượt giữa chừng).
+Cuối báo cáo: mục GẠT RA NGOÀI, rồi KẾT LUẬN: (A) giữ / (B) giữ nhưng phải sửa thêm (liệt kê theo mức nặng) / (C) lùi về nền (tắt bốn công tắc). Dòng cuối cùng: <!-- DU -->
