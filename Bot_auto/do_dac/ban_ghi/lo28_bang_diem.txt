@@ -1,0 +1,106 @@
+Gộp 20261224_020128 · BN 179.968 s · SẠCH: trễ p50 / p95 11 / 14 ms, lệch p95 18 px, im gói lâu nhất 0.07 s, máy chủ sửa vị trí 1 lần, đứt mẫu > 60 ms 0 lần (lâu nhất 0 ms)
+  THIẾU MẪU TÚI · giây 52.834
+Gộp 20261224_020441 · BN 148.290 s · SẠCH: trễ p50 / p95 11 / 13 ms, lệch p95 20 px, im gói lâu nhất 0.06 s, máy chủ sửa vị trí 0 lần, đứt mẫu > 60 ms 0 lần (lâu nhất 0 ms)
+  THIẾU MẪU TÚI · giây 28.34, 38.741
+Gộp 20261224_020722 · BN 180.032 s · SẠCH: trễ p50 / p95 10 / 14 ms, lệch p95 20 px, im gói lâu nhất 0.06 s, máy chủ sửa vị trí 0 lần, đứt mẫu > 60 ms 0 lần (lâu nhất 0 ms)
+
+BN bộ nhớ · GH ghép lệnh với bản ghi · TK bot tự khai. Giây và % thời gian lấy trung vị.
+                                                             GỘP
+
+[KẾT QUẢ]
+BN Thắng suy từ cờ gục                              1/3 (33.3 %)
+BN Mình gục                                          0/3 (0.0 %)
+BN Máy chết                                        8 (2.67/trận)
+BN Mình chạm khi máy gục                           7 (2.33/trận)
+BN Máy khác chạm                                   0 (0.00/trận)
+BN Chưa rõ ai hạ                                   1 (0.33/trận)
+BN Giây mình hạ máy đầu                              53.23 (n=3)
+BN Giây thắng                                       148.29 (n=1)
+
+[TẤN CÔNG]
+BN CHÍNH · nhốt do bom mình / phút     2.71 (23 lần / 8.47 phút)
+BN Nhốt · mình                                    23 (7.67/trận)
+BN Nhốt · máy                                     18 (6.00/trận)
+BN Nhốt · chung                                    3 (1.00/trận)
+BN Nhốt · mồi                                      2 (0.67/trận)
+BN Nhốt · chưa rõ                                  9 (3.00/trận)
+BN Bào khiên do bom mình / phút         1.06 (9 lần / 8.47 phút)
+BN Bào · mình                                      9 (3.00/trận)
+BN Bào · máy                                       3 (1.00/trận)
+BN Bào · chung                                     3 (1.00/trận)
+BN Bào · mồi                                       0 (0.00/trận)
+BN Bào · chưa rõ                                   5 (1.67/trận)
+GH Máy dính · tranh chấp đòn                       0 (0.00/trận)
+BN Nhốt → gục / mọi nhốt                           8/55 (14.5 %)
+BN Nhốt → gục (s)                                     1.02 (n=8)
+BN Mình chạm hạ / mọi nhốt                         7/55 (12.7 %)
+BN Nhốt → mình chạm hạ (s)                            1.05 (n=7)
+TK Chạm chết / lần nhắm                            8/16 (50.0 %)
+
+[NỐI BOM]
+GH Gốc múa đã nối                                32/188 (17.0 %)
+GH Lệnh múa rơi                                    1 (0.33/trận)
+GH Quả cuối ≤ 0,35 s                              15/40 (37.5 %)
+GH Đời quả cuối (s)                                  0.37 (n=40)
+GH Quả cuối phủ mới                               20/40 (50.0 %)
+GH Mọi quả nối ≤ 0,35 s                           15/52 (28.8 %)
+GH Đời mọi quả nối (s)                               0.42 (n=52)
+GH Mọi quả nối phủ mới                            27/52 (51.9 %)
+GH Phủ mới · chỉ lệnh đúng ô                      27/52 (51.9 %)
+GH Ghép lệch một ô                                 0 (0.00/trận)
+GH Quả nối vào gốc máy                            17 (5.67/trận)
+GH Lệnh nối rơi                                    0 (0.00/trận)
+GH Có bóng, chưa xác nhận nối                      1 (0.33/trận)
+TK Vòng 1 / 2 / ≥3 quả                               29 / 12 / 0
+
+[GIỮ MẠNG]
+BN DÍNH                                            0 (0.00/trận)
+BN Bị nhốt                                         0 (0.00/trận)
+BN Mất khiên tự động                               0 (0.00/trận)
+BN Dính ghép từng lượt (phân nguồn)                0 (0.00/trận)
+BN Dính do bom mình                                0 (0.00/trận)
+BN Dính do bom máy                                 0 (0.00/trận)
+BN Dính chưa rõ                                    0 (0.00/trận)
+BN Hết đường (chưa đo)                                         —
+TK Hết đường tự khai                               4 (1.33/trận)
+BN Kim trừ kèm thoát                               0 (0.00/trận)
+BN Chết trước khi kịp Kim                          0 (0.00/trận)
+BN Thoát không trừ Kim                             0 (0.00/trận)
+TK Pet cứu                                         0 (0.00/trận)
+
+[NHỊP]
+BN Thời lượng hợp lệ (s)                            179.93 (n=3)
+BN % thời gian có bóng mình                          89.87 (n=3)
+BN Đứng yên tổng (s)                                 14.65 (n=3)
+BN Đứng yên lâu nhất (s)                              3.43 (n=3)
+BN Giây máy dính bom mình đầu tiên                   12.71 (n=3)
+TK Giây đòn đầu ngoài farm                           23.35 (n=3)
+
+[MÓN] Dùng theo túi BN, trừ đổi đồ. Nguồn đầu dòng áp dụng cho hiệu quả.
+BN Lò xo                 Gộp dùng 1 · ích 1 (100.0 %) · phí 0 · chưa rõ 0
+BN Khiên đội             Gộp dùng 0 · ích 0 · phí 0 · chưa rõ 0 · hết trong tia 0
+BN Khiên                 Gộp dùng 5 · ích 3 (60.0 %) · phí 2 · chưa rõ 0 · hết trong tia 0
+BN Keo dính              Gộp dùng 8 · ích — · phí — (chưa đo)
+GH Bóng điều khiển       Gộp dùng 9 · có nổ 9 · ích 0 (0.0 %) · gặp khiên 4 · phí 5 · chưa rõ 0 · cùng mẫu 0 · nhốt 0 · chỉ bào 0 · có tranh chấp 0 · tự dính 0
+GH Đinh bẫy              Gộp dùng 9 · có nổ 9 · ích 8 (88.9 %) · gặp khiên 0 · phí 1 · chưa rõ 0 · cùng mẫu 3 · nhốt 8 · chỉ bào 0 · có tranh chấp 0 · tự dính 0
+GH Phi tiêu              Gộp ném 0 · có nổ 0 · nổ do tiêu 0 · ích 0 · gặp khiên 0 · phí 0 · chưa rõ 0 · cùng mẫu 0 · nhốt 0 · chỉ bào 0 · có tranh chấp 0 · tự dính 0
+BN Nhân sâm              Gộp dùng 3 · ích — · phí — (chưa đo) · trước 5 s 3/3 · giây [0.227, 0.165, 0.241]
+BN Radar                 Gộp dùng 17 · ích — · phí — (chưa đo) · trước 5 s 2/3 · giây [1.768, 31.5, 61.1, 92.884, 123.109, 152.734, 2.308, 32.015, 61.349, 91.273, 124.565, 6.092, 36.366, 65.907, 95.832, 125.182, 154.99]
+BN Khiên tự động         Gộp dùng 0 · ích — · phí — (chưa đo)
+BN Khoan                 Gộp dùng 9 · ích — · phí — (chưa đo) · trước 5 s 3/3 · giây [0.535, 1.159, 1.46, 0.466, 1.082, 1.399, 0.55, 0.858, 5.774]
+BN Vỏ chuối              Gộp dùng 1 · ích — · phí — (chưa đo)
+BN Kim                   Gộp dùng 0 · ích 0 · phí 0 · chưa rõ 0
+BN Bẫy chuột             Gộp dùng 0 · ích — · phí — (chưa đo)
+BN Kính soi              Gộp dùng 0 · ích — · phí — (chưa đo) · trước 5 s 0/3 · giây []
+BN Khiên tự động đôi     Gộp dùng 0 · ích — · phí — (chưa đo)
+BN Món mang mà không dùng (chỉ trận sạch)
+    20261224_020128 Khiên đội, Phi tiêu, Khiên tự động, Vỏ chuối, Kim, Bẫy chuột, Kính soi, Khiên tự động đôi
+    20261224_020441 Lò xo, Khiên đội, Phi tiêu, Khiên tự động, Vỏ chuối, Kim, Bẫy chuột, Kính soi, Khiên tự động đôi
+    20261224_020722 Lò xo, Khiên đội, Phi tiêu, Khiên tự động, Kim, Bẫy chuột, Kính soi, Khiên tự động đôi
+
+Dấu SHA-256 của thước
+quy_tac.json 4314f55ab5b25c29a1742968a0f6855db4ed496cfc1f99f79eb9561c5ccdf4f6
+bang_diem.py 584c0e0a6db1f77ffefabb27308b3581f850895004d22158e435b7ac4f3d8059
+sach_mang.py acc198f40ebb5085624d539a3988b93bd8acd25bf18de4479585b0f4d0b18dc5
+ghi.py 8a1dbbee7e2eccf0dc078d62ecc13b4f893a45d2a33a9e456922c6e791111dfe
+doc_game.py a2fcede81ce9d6c334ce8a549af632dba3298cd2c66bf692dcb99071a3b24995
