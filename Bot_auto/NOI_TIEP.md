@@ -1,6 +1,74 @@
-# NỐI TIẾP · não chuyên nghiệp HLM36 · cập nhật 24/12/2026 05:45 (các mục "16:30" → "24/12 05:45 HẾT VIỆC QUA ĐÊM" và "NGƯỜI DÙNG ĐÃ TRẢ LỜI 4 CÂU" trong khối 14:45 là mới nhất)
+# NỐI TIẾP · não chuyên nghiệp HLM36 · cập nhật 24/12/2026 10:15 (đọc mục "TÓM TẮT ĐỂ COMPACT" ngay dưới; các mục cũ chỉ để tra)
 
 Đọc file này trước, rồi [CLAUDE.md](../CLAUDE.md) và [CHOT.md](CHOT.md) (mục 3; mục 4 các dòng 21–22/12 về nửa ô). Bản trước: `git show 40bbca6:Bot_auto/NOI_TIEP.md` (từng mốc giờ đêm 21 → sáng 22/12).
+
+## ★★★★★★★ TÓM TẮT ĐỂ COMPACT · 24/12/2026 10:15 · PHẦN "ĐI TRÊN ĐƯỜNG NÂNG CAO" TẠM XONG → CHUYỂN SANG NỐI BOM · đọc mục này TRƯỚC, các mục cũ bên dưới chỉ để tra
+
+**Người dùng chốt 24/12 ~10:10 (nguyên văn):** "được rồi tôi nghĩ đổi task qua nối bom được rồi,giờ nhé tóm tắt toàn bộ vào file để tôi compact" (sau khi tự ngồi xem trận tập 8). → Phần đi tạm đủ, KHÔNG sửa tiếp phần đi lúc này. Việc kế: **NỐI BOM TRÊN ĐƯỜNG NÂNG CAO**, người dùng DẠY (23/12 ~21:45: "nối trên ray tôi dậy sau"; "Mấy cái item tôi chỉ sau cùng với nối bom"). Tư duy trước, làm sau: hỏi người dùng cách nối họ muốn (có HÌNH trận thật, option 2–4 đáp án), ghi `CHOT.md`, họ duyệt rồi mới code. Mọi điều đã chốt: `CHOT.md` khối "★ ĐI THEO ĐƯỜNG NÂNG CAO NHƯ ĐI TRÊN RAY" (các dòng "SAU LÔ 28" 24/12 là mới nhất).
+
+### 1. Code đang ở đâu (4 nhánh; CHƯA đẩy GitHub)
+| Nhánh | Mã | Là gì |
+|---|---|---|
+| `bot-auto` (cây chính `/Users/duy/Toolbomber`) | xem `git log` | ghi chú, thước `cham/`, bản ghi, slide. Não ở đây là NÃO NỀN, CHƯA có ray |
+| `noi-ray` | `1b89389` | bản đã đánh LÔ 28 (ray `1f123b9`) |
+| `noi-ray-sau28` | `272c7e4` | **bản đã đánh LÔ 29 = NỀN CHO BƯỚC NỐI**; cây `/Users/duy/Toolbomber/.claude/worktrees/noi-ray` đang mở nhánh này |
+| `di-ray` | `56bf509` | ruột ray (`nao_pro/ray.py`, `lai_ray.py`, `ray_loi.c`…); cây `.claude/worktrees/di-ray`. Người dựng chép ray từ đây sang nhánh ghép |
+- **GitHub CHƯA đẩy** (`bot-auto` hơn `origin` ~190 commit; ba nhánh kia chưa có trên GitHub). Người dùng chọn "Đẩy lên bây giờ" lúc 06:20 nhưng lệnh bị chế độ tự động của Claude Code CHẶN ("rò rỉ thông tin nhạy cảm": kho có file mật khẩu nick), kể cả sau khi họ bấm cho phép. Không lách. Cần người dùng tự chạy `cd /Users/duy/Toolbomber && git push origin bot-auto di-ray noi-ray noi-ray-sau28` hoặc thêm quy tắc quyền Bash rồi bảo chạy lại. **iCloud đã đồng bộ** (`bash dong_bo_icloud.sh day`, 06:25; đã thêm `Bot_auto/tai_lieu/di_ray/` và `mat_do_lo27/` vào danh sách).
+- Chưa gộp nhánh ghép vào `bot-auto`. Khi làm bước nối: làm tiếp trên `noi-ray-sau28` (hoặc nhánh mới từ nó); ray sửa trên `di-ray` rồi chép sang.
+- **Chạy trận** (trận tập / lô; qua cổng trận, tự đợi việc nặng xong): `cd /Users/duy/Toolbomber/.claude/worktrees/noi-ray/Bot_auto && CONG_CHO=3600 RAY_BAT=1 python3 do_dac/chay_roi.py /Users/duy/Toolbomber/Bot_auto/do_dac/ban_ghi/<tên>.log bash /Users/duy/Toolbomber/Bot_auto/do_dac/cong_tran.sh $HOME/SacNuocAutoClick/.venv/bin/python -u nao_pro/vong_pro.py --choi 10274 --so 1` (lô: `--so 3`); xong `cd /Users/duy/Toolbomber/Bot_auto`, chép bản ghi `…_pro.jsonl.gz` từ cây noi-ray về `do_dac/ban_ghi/`. Đầu trận log `ray_bat` phải ghi `loi_c: C`. Trận ĐẦU mà mạng không sạch (im gói ≥ 1 s) thì `vong_pro` tự dừng: đánh lại. Game HLM36 PID 10274 đang mở ở sảnh.
+- **Chấm:** `do_dac/nang.sh ~/SacNuocAutoClick/.venv/bin/python cham/do_ray.py --tran <6 số giờ>…` (% trên đường; `--ca 400` in mọi khúc rời đường) · `~/SacNuocAutoClick/.venv/bin/python cham/dung_yen.py <bản ghi>…` (đứng yên + LẮC; trận không có `ray_bat` thì `tệp.gz:GIÂY`) · `do_dac/nang.sh … -B cham/bang_diem.py <bản ghi>…` (dính, thắng, nối, món; bỏ trận mạng không sạch).
+- **Công tắc đang bật ở bản lô 29:** ray: `QUAY_GIUA_DOAN`, `KET_QUA_LAN` (`VACH_CUT` 26), `GIU_LUI`, `LEN_TRUOC`, `DOI_SUA` (tắt: `LEN_GIU`); não: `thuloi`, `tuantiep`, `camke` (giữ đích), `santhat` (ngoại lệ cửa "bom bịt"), `lechtreo`; tắt từng cái bằng `RAY_BO=tên`. **Khoá `noi` (nối trên ray) vẫn TẮT**: nối hiện do bộ lái cũ lái.
+
+### 2. Kết quả (thước `cham/do_ray.py` bản sua4; mọi lô: 4 máy Cực khó, Thuyền Chiến 15)
+| | Lô 26 | Lô 27 | Lô 28 (`1b89389`) | Lô 29 (`272c7e4`) |
+|---|---|---|---|---|
+| % thời gian trên đường nâng cao | 24,8 | 45,5 | **69,7** (72,4 / 63,2 / 71,6) | **68,0** (60,9 / 73,2 / 69,6) |
+| Đứng yên % | 4,9 | 1,9 | 2,4 | 1,6 |
+| Lắc tại chỗ % | 7,1 | 12,8 | 5,6 | 8,6 (12,3 / 7,8 / 5,7) |
+| Ở liền một ô > 0,3 s % | 23,5 | 17,5 | 13,8 | 21,2 |
+| Dính / bị nhốt | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+| Thắng | 0 / 4 | 1 / 3 | 1 / 3 | 0 / 2 trận sạch (trận 3 mạng im gói 1,55 s) |
+| Máy chết / trận | 1,75 | 2,67 | 2,67 | 1,5 |
+| Gốc múa đã nối | 21,8 % | 22,6 % | 17,0 % | 14,7 % |
+| Khiên tay (dùng · ích) | – | 2 · 2 | 5 · 3 | 2 · 2 |
+| Đinh · Phi tiêu · Bóng điều khiển (dùng · trúng) | 12 · 11; 1 · 0; 12 · 1 | 9 · 9; 0; 9 · 0 | 9 · 8; 0; 9 · 0 | 6 · 6; 1 · 1; 6 · 0 |
+- Trận tập (một trận mỗi bản): tập 4 `c9153b4` 73,7 % · tập 5 `2b114d0` 70,2 % (đứng 10,5 %: lỗi lõi 25 px) · tập 6 `1b89389` 66,6 % · tập 7 `272c7e4` 66,7 %, thắng, lắc 5,0 % · tập 8 `272c7e4` (người dùng ngồi xem, 10:03) 68,1 %, đứng 2,1 %, lắc 6,9 %, dính 0, 2 máy chết.
+- File: `do_dac/ban_ghi/lo28_thuoc_sua4.txt`, `lo28_bang_diem.txt`, `lo29_thuoc.txt`, `lo29_bang_diem.txt`, `lo2627_thuoc_sua4.txt`, `tap_ray_N.log / _thuoc.txt / _bang_diem.txt`; bản ghi lô 28: `20261224_020128 / 020441 / 020722`; lô 29: `20261224_092223 / 092537 / 092850`; tập 7, 8: `081804`, `100329`. Slide lô 28: `tai_lieu/lo28_ket_qua.pdf` (11 trang; in TRƯỚC khi sửa thước nên ghi 68,7); video `tai_lieu/di_ray/lo28_20giay.mp4`; trang hỏi `tai_lieu/hoi_vach_ngan.pdf`.
+- **Kết luận phần đi:** đạt "đi trên đường 60–75 %" và "dính 0"; "không đứng yên" CHƯA đạt hẳn (đứng + lắc 8–10 %). Lô 29 không hơn lô 28: đứng giảm nhưng lắc tăng (bot chờ lửa mà chỉ nhảy 10–20 px dù còn chỗ đi dài). Người dùng đã xem trận và chấp nhận chuyển sang nối.
+
+### 3. Điều mới đo / chốt trong đêm 23 → sáng 24/12
+- **LÕI 25 PX của bom vừa thả** (`tai_lieu/phan_tich/20261224_luat_25px.md`; hai người đo độc lập: 17 / 17 và 27 / 27 lượt bị chặn đúng 25 px): thân đã ra khỏi ô vuông ±25 px quanh tâm bom thì KHÔNG vào lại được dù khung còn chạm ô bom. Đã vào ray (mạng đường + lõi C), não (`Mang.dam_loi`), bàn mô phỏng `nao_pro/do/va_vat.py` (`VA_VAT=1`; `VA_LOI=0` = luật cũ). Chưa viết vào B1 của `tai_lieu/thiet_ke/di_theo_ray.md`.
+- Người dùng chọn 24/12: (a) đích đổi lúc đang chạy giữa đoạn → **quay đầu ngay** (thay chốt cũ); (b) vạch đang đứng cụt hai đầu mà phải chờ → **băng qua giữa ô**; (c) đoạn vạch còn đi được quá ngắn (dưới ~nửa ô) → "chọn A nhé" = cũng **đi qua lại ngang qua giữa ô** (`VACH_CUT` 26). Ngoài các ca này đợi vẫn phải ở TRÊN VẠCH, không đứng, tia không là lý do vào giữa ô.
+- **Thước:** `cham/do_ray.py` bản **sua4** (mép dải ± 0,01 vì sai số số thực; định nghĩa dải không đổi; số nền đã đo lại ở bảng trên). Thước mới `cham/dung_yen.py`: đứng yên (≤ 1 px trong ±40 ms, từ lúc `ray_bat`) + LẮC (định nghĩa Codex: ba lượt liền cùng trục đảo chiều hai lần, mỗi lượt ≥ 2 px và ≤ 0,5 s, trong khung 20 px). `cham/README.md` có số nền.
+- Cổng trận `do_dac/cong_tran.sh`; bộ canh CPU `do_dac/giu_cpu.py --so 4 --tran 50` (người dùng: CPU ≤ 50 %; đã hết giờ ~09:47, có việc nặng thì bật lại: `python3 do_dac/chay_roi.py do_dac/ban_ghi/giu_cpu_dem.log python3 do_dac/giu_cpu.py --so 4 --tran 50 --gio 10`).
+
+### 4. Soi (đủ 3 vòng: muốn soi tiếp phải bàn với người dùng)
+- Codex vòng 3 trên bản lô 28 (`tai_lieu/phan_tich/20261224_noi_ray_code_soi4_codex.md`, có phán quyết): kết luận (B) giữ, phải sửa #60 (nhớ quãng lùi), #61 (tuyến thoát ảo xuyên lõi 25 px), #62 (cấm phím oan sát lõi) trước khi dạy nối. **Cả ba ĐÃ sửa trong bản lô 29** (ray `e8e73eb`, não `cd6e88e`; ca kiểm X40, X43, X44, R27) nhưng CHƯA ai soi lại bản lô 29. Phiên Codex `01a2a358-fe01-7151-8988-571fca5867c2` (hết lượt tới 07:42 ngày 24/12, nay đã có lại); lệnh nối phiên trong skill `codex-soi` + mục 7 cũ.
+- Agent soi thay (`20261224_noi_ray_code_soi3.md`, mục 51–54) và phân loại khúc rời đường lô 28 (`20261224_lo28_ngoai_duong.md`, mục 80–88): 116,7 s ngoài đường = nối (bộ lái cũ) 26,1 · được phép 19,6 · lệch lúc rẽ 17,5 · vạch cụt / hành lang 13,3 · còn lại vụn. Sửa 81 / 82 / 83 chỉ bớt ~0,5 điểm.
+- Mổ lắc lô 29: `tai_lieu/phan_tich/20261224_lo29_lac.md`; mổ đứng yên lô 28: `20261224_lo28_dung_yen.md`.
+
+### 5. NỢ PHẦN ĐI (đã ghi, CHƯA sửa; chỉ làm khi người dùng bảo)
+- Lắc: chờ lửa thì chạy hết quãng trống rồi mới quay; băng qua giữa ô thì sang hẳn vạch bên kia; đổi chiều xong phải đi đủ một quãng (31,9 / 37,1 s lắc lô 29 là lúc còn ≥ 60 px đường thẳng an toàn).
+- Rẽ 8–9 lần / giây (phần lớn nằm trong tuyến ray; mỗi lần ~11 ms ngoài dải); cú nhích 6 px giữa hai vạch dọc song sinh; đầu tuyến không gấp vẫn chạy giữa ô (~7 s / 186 s phát lại); `_qua_o` rộng hơn quy tắc; đợi ở giữa ô tăng trên bàn (13,6 → 20 %).
+- Ca kiểm RAY-52 SAI (060434 từ 121 lắc 0,82 s; ca nhạy giờ bắt đầu, nên đo trên lưới 80 giờ). `kiem_ray` 2c sai từ trước; hai ca bàn tay "ném dọc từ 19,4 px" nhạy tải máy.
+- #53 ngoại lệ `santhat` (đã nới có điều kiện, có ca X48 / X49): số "hết đường" từ nay không so thẳng với bản cũ. #11 (nhánh gọi khiên bậc 2 là code chết), #36 (nhãn chủ lái), cửa đặt khi có máy sát bên (212222 giây 49), giờ tính R7 vượt 1,5 ms ở 11 / 2.470 lần, mẫu → phím p99 ~11–12 ms.
+- Thước: chưa cộng "băng qua giữa ô được phép" (sự kiện `ray_lan` có `tu`, `den`); tách DỞ / HẾT; bộ đếm `nao/mo_xe.py`; tổng kết cuối trận đếm cả khiên tay. Slide lô 28 còn số cũ 68,7.
+- Bóng điều khiển 0 trúng suốt các lô; món + nối người dùng dạy cùng lúc.
+- Máy: `nao_pro/bang_theo_doi.py` PID 71197 chạy hơn 30 giờ, có lúc ăn ~60 % một nhân (không phải việc của đêm nay, chưa đụng: hỏi người dùng). Mạng sáng 24/12 chập chờn (im gói 6,6 s / 1,5 s làm huỷ hai lần đánh lô 29).
+
+### 6. NỐI BOM: hiện trạng để bắt đầu
+- Hiện nối do BỘ LÁI CŨ lái (ra khỏi đường nâng cao khoảng 7 % thời gian); khoá `noi` của ray tắt. Số nối tụt từ khi có ray: gốc múa đã nối 22,6 % (lô 27) → 17,0 % → 14,7 %; trên bàn 187 cảnh: nền 34 %, bản lô 29 30,4 %.
+- Code nối trên ray đã viết một phần từ 23/12 (bước 4–5 của `tai_lieu/thiet_ke/ke_hoach_noi_ray.md`; `nao_pro/ray_nao.py` phần `noi`, hẹn `hen=`, `dat=`, ca RAY-V1 chưa đạt) rồi DỪNG theo lời người dùng. Thiết kế: `tai_lieu/thiet_ke/di_theo_ray.md` mục B7.6. Câu hỏi còn mở với người dùng: A8 (2 hay 3 quả gốc), cách nối họ muốn trên vạch, cách dùng món.
+- Bước đầu sau compact: đọc CHOT (mục nối / gói 2), `ke_hoach_noi_ray.md` bước 4–5, số nối các lô; làm slide PDF ngắn có hình trận thật hỏi người dùng cách nối; chưa code.
+
+### 7. Agent và phiên (nối tiếp bằng SendMessage theo mã; mọi agent Opus high; tất cả ĐANG DỪNG, không còn gì chạy)
+| Việc | Mã |
+|---|---|
+| Người dựng phần ghép não (`noi-ray`, `noi-ray-sau28`) | `a29deee02feb8a06b` |
+| Người sửa ray (`di-ray`; bàn giao `tai_lieu/ban_giao/ray_goi1c_ban_giao.md` mục 13–16) | `af5afb2b9de10bf5c` |
+| Người soi (ruột ray, phần ghép, khúc rời đường) | `a354eafa19313158f` |
+| Agent slide (nguồn `tai_lieu/slide_nguon/lo28/`) | `ad903e90753f17b7c` |
+| Codex soi phần ghép | phiên `01a2a358-fe01-7151-8988-571fca5867c2` |
 
 ## ★★★★★★ CẬP NHẬT 23/12/2026 14:45 (giờ thật) — NGƯỜI DÙNG: "CỨ LÀM, LÁT BÁO CÁO + HỎI MỘT SLIDE"; phát hiện mới về VA VẬT; đọc mục này TRƯỚC
 
