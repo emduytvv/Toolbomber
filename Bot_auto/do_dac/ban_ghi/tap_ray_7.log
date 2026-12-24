@@ -1,0 +1,963 @@
+08:17:49 [cong] giu cho 1
+08:17:49 [cong] giu cho 2
+08:17:49 [cong] giu cho 3
+08:17:49 [cong] giu cho 4
+08:17:49 [cong] giu cho 5
+08:17:49 [cong] giu cho 6
+08:17:49 [cong] da giu du cho; doi khoa dang danh trong
+08:17:49 [cong] khoa trong sau 0 s; chay: /Users/duy/SacNuocAutoClick/.venv/bin/python -u nao_pro/vong_pro.py --choi 10274 --so 1
+[ WARN:0@0.029] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/.claude/worktrees/noi-ray/treo/mau/shop/kim__anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.029] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/.claude/worktrees/noi-ray/treo/mau/shop/kim__ten.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.038] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/.claude/worktrees/noi-ray/bot2000/mau_sukien2.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.038] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/.claude/worktrees/noi-ray/bot2000/mau_sukien2_b.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.038] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/.claude/worktrees/noi-ray/bot2000/mau_nhom_sukien.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.038] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/.claude/worktrees/noi-ray/bot2000/mau_level_cuc_kho.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.046] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/.claude/worktrees/noi-ray/train/mau/dong_gd10_so.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.046] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/.claude/worktrees/noi-ray/train/mau/ban_do_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.046] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/.claude/worktrees/noi-ray/train/mau/phong_gd10_anh.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.047] global loadsave.cpp:279 findDecoder imread_('/Users/duy/Toolbomber/.claude/worktrees/noi-ray/train/mau/phong_xk3_anh.png'): can't open/read file: check file path/integrity
+08:17:51 ô mật khẩu: mực trước 0.077 sau 0.367 (cần tăng >= 0.04)
+08:17:53 ô nhập mật khẩu: điểm tối trước 0 sau 44 (cần tăng >= 36)
+08:17:53 nhận phòng vừa tạo R443
+08:17:53 đã tạo phòng Đấu trường CÓ KHOÁ (bộ nhớ: locked = true)
+08:17:57 [dựng phòng] đã chọn map Thuyền Chiến 15
+08:18:04 phòng đo: 4 máy cuc_kho
+08:18:04 PHÒNG CỦA LÔ: phòng R443 khoá, mình + 4 máy, Cực khó, Thuyền Chiến 15
+08:18:04 xác minh trước trận: phòng R443 khoá, mình + 4 máy, Cực khó, Thuyền Chiến 15
+08:18:04 trận: bản code ee52a912, bản ghi 20261224_081804_pro.jsonl.gz
+08:18:05 vào trận, bản ghi 20261224_081804_pro.jsonl.gz; ô đồ 1-8 ['spring', 'tshield', 'shield', 'glue', 'remote', 'pin', 'dart', 'ginseng'], Radar 6, Kính 1
+08:20:59 hết trận giờ 170.6: dính 0, nuốt phím 0, 15021 nhịp, mẫu→phím p50 3.9 p99 11.6 lớn nhất 25 ms, tính p50 3.6 ms
+08:21:07 về phòng: True
+08:21:07 Khiên tự động mất 0 (= dính thật), bị nhốt 0
+08:21:07 MẠNG (cham/sach_mang.py): SẠCH: trễ p50 / p95 11 / 13 ms, lệch p95 20 px, im gói lâu nhất 0.07 s, máy chủ sửa vị trí 0 lần, đứt mẫu > 60 ms 0 lần (lâu nhất 0 ms)
+08:21:09 ĐÃ VỀ SẢNH (bộ nhớ: sảnh, không hộp thoại)
+
+=== 20261224_081804_pro.jsonl.gz · 170.6 s · hết: xong
+  MÌNH dính 0: []
+  Khiên tự động bị trừ lúc giây: []
+  QUẢ NỐI THEO VÒNG: 31, phủ máy ở ô sạch 31 (100 %), p = 0: 0; giữ Keo: tự giẫm 0 lần
+  ĐINH: đặt 3, có bom nổ 3, XỊT 0; bỏ đòn: []
+  MÁY dính (khiên + nhốt) theo nguồn {'minh': 14, 'chung': 4, 'moi': 1, 'may': 6, 'khong_ro': 4}; trong đó nhốt {'minh': 9, 'chung': 2, 'moi': 0, 'may': 4, 'khong_ro': 4}; từng máy {'Ghost': 7, 'Go Ril': 9, 'Kong Kong': 7, 'Zom Kang': 6}
+  máy chết [(93.1, 'Zom Kang'), (163.1, 'Kong Kong'), (170.6, 'Go Ril'), (170.6, 'Ghost')]; bóng mình 144; báo trước các lần dính có phần mình [0.27, 0.33, 0.33, 0.34, 0.36, 0.4, 0.4, 0.43, 0.43, 0.47, 0.49, 0.53, 2.84, 2.84, 2.97, 2.97, 2.97, 2.97, 2.97]
+  ĐÒN: kiểu | ra | nổ | trúng máy nhắm | trúng máy bất kỳ | báo trước dự tính → thật (trung vị) | dư của mình (nhỏ nhất)
+    bit_loi    |   1 |   1 |   0 |   0 | 2.62 → 2.64 | 2.326
+    farm       |  39 |  39 |   0 |   6 | 2.98 → 2.96 | 0.0
+    kich_dich  |   2 |   2 |   0 |   0 | 0.52 → 0.56 | 0.213
+    mua        |  66 |  66 |   0 |  14 | 2.97 → 2.97 | 0.0
+    noi_1      |   1 |   1 |   1 |   1 | 0.21 → 0.27 | 0.657
+    noi_nhieu  |   1 |   1 |   1 |   1 | 0.48 → 0.53 | 0.221
+    vong1      |   2 |   2 |   0 |   1 | 0.35 → 0.38 | 0.06
+    vong2      |  29 |  28 |   0 |   7 | 0.38 → 0.42 | 0.043
+  múa cách máy <= 4 ô sau pha farm: 38/66; đòn từ chỗ đứng sẵn 25/36; khiên máy mất do mình 8, theo máy (có phần mình?) {('Kong Kong', False): 1, ('Zom Kang', False): 1, ('Kong Kong', True): 1, ('Zom Kang', True): 1, ('Ghost', True): 3, ('Go Ril', True): 3}
+  MÓN dinh: 3 đòn, trúng 3 (khiên 1, nhốt 6) [(30.26, 1.92, 1.59, 4, 0.02, [('Kong Kong', 'nhot'), ('Kong Kong', 'khien')]), (46.26, 0.96, 1.06, 0, 0.06, [('Ghost', 'nhot'), ('Go Ril', 'nhot')]), (50.73, 2.36, 1.16, 0, 0.06, [('Zom Kang', 'nhot'), ('Go Ril', 'nhot'), ('Kong Kong', 'nhot')])]
+  MÓN kip: 3 đòn, trúng 0 (khiên 0, nhốt 0) [(22.14, 0.0, 0.44, 2, 0.17, []), (33.58, 0.98, 0.83, 3, 0.14, []), (39.73, 0.72, 0.93, 6, 0.16, [])]
+  bấm món {'ginseng': 1, 'drill': 4, 'radar': 9, 'remote': 3, 'pin': 3, 'glue': 3, 'shield': 2, 'tshield': 1}; theo kế hoạch nối 31/36
+  chạm: nhắm 6, chết 3
+  mình cách mép vùng nổ lúc đòn nổ (px, 35 đòn): [-11, -11, -3, -2, 2, 6, 9, 11, 11, 11, 14, 14, 14, 14, 14, 14, 15, 15, 20, 20, 20, 27, 28, 28, 28, 33, 34, 37, 39, 41, 43, 48, 52, 52, 53]
+  [  0.0] pro_duong_khong {'gio': 0.0, 'o': 182, 'vi': 'cho_hep', 'viec': 'farm'}
+  [  0.0] pro_duong_khong {'gio': 0.0, 'o': 182, 'vi': 'may_ban', 'viec': 'farm'}
+  [  0.0] pro_duong_khong {'gio': 0.0, 'o': 182, 'vi': 'may_ban', 'viec': 'farm'}
+  [  0.0] pro_duong_khong {'gio': 0.0, 'o': 182, 'vi': 'cho_hep', 'viec': 'farm'}
+  [  0.0] pro_duong_khong {'gio': 0.0, 'o': 182, 'vi': 'may_ban', 'viec': 'farm'}
+  [  0.0] pro_duong_khong {'gio': 0.0, 'o': 182, 'vi': 'cho_hep', 'viec': 'farm'}
+  [  0.4] pro_khoan_hut {'o': [0, 12]}
+  [  0.4] pro_duong_lang {'gio': 0.44, 'o': 181, 'vi': 'viec_loai', 'viec': 'khoan'}
+  [  0.5] pro_khoan {'o': [3, 12], 'sau': 0.063, 'gio': 0.54}
+  [  0.5] pro_duong_lang {'gio': 0.54, 'o': 182, 'vi': 'viec_loai', 'viec': 'khoan'}
+  [  0.9] pro_khoan {'o': [4, 12], 'sau': 0.338, 'gio': 0.93}
+  [  1.2] pro_duong_khong {'gio': 1.19, 'o': 183, 'vi': 'cho_hep', 'viec': 'nhat'}
+  [  1.6] pro_duong_khong {'gio': 1.63, 'o': 182, 'vi': 'cho_hep', 'viec': 'nhat'}
+  [  1.7] pro_duong_khong {'gio': 1.75, 'o': 181, 'vi': 'cho_hep', 'viec': 'nhat'}
+  [  1.9] pro_duong_px {'gio': 1.87, 'viec': 'nhat', 'o': 180, 'giua': 94.3, 'di': 94.3, 'them': 0.0, 'ke': None}
+  [  1.9] pro_duong_lang {'gio': 1.87, 'o': 180, 'vi': 'dung_viec', 'viec': 'nhat'}
+  [  1.9] pro_duong_khong {'gio': 1.94, 'o': 180, 'vi': 'cho_hep', 'viec': 'farm'}
+  [  2.3] pro_duong_khong {'gio': 2.28, 'o': 183, 'vi': 'cho_hep', 'viec': 'cho'}
+  [  2.3] pro_duong_px {'gio': 2.33, 'viec': 'cho', 'o': 182, 'giua': 15.0, 'di': 15.0, 'them': 0.0, 'ke': None}
+  [  2.3] pro_duong_khong {'gio': 2.33, 'o': 182, 'vi': 'het_lan', 'viec': 'cho'}
+  [  2.5] pro_duong_lang {'gio': 2.45, 'o': 167, 'vi': 'dung_ban', 'viec': 'cho'}
+  [  2.5] pro_duong_khong {'gio': 2.48, 'o': 167, 'vi': 'het_lan', 'viec': 'cho'}
+  [  2.6] pro_duong_khong {'gio': 2.58, 'o': 152, 'vi': 'het_lan', 'viec': 'cho'}
+  [  3.5] pro_duong_khong {'gio': 3.5, 'o': 167, 'vi': 'het_lan', 'viec': 'cho'}
+  [  3.6] pro_duong_khong {'gio': 3.61, 'o': 152, 'vi': 'het_lan', 'viec': 'cho'}
+  [  4.2] pro_duong_px {'gio': 4.22, 'viec': 'cho', 'o': 167, 'giua': 3.5, 'di': 3.5, 'them': 0.0, 'ke': None}
+  [  4.5] pro_duong_khong {'gio': 4.5, 'o': 167, 'vi': 'het_lan', 'viec': 'cho'}
+  [  4.6] pro_duong_px {'gio': 4.63, 'viec': 'cho', 'o': 152, 'giua': 16.3, 'di': 16.3, 'them': 0.0, 'ke': None}
+  [  4.6] pro_duong_khong {'gio': 4.63, 'o': 152, 'vi': 'het_lan', 'viec': 'cho'}
+  [  4.8] pro_duong_khong {'gio': 4.76, 'o': 167, 'vi': 'mot_quet', 'viec': 'cho'}
+  [  5.5] pro_duong_khong {'gio': 5.52, 'o': 167, 'vi': 'het_lan', 'viec': 'cho'}
+  [  5.8] pro_duong_khong {'gio': 5.77, 'o': 167, 'vi': 'mot_quet', 'viec': 'cho'}
+  [  5.8] pro_duong_khong {'gio': 5.78, 'o': 167, 'vi': 'di_vong', 'viec': 'nhat'}
+  [  5.9] pro_duong_khong {'gio': 5.88, 'o': 182, 'vi': 'cho_hep', 'viec': 'nhat'}
+  [  6.0] pro_duong_khong {'gio': 6.01, 'o': 181, 'vi': 'cho_hep', 'viec': 'nhat'}
+  [  6.1] pro_duong_khong {'gio': 6.12, 'o': 180, 'vi': 'lay_mon', 'viec': 'nhat'}
+  [  6.2] pro_duong_px {'gio': 6.23, 'viec': 'nhat', 'o': 165, 'giua': 149.2, 'di': 149.2, 'them': 0.0, 'ke': None}
+  [  6.2] pro_duong_lang {'gio': 6.23, 'o': 165, 'vi': 'dung_viec', 'viec': 'nhat'}
+  [  6.3] pro_duong_khong {'gio': 6.32, 'o': 165, 'vi': 'het_lan', 'viec': 'nhat'}
+  [  6.4] pro_duong_khong {'gio': 6.38, 'o': 180, 'vi': 'cho_hep', 'viec': 'nhat'}
+  [  6.7] pro_duong_khong {'gio': 6.74, 'o': 183, 'vi': 'cho_hep', 'viec': 'nhat'}
+  [  6.8] pro_duong_khong {'gio': 6.87, 'o': 184, 'vi': 'cho_hep', 'viec': 'nhat'}
+  [  7.0] pro_duong_px {'gio': 6.99, 'viec': 'nhat', 'o': 185, 'giua': 217.5, 'di': 217.5, 'them': 0.0, 'ke': None}
+  [  7.0] pro_duong_lang {'gio': 6.99, 'o': 185, 'vi': 'dung_viec', 'viec': 'nhat'}
+  [  7.0] pro_duong_khong {'gio': 7.03, 'o': 185, 'vi': 'het_lan', 'viec': 'cho'}
+  [  7.0] pro_duong_khong {'gio': 7.06, 'o': 185, 'vi': 'cho_hep', 'viec': 'farm'}
+  [  7.1] pro_duong_khong {'gio': 7.13, 'o': 184, 'vi': 'het_lan', 'viec': 'cho'}
+  [  7.2] pro_duong_khong {'gio': 7.25, 'o': 183, 'vi': 'het_lan', 'viec': 'cho'}
+  [  7.4] pro_duong_khong {'gio': 7.36, 'o': 182, 'vi': 'cho_hep', 'viec': 'farm'}
+  [  7.4] pro_duong_lang {'gio': 7.43, 'o': 183, 'vi': 'dung_viec', 'viec': 'farm'}
+  [  7.8] pro_duong_khong {'gio': 7.78, 'o': 181, 'vi': 'het_lan', 'viec': 'cho'}
+  [  7.8] pro_duong_lang {'gio': 7.81, 'o': 181, 'vi': 'dung_viec', 'viec': 'farm'}
+  [  8.8] pro_duong_lang {'gio': 8.81, 'o': 181, 'vi': 'dung_viec', 'viec': 'farm'}
+  [  8.9] pro_duong_khong {'gio': 8.86, 'o': 181, 'vi': 'het_lan', 'viec': 'cho'}
+  [  9.6] pro_duong_khong {'gio': 9.62, 'o': 181, 'vi': 'cho_hep', 'viec': 'nhat'}
+  [  9.7] pro_duong_khong {'gio': 9.72, 'o': 182, 'vi': 'cho_hep', 'viec': 'nhat'}
+  [  9.8] pro_duong_khong {'gio': 9.84, 'o': 183, 'vi': 'cho_hep', 'viec': 'nhat'}
+  [  9.9] pro_duong_khong {'gio': 9.89, 'o': 184, 'vi': 'lay_mon', 'viec': 'nhat'}
+  [ 10.0] pro_duong_px {'gio': 10.01, 'viec': 'nhat', 'o': 169, 'giua': 131.9, 'di': 128.9, 'them': -3.0, 'ke': -8.5}
+  [ 10.0] pro_duong_lang {'gio': 10.01, 'o': 169, 'vi': 'dung_viec', 'viec': 'nhat'}
+  [ 10.1] pro_duong_khong {'gio': 10.07, 'o': 169, 'vi': 'het_lan', 'viec': 'farm'}
+  [ 10.2] pro_duong_khong {'gio': 10.17, 'o': 168, 'vi': 'het_lan', 'viec': 'farm'}
+  [ 10.3] pro_duong_khong {'gio': 10.31, 'o': 167, 'vi': 'het_lan', 'viec': 'farm'}
+  [ 10.4] pro_duong_khong {'gio': 10.41, 'o': 152, 'vi': 'het_lan', 'viec': 'farm'}
+  [ 10.9] pro_duong_khong {'gio': 10.9, 'o': 184, 'vi': 'cho_hep', 'viec': 'farm'}
+  [ 11.0] pro_duong_khong {'gio': 11.06, 'o': 185, 'vi': 'cho_hep', 'viec': 'farm'}
+  [ 11.1] pro_duong_khong {'gio': 11.12, 'o': 184, 'vi': 'het_lan', 'viec': 'farm'}
+  [ 11.2] pro_duong_lang {'gio': 11.24, 'o': 169, 'vi': 'dung_viec', 'viec': 'farm'}
+  [ 12.3] pro_duong_lang {'gio': 12.25, 'o': 169, 'vi': 'dung_viec', 'viec': 'farm'}
+  [ 12.5] pro_duong_khong {'gio': 12.49, 'o': 169, 'vi': 'mot_quet', 'viec': 'farm'}
+  [ 12.7] pro_duong_khong {'gio': 12.73, 'o': 169, 'vi': 'het_lan', 'viec': 'cho'}
+  [ 12.8] pro_duong_khong {'gio': 12.81, 'o': 169, 'vi': 'di_vong', 'viec': 'farm'}
+  [ 12.8] pro_duong_khong {'gio': 12.85, 'o': 170, 'vi': 'het_lan', 'viec': 'farm'}
+  [ 13.0] pro_duong_khong {'gio': 12.98, 'o': 171, 'vi': 'het_lan', 'viec': 'farm'}
+  [ 13.0] pro_duong_khong {'gio': 13.04, 'o': 171, 'vi': 'lich_no', 'viec': 'farm'}
+  [ 13.1] pro_duong_khong {'gio': 13.08, 'o': 171, 'vi': 'di_vong', 'viec': 'nhat'}
+  [ 13.2] pro_duong_lang {'gio': 13.24, 'o': 155, 'vi': 'dung_viec', 'viec': 'farm'}
+  [ 13.5] pro_duong_khong {'gio': 13.54, 'o': 155, 'vi': 'het_lan', 'viec': 'cho'}
+  [ 13.8] pro_duong_khong {'gio': 13.81, 'o': 185, 'vi': 'cho_hep', 'viec': 'farm'}
+  [ 13.9] pro_duong_khong {'gio': 13.92, 'o': 184, 'vi': 'cho_hep', 'viec': 'nhat'}
+  [ 14.0] pro_duong_khong {'gio': 14.05, 'o': 183, 'vi': 'cho_hep', 'viec': 'nhat'}
+  [ 14.2] pro_duong_khong {'gio': 14.16, 'o': 182, 'vi': 'cho_hep', 'viec': 'farm'}
+  [ 14.3] pro_duong_khong {'gio': 14.28, 'o': 181, 'vi': 'cho_hep', 'viec': 'nhat'}
+  [ 14.4] pro_duong_khong {'gio': 14.4, 'o': 180, 'vi': 'het_lan', 'viec': 'nhat'}
+  [ 14.5] pro_duong_khong {'gio': 14.53, 'o': 165, 'vi': 'het_lan', 'viec': 'farm'}
+  [ 14.7] pro_duong_khong {'gio': 14.68, 'o': 150, 'vi': 'het_lan', 'viec': 'nhat'}
+  [ 14.7] pro_duong_khong {'gio': 14.7, 'o': 150, 'vi': 'noi_giua', 'viec': 'nhat'}
+  [ 14.8] pro_duong_khong {'gio': 14.83, 'o': 151, 'vi': 'noi_giua', 'viec': 'nhat'}
+  [ 14.9] pro_duong_khong {'gio': 14.93, 'o': 136, 'vi': 'noi_giua', 'viec': 'nhat'}
+  [ 15.0] pro_duong_khong {'gio': 15.04, 'o': 136, 'vi': 'di_vong', 'viec': 'nhat'}
+  [ 15.1] pro_tha_lech_khong {'gio': 15.142, 'goc': 155, 'id_goc': 21, 'tao': 33.798776541, 'o': 92, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'khong_muc_tieu'}
+  [ 15.1] pro_duong_khong {'gio': 15.14, 'o': 121, 'vi': 'di_vong', 'viec': 'cho'}
+  [ 15.2] pro_duong_lang {'gio': 15.17, 'o': 121, 'vi': 'dung_viec', 'viec': 'nhat'}
+  [ 15.2] pro_duong_khong {'gio': 15.19, 'o': 121, 'vi': 'lich_no', 'viec': 'nhat'}
+  [ 15.2] pro_duong_khong {'gio': 15.21, 'o': 121, 'vi': 'het_lan', 'viec': 'nhat'}
+  [ 15.4] pro_xet_mon {'mon': 'pin', 'o': 136, 'gio': 15.04, 'dai': 0.083, 'n': 2, 'n_dat': 0, 'bam': False, 'ly_do': 'p_thap', 'p_cu': 0.0, 'luc_cao': 0.083, 'bat': True, 'ly_do_cao': 'p_thap', 'tong_cao': 0.55, 'luc_dinh': 0.083, 'P': {'p43380': 0.55}, 'tong': 0.55, 'nhanh': ['p43380', 0.6, 121, None, -0.225], 'P_vi': {}}
+  [ 15.4] pro_duong_khong {'gio': 15.38, 'o': 106, 'vi': 'di_vong', 'viec': 'nhat'}
+  [ 15.5] pro_duong_khong {'gio': 15.52, 'o': 91, 'vi': 'het_lan', 'viec': 'nhat'}
+  [ 15.5] pro_duong_khong {'gio': 15.54, 'o': 91, 'vi': 'lay_mon', 'viec': 'nhat'}
+  [ 15.7] pro_duong_khong {'gio': 15.65, 'o': 76, 'vi': 'lay_mon', 'viec': 'nhat'}
+  [ 15.8] pro_duong_khong {'gio': 15.78, 'o': 61, 'vi': 'lay_mon', 'viec': 'nhat'}
+  [ 15.9] pro_duong_khong {'gio': 15.92, 'o': 46, 'vi': 'lay_mon', 'viec': 'nhat'}
+  [ 16.0] pro_duong_px {'gio': 16.04, 'viec': 'nhat', 'o': 31, 'giua': 147.9, 'di': 147.9, 'them': 0.0, 'ke': None}
+  [ 16.0] pro_duong_lang {'gio': 16.04, 'o': 31, 'vi': 'dung_viec', 'viec': 'nhat'}
+  [ 16.1] pro_duong_khong {'gio': 16.12, 'o': 31, 'vi': 'het_lan', 'viec': 'cho'}
+  [ 16.1] pro_duong_khong {'gio': 16.14, 'o': 31, 'vi': 'di_vong', 'viec': 'nhat'}
+  [ 16.2] pro_duong_khong {'gio': 16.21, 'o': 46, 'vi': 'het_lan', 'viec': 'cho'}
+  [ 16.4] pro_duong_khong {'gio': 16.36, 'o': 45, 'vi': 'het_lan', 'viec': 'farm'}
+  [ 16.5] pro_duong_khong {'gio': 16.5, 'o': 47, 'vi': 'hai_tia', 'viec': 'farm'}
+  [ 16.5] pro_duong_khong {'gio': 16.53, 'o': 47, 'vi': 'het_lan', 'viec': 'farm'}
+  [ 16.6] pro_duong_khong {'gio': 16.64, 'o': 48, 'vi': 'het_lan', 'viec': 'cho'}
+  [ 16.7] pro_duong_khong {'gio': 16.71, 'o': 47, 'vi': 'lay_mon', 'viec': 'nhat'}
+  [ 16.7] pro_xet_mon {'mon': 'pin', 'o': 48, 'gio': 16.63, 'dai': 0.0, 'n': 1, 'n_dat': 0, 'bam': False, 'ly_do': 'p_thap', 'p_cu': 0.76, 'luc_cao': 0.0, 'bat': True, 'ly_do_cao': 'p_thap', 'tong_cao': 0.54, 'luc_dinh': 0.0, 'P': {'p43359': 0.54}, 'tong': 0.54, 'nhanh': ['p43359', 0.2, 32, 3, None], 'P_vi': {}}
+  [ 16.8] pro_rut_chac {'gio': 16.77, 'tu': 47, 'toi': 48, 'bo': ['nhat', 62], 'cu': [62], 'huy': None, 'goc': None, 'may': ['p43359']}
+  [ 17.4] pro_duong_px {'gio': 17.35, 'viec': 'cho', 'o': 48, 'giua': 1.0, 'di': 1.0, 'them': 0.0, 'ke': None}
+  [ 17.4] pro_duong_lang {'gio': 17.4, 'o': 48, 'vi': 'dung_viec', 'viec': 'nhat'}
+  [ 17.6] pro_xet_mon {'mon': 'pin', 'o': 47, 'gio': 16.72, 'dai': 0.595, 'n': 7, 'n_dat': 0, 'bam': False, 'ly_do': 'p_thap', 'p_cu': 0.0, 'luc_cao': 0.0, 'bat': True, 'ly_do_cao': 'p_thap', 'tong_cao': 0.67, 'luc_dinh': 0.0, 'P': {'p43359': 0.53, 'p43380': 0.31}, 'tong': 0.67, 'nhanh': ['p43359', 0.36, 61, None, None], 'P_vi': {}}
+  [ 17.7] pro_duong_khong {'gio': 17.66, 'o': 48, 'vi': 'het_lan', 'viec': 'nhat'}
+  [ 17.7] pro_duong_khong {'gio': 17.73, 'o': 47, 'vi': 'lay_mon', 'viec': 'nhat'}
+  [ 17.7] pro_duong_khong {'gio': 17.76, 'o': 47, 'vi': 'het_lan', 'viec': 'nhat'}
+  [ 17.9] pro_duong_khong {'gio': 17.87, 'o': 62, 'vi': 'het_lan', 'viec': 'farm'}
+  [ 17.9] pro_luot_khong {'vi': 'khong_co_loi', 'o': 62, 'gio': 17.94, 'p': 1.0}
+  [ 17.9] pro_xet_mon {'mon': 'pin', 'o': 47, 'gio': 17.76, 'dai': 0.103, 'n': 2, 'n_dat': 2, 'bam': False, 'ly_do': 'cach_cu', 'p_cu': 1.0, 'luc_cao': 0.103, 'bat': True, 'ly_do_cao': 'cach_cu', 'tong_cao': 0.92, 'luc_dinh': 0.103, 'P': {'p43359': 0.92}, 'tong': 0.92, 'nhanh': ['p43359', 0.55, 77, None, -0.413], 'P_vi': {}}
+  [ 18.0] pro_duong_khong {'gio': 18.01, 'o': 77, 'vi': 'het_lan', 'viec': 'cho'}
+  [ 18.0] pro_xet_mon {'mon': 'pin', 'o': 62, 'gio': 17.94, 'dai': 0.0, 'n': 1, 'n_dat': 1, 'bam': False, 'ly_do': 'cua_bac', 'p_cu': 1.0, 'luc_cao': 0.0, 'bat': True, 'ly_do_cao': 'cua_bac', 'tong_cao': 0.92, 'luc_dinh': 0.0, 'P': {'p43359': 0.92}, 'tong': 0.92, 'nhanh': ['p43359', 0.73, 62, None, -0.47], 'P_vi': {}}
+  [ 18.1] pro_duong_khong {'gio': 18.08, 'o': 77, 'vi': 'mot_quet', 'viec': 'cho'}
+  [ 18.1] pro_duong_lang {'gio': 18.13, 'o': 77, 'vi': 'dung_viec', 'viec': 'nhat'}
+  [ 18.2] pro_xet_mon {'mon': 'remote', 'o': 62, 'gio': 17.92, 'dai': 0.067, 'n': 3, 'n_dat': 3, 'bam': False, 'ly_do': 'cua_bac', 'p_cu': 0.5, 'luc_cao': 0.067, 'bat': True, 'ly_do_cao': 'cua_bac', 'tong_cao': 0.92, 'luc_dinh': 0.067, 'P': {'p43359': 0.92}, 'tong': 0.92, 'nhanh': ['p43359', 0.73, 62, None, -0.227], 'P_vi': {}}
+  [ 18.4] pro_xet_mon {'mon': 'pin', 'o': 77, 'gio': 18.03, 'dai': 0.171, 'n': 3, 'n_dat': 3, 'bam': False, 'ly_do': 'cach_cu', 'p_cu': 0.95, 'luc_cao': 0.171, 'bat': True, 'ly_do_cao': 'cach_cu', 'tong_cao': 0.92, 'luc_dinh': 0.171, 'P': {'p43359': 0.92}, 'tong': 0.92, 'nhanh': ['p43359', 0.71, 62, None, -0.405], 'P_vi': {}}
+  [ 18.5] pro_rut_chac {'gio': 18.53, 'tu': 47, 'toi': 94, 'bo': ['farm', 32], 'cu': [32], 'huy': None, 'goc': None, 'may': ['p43359']}
+  [ 18.6] pro_xet_mon {'mon': 'pin', 'o': 62, 'gio': 18.36, 'dai': 0.128, 'n': 3, 'n_dat': 3, 'bam': False, 'ly_do': 'cua_bac', 'p_cu': 0.98, 'luc_cao': 0.054, 'bat': True, 'ly_do_cao': 'cua_bac', 'tong_cao': 0.92, 'luc_dinh': 0.054, 'P': {'p43359': 0.92}, 'tong': 0.92, 'nhanh': ['p43359', 0.46, 63, None, -0.381], 'P_vi': {}}
+  [ 18.7] pro_xet_mon {'mon': 'pin', 'o': 47, 'gio': 18.56, 'dai': 0.059, 'n': 2, 'n_dat': 0, 'bam': False, 'ly_do': 'p_thap', 'p_cu': 0.71, 'luc_cao': 0.0, 'bat': True, 'ly_do_cao': 'p_thap', 'tong_cao': 0.54, 'luc_dinh': 0.0, 'P': {'p43359': 0.54}, 'tong': 0.54, 'nhanh': ['p43359', 0.42, 32, None, -0.154], 'P_vi': {}}
+  [ 18.8] pro_duong_khong {'gio': 18.77, 'o': 47, 'vi': 'het_lan', 'viec': 'cho'}
+  [ 18.9] pro_xet_mon {'mon': 'pin', 'o': 62, 'gio': 18.68, 'dai': 0.127, 'n': 3, 'n_dat': 3, 'bam': False, 'ly_do': 'cach_cu', 'p_cu': 1.0, 'luc_cao': 0.127, 'bat': True, 'ly_do_cao': 'cach_cu', 'tong_cao': 0.92, 'luc_dinh': 0.127, 'P': {'p43359': 0.92}, 'tong': 0.92, 'nhanh': ['p43359', 0.51, 32, None, -9.0], 'P_vi': {}}
+  [ 18.9] pro_duong_khong {'gio': 18.88, 'o': 62, 'vi': 'het_lan', 'viec': 'nhat'}
+  [ 19.0] pro_xet_mon {'mon': 'pin', 'o': 47, 'gio': 18.85, 'dai': 0.074, 'n': 2, 'n_dat': 2, 'bam': False, 'ly_do': 'cach_cu', 'p_cu': 0.71, 'luc_cao': 0.074, 'bat': True, 'ly_do_cao': 'cach_cu', 'tong_cao': 0.71, 'luc_dinh': 0.074, 'P': {'p43359': 0.71}, 'tong': 0.71, 'nhanh': ['p43359', 0.71, 32, None, -0.154], 'P_vi': {}}
+  [ 19.1] pro_duong_khong {'gio': 19.08, 'o': 63, 'vi': 'het_lan', 'viec': 'nhat'}
+  [ 19.2] pro_duong_khong {'gio': 19.22, 'o': 78, 'vi': 'noi_giua', 'viec': 'nhat'}
+  [ 19.3] pro_xet_mon {'mon': 'remote', 'o': 63, 'gio': 19.12, 'dai': 0.0, 'n': 1, 'n_dat': 0, 'bam': False, 'ly_do': 'p_thap', 'p_cu': 0.0, 'luc_cao': 0.0, 'bat': True, 'ly_do_cao': 'p_thap', 'tong_cao': 0.05, 'luc_dinh': 0.0, 'P': {'p43359': 0.05}, 'tong': 0.05, 'nhanh': ['p43359', 0.72, 32, None, None], 'P_vi': {}}
+  [ 19.3] pro_xet_mon {'mon': 'pin', 'o': 62, 'gio': 18.99, 'dai': 0.067, 'n': 2, 'n_dat': 2, 'bam': False, 'ly_do': 'cach_cu', 'p_cu': 1.0, 'luc_cao': 0.067, 'bat': True, 'ly_do_cao': 'cach_cu', 'tong_cao': 0.92, 'luc_dinh': 0.067, 'P': {'p43359': 0.92}, 'tong': 0.92, 'nhanh': ['p43359', 0.72, 32, None, -9.0], 'P_vi': {}}
+  [ 19.3] pro_duong_khong {'gio': 19.34, 'o': 93, 'vi': 'noi_giua', 'viec': 'nhat'}
+  [ 19.4] pro_xet_mon {'mon': 'remote', 'o': 78, 'gio': 19.26, 'dai': 0.055, 'n': 3, 'n_dat': 0, 'bam': False, 'ly_do': 'p_thap', 'p_cu': 0.0, 'luc_cao': 0.055, 'bat': True, 'ly_do_cao': 'p_thap', 'tong_cao': 0.12, 'luc_dinh': 0.055, 'P': {'p43359': 0.12}, 'tong': 0.12, 'nhanh': ['p43359', 0.72, 32, None, None], 'P_vi': {}}
+  [ 19.5] pro_duong_khong {'gio': 19.51, 'o': 92, 'vi': 'noi_giua', 'viec': 'nhat'}
+  [ 19.5] pro_chen {'gio': 19.53, 'o': 92, 'nhanh': 'farm', 'o_vong': 107, 'tha': True, 'giu_vong': True, 'du_vong': 0.091, 'ra': None, 'du': None, 'giu_loi': False}
+  [ 19.5] pro_o_ngo {'kieu': 'dat', 'gio': 19.525, 't_mau': 38.631806666, 'o': 92, 'doan': 92, 'chac': False, 'px': [8.7, 7.5], 'viec': 'nhat', 'huong': 2, 'huong_cu': 2, 'toc': 288, 'nho_thuoc': False, 'lech': False}
+  [ 19.5] pro_tha_lech_khong {'gio': 19.533, 'goc': 77, 'id_goc': 35, 'tao': 38.315928541, 'o': 107, 'du': 1, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'thieu_suat'}
+  [ 19.6] pro_o_ngo_kq {'o': 92, 't_mau': 38.631806666, 'o_that': 92, 'bom': 39, 'nhip_giu': 0, 'dung_o': True}
+  [ 19.6] pro_duong_khong {'gio': 19.61, 'o': 92, 'vi': 'het_lan', 'viec': 'nhat'}
+  [ 19.6] pro_duong_vao {'gio': 19.63, 'loai': 'hang', 'phia': 8.0, 'o': 92, 'viec': 'nhat', 'px': [-13.5, 7.5], 'sach': False}
+  [ 19.6] pro_duong_roi {'gio': 19.65, 'loai': 'hang', 'phia': 8.0, 'o': 91, 'vi': 'doi_lan', 'viec': 'nhat', 'giay': 0.03}
+  [ 19.7] pro_duong_mot_cot {'gio': 19.66, 'o': 91, 'phia': -1, 'viec': 'nhat', 'px': 16.0}
+  [ 19.7] pro_xet_mon {'mon': 'remote', 'o': 93, 'gio': 19.38, 'dai': 0.062, 'n': 3, 'n_dat': 0, 'bam': False, 'ly_do': 'p_thap', 'p_cu': 0.0, 'luc_cao': 0.03, 'bat': True, 'ly_do_cao': 'p_thap', 'tong_cao': 0.12, 'luc_dinh': 0.03, 'P': {'p43359': 0.12}, 'tong': 0.12, 'nhanh': ['p43359', 0.72, 32, None, None], 'P_vi': {}}
+  [ 19.7] pro_duong_vao {'gio': 19.74, 'loai': 'hang', 'phia': 8.5, 'o': 91, 'viec': 'nhat', 'px': [-8.3, 7.5], 'sach': False}
+  [ 19.7] pro_xet_mon {'mon': 'pin', 'o': 92, 'gio': 19.49, 'dai': 0.0, 'n': 1, 'n_dat': 0, 'bam': False, 'ly_do': 'p_thap', 'p_cu': 0.71, 'luc_cao': 0.0, 'bat': True, 'ly_do_cao': 'p_thap', 'tong_cao': 0.7, 'luc_dinh': 0.0, 'P': {'p43359': 0.7}, 'tong': 0.7, 'nhanh': ['p43359', 0.71, 32, None, -0.055], 'P_vi': {}}
+  [ 19.8] pro_duong_roi {'gio': 19.78, 'loai': 'hang', 'phia': 8.5, 'o': 90, 'vi': 'lay_mon', 'viec': 'nhat', 'giay': 0.04}
+  [ 19.8] pro_duong_khong {'gio': 19.78, 'o': 90, 'vi': 'lay_mon', 'viec': 'nhat'}
+  [ 19.9] pro_duong_khong {'gio': 19.88, 'o': 105, 'vi': 'lay_mon', 'viec': 'nhat'}
+  [ 20.0] pro_duong_khong {'gio': 20.02, 'o': 120, 'vi': 'lay_mon', 'viec': 'nhat'}
+  [ 20.2] pro_duong_px {'gio': 20.16, 'viec': 'nhat', 'o': 135, 'giua': 401.8, 'di': 375.7, 'them': -26.1, 'ke': -17.0}
+  [ 20.2] pro_duong_lang {'gio': 20.16, 'o': 135, 'vi': 'dung_viec', 'viec': 'nhat'}
+  [ 20.7] pro_duong_khong {'gio': 20.68, 'o': 135, 'vi': 'lich_no', 'viec': 'nhat'}
+  [ 20.7] pro_duong_khong {'gio': 20.7, 'o': 135, 'vi': 'het_lan', 'viec': 'farm'}
+  [ 20.8] pro_duong_khong {'gio': 20.76, 'o': 150, 'vi': 'het_lan', 'viec': 'farm'}
+  [ 20.8] pro_xet_mon {'mon': 'pin', 'o': 135, 'gio': 20.67, 'dai': 0.0, 'n': 1, 'n_dat': 0, 'bam': False, 'ly_do': 'p_thap', 'p_cu': 0.71, 'luc_cao': 0.0, 'bat': True, 'ly_do_cao': 'p_thap', 'tong_cao': 0.42, 'luc_dinh': 0.0, 'P': {'p43359': 0.42}, 'tong': 0.42, 'nhanh': ['p43359', 0.8, 30, None, 0.034], 'P_vi': {}}
+  [ 20.8] pro_xet_mon {'mon': 'remote', 'o': 135, 'gio': 20.68, 'dai': 0.0, 'n': 1, 'n_dat': 0, 'bam': False, 'ly_do': 'p_thap', 'p_cu': 0.0, 'luc_cao': 0.0, 'bat': True, 'ly_do_cao': 'p_thap', 'tong_cao': 0.06, 'luc_dinh': 0.0, 'P': {'p43359': 0.06}, 'tong': 0.06, 'nhanh': ['p43359', 0.71, 30, None, 0.268], 'P_vi': {}}
+  [ 20.8] pro_xet_mon {'mon': 'remote', 'o': 150, 'gio': 20.79, 'dai': 0.0, 'n': 1, 'n_dat': 1, 'bam': True, 'ly_do': '', 'p_cu': 0.88, 'luc_cao': 0.0, 'bat': True, 'ly_do_cao': '', 'tong_cao': 0.92, 'luc_dinh': 0.0, 'P': {'p43359': 0.92}, 'tong': 0.92, 'nhanh': ['p43359', 1.0, 30, None, -0.139], 'P_vi': {}}
+  [ 20.8] pro_kip_bam {'o': 150, 'p': 0.88, 'v': 0.32, 'cum': 1, 'ra': 0.37, 'P': 0.92, 'P_no_sau': 0.514}
+  [ 20.8] pro_cum_kip {'gio': 20.79, 'o': 150, 'n_cum': 1, 'cum_o': [135], 'cum_dich': 0, 'kho_ra': {'p43359': 9}, 'P_luc_dat': 0.92, 'P_may': {'p43359': 0.92}, 'cho': 0.324, 'cum_con': 2.91, 'keo_dich': False, 'cu_dat': True, 'keo': False}
+  [ 20.8] pro_duong_lang {'gio': 20.8, 'o': 150, 'vi': 'viec_loai', 'viec': 'ra_kip'}
+  [ 20.9] pro_kip_hien {'tre': 0.066}
+  [ 20.9] pro_duong_lang {'gio': 20.88, 'o': 165, 'vi': 'viec_loai', 'viec': 'ra_kip'}
+  [ 21.0] pro_duong_lang {'gio': 21.01, 'o': 180, 'vi': 'viec_loai', 'viec': 'ra_kip'}
+  [ 21.0] pro_xet_mon {'mon': 'pin', 'o': 150, 'gio': 20.78, 'dai': 0.0, 'n': 1, 'n_dat': 1, 'bam': False, 'ly_do': 'cach_cu', 'p_cu': 0.98, 'luc_cao': 0.0, 'bat': True, 'ly_do_cao': 'cach_cu', 'tong_cao': 0.92, 'luc_dinh': 0.0, 'P': {'p43359': 0.92}, 'tong': 0.92, 'nhanh': ['p43359', 1.0, 30, None, -0.429], 'P_vi': {}}
+  [ 21.1] pro_duong_lang {'gio': 21.12, 'o': 181, 'vi': 'viec_loai', 'viec': 'ra_kip'}
+  [ 22.0] pro_kip_ket {'gio': 22.07, 'o': [150], 'minh': 181, 'px': [-6, 0], 'viec': ['ra_kip', 181], 'khoang': False}
+  [ 22.3] pro_kip_xong {'co_hien': True, 'sau_kich': 0.171, 'tong': 1.522}
+  [ 22.3] pro_duong_khong {'gio': 22.31, 'o': 181, 'vi': 'cho_hep', 'viec': 'nhat'}
+  [ 22.4] pro_kich_mo_ho {'gio': 22.367, 'id_kip': 43, 'lan': 1, 't_mau': 41.242149458, 't_gui': 41.246670458, 'o_chan': 181, 'o_cho': [181], 'ung_vien': [[45, 181, 1]]}
+  [ 22.4] pro_duong_khong {'gio': 22.4, 'o': 182, 'vi': 'hai_tia', 'viec': 'nhat'}
+  [ 22.5] pro_duong_lang {'gio': 22.52, 'o': 167, 'vi': 'dung_viec', 'viec': 'nhat'}
+  [ 22.6] pro_duong_khong {'gio': 22.58, 'o': 167, 'vi': 'lich_no', 'viec': 'nhat'}
+  [ 22.7] pro_mon_kq {'kieu': 'kip', 'o': 150, 'gio': 22.14, 'no': True, 'no_sau': 0.171, 'P': {}, 'tong': 0.0, 'kq': {}, 'trung': 0, 'trong_vung': [], 'nguon': [135, 150], 'cung_mau': [], 'tranh_nguon': [], 'hut_chac': []}
+  [ 23.0] pro_duong_khong {'gio': 23.02, 'o': 167, 'vi': 'noi_giua', 'viec': 'nhat'}
+  [ 23.2] pro_duong_khong {'gio': 23.16, 'o': 152, 'vi': 'noi_giua', 'viec': 'nhat'}
+  [ 23.2] pro_chen {'gio': 23.23, 'o': 152, 'nhanh': 'farm', 'o_vong': 169, 'tha': True, 'giu_vong': True, 'du_vong': 0.057, 'ra': None, 'du': None, 'giu_loi': False}
+  [ 23.2] pro_tha_lech_khong {'gio': 23.25, 'goc': 172, 'id_goc': 44, 'tao': 42.117233083, 'o': 154, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'thieu_suat'}
+  [ 23.3] pro_duong_khong {'gio': 23.29, 'o': 152, 'vi': 'lich_no', 'viec': 'nhat'}
+  [ 23.3] pro_kip_kq {'gio': 23.33, 'loi': 'thuong', 'dinh': False, 'px_no': [34.5, 80.0], 'chong': None, 'du': True, 'co_bam': True, 'dat_kich': 1.34832, 'bam_lai': 0, 'kich': [1.34832], 'px_kich': [34.5, 80.0], 'no': True, 'no_sau': 1.515}
+  [ 23.3] pro_duong_khong {'gio': 23.33, 'o': 152, 'vi': 'di_vong', 'viec': 'nhat'}
+  [ 23.4] pro_duong_khong {'gio': 23.43, 'o': 153, 'vi': 'di_vong', 'viec': 'nhat'}
+  [ 23.5] pro_duong_vao {'gio': 23.48, 'loai': 'cot', 'phia': -1, 'o': 154, 'viec': 'nhat', 'px': [-18.3, 0.1], 'sach': False}
+  [ 23.6] pro_duong_roi {'gio': 23.56, 'loai': 'cot', 'phia': -1, 'o': 139, 'vi': 'doi_lan', 'viec': 'nhat', 'giay': 0.07}
+  [ 23.6] pro_duong_vao {'gio': 23.58, 'loai': 'cot', 'phia': -1, 'o': 139, 'viec': 'nhat', 'px': [-16.0, 11.9], 'sach': False}
+  [ 23.6] pro_go_ranh {'kieu': 'dat', 'gio': 23.6, 't_mau': 42.70611025, 'o': 139, 'doan': 139, 'chac': True, 'px': [-16.0, 3.6], 'viec': 'nhat', 'huong': 3, 'huong_cu': 3, 'toc': 320, 'nho_thuoc': True, 'lech': False}
+  [ 23.6] pro_go_ranh_kq {'o': 139, 't_mau': 42.70611025, 'o_that': 139, 'bom': 51, 'nhip_giu': 0, 'dung_o': True}
+  [ 23.7] pro_duong_roi {'gio': 23.68, 'loai': 'cot', 'phia': -1, 'o': 124, 'vi': 'het_lan', 'viec': 'nhat', 'giay': 0.11}
+  [ 23.7] pro_duong_khong {'gio': 23.68, 'o': 124, 'vi': 'het_lan', 'viec': 'nhat'}
+  [ 24.0] pro_duong_px {'gio': 24.0, 'viec': 'nhat', 'o': 126, 'giua': 225.5, 'di': 250.0, 'them': 24.5, 'ke': -3.5}
+  [ 24.0] pro_duong_lang {'gio': 24.0, 'o': 126, 'vi': 'dung_viec', 'viec': 'nhat'}
+  [ 24.1] pro_duong_khong {'gio': 24.06, 'o': 126, 'vi': 'di_vong', 'viec': 'nhat'}
+  [ 24.1] pro_duong_khong {'gio': 24.07, 'o': 125, 'vi': 'lay_mon', 'viec': 'nhat'}
+  [ 24.2] pro_duong_px {'gio': 24.19, 'viec': 'nhat', 'o': 110, 'giua': 42.2, 'di': 42.2, 'them': 0.0, 'ke': None}
+  [ 24.2] pro_duong_lang {'gio': 24.19, 'o': 110, 'vi': 'dung_viec', 'viec': 'nhat'}
+  [ 24.2] pro_duong_khong {'gio': 24.25, 'o': 110, 'vi': 'di_vong', 'viec': 'farm'}
+  [ 24.3] pro_duong_khong {'gio': 24.28, 'o': 125, 'vi': 'di_vong', 'viec': 'farm'}
+  [ 24.4] pro_duong_khong {'gio': 24.43, 'o': 110, 'vi': 'het_lan', 'viec': 'farm'}
+  [ 24.6] pro_duong_khong {'gio': 24.58, 'o': 125, 'vi': 'het_lan', 'viec': 'farm'}
+  [ 24.8] pro_duong_khong {'gio': 24.83, 'o': 140, 'vi': 'het_lan', 'viec': 'farm'}
+  [ 24.9] pro_duong_khong {'gio': 24.91, 'o': 156, 'vi': 'hai_tia', 'viec': 'farm'}
+  [ 25.1] pro_duong_khong {'gio': 25.06, 'o': 171, 'vi': 'di_vong', 'viec': 'farm'}
+  [ 25.1] pro_duong_px {'gio': 25.15, 'viec': 'farm', 'o': 172, 'giua': 103.4, 'di': 99.5, 'them': -3.9, 'ke': -13.4}
+  [ 25.1] pro_duong_lang {'gio': 25.15, 'o': 172, 'vi': 'dung_viec', 'viec': 'farm'}
+  [ 25.4] pro_duong_khong {'gio': 25.37, 'o': 172, 'vi': 'lich_no', 'viec': 'nhat'}
+  [ 25.4] pro_duong_khong {'gio': 25.39, 'o': 173, 'vi': 'lay_mon', 'viec': 'nhat'}
+  [ 25.5] pro_duong_khong {'gio': 25.48, 'o': 173, 'vi': 'lich_no', 'viec': 'nhat'}
+  [ 25.5] pro_duong_px {'gio': 25.55, 'viec': 'nhat', 'o': 188, 'giua': 55.7, 'di': 60.3, 'them': 4.6, 'ke': -17.0}
+  [ 25.5] pro_duong_lang {'gio': 25.55, 'o': 188, 'vi': 'dung_viec', 'viec': 'nhat'}
+  [ 25.9] pro_duong_khong {'gio': 25.9, 'o': 188, 'vi': 'lich_no', 'viec': 'farm'}
+  [ 26.0] pro_duong_khong {'gio': 25.98, 'o': 173, 'vi': 'het_lan', 'viec': 'farm'}
+  [ 26.1] pro_duong_lang {'gio': 26.15, 'o': 172, 'vi': 'dung_viec', 'viec': 'farm'}
+  [ 26.3] pro_duong_khong {'gio': 26.35, 'o': 172, 'vi': 'het_lan', 'viec': 'farm'}
+  [ 26.5] pro_duong_khong {'gio': 26.53, 'o': 174, 'vi': 'het_lan', 'viec': 'farm'}
+  [ 26.6] pro_duong_vao {'gio': 26.65, 'loai': 'cot', 'phia': -1, 'o': 175, 'viec': 'farm', 'px': [-17.9, -5.1], 'sach': False}
+  [ 26.7] pro_duong_roi {'gio': 26.68, 'loai': 'cot', 'phia': -1, 'o': 175, 'vi': 'lich_no', 'viec': 'farm', 'giay': 0.03}
+  [ 26.7] pro_duong_khong {'gio': 26.68, 'o': 175, 'vi': 'lich_no', 'viec': 'farm'}
+  [ 26.8] pro_duong_khong {'gio': 26.79, 'o': 160, 'vi': 'di_vong', 'viec': 'farm'}
+  [ 26.8] pro_duong_khong {'gio': 26.79, 'o': 160, 'vi': 'lich_no', 'viec': 'farm'}
+  [ 26.9] pro_duong_khong {'gio': 26.88, 'o': 145, 'vi': 'het_lan', 'viec': 'farm'}
+  [ 27.0] pro_duong_khong {'gio': 26.99, 'o': 146, 'vi': 'di_vong', 'viec': 'farm'}
+  [ 27.1] pro_duong_khong {'gio': 27.11, 'o': 131, 'vi': 'di_vong', 'viec': 'farm'}
+  [ 27.2] pro_duong_khong {'gio': 27.23, 'o': 116, 'vi': 'het_lan', 'viec': 'farm'}
+  [ 27.3] pro_duong_khong {'gio': 27.36, 'o': 115, 'vi': 'het_lan', 'viec': 'farm'}
+  [ 27.5] pro_duong_khong {'gio': 27.49, 'o': 116, 'vi': 'di_vong', 'viec': 'nhat'}
+  [ 27.7] pro_duong_khong {'gio': 27.73, 'o': 146, 'vi': 'het_lan', 'viec': 'cho'}
+  [ 27.8] pro_xet_mon {'mon': 'pin', 'o': 116, 'gio': 27.51, 'dai': 0.058, 'n': 2, 'n_dat': 0, 'bam': False, 'ly_do': 'p_thap', 'p_cu': 0.0, 'luc_cao': 0.058, 'bat': True, 'ly_do_cao': 'p_thap', 'tong_cao': 0.13, 'luc_dinh': 0.058, 'P': {'p43330': 0.13}, 'tong': 0.13, 'nhanh': ['p43330', 0.75, 89, None, None], 'P_vi': {}}
+  [ 27.9] pro_duong_khong {'gio': 27.88, 'o': 145, 'vi': 'het_lan', 'viec': 'nhat'}
+  [ 28.0] pro_duong_khong {'gio': 27.97, 'o': 144, 'vi': 'di_vong', 'viec': 'nhat'}
+  [ 28.1] pro_duong_khong {'gio': 28.09, 'o': 143, 'vi': 'di_vong', 'viec': 'nhat'}
+  [ 28.2] pro_duong_khong {'gio': 28.21, 'o': 142, 'vi': 'di_vong', 'viec': 'nhat'}
+  [ 28.4] pro_duong_khong {'gio': 28.39, 'o': 141, 'vi': 'di_vong', 'viec': 'nhat'}
+  [ 28.4] pro_duong_khong {'gio': 28.45, 'o': 140, 'vi': 'lay_mon', 'viec': 'nhat'}
+  [ 28.6] pro_duong_khong {'gio': 28.56, 'o': 125, 'vi': 'lay_mon', 'viec': 'nhat'}
+  [ 28.7] pro_duong_khong {'gio': 28.68, 'o': 110, 'vi': 'het_lan', 'viec': 'nhat'}
+  [ 28.8] pro_duong_khong {'gio': 28.83, 'o': 109, 'vi': 'hai_tia', 'viec': 'nhat'}
+  [ 28.9] pro_duong_khong {'gio': 28.93, 'o': 94, 'vi': 'hai_tia', 'viec': 'nhat'}
+  [ 29.0] pro_xet_mon {'mon': 'pin', 'o': 94, 'gio': 28.98, 'dai': 0.0, 'n': 1, 'n_dat': 0, 'bam': False, 'ly_do': 'p_thap', 'p_cu': 1.55, 'luc_cao': 0.0, 'bat': True, 'ly_do_cao': 'p_thap', 'tong_cao': 0.65, 'luc_dinh': 0.0, 'P': {'p43359': 0.29, 'p43380': 0.51}, 'tong': 0.65, 'nhanh': ['p43380', 0.55, 95, None, -0.181], 'P_vi': {}}
+  [ 29.1] pro_duong_khong {'gio': 29.08, 'o': 79, 'vi': 'noi_giua', 'viec': 'nhat'}
+  [ 29.1] pro_duong_khong {'gio': 29.15, 'o': 80, 'vi': 'noi_giua', 'viec': 'nhat'}
+  [ 29.2] pro_xet_mon {'mon': 'pin', 'o': 79, 'gio': 29.05, 'dai': 0.077, 'n': 2, 'n_dat': 0, 'bam': False, 'ly_do': 'p_thap', 'p_cu': 0.82, 'luc_cao': 0.077, 'bat': True, 'ly_do_cao': 'p_thap', 'tong_cao': 0.33, 'luc_dinh': 0.077, 'P': {'p43359': 0.33}, 'tong': 0.33, 'nhanh': ['p43359', 0.24, 121, 2, None], 'P_vi': {}}
+  [ 29.3] pro_duong_khong {'gio': 29.28, 'o': 65, 'vi': 'noi_giua', 'viec': 'nhat'}
+  [ 29.3] pro_xet_mon {'mon': 'pin', 'o': 80, 'gio': 29.19, 'dai': 0.062, 'n': 2, 'n_dat': 2, 'bam': False, 'ly_do': 'cach_cu', 'p_cu': 0.79, 'luc_cao': 0.062, 'bat': True, 'ly_do_cao': 'cach_cu', 'tong_cao': 0.92, 'luc_dinh': 0.062, 'P': {'p43380': 0.92}, 'tong': 0.92, 'nhanh': ['p43380', 1.0, 110, None, -0.168], 'P_vi': {}}
+  [ 29.4] pro_tha_lech_khong {'gio': 29.375, 'goc': 78, 'id_goc': 62, 'tao': 48.179507916, 'o': 108, 'du': 1, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'khong_muc_tieu'}
+  [ 29.4] pro_duong_khong {'gio': 29.38, 'o': 65, 'vi': 'lay_mon', 'viec': 'nhat'}
+  [ 29.4] pro_duong_px {'gio': 29.39, 'viec': 'nhat', 'o': 50, 'giua': 469.6, 'di': 545.2, 'them': 75.6, 'ke': 0.0}
+  [ 29.4] pro_duong_lang {'gio': 29.39, 'o': 50, 'vi': 'dung_viec', 'viec': 'nhat'}
+  [ 29.4] pro_duong_khong {'gio': 29.43, 'o': 50, 'vi': 'het_lan', 'viec': 'cho'}
+  [ 29.5] pro_duong_khong {'gio': 29.46, 'o': 50, 'vi': 'hai_tia', 'viec': 'farm'}
+  [ 29.5] pro_duong_khong {'gio': 29.48, 'o': 50, 'vi': 'di_vong', 'viec': 'don'}
+  [ 29.5] pro_duong_khong {'gio': 29.54, 'o': 65, 'vi': 'di_vong', 'viec': 'don'}
+  [ 29.6] pro_duong_khong {'gio': 29.58, 'o': 65, 'vi': 'hai_tia', 'viec': 'nhat'}
+  [ 29.6] pro_xet_mon {'mon': 'remote', 'o': 65, 'gio': 29.33, 'dai': 0.042, 'n': 2, 'n_dat': 0, 'bam': False, 'ly_do': 'p_thap', 'p_cu': 0.11, 'luc_cao': 0.042, 'bat': True, 'ly_do_cao': 'p_thap', 'tong_cao': 0.15, 'luc_dinh': 0.042, 'P': {'p43380': 0.15}, 'tong': 0.15, 'nhanh': ['p43380', 0.95, 110, None, 0.082], 'P_vi': {}}
+  [ 29.7] pro_rut_chac {'gio': 29.66, 'tu': 80, 'toi': 78, 'bo': ['nhat', 176], 'cu': [95, 110, 125, 140, 139, 138], 'huy': None, 'goc': None, 'may': ['p43380']}
+  [ 29.7] pro_duong_khong {'gio': 29.66, 'o': 80, 'vi': 'hai_tia', 'viec': 'cho'}
+  [ 29.7] pro_duong_khong {'gio': 29.67, 'o': 80, 'vi': 'di_vong', 'viec': 'cho'}
+  [ 29.7] pro_xet_mon {'mon': 'pin', 'o': 65, 'gio': 29.32, 'dai': 0.222, 'n': 3, 'n_dat': 1, 'bam': False, 'ly_do': 'p_thap', 'p_cu': 0.79, 'luc_cao': 0.0, 'bat': True, 'ly_do_cao': 'cach_cu', 'tong_cao': 0.92, 'luc_dinh': 0.0, 'P': {'p43380': 0.92}, 'tong': 0.92, 'nhanh': ['p43380', 1.0, 110, None, -0.135], 'P_vi': {}}
+  [ 29.8] pro_duong_khong {'gio': 29.78, 'o': 95, 'vi': 'het_lan', 'viec': 'nhat'}
+  [ 29.8] pro_xet_mon {'mon': 'pin', 'o': 80, 'gio': 29.68, 'dai': 0.058, 'n': 2, 'n_dat': 2, 'bam': False, 'ly_do': 'cach_cu', 'p_cu': 0.83, 'luc_cao': 0.0, 'bat': True, 'ly_do_cao': 'cach_cu', 'tong_cao': 0.96, 'luc_dinh': 0.0, 'P': {'p43293': 0.92, 'p43380': 0.47}, 'tong': 0.96, 'nhanh': ['p43293', 1.0, 6, None, -9.0], 'P_vi': {}}
+  [ 29.9] pro_duong_khong {'gio': 29.9, 'o': 110, 'vi': 'hai_tia', 'viec': 'cho'}
+  [ 30.0] pro_xet_mon {'mon': 'pin', 'o': 95, 'gio': 29.83, 'dai': 0.055, 'n': 2, 'n_dat': 2, 'bam': False, 'ly_do': 'cach_cu', 'p_cu': 0.79, 'luc_cao': 0.0, 'bat': True, 'ly_do_cao': 'cach_cu', 'tong_cao': 0.95, 'luc_dinh': 0.0, 'P': {'p43293': 0.92, 'p43380': 0.41}, 'tong': 0.95, 'nhanh': ['p43293', 1.0, 6, None, -9.0], 'P_vi': {}}
+  [ 30.0] pro_luot_mo {'o': 110, 'h': 0, 'gio': 29.97, 'p': 1.51, 'toc': 320, 'lech': [0.0, 4.2], 'P': 1.0}
+  [ 30.2] pro_dinh_dat {'gio': 30.216, 'o': 110, 'luot': True, 'P_dat': True, 'P': {'p43359': 0.86, 'p43380': 0.75}, 'tong': 0.97, 'nhanh': ['p43359', 0.86, 106, None, -0.079], 'P_vi': {}}
+  [ 30.3] pro_xet_mon {'mon': 'pin', 'o': 110, 'gio': 29.97, 'dai': 0.289, 'n': 28, 'n_dat': 28, 'bam': True, 'ly_do': '', 'p_cu': 1.92, 'luc_cao': 0.289, 'bat': True, 'ly_do_cao': '', 'tong_cao': 1.0, 'luc_dinh': 0.092, 'P': {'p43359': 0.92, 'p43380': 0.92}, 'tong': 0.99, 'nhanh': ['p43359', 0.8, 106, None, -0.306], 'P_vi': {}}
+  [ 30.3] pro_o_ngo {'kieu': 'dat', 'gio': 30.258, 't_mau': 49.362771833, 'o': 110, 'doan': 110, 'chac': False, 'px': [16.7, 15.2], 'viec': 'dinh', 'huong': None, 'huong_cu': None, 'toc': 320, 'nho_thuoc': False, 'lech': False}
+  [ 30.4] pro_luot_xong {'kq': 'an', 'vi': '', 'gio': 30.41, 'khien': False, 'px': [36.4, 34.6], 'sau_no': 0.121}
+  [ 30.4] pro_duong_khong {'gio': 30.41, 'o': 126, 'vi': 'di_vong', 'viec': 'cho'}
+  [ 30.5] pro_duong_khong {'gio': 30.49, 'o': 141, 'vi': 'hai_tia', 'viec': 'cho'}
+  [ 30.5] pro_o_ngo_kq {'o': 110, 't_mau': 49.362771833, 'o_that': None, 'bom': None, 'nhip_giu': 0, 'dung_o': None}
+  [ 30.5] pro_duong_khong {'gio': 30.52, 'o': 141, 'vi': 'lich_no', 'viec': 'cho'}
+  [ 30.5] pro_duong_khong {'gio': 30.53, 'o': 141, 'vi': 'mot_quet', 'viec': 'cho'}
+  [ 30.7] pro_mon_kq {'kieu': 'dinh', 'o': 110, 'gio': 30.26, 'no': True, 'no_sau': 0.028, 'P': {'p43359': 0.92, 'p43380': 0.92}, 'tong': 0.99, 'kq': {'p43359': 'nhot', 'p43380': 'thoat'}, 'trung': 1, 'trong_vung': ['p43359'], 'nguon': [50, 65, 110, 115], 'cung_mau': [], 'tranh_nguon': [], 'hut_chac': ['p43380']}
+  [ 30.7] pro_duong_mot_cot {'gio': 30.69, 'o': 141, 'phia': 0, 'viec': 'nhat', 'px': -3.4}
+  [ 30.8] pro_duong_khong {'gio': 30.78, 'o': 156, 'vi': 'di_vong', 'viec': 'cho'}
+  [ 31.1] pro_duong_vao {'gio': 31.14, 'loai': 'hang', 'phia': 8.5, 'o': 156, 'viec': 'nhat', 'px': [13.1, 10.0], 'sach': True}
+  [ 31.2] pro_duong_roi {'gio': 31.18, 'loai': 'hang', 'phia': 8.5, 'o': 157, 'vi': 'doi_lan', 'viec': 'nhat', 'giay': 0.03}
+  [ 31.3] pro_duong_vao {'gio': 31.26, 'loai': 'hang', 'phia': 8.5, 'o': 157, 'viec': 'nhat', 'px': [11.8, 10.0], 'sach': True}
+  [ 31.3] pro_duong_roi {'gio': 31.28, 'loai': 'hang', 'phia': 8.5, 'o': 158, 'vi': 'doi_lan', 'viec': 'nhat', 'giay': 0.02}
+  [ 31.3] pro_duong_vao {'gio': 31.28, 'loai': 'cot', 'phia': -1, 'o': 158, 'viec': 'nhat', 'px': [-19.5, 10.0], 'sach': True}
+  [ 31.4] pro_duong_lang {'gio': 31.44, 'o': 188, 'vi': 'dung_viec', 'viec': 'nhat'}
+  [ 31.4] pro_duong_roi {'gio': 31.44, 'loai': 'cot', 'phia': -1, 'o': 188, 'vi': 'het_quang', 'viec': 'nhat', 'giay': 0.16}
+  [ 31.9] pro_duong_khong {'gio': 31.88, 'o': 188, 'vi': 'cho_hep', 'viec': 'nhat'}
+  [ 32.0] pro_duong_khong {'gio': 31.96, 'o': 189, 'vi': 'cho_hep', 'viec': 'nhat'}
+  [ 32.1] pro_duong_px {'gio': 32.08, 'viec': 'nhat', 'o': 190, 'giua': 225.0, 'di': 230.4, 'them': 5.4, 'ke': 0.0}
+  [ 32.1] pro_duong_lang {'gio': 32.08, 'o': 190, 'vi': 'dung_viec', 'viec': 'nhat'}
+  [ 32.1] pro_duong_khong {'gio': 32.12, 'o': 190, 'vi': 'di_vong', 'viec': 'nhat'}
+  [ 32.2] pro_duong_khong {'gio': 32.19, 'o': 175, 'vi': 'het_lan', 'viec': 'nhat'}
+  [ 32.3] pro_duong_px {'gio': 32.32, 'viec': 'nhat', 'o': 176, 'giua': 65.0, 'di': 65.0, 'them': 0.0, 'ke': None}
+  [ 32.3] pro_duong_lang {'gio': 32.32, 'o': 176, 'vi': 'dung_viec', 'viec': 'nhat'}
+  [ 32.3] pro_duong_khong {'gio': 32.33, 'o': 176, 'vi': 'het_lan', 'viec': 'mua'}
+  [ 32.4] pro_duong_khong {'gio': 32.4, 'o': 175, 'vi': 'di_vong', 'viec': 'mua'}
+  [ 32.5] pro_duong_vao {'gio': 32.5, 'loai': 'hang', 'phia': 8.5, 'o': 160, 'viec': 'mua', 'px': [1.9, 9.7], 'sach': True}
+  [ 32.7] pro_duong_roi {'gio': 32.69, 'loai': 'hang', 'phia': 8.5, 'o': 158, 'vi': 'doi_lan', 'viec': 'mua', 'giay': 0.19}
+  [ 32.7] pro_duong_vao {'gio': 32.69, 'loai': 'cot', 'phia': 1, 'o': 158, 'viec': 'mua', 'px': [17.7, 9.7], 'sach': True}
+  [ 32.8] pro_go_ranh {'kieu': 'dat', 'gio': 32.808, 't_mau': 51.908928666, 'o': 143, 'doan': 143, 'chac': True, 'px': [17.7, 10.9], 'viec': 'mua', 'huong': 3, 'huong_cu': 3, 'toc': 320, 'nho_thuoc': True, 'lech': False}
+  [ 32.8] pro_duong_roi {'gio': 32.83, 'loai': 'cot', 'phia': 1, 'o': 143, 'vi': 'di_vong', 'viec': 'nhat', 'giay': 0.14}
+  [ 32.8] pro_duong_khong {'gio': 32.83, 'o': 143, 'vi': 'di_vong', 'viec': 'nhat'}
+  [ 32.8] pro_go_ranh_kq {'o': 143, 't_mau': 51.908928666, 'o_that': 143, 'bom': 73, 'nhip_giu': 0, 'dung_o': True}
+  [ 32.9] pro_duong_khong {'gio': 32.88, 'o': 144, 'vi': 'lay_mon', 'viec': 'nhat'}
+  [ 32.9] pro_duong_px {'gio': 32.94, 'viec': 'nhat', 'o': 129, 'giua': 47.6, 'di': 39.0, 'them': -8.6, 'ke': None}
+  [ 32.9] pro_duong_lang {'gio': 32.94, 'o': 129, 'vi': 'dung_viec', 'viec': 'nhat'}
+  [ 33.0] pro_duong_vao {'gio': 33.01, 'loai': 'hang', 'phia': 8.0, 'o': 129, 'viec': 'nhat', 'px': [2.7, 8.5], 'sach': True}
+  [ 33.0] pro_duong_roi {'gio': 33.03, 'loai': 'hang', 'phia': 8.0, 'o': 129, 'vi': 'het_lan', 'viec': 'nhat', 'giay': 0.02}
+  [ 33.0] pro_duong_khong {'gio': 33.03, 'o': 129, 'vi': 'het_lan', 'viec': 'nhat'}
+  [ 33.1] pro_duong_khong {'gio': 33.09, 'o': 129, 'vi': 'di_vong', 'viec': 'nhat'}
+  [ 33.2] pro_duong_khong {'gio': 33.16, 'o': 114, 'vi': 'het_lan', 'viec': 'nhat'}
+  [ 33.3] pro_duong_khong {'gio': 33.28, 'o': 115, 'vi': 'lay_mon', 'viec': 'nhat'}
+  [ 33.4] pro_duong_vao {'gio': 33.43, 'loai': 'hang', 'phia': 8.0, 'o': 100, 'viec': 'nhat', 'px': [0.0, 7.5], 'sach': False}
+  [ 33.4] pro_xet_mon {'mon': 'remote', 'o': 100, 'gio': 33.43, 'dai': 0.0, 'n': 1, 'n_dat': 0, 'bam': True, 'ly_do': '', 'p_cu': 0.49, 'luc_cao': 0.0, 'bat': True, 'ly_do_cao': '', 'tong_cao': 0.0, 'luc_dinh': 0.0, 'P': {}, 'tong': 0.0, 'nhanh': ['p43330', 1.0, 116, 3, None], 'P_vi': {}}
+  [ 33.4] pro_kip_bam {'o': 100, 'p': 0.49, 'v': 1.02, 'cum': 2, 'ra': 0.24, 'P': 0.0, 'P_no_sau': 0.325}
+  [ 33.4] pro_duong_lang {'gio': 33.44, 'o': 100, 'vi': 'viec_loai', 'viec': 'ra_kip'}
+  [ 33.4] pro_duong_roi {'gio': 33.44, 'loai': 'hang', 'phia': 8.0, 'o': 100, 'vi': 'het_quang', 'viec': 'ra_kip', 'giay': 0.02}
+  [ 33.5] pro_kip_hien {'tre': 0.064}
+  [ 33.5] pro_duong_lang {'gio': 33.5, 'o': 115, 'vi': 'viec_loai', 'viec': 'ra_kip'}
+  [ 33.6] pro_duong_lang {'gio': 33.6, 'o': 116, 'vi': 'viec_loai', 'viec': 'ra_kip'}
+  [ 33.7] pro_xet_mon {'mon': 'pin', 'o': 100, 'gio': 33.43, 'dai': 0.0, 'n': 1, 'n_dat': 0, 'bam': False, 'ly_do': 'p_thap', 'p_cu': 0.0, 'luc_cao': 0.0, 'bat': True, 'ly_do_cao': 'p_thap', 'tong_cao': 0.09, 'luc_dinh': 0.0, 'P': {'p43330': 0.09}, 'tong': 0.09, 'nhanh': ['p43330', 0.48, 116, 3, None], 'P_vi': {}}
+  [ 33.7] pro_kip_xong {'co_hien': True, 'sau_kich': 0.151, 'tong': 0.292}
+  [ 33.7] pro_duong_khong {'gio': 33.73, 'o': 116, 'vi': 'hai_tia', 'viec': 'farm'}
+  [ 33.7] pro_duong_khong {'gio': 33.73, 'o': 116, 'vi': 'lich_no', 'viec': 'farm'}
+  [ 33.8] pro_duong_khong {'gio': 33.82, 'o': 117, 'vi': 'lich_no', 'viec': 'farm'}
+  [ 33.9] pro_duong_khong {'gio': 33.93, 'o': 118, 'vi': 'lich_no', 'viec': 'farm'}
+  [ 34.0] pro_duong_khong {'gio': 33.96, 'o': 118, 'vi': 'noi_giua', 'viec': 'noi'}
+  [ 34.1] pro_duong_khong {'gio': 34.06, 'o': 119, 'vi': 'hai_tia', 'viec': 'cho'}
+  [ 34.1] pro_duong_khong {'gio': 34.08, 'o': 119, 'vi': 'di_vong', 'viec': 'cho'}
+  [ 34.1] pro_duong_khong {'gio': 34.11, 'o': 119, 'vi': 'noi_giua', 'viec': 'noi'}
+  [ 34.1] pro_mon_kq {'kieu': 'kip', 'o': 100, 'gio': 33.58, 'no': True, 'no_sau': 0.151, 'P': {}, 'tong': 0.0, 'kq': {'p43330': 'gap_khien'}, 'trung': 0, 'trong_vung': ['p43330'], 'nguon': [100, 129, 130], 'cung_mau': [], 'tranh_nguon': [], 'hut_chac': []}
+  [ 34.4] pro_chen {'gio': 34.36, 'o': 119, 'nhanh': 'farm', 'o_vong': 146, 'tha': True, 'giu_vong': True, 'du_vong': 0.09, 'ra': None, 'du': None, 'giu_loi': False}
+  [ 34.4] pro_duong_khong {'gio': 34.38, 'o': 119, 'vi': 'mot_quet', 'viec': 'noi'}
+  [ 34.4] pro_tha_lech_khong {'gio': 34.4, 'goc': 143, 'id_goc': 73, 'tao': 53.065769541, 'o': 146, 'du': 1, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'khong_muc_tieu'}
+  [ 34.7] pro_duong_khong {'gio': 34.71, 'o': 134, 'vi': 'noi_giua', 'viec': 'noi'}
+  [ 34.7] pro_kip_kq {'gio': 34.73, 'loi': 'thuong', 'dinh': False, 'px_no': [37.3, 33.4], 'chong': None, 'du': True, 'co_bam': True, 'dat_kich': 0.14386, 'bam_lai': 0, 'kich': [0.14386], 'px_kich': [14.1, 33.0], 'no': True, 'no_sau': 0.285}
+  [ 34.8] pro_duong_khong {'gio': 34.83, 'o': 149, 'vi': 'noi_giua', 'viec': 'noi'}
+  [ 34.9] pro_duong_khong {'gio': 34.94, 'o': 148, 'vi': 'noi_giua', 'viec': 'noi'}
+  [ 35.0] pro_duong_khong {'gio': 34.97, 'o': 148, 'vi': 'co_vong', 'viec': 'noi'}
+  [ 35.1] pro_chen {'gio': 35.12, 'o': 147, 'nhanh': 'farm', 'o_vong': 146, 'tha': True, 'giu_vong': True, 'du_vong': 0.181, 'ra': None, 'du': None, 'giu_loi': False}
+  [ 35.4] pro_tha_lech_khong {'gio': 35.45, 'goc': 143, 'id_goc': 73, 'tao': 53.617781625, 'o': 145, 'du': 2, 'tha': 2, 'vi': 'khong_kip_toi_goc', 'ket': 'xong'}
+  [ 35.5] pro_duong_khong {'gio': 35.46, 'o': 145, 'vi': 'hai_tia', 'viec': 'farm'}
+  [ 35.5] pro_rut_chac {'gio': 35.51, 'tu': 144, 'toi': 159, 'bo': ['farm', 76], 'cu': [129, 128, 113, 112, 111, 126], 'huy': None, 'goc': None, 'may': ['p43330']}
+  [ 35.5] pro_duong_khong {'gio': 35.51, 'o': 144, 'vi': 'het_lan', 'viec': 'cho'}
+  [ 35.6] pro_duong_lang {'gio': 35.58, 'o': 144, 'vi': 'viec_loai', 'viec': 'day'}
+  [ 35.6] pro_duong_khong {'gio': 35.63, 'o': 159, 'vi': 'het_lan', 'viec': 'cho'}
+  [ 35.6] pro_duong_lang {'gio': 35.65, 'o': 159, 'vi': 'dung_viec', 'viec': 'farm'}
+  [ 35.7] pro_duong_lang {'gio': 35.66, 'o': 159, 'vi': 'viec_loai', 'viec': 'day'}
+  [ 36.0] pro_duong_lang {'gio': 35.95, 'o': 174, 'vi': 'viec_loai', 'viec': 'day'}
+  [ 36.4] pro_duong_khong {'gio': 36.42, 'o': 174, 'vi': 'co_vong', 'viec': 'cho'}
+  [ 36.8] pro_tha_lech_khong {'gio': 36.825, 'goc': 187, 'id_goc': 80, 'tao': 54.774148166, 'o': 174, 'du': 2, 'tha': 2, 'vi': 'thieu_khoi', 'ket': 'xong'}
+  [ 36.8] pro_rut_chac {'gio': 36.83, 'tu': 174, 'toi': 143, 'bo': ['farm', 71], 'cu': [159, 160, 145, 130, 131, 116], 'huy': None, 'goc': None, 'may': ['p43330', 'p43380']}
+  [ 36.8] pro_duong_khong {'gio': 36.83, 'o': 174, 'vi': 'di_vong', 'viec': 'cho'}
+  [ 36.9] pro_duong_khong {'gio': 36.86, 'o': 159, 'vi': 'het_lan', 'viec': 'cho'}
+  [ 37.0] pro_duong_khong {'gio': 36.96, 'o': 158, 'vi': 'het_lan', 'viec': 'farm'}
+  [ 37.0] pro_duong_khong {'gio': 37.01, 'o': 158, 'vi': 'hai_tia', 'viec': 'farm'}
+  [ 37.0] pro_duong_khong {'gio': 37.01, 'o': 158, 'vi': 'lich_no', 'viec': 'farm'}
+  [ 37.0] pro_xet_mon {'mon': 'pin', 'o': 159, 'gio': 36.87, 'dai': 0.054, 'n': 2, 'n_dat': 0, 'bam': False, 'ly_do': 'p_thap', 'p_cu': 0.0, 'luc_cao': 0.0, 'bat': True, 'ly_do_cao': 'p_thap', 'tong_cao': 0.49, 'luc_dinh': 0.0, 'P': {'p43330': 0.1, 'p43380': 0.43}, 'tong': 0.49, 'nhanh': ['p43380', 0.25, 140, 3, None], 'P_vi': {}}
+  [ 37.2] pro_duong_khong {'gio': 37.23, 'o': 143, 'vi': 'lich_no', 'viec': 'farm'}
+  [ 37.3] pro_duong_khong {'gio': 37.26, 'o': 143, 'vi': 'di_vong', 'viec': 'cho'}
+  [ 37.3] pro_xet_mon {'mon': 'remote', 'o': 158, 'gio': 36.98, 'dai': 0.19, 'n': 8, 'n_dat': 0, 'bam': False, 'ly_do': 'p_thap', 'p_cu': 0.0, 'luc_cao': 0.059, 'bat': True, 'ly_do_cao': 'p_thap', 'tong_cao': 0.26, 'luc_dinh': 0.059, 'P': {'p43380': 0.26}, 'tong': 0.26, 'nhanh': ['p43380', 0.49, 155, 3, 0.145], 'P_vi': {}}
+  [ 37.3] pro_xet_mon {'mon': 'pin', 'o': 158, 'gio': 37.01, 'dai': 0.203, 'n': 4, 'n_dat': 2, 'bam': False, 'ly_do': 'p_thap', 'p_cu': 0.71, 'luc_cao': 0.084, 'bat': True, 'ly_do_cao': 'cach_cu', 'tong_cao': 0.74, 'luc_dinh': 0.084, 'P': {'p43330': 0.58, 'p43380': 0.39}, 'tong': 0.74, 'nhanh': ['p43330', 0.18, 146, None, None], 'P_vi': {}}
+  [ 37.3] pro_duong_lang {'gio': 37.29, 'o': 143, 'vi': 'viec_loai', 'viec': 'day'}
+  [ 37.4] pro_tha_lech_khong {'gio': 37.392, 'goc': 156, 'id_goc': 89, 'tao': 56.39869575, 'o': 143, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'khong_muc_tieu'}
+  [ 37.5] pro_luot_khong {'vi': 'khong_co_loi', 'o': 143, 'gio': 37.48, 'p': 1.76}
+  [ 37.5] pro_duong_lang {'gio': 37.53, 'o': 128, 'vi': 'dung_viec', 'viec': 'mua'}
+  [ 37.5] pro_xet_mon {'mon': 'pin', 'o': 143, 'gio': 37.29, 'dai': 0.19, 'n': 4, 'n_dat': 2, 'bam': False, 'ly_do': 'cua_bac', 'p_cu': 1.76, 'luc_cao': 0.19, 'bat': True, 'ly_do_cao': 'cua_bac', 'tong_cao': 0.94, 'luc_dinh': 0.19, 'P': {'p43330': 0.62, 'p43380': 0.83}, 'tong': 0.94, 'nhanh': ['p43380', 0.38, 138, 1, -0.16], 'P_vi': {}}
+  [ 37.5] pro_duong_khong {'gio': 37.55, 'o': 128, 'vi': 'di_vong', 'viec': 'cho'}
+  [ 37.6] pro_duong_khong {'gio': 37.58, 'o': 128, 'vi': 'noi_giua', 'viec': 'mua'}
+  [ 37.6] pro_duong_khong {'gio': 37.58, 'o': 128, 'vi': 'mot_quet', 'viec': 'mua'}
+  [ 37.7] pro_tha_lech_khong {'gio': 37.7, 'goc': 156, 'id_goc': 89, 'tao': 56.683954833, 'o': 143, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'khong_muc_tieu'}
+  [ 37.7] pro_xet_mon {'mon': 'remote', 'o': 143, 'gio': 37.26, 'dai': 0.205, 'n': 4, 'n_dat': 0, 'bam': False, 'ly_do': 'p_thap', 'p_cu': 0.0, 'luc_cao': 0.205, 'bat': True, 'ly_do_cao': 'p_thap', 'tong_cao': 0.1, 'luc_dinh': 0.205, 'P': {'p43330': 0.05, 'p43380': 0.05}, 'tong': 0.1, 'nhanh': ['p43330', 0.38, 145, None, 0.178], 'P_vi': {}}
+  [ 37.8] pro_duong_khong {'gio': 37.83, 'o': 128, 'vi': 'hai_tia', 'viec': 'nhat'}
+  [ 37.9] pro_duong_lang {'gio': 37.85, 'o': 128, 'vi': 'viec_loai', 'viec': 'day'}
+  [ 37.9] pro_xet_mon {'mon': 'pin', 'o': 128, 'gio': 37.53, 'dai': 0.124, 'n': 3, 'n_dat': 0, 'bam': False, 'ly_do': 'p_thap', 'p_cu': 0.0, 'luc_cao': 0.124, 'bat': True, 'ly_do_cao': 'p_thap', 'tong_cao': 0.45, 'luc_dinh': 0.124, 'P': {'p43330': 0.09, 'p43380': 0.39}, 'tong': 0.45, 'nhanh': ['p43380', 0.26, 109, 3, None], 'P_vi': {}}
+  [ 38.0] pro_duong_khong {'gio': 38.04, 'o': 143, 'vi': 'co_vong', 'viec': 'mua'}
+  [ 38.4] pro_tha_lech_khong {'gio': 38.367, 'goc': 156, 'id_goc': 89, 'tao': 56.949214791, 'o': 157, 'du': 1, 'tha': 1, 'vi': 'tia_cheo', 'ket': 'xong'}
+  [ 38.4] pro_duong_khong {'gio': 38.38, 'o': 157, 'vi': 'di_vong', 'viec': 'farm'}
+  [ 38.4] pro_xet_mon {'mon': 'pin', 'o': 143, 'gio': 37.92, 'dai': 0.212, 'n': 4, 'n_dat': 0, 'bam': False, 'ly_do': 'p_thap', 'p_cu': 0.0, 'luc_cao': 0.0, 'bat': True, 'ly_do_cao': 'p_thap', 'tong_cao': 0.25, 'luc_dinh': 0.0, 'P': {'p43380': 0.25}, 'tong': 0.25, 'nhanh': ['p43380', 0.27, 79, 3, None], 'P_vi': {}}
+  [ 38.4] pro_duong_khong {'gio': 38.42, 'o': 158, 'vi': 'hai_tia', 'viec': 'farm'}
+  [ 38.5] pro_duong_khong {'gio': 38.51, 'o': 143, 'vi': 'hai_tia', 'viec': 'farm'}
+  [ 38.5] pro_duong_khong {'gio': 38.55, 'o': 143, 'vi': 'di_vong', 'viec': 'farm'}
+  [ 38.6] pro_duong_khong {'gio': 38.58, 'o': 143, 'vi': 'lich_no', 'viec': 'farm'}
+  [ 38.6] pro_duong_khong {'gio': 38.64, 'o': 144, 'vi': 'het_lan', 'viec': 'farm'}
+  [ 38.7] pro_xet_mon {'mon': 'pin', 'o': 143, 'gio': 38.54, 'dai': 0.073, 'n': 2, 'n_dat': 1, 'bam': False, 'ly_do': 'cach_cu', 'p_cu': 0.79, 'luc_cao': 0.073, 'bat': True, 'ly_do_cao': 'cach_cu', 'tong_cao': 0.87, 'luc_dinh': 0.073, 'P': {'p43330': 0.86, 'p43380': 0.05}, 'tong': 0.87, 'nhanh': ['p43330', 0.27, 118, 3, -0.0], 'P_vi': {}}
+  [ 38.8] pro_duong_khong {'gio': 38.77, 'o': 129, 'vi': 'het_lan', 'viec': 'farm'}
+  [ 38.8] pro_xet_mon {'mon': 'pin', 'o': 144, 'gio': 38.67, 'dai': 0.0, 'n': 1, 'n_dat': 0, 'bam': False, 'ly_do': 'p_thap', 'p_cu': 0.0, 'luc_cao': 0.0, 'bat': True, 'ly_do_cao': 'p_thap', 'tong_cao': 0.42, 'luc_dinh': 0.0, 'P': {'p43330': 0.39, 'p43380': 0.05}, 'tong': 0.42, 'nhanh': ['p43330', 0.27, 118, 3, None], 'P_vi': {}}
+  [ 38.8] pro_xet_mon {'mon': 'remote', 'o': 143, 'gio': 38.55, 'dai': 0.075, 'n': 4, 'n_dat': 0, 'bam': False, 'ly_do': 'p_thap', 'p_cu': 0.22, 'luc_cao': 0.075, 'bat': True, 'ly_do_cao': 'p_thap', 'tong_cao': 0.39, 'luc_dinh': 0.075, 'P': {'p43330': 0.39}, 'tong': 0.39, 'nhanh': ['p43330', 0.53, 133, 3, 0.143], 'P_vi': {}}
+  [ 38.9] pro_duong_khong {'gio': 38.89, 'o': 130, 'vi': 'di_vong', 'viec': 'farm'}
+  [ 39.0] pro_duong_khong {'gio': 38.98, 'o': 115, 'vi': 'di_vong', 'viec': 'farm'}
+  [ 39.0] pro_xet_mon {'mon': 'pin', 'o': 129, 'gio': 38.78, 'dai': 0.055, 'n': 2, 'n_dat': 0, 'bam': False, 'ly_do': 'p_thap', 'p_cu': 0.0, 'luc_cao': 0.0, 'bat': True, 'ly_do_cao': 'p_thap', 'tong_cao': 0.42, 'luc_dinh': 0.0, 'P': {'p43330': 0.42}, 'tong': 0.42, 'nhanh': ['p43330', 0.28, 103, 3, None], 'P_vi': {}}
+  [ 39.0] pro_xet_mon {'mon': 'remote', 'o': 129, 'gio': 38.78, 'dai': 0.0, 'n': 1, 'n_dat': 0, 'bam': False, 'ly_do': 'p_thap', 'p_cu': 0.0, 'luc_cao': 0.0, 'bat': True, 'ly_do_cao': 'p_thap', 'tong_cao': 0.06, 'luc_dinh': 0.0, 'P': {'p43330': 0.06}, 'tong': 0.06, 'nhanh': ['p43330', 0.48, 118, 3, None], 'P_vi': {}}
+  [ 39.1] pro_duong_khong {'gio': 39.1, 'o': 100, 'vi': 'di_vong', 'viec': 'farm'}
+  [ 39.1] pro_xet_mon {'mon': 'pin', 'o': 115, 'gio': 38.98, 'dai': 0.056, 'n': 2, 'n_dat': 0, 'bam': False, 'ly_do': 'p_thap', 'p_cu': 0.0, 'luc_cao': 0.0, 'bat': True, 'ly_do_cao': 'p_thap', 'tong_cao': 0.34, 'luc_dinh': 0.0, 'P': {'p43330': 0.34}, 'tong': 0.34, 'nhanh': ['p43330', 0.28, 88, 3, None], 'P_vi': {}}
+  [ 39.3] pro_duong_khong {'gio': 39.31, 'o': 85, 'vi': 'di_vong', 'viec': 'nhat'}
+  [ 39.4] pro_xet_mon {'mon': 'pin', 'o': 100, 'gio': 39.1, 'dai': 0.065, 'n': 2, 'n_dat': 0, 'bam': False, 'ly_do': 'p_thap', 'p_cu': 0.76, 'luc_cao': 0.0, 'bat': True, 'ly_do_cao': 'p_thap', 'tong_cao': 0.08, 'luc_dinh': 0.0, 'P': {'p43330': 0.08}, 'tong': 0.08, 'nhanh': ['p43330', 0.28, 116, 1, None], 'P_vi': {}}
+  [ 39.5] pro_duong_vao {'gio': 39.48, 'loai': 'hang', 'phia': 8.5, 'o': 86, 'viec': 'nhat', 'px': [14.3, 8.6], 'sach': False}
+  [ 39.5] pro_duong_roi {'gio': 39.51, 'loai': 'hang', 'phia': 8.5, 'o': 87, 'vi': 'lay_mon', 'viec': 'nhat', 'giay': 0.03}
+  [ 39.5] pro_duong_khong {'gio': 39.51, 'o': 87, 'vi': 'lay_mon', 'viec': 'nhat'}
+  [ 39.5] pro_xet_mon {'mon': 'remote', 'o': 86, 'gio': 39.38, 'dai': 0.107, 'n': 4, 'n_dat': 0, 'bam': False, 'ly_do': 'p_thap', 'p_cu': 0.0, 'luc_cao': 0.107, 'bat': True, 'ly_do_cao': 'p_thap', 'tong_cao': 0.69, 'luc_dinh': 0.107, 'P': {'p43330': 0.69}, 'tong': 0.69, 'nhanh': ['p43330', 0.56, 101, 1, -0.114], 'P_vi': {}}
+  [ 39.6] pro_xet_mon {'mon': 'pin', 'o': 86, 'gio': 39.37, 'dai': 0.108, 'n': 3, 'n_dat': 1, 'bam': False, 'ly_do': 'cach_cu', 'p_cu': 0.85, 'luc_cao': 0.108, 'bat': True, 'ly_do_cao': 'cach_cu', 'tong_cao': 0.87, 'luc_dinh': 0.108, 'P': {'p43330': 0.87}, 'tong': 0.87, 'nhanh': ['p43330', 0.32, 100, None, -0.425], 'P_vi': {}}
+  [ 39.6] pro_xet_mon {'mon': 'remote', 'o': 87, 'gio': 39.53, 'dai': 0.042, 'n': 2, 'n_dat': 0, 'bam': True, 'ly_do': '', 'p_cu': 0.32, 'luc_cao': 0.042, 'bat': True, 'ly_do_cao': '', 'tong_cao': 0.31, 'luc_dinh': 0.042, 'P': {'p43330': 0.31}, 'tong': 0.31, 'nhanh': ['p43330', 0.31, 103, 0, 0.065], 'P_vi': {}}
+  [ 39.6] pro_kip_bam {'o': 87, 'p': 0.32, 'v': 1.52, 'cum': 1, 'ra': 0.24, 'P': 0.31, 'P_no_sau': 0.362}
+  [ 39.6] pro_cum_kip {'gio': 39.57, 'o': 87, 'n_cum': 1, 'cum_o': [85], 'cum_dich': 0, 'kho_ra': {'p43330': 2}, 'P_luc_dat': 0.31, 'P_may': {'p43330': 0.31}, 'cho': 0.172, 'cum_con': 2.75, 'keo_dich': False, 'cu_dat': False, 'keo': False}
+  [ 39.6] pro_duong_lang {'gio': 39.58, 'o': 87, 'vi': 'viec_loai', 'viec': 'ra_kip'}
+  [ 39.6] pro_duong_lang {'gio': 39.62, 'o': 86, 'vi': 'viec_loai', 'viec': 'ra_kip'}
+  [ 39.6] pro_kip_hien {'tre': 0.067}
+  [ 39.8] pro_duong_lang {'gio': 39.75, 'o': 71, 'vi': 'viec_loai', 'viec': 'ra_kip'}
+  [ 39.8] pro_xet_mon {'mon': 'pin', 'o': 87, 'gio': 39.56, 'dai': 0.0, 'n': 1, 'n_dat': 1, 'bam': False, 'ly_do': 'cach_cu', 'p_cu': 0.79, 'luc_cao': 0.0, 'bat': True, 'ly_do_cao': 'cach_cu', 'tong_cao': 0.73, 'luc_dinh': 0.0, 'P': {'p43330': 0.73}, 'tong': 0.73, 'nhanh': ['p43330', 0.31, 104, 0, -0.171], 'P_vi': {}}
+  [ 39.9] pro_kip_xong {'co_hien': True, 'sau_kich': 0.166, 'tong': 0.334}
+  [ 39.9] pro_duong_khong {'gio': 39.9, 'o': 71, 'vi': 'di_vong', 'viec': 'cho'}
+  [ 40.3] pro_mon_kq {'kieu': 'kip', 'o': 87, 'gio': 39.73, 'no': True, 'no_sau': 0.166, 'P': {'p43330': 0.25}, 'tong': 0.25, 'kq': {'p43330': 'khong_ro'}, 'trung': 0, 'trong_vung': [], 'nguon': [85, 87, 102, 140, 144, 145], 'cung_mau': [], 'tranh_nguon': [], 'hut_chac': []}
+  [ 40.9] pro_kip_kq {'gio': 40.9, 'loi': 'thuong', 'dinh': False, 'px_no': [-31.6, -42.0], 'chong': None, 'du': True, 'co_bam': True, 'dat_kich': 0.16836, 'bam_lai': 0, 'kich': [0.16836], 'px_kich': [-34.4, -27.9], 'no': True, 'no_sau': 0.324}
+  [ 41.3] pro_chen {'gio': 41.27, 'o': 83, 'nhanh': 'farm', 'o_vong': 116, 'tha': True, 'giu_vong': True, 'du_vong': 0.152, 'ra': None, 'du': None, 'giu_loi': False}
+  [ 41.4] pro_chen {'gio': 41.4, 'o': 84, 'nhanh': 'farm', 'o_vong': 116, 'tha': True, 'giu_vong': True, 'du_vong': 0.152, 'ra': None, 'du': None, 'giu_loi': False}
+  [ 41.7] pro_duong_lang {'gio': 41.7, 'o': 114, 'vi': 'viec_loai', 'viec': 'day'}
+  [ 41.7] pro_duong_lang {'gio': 41.73, 'o': 115, 'vi': 'viec_loai', 'viec': 'day'}
+  [ 41.8] pro_duong_lang {'gio': 41.81, 'o': 100, 'vi': 'viec_loai', 'viec': 'day'}
+  [ 42.2] pro_tha_lech_khong {'gio': 42.217, 'goc': 71, 'id_goc': 104, 'tao': 60.066975, 'o': 131, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'doi_goc'}
+  [ 42.3] pro_tha_lech_khong {'gio': 42.258, 'goc': 83, 'id_goc': 105, 'tao': 61.323215208, 'o': 129, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'khong_muc_tieu'}
+  [ 42.5] pro_chen {'gio': 42.53, 'o': 115, 'nhanh': 'mua', 'o_vong': 129, 'tha': True, 'giu_vong': True, 'du_vong': 0.152, 'ra': None, 'du': None, 'giu_loi': False}
+  [ 42.7] pro_duong_lang {'gio': 42.72, 'o': 114, 'vi': 'viec_loai', 'viec': 'day'}
+  [ 42.8] pro_duong_lang {'gio': 42.75, 'o': 113, 'vi': 'viec_loai', 'viec': 'day'}
+  [ 42.9] pro_duong_lang {'gio': 42.87, 'o': 112, 'vi': 'viec_loai', 'viec': 'day'}
+  [ 42.9] pro_xet_mon {'mon': 'pin', 'o': 113, 'gio': 42.75, 'dai': 0.105, 'n': 3, 'n_dat': 1, 'bam': False, 'ly_do': 'p_thap', 'p_cu': 0.76, 'luc_cao': 0.0, 'bat': True, 'ly_do_cao': 'cach_cu', 'tong_cao': 0.81, 'luc_dinh': 0.0, 'P': {'p43330': 0.05, 'p43380': 0.8}, 'tong': 0.81, 'nhanh': ['p43380', 0.53, 112, None, -0.148], 'P_vi': {}}
+  [ 43.0] pro_xet_mon {'mon': 'pin', 'o': 112, 'gio': 42.92, 'dai': 0.0, 'n': 1, 'n_dat': 0, 'bam': False, 'ly_do': 'p_thap', 'p_cu': 0.0, 'luc_cao': 0.0, 'bat': True, 'ly_do_cao': 'p_thap', 'tong_cao': 0.53, 'luc_dinh': 0.0, 'P': {'p43330': 0.25, 'p43380': 0.38}, 'tong': 0.53, 'nhanh': ['p43380', 0.2, 127, None, -0.225], 'P_vi': {}}
+  [ 43.1] pro_duong_lang {'gio': 43.07, 'o': 111, 'vi': 'viec_loai', 'viec': 'day'}
+  [ 43.2] pro_xet_mon {'mon': 'pin', 'o': 111, 'gio': 43.01, 'dai': 0.117, 'n': 3, 'n_dat': 0, 'bam': False, 'ly_do': 'p_thap', 'p_cu': 0.0, 'luc_cao': 0.117, 'bat': True, 'ly_do_cao': 'p_thap', 'tong_cao': 0.31, 'luc_dinh': 0.117, 'P': {'p43330': 0.07, 'p43380': 0.26}, 'tong': 0.31, 'nhanh': ['p43380', 0.31, 125, 1, None], 'P_vi': {}}
+  [ 43.2] pro_tha_lech_khong {'gio': 43.2, 'goc': 83, 'id_goc': 105, 'tao': 61.549146583, 'o': 144, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'khong_muc_tieu'}
+  [ 43.4] pro_xet_mon {'mon': 'pin', 'o': 112, 'gio': 43.19, 'dai': 0.168, 'n': 3, 'n_dat': 0, 'bam': False, 'ly_do': 'p_thap', 'p_cu': 0.0, 'luc_cao': 0.168, 'bat': True, 'ly_do_cao': 'p_thap', 'tong_cao': 0.27, 'luc_dinh': 0.168, 'P': {'p43380': 0.27}, 'tong': 0.27, 'nhanh': ['p43380', 0.2, 127, None, -0.225], 'P_vi': {}}
+  [ 43.5] pro_duong_lang {'gio': 43.52, 'o': 110, 'vi': 'viec_loai', 'viec': 'day'}
+  [ 43.5] pro_xet_mon {'mon': 'pin', 'o': 111, 'gio': 43.43, 'dai': 0.0, 'n': 1, 'n_dat': 0, 'bam': False, 'ly_do': 'p_thap', 'p_cu': 0.0, 'luc_cao': 0.0, 'bat': True, 'ly_do_cao': 'p_thap', 'tong_cao': 0.11, 'luc_dinh': 0.0, 'P': {'p43380': 0.11}, 'tong': 0.11, 'nhanh': ['p43380', 0.17, 127, None, None], 'P_vi': {}}
+  [ 43.6] pro_tha_lech_khong {'gio': 43.6, 'goc': 115, 'id_goc': 108, 'tao': 62.615488291, 'o': 122, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'khong_muc_tieu'}
+  [ 43.7] pro_xet_mon {'mon': 'pin', 'o': 110, 'gio': 43.52, 'dai': 0.143, 'n': 3, 'n_dat': 1, 'bam': False, 'ly_do': 'dich_khien', 'p_cu': 0.71, 'luc_cao': 0.0, 'bat': True, 'ly_do_cao': 'cach_cu', 'tong_cao': 0.71, 'luc_dinh': 0.0, 'P': {'p43293': 0.25, 'p43380': 0.61}, 'tong': 0.71, 'nhanh': ['p43380', 0.3, 125, 1, -0.169], 'P_vi': {}}
+  [ 43.8] pro_chen {'gio': 43.78, 'o': 94, 'nhanh': 'mua', 'o_vong': 109, 'tha': True, 'giu_vong': True, 'du_vong': 0.191, 'ra': None, 'du': None, 'giu_loi': False}
+  [ 43.8] pro_duong_lang {'gio': 43.79, 'o': 94, 'vi': 'viec_loai', 'viec': 'day'}
+  [ 43.8] pro_tha_lech_khong {'gio': 43.8, 'goc': 115, 'id_goc': 108, 'tao': 62.859282083, 'o': 108, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'khong_muc_tieu'}
+  [ 44.0] pro_xet_mon {'mon': 'pin', 'o': 94, 'gio': 43.73, 'dai': 0.0, 'n': 1, 'n_dat': 0, 'bam': False, 'ly_do': 'p_thap', 'p_cu': 1.55, 'luc_cao': 0.0, 'bat': True, 'ly_do_cao': 'p_thap', 'tong_cao': 0.55, 'luc_dinh': 0.0, 'P': {'p43359': 0.42, 'p43380': 0.22}, 'tong': 0.55, 'nhanh': ['p43359', 0.17, 33, None, None], 'P_vi': {}}
+  [ 44.1] pro_duong_lang {'gio': 44.07, 'o': 109, 'vi': 'viec_loai', 'viec': 'day'}
+  [ 44.1] pro_rut_chac {'gio': 44.13, 'tu': 109, 'toi': 138, 'bo': ['day', 23], 'cu': [124, 125, 126, 127, 128, 129], 'huy': 'p43380', 'goc': 115, 'may': ['p43380']}
+  [ 44.1] pro_tha_lech_khong {'gio': 44.133, 'goc': 115, 'id_goc': 108, 'tao': 63.166670166, 'o': 125, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'rut'}
+  [ 44.2] pro_xet_mon {'mon': 'pin', 'o': 109, 'gio': 43.98, 'dai': 0.182, 'n': 4, 'n_dat': 0, 'bam': False, 'ly_do': 'dich_khien', 'p_cu': 0.0, 'luc_cao': 0.0, 'bat': True, 'ly_do_cao': 'p_thap', 'tong_cao': 0.37, 'luc_dinh': 0.0, 'P': {'p43359': 0.37}, 'tong': 0.37, 'nhanh': ['p43359', 0.28, 36, 0, None], 'P_vi': {'p43293': 'bat_tu'}}
+  [ 44.3] pro_khoa_het {'gio': 44.28, 'goc': 115, 'huy': 'p43380', 'giu': 0.15, 'vi': 'ban_doi'}
+  [ 44.5] pro_xet_mon {'mon': 'pin', 'o': 108, 'gio': 44.24, 'dai': 0.125, 'n': 3, 'n_dat': 0, 'bam': False, 'ly_do': 'dich_khien', 'p_cu': 0.0, 'luc_cao': 0.125, 'bat': True, 'ly_do_cao': 'dich_khien', 'tong_cao': 0.04, 'luc_dinh': 0.125, 'P': {'p43380': 0.04}, 'tong': 0.04, 'nhanh': ['p43380', 0.96, 125, None, None], 'P_vi': {'p43293': 'bat_tu'}}
+  [ 44.5] pro_tha_lech_khong {'gio': 44.509, 'goc': 115, 'id_goc': 108, 'tao': 63.494426791, 'o': 125, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'khong_muc_tieu'}
+  [ 44.7] pro_xet_mon {'mon': 'pin', 'o': 123, 'gio': 44.45, 'dai': 0.187, 'n': 4, 'n_dat': 3, 'bam': False, 'ly_do': 'p_thap', 'p_cu': 0.84, 'luc_cao': 0.0, 'bat': True, 'ly_do_cao': 'cach_cu', 'tong_cao': 0.92, 'luc_dinh': 0.0, 'P': {'p43380': 0.92}, 'tong': 0.92, 'nhanh': ['p43380', 0.95, 125, None, -0.18], 'P_vi': {'p43293': 'bat_tu'}}
+  [ 44.8] pro_xet_mon {'mon': 'pin', 'o': 138, 'gio': 44.69, 'dai': 0.0, 'n': 1, 'n_dat': 0, 'bam': False, 'ly_do': 'p_thap', 'p_cu': 0.0, 'luc_cao': 0.0, 'bat': True, 'ly_do_cao': 'p_thap', 'tong_cao': 0.32, 'luc_dinh': 0.0, 'P': {'p43380': 0.32}, 'tong': 0.32, 'nhanh': ['p43380', 0.27, 156, 2, None], 'P_vi': {}}
+  [ 44.9] pro_xet_mon {'mon': 'pin', 'o': 139, 'gio': 44.78, 'dai': 0.078, 'n': 2, 'n_dat': 0, 'bam': False, 'ly_do': 'p_thap', 'p_cu': 0.78, 'luc_cao': 0.078, 'bat': True, 'ly_do_cao': 'p_thap', 'tong_cao': 0.66, 'luc_dinh': 0.078, 'P': {'p43380': 0.66}, 'tong': 0.66, 'nhanh': ['p43380', 0.27, 143, 0, -0.162], 'P_vi': {}}
+  [ 44.9] pro_duong_khong {'gio': 44.94, 'o': 140, 'vi': 'noi_giua', 'viec': 'noi'}
+  [ 45.0] pro_tha_lech_khong {'gio': 44.983, 'goc': 94, 'id_goc': 109, 'tao': 63.865853958, 'o': 64, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'khong_muc_tieu'}
+  [ 45.1] pro_xet_mon {'mon': 'pin', 'o': 140, 'gio': 44.92, 'dai': 0.125, 'n': 3, 'n_dat': 2, 'bam': False, 'ly_do': 'p_thap', 'p_cu': 0.78, 'luc_cao': 0.051, 'bat': True, 'ly_do_cao': 'cach_cu', 'tong_cao': 0.77, 'luc_dinh': 0.051, 'P': {'p43293': 0.14, 'p43359': 0.13, 'p43380': 0.69}, 'tong': 0.77, 'nhanh': ['p43380', 0.18, 142, None, -0.195], 'P_vi': {}}
+  [ 45.4] pro_xet_mon {'mon': 'pin', 'o': 155, 'gio': 45.13, 'dai': 0.243, 'n': 4, 'n_dat': 3, 'bam': False, 'ly_do': 'cach_cu', 'p_cu': 0.83, 'luc_cao': 0.243, 'bat': True, 'ly_do_cao': 'cach_cu', 'tong_cao': 0.93, 'luc_dinh': 0.243, 'P': {'p43293': 0.07, 'p43380': 0.92}, 'tong': 0.93, 'nhanh': ['p43380', 1.0, 157, None, -0.204], 'P_vi': {}}
+  [ 45.6] pro_xet_mon {'mon': 'pin', 'o': 156, 'gio': 45.44, 'dai': 0.07, 'n': 2, 'n_dat': 2, 'bam': False, 'ly_do': 'cach_cu', 'p_cu': 0.83, 'luc_cao': 0.07, 'bat': True, 'ly_do_cao': 'cach_cu', 'tong_cao': 0.92, 'luc_dinh': 0.07, 'P': {'p43330': 0.03, 'p43380': 0.92}, 'tong': 0.92, 'nhanh': ['p43380', 1.0, 157, None, -0.241], 'P_vi': {}}
+  [ 45.9] pro_xet_mon {'mon': 'pin', 'o': 157, 'gio': 45.58, 'dai': 0.268, 'n': 5, 'n_dat': 4, 'bam': False, 'ly_do': 'cach_cu', 'p_cu': 0.95, 'luc_cao': 0.0, 'bat': True, 'ly_do_cao': 'cach_cu', 'tong_cao': 0.92, 'luc_dinh': 0.0, 'P': {'p43330': 0.03, 'p43380': 0.92}, 'tong': 0.92, 'nhanh': ['p43380', 1.0, 157, None, -0.38], 'P_vi': {}}
+  [ 46.1] pro_xet_mon {'mon': 'pin', 'o': 143, 'gio': 45.92, 'dai': 0.063, 'n': 2, 'n_dat': 0, 'bam': False, 'ly_do': 'p_thap', 'p_cu': 0.0, 'luc_cao': 0.063, 'bat': True, 'ly_do_cao': 'p_thap', 'tong_cao': 0.4, 'luc_dinh': 0.063, 'P': {'p43380': 0.4}, 'tong': 0.4, 'nhanh': ['p43380', 0.17, 172, None, None], 'P_vi': {}}
+  [ 46.1] pro_luot_mo {'o': 158, 'h': 0, 'gio': 46.13, 'p': 1.53, 'toc': 320, 'lech': [17.6, 9.6], 'P': 0.78}
+  [ 46.2] pro_dinh_dat {'gio': 46.225, 'o': 158, 'luot': True, 'P_dat': True, 'P': {'p43330': 0.47, 'p43380': 0.92}, 'tong': 0.96, 'nhanh': ['p43380', 0.31, 158, None, -0.334], 'P_vi': {}}
+  [ 46.3] pro_xet_mon {'mon': 'pin', 'o': 158, 'gio': 46.06, 'dai': 0.194, 'n': 11, 'n_dat': 8, 'bam': True, 'ly_do': '', 'p_cu': 0.96, 'luc_cao': 0.194, 'bat': True, 'ly_do_cao': '', 'tong_cao': 0.99, 'luc_dinh': 0.194, 'P': {'p43330': 0.92, 'p43380': 0.92}, 'tong': 0.99, 'nhanh': ['p43330', 1.0, 162, 3, -0.067], 'P_vi': {}}
+  [ 46.3] pro_o_ngo {'kieu': 'dat', 'gio': 46.258, 't_mau': 65.358395083, 'o': 158, 'doan': 158, 'chac': False, 'px': [17.6, 15.3], 'viec': 'dinh', 'huong': None, 'huong_cu': None, 'toc': 320, 'nho_thuoc': False, 'lech': False}
+  [ 46.4] pro_luot_xong {'kq': 'an', 'vi': '', 'gio': 46.41, 'khien': False, 'px': [37.0, 35.0], 'sau_no': 0.118}
+  [ 46.4] pro_tha_lech_khong {'gio': 46.425, 'goc': 141, 'id_goc': 112, 'tao': 64.891079416, 'o': 144, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'doi_goc'}
+  [ 46.5] pro_duong_khong {'gio': 46.45, 'o': 174, 'vi': 'noi_giua', 'viec': 'noi'}
+  [ 46.5] pro_o_ngo_kq {'o': 158, 't_mau': 65.358395083, 'o_that': None, 'bom': None, 'nhip_giu': 0, 'dung_o': None}
+  [ 46.6] pro_duong_khong {'gio': 46.59, 'o': 175, 'vi': 'noi_giua', 'viec': 'noi'}
+  [ 46.7] pro_tha_lech_khong {'gio': 46.691, 'goc': 69, 'id_goc': 113, 'tao': 65.524906833, 'o': 84, 'du': 1, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'khong_muc_tieu'}
+  [ 46.7] pro_mon_kq {'kieu': 'dinh', 'o': 158, 'gio': 46.26, 'no': True, 'no_sau': 0.035, 'P': {'p43330': 0.92, 'p43380': 0.92}, 'tong': 0.99, 'kq': {'p43330': 'nhot', 'p43380': 'nhot'}, 'trung': 2, 'trong_vung': ['p43330', 'p43380'], 'nguon': [158], 'cung_mau': ['p43380'], 'tranh_nguon': [], 'hut_chac': []}
+  [ 47.0] pro_duong_khong {'gio': 47.04, 'o': 175, 'vi': 'co_vong', 'viec': 'noi'}
+  [ 47.1] pro_tha_lech_khong {'gio': 47.133, 'goc': 141, 'id_goc': 112, 'tao': 66.123554083, 'o': 145, 'du': 1, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'doi_goc'}
+  [ 47.2] pro_tha_lech_khong {'gio': 47.224, 'goc': 69, 'id_goc': 113, 'tao': 66.23409925, 'o': 100, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'khong_muc_tieu'}
+  [ 48.7] pro_tha_lech_khong {'gio': 48.675, 'goc': 176, 'id_goc': 114, 'tao': 67.642583208, 'o': 146, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'doi_goc'}
+  [ 49.1] pro_tha_lech_khong {'gio': 49.075, 'goc': 101, 'id_goc': 115, 'tao': 67.775983666, 'o': 103, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'doi_goc'}
+  [ 49.7] pro_chen {'gio': 49.71, 'o': 10, 'nhanh': 'farm', 'o_vong': 44, 'tha': True, 'giu_vong': True, 'du_vong': 0.18, 'ra': None, 'du': None, 'giu_loi': False}
+  [ 49.7] pro_xet_mon {'mon': 'pin', 'o': 25, 'gio': 49.49, 'dai': 0.0, 'n': 1, 'n_dat': 0, 'bam': False, 'ly_do': 'p_thap', 'p_cu': 0.0, 'luc_cao': 0.0, 'bat': True, 'ly_do_cao': 'p_thap', 'tong_cao': 0.08, 'luc_dinh': 0.0, 'P': {'p43293': 0.08}, 'tong': 0.08, 'nhanh': ['p43293', 0.28, 53, 0, None], 'P_vi': {}}
+  [ 50.2] pro_xet_mon {'mon': 'pin', 'o': 41, 'gio': 49.99, 'dai': 0.158, 'n': 2, 'n_dat': 0, 'bam': False, 'ly_do': 'p_thap', 'p_cu': 0.0, 'luc_cao': 0.158, 'bat': True, 'ly_do_cao': 'p_thap', 'tong_cao': 0.08, 'luc_dinh': 0.158, 'P': {'p43293': 0.08}, 'tong': 0.08, 'nhanh': ['p43293', 0.18, 54, None, None], 'P_vi': {}}
+  [ 50.4] pro_xet_mon {'mon': 'pin', 'o': 42, 'gio': 50.2, 'dai': 0.09, 'n': 2, 'n_dat': 0, 'bam': False, 'ly_do': 'p_thap', 'p_cu': 0.0, 'luc_cao': 0.09, 'bat': True, 'ly_do_cao': 'p_thap', 'tong_cao': 0.2, 'luc_dinh': 0.09, 'P': {'p43293': 0.15, 'p43359': 0.06}, 'tong': 0.2, 'nhanh': ['p43293', 0.18, 54, None, None], 'P_vi': {}}
+  [ 50.4] pro_luot_mo {'o': 58, 'h': 1, 'gio': 50.36, 'p': 2.19, 'toc': 320, 'lech': [-16.9, -13.3], 'P': 0.98}
+  [ 50.7] pro_dinh_dat {'gio': 50.675, 'o': 58, 'luot': True, 'P_dat': True, 'P': {'p43293': 0.87, 'p43330': 0.88, 'p43359': 0.83}, 'tong': 1.0, 'nhanh': ['p43330', 0.85, 148, None, -0.11], 'P_vi': {}}
+  [ 50.7] pro_xet_mon {'mon': 'pin', 'o': 58, 'gio': 50.36, 'dai': 0.369, 'n': 33, 'n_dat': 33, 'bam': True, 'ly_do': '', 'p_cu': 2.36, 'luc_cao': 0.369, 'bat': True, 'ly_do_cao': '', 'tong_cao': 1.0, 'luc_dinh': 0.369, 'P': {'p43293': 0.88, 'p43330': 0.89, 'p43359': 0.92}, 'tong': 1.0, 'nhanh': ['p43359', 0.8, 133, None, -0.179], 'P_vi': {}}
+  [ 50.7] pro_o_ngo {'kieu': 'dat', 'gio': 50.734, 't_mau': 69.833781666, 'o': 58, 'doan': 58, 'chac': False, 'px': [-17.9, 14.3], 'viec': 'dinh', 'huong': None, 'huong_cu': None, 'toc': 320, 'nho_thuoc': False, 'lech': False}
+  [ 50.9] pro_luot_xong {'kq': 'an', 'vi': '', 'gio': 50.92, 'khien': False, 'px': [-37.3, 39.3], 'sau_no': 0.137}
+  [ 50.9] pro_tha_lech_khong {'gio': 50.917, 'goc': 119, 'id_goc': 116, 'tao': 68.173641041, 'o': 58, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'lo_gio'}
+  [ 51.0] pro_o_ngo_kq {'o': 58, 't_mau': 69.833781666, 'o_that': None, 'bom': None, 'nhip_giu': 0, 'dung_o': None}
+  [ 51.2] pro_mon_kq {'kieu': 'dinh', 'o': 58, 'gio': 50.73, 'no': True, 'no_sau': 0.05, 'P': {'p43293': 0.88, 'p43330': 0.89, 'p43359': 0.92}, 'tong': 1.0, 'kq': {'p43293': 'nhot', 'p43359': 'khong_ro', 'p43330': 'nhot'}, 'trung': 2, 'trong_vung': ['p43293', 'p43330'], 'nguon': [58], 'cung_mau': [], 'tranh_nguon': [], 'hut_chac': []}
+  [ 52.0] pro_duong_khong {'gio': 51.98, 'o': 57, 'vi': 'co_vong', 'viec': 'noi'}
+  [ 52.0] pro_tha_lech_khong {'gio': 52.041, 'goc': 10, 'id_goc': 117, 'tao': 71.075295583, 'o': 56, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'khong_muc_tieu'}
+  [ 53.0] pro_bay {'mon': 'glue', 'o': 29, 'gio': 53.05}
+  [ 53.8] pro_bay_hut {'mon': 'glue', 'o': 29}
+  [ 55.0] pro_rut_chac {'gio': 55.02, 'tu': 72, 'toi': 56, 'bo': ['cho', 58], 'cu': [73, 58], 'huy': 'p43359', 'goc': 42, 'may': ['p43330', 'p43359', 'p43380']}
+  [ 55.0] pro_tha_lech_khong {'gio': 55.016, 'goc': 42, 'id_goc': 118, 'tao': 73.470410625, 'o': 87, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'rut'}
+  [ 55.2] pro_rut_chac {'gio': 55.19, 'tu': 72, 'toi': 26, 'bo': ['cho', 58], 'cu': [73, 58], 'huy': 'p43359', 'goc': 100, 'may': ['p43330', 'p43359', 'p43380']}
+  [ 55.2] pro_tha_lech_khong {'gio': 55.192, 'goc': 100, 'id_goc': 119, 'tao': 74.256952833, 'o': 70, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'rut'}
+  [ 55.2] pro_khoa_het {'gio': 55.23, 'goc': 42, 'huy': 'p43359', 'giu': 0.22, 'vi': 'ban_doi'}
+  [ 55.2] pro_khoa_het {'gio': 55.23, 'goc': 100, 'huy': 'p43359', 'giu': 0.04, 'vi': 'ban_doi'}
+  [ 55.6] pro_tha_lech_khong {'gio': 55.625, 'goc': 42, 'id_goc': 118, 'tao': 74.446332833, 'o': 72, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'doi_goc'}
+  [ 56.0] pro_tha_lech_khong {'gio': 56.0, 'goc': 100, 'id_goc': 119, 'tao': 74.725217333, 'o': 114, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'doi_goc'}
+  [ 56.1] pro_tha_lech_khong {'gio': 56.124, 'goc': 116, 'id_goc': 120, 'tao': 75.105826875, 'o': 129, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'khong_muc_tieu'}
+  [ 56.9] pro_go_ranh {'kieu': 'dat', 'gio': 56.925, 't_mau': 76.029945458, 'o': 160, 'doan': 160, 'chac': True, 'px': [-17.5, -12.8], 'viec': 'mua', 'huong': 2, 'huong_cu': 2, 'toc': 320, 'nho_thuoc': True, 'lech': False}
+  [ 57.0] pro_go_ranh_kq {'o': 160, 't_mau': 76.029945458, 'o_that': 160, 'bom': 122, 'nhip_giu': 0, 'dung_o': True}
+  [ 57.7] pro_cham {'ai': 'Go Ril', 'chet': False, 'nhot_s': 0.9, 'dau_px': 161, 'gan_px': [29, 24], 'luc': 0.62, 'nham': True, 'da_cuu': 3, 'da_khien': 0}
+  [ 57.8] pro_go_ranh {'kieu': 'dat', 'gio': 57.842, 't_mau': 76.943379625, 'o': 147, 'doan': 147, 'chac': True, 'px': [-16.8, 13.6], 'viec': 'mua', 'huong': 3, 'huong_cu': 3, 'toc': 320, 'nho_thuoc': True, 'lech': False}
+  [ 57.9] pro_go_ranh_kq {'o': 147, 't_mau': 76.943379625, 'o_that': 147, 'bom': 123, 'nhip_giu': 0, 'dung_o': True}
+  [ 58.7] pro_xet_mon {'mon': 'dart', 'o': 160, 'gio': 58.22, 'dai': 0.228, 'n': 6, 'n_dat': 0, 'bam': False, 'ly_do': 'p_thap', 'p_cu': 0.29, 'luc_cao': 0.228, 'bat': True, 'ly_do_cao': 'p_thap', 'tong_cao': 0.13, 'luc_dinh': 0.228, 'P': {'p43330': 0.13}, 'tong': 0.13, 'nhanh': ['p43330', 0.33, 146, 3, 0.01], 'P_vi': {}}
+  [ 58.7] pro_duong_lang {'gio': 58.73, 'o': 146, 'vi': 'viec_loai', 'viec': 'nem'}
+  [ 58.8] pro_duong_lang {'gio': 58.76, 'o': 145, 'vi': 'viec_loai', 'viec': 'nem'}
+  [ 58.8] pro_rut_chac {'gio': 58.77, 'tu': 145, 'toi': 129, 'bo': ['noi', 164], 'cu': [146, 161, 162, 163, 164], 'huy': 'p43330', 'goc': 160, 'may': ['p43330', 'p43359']}
+  [ 58.8] pro_tha_lech_khong {'gio': 58.774, 'goc': 160, 'id_goc': 122, 'tao': 77.495109083, 'o': 179, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'rut'}
+  [ 59.0] pro_chen {'gio': 59.03, 'o': 116, 'nhanh': 'mua', 'o_vong': 57, 'tha': True, 'giu_vong': True, 'du_vong': 0.174, 'ra': None, 'du': None, 'giu_loi': False}
+  [ 59.0] pro_go_ranh {'kieu': 'dat', 'gio': 59.034, 't_mau': 78.134197791, 'o': 116, 'doan': 116, 'chac': True, 'px': [-15.0, 6.9], 'viec': 'mua', 'huong': 3, 'huong_cu': 3, 'toc': 320, 'nho_thuoc': True, 'lech': False}
+  [ 59.0] pro_go_ranh_kq {'o': 116, 't_mau': 78.134197791, 'o_that': 116, 'bom': 126, 'nhip_giu': 0, 'dung_o': True}
+  [ 59.0] pro_xet_mon {'mon': 'dart', 'o': 147, 'gio': 58.81, 'dai': 0.0, 'n': 1, 'n_dat': 0, 'bam': False, 'ly_do': 'p_thap', 'p_cu': 0.65, 'luc_cao': 0.0, 'bat': True, 'ly_do_cao': 'p_thap', 'tong_cao': 0.21, 'luc_dinh': 0.0, 'P': {'p43359': 0.21}, 'tong': 0.21, 'nhanh': ['p43359', 0.27, 191, 1, None], 'P_vi': {}}
+  [ 59.2] pro_khoa_het {'gio': 59.22, 'goc': 160, 'huy': 'p43330', 'giu': 0.451, 'vi': 'goc_gan'}
+  [ 59.2] pro_tha_lech_khong {'gio': 59.224, 'goc': 147, 'id_goc': 123, 'tao': 78.086140375, 'o': 42, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'khong_muc_tieu'}
+  [ 59.8] pro_tha_lech_khong {'gio': 59.808, 'goc': 147, 'id_goc': 123, 'tao': 78.80933075, 'o': 87, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'khong_muc_tieu'}
+  [ 60.1] pro_chen {'gio': 60.08, 'o': 129, 'nhanh': 'mua', 'o_vong': 101, 'tha': True, 'giu_vong': True, 'du_vong': 0.176, 'ra': None, 'du': None, 'giu_loi': False}
+  [ 60.1] pro_go_ranh {'kieu': 'dat', 'gio': 60.075, 't_mau': 79.176259041, 'o': 129, 'doan': 129, 'chac': True, 'px': [-17.6, -0.5], 'viec': 'mua', 'huong': 3, 'huong_cu': 3, 'toc': 320, 'nho_thuoc': True, 'lech': False}
+  [ 60.1] pro_tha_lech_khong {'gio': 60.092, 'goc': 116, 'id_goc': 126, 'tao': 79.106895041, 'o': 86, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'khong_muc_tieu'}
+  [ 60.1] pro_go_ranh_kq {'o': 129, 't_mau': 79.176259041, 'o_that': 129, 'bom': 127, 'nhip_giu': 0, 'dung_o': True}
+  [ 61.3] pro_duong_khong {'gio': 61.34, 'o': 100, 'vi': 'co_vong', 'viec': 'noi'}
+  [ 61.6] pro_tha_lech_khong {'gio': 61.642, 'goc': 116, 'id_goc': 126, 'tao': 79.629500875, 'o': 86, 'du': 2, 'tha': 1, 'vi': 'hai_tha_mot', 'ket': 'dung_keo'}
+  [ 61.9] pro_tha_lech_khong {'gio': 61.917, 'goc': 129, 'id_goc': 127, 'tao': 80.917005041, 'o': 69, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'khong_muc_tieu'}
+  [ 62.4] pro_duong_khong {'gio': 62.42, 'o': 69, 'vi': 'co_vong', 'viec': 'noi'}
+  [ 62.7] pro_tha_lech_khong {'gio': 62.701, 'goc': 129, 'id_goc': 127, 'tao': 81.348792958, 'o': 84, 'du': 1, 'tha': 1, 'vi': 'tia_cheo', 'ket': 'xong'}
+  [ 62.8] pro_xet_mon {'mon': 'dart', 'o': 129, 'gio': 62.48, 'dai': 0.024, 'n': 2, 'n_dat': 0, 'bam': False, 'ly_do': 'dich_khien', 'p_cu': 0, 'luc_cao': 0.024, 'bat': True, 'ly_do_cao': 'dich_khien', 'tong_cao': 0.0, 'luc_dinh': 0.024, 'P': {}, 'tong': 0.0, 'nhanh': None, 'P_vi': {'p43293': 'khien'}}
+  [ 64.3] pro_duong_khong {'gio': 64.3, 'o': 68, 'vi': 'co_vong', 'viec': 'noi'}
+  [ 64.5] pro_tha_lech_khong {'gio': 64.542, 'goc': 73, 'id_goc': 130, 'tao': 83.264892166, 'o': 70, 'du': 2, 'tha': 1, 'vi': 'hai_tha_mot', 'ket': 'dung_keo'}
+  [ 65.0] pro_go_ranh {'kieu': 'dat', 'gio': 64.967, 't_mau': 84.067746708, 'o': 41, 'doan': 41, 'chac': True, 'px': [-14.3, 8.9], 'viec': 'mua', 'huong': 0, 'huong_cu': 0, 'toc': 320, 'nho_thuoc': True, 'lech': False}
+  [ 65.0] pro_go_ranh_kq {'o': 41, 't_mau': 84.067746708, 'o_that': 41, 'bom': 136, 'nhip_giu': 0, 'dung_o': True}
+  [ 65.3] pro_duong_khong {'gio': 65.27, 'o': 26, 'vi': 'noi_giua', 'viec': 'noi'}
+  [ 65.4] pro_duong_khong {'gio': 65.39, 'o': 27, 'vi': 'noi_giua', 'viec': 'noi'}
+  [ 65.5] pro_duong_khong {'gio': 65.5, 'o': 27, 'vi': 'co_vong', 'viec': 'noi'}
+  [ 65.7] pro_duong_khong {'gio': 65.68, 'o': 57, 'vi': 'lich_no', 'viec': 'noi'}
+  [ 65.9] pro_o_ngo {'kieu': 'dat', 'gio': 65.875, 't_mau': 84.974126166, 'o': 56, 'doan': 56, 'chac': False, 'px': [-7.5, 3.6], 'viec': 'noi', 'huong': 1, 'huong_cu': 3, 'toc': 320, 'nho_thuoc': False, 'lech': False}
+  [ 65.9] pro_o_ngo_kq {'o': 56, 't_mau': 84.974126166, 'o_that': 56, 'bom': 138, 'nhip_giu': 0, 'dung_o': True}
+  [ 66.0] pro_tha_lech_khong {'gio': 66.009, 'goc': 51, 'id_goc': 133, 'tao': 84.157831291, 'o': 55, 'du': 2, 'tha': 2, 'vi': 'khong_kip_toi_goc', 'ket': 'xong'}
+  [ 66.2] pro_duong_khong {'gio': 66.18, 'o': 54, 'vi': 'hai_tia', 'viec': 'cho'}
+  [ 66.4] pro_go_ranh {'kieu': 'dat', 'gio': 66.367, 't_mau': 85.47167175, 'o': 68, 'doan': 68, 'chac': True, 'px': [17.6, -5.9], 'viec': 'mua', 'huong': 2, 'huong_cu': 2, 'toc': 320, 'nho_thuoc': True, 'lech': False}
+  [ 66.4] pro_go_ranh_kq {'o': 68, 't_mau': 85.47167175, 'o_that': 68, 'bom': 141, 'nhip_giu': 0, 'dung_o': True}
+  [ 68.2] pro_tha_lech_khong {'gio': 68.241, 'goc': 68, 'id_goc': 141, 'tao': 86.485282041, 'o': 74, 'du': 1, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'doi_goc'}
+  [ 68.3] pro_tha_lech_khong {'gio': 68.341, 'goc': 84, 'id_goc': 142, 'tao': 87.344740208, 'o': 174, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'doi_goc'}
+  [ 68.5] pro_duong_khong {'gio': 68.52, 'o': 101, 'vi': 'noi_giua', 'viec': 'noi'}
+  [ 68.5] pro_duong_khong {'gio': 68.54, 'o': 102, 'vi': 'noi_giua', 'viec': 'noi'}
+  [ 68.6] pro_duong_khong {'gio': 68.61, 'o': 102, 'vi': 'co_vong', 'viec': 'noi'}
+  [ 68.8] pro_tha_lech_khong {'gio': 68.808, 'goc': 68, 'id_goc': 141, 'tao': 87.4437285, 'o': 74, 'du': 1, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'doi_goc'}
+  [ 69.4] pro_chen {'gio': 69.44, 'o': 131, 'nhanh': 'mua', 'o_vong': 146, 'tha': True, 'giu_vong': True, 'du_vong': 0.09, 'ra': None, 'du': None, 'giu_loi': False}
+  [ 69.4] pro_go_ranh {'kieu': 'dat', 'gio': 69.442, 't_mau': 88.544942333, 'o': 131, 'doan': 131, 'chac': True, 'px': [15.2, -1.9], 'viec': 'mua', 'huong': 2, 'huong_cu': 2, 'toc': 320, 'nho_thuoc': True, 'lech': False}
+  [ 69.5] pro_go_ranh_kq {'o': 131, 't_mau': 88.544942333, 'o_that': 131, 'bom': 147, 'nhip_giu': 0, 'dung_o': True}
+  [ 69.6] pro_tha_lech_khong {'gio': 69.558, 'goc': 145, 'id_goc': 143, 'tao': 87.91142575, 'o': 147, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'doi_goc'}
+  [ 69.7] pro_tha_lech_khong {'gio': 69.692, 'goc': 162, 'id_goc': 145, 'tao': 88.65964075, 'o': 133, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'doi_goc'}
+  [ 69.9] pro_tha_lech_khong {'gio': 69.899, 'goc': 145, 'id_goc': 143, 'tao': 88.791383166, 'o': 148, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'doi_goc'}
+  [ 70.2] pro_tha_lech_khong {'gio': 70.208, 'goc': 162, 'id_goc': 145, 'tao': 89.00028525, 'o': 163, 'du': 1, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'khong_muc_tieu'}
+  [ 71.5] pro_tha_lech_khong {'gio': 71.459, 'goc': 131, 'id_goc': 147, 'tao': 90.000837875, 'o': 56, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'khong_muc_tieu'}
+  [ 73.2] pro_bay {'mon': 'glue', 'o': 65, 'gio': 73.17}
+  [ 73.2] pro_bay_len {'mon': 'glue', 'o': 65, 'sau': 0.06}
+  [ 74.1] pro_tha_lech_khong {'gio': 74.142, 'goc': 109, 'id_goc': 149, 'tao': 92.8600825, 'o': 64, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'khong_muc_tieu'}
+  [ 74.7] pro_tha_lech_khong {'gio': 74.642, 'goc': 109, 'id_goc': 149, 'tao': 93.364279541, 'o': 114, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'doi_goc'}
+  [ 75.3] pro_chen {'gio': 75.28, 'o': 85, 'nhanh': 'mua', 'o_vong': 68, 'tha': True, 'giu_vong': True, 'du_vong': 0.2, 'ra': None, 'du': None, 'giu_loi': False}
+  [ 75.3] pro_go_ranh {'kieu': 'dat', 'gio': 75.284, 't_mau': 94.385759, 'o': 85, 'doan': 85, 'chac': True, 'px': [-16.6, -2.5], 'viec': 'mua', 'huong': 3, 'huong_cu': 0, 'toc': 320, 'nho_thuoc': True, 'lech': False}
+  [ 75.3] pro_go_ranh_kq {'o': 85, 't_mau': 94.385759, 'o_that': 85, 'bom': 154, 'nhip_giu': 0, 'dung_o': True}
+  [ 75.5] pro_tha_lech_khong {'gio': 75.491, 'goc': 67, 'id_goc': 151, 'tao': 93.74423625, 'o': 69, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'khong_muc_tieu'}
+  [ 75.6] pro_rut_chac {'gio': 75.59, 'tu': 69, 'toi': 36, 'bo': ['cho', 56], 'cu': [54, 55, 56], 'huy': None, 'goc': None, 'may': ['p43359', 'p43380']}
+  [ 76.9] pro_chen {'gio': 76.92, 'o': 101, 'nhanh': 'mua', 'o_vong': 130, 'tha': True, 'giu_vong': True, 'du_vong': 0.177, 'ra': None, 'du': None, 'giu_loi': False}
+  [ 77.0] pro_rut_chac {'gio': 77.02, 'tu': 100, 'toi': 118, 'bo': ['cho', 129], 'cu': [115, 114, 129], 'huy': 'p43330', 'goc': 85, 'may': ['p43330', 'p43359', 'p43380']}
+  [ 77.0] pro_tha_lech_khong {'gio': 77.016, 'goc': 85, 'id_goc': 154, 'tao': 95.451091083, 'o': 144, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'rut'}
+  [ 77.1] pro_khoa_het {'gio': 77.1, 'goc': 85, 'huy': 'p43330', 'giu': 0.087, 'vi': 'ban_doi'}
+  [ 78.0] pro_chen {'gio': 77.98, 'o': 147, 'nhanh': 'mua', 'o_vong': 131, 'tha': True, 'giu_vong': True, 'du_vong': 0.153, 'ra': None, 'du': None, 'giu_loi': False}
+  [ 78.0] pro_go_ranh {'kieu': 'dat', 'gio': 77.983, 't_mau': 97.084046583, 'o': 147, 'doan': 147, 'chac': True, 'px': [-17.5, -14.0], 'viec': 'mua', 'huong': 2, 'huong_cu': 2, 'toc': 320, 'nho_thuoc': True, 'lech': False}
+  [ 78.0] pro_go_ranh_kq {'o': 147, 't_mau': 97.084046583, 'o_that': 147, 'bom': 158, 'nhip_giu': 0, 'dung_o': True}
+  [ 79.4] pro_duong_khong {'gio': 79.35, 'o': 162, 'vi': 'co_vong', 'viec': 'noi'}
+  [ 79.4] pro_tha_lech_vao {'gio': 79.384, 'o': 161, 'phia': -1, 'cheo': 175}
+  [ 79.4] pro_tha_lech_bo {'gio': 79.425, 'o': 161, 'phia': -1, 'vi': 'mat_dieu_kien', 'bac': None}
+  [ 81.1] pro_go_ranh {'kieu': 'dat', 'gio': 81.066, 't_mau': 100.165899791, 'o': 176, 'doan': 176, 'chac': True, 'px': [-16.7, -4.6], 'viec': 'mua', 'huong': 3, 'huong_cu': 3, 'toc': 320, 'nho_thuoc': True, 'lech': False}
+  [ 81.1] pro_go_ranh_kq {'o': 176, 't_mau': 100.165899791, 'o_that': 176, 'bom': 163, 'nhip_giu': 0, 'dung_o': True}
+  [ 81.8] pro_tha_lech_khong {'gio': 81.784, 'goc': 171, 'id_goc': 161, 'tao': 100.840915125, 'o': 141, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'khong_muc_tieu'}
+  [ 82.3] pro_duong_khong {'gio': 82.25, 'o': 128, 'vi': 'noi_giua', 'viec': 'noi'}
+  [ 82.4] pro_duong_khong {'gio': 82.37, 'o': 127, 'vi': 'noi_giua', 'viec': 'noi'}
+  [ 82.5] pro_duong_khong {'gio': 82.48, 'o': 126, 'vi': 'noi_giua', 'viec': 'noi'}
+  [ 82.7] pro_chen {'gio': 82.72, 'o': 124, 'nhanh': 'mua', 'o_vong': 125, 'tha': True, 'giu_vong': False, 'du_vong': 0.024, 'ra': 138, 'du': 2.64, 'giu_loi': False}
+  [ 82.7] pro_tha_lech_khong {'gio': 82.717, 'goc': 185, 'id_goc': 162, 'tao': 101.354418291, 'o': 140, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'chen'}
+  [ 82.7] pro_go_ranh {'kieu': 'dat', 'gio': 82.717, 't_mau': 101.817407708, 'o': 124, 'doan': 124, 'chac': True, 'px': [16.6, 7.8], 'viec': 'mua', 'huong': 2, 'huong_cu': 1, 'toc': 320, 'nho_thuoc': True, 'lech': False}
+  [ 82.7] pro_go_ranh_kq {'o': 124, 't_mau': 101.817407708, 'o_that': 124, 'bom': 164, 'nhip_giu': 1, 'dung_o': True}
+  [ 82.8] pro_rut_chac {'gio': 82.76, 'tu': 125, 'toi': 95, 'bo': ['cho', 153], 'cu': [140, 139, 138, 153], 'huy': None, 'goc': None, 'may': ['p43330', 'p43359', 'p43380']}
+  [ 84.2] pro_chen {'gio': 84.18, 'o': 77, 'nhanh': 'mua', 'o_vong': 123, 'tha': True, 'giu_vong': True, 'du_vong': 0.198, 'ra': None, 'du': None, 'giu_loi': False}
+  [ 84.2] pro_go_ranh {'kieu': 'dat', 'gio': 84.184, 't_mau': 103.287372416, 'o': 77, 'doan': 77, 'chac': True, 'px': [15.1, -15.0], 'viec': 'mua', 'huong': 2, 'huong_cu': 2, 'toc': 320, 'nho_thuoc': True, 'lech': False}
+  [ 84.2] pro_go_ranh_kq {'o': 77, 't_mau': 103.287372416, 'o_that': 77, 'bom': 166, 'nhip_giu': 0, 'dung_o': True}
+  [ 85.0] pro_rut_chac {'gio': 85.03, 'tu': 49, 'toi': 20, 'bo': ['mua', 110], 'cu': [64, 79, 80, 95, 110], 'huy': None, 'goc': 124, 'may': ['p43293']}
+  [ 85.1] pro_tha_lech_khong {'gio': 85.067, 'goc': 124, 'id_goc': 164, 'tao': 102.956846583, 'o': 121, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'doi_goc'}
+  [ 85.4] pro_chen {'gio': 85.39, 'o': 65, 'nhanh': 'mua', 'o_vong': 47, 'tha': True, 'giu_vong': True, 'du_vong': 0.106, 'ra': None, 'du': None, 'giu_loi': False}
+  [ 85.4] pro_go_ranh {'kieu': 'dat', 'gio': 85.392, 't_mau': 104.497342833, 'o': 65, 'doan': 65, 'chac': True, 'px': [-15.1, -13.9], 'viec': 'mua', 'huong': 2, 'huong_cu': 2, 'toc': 320, 'nho_thuoc': True, 'lech': False}
+  [ 85.4] pro_go_ranh_kq {'o': 65, 't_mau': 104.497342833, 'o_that': 65, 'bom': 167, 'nhip_giu': 0, 'dung_o': True}
+  [ 86.3] pro_tha_lech_khong {'gio': 86.333, 'goc': 77, 'id_goc': 166, 'tao': 104.166605375, 'o': 83, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'doi_goc'}
+  [ 87.5] pro_chen {'gio': 87.51, 'o': 111, 'nhanh': 'mua', 'o_vong': 125, 'tha': True, 'giu_vong': True, 'du_vong': 0.149, 'ra': None, 'du': None, 'giu_loi': False}
+  [ 87.5] pro_duong_lang {'gio': 87.52, 'o': 111, 'vi': 'viec_loai', 'viec': 'cham'}
+  [ 87.6] pro_duong_lang {'gio': 87.57, 'o': 126, 'vi': 'viec_loai', 'viec': 'cham'}
+  [ 87.7] pro_duong_lang {'gio': 87.65, 'o': 125, 'vi': 'viec_loai', 'viec': 'cham'}
+  [ 87.9] pro_cham {'ai': 'Go Ril', 'chet': False, 'nhot_s': 0.53, 'dau_px': 267, 'gan_px': [115, 26], 'luc': 0.38, 'nham': True, 'da_cuu': 3, 'da_khien': 0}
+  [ 87.9] pro_tha_lech_khong {'gio': 87.934, 'goc': 65, 'id_goc': 167, 'tao': 105.435784041, 'o': 140, 'du': 2, 'tha': 1, 'vi': 'hai_tha_mot', 'ket': 'dung_keo'}
+  [ 88.0] pro_rut_chac {'gio': 88.05, 'tu': 125, 'toi': 94, 'bo': ['cho', 137], 'cu': [124, 139, 138, 137], 'huy': None, 'goc': None, 'may': ['p43330', 'p43359']}
+  [ 89.6] pro_chen {'gio': 89.59, 'o': 123, 'nhanh': 'mua', 'o_vong': 156, 'tha': True, 'giu_vong': True, 'du_vong': 0.143, 'ra': None, 'du': None, 'giu_loi': False}
+  [ 89.6] pro_go_ranh {'kieu': 'dat', 'gio': 89.592, 't_mau': 108.691166166, 'o': 123, 'doan': 123, 'chac': True, 'px': [-16.0, 7.1], 'viec': 'mua', 'huong': 3, 'huong_cu': 3, 'toc': 320, 'nho_thuoc': True, 'lech': False}
+  [ 89.6] pro_go_ranh_kq {'o': 123, 't_mau': 108.691166166, 'o_that': 123, 'bom': 176, 'nhip_giu': 0, 'dung_o': True}
+  [ 90.2] pro_tha_lech_khong {'gio': 90.158, 'goc': 111, 'id_goc': 170, 'tao': 108.229003125, 'o': 171, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'lo_gio'}
+  [ 90.2] pro_xet_mon {'mon': 'dart', 'o': 123, 'gio': 89.96, 'dai': 0.0, 'n': 1, 'n_dat': 0, 'bam': False, 'ly_do': 'p_thap', 'p_cu': 0, 'luc_cao': 0.0, 'bat': True, 'ly_do_cao': 'p_thap', 'tong_cao': 0.08, 'luc_dinh': 0.0, 'P': {'p43330': 0.04, 'p43359': 0.02, 'p43380': 0.04}, 'tong': 0.08, 'nhanh': ['p43330', 0.76, 167, None, None], 'P_vi': {}}
+  [ 90.5] pro_rut_chac {'gio': 90.49, 'tu': 64, 'toi': 80, 'bo': ['don', 169], 'cu': [65, 66, 67, 68, 69, 70], 'huy': 'p43293', 'goc': 123, 'may': ['p43293']}
+  [ 90.5] pro_tha_lech_khong {'gio': 90.492, 'goc': 123, 'id_goc': 176, 'tao': 109.542990375, 'o': 47, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'rut'}
+  [ 90.6] pro_duong_khong {'gio': 90.63, 'o': 65, 'vi': 'co_vong', 'viec': 'noi'}
+  [ 90.9] pro_khoa_het {'gio': 90.91, 'goc': 123, 'huy': 'p43293', 'giu': 0.414, 'vi': 'ban_doi'}
+  [ 90.9] pro_tha_lech_khong {'gio': 90.933, 'goc': 139, 'id_goc': 173, 'tao': 109.710334791, 'o': 49, 'du': 2, 'tha': 1, 'vi': 'hai_tha_mot', 'ket': 'dung_keo'}
+  [ 91.2] pro_chen {'gio': 91.23, 'o': 77, 'nhanh': 'mua', 'o_vong': 78, 'tha': True, 'giu_vong': False, 'du_vong': None, 'ra': 91, 'du': 2.579, 'giu_loi': False}
+  [ 91.2] pro_tha_lech_khong {'gio': 91.225, 'goc': 123, 'id_goc': 176, 'tao': 110.132878833, 'o': 77, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'chen'}
+  [ 91.2] pro_go_ranh {'kieu': 'dat', 'gio': 91.225, 't_mau': 110.33190375, 'o': 77, 'doan': 77, 'chac': True, 'px': [15.4, -12.7], 'viec': 'mua', 'huong': 2, 'huong_cu': 2, 'toc': 320, 'nho_thuoc': True, 'lech': False}
+  [ 91.3] pro_go_ranh_kq {'o': 77, 't_mau': 110.33190375, 'o_that': 77, 'bom': 180, 'nhip_giu': 0, 'dung_o': True}
+  [ 91.6] pro_khien_lao {'ai': 'Zom Kang', 'can': 1.25, 'cho': 4.51, 'gio': 91.65}
+  [ 92.0] pro_tha_lech_khong {'gio': 91.991, 'goc': 123, 'id_goc': 176, 'tao': 110.424227333, 'o': 122, 'du': 1, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'khong_muc_tieu'}
+  [ 92.2] pro_duong_lang {'gio': 92.23, 'o': 91, 'vi': 'viec_loai', 'viec': 'cham'}
+  [ 92.3] pro_duong_lang {'gio': 92.26, 'o': 92, 'vi': 'viec_loai', 'viec': 'cham'}
+  [ 92.4] pro_duong_lang {'gio': 92.38, 'o': 93, 'vi': 'viec_loai', 'viec': 'cham'}
+  [ 92.5] pro_duong_lang {'gio': 92.51, 'o': 78, 'vi': 'viec_loai', 'viec': 'cham'}
+  [ 92.6] pro_duong_lang {'gio': 92.62, 'o': 79, 'vi': 'viec_loai', 'viec': 'cham'}
+  [ 92.6] pro_tha_lech_khong {'gio': 92.625, 'goc': 77, 'id_goc': 180, 'tao': 111.22750525, 'o': 167, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'khong_muc_tieu'}
+  [ 92.7] pro_duong_lang {'gio': 92.74, 'o': 80, 'vi': 'viec_loai', 'viec': 'cham'}
+  [ 92.8] pro_duong_lang {'gio': 92.83, 'o': 65, 'vi': 'viec_loai', 'viec': 'cham'}
+  [ 93.1] pro_cham {'ai': 'Zom Kang', 'chet': True, 'nhot_s': 1.79, 'dau_px': 248, 'gan_px': [20, 9], 'luc': 1.75, 'nham': True, 'da_cuu': 3, 'da_khien': 2}
+  [ 93.6] pro_duong_khong {'gio': 93.63, 'o': 71, 'vi': 'co_vong', 'viec': 'noi'}
+  [ 93.6] pro_tha_lech_khong {'gio': 93.65, 'goc': 77, 'id_goc': 180, 'tao': 111.945161458, 'o': 86, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'het_vong'}
+  [ 93.8] pro_bay {'mon': 'glue', 'o': 101, 'gio': 93.84}
+  [ 93.9] pro_bay_len {'mon': 'glue', 'o': 101, 'sau': 0.04}
+  [ 93.9] pro_go_ranh {'kieu': 'dat', 'gio': 93.884, 't_mau': 112.986520958, 'o': 101, 'doan': 101, 'chac': True, 'px': [14.5, -1.1], 'viec': 'mua', 'huong': 2, 'huong_cu': 2, 'toc': 320, 'nho_thuoc': True, 'lech': False}
+  [ 93.9] pro_go_ranh_kq {'o': 101, 't_mau': 112.986520958, 'o_that': 101, 'bom': 181, 'nhip_giu': 0, 'dung_o': True}
+  [ 94.8] pro_chen {'gio': 94.77, 'o': 130, 'nhanh': 'mua', 'o_vong': 104, 'tha': True, 'giu_vong': True, 'du_vong': 0.205, 'ra': None, 'du': None, 'giu_loi': False}
+  [ 94.8] pro_go_ranh {'kieu': 'dat', 'gio': 94.767, 't_mau': 113.871455541, 'o': 130, 'doan': 130, 'chac': True, 'px': [17.9, -11.3], 'viec': 'mua', 'huong': 2, 'huong_cu': 2, 'toc': 320, 'nho_thuoc': True, 'lech': False}
+  [ 94.8] pro_go_ranh_kq {'o': 130, 't_mau': 113.871455541, 'o_that': 130, 'bom': 183, 'nhip_giu': 0, 'dung_o': True}
+  [ 96.2] pro_duong_khong {'gio': 96.17, 'o': 88, 'vi': 'co_vong', 'viec': 'noi'}
+  [ 96.5] pro_tha_lech_khong {'gio': 96.45, 'goc': 101, 'id_goc': 181, 'tao': 113.849383125, 'o': 103, 'du': 2, 'tha': 1, 'vi': 'hai_tha_mot', 'ket': 'dung_keo'}
+  [ 99.2] pro_go_ranh {'kieu': 'dat', 'gio': 99.191, 't_mau': 118.292739958, 'o': 117, 'doan': 117, 'chac': True, 'px': [-17.7, -9.3], 'viec': 'mua', 'huong': 2, 'huong_cu': 2, 'toc': 320, 'nho_thuoc': True, 'lech': False}
+  [ 99.2] pro_go_ranh_kq {'o': 117, 't_mau': 118.292739958, 'o_that': 117, 'bom': 186, 'nhip_giu': 0, 'dung_o': True}
+  [100.5] pro_go_ranh {'kieu': 'dat', 'gio': 100.508, 't_mau': 119.610923125, 'o': 131, 'doan': 131, 'chac': True, 'px': [-13.6, 7.9], 'viec': 'mua', 'huong': 0, 'huong_cu': 0, 'toc': 320, 'nho_thuoc': True, 'lech': False}
+  [100.5] pro_go_ranh_kq {'o': 131, 't_mau': 119.610923125, 'o_that': 131, 'bom': 189, 'nhip_giu': 0, 'dung_o': True}
+  [101.6] pro_chen {'gio': 101.62, 'o': 143, 'nhanh': 'mua', 'o_vong': 158, 'tha': True, 'giu_vong': False, 'du_vong': -1.0, 'ra': 122, 'du': 0.997, 'giu_loi': False}
+  [101.6] pro_tha_lech_khong {'gio': 101.617, 'goc': 160, 'id_goc': 188, 'tao': 120.336577791, 'o': 158, 'du': 1, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'chen'}
+  [101.6] pro_go_ranh {'kieu': 'dat', 'gio': 101.617, 't_mau': 120.718573458, 'o': 143, 'doan': 143, 'chac': True, 'px': [18.0, -16.5], 'viec': 'mua', 'huong': 2, 'huong_cu': 2, 'toc': 320, 'nho_thuoc': True, 'lech': False}
+  [101.7] pro_go_ranh_kq {'o': 143, 't_mau': 120.718573458, 'o_that': 143, 'bom': 191, 'nhip_giu': 0, 'dung_o': True}
+  [101.8] pro_rut_chac {'gio': 101.84, 'tu': 157, 'toi': 156, 'bo': ['cho', 187], 'cu': [172, 187], 'huy': 'p43359', 'goc': 160, 'may': ['p43359', 'p43380']}
+  [101.8] pro_tha_lech_khong {'gio': 101.842, 'goc': 160, 'id_goc': 188, 'tao': 120.762164375, 'o': 157, 'du': 1, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'rut'}
+  [102.0] pro_khoa_het {'gio': 102.0, 'goc': 160, 'huy': 'p43359', 'giu': 0.154, 'vi': 'ban_doi'}
+  [102.2] pro_tha_lech_khong {'gio': 102.208, 'goc': 131, 'id_goc': 189, 'tao': 121.090707958, 'o': 126, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'doi_goc'}
+  [102.4] pro_tha_lech_khong {'gio': 102.366, 'goc': 174, 'id_goc': 190, 'tao': 121.307994708, 'o': 170, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'doi_goc'}
+  [102.5] pro_duong_khong {'gio': 102.46, 'o': 154, 'vi': 'noi_giua', 'viec': 'noi'}
+  [102.7] pro_duong_khong {'gio': 102.74, 'o': 138, 'vi': 'co_vong', 'viec': 'noi'}
+  [103.1] pro_tha_lech_khong {'gio': 103.075, 'goc': 131, 'id_goc': 189, 'tao': 121.47277925, 'o': 123, 'du': 2, 'tha': 1, 'vi': 'hai_tha_mot', 'ket': 'dung_keo'}
+  [106.2] pro_go_ranh {'kieu': 'dat', 'gio': 106.258, 't_mau': 125.358338791, 'o': 127, 'doan': 127, 'chac': True, 'px': [15.0, 8.4], 'viec': 'mua', 'huong': 1, 'huong_cu': 1, 'toc': 320, 'nho_thuoc': True, 'lech': False}
+  [106.3] pro_go_ranh_kq {'o': 127, 't_mau': 125.358338791, 'o_that': 127, 'bom': 198, 'nhip_giu': 0, 'dung_o': True}
+  [107.8] pro_chen {'gio': 107.85, 'o': 141, 'nhanh': 'mua', 'o_vong': 142, 'tha': True, 'giu_vong': True, 'du_vong': 0.146, 'ra': None, 'du': None, 'giu_loi': False}
+  [107.8] pro_go_ranh {'kieu': 'dat', 'gio': 107.85, 't_mau': 126.957179958, 'o': 141, 'doan': 141, 'chac': True, 'px': [-15.1, -4.8], 'viec': 'mua', 'huong': 2, 'huong_cu': 2, 'toc': 320, 'nho_thuoc': True, 'lech': False}
+  [107.9] pro_go_ranh_kq {'o': 141, 't_mau': 126.957179958, 'o_that': 141, 'bom': 199, 'nhip_giu': 0, 'dung_o': True}
+  [108.0] pro_rut_chac {'gio': 108.01, 'tu': 142, 'toi': 113, 'bo': ['cho', 158], 'cu': [157, 158], 'huy': 're:p43330', 'goc': 127, 'may': ['p43330']}
+  [108.0] pro_tha_lech_khong {'gio': 108.008, 'goc': 127, 'id_goc': 198, 'tao': 126.2994165, 'o': 157, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'rut'}
+  [108.4] pro_khoa_het {'gio': 108.43, 'goc': 127, 'huy': 're:p43330', 'giu': 0.429, 'vi': 'ban_doi'}
+  [110.1] pro_duong_khong {'gio': 110.13, 'o': 170, 'vi': 'co_vong', 'viec': 'noi'}
+  [110.4] pro_tha_lech_khong {'gio': 110.425, 'goc': 141, 'id_goc': 199, 'tao': 127.887397208, 'o': 171, 'du': 2, 'tha': 1, 'vi': 'hai_tha_mot', 'ket': 'dung_keo'}
+  [110.4] pro_rut_chac {'gio': 110.43, 'tu': 156, 'toi': 190, 'bo': ['cho', 184], 'cu': [171, 170, 169, 184], 'huy': None, 'goc': None, 'may': ['p43380']}
+  [110.8] pro_het_duong {'gio': 110.78}
+  [111.4] pro_rut_chac {'gio': 111.39, 'tu': 172, 'toi': 157, 'bo': ['mua', 154], 'cu': [172, 157, 156, 155, 154], 'huy': 're:p43380', 'goc': 168, 'may': ['p43380']}
+  [111.4] pro_tha_lech_khong {'gio': 111.392, 'goc': 168, 'id_goc': 202, 'tao': 130.133405666, 'o': 154, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'rut'}
+  [112.1] pro_khoa_het {'gio': 112.08, 'goc': 168, 'huy': 're:p43380', 'giu': 0.693, 'vi': 'goc_gan'}
+  [112.2] pro_duong_khong {'gio': 112.18, 'o': 142, 'vi': 'co_vong', 'viec': 'noi'}
+  [112.3] pro_tha_lech_khong {'gio': 112.266, 'goc': 174, 'id_goc': 203, 'tao': 131.2605165, 'o': 158, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'doi_goc'}
+  [112.5] pro_tha_lech_khong {'gio': 112.458, 'goc': 190, 'id_goc': 205, 'tao': 131.368418708, 'o': 145, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'het_vong'}
+  [113.8] pro_go_ranh {'kieu': 'dat', 'gio': 113.774, 't_mau': 132.877441791, 'o': 80, 'doan': 80, 'chac': True, 'px': [14.7, -12.6], 'viec': 'mua', 'huong': 2, 'huong_cu': 2, 'toc': 320, 'nho_thuoc': True, 'lech': False}
+  [113.8] pro_go_ranh_kq {'o': 80, 't_mau': 132.877441791, 'o_that': 80, 'bom': 207, 'nhip_giu': 0, 'dung_o': True}
+  [114.8] pro_rut_chac {'gio': 114.83, 'tu': 111, 'toi': 113, 'bo': ['noi', 124], 'cu': [110, 125, 124], 'huy': 're:p43359', 'goc': 126, 'may': ['p43359']}
+  [114.8] pro_tha_lech_khong {'gio': 114.833, 'goc': 126, 'id_goc': 206, 'tao': 132.983461125, 'o': 139, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'rut'}
+  [114.9] pro_go_ranh {'kieu': 'dat', 'gio': 114.874, 't_mau': 133.977098125, 'o': 112, 'doan': 112, 'chac': True, 'px': [-15.9, 0.0], 'viec': 'mua', 'huong': 0, 'huong_cu': 0, 'toc': 320, 'nho_thuoc': True, 'lech': False}
+  [114.9] pro_go_ranh_kq {'o': 112, 't_mau': 133.977098125, 'o_that': 112, 'bom': 209, 'nhip_giu': 0, 'dung_o': True}
+  [115.1] pro_khoa_het {'gio': 115.06, 'goc': 126, 'huy': 're:p43359', 'giu': 0.223, 'vi': 'goc_gan'}
+  [115.2] pro_duong_khong {'gio': 115.24, 'o': 114, 'vi': 'co_vong', 'viec': 'noi'}
+  [115.4] pro_tha_lech_khong {'gio': 115.366, 'goc': 126, 'id_goc': 206, 'tao': 134.342829208, 'o': 144, 'du': 2, 'tha': 1, 'vi': 'hai_tha_mot', 'ket': 'dung_keo'}
+  [115.4] pro_rut_chac {'gio': 115.37, 'tu': 129, 'toi': 70, 'bo': ['cho', 158], 'cu': [144, 143, 158], 'huy': None, 'goc': None, 'may': ['p43330']}
+  [116.0] pro_duong_khong {'gio': 116.03, 'o': 102, 'vi': 'co_vong', 'viec': 'noi'}
+  [116.4] pro_tha_lech_khong {'gio': 116.417, 'goc': 80, 'id_goc': 207, 'tao': 134.548616291, 'o': 86, 'du': 2, 'tha': 1, 'vi': 'hai_tha_mot', 'ket': 'dung_keo'}
+  [117.1] pro_go_ranh {'kieu': 'dat', 'gio': 117.141, 't_mau': 136.240886333, 'o': 52, 'doan': 52, 'chac': True, 'px': [16.8, -8.4], 'viec': 'mua', 'huong': 3, 'huong_cu': 3, 'toc': 320, 'nho_thuoc': True, 'lech': False}
+  [117.2] pro_go_ranh_kq {'o': 52, 't_mau': 136.240886333, 'o_that': 52, 'bom': 214, 'nhip_giu': 0, 'dung_o': True}
+  [119.5] pro_duong_khong {'gio': 119.51, 'o': 34, 'vi': 'co_vong', 'viec': 'noi'}
+  [119.8] pro_tha_lech_khong {'gio': 119.8, 'goc': 52, 'id_goc': 214, 'tao': 137.20325475, 'o': 50, 'du': 2, 'tha': 1, 'vi': 'hai_tha_mot', 'ket': 'dung_keo'}
+  [119.9] pro_rut_chac {'gio': 119.89, 'tu': 50, 'toi': 66, 'bo': ['mua', 111], 'cu': [65, 80, 95, 110, 111], 'huy': None, 'goc': None, 'may': ['p43359', 'p43380']}
+  [119.9] pro_go_ranh {'kieu': 'dat', 'gio': 119.941, 't_mau': 139.043931291, 'o': 66, 'doan': 66, 'chac': True, 'px': [-17.6, -11.8], 'viec': 'mua', 'huong': 2, 'huong_cu': 2, 'toc': 320, 'nho_thuoc': True, 'lech': False}
+  [120.0] pro_go_ranh_kq {'o': 66, 't_mau': 139.043931291, 'o_that': 66, 'bom': 216, 'nhip_giu': 0, 'dung_o': True}
+  [122.0] pro_duong_khong {'gio': 121.98, 'o': 109, 'vi': 'noi_giua', 'viec': 'noi'}
+  [122.0] pro_duong_khong {'gio': 122.0, 'o': 110, 'vi': 'noi_giua', 'viec': 'noi'}
+  [122.0] pro_tha_lech_khong {'gio': 122.042, 'goc': 66, 'id_goc': 216, 'tao': 140.041496416, 'o': 64, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'doi_goc'}
+  [122.4] pro_chen {'gio': 122.39, 'o': 126, 'nhanh': 'mua', 'o_vong': 50, 'tha': True, 'giu_vong': True, 'du_vong': 0.136, 'ra': None, 'du': None, 'giu_loi': False}
+  [122.6] pro_rut_chac {'gio': 122.63, 'tu': 110, 'toi': 99, 'bo': ['cho', 79], 'cu': [109, 94, 79], 'huy': 'p43359', 'goc': 95, 'may': ['p43359', 'p43380']}
+  [122.6] pro_tha_lech_khong {'gio': 122.634, 'goc': 95, 'id_goc': 217, 'tao': 141.145184041, 'o': 49, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'rut'}
+  [122.8] pro_khoa_het {'gio': 122.82, 'goc': 95, 'huy': 'p43359', 'giu': 0.191, 'vi': 'ban_doi'}
+  [123.0] pro_rut_chac {'gio': 122.95, 'tu': 140, 'toi': 144, 'bo': ['cho', 139], 'cu': [139], 'huy': 'p43380', 'goc': 108, 'may': ['p43380']}
+  [123.0] pro_tha_lech_khong {'gio': 122.95, 'goc': 108, 'id_goc': 218, 'tao': 141.895182791, 'o': 153, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'rut'}
+  [123.2] pro_rut_chac {'gio': 123.18, 'tu': 140, 'toi': 167, 'bo': ['mua', 154], 'cu': [155, 154], 'huy': 'p43380', 'goc': 95, 'may': ['p43330', 'p43380']}
+  [123.2] pro_tha_lech_khong {'gio': 123.176, 'goc': 95, 'id_goc': 217, 'tao': 142.27602225, 'o': 155, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'rut'}
+  [123.3] pro_rut_chac {'gio': 123.33, 'tu': 155, 'toi': 159, 'bo': ['mua', 154], 'cu': [154], 'huy': 'p43380', 'goc': 126, 'may': ['p43330', 'p43380']}
+  [123.3] pro_tha_lech_khong {'gio': 123.334, 'goc': 126, 'id_goc': 219, 'tao': 142.43870875, 'o': 137, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'rut'}
+  [123.4] pro_khoa_het {'gio': 123.37, 'goc': 95, 'huy': 'p43380', 'giu': 0.199, 'vi': 'goc_gan'}
+  [123.5] pro_duong_khong {'gio': 123.51, 'o': 170, 'vi': 'co_vong', 'viec': 'noi'}
+  [123.7] pro_tha_lech_khong {'gio': 123.717, 'goc': 95, 'id_goc': 217, 'tao': 142.580524583, 'o': 170, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'lo_gio'}
+  [123.7] pro_khoa_het {'gio': 123.74, 'goc': 108, 'huy': 'p43380', 'giu': 0.789, 'vi': 'goc_gan'}
+  [124.1] pro_rut_chac {'gio': 124.07, 'tu': 153, 'toi': 137, 'bo': ['mua', 167], 'cu': [168, 167], 'huy': None, 'goc': None, 'may': ['p43380']}
+  [124.7] pro_khoa_het {'gio': 124.66, 'goc': 126, 'huy': 'p43380', 'giu': 1.323, 'vi': 'goc_gan'}
+  [125.6] pro_tha_lech_khong {'gio': 125.649, 'goc': 158, 'id_goc': 221, 'tao': 144.686762208, 'o': 156, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'doi_goc'}
+  [126.6] pro_chen {'gio': 126.57, 'o': 138, 'nhanh': 'mua', 'o_vong': 168, 'tha': True, 'giu_vong': True, 'du_vong': 0.086, 'ra': None, 'du': None, 'giu_loi': False}
+  [126.6] pro_go_ranh {'kieu': 'dat', 'gio': 126.574, 't_mau': 145.678041125, 'o': 138, 'doan': 138, 'chac': True, 'px': [-15.9, 1.1], 'viec': 'mua', 'huong': 2, 'huong_cu': 2, 'toc': 320, 'nho_thuoc': True, 'lech': False}
+  [126.6] pro_go_ranh_kq {'o': 138, 't_mau': 145.678041125, 'o_that': 138, 'bom': 226, 'nhip_giu': 1, 'dung_o': True}
+  [126.6] pro_duong_khong {'gio': 126.63, 'o': 137, 'vi': 'co_vong', 'viec': 'noi'}
+  [126.8] pro_tha_lech_khong {'gio': 126.851, 'goc': 169, 'id_goc': 222, 'tao': 144.751823333, 'o': 168, 'du': 1, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'khong_muc_tieu'}
+  [127.7] pro_rut_chac {'gio': 127.72, 'tu': 106, 'toi': 76, 'bo': ['mua', 79], 'cu': [91, 92, 77, 78, 79], 'huy': None, 'goc': 107, 'may': ['p43380']}
+  [128.1] pro_tha_lech_khong {'gio': 128.134, 'goc': 107, 'id_goc': 224, 'tao': 146.403413958, 'o': 76, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'doi_goc'}
+  [128.8] pro_duong_khong {'gio': 128.77, 'o': 76, 'vi': 'co_vong', 'viec': 'noi'}
+  [129.0] pro_chen {'gio': 129.03, 'o': 90, 'nhanh': 'don', 'o_vong': 90, 'tha': True, 'giu_vong': False, 'du_vong': None, 'ra': 76, 'du': 0.213, 'giu_loi': True}
+  [129.0] pro_tha_lech_khong {'gio': 129.025, 'goc': 93, 'id_goc': 225, 'tao': 147.232633708, 'o': 75, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'chen'}
+  [130.1] pro_tha_lech_khong {'gio': 130.141, 'goc': 64, 'id_goc': 228, 'tao': 148.769484791, 'o': 62, 'du': 1, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'khong_muc_tieu'}
+  [130.3] pro_go_ranh {'kieu': 'dat', 'gio': 130.291, 't_mau': 149.392630041, 'o': 47, 'doan': 47, 'chac': True, 'px': [-18.0, -6.4], 'viec': 'mua', 'huong': 3, 'huong_cu': 3, 'toc': 320, 'nho_thuoc': True, 'lech': False}
+  [130.3] pro_go_ranh_kq {'o': 47, 't_mau': 149.392630041, 'o_that': 47, 'bom': 231, 'nhip_giu': 0, 'dung_o': True}
+  [130.6] pro_tha_lech_khong {'gio': 130.566, 'goc': 76, 'id_goc': 230, 'tao': 149.444321541, 'o': 31, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'khong_muc_tieu'}
+  [131.3] pro_tha_lech_khong {'gio': 131.283, 'goc': 76, 'id_goc': 230, 'tao': 149.82416, 'o': 31, 'du': 1, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'doi_goc'}
+  [132.5] pro_duong_khong {'gio': 132.53, 'o': 18, 'vi': 'co_vong', 'viec': 'noi'}
+  [132.9] pro_tha_lech_khong {'gio': 132.934, 'goc': 47, 'id_goc': 231, 'tao': 150.384307083, 'o': 17, 'du': 2, 'tha': 1, 'vi': 'hai_tha_mot', 'ket': 'dung_keo'}
+  [133.5] pro_duong_lang {'gio': 133.46, 'o': 0, 'vi': 'viec_loai', 'viec': 'cham'}
+  [133.7] pro_duong_lang {'gio': 133.7, 'o': 1, 'vi': 'viec_loai', 'viec': 'cham'}
+  [134.4] pro_cham {'ai': 'Kong Kong', 'chet': False, 'nhot_s': 1.0, 'dau_px': 303, 'gan_px': [166, 44], 'luc': 0.98, 'nham': True, 'da_cuu': 3, 'da_khien': 2}
+  [134.7] pro_chen {'gio': 134.68, 'o': 20, 'nhanh': 'mua', 'o_vong': 7, 'tha': True, 'giu_vong': True, 'du_vong': 0.175, 'ra': None, 'du': None, 'giu_loi': False}
+  [134.7] pro_go_ranh {'kieu': 'dat', 'gio': 134.683, 't_mau': 153.784995458, 'o': 20, 'doan': 20, 'chac': True, 'px': [-16.4, -13.4], 'viec': 'mua', 'huong': 2, 'huong_cu': 2, 'toc': 320, 'nho_thuoc': True, 'lech': False}
+  [134.7] pro_go_ranh_kq {'o': 20, 't_mau': 153.784995458, 'o_that': 20, 'bom': 236, 'nhip_giu': 0, 'dung_o': True}
+  [135.1] pro_tha_lech_khong {'gio': 135.141, 'goc': 0, 'id_goc': 235, 'tao': 153.706864791, 'o': 45, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'khong_muc_tieu'}
+  [135.5] pro_go_ranh {'kieu': 'dat', 'gio': 135.474, 't_mau': 154.573423125, 'o': 66, 'doan': 66, 'chac': True, 'px': [-14.7, -16.3], 'viec': 'mua', 'huong': 2, 'huong_cu': 2, 'toc': 320, 'nho_thuoc': True, 'lech': False}
+  [135.5] pro_go_ranh_kq {'o': 66, 't_mau': 154.573423125, 'o_that': 66, 'bom': 238, 'nhip_giu': 0, 'dung_o': True}
+  [136.2] pro_rut_chac {'gio': 136.24, 'tu': 35, 'toi': 32, 'bo': ['mua', 39], 'cu': [36, 37, 38, 39], 'huy': 'p43330', 'goc': 20, 'may': ['p43330', 'p43359']}
+  [136.2] pro_tha_lech_khong {'gio': 136.242, 'goc': 20, 'id_goc': 236, 'tao': 154.72613, 'o': 33, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'rut'}
+  [136.2] pro_khoa_het {'gio': 136.25, 'goc': 20, 'huy': 'p43330', 'giu': 0.006, 'vi': 'ban_doi'}
+  [137.0] pro_chen {'gio': 137.03, 'o': 111, 'nhanh': 'mua', 'o_vong': 63, 'tha': True, 'giu_vong': True, 'du_vong': 0.144, 'ra': None, 'du': None, 'giu_loi': False}
+  [137.0] pro_go_ranh {'kieu': 'dat', 'gio': 137.033, 't_mau': 156.132764791, 'o': 111, 'doan': 111, 'chac': True, 'px': [-16.5, 8.4], 'viec': 'mua', 'huong': 0, 'huong_cu': 0, 'toc': 320, 'nho_thuoc': True, 'lech': False}
+  [137.1] pro_go_ranh_kq {'o': 111, 't_mau': 156.132764791, 'o_that': 111, 'bom': 241, 'nhip_giu': 0, 'dung_o': True}
+  [137.1] pro_rut_chac {'gio': 137.14, 'tu': 110, 'toi': 155, 'bo': ['cho', 84], 'cu': [95, 80, 81, 82, 83, 84], 'huy': None, 'goc': 66, 'may': ['p43380']}
+  [137.4] pro_tha_lech_khong {'gio': 137.374, 'goc': 66, 'id_goc': 238, 'tao': 156.007248208, 'o': 69, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'khong_muc_tieu'}
+  [138.0] pro_chen {'gio': 138.01, 'o': 130, 'nhanh': 'mua', 'o_vong': 128, 'tha': True, 'giu_vong': True, 'du_vong': 0.178, 'ra': None, 'du': None, 'giu_loi': False}
+  [138.0] pro_go_ranh {'kieu': 'dat', 'gio': 138.008, 't_mau': 157.108120958, 'o': 130, 'doan': 130, 'chac': True, 'px': [17.7, -5.7], 'viec': 'mua', 'huong': 2, 'huong_cu': 2, 'toc': 320, 'nho_thuoc': True, 'lech': False}
+  [138.1] pro_go_ranh_kq {'o': 130, 't_mau': 157.108120958, 'o_that': 130, 'bom': 244, 'nhip_giu': 0, 'dung_o': True}
+  [138.2] pro_tha_lech_khong {'gio': 138.2, 'goc': 124, 'id_goc': 240, 'tao': 156.656216125, 'o': 129, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'doi_goc'}
+  [138.6] pro_tha_lech_khong {'gio': 138.608, 'goc': 111, 'id_goc': 241, 'tao': 157.306323583, 'o': 156, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'doi_goc'}
+  [138.9] pro_chen {'gio': 138.92, 'o': 143, 'nhanh': 'mua', 'o_vong': 129, 'tha': True, 'giu_vong': False, 'du_vong': 0.033, 'ra': 157, 'du': 2.594, 'giu_loi': False}
+  [138.9] pro_tha_lech_khong {'gio': 138.916, 'goc': 99, 'id_goc': 242, 'tao': 157.70723075, 'o': 144, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'chen'}
+  [138.9] pro_go_ranh {'kieu': 'dat', 'gio': 138.916, 't_mau': 158.01560475, 'o': 143, 'doan': 143, 'chac': True, 'px': [16.2, -7.1], 'viec': 'mua', 'huong': 2, 'huong_cu': 2, 'toc': 320, 'nho_thuoc': True, 'lech': False}
+  [139.0] pro_go_ranh_kq {'o': 143, 't_mau': 158.01560475, 'o_that': 143, 'bom': 245, 'nhip_giu': 0, 'dung_o': True}
+  [139.2] pro_tha_lech_khong {'gio': 139.166, 'goc': 111, 'id_goc': 241, 'tao': 158.06858775, 'o': 156, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'khong_muc_tieu'}
+  [140.0] pro_duong_khong {'gio': 140.02, 'o': 160, 'vi': 'co_vong', 'viec': 'noi'}
+  [140.5] pro_tha_lech_khong {'gio': 140.491, 'goc': 99, 'id_goc': 242, 'tao': 158.491999083, 'o': 174, 'du': 2, 'tha': 1, 'vi': 'hai_tha_mot', 'ket': 'rut'}
+  [141.4] pro_duong_khong {'gio': 141.39, 'o': 162, 'vi': 'co_vong', 'viec': 'noi'}
+  [141.5] pro_tha_lech_khong {'gio': 141.508, 'goc': 143, 'id_goc': 245, 'tao': 160.480761833, 'o': 148, 'du': 2, 'tha': 1, 'vi': 'hai_tha_mot', 'ket': 'dung_keo'}
+  [141.9] pro_go_ranh {'kieu': 'dat', 'gio': 141.858, 't_mau': 160.964780208, 'o': 160, 'doan': 160, 'chac': True, 'px': [15.9, -13.7], 'viec': 'mua', 'huong': 2, 'huong_cu': 2, 'toc': 320, 'nho_thuoc': True, 'lech': False}
+  [141.9] pro_go_ranh_kq {'o': 160, 't_mau': 160.964780208, 'o_that': 160, 'bom': 250, 'nhip_giu': 0, 'dung_o': True}
+  [144.1] pro_duong_khong {'gio': 144.14, 'o': 148, 'vi': 'co_vong', 'viec': 'noi'}
+  [144.4] pro_tha_lech_khong {'gio': 144.425, 'goc': 160, 'id_goc': 250, 'tao': 162.350067583, 'o': 162, 'du': 2, 'tha': 1, 'vi': 'hai_tha_mot', 'ket': 'dung_keo'}
+  [144.9] pro_rut_chac {'gio': 144.87, 'tu': 146, 'toi': 133, 'bo': ['mua', 149], 'cu': [147, 148, 149], 'huy': None, 'goc': None, 'may': ['p43330']}
+  [145.1] pro_rut_chac {'gio': 145.05, 'tu': 146, 'toi': 144, 'bo': ['noi', 119], 'cu': [147, 132, 133, 118, 119], 'huy': 're:p43330', 'goc': 117, 'may': ['p43330']}
+  [145.1] pro_tha_lech_khong {'gio': 145.05, 'goc': 117, 'id_goc': 252, 'tao': 164.152861708, 'o': 119, 'du': 1, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'rut'}
+  [145.6] pro_duong_khong {'gio': 145.62, 'o': 147, 'vi': 'co_vong', 'viec': 'noi'}
+  [145.7] pro_chen {'gio': 145.68, 'o': 146, 'nhanh': 'don', 'o_vong': 146, 'tha': True, 'giu_vong': False, 'du_vong': None, 'ra': 192, 'du': 0.295, 'giu_loi': True}
+  [145.7] pro_tha_lech_khong {'gio': 145.683, 'goc': 101, 'id_goc': 251, 'tao': 164.43016825, 'o': 145, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'chen'}
+  [145.9] pro_khoa_het {'gio': 145.92, 'goc': 117, 'huy': 're:p43330', 'giu': 0.862, 'vi': 'goc_gan'}
+  [145.9] pro_tha_lech_khong {'gio': 145.916, 'goc': 101, 'id_goc': 251, 'tao': 164.809284875, 'o': 145, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'lo_gio'}
+  [146.1] pro_go_ranh {'kieu': 'dat', 'gio': 146.05, 't_mau': 165.15417, 'o': 160, 'doan': 160, 'chac': True, 'px': [16.8, -11.9], 'viec': 'mua', 'huong': 2, 'huong_cu': 2, 'toc': 320, 'nho_thuoc': True, 'lech': False}
+  [146.1] pro_go_ranh_kq {'o': 160, 't_mau': 165.15417, 'o_that': 160, 'bom': 257, 'nhip_giu': 0, 'dung_o': True}
+  [147.7] pro_chen {'gio': 147.71, 'o': 146, 'nhanh': 'mua', 'o_vong': 161, 'tha': True, 'giu_vong': True, 'du_vong': 0.203, 'ra': None, 'du': None, 'giu_loi': False}
+  [147.7] pro_go_ranh {'kieu': 'dat', 'gio': 147.708, 't_mau': 166.808362416, 'o': 146, 'doan': 146, 'chac': True, 'px': [-16.4, -14.0], 'viec': 'mua', 'huong': 2, 'huong_cu': 2, 'toc': 320, 'nho_thuoc': True, 'lech': False}
+  [147.8] pro_go_ranh_kq {'o': 146, 't_mau': 166.808362416, 'o_that': 146, 'bom': 259, 'nhip_giu': 0, 'dung_o': True}
+  [148.3] pro_tha_lech_khong {'gio': 148.284, 'goc': 160, 'id_goc': 257, 'tao': 166.377561541, 'o': 158, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'khong_muc_tieu'}
+  [148.6] pro_rut_chac {'gio': 148.58, 'tu': 100, 'toi': 69, 'bo': ['mua', 102], 'cu': [101, 102], 'huy': None, 'goc': None, 'may': ['p43359']}
+  [148.7] pro_rut_chac {'gio': 148.74, 'tu': 100, 'toi': 84, 'bo': ['mua', 102], 'cu': [101, 102], 'huy': 'p43359', 'goc': 146, 'may': ['p43359']}
+  [148.7] pro_tha_lech_khong {'gio': 148.741, 'goc': 146, 'id_goc': 259, 'tao': 167.784868083, 'o': 87, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'rut'}
+  [148.8] pro_khoa_het {'gio': 148.8, 'goc': 146, 'huy': 'p43359', 'giu': 0.056, 'vi': 'ban_doi'}
+  [150.4] pro_tha_lech_khong {'gio': 150.367, 'goc': 99, 'id_goc': 261, 'tao': 168.826294416, 'o': 73, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'khong_muc_tieu'}
+  [150.7] pro_duong_khong {'gio': 150.72, 'o': 130, 'vi': 'noi_giua', 'viec': 'noi'}
+  [150.8] pro_duong_khong {'gio': 150.77, 'o': 115, 'vi': 'noi_giua', 'viec': 'noi'}
+  [150.9] pro_duong_khong {'gio': 150.87, 'o': 115, 'vi': 'co_vong', 'viec': 'noi'}
+  [151.4] pro_tha_lech_khong {'gio': 151.375, 'goc': 99, 'id_goc': 261, 'tao': 169.816797125, 'o': 69, 'du': 2, 'tha': 2, 'vi': 'thieu_khoi', 'ket': 'xong'}
+  [151.7] pro_het_duong {'gio': 151.65}
+  [151.7] pro_khien_cuu {'gio': 151.65, 'con': 0.04}
+  [152.2] pro_tha_lech_khong {'gio': 152.216, 'goc': 118, 'id_goc': 262, 'tao': 170.919236916, 'o': 72, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'doi_goc'}
+  [152.2] pro_chen {'gio': 152.23, 'o': 86, 'nhanh': 'mua', 'o_vong': 132, 'tha': True, 'giu_vong': True, 'du_vong': None, 'ra': None, 'du': None, 'giu_loi': False}
+  [152.2] pro_go_ranh {'kieu': 'dat', 'gio': 152.225, 't_mau': 171.32505625, 'o': 86, 'doan': 86, 'chac': True, 'px': [-15.3, 10.8], 'viec': 'mua', 'huong': 3, 'huong_cu': 0, 'toc': 320, 'nho_thuoc': True, 'lech': False}
+  [152.2] pro_go_ranh_kq {'o': 86, 't_mau': 171.32505625, 'o_that': 86, 'bom': 266, 'nhip_giu': 0, 'dung_o': True}
+  [152.3] pro_tha_lech_khong {'gio': 152.324, 'goc': 130, 'id_goc': 263, 'tao': 171.314643541, 'o': 131, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'doi_goc'}
+  [152.6] pro_duong_khong {'gio': 152.6, 'o': 103, 'vi': 'co_vong', 'viec': 'noi'}
+  [152.9] pro_duong_px {'gio': 152.89, 'viec': 'noi', 'o': 89, 'giua': 19.9, 'di': 19.6, 'them': -0.3, 'ke': None}
+  [153.1] pro_tha_lech_khong {'gio': 153.066, 'goc': 118, 'id_goc': 262, 'tao': 171.426732458, 'o': 89, 'du': 2, 'tha': 1, 'vi': 'hai_tha_mot', 'ket': 'lo_qua_sau'}
+  [153.4] pro_chen {'gio': 153.37, 'o': 103, 'nhanh': 'mua', 'o_vong': 44, 'tha': True, 'giu_vong': False, 'du_vong': -1.0, 'ra': 117, 'du': 2.656, 'giu_loi': False}
+  [153.4] pro_tha_lech_khong {'gio': 153.367, 'goc': 42, 'id_goc': 267, 'tao': 172.427952541, 'o': 29, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'chen'}
+  [153.4] pro_go_ranh {'kieu': 'dat', 'gio': 153.367, 't_mau': 172.466831333, 'o': 103, 'doan': 103, 'chac': True, 'px': [14.2, 10.7], 'viec': 'mua', 'huong': 1, 'huong_cu': 1, 'toc': 320, 'nho_thuoc': True, 'lech': False}
+  [153.4] pro_go_ranh_kq {'o': 103, 't_mau': 172.466831333, 'o_that': 103, 'bom': 270, 'nhip_giu': 0, 'dung_o': True}
+  [154.1] pro_go_ranh {'kieu': 'dat', 'gio': 154.141, 't_mau': 173.241496583, 'o': 116, 'doan': 116, 'chac': True, 'px': [16.3, 10.0], 'viec': 'mua', 'huong': 1, 'huong_cu': 1, 'toc': 320, 'nho_thuoc': True, 'lech': False}
+  [154.1] pro_go_ranh_kq {'o': 116, 't_mau': 173.241496583, 'o_that': 116, 'bom': 271, 'nhip_giu': 0, 'dung_o': True}
+  [154.7] pro_tha_lech_khong {'gio': 154.742, 'goc': 103, 'id_goc': 270, 'tao': 173.375816041, 'o': 101, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'khong_muc_tieu'}
+  [155.0] pro_chen {'gio': 155.03, 'o': 128, 'nhanh': 'mua', 'o_vong': 99, 'tha': True, 'giu_vong': True, 'du_vong': 0.087, 'ra': None, 'du': None, 'giu_loi': False}
+  [155.0] pro_go_ranh {'kieu': 'dat', 'gio': 155.033, 't_mau': 174.133478666, 'o': 128, 'doan': 128, 'chac': True, 'px': [16.0, -13.9], 'viec': 'mua', 'huong': 2, 'huong_cu': 2, 'toc': 320, 'nho_thuoc': True, 'lech': False}
+  [155.0] pro_tha_lech_khong {'gio': 155.041, 'goc': 103, 'id_goc': 270, 'tao': 174.008111125, 'o': 99, 'du': 1, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'doi_goc'}
+  [155.1] pro_go_ranh_kq {'o': 128, 't_mau': 174.133478666, 'o_that': 128, 'bom': 273, 'nhip_giu': 0, 'dung_o': True}
+  [156.4] pro_duong_khong {'gio': 156.45, 'o': 162, 'vi': 'co_vong', 'viec': 'noi'}
+  [156.6] pro_chen {'gio': 156.57, 'o': 161, 'nhanh': 'don', 'o_vong': 176, 'tha': True, 'giu_vong': False, 'du_vong': None, 'ra': 194, 'du': 0.221, 'giu_loi': True}
+  [156.6] pro_tha_lech_khong {'gio': 156.574, 'goc': 116, 'id_goc': 271, 'tao': 174.141723416, 'o': 161, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'chen'}
+  [156.6] pro_duong_khong {'gio': 156.65, 'o': 161, 'vi': 'noi_giua', 'viec': 'noi'}
+  [156.7] pro_duong_khong {'gio': 156.68, 'o': 162, 'vi': 'noi_giua', 'viec': 'noi'}
+  [156.8] pro_duong_khong {'gio': 156.86, 'o': 147, 'vi': 'noi_giua', 'viec': 'noi'}
+  [156.9] pro_duong_khong {'gio': 156.88, 'o': 147, 'vi': 'mot_quet', 'viec': 'noi'}
+  [157.5] pro_tha_lech_vao {'gio': 157.499, 'o': 134, 'phia': -1, 'cheo': 148}
+  [157.5] pro_tha_lech_bo {'gio': 157.541, 'o': 134, 'phia': -1, 'vi': 'mat_dieu_kien', 'bac': None}
+  [157.6] pro_duong_khong {'gio': 157.58, 'o': 134, 'vi': 'co_vong', 'viec': 'noi'}
+  [157.9] pro_khien_cuu {'gio': 157.85, 'con': 0.04}
+  [159.2] pro_chen {'gio': 159.19, 'o': 143, 'nhanh': 'mua', 'o_vong': 161, 'tha': True, 'giu_vong': True, 'du_vong': None, 'ra': None, 'du': None, 'giu_loi': False}
+  [159.2] pro_go_ranh {'kieu': 'dat', 'gio': 159.192, 't_mau': 178.290750291, 'o': 143, 'doan': 143, 'chac': True, 'px': [15.1, -4.5], 'viec': 'mua', 'huong': 2, 'huong_cu': 2, 'toc': 320, 'nho_thuoc': True, 'lech': False}
+  [159.2] pro_go_ranh_kq {'o': 143, 't_mau': 178.290750291, 'o_that': 143, 'bom': 281, 'nhip_giu': 0, 'dung_o': True}
+  [160.3] pro_duong_khong {'gio': 160.31, 'o': 175, 'vi': 'co_vong', 'viec': 'noi'}
+  [160.6] pro_duong_px {'gio': 160.63, 'viec': 'noi', 'o': 191, 'giua': 11.0, 'di': 9.3, 'them': -1.7, 'ke': None}
+  [160.8] pro_tha_lech_khong {'gio': 160.816, 'goc': 131, 'id_goc': 280, 'tao': 177.975739125, 'o': 191, 'du': 2, 'tha': 1, 'vi': 'hai_tha_mot', 'ket': 'lo_qua_sau'}
+  [161.1] pro_chen {'gio': 161.15, 'o': 191, 'nhanh': 'don', 'o_vong': 188, 'tha': True, 'giu_vong': True, 'du_vong': 0.821, 'ra': None, 'du': None, 'giu_loi': False}
+  [161.1] pro_go_ranh {'kieu': 'dat', 'gio': 161.149, 't_mau': 180.248056583, 'o': 191, 'doan': 191, 'chac': True, 'px': [-16.2, 0.0], 'viec': 'don', 'huong': 0, 'huong_cu': 0, 'toc': 320, 'nho_thuoc': True, 'lech': False}
+  [161.2] pro_go_ranh_kq {'o': 191, 't_mau': 180.248056583, 'o_that': 191, 'bom': 285, 'nhip_giu': 0, 'dung_o': True}
+  [161.4] pro_tha_lech_khong {'gio': 161.366, 'goc': 143, 'id_goc': 281, 'tao': 179.957618875, 'o': 188, 'du': 1, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'doi_goc'}
+  [161.7] pro_rut_chac {'gio': 161.68, 'tu': 162, 'toi': 179, 'bo': ['mua', 132], 'cu': [147, 132], 'huy': 'p43330', 'goc': 160, 'may': ['p43330']}
+  [161.7] pro_tha_lech_khong {'gio': 161.683, 'goc': 160, 'id_goc': 282, 'tao': 180.4683, 'o': 162, 'du': 1, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'rut'}
+  [161.8] pro_khoa_het {'gio': 161.81, 'goc': 160, 'huy': 'p43330', 'giu': 0.13, 'vi': 'goc_gan'}
+  [161.9] pro_o_ngo {'kieu': 'dat', 'gio': 161.892, 't_mau': 180.991972041, 'o': 147, 'doan': 147, 'chac': False, 'px': [6.1, 7.7], 'viec': 'mua', 'huong': 0, 'huong_cu': 0, 'toc': 320, 'nho_thuoc': False, 'lech': False}
+  [161.9] pro_o_ngo_kq {'o': 147, 't_mau': 180.991972041, 'o_that': 147, 'bom': 286, 'nhip_giu': 0, 'dung_o': True}
+  [162.3] pro_tha_lech_khong {'gio': 162.292, 'goc': 187, 'id_goc': 284, 'tao': 181.199122791, 'o': 101, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'khong_muc_tieu'}
+  [162.4] pro_duong_lang {'gio': 162.43, 'o': 132, 'vi': 'viec_loai', 'viec': 'cham'}
+  [162.6] pro_duong_lang {'gio': 162.58, 'o': 117, 'vi': 'viec_loai', 'viec': 'cham'}
+  [162.6] pro_duong_lang {'gio': 162.62, 'o': 118, 'vi': 'viec_loai', 'viec': 'cham'}
+  [163.1] pro_cham {'ai': 'Kong Kong', 'chet': True, 'nhot_s': 0.88, 'dau_px': 137, 'gan_px': [10, 11], 'luc': 0.88, 'nham': True, 'da_cuu': 3, 'da_khien': 2}
+  [163.8] pro_go_ranh {'kieu': 'dat', 'gio': 163.792, 't_mau': 182.895421125, 'o': 129, 'doan': 129, 'chac': True, 'px': [13.5, 9.2], 'viec': 'mua', 'huong': 1, 'huong_cu': 1, 'toc': 320, 'nho_thuoc': True, 'lech': False}
+  [163.8] pro_go_ranh_kq {'o': 129, 't_mau': 182.895421125, 'o_that': 129, 'bom': 288, 'nhip_giu': 0, 'dung_o': True}
+  [164.6] pro_go_ranh {'kieu': 'dat', 'gio': 164.608, 't_mau': 183.711977833, 'o': 112, 'doan': 112, 'chac': True, 'px': [12.3, 6.3], 'viec': 'mua', 'huong': 1, 'huong_cu': 1, 'toc': 320, 'nho_thuoc': True, 'lech': False}
+  [164.7] pro_go_ranh_kq {'o': 112, 't_mau': 183.711977833, 'o_that': 112, 'bom': 291, 'nhip_giu': 0, 'dung_o': True}
+  [165.6] pro_rut_chac {'gio': 165.61, 'tu': 125, 'toi': 80, 'bo': ['mua', 138], 'cu': [124, 123, 138], 'huy': 'p43330', 'goc': 126, 'may': ['p43330', 'p43380']}
+  [165.6] pro_tha_lech_khong {'gio': 165.608, 'goc': 126, 'id_goc': 287, 'tao': 183.746959458, 'o': 139, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'rut'}
+  [166.0] pro_chen {'gio': 165.97, 'o': 138, 'nhanh': 'mua', 'o_vong': 109, 'tha': True, 'giu_vong': True, 'du_vong': 0.131, 'ra': None, 'du': None, 'giu_loi': False}
+  [166.0] pro_go_ranh {'kieu': 'dat', 'gio': 165.966, 't_mau': 185.066517833, 'o': 138, 'doan': 138, 'chac': True, 'px': [16.5, -16.3], 'viec': 'mua', 'huong': 2, 'huong_cu': 2, 'toc': 320, 'nho_thuoc': True, 'lech': False}
+  [166.0] pro_khoa_het {'gio': 165.97, 'goc': 126, 'huy': 'p43330', 'giu': 0.364, 'vi': 'ban_doi'}
+  [166.0] pro_go_ranh_kq {'o': 138, 't_mau': 185.066517833, 'o_that': 138, 'bom': 293, 'nhip_giu': 0, 'dung_o': True}
+  [166.8] pro_chen {'gio': 166.77, 'o': 92, 'nhanh': 'mua', 'o_vong': 108, 'tha': True, 'giu_vong': True, 'du_vong': 0.049, 'ra': None, 'du': None, 'giu_loi': False}
+  [166.8] pro_go_ranh {'kieu': 'dat', 'gio': 166.767, 't_mau': 185.866245375, 'o': 92, 'doan': 92, 'chac': True, 'px': [13.8, 6.6], 'viec': 'mua', 'huong': 3, 'huong_cu': 3, 'toc': 320, 'nho_thuoc': True, 'lech': False}
+  [166.8] pro_go_ranh_kq {'o': 92, 't_mau': 185.866245375, 'o_that': 92, 'bom': 294, 'nhip_giu': 0, 'dung_o': True}
+  [166.8] pro_duong_khong {'gio': 166.85, 'o': 92, 'vi': 'co_vong', 'viec': 'noi'}
+  [167.0] pro_tha_lech_khong {'gio': 166.983, 'goc': 112, 'id_goc': 291, 'tao': 184.761282333, 'o': 107, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'doi_goc'}
+  [167.2] pro_xet_mon {'mon': 'dart', 'o': 138, 'gio': 166.96, 'dai': 0.0, 'n': 1, 'n_dat': 0, 'bam': False, 'ly_do': 'p_thap', 'p_cu': 0, 'luc_cao': 0.0, 'bat': True, 'ly_do_cao': 'p_thap', 'tong_cao': 0.19, 'luc_dinh': 0.0, 'P': {'p43330': 0.01, 'p43380': 0.18}, 'tong': 0.19, 'nhanh': ['p43380', 0.56, 169, 0, None], 'P_vi': {}}
+  [167.6] pro_chen {'gio': 167.56, 'o': 65, 'nhanh': 'mua', 'o_vong': 93, 'tha': True, 'giu_vong': True, 'du_vong': 0.128, 'ra': None, 'du': None, 'giu_loi': False}
+  [167.6] pro_o_ngo {'kieu': 'dat', 'gio': 167.558, 't_mau': 186.658287875, 'o': 65, 'doan': 65, 'chac': False, 'px': [7.8, 8.5], 'viec': 'mua', 'huong': 0, 'huong_cu': 0, 'toc': 320, 'nho_thuoc': False, 'lech': False}
+  [167.6] pro_o_ngo_kq {'o': 65, 't_mau': 186.658287875, 'o_that': 65, 'bom': 295, 'nhip_giu': 0, 'dung_o': True}
+  [168.1] pro_duong_khong {'gio': 168.07, 'o': 64, 'vi': 'noi_giua', 'viec': 'noi'}
+  [168.1] pro_duong_khong {'gio': 168.11, 'o': 63, 'vi': 'co_vong', 'viec': 'noi'}
+  [168.6] pro_tha_lech_khong {'gio': 168.617, 'goc': 138, 'id_goc': 293, 'tao': 186.083480583, 'o': 94, 'du': 2, 'tha': 2, 'vi': 'tia_cheo', 'ket': 'xong'}
+  [168.7] pro_duong_khong {'gio': 168.71, 'o': 94, 'vi': 'hai_tia', 'viec': 'cho'}
+  [168.7] pro_duong_khong {'gio': 168.74, 'o': 94, 'vi': 'lich_no', 'viec': 'cho'}
+  [168.8] pro_duong_khong {'gio': 168.79, 'o': 79, 'vi': 'het_lan', 'viec': 'cho'}
+  [168.8] pro_duong_khong {'gio': 168.82, 'o': 79, 'vi': 'mot_quet', 'viec': 'cho'}
+  [168.9] pro_het_duong {'gio': 168.88}
+  [169.1] pro_duong_lang {'gio': 169.12, 'o': 81, 'vi': 'viec_loai', 'viec': 'cham'}
+  [169.1] pro_tha_lech_khong {'gio': 169.124, 'goc': 65, 'id_goc': 295, 'tao': 188.178523041, 'o': 79, 'du': 2, 'tha': 0, 'vi': 'chua_toi_qua_cuoi', 'ket': 'khong_muc_tieu'}
+  [169.2] pro_duong_lang {'gio': 169.2, 'o': 82, 'vi': 'viec_loai', 'viec': 'cham'}
+  [169.3] pro_duong_lang {'gio': 169.33, 'o': 83, 'vi': 'viec_loai', 'viec': 'cham'}
+  [169.8] pro_duong_lang {'gio': 169.77, 'o': 80, 'vi': 'viec_loai', 'viec': 'cham'}
+  [169.9] pro_duong_lang {'gio': 169.9, 'o': 95, 'vi': 'viec_loai', 'viec': 'cham'}
+  [170.0] pro_duong_lang {'gio': 170.0, 'o': 94, 'vi': 'viec_loai', 'viec': 'cham'}
+  [170.1] pro_duong_lang {'gio': 170.13, 'o': 109, 'vi': 'viec_loai', 'viec': 'cham'}
+  [170.2] pro_duong_lang {'gio': 170.25, 'o': 124, 'vi': 'viec_loai', 'viec': 'cham'}
+  [170.6] pro_cham {'ai': 'Go Ril', 'chet': True, 'nhot_s': 1.49, 'dau_px': 313, 'gan_px': [13, 16], 'luc': 1.47, 'nham': True, 'da_cuu': 3, 'da_khien': 3}
+
+GỘP: máy (không khiên / bất tử) đứng trong vùng nổ lúc quả nối hiện ra -> có dính không
+    báo trước 0.25–0.5  s: máy đứng trong vùng lúc quả hiện   39, dính  10 | riêng bóng mình  38, dính  10
+    báo trước  0.5–0.8  s: máy đứng trong vùng lúc quả hiện    7, dính   1 | riêng bóng mình   6, dính   1
+    báo trước  0.8–1.2  s: máy đứng trong vùng lúc quả hiện    2, dính   0 | riêng bóng mình   2, dính   0
+    báo trước  1.2–2.0  s: máy đứng trong vùng lúc quả hiện    3, dính   0 | riêng bóng mình   3, dính   0
+    báo trước  2.0–2.8  s: máy đứng trong vùng lúc quả hiện    3, dính   0 | riêng bóng mình   2, dính   0
+    báo trước  2.8–9    s: máy đứng trong vùng lúc quả hiện  203, dính   7 | riêng bóng mình  65, dính   3
+
+=== 20261224_081804_pro.jsonl.gz: DÍNH (3 lần)
+  DÍNH 91.7 s khien_tu_dong ở (1, 6) lệch (-18, 5) | tia None bóng None | khong_ro_nguon | còn đường lần cuối trước 0.0 s: cho [(1, 7)]
+  DÍNH 151.7 s khien_tu_dong ở (10, 2) lệch (-9, -3) | tia (9, 2) bóng {'id': 265, 'o': (9, 4), 'thay_truoc_no_s': 0.33, 'cua_minh': True} | bong_vua_hien_da_no (nổ lây, không kịp) | còn đường lần cuối trước 0.0 s: cho [(10, 1), (10, 0), (11, 0), (12, 0), (13, 0)]
+  DÍNH 157.9 s khien_tu_dong ở (12, 8) lệch (-10, 14) | tia None bóng None | khong_ro_nguon | còn đường lần cuối trước 0.0 s: cho [(12, 9), (12, 10)]
+  song_s: 173.6
+  ket_thuc: du_tran
+  mat_mau_s: 0.0
+  bong_dat: 72
+  bong_moi_phut: 24.9
+  thung_minh_pha: 37
+  thung_ca_tran: 138
+  dung_mot_cho_lau_nhat: {'giay': 0.7, 'toi_giay': 1.6, 'o': (2, 12)}
+  giay_bo_co_hoi_dat: 0.4
+  phan_tram_dung: 3.0
+  so_o_da_qua: 177
+  phan_tram_quanh_quan_5x5: 25.4
+  mon_nhat: {'Ultra': 2, 'Giày': 5, 'Bóng': 9, 'Kim': 2, 'Nước': 4}
+  mon_gan_bo: 0
+  phan_tram_khong_phim_huong: 2.4
+  nhip_het_duong: 265
+  nhip_thu_bien: 123
+  ap_luc: {'ca_tran': {'giay': 171, 'pt_may_trong_4_o': 56, 'pt_co_bong_may_phu_minh_hoac_ke': 75, 'so_bong_may_phu': 185}, 'con_thung': {'giay': 53, 'pt_may_trong_4_o': 53, 'pt_co_bong_may_phu_minh_hoac_ke': 68, 'so_bong_may_phu': 52}, 'het_thung': {'giay': 118, 'pt_may_trong_4_o': 57, 'pt_co_bong_may_phu_minh_hoac_ke': 78, 'so_bong_may_phu': 133}, 'bong_may_ca_tran': 225, 'thung_con_cuoi_tran': 0}
+  lan_trong_vung_sap_no: 268
+  du_nho_nhat_moi_lan_s: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+08:21:48 [cong] lenh xong ma 0; tra cho
