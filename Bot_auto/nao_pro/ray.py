@@ -30,6 +30,7 @@ T_TROI = 0.07     # s: phải chịu được chỗ lệch đó trong chừng n�
 TRE_DOI = 0.0285                                           # s: p95 từ lúc đổi phím tới lúc thân thôi đi theo phím cũ
 TRE_DUNG = 0.045                                           # s: đứng yên (đã nhả phím) rồi bấm lại thì game khựng 39-46 ms mới đi (SO_DO.md mục 3)
 QUAY_GIUA_DOAN = True                                      # đích đổi thì quay đầu ngay GIỮA ĐOẠN nếu tới sớm hơn. Người dùng duyệt 24/12 ~06:20 ("Quay đầu ngay giữa đoạn"), thay điều chốt cũ. Đang cắt một ô thì cắt xong đã; đang sát giờ cháy (bậc 2, sân gấp, tuyến cứu) thì không
+LEN_TRUOC = True                                           # 82: thân đang ở giữa ô (đang lên vạch) mà đích đổi thì lên vạch xong đã rồi mới quay
 QUAY_XA = 22.0                                             # px: vừa đảo chiều (vì gì cũng vậy) thì phải chạy được chừng này mới quay đầu vì đổi đích (đích nhảy qua nhảy lại là lắc tại chỗ)
 QUAY_LOI = 0.06                                            # s: đổi đích mà quay đầu ngay tới sớm hơn đi tiếp tới giao điểm từng này thì quay
 DOI_NHIEU = 0.15                                           # s: tuyến bậc 0 bắt đợi quá mức này thì hỏi thêm bậc 1, tới sớm hơn từng này thì lấy
@@ -1761,7 +1762,7 @@ class TheoRay:
         if dich != (self.den[0] if self.den else None): self.den = None
         if t is not None and not t.bi and (t.dich != dich or self.viec is not None or t.no and t.no % 6 == 0 and not self.lai_hoi):
             moi = self._doi_dich(m, t, x, y, dich, dn)
-            if QUAY_GIUA_DOAN and dn and self.viec is None and not self.dang_cat() and self.dq != (dich, t.dich) and t.bac < 2 and not t.cuu and not m.gap and not (self.lai_hoi and dich == self.hoi_dich) and (self.dao is None or abs(x - self.dao[0]) + abs(y - self.dao[1]) >= QUAY_XA or m.now - self.dao[2] > 0.3):      # đích vừa đổi: đi tiếp tới giao điểm rồi mới vòng lại thì có khi lâu hơn hẳn quay ngay từ đây -> so giờ tới, sớm hơn QUAY_LOI s thì quay
+            if QUAY_GIUA_DOAN and dn and self.viec is None and not self.dang_cat() and self.dq != (dich, t.dich) and t.bac < 2 and not t.cuu and not m.gap and (not LEN_TRUOC or abs(x - 40.0 * round(x / 40.0)) <= 6.5 or abs((y - 28.5 + 20.0) % 40.0 - 20.0) <= 3.5) and not (self.lai_hoi and dich == self.hoi_dich) and (self.dao is None or abs(x - self.dao[0]) + abs(y - self.dao[1]) >= QUAY_XA or m.now - self.dao[2] > 0.3):      # đích vừa đổi: đi tiếp tới giao điểm rồi mới vòng lại thì có khi lâu hơn hẳn quay ngay từ đây -> so giờ tới, sớm hơn QUAY_LOI s thì quay
                 self.dq = dich, t.dich; self.ns = max(self.ns, NGAN); z, _, _ = self._tim_tu_cho(m, x, y, giu, dn, True)
                 if z is not None and z.bac < 2 and (moi is None or z.toi_luc() < next((p.den for p in moi.d if p.n in dn), INF) - QUAY_LOI): z.dich = dich; self.viec = None; self.t = z; self._ghi("quay_ngay"); return z
             if moi is not None: self.t = moi; self._ghi("doi_dich"); return moi
