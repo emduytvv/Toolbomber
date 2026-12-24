@@ -49,7 +49,7 @@ LO_NHICH = 8.5                                             # px: nhích trong m�
 TRE_HAN = 0.015                                            # s: tuyến đang chạy tới đích muộn hơn hạn hẹn quá mức này thì coi là trễ (số lẻ của một nhịp)
 DAT_GAN = 48.0                                            # px: `dat` chỉ ngắm vạch lệch vào trong ô khi còn cách điểm cuối từng này
 VACH_DAT, DAI_DAT = 16.25, 1.75                             # px: ở ô SẮP THẢ, vạch dọc ngắm lệch tâm 16,25 thay cho 17 và giữ trong ±1,75 = 14,5-18: bom cách ranh cột >= 2 px mà vẫn trong dải thước (người dựng não 23/12: 22.373 lệnh thả)
-LEN_GIU = False                                                    # đang lên một vạch thì theo tiếp vạch đó 60 ms (_len_vach). TẮT (24/12): bật thì cảnh 060434 giây 121 lắc 0,41 s, tắt 0,31 s; phát lại ba trận lô 28 bật / tắt như nhau (8,9 / 8,8 giây lắc)
+LEN_LO = 5.6                                               # px: lên vạch để đợi thì trôi lố chừng này vẫn phải yên (= TROI bậc 1)
 QUANH, VONG_SAU = 20.0, 0.1                              # tới đích mà đích chưa đổi: nhích dọc đường quanh điểm đích trong chừng này px; quá chừng này giây vẫn không có việc mới thì mới chạy vòng
 TROI_DAO, TROI_LAC = 15.0, 20.0                            # px thân còn trôi khi đảo phím lúc nhích: đảo rất nhiều lần nên phải chịu được ca chậm nhất đo được (5 khung = 14 px), không chỉ p95 (7 px) | thêm một nhịp đọc nữa cho lắc tại chỗ
 SAI_SONG = 1.5                                           # px: lệch về phía hàng sắp cháy quá mức này thì sửa ngay (sua_song)
@@ -1385,7 +1385,7 @@ class TheoRay:
     def xoa(self):
         """về như mới: gọi lúc bắt đầu trận / hồi sinh; đồng hồ trận lùi hay nhảy quá 1 s thì `nhip` tự gọi"""
         self.now = None; self.giu = None; self.phim_cu = None; self.hen = None; self.tru = frozenset(); self.kt = None; self.vi_tru = False; self.dq = None; self.xem = -9.0; self.dat = self.ngay = self.tim_lai = self.lai_vach = False; self.bom_duoi = frozenset(); self.tt = ""; self.toi = None; self.cho = (0.0, 0.0); self.cat = 0; self.k_cat = 0;       # phim_cu = (phím trước phím đang giữ, giờ đổi); cat = 1: vừa cắt một ô, chưa qua giao điểm đủ 4 ô; k_cat = đã xét tới điểm nào của tuyến
-        self.t = None; self.ly = ""; self.dem = {}; self.hut = None; self.bo_qua = (None, 0.0); self.lui_cu = None; self.len_cu = (None, -9.0); self.dau = None; self.lai_hoi = False; self.hoi_dich = None; self.dao = None; self.ns = 0; self.viec = None; self.den = None      # den = (đích, giờ bắt đầu ở cuối tuyến mà không có việc mới, ô để chạy vòng quanh, điểm cuối đó, hướng đầu quay của quãng nhích); viec = lần tìm tới đích đang dở (qua nhiều nhịp)
+        self.t = None; self.ly = ""; self.dem = {}; self.hut = None; self.bo_qua = (None, 0.0); self.lui_cu = None; self.len_cu = (None, -9.0); self.len_nha = -9.0; self.dau = None; self.lai_hoi = False; self.hoi_dich = None; self.dao = None; self.ns = 0; self.viec = None; self.den = None      # den = (đích, giờ bắt đầu ở cuối tuyến mà không có việc mới, ô để chạy vòng quanh, điểm cuối đó, hướng đầu quay của quãng nhích); viec = lần tìm tới đích đang dở (qua nhiều nhịp)
 
     def bo(self):
         """R3: quên tuyến (việc khác vừa lái thân đi chỗ khác); nhịp sau nhận lại từ chỗ bất kỳ, kể cả giữa ô. Giữ lại phím vừa đổi và cờ "vừa cắt" """
@@ -1488,17 +1488,20 @@ class TheoRay:
         e = m.vet(x, y, h, px, m.the_gioi(m.now)[0])[-1]; return (e[0] - x) * VEC[h][0] + (e[1] - y) * VEC[h][1]
 
     def _len_vach(self, m, t, x, y, den=None):
-        """đang đợi ở giữa ô: phím đi về vạch dùng được gần nhất của ô mình mà cả quãng đi lẫn chỗ đợi trên vạch đều YÊN tới giờ rời, và còn kịp quay lại -> phím | None (không vạch nào yên: đợi ở giữa ô)"""
+        """đang đợi ở giữa ô: phím đi về vạch dùng được gần nhất của ô mình mà cả quãng đi lẫn chỗ đợi trên vạch (kể cả trôi lố LEN_LO px) đều YÊN tới giờ rời, và còn kịp quay lại -> phím | None (không vạch nào yên: đợi ở giữa ô).
+        Chọn MỘT vạch cho cả lượt: đang lên vạch nào thì theo tới nơi, chỉ bỏ khi vạch đó hết yên. Sát vạch mà thước vệt bác (nó tính giữ phím thêm ~58 ms nên coi như chạy lố): bấm luôn phím dọc vạch, đà trôi đưa nốt thân lên, đừng quay ra (81: 020441 giây 122, 020128 giây 87)"""
         den = den or t.cho; c, r = min(max(int(x // 40), 0), 14), min(max(int((y + 4) // 40), 0), 12); L = []
         for n in _DAY[r * COT + c]:
             if n >= NO and m.co(n) in (1, 2) and not (m._lb and m._lm[n] & ~m.trong_loi(x, y)):
-                q = (x, VT[n][1]) if n >= _N else (VT[n][0], y); d = abs(q[0] - x) + abs(q[1] - y)
-                if 2 * d / m.v + 0.06 < den - m.now and m.vung_yen([(x, y), q], 1, m.now, den): L.append((d, _huong((x, y), q)))
-        ds = [h for _, h in sorted(L) if h not in m.tru and self._di_duoc(m, x, y, h) >= 4.0]; cu, luc = self.len_cu
-        if LEN_GIU and cu in ds and m.now - luc < 0.06: ds = [cu]                                             # đang trên đường tới một vạch: theo tiếp vạch đó. Thước bác một nhịp thì nhịp đó thôi lên vạch, đừng quay sang vạch bên kia (212222 giây 60,4: đổi vạch 17 lần trong 0,55 s)
-        h = next((h for h in ds if m.vet_chong(x, y, self.giu, h) < NGUONG), None)
-        if h is not None: self.len_cu = h, m.now
-        return h
+                q = (x, VT[n][1]) if n >= _N else (VT[n][0], y); d = abs(q[0] - x) + abs(q[1] - y); e = LEN_LO / max(d, 1.0)
+                if 2 * d / m.v + 0.06 < den - m.now and m.vung_yen([(x, y), (q[0] + (q[0] - x) * e, q[1] + (q[1] - y) * e)], 1, m.now, den): L.append((d, _huong((x, y), q)))
+        L = [z for z in sorted(L) if z[1] not in m.tru and self._di_duoc(m, x, y, z[1]) >= min(z[0], 4.0)]; cu, luc = self.len_cu
+        if m.now - luc < 0.06 and (g := [z for z in L if z[1] == cu]): L = g
+        for d, h in L:
+            g = h if m.vet_chong(x, y, self.giu, h) < NGUONG else next((g for g in ((2, 3) if h < 2 else (0, 1)) if g not in m.tru and self._di_duoc(m, x, y, g) >= 12.0 and m.nhich_duoc(x, y, g) and m.vet_chong(x, y, self.giu, g) < NGUONG), None) if d <= 9.5 else None
+            if g is None and d <= 9.5 and None not in m.tru and (m.now - self.len_nha <= 0.035 or m.now - self.len_nha > 0.3) and self.giu == h: g = -1; self.len_nha = self.len_nha if m.now - self.len_nha <= 0.035 else m.now      # phím dọc vạch cũng bị bác: nhả phím 2-4 khung, đà trôi đưa nốt lên vạch
+            if g is not None: self.len_cu = h, m.now; return g
+        return None
 
     def _ve_vach(self, m, t, x, y):
         """đang phải đợi mà thân không ở trên vạch nào: các phím đi về vạch dùng được gần nhất của ô mình, gần trước. Ô không có vạch nào (hai bên là tường): đường của nó chính là lối giữa ô, ghi trục đó vào t.truc"""

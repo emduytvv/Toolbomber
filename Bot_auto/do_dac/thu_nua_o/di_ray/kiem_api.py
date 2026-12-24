@@ -549,13 +549,12 @@ def r28():
             if h != giu: giu = h; PH.bam(h, t)
         lac += sum(b - a for a, b in dot(Q)); tong += t
     ca("R28. #67: dang doi, dich doi moi 0,03-0,06 s (tren / duoi): khong lac tai cho", lac <= .03 * tong and lon < 316, "lac %.1f %% thoi gian, chong lon nhat %.0f" % (100 * lac / tong, lon))
-    ray.LEN_GIU = True                                     # cong tac mac dinh TAT, ca nay kiem luc BAT
     goc = ray.Mang.vet_chong; th = ray.TheoRay(); th.giu = None; R = []      # giua o, hai vach doc hai ben deu yen; thuoc bac / cho luan phien phim dang theo (351 -> 310 px2 sau 26 ms, tran 212222 giay 60,4)
     try:
         for i in range(12):
             ray.Mang.vet_chong = lambda self, x, y, giu, h, *a, **b: 400. if R and h == R[0] and i % 3 == 1 else 0.
             R.append(th._len_vach(san([(O(0, 6), -.1, 2.)], now=i * .0085), None, 262., 215., 2.))
-    finally: ray.Mang.vet_chong = goc; ray.LEN_GIU = False
+    finally: ray.Mang.vet_chong = goc
     ca("R28b. #67: dang len mot vach, thuoc bac mot nhip: khong quay sang vach ben kia", R[0] is not None and len({h for h in R if h is not None}) == 1, "cac phim %s" % R)
     QD = ray.QUAY_GIUA_DOAN; ray.QUAY_GIUA_DOAN = False    # ca nay chi kiem k cua tuyen; quay dau thi lan hoi hai duoc tim them mot luot nen co the quay som hon mot nhip
     G = ray.NGAN, ray.NGAN_GAP; ray.NGAN = ray.NGAN_GAP = 100000      # hoi hai lan thi viec tim dang do duoc hai phan ngan sach: khong tinh la khac
