@@ -25,6 +25,7 @@ LECH_TUYEN = 11.0                                         # px: lệch khỏi đ
 TUAN_DICH = 34.0                                          # px: đi tuần quanh đích không xa điểm cuối quá chừng này (TheoRay: QUANH + 18 = 38)
 BAC_QUEN = 0.06                                           # s: quá chừng này không bị thước vệt bác nữa thì mới quên lần bác trước
 GIU_LUI = True                                            # điểm đợi đổi thì chạy nốt chiều đang chạy rồi mới đảo (xem _nhich_doi). 5 hạt x 3 trận: lắc 4,25 -> 3,65 %, đứng 0,47 -> 0,29 %. Làm y vậy cho đi tuần (_tuan) thì đứng tăng 0,47 -> 0,50 %, bật cả hai 0,69 %: không dùng
+DOI_SUA = True                                            # 83: đang đi tuần lúc đợi mà lệch vạch thì cũng nhích về
 KET_QUA_LAN = True                                        # đợi mà vạch đang đứng CỤT HAI ĐẦU (tường / tia), ô bên còn trống: băng qua giữa ô sang ô bên rồi đi qua lại ở đó. Người dùng duyệt 24/12 ~06:20 ("Băng qua giữa ô"), CHỈ riêng ca này được vào giữa ô
 VACH_CUT = 26.0                                           # px: cả hai phía dọc vạch cộng lại đi được ít hơn chừng này là cụt hai đầu (đi qua lại trong đó là lắc tại chỗ); 0 = chỉ khi không nhúc nhích được
 SANG_O = 34.0                                             # px: từ vạch này qua giữa ô tới vạch bên kia
@@ -226,7 +227,8 @@ class LaiRay:
             self.lui = h ^ 1; self.da_lui = True; self.goc = con; self.sua = None; return self.lui
         if not toi: return self._sua_luc_doi(t, h, x, y, now, v, max(con - mep, sua))      # còn xa: chạy tới gần đã
         if du <= DOI_KE * v: return False
-        self.sua = None; return self._tuan(t, h, x, y, giu, v, p, di)
+        if not DOI_SUA: self.sua = None
+        return self._tuan(t, h, x, y, giu, v, p, di)
 
     def _cut(self, t, p):
         """vạch đang đứng có CỤT HAI ĐẦU không: dọc mọi vạch đi qua đây, hai phía cộng lại đi được (không vật cản, chưa cháy trước khi kịp về điểm đợi p) dưới VACH_CUT px"""
@@ -255,8 +257,11 @@ class LaiRay:
         for g in ds:
             z = self._duoc_tuan(t, g, x, y, v, p, di); ngoai = ngoai or z is None
             if z:
-                if t.truc: self.tuan = g
-                self.lan = None; return g
+                self.lan = None
+                if t.truc:
+                    self.tuan = g
+                    if DOI_SUA and t.khung is None and (p is None or di > 2 * TON_NHICH * v): return self._sua_luc_doi(t, g, x, y, self.t_cu, v, SUA_IT + 1.0)      # 83: lệch vạch thì kéo về ngay trong lúc đi tuần
+                return g
         if KET_QUA_LAN and not ngoai and (lan or t.truc):
             e = x - int(x // 40) * 40 - 20, y - int(y // 40) * 40 - 20                            # phía tâm ô trước: quãng dài hơn
             for g in (self.lan, self.lan ^ 1) if self.lan is not None else tuple(k for a in (0, 1) if a not in t.truc and abs(e[1 - a]) <= 6.5 for k in ((2 * a, 2 * a + 1) if e[a] < 0 else (2 * a + 1, 2 * a))):
