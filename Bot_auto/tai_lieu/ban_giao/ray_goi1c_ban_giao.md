@@ -360,7 +360,7 @@ Chỗ quyết: `LaiRay._tuan`. Các đợt dựng lại được cùng một d�
 - Thật: tay lái nhích về vạch nằm trong lõi. Sửa ở `ca4c0b5`: 6 → 0 nhịp trên 5 đoạn của 020441.
 - Giả: `_de_bom` của não cấm cả khi còn cách vạch 25 tới 15 px. Nên đổi sang `m.dam_loi(x, y, h)`.
 
-### Cần người dùng duyệt
+### Đã duyệt 24/12 ~06:20 (cả hai BẬT từ `257521a`, xem mục 16)
 1. `KET_QUA_LAN`: vạch cụt vì tường và tia thì đứng yên trên vạch, hay đi qua lại qua giữa ô?
 2. `QUAY_GIUA_DOAN`: đích đổi thì có cho quay đầu ngay giữa đoạn không (mục 14)?
 
@@ -415,3 +415,68 @@ Còn lại:
 Bàn `do_doi.py` (bot tự thả, 100 cảnh), `1f123b9` → `4fb475f`: đứng yên 2,57 → 2,19 %; lắc 32,7 → 29,2 giây; đợi ở giữa ô 12,8 → 13,6 % thời gian đợi, chưa cải thiện.
 
 Giờ (`4fb475f`, trận 100307, máy đang có việc nặng khác), ms p50 / p99 / lớn nhất: R2 0,46 / 1,62 / 2,62; R4 0,83 / 2,05 / 3,09; R6 0,31 / 0,70 / 1,11; R7 0,59 / 1,38 / 3,42. **Vượt mức lớn nhất cho phép:** R7 (1,5 ms) 11 / 2.470 lần, R4 (3 ms) 1 / 2.470 lần. Bản lô 28 cũng có R7 lớn nhất 2,69.
+
+## 16. Hai luật người dùng duyệt 24/12 và phần ngoài đường (81, 82, 83)
+
+| Commit | Nội dung | Công tắc |
+|---|---|---|
+| `c305d6d` | RAY-52: tắt "theo tiếp vạch đang lên" | (`aea5a10` thay bằng cách khác) |
+| `257521a` | đích đổi thì quay đầu ngay giữa đoạn; vạch cụt hai đầu thì băng qua giữa ô | `QUAY_GIUA_DOAN`, `QUAY_XA`, `KET_QUA_LAN`, `VACH_CUT` |
+| `aea5a10` | 81: mỗi lượt đợi chọn một vạch, giữ tới nơi | `LEN_LO` |
+| `a7f49a3` | 82: đang lên vạch từ giữa ô mà đích đổi thì lên xong đã | `LEN_TRUOC` |
+| `56bf509` | 83: đang đi tuần lúc đợi mà lệch vạch thì kéo về. **Mã cuối** | `DOI_SUA` |
+
+### Quay đầu giữa đoạn
+- Quay khi tới sớm hơn 60 ms. Không quay khi đang cắt ô, tuyến bậc 2, sân gấp, tuyến cứu.
+- Vừa đảo chiều thì chạy đủ 22 px mới quay tiếp. Bỏ điều kiện này thì lắc 3,7 → 4,55 %.
+
+### Vạch cụt hai đầu
+- Điều kiện: phải đợi tia; hai phía của vạch cộng lại đi được dưới 26 px; ngang giữa ô; ô bên đi được 34 px và kịp về; không phải ô sắp thả bom.
+- 26 px là cách hiểu của Claude, rộng hơn ca "đứng kẹt hẳn". Muốn đúng ca kẹt hẳn: `VACH_CUT = 0`.
+- Kèm theo: điểm đợi là chỗ xuất phát mà thân đã rời quá 10 px thì vẫn giữ hẹn đợi. Trước đó hẹn bị xoá, thân chạy về rồi lại đi, lắc ±10 px.
+
+### Số bàn giả, 5 hạt × 3 trận
+| | `c305d6d` | `257521a` | `aea5a10` | `56bf509` |
+|---|---|---|---|---|
+| Ngoài đường, % giờ | 13,3 | 14,0 | 13,6 | 13,5 |
+| Đứng yên % | 0,48 | 0,23 | 0,22 | 0,25 |
+| Lắc % | 3,65 | 3,70 | 3,84 | 3,81 |
+| Ca chồng ≥ 316 | 6 | 7 | 9 | 7 |
+
+### Cổng của `56bf509`
+| Cổng | `1f123b9` (lô 28) | `56bf509` |
+|---|---|---|
+| Bảy bàn × 700 cảnh: nhịp "bí mà tránh được" | 0 | 0 |
+| Cảnh dính lúc đã bí, cộng bảy bàn | 23 | 24 (`4fb475f`: 16) |
+| 187 cảnh qua não | dính 0, hết đường 2 (não `2b114d0`) | dính 0, hết đường 2 (não `1b89389`) |
+| Bot tự thả bom, 400 cảnh | 0, dính lúc đã bí 4 | 0, 3 |
+| Lõi C so với Python | khác 0 / 26.826 | khác 0 / 10.078 |
+| 5 hạt × 3 trận: chồng ≥ 316 | 12 | 7 |
+| RAY-52, lưới 80 giờ bắt đầu: lượt lắc quá 0,4 giây | 15 | 18 |
+
+- **RAY-52 vẫn SAI:** 212222 giây 52 lắc 0,76; 060434 giây 121 lắc 0,50. Dính 0.
+- **Nhịp nhả phím ở đoạn kẹt** (lô 28 → nay): 020128 giây 48,2: 114/121 → 1/121; 020722 giây 45,0: 49/110 → 0/115; 020441 giây 141,3: 146/146 cả hai (nhốt thật).
+- **Trên đường khi phát lại 103 đoạn** (`257521a` → `56bf509`): 78,1 → 78,0 %. 81 + 82 + 83 không làm số này tăng.
+- **Đợi ở giữa ô**, bàn bot tự thả 100 cảnh: 13,6 % (`4fb475f`) → 20,0 % thời gian đợi. Chưa tách phần do luật băng qua giữa ô.
+
+| Phát lại ba trận qua não lô 28 | `1f123b9` | `56bf509` |
+|---|---|---|
+| 103 đoạn rải đều: lắc | 5,5 %, 58 đợt | 4,2 %, 30 đợt |
+| Cùng các đoạn đó: đứng yên | 2,46 giây | 1,54 giây |
+| Các đoạn từng lắc trong trận thật: lắc | 15,3 %, 50 đợt | 15,8 %, 54 đợt |
+| Các đoạn từng lắc: đứng yên | 1,54 giây | 0,82 giây |
+
+### Đã thử, không dùng
+- Chỉ sửa lệch vạch khi đoạn thẳng còn ≥ 24 px (thay 12): đổi trục 6,8 → 6,4 lần / giây nhưng ngoài đường 13,6 → 14,6 %.
+- Đi tuần tiếp khi đã quá mép: đứng yên tăng.
+- Lùi theo trục kia ở giao điểm; giữ tuyến cũ khi chỗ đợi mới hẹp: không đổi gì ở cảnh cần sửa.
+
+### Nợ
+- **Vạch song sinh** (nhích 6 px qua kẻ cột): 0,54 lần / giây, 4,2 giây trên 381 giây thật. Tối đa khoảng 1 điểm.
+- **`_qua_o`** cho đi thẳng giữa ô ở ô có vạch cụt một đầu: 5,3 giây trên 186 giây phát lại, chưa tách phần hợp lệ.
+- **Đoạn đầu tuyến không gấp ở giữa ô:** 7,2 giây trên 186 giây.
+- **020128 giây 87,2:** ô có bốn phía cháy hoặc sắp cháy, vẫn lắc giữa ô khoảng 0,5 giây.
+- **212222 giây 59,4:** lên vạch rồi quay ra. Chưa đo lại riêng sau 81.
+- **R7 (`phim_song`)** vượt 1,5 ms: 11 / 2.470 lần ở `4fb475f`.
+- `kiem_ray` ở `56bf509`: 30 đạt, 1 sai (2c, có từ trước). Ở `257521a` ca 2b cũng sai (3 / 40 hạt, mức 2), nay đạt lại.
+- Script đo dùng tạm (đếm nhích, ngoài đường qua não, lưới 80 giờ) nằm ở thư mục nháp, chưa vào git.
