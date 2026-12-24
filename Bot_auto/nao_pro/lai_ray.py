@@ -25,6 +25,7 @@ LECH_TUYEN = 11.0                                         # px: lệch khỏi đ
 TUAN_DICH = 34.0                                          # px: đi tuần quanh đích không xa điểm cuối quá chừng này (TheoRay: QUANH + 18 = 38)
 BAC_QUEN = 0.06                                           # s: quá chừng này không bị thước vệt bác nữa thì mới quên lần bác trước
 GIU_LUI = True                                            # điểm đợi đổi thì chạy nốt chiều đang chạy rồi mới đảo (xem _nhich_doi). 5 hạt x 3 trận: lắc 4,25 -> 3,65 %, đứng 0,47 -> 0,29 %. Làm y vậy cho đi tuần (_tuan) thì đứng tăng 0,47 -> 0,50 %, bật cả hai 0,69 %: không dùng
+DOI_SUA = True                                            # 83: đang đi tuần lúc đợi mà lệch vạch thì cũng nhích về
 KET_QUA_LAN = True                                        # đợi mà vạch đang đứng CỤT HAI ĐẦU (tường / tia), ô bên còn trống: băng qua giữa ô sang ô bên rồi đi qua lại ở đó. Người dùng duyệt 24/12 ~06:20 ("Băng qua giữa ô"), CHỈ riêng ca này được vào giữa ô
 VACH_CUT = 26.0                                           # px: cả hai phía dọc vạch cộng lại đi được ít hơn chừng này là cụt hai đầu (đi qua lại trong đó là lắc tại chỗ); 0 = chỉ khi không nhúc nhích được
 SANG_O = 34.0                                             # px: từ vạch này qua giữa ô tới vạch bên kia
@@ -209,7 +210,7 @@ class LaiRay:
 
     def _nhich_doi(self, t, x, y, giu, now, v):
         """đợi ở điểm t.doi -> phím | None = đứng yên | False = cứ chạy tiếp như không đợi"""
-        if t.len_vach is not None and (self.lan is None or t.truc): self.lui = None; self.sua = None; return t.len_vach      # đợi ở giữa ô mà có vạch yên sát bên: lên vạch
+        if t.len_vach is not None and (self.lan is None or t.truc): self.lui = None; self.sua = None; return t.len_vach if t.len_vach >= 0 else None      # đợi ở giữa ô mà có vạch yên sát bên: lên vạch
         p, mep, h = t.doi; con = (p.x - x) * VEC[h][0] + (p.y - y) * VEC[h][1]; tre = TRE_GIUA * v; di = (p.roi - now) * v; khoa = (p.x, p.y, h)      # di = px chạy được từ giờ tới lúc hết đợi
         if self.lui_khoa != khoa: self.lui_khoa = khoa; self.da_lui = not GIU_LUI; self.lui = giu if GIU_LUI and giu is not None and giu // 2 == h // 2 else None      # GIU_LUI: điểm đợi đổi (đổi đích, tìm lại): đang chạy chiều nào thì chạy nốt chiều đó rồi mới đảo, đừng đảo ngay (đích đổi liên tục là lắc tại chỗ)
         if KET_QUA_LAN and VACH_CUT and not t.o_dich and di > DOI_KE * v + con and (self.lan is not None and not t.truc or di >= 2.5 * SANG_O and self._cut(t, p)):
@@ -226,7 +227,8 @@ class LaiRay:
             self.lui = h ^ 1; self.da_lui = True; self.goc = con; self.sua = None; return self.lui
         if not toi: return self._sua_luc_doi(t, h, x, y, now, v, max(con - mep, sua))      # còn xa: chạy tới gần đã
         if du <= DOI_KE * v: return False
-        self.sua = None; return self._tuan(t, h, x, y, giu, v, p, di)
+        if not DOI_SUA: self.sua = None
+        return self._tuan(t, h, x, y, giu, v, p, di)
 
     def _cut(self, t, p):
         """vạch đang đứng có CỤT HAI ĐẦU không: dọc mọi vạch đi qua đây, hai phía cộng lại đi được (không vật cản, chưa cháy trước khi kịp về điểm đợi p) dưới VACH_CUT px"""
@@ -250,13 +252,16 @@ class LaiRay:
         Mọi chiều trên vạch đều không an toàn thì: KET_QUA_LAN bật -> đi qua lại theo lối giữa hàng / cột vuông góc với vạch (cho = "ket_lan"); tắt -> đứng (ly_dung = "ket"). Ở ô sắp thả mà nhích là ra khỏi ô thì ly_dung = "trong_o" """
         if t.truc and (self.tuan is None or self.tuan // 2 not in t.truc): self.tuan = giu if giu is not None and giu // 2 in t.truc else h if h // 2 in t.truc else 2 * t.truc[0]
         g0 = self.tuan; ngoai = False; lan = self.lan is not None and not t.truc                  # lan = đang giữa chừng một lượt qua lối giữa: chạy cho hết lượt, đừng quay lại vạch vừa rời
-        ds = (g0, g0 ^ 1, *(k for a in t.truc if a != g0 // 2 for k in (2 * a, 2 * a + 1))) if t.truc else () if lan else t.ve      # không ở trên vạch nào: về vạch đã
+        ds = (g0, g0 ^ 1, *(k for a in t.truc if a != g0 // 2 for k in (2 * a, 2 * a + 1))) if t.truc else () if lan else sorted(t.ve, key=lambda g: t.khung is None and g != giu)      # đang đi về vạch nào thì đi tiếp vạch đó; không ở trên vạch nào: về vạch đã
         if t.dam_loi is not None: ds = sorted(ds, key=lambda g: t.dam_loi(g, TUAN_XA))            # chạy về phía lõi bom chỉ còn vài px là cụt: để sau cùng
         for g in ds:
             z = self._duoc_tuan(t, g, x, y, v, p, di); ngoai = ngoai or z is None
             if z:
-                if t.truc: self.tuan = g
-                self.lan = None; return g
+                self.lan = None
+                if t.truc:
+                    self.tuan = g
+                    if DOI_SUA and t.khung is None and (p is None or di > 2 * TON_NHICH * v): return self._sua_luc_doi(t, g, x, y, self.t_cu, v, SUA_IT + 1.0)      # 83: lệch vạch thì kéo về ngay trong lúc đi tuần
+                return g
         if KET_QUA_LAN and not ngoai and (lan or t.truc):
             e = x - int(x // 40) * 40 - 20, y - int(y // 40) * 40 - 20                            # phía tâm ô trước: quãng dài hơn
             for g in (self.lan, self.lan ^ 1) if self.lan is not None else tuple(k for a in (0, 1) if a not in t.truc and abs(e[1 - a]) <= 6.5 for k in ((2 * a, 2 * a + 1) if e[a] < 0 else (2 * a + 1, 2 * a))):
