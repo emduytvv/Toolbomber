@@ -508,12 +508,13 @@ def kiem_buoc23():
         with patch.object(ray.Mang, "toi_doi", lambda self, d, *a, **k: (hoi.append(list(d)), [(j, self.now + 1.0, it if j == min(d) else 3.75) for j in d])[1]): q = n._tuan_tra(k_, (0.0, "cho", xa_, "ca", None), 0)
         ra_.append((it, len(ds_), hoi and min(hoi[-1]), q[1:4]))
     xem("RAY-X41 mọi đích đều phải đợi tia: đích đang đợi 3,8 s mà có đích chỉ đợi 0,4 s thì sang đích đó; đích nào cũng đợi như nhau thì giữ đích", ra_[0][3][1] == ra_[0][2] and ra_[0][3][2] == "đích đợi ít nhất" and ra_[1][3][1] == i(4, 6), ra_)
-    kq = []
+    kq = []; that = []
     for x, y, giu, tia, viec in ((317, 260, 3, 98, i(7, 6)), (311.5, 268, 0, 112, i(10, 6))):
         s = San1(x, y, {tia: [(-0.01, 0.49)]}, viec=HET_VIEC); s.buoc(giu)
         def chon(self, kq_, suat, giu_, sach, v_=viec): self.dang = ("cho", v_); self.doi_ben = False; return (0.0, "cho", v_ if v_ in kq_.sach else min(kq_.sach, key=kq_.sach.get), "ca", None)
         with patch.object(NaoPro, "_chon", chon), patch.object(NaoPro, "_dat", lambda self, *a: (0, False, "")): q = s.buoc(giu)
-        n = s.n; n.rs.nho = {}; kq.append((giu, n._ray_duyet(s.x, s.y, giu, n.san, True), q.huong))
+        n = s.n; n.rs.nho = {}; kq.append((giu, n._ray_duyet(s.x, s.y, giu, n.san, True), q.huong)); n.rs.phim = SimpleNamespace(k=(n.now, s.x, s.y, viec, giu, 0), tru=frozenset(), tt="co", h=giu, h_ray=giu, t=SimpleNamespace(cuu=False, bi=False), san=n.san); that.append((n._tuyen_that(s.x, s.y, giu), n.rs.dem.get("san_that")))
+    xem("RAY-X49 ngoại lệ 'giữ phím ray khi chỉ bị bác vì giả sử bom bịt' KHÔNG áp cho hai ca của #39: còn phím khác không chạm tia", all(z == (None, None) for z in that), that)
     xem("RAY-X39 hai ca 'bom bịt' của bàn tay (chờ 97 đang lên, tia 98; 97 → 100, tia 112): cửa BÁC giữ nguyên phím nguy, phím chốt là phím khác", all(k[1] == (False, "ray_bit") and k[2] != k[0] for k in kq), kq)
     # ---- BUOC 4: noi mot qua. Vong dat tay, moi thu khac la code that (_uv_noi, lai, hen); bam = cua chac o bao roi dung o trong khoang [tha - som, han]
     def noi(dx, dy, giu, o, tha, no=0.75, toi_da=0.6, sau_bam=None, tre=0.0085, L=None, o2=None, tha2=None):
@@ -592,11 +593,19 @@ def kiem_lac():
         for f, G in (("20261223_212222", (51.0, 52.0, 53.0)), ("20261220_060434", (119.0, 120.0, 121.0))):
             c = canh.Canh(os.path.join(D, "..", "do_dac", "ban_ghi", f + "_pro.jsonl.gz"))
             for g in G: V.clear(); r = c.chay(g, 3.0); kq.append((f[-6:], g, r and (r.dinh, r.het_duong), round(_dai_lac(V), 2)))
-        r = canh.Canh(os.path.join(D, "..", "do_dac", "ban_ghi", "20261220_060749_pro.jsonl.gz")).chay(138.0, 3.0); thoat = r is not None and r.dinh is None and not r.het_duong
+        c = canh.Canh(os.path.join(D, "..", "do_dac", "ban_ghi", "20261220_060749_pro.jsonl.gz")); r = c.chay(138.0, 3.0); thoat = r is not None and r.dinh is None and not r.het_duong
+        dem = [0]; goc_t = ray_nao.NaoRay._tuyen_that
+        def tuyen_that(self, *a): z = goc_t(self, *a); dem[0] += z is not None; return z
+        ray_nao.NaoRay._tuyen_that = tuyen_that; bit_ = []
+        try:
+            for g in (79.0, 83.0): dem[0] = 0; r_ = c.chay(g, 5.0); bit_.append((g, r_ and (r_.dinh, r_.het_duong), dem[0]))
+        finally: ray_nao.NaoRay._tuyen_that = goc_t
     finally: vong_pro.doc_tsp, va_vat.BAT, ray_nao.NaoRay.quyet = goc
     chay = [k for k in kq if k[2] is not None]; dung = len(chay) >= 4 and not any(k[2][0] or k[3] > 0.4 for k in chay)
     print("ĐẠT " if dung else "SAI ", "RAY-52 212222 giây 53,7 và 060434 giây 121,5: thân không lắc tại chỗ quá 0,4 s, không dính", kq)
-    print("ĐẠT " if thoat else "SAI ", "RAY-X42 060749 giây 139,30: ray đang chạy thoát khỏi ô sắp cháy thì không nhường giữa chừng cho việc nối của bộ lái cũ: không hết đường, không dính", *(() if thoat else ((r and (r.dinh, r.het_duong)),))); return dung and thoat
+    print("ĐẠT " if thoat else "SAI ", "RAY-X42 060749 giây 139,30: ray đang chạy thoát khỏi ô sắp cháy thì không nhường giữa chừng cho việc nối của bộ lái cũ: không hết đường, không dính", *(() if thoat else ((r and (r.dinh, r.het_duong)),))); 
+    bit = all(z[1] == (None, []) for z in bit_) and bit_[1][2] > 0
+    print("ĐẠT " if bit else "SAI ", "RAY-X48 060749 từ giây 79 và 83: mọi phím khác chạm tia thật, phím của tuyến ray chỉ bị bác vì giả sử bom bịt: đi tiếp, không khai hết đường, không dính", bit_); return dung and thoat and bit
 
 
 def kiem_canh_ray():
