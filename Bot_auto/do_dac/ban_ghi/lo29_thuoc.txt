@@ -1,0 +1,542 @@
+PHIÊN BẢN ray-20261224-sua4 · DẢI ĐƯỜNG (đã khoá): dọc 14,5–20 px từ giữa cột, ngang 6,2–10,8 px dưới giữa hàng
+TỰ KIỂM bằng vệt giả (dải a / đường cố định b)
+  ĐÚNG 1. chạy thẳng xuống trên đường phải 4 ô: mong không rời, ra a không rời b không rời
+  ĐÚNG 2. bậc thang: rời đường vào giữa ô, chạy tiếp, lại lên đường (giao điểm đủ ô): mong ['vi'], ra a ['vi'] b ['vi']
+  ĐÚNG 3. hai bên cột 5 ở hàng 7 đều chặn: vào giữa ô, qua, lên lại đường: mong ['i'], ra a ['i'] b ['i']
+  ĐÚNG 4.1 ca 1 bảng B1: mong ['iv'], ra a ['iv'] b ['iv']
+  ĐÚNG 4.2 ca 2 bảng B1: mong ['vi'], ra a ['vi'] b ['vi']
+  ĐÚNG 4.3 ca 3 bảng B1: mong ['iv'], ra a ['iv'] b ['iv']
+  ĐÚNG 4.4 ca 4 bảng B1: mong ['vi'], ra a ['vi'] b ['vi']
+  ĐÚNG 4.1 (lật trái phải) ca 1 bảng B1: mong ['iv'], ra a ['iv'] b ['iv']
+  ĐÚNG 4.2 (lật trái phải) ca 2 bảng B1: mong ['vi'], ra a ['vi'] b ['vi']
+  ĐÚNG 4.3 (lật trái phải) ca 3 bảng B1: mong ['iv'], ra a ['iv'] b ['iv']
+  ĐÚNG 4.4 (lật trái phải) ca 4 bảng B1: mong ['vi'], ra a ['vi'] b ['vi']
+  ĐÚNG 4.5 cùng trục: đường phải -> đường trái của cùng ô vì (6,6) chặn: mong ['vi'], ra a ['vi'] b ['vi']
+  ĐÚNG 4.6 hai lần cắt liền, giữa không qua giao điểm nào: mong ['vi', 'vi'], ra a ['vi', 'vi'] b ['vi', 'vi']
+  ĐÚNG 3b. ĐƯỜNG CỤT: ô bên trống nhưng thiếu ô chéo, đi thẳng qua giữa ô: mong ['cut'], ra a ['cut'] b ['cut']
+  ĐÚNG 3d. chỗ như 3b nhưng lắc lên xuống giữa ô rồi về đường bên kia: mong ['vi'], ra a ['vi'] b ['vi']
+  ĐÚNG 3c. như 3b nhưng bên trái còn đường nối liền: mong ['vi'], ra a ['vi'] b ['vi']
+  ĐÚNG 5. giao điểm thiếu ô (6,6) nhưng chạy giữa ô quá một ô: mong ['vi'], ra a ['vi'] b ['vi']
+  ĐÚNG 6. nhích 6 px sang đường của ô bên kia đường kẻ cột: mong không rời, ra a không rời b không rời
+  ĐÚNG 7. rẽ đúng ở giao điểm: đường phải -> đường ngang -> đường dọc khác: mong không rời, ra a không rời b không rời
+  ĐÚNG 7b. rẽ non: từ đường ngang lên đường trái khi còn thiếu 2 px: mong không rời, ra a không rời b không rời
+  ĐÚNG 7c. cắt góc sâu ở giao điểm đủ ô: mong ['vi'], ra a ['vi'] b ['vi']
+  ĐÚNG 7d. chạy ngang lệch 1 px ngoài mép dải rồi về: mong ['nho'], ra a ['nho'] b ['nho']
+  ĐÚNG 8. quay đầu, nhích qua lại 12 px dọc theo đường: mong không rời, ra a không rời b không rời
+  ĐÚNG 9. vào giữa ô nhặt món ô 5,6: mong ['ii'], ra a ['ii'] b ['ii']
+  ĐÚNG 10. rời đường vì Đinh (có pro_dinh_dat): mong ['iii'], ra a ['iii'] b ['iii']
+  ĐÚNG 10b. não chỉ định dùng Đinh, không có sự kiện: mong ['mat'], ra a ['mat'] b ['mat']
+  ĐÚNG 10c. đang đẩy thùng: mong ['gi'], ra a ['gi'] b ['gi']
+  ĐÚNG 11. ra rồi vào lại đúng đoạn cũ, dù giao điểm trước mặt thiếu ô: mong ['vi'], ra a ['vi'] b ['vi']
+  ĐÚNG 12. đường cụt: hai ô trước mặt (5,6) (6,6) chặn, qua giữa ô sang đường trái rồi đi NGƯỢC lên (quay đầu tại chỗ là đủ): mong ['vi'], ra a ['vi'] b ['vi']
+  ĐÚNG 12b. đường cụt như 12, qua giữa ô sang đường ngang bên trái: mong ['vi'], ra a ['vi'] b ['vi']
+  ĐÚNG 13. chạy giữa ô suốt, chưa từng lên đường: mong không rời, ra a không rời b không rời
+  ĐÚNG 14. đường phải có thùng bên cạnh (6,5)-(6,8): không có đường nên không tính là rời: mong không rời, ra a không rời b không rời
+  ĐÚNG số đo đổi hướng: 2 (mong 2)
+  ĐÚNG số đo số đoạn: 3 (mong 3)
+  ĐÚNG số đo quãng px: 257 (mong 257)
+  ĐÚNG số đo dọc trên đường a: 160 (mong 160)
+  ĐÚNG số đo dọc trên đường b: 160 (mong 160)
+  ĐÚNG số đo ngang trên đường: 0 (mong 0)
+  ĐÚNG số đo lượt đứng > 0,3 s: 1 (mong 1)
+  ĐÚNG bom mình vừa thả lúc thân đang đè: 0 px chạy dọc bị coi là mất đường, rời []
+  ĐÚNG bom có sẵn từ trước: 24 px chạy dọc bị coi là mất đường, rời []
+  ĐÚNG đọc tệp giả: 1 mảng, 69 / 69 mẫu (bỏ farm + nhốt), rời ['ii'] (mong ['ii'])
+TỰ KIỂM BỔ SUNG #24–27
+  ĐÚNG 1a không đủ 6 px xác nhận: THIẾU MẪU (mong THIẾU MẪU)
+  ĐÚNG 1b lên đường mà không rời: 0 lỗi vô cớ (mong 0 lỗi vô cớ)
+  ĐÚNG 2a giữ 12, ngắt 13 px dù cách 40 ms: (0.08, 24.0, 2) (mong (0.08, 24.0, 2))
+  ĐÚNG 2b lệch ngắn: ['nho'] (mong ['nho'])
+  ĐÚNG 2b lệch nông: ['nho'] (mong ['nho'])
+  ĐÚNG 2c bom máy và bom mình, quay lại sau khi rời: ([False, True], [False, True]) (mong ([False, True], [False, True]))
+  ĐÚNG 2d ô P có bom, ô kề trống: [False, False] (mong [False, False])
+  ĐÚNG 2e ô bên trống nhưng đường cụt: ['cut'] (mong ['cut'])
+  ĐÚNG 2f N → O → N tiến 80 ngang, 0 dọc: [['i'], ['cut']] (mong [['i'], ['cut']])
+  ĐÚNG 2g nối hàng trên 9,5 và 9,6 px: [['vi'], ['v']] (mong [['vi'], ['v']])
+  ĐÚNG 2g đổi vạch cùng trục: ['vi'] (mong ['vi'])
+  ĐÚNG 2g thiếu hai ô: ['vi'] (mong ['vi'])
+  ĐÚNG 2g ô kề Q bị chặn lúc rời, mở trước khi lên lại: ['vi'] (mong ['vi'])
+  ĐÚNG 2g sai điểm rời hoặc lên lại: [['v'], ['vi']] (mong [['v'], ['vi']])
+  ĐÚNG 2g sai chiều đến G: ['vi'] (mong ['vi'])
+  ĐÚNG 2g quá 40 px, phân biệt có và không có Q chung: [['v'], ['vi']] (mong [['v'], ['vi']])
+  ĐÚNG 2h cùng mã, xét G thật khi quay lại: [['iv', 'v'], ['iv', 'iv']] (mong [['iv', 'v'], ['iv', 'iv']])
+  ĐÚNG 2h khác mã nhưng chưa qua G đủ: ['iv', 'v'] (mong ['iv', 'v'])
+  ĐÚNG 2i bước trên vạch khác vẫn ra khỏi Q: ('v', 'sang ô thứ hai') (mong ('v', 'sang ô thứ hai'))
+  ĐÚNG 2j mất vệt khi chưa lên lại: ['mat'] (mong ['mat'])
+  ĐÚNG 3a máy cùng đè món, thân mình đè ô bên: [0, 1] (mong [0, 1])
+  ĐÚNG 1c ô trên đường chia đúng một lần vi: 2.925 ô (mong 2.925 ô)
+  ĐÚNG 3a chỉ ghi quãng tới và rời món: ('vi', 80) (mong ('vi', 80))
+  ĐÚNG 3b pro_cham chỉ 80 px giữa khúc 340 px: ('vi', 80) (mong ('vi', 80))
+  ĐÚNG 3b pro_dinh_dat chỉ 80 px giữa khúc 340 px: ('vi', 80) (mong ('vi', 80))
+  ĐÚNG 3b hai mốc chồng nhau chỉ trừ một lần: (80, 1.048) (mong (80, 1.048))
+  ĐÚNG 3c Bóng điều khiển chỉ giao một phần và trọn khúc: [['vi'], ['gi']] (mong [['vi'], ['gi']])
+  ĐÚNG 3d hai lần lắc qua biên, không cộng trùng giây: (2, 0.12) (mong (2, 0.12))
+TỰ KIỂM BỔ SUNG vòng 2
+  ĐÚNG V1a bom mình / bom máy hiện khi chỉ khung 40 đè: miễn, rời hẳn thì cứng: [[False, True], [False, True]] (mong [[False, True], [False, True]])
+  ĐÚNG V1b bom lăn vào dưới khung: vẫn chặn, có đếm mẫu: (True, True) (mong (True, True))
+  ĐÚNG V1c bom máy hiện dưới chân lúc rời đường, hai bên trống suốt: không phải đường cụt: ['vi'] (mong ['vi'])
+  ĐÚNG V2a ca 2 đổi hướng ở đúng tâm ô, ngoài đường 48,5 px: [('iv', 'ca 2')] (mong [('iv', 'ca 2')])
+  ĐÚNG V2a ca 4 đổi hướng ở đúng tâm ô, ngoài đường 48,5 px: [('iv', 'ca 4')] (mong [('iv', 'ca 4')])
+  ĐÚNG V2a ca 2 đổi hướng ở đúng tâm ô, ngoài đường 48,5 px (lật): [('iv', 'ca 2')] (mong [('iv', 'ca 2')])
+  ĐÚNG V2a ca 4 đổi hướng ở đúng tâm ô, ngoài đường 48,5 px (lật): [('iv', 'ca 4')] (mong [('iv', 'ca 4')])
+  ĐÚNG V2b rời sớm 2,4 px mà không đè ô chéo: ['iv'] (mong ['iv'])
+  ĐÚNG V2c rời sớm 12 px; vòng ngược 5 px: [[('v', 'dài quá')], [('v', 'dài quá')]] (mong [[('v', 'dài quá')], [('v', 'dài quá')]])
+  ĐÚNG V2d hai lần cắt nối nhau trong cùng một khúc: [('v', 'hai lần cắt liền')] (mong [('v', 'hai lần cắt liền')])
+  ĐÚNG V2e cột va vật: cắt đúng và rời muộn 2 px: ['0 · 0.0 px · 0 / 1', '1 · 2.0 px · 0 / 1'] (mong ['0 · 0.0 px · 0 / 1', '1 · 2.0 px · 0 / 1'])
+  ĐÚNG V2f cột tia: Q đang cháy: 0 · 0.0 px · 1 / 1 (mong 0 · 0.0 px · 1 / 1)
+  ĐÚNG V2g ra khỏi Q in riêng: ['0', '1', '0'] (mong ['0', '1', '0'])
+  ĐÚNG V2h nối hàng trên 9,5 và 9,6 px, đổi hướng ở tâm Q: [[('iv', 'ca 4')], [('v', 'sang ô thứ hai')]] (mong [[('iv', 'ca 4')], [('v', 'sang ô thứ hai')]])
+  ĐÚNG V3a rời sớm 4 px: không đúng vạch, gần đúng: 0 · 1 / 1 (mong 0 · 1 / 1)
+  ĐÚNG V3b lệch tâm 4 px cả hai trục: gần đúng nhưng KHÔNG được miễn: (['vi'], '0 · 1 / 1') (mong (['vi'], '0 · 1 / 1'))
+  ĐÚNG V4a lượt mở rồi xịt / lượt có đặt: [['xit'], ['iii']] (mong [['xit'], ['iii']])
+  ĐÚNG V4b lượt xịt giữa khúc dài: phần riêng, không cộng vào vô cớ: ('vi', ['xit', 'xit', 'xit'], True) (mong ('vi', ['xit', 'xit', 'xit'], True))
+  ĐÚNG V5a một ô kẹp giữa khúc dài: chỉ ba ô 6–8 được miễn: ('vi', [('cut', 1), ('i', 1), ('cut', 1)]) (mong ('vi', [('cut', 1), ('i', 1), ('cut', 1)]))
+  ĐÚNG V5b rời đường sớm 15 px trước ô kẹp: đoạn sớm không được miễn theo ô kẹp: ('vi', ['kẹp', 'chân vào / ra ô kẹp, cụt']) (mong ('vi', ['kẹp', 'chân vào / ra ô kẹp, cụt']))
+  ĐÚNG V6 D → O → D băng ngang 34 px, trên và dưới đều chặn: ['i'] (mong ['i'])
+  ĐÚNG V7a chạy 7 px trên đường rồi đứng 10 s: ['THIẾU MẪU', 'THIẾU MẪU', 'THIẾU MẪU'] (mong ['THIẾU MẪU', 'THIẾU MẪU', 'THIẾU MẪU'])
+  ĐÚNG V7b 220 px giữa ô rồi 7 px trên đường: thiếu mẫu, in giây chưa lên: ('THIẾU MẪU', True, '2.9 %') (mong ('THIẾU MẪU', True, '2.9 %'))
+  ĐÚNG V7c gộp với một trận đủ mẫu thì nói rõ: True (mong True)
+  ĐÚNG V8a lắc 12 px trong một ô: số ô / 10 s, % px lặp cạnh: ([1], True, 0) (mong ([1], True, 0))
+  ĐÚNG V8b sáu vòng vuông cạnh 80 px: số ô / 10 s, vòng lặp: ([8], 6, 5) (mong ([8], 6, 5))
+  ĐÚNG V8c chạy thẳng 10 ô: không lặp: (0, 0) (mong (0, 0))
+  ĐÚNG V9a lệch 0,2 px ngoài mép dải, dài 100 px: ('sát kéo dài', True, '103') (mong ('sát kéo dài', True, '103'))
+  ĐÚNG V9b hết trận / bị nhốt khi còn ở ngoài: [['het'], ['mat']] (mong [['het'], ['mat']])
+  ĐÚNG V9c mọi phần cộng lại đúng giờ và px pha đánh, năm vệt: [True, True, True, True, True] (mong [True, True, True, True, True])
+  ĐÚNG V9d Bóng điều khiển in riêng giây, không cộng vào vô cớ: 0.200 (mong 0.200)
+  ĐÚNG V9e trước lần lên đường đầu: 83 (mong 83)
+  ĐÚNG V11 tìm thư mục gốc từ cham/ và từ di_ray/: [True, True] (mong [True, True])
+TỰ KIỂM BỔ SUNG lượt 3
+  ĐÚNG S1 chạy vạch rồi đứng trên vạch 10 s: 100.0 (mong 100.0)
+  ĐÚNG S2 chạy vạch 1,2 s rồi đứng giữa ô 8 s: khoảng 13 %, không phải khoảng 96 % như số theo px: (13.1, 95.9) (mong (13.1, 95.9))
+  ĐÚNG S3 vào vạch vuông góc rồi đứng 5 s: True (mong True)
+  ĐÚNG S4 chạy dọc ngay trên kẻ cột, x = 319,7 · 320 · 320,3 · 320,5: [(100.0, 0), (100.0, 0), (100.0, 0), (100.0, 0)] (mong [(100.0, 0), (100.0, 0), (100.0, 0), (100.0, 0)])
+  ĐÚNG S5 quét cả sân: 14 dải dọc, 12 dải ngang, không khe, mép sân không có: (14, 12, 34.55, 565.45, 26.25, 470.75) (mong (14, 12, 34.55, 565.45, 26.25, 470.75))
+  ĐÚNG S6 chạy ngang giữa hàng qua 12 kẻ cột: băng ngang không tính: 0.0 (mong 0.0)
+  ĐÚNG S7 cắt muộn 4,4 px ra lệch nhỏ vẫn in px đè ô chặn: 1 · 4.4 px · 0 / 1 (mong 1 · 4.4 px · 0 / 1)
+  ĐÚNG S8 chạy song song lệch ngoài dải 1,5 px và 4,5 px: [(0.0, 100.0, 0.0), (0.0, 0.0, 100.0)] (mong [(0.0, 100.0, 0.0), (0.0, 0.0, 100.0)])
+  ĐÚNG S9 số chính ở dòng đầu, đổi hướng và đoạn thẳng ở cuối bảng: (True, 1, ['1.', '2.'], False) (mong (True, 1, ['1.', '2.'], False))
+  ĐÚNG S10 chạy lên ở x = 240,2 (ngay trên kẻ cột) rồi cắt đúng: [('iv', 'ca 2')] (mong [('iv', 'ca 2')])
+TỰ KIỂM: ĐÚNG HẾT
+
+ĐỦ MẪU TỪNG MẢNG (trước khi gộp)
+| Trận | Mảng từ giây | Giây | Px / giây | Giây chưa lên đường lần đầu (b · a) | Px trên đường b | % px trên đường / MỌI px (b · a) | Đủ mẫu (b · a) | Hết mảng vì |
+|---|---|---|---|---|---|---|---|---|
+| 092223 | 38.18 | 141.9 | 297 | 0.132 · 0.132 | 25985 | 61.7 · 60.9 | đủ · đủ | hết trận |
+| 092537 | 31.75 | 148.3 | 302 | 0.058 · 0.058 | 32344 | 72.2 · 70.9 | đủ · đủ | hết trận |
+| 092850 | 40.02 | 140.0 | 321 | 0.065 · 0.065 | 31271 | 69.7 · 68.2 | đủ · đủ | hết trận |
+
+BẢNG GỘP LÔ
+| Dòng | trận chọn |
+|---|---|
+| % thời gian trên đường nâng cao [SỐ CHÍNH] | 68.0 % |
+|    được phép rời: kẹp, cụt, cắt góc đúng, nhặt, chạm / Đinh (% giờ; KHÔNG trừ khỏi số chính) | 5.0 % |
+|    chặn gian: % giờ ở liền một ô > 0,3 s | 21.2 % |
+|    chặn gian: số ô khác nhau mỗi 10 giây, mức giữa | 44.0 |
+|    chạy song song với đường, lệch ngoài dải dưới 3 px (% giờ, không tính là trên đường) | 6.8 % |
+|    chạy song song với đường, lệch ngoài dải 3–6 px (% giờ, không tính là trên đường) | 4.5 % |
+| Giây pha đánh (sống, không nhốt) | 430 |
+|    Px đi được mỗi giây | 306.2 |
+|    Mẫu có bom từng lăn / bay trong 3 x 3 ô quanh mình | 91 / 38511 |
+| 3a. % quãng đường trên đường, dải thước cũ | 70.1 % |
+|     chạy dọc | 71.3 % |
+|     chạy ngang | 68.6 % |
+|     chia cho MỌI quãng (B10), cả chỗ không có đường | 66.8 % |
+| 3b. % quãng đường SÁT đường cố định | 71.4 % |
+|     chạy dọc | 77.8 % |
+|     chạy ngang | 63.6 % |
+|     chia cho MỌI quãng (B10), cả chỗ không có đường | 68.0 % |
+| 4b. Lần rời đường, mọi nhóm (lần · /phút) | 510 · 71.1 |
+|     Ô trên đường / lần rời không lý do | 6.978 ô |
+|     Px trên đường | 89599.2 |
+|     Mảng thiếu mẫu (dưới 40 px trên đường): mảng / tổng · giây | 0 / 3 · 0.000 |
+|     Ngoài đường không lý do (giây · % giờ pha đánh) | 84.128 · 19.6 % |
+|     i hai bên bị chặn | 3 · 0.4 |
+|     cut đường cụt | 14 · 2.0 |
+|     ii nhặt món | 1 · 0.1 |
+|     iii chạm máy nhốt / Đinh (có sự kiện) | 4 · 0.6 |
+|     xit Đinh xịt (mở rồi bỏ, chưa đặt) | 2 · 0.3 |
+|        có quãng Đinh xịt, kể cả khúc còn dư | 8 |
+|     gi việc cần giữa ô | 1 · 0.1 |
+|        trong gi: Bóng điều khiển | 0 |
+|        có quãng Bóng điều khiển, kể cả khúc còn dư | 4 |
+|     iv cắt ĐÚNG một ô | 18 · 2.5 |
+|     v cắt: dài quá | 5 · 0.7 |
+|     v cắt: sang ô thứ hai | 12 · 1.7 |
+|     v cắt: hai lần cắt liền | 0 · 0.0 |
+|     nho lệch nhỏ | 128 · 17.9 |
+|        ngắn < 6 px | 2 |
+|        sát mép < 3 px, dài 6–40 px | 114 |
+|        sát kéo dài > 40 px | 12 |
+|     het hết trận khi còn ở ngoài | 1 · 0.1 |
+|     mat mất vệt (đứt mẫu / nhốt / gục) | 0 · 0.0 |
+|     vi KHÔNG CÓ LÝ DO | 321 · 44.8 |
+|        trong vi: vào lại đúng đoạn cũ | 48 |
+|        trong vi: cắt góc giao điểm đủ ô | 52 |
+|        trong vi: góc thiếu một ô nhưng không qua tâm | 0 |
+|        trong vi: bỏ đường đi giữa ô | 221 |
+|        trong vi: não đang định chạm / Đinh, không có sự kiện | 0 |
+|        khúc hết vệt khi chưa lên lại, mọi nhóm | 1 |
+|     (không tính là rời) rẽ ở giao điểm đủ ô, hở <= 12 px | 91 |
+|     cắt đúng: khung 40 đè ô chặn > 1 px · nhiều nhất · tia chồng thân >= 316 px² | 1 · 1.3 px · 0 / 18 |
+|     cắt dài quá: khung 40 đè ô chặn > 1 px · nhiều nhất · tia chồng thân >= 316 px² | 0 · 0.0 px · 0 / 5 |
+|     cắt sang ô thứ hai: khung 40 đè ô chặn > 1 px · nhiều nhất · tia chồng thân >= 316 px² | 0 · 0.0 px · 0 / 12 |
+|     cắt hai lần cắt liền: khung 40 đè ô chặn > 1 px · nhiều nhất · tia chồng thân >= 316 px² | 0 · 0.0 px · 0 / 0 |
+|     góc thiếu ô nhưng ghi lệch nhỏ: khung 40 đè ô chặn > 1 px · nhiều nhất · tia chồng thân >= 316 px² | 0 · 0.0 px · 0 / 0 |
+|     góc thiếu ô, nhãn còn lại: khung 40 đè ô chặn > 1 px · nhiều nhất · tia chồng thân >= 316 px² | 0 · 0.0 px · 1 / 8 |
+|     cắt sang ô thứ hai: P ra ngoài Q bao xa (giữa · nhiều nhất) | 3.6 · 10.2 px |
+|     Góc thiếu một ô, điểm rời: đúng vạch · gần đúng / tổng | 29 · 33 / 35 |
+|     Góc thiếu một ô, điểm gãy: đúng vạch · gần đúng / tổng | 35 · 35 / 35 |
+|     Góc thiếu một ô, điểm lên lại: đúng vạch · gần đúng / tổng | 19 · 21 / 35 |
+|     Góc thiếu một ô, điểm cả ba: đúng vạch · gần đúng / tổng | 16 · 21 / 35 |
+|     PHẦN trên đường (giây · px) | 300.433 · 91680 |
+|     PHẦN rẽ ở giao điểm đủ ô, hở <= 12 px (giây · px) | 2.907 · 954 |
+|     PHẦN trước lần lên đường đầu (giây · px) | 0.255 · 83 |
+|     PHẦN lệch nhỏ ngắn (giây · px) | 0.018 · 8 |
+|     PHẦN lệch sát mép (giây · px) | 9.180 · 2518 |
+|     PHẦN lệch sát kéo dài (giây · px) | 4.591 · 932 |
+|     PHẦN hai bên bị chặn (giây · px) | 4.354 · 1455 |
+|     PHẦN đường cụt (giây · px) | 6.633 · 2122 |
+|     PHẦN chân vào / ra ô kẹp, cụt (giây · px) | 4.905 · 1547 |
+|     PHẦN nhặt món (giây · px) | 0.949 · 305 |
+|     PHẦN chạm / Đinh (giây · px) | 2.812 · 863 |
+|     PHẦN việc cần giữa ô (giây · px) | 1.079 · 356 |
+|     PHẦN Bóng điều khiển (giây · px) | 1.228 · 411 |
+|     PHẦN Đinh xịt (giây · px) | 1.126 · 244 |
+|     PHẦN cắt đúng (giây · px) | 2.038 · 572 |
+|     PHẦN cắt: dài quá (giây · px) | 0.754 · 242 |
+|     PHẦN cắt: sang ô thứ hai (giây · px) | 1.964 · 633 |
+|     PHẦN cắt: hai lần cắt liền (giây · px) | 0.000 · 0 |
+|     PHẦN hết trận khi còn ở ngoài (giây · px) | 0.871 · 284 |
+|     PHẦN mất vệt khi còn ở ngoài (giây · px) | 0.000 · 0 |
+|     PHẦN không có lý do (giây · px) | 84.128 · 26531 |
+|     TỔNG ngoài đường, mọi lý do (giây · % giờ · px) | 126.882 · 29.5 % · 39106 |
+|     Kiểm: mọi phần cộng lại trừ giờ pha đánh, trừ tổng px | 0.000 s · 0.0 px |
+| 4a. Lần rời đường, mọi nhóm (lần · /phút) | 520 · 72.5 |
+|     Ô trên đường / lần rời không lý do | 7.211 ô |
+|     Px trên đường | 87969.0 |
+|     Mảng thiếu mẫu (dưới 40 px trên đường): mảng / tổng · giây | 0 / 3 · 0.000 |
+|     Ngoài đường không lý do (giây · % giờ pha đánh) | 82.980 · 19.3 % |
+|     i hai bên bị chặn | 5 · 0.7 |
+|     cut đường cụt | 14 · 2.0 |
+|     ii nhặt món | 1 · 0.1 |
+|     iii chạm máy nhốt / Đinh (có sự kiện) | 5 · 0.7 |
+|     xit Đinh xịt (mở rồi bỏ, chưa đặt) | 3 · 0.4 |
+|        có quãng Đinh xịt, kể cả khúc còn dư | 6 |
+|     gi việc cần giữa ô | 1 · 0.1 |
+|        trong gi: Bóng điều khiển | 0 |
+|        có quãng Bóng điều khiển, kể cả khúc còn dư | 4 |
+|     iv cắt ĐÚNG một ô | 16 · 2.2 |
+|     v cắt: dài quá | 9 · 1.3 |
+|     v cắt: sang ô thứ hai | 9 · 1.3 |
+|     v cắt: hai lần cắt liền | 0 · 0.0 |
+|     nho lệch nhỏ | 151 · 21.1 |
+|        ngắn < 6 px | 4 |
+|        sát mép < 3 px, dài 6–40 px | 123 |
+|        sát kéo dài > 40 px | 24 |
+|     het hết trận khi còn ở ngoài | 1 · 0.1 |
+|     mat mất vệt (đứt mẫu / nhốt / gục) | 0 · 0.0 |
+|     vi KHÔNG CÓ LÝ DO | 305 · 42.5 |
+|        trong vi: vào lại đúng đoạn cũ | 60 |
+|        trong vi: cắt góc giao điểm đủ ô | 43 |
+|        trong vi: góc thiếu một ô nhưng không qua tâm | 0 |
+|        trong vi: bỏ đường đi giữa ô | 202 |
+|        trong vi: não đang định chạm / Đinh, không có sự kiện | 0 |
+|        khúc hết vệt khi chưa lên lại, mọi nhóm | 1 |
+|     (không tính là rời) rẽ ở giao điểm đủ ô, hở <= 12 px | 69 |
+|     cắt đúng: khung 40 đè ô chặn > 1 px · nhiều nhất · tia chồng thân >= 316 px² | 1 · 1.3 px · 0 / 16 |
+|     cắt dài quá: khung 40 đè ô chặn > 1 px · nhiều nhất · tia chồng thân >= 316 px² | 0 · 0.0 px · 0 / 9 |
+|     cắt sang ô thứ hai: khung 40 đè ô chặn > 1 px · nhiều nhất · tia chồng thân >= 316 px² | 0 · 0.0 px · 0 / 9 |
+|     cắt hai lần cắt liền: khung 40 đè ô chặn > 1 px · nhiều nhất · tia chồng thân >= 316 px² | 0 · 0.0 px · 0 / 0 |
+|     góc thiếu ô nhưng ghi lệch nhỏ: khung 40 đè ô chặn > 1 px · nhiều nhất · tia chồng thân >= 316 px² | 0 · 0.0 px · 0 / 0 |
+|     góc thiếu ô, nhãn còn lại: khung 40 đè ô chặn > 1 px · nhiều nhất · tia chồng thân >= 316 px² | 0 · 0.0 px · 1 / 7 |
+|     cắt sang ô thứ hai: P ra ngoài Q bao xa (giữa · nhiều nhất) | 3.0 · 10.2 px |
+|     Góc thiếu một ô, điểm rời: đúng vạch · gần đúng / tổng | 28 · 32 / 34 |
+|     Góc thiếu một ô, điểm gãy: đúng vạch · gần đúng / tổng | 34 · 34 / 34 |
+|     Góc thiếu một ô, điểm lên lại: đúng vạch · gần đúng / tổng | 18 · 21 / 34 |
+|     Góc thiếu một ô, điểm cả ba: đúng vạch · gần đúng / tổng | 14 · 20 / 34 |
+|     PHẦN trên đường (giây · px) | 297.550 · 90171 |
+|     PHẦN rẽ ở giao điểm đủ ô, hở <= 12 px (giây · px) | 2.184 · 738 |
+|     PHẦN trước lần lên đường đầu (giây · px) | 0.255 · 83 |
+|     PHẦN lệch nhỏ ngắn (giây · px) | 0.204 · 22 |
+|     PHẦN lệch sát mép (giây · px) | 9.456 · 2963 |
+|     PHẦN lệch sát kéo dài (giây · px) | 9.870 · 2714 |
+|     PHẦN hai bên bị chặn (giây · px) | 4.354 · 1455 |
+|     PHẦN đường cụt (giây · px) | 7.071 · 2271 |
+|     PHẦN chân vào / ra ô kẹp, cụt (giây · px) | 4.991 · 1586 |
+|     PHẦN nhặt món (giây · px) | 0.851 · 277 |
+|     PHẦN chạm / Đinh (giây · px) | 2.010 · 663 |
+|     PHẦN việc cần giữa ô (giây · px) | 1.057 · 351 |
+|     PHẦN Bóng điều khiển (giây · px) | 1.233 · 411 |
+|     PHẦN Đinh xịt (giây · px) | 0.713 · 188 |
+|     PHẦN cắt đúng (giây · px) | 1.875 · 515 |
+|     PHẦN cắt: dài quá (giây · px) | 1.329 · 432 |
+|     PHẦN cắt: sang ô thứ hai (giây · px) | 1.370 · 442 |
+|     PHẦN cắt: hai lần cắt liền (giây · px) | 0.000 · 0 |
+|     PHẦN hết trận khi còn ở ngoài (giây · px) | 0.871 · 284 |
+|     PHẦN mất vệt khi còn ở ngoài (giây · px) | 0.000 · 0 |
+|     PHẦN không có lý do (giây · px) | 82.980 · 26176 |
+|     TỔNG ngoài đường, mọi lý do (giây · % giờ · px) | 130.489 · 30.3 % · 40832 |
+|     Kiểm: mọi phần cộng lại trừ giờ pha đánh, trừ tổng px | 0.000 s · 0.0 px |
+| 5. Giây ở liền một ô > 0,3 s (tổng · % giờ · lượt) | 91.1 · 21.2 % · 157 |
+|    Quay lại vùng hai ô trong 0,5 s (lần · giây) | 767 · 74.210 |
+| 6. Số ô khác nhau đã qua mỗi 10 s (giữa · ít nhất · số quãng) | 44.0 · 19 · 41 |
+|    Px chạy lại đúng cạnh vừa chạy trong 1 s (px · % mọi px) | 41994 · 31.9 % |
+|    Vòng kín từ 4 ô (tổng · lặp lại trong 10 s · giây lặp) | 165 · 2 · 1.5 |
+| CHỈ THAM KHẢO, KHÔNG DÙNG ĐỂ CHẤM | — |
+| 1. Đổi hướng mỗi giây (đoạn thẳng bắt đầu / giây) | 14.2 |
+|    chỉ tính lúc hướng khác trước | 14.2 |
+| 2. Đoạn chạy thẳng: mức giữa | 11.0 px |
+|    % đoạn >= 1 ô (40 px) | 14.7 % |
+|    % quãng đường trong đoạn >= 2 ô | 24.5 % |
+
+TỪNG TRẬN
+| Dòng | 092223 | 092537 | 092850 |
+|---|---|---|---|
+| % thời gian trên đường nâng cao [SỐ CHÍNH] | 60.9 % | 73.2 % | 69.6 % |
+|    được phép rời: kẹp, cụt, cắt góc đúng, nhặt, chạm / Đinh (% giờ; KHÔNG trừ khỏi số chính) | 5.8 % | 5.8 % | 3.4 % |
+|    chặn gian: % giờ ở liền một ô > 0,3 s | 26.4 % | 22.6 % | 14.3 % |
+|    chặn gian: số ô khác nhau mỗi 10 giây, mức giữa | 38.5 | 45.5 | 46.0 |
+|    chạy song song với đường, lệch ngoài dải dưới 3 px (% giờ, không tính là trên đường) | 8.5 % | 5.3 % | 6.8 % |
+|    chạy song song với đường, lệch ngoài dải 3–6 px (% giờ, không tính là trên đường) | 5.5 % | 3.7 % | 4.2 % |
+| Giây pha đánh (sống, không nhốt) | 142 | 148 | 140 |
+|    Px đi được mỗi giây | 296.7 | 301.8 | 320.5 |
+|    Mẫu có bom từng lăn / bay trong 3 x 3 ô quanh mình | 0 / 12628 | 0 / 13212 | 91 / 12671 |
+| 3a. % quãng đường trên đường, dải thước cũ | 64.4 % | 73.7 % | 71.8 % |
+|     chạy dọc | 66.1 % | 74.8 % | 72.0 % |
+|     chạy ngang | 62.5 % | 72.1 % | 71.5 % |
+|     chia cho MỌI quãng (B10), cả chỗ không có đường | 60.9 % | 70.9 % | 68.2 % |
+| 3b. % quãng đường SÁT đường cố định | 65.3 % | 75.1 % | 73.4 % |
+|     chạy dọc | 72.5 % | 81.4 % | 78.6 % |
+|     chạy ngang | 57.6 % | 66.6 % | 66.8 % |
+|     chia cho MỌI quãng (B10), cả chỗ không có đường | 61.7 % | 72.2 % | 69.7 % |
+| 4b. Lần rời đường, mọi nhóm (lần · /phút) | 179 · 75.7 | 161 · 65.1 | 170 · 72.9 |
+|     Ô trên đường / lần rời không lý do | 5.413 ô | 7.775 ô | 8.059 ô |
+|     Px trên đường | 25984.5 | 32344.2 | 31270.5 |
+|     Mảng thiếu mẫu (dưới 40 px trên đường): mảng / tổng · giây | 0 / 1 · 0.000 | 0 / 1 · 0.000 | 0 / 1 · 0.000 |
+|     Ngoài đường không lý do (giây · % giờ pha đánh) | 34.771 · 24.5 % | 22.622 · 15.3 % | 26.735 · 19.1 % |
+|     i hai bên bị chặn | 1 · 0.4 | 1 · 0.4 | 1 · 0.4 |
+|     cut đường cụt | 4 · 1.7 | 8 · 3.2 | 2 · 0.9 |
+|     ii nhặt món | 0 · 0.0 | 1 · 0.4 | 0 · 0.0 |
+|     iii chạm máy nhốt / Đinh (có sự kiện) | 3 · 1.3 | 1 · 0.4 | 0 · 0.0 |
+|     xit Đinh xịt (mở rồi bỏ, chưa đặt) | 1 · 0.4 | 1 · 0.4 | 0 · 0.0 |
+|        có quãng Đinh xịt, kể cả khúc còn dư | 5 | 1 | 2 |
+|     gi việc cần giữa ô | 0 · 0.0 | 1 · 0.4 | 0 · 0.0 |
+|        trong gi: Bóng điều khiển | 0 | 0 | 0 |
+|        có quãng Bóng điều khiển, kể cả khúc còn dư | 1 | 2 | 1 |
+|     iv cắt ĐÚNG một ô | 5 · 2.1 | 8 · 3.2 | 5 · 2.1 |
+|     v cắt: dài quá | 3 · 1.3 | 2 · 0.8 | 0 · 0.0 |
+|     v cắt: sang ô thứ hai | 2 · 0.8 | 2 · 0.8 | 8 · 3.4 |
+|     v cắt: hai lần cắt liền | 0 · 0.0 | 0 · 0.0 | 0 · 0.0 |
+|     nho lệch nhỏ | 40 · 16.9 | 32 · 12.9 | 56 · 24.0 |
+|        ngắn < 6 px | 1 | 1 | 0 |
+|        sát mép < 3 px, dài 6–40 px | 33 | 30 | 51 |
+|        sát kéo dài > 40 px | 6 | 1 | 5 |
+|     het hết trận khi còn ở ngoài | 0 · 0.0 | 0 · 0.0 | 1 · 0.4 |
+|     mat mất vệt (đứt mẫu / nhốt / gục) | 0 · 0.0 | 0 · 0.0 | 0 · 0.0 |
+|     vi KHÔNG CÓ LÝ DO | 120 · 50.7 | 104 · 42.1 | 97 · 41.6 |
+|        trong vi: vào lại đúng đoạn cũ | 20 | 17 | 11 |
+|        trong vi: cắt góc giao điểm đủ ô | 20 | 18 | 14 |
+|        trong vi: góc thiếu một ô nhưng không qua tâm | 0 | 0 | 0 |
+|        trong vi: bỏ đường đi giữa ô | 80 | 69 | 72 |
+|        trong vi: não đang định chạm / Đinh, không có sự kiện | 0 | 0 | 0 |
+|        khúc hết vệt khi chưa lên lại, mọi nhóm | 0 | 0 | 1 |
+|     (không tính là rời) rẽ ở giao điểm đủ ô, hở <= 12 px | 28 | 29 | 34 |
+|     cắt đúng: khung 40 đè ô chặn > 1 px · nhiều nhất · tia chồng thân >= 316 px² | 0 · 0.0 px · 0 / 5 | 0 · 0.0 px · 0 / 8 | 1 · 1.3 px · 0 / 5 |
+|     cắt dài quá: khung 40 đè ô chặn > 1 px · nhiều nhất · tia chồng thân >= 316 px² | 0 · 0.0 px · 0 / 3 | 0 · 0.0 px · 0 / 2 | 0 · 0.0 px · 0 / 0 |
+|     cắt sang ô thứ hai: khung 40 đè ô chặn > 1 px · nhiều nhất · tia chồng thân >= 316 px² | 0 · 0.0 px · 0 / 2 | 0 · 0.0 px · 0 / 2 | 0 · 0.0 px · 0 / 8 |
+|     cắt hai lần cắt liền: khung 40 đè ô chặn > 1 px · nhiều nhất · tia chồng thân >= 316 px² | 0 · 0.0 px · 0 / 0 | 0 · 0.0 px · 0 / 0 | 0 · 0.0 px · 0 / 0 |
+|     góc thiếu ô nhưng ghi lệch nhỏ: khung 40 đè ô chặn > 1 px · nhiều nhất · tia chồng thân >= 316 px² | 0 · 0.0 px · 0 / 0 | 0 · 0.0 px · 0 / 0 | 0 · 0.0 px · 0 / 0 |
+|     góc thiếu ô, nhãn còn lại: khung 40 đè ô chặn > 1 px · nhiều nhất · tia chồng thân >= 316 px² | 0 · 0.0 px · 1 / 4 | 0 · 0.0 px · 0 / 2 | 0 · 0.0 px · 0 / 2 |
+|     cắt sang ô thứ hai: P ra ngoài Q bao xa (giữa · nhiều nhất) | 3.6 · 3.8 px | 3.9 · 5.4 px | 4.2 · 10.2 px |
+|     Góc thiếu một ô, điểm rời: đúng vạch · gần đúng / tổng | 8 · 10 / 10 | 10 · 11 / 12 | 11 · 12 / 13 |
+|     Góc thiếu một ô, điểm gãy: đúng vạch · gần đúng / tổng | 10 · 10 / 10 | 12 · 12 / 12 | 13 · 13 / 13 |
+|     Góc thiếu một ô, điểm lên lại: đúng vạch · gần đúng / tổng | 7 · 7 / 10 | 7 · 8 / 12 | 5 · 6 / 13 |
+|     Góc thiếu một ô, điểm cả ba: đúng vạch · gần đúng / tổng | 6 · 7 / 10 | 6 · 8 / 12 | 4 · 6 / 13 |
+|     PHẦN trên đường (giây · px) | 89.155 · 26608 | 111.165 · 33014 | 100.113 · 32058 |
+|     PHẦN rẽ ở giao điểm đủ ô, hở <= 12 px (giây · px) | 0.906 · 308 | 0.897 · 286 | 1.105 · 361 |
+|     PHẦN trước lần lên đường đầu (giây · px) | 0.132 · 43 | 0.058 · 20 | 0.065 · 20 |
+|     PHẦN lệch nhỏ ngắn (giây · px) | 0.012 · 6 | 0.006 · 3 | 0.000 · 0 |
+|     PHẦN lệch sát mép (giây · px) | 3.358 · 820 | 2.420 · 661 | 3.401 · 1038 |
+|     PHẦN lệch sát kéo dài (giây · px) | 3.288 · 507 | 0.345 · 117 | 0.958 · 309 |
+|     PHẦN hai bên bị chặn (giây · px) | 1.779 · 593 | 1.329 · 443 | 1.246 · 419 |
+|     PHẦN đường cụt (giây · px) | 2.504 · 834 | 3.018 · 923 | 1.111 · 365 |
+|     PHẦN chân vào / ra ô kẹp, cụt (giây · px) | 1.809 · 600 | 2.256 · 677 | 0.840 · 270 |
+|     PHẦN nhặt món (giây · px) | 0.273 · 89 | 0.479 · 156 | 0.197 · 61 |
+|     PHẦN chạm / Đinh (giây · px) | 1.154 · 380 | 0.760 · 249 | 0.897 · 234 |
+|     PHẦN việc cần giữa ô (giây · px) | 0.086 · 27 | 0.989 · 327 | 0.004 · 1 |
+|     PHẦN Bóng điều khiển (giây · px) | 0.334 · 111 | 0.560 · 188 | 0.334 · 111 |
+|     PHẦN Đinh xịt (giây · px) | 0.842 · 161 | 0.137 · 36 | 0.147 · 47 |
+|     PHẦN cắt đúng (giây · px) | 0.742 · 147 | 0.808 · 267 | 0.488 · 158 |
+|     PHẦN cắt: dài quá (giây · px) | 0.423 · 133 | 0.331 · 109 | 0.000 · 0 |
+|     PHẦN cắt: sang ô thứ hai (giây · px) | 0.345 · 111 | 0.161 · 51 | 1.458 · 470 |
+|     PHẦN cắt: hai lần cắt liền (giây · px) | 0.000 · 0 | 0.000 · 0 | 0.000 · 0 |
+|     PHẦN hết trận khi còn ở ngoài (giây · px) | 0.000 · 0 | 0.000 · 0 | 0.871 · 284 |
+|     PHẦN mất vệt khi còn ở ngoài (giây · px) | 0.000 · 0 | 0.000 · 0 | 0.000 · 0 |
+|     PHẦN không có lý do (giây · px) | 34.771 · 10625 | 22.622 · 7249 | 26.735 · 8657 |
+|     TỔNG ngoài đường, mọi lý do (giây · % giờ · px) | 51.851 · 36.5 % · 15186 | 36.279 · 24.5 % · 11476 | 38.752 · 27.7 % · 12444 |
+|     Kiểm: mọi phần cộng lại trừ giờ pha đánh, trừ tổng px | 0.000 s · 0.0 px | 0.000 s · 0.0 px | 0.000 s · 0.0 px |
+| 4a. Lần rời đường, mọi nhóm (lần · /phút) | 182 · 76.9 | 161 · 65.1 | 177 · 75.9 |
+|     Ô trên đường / lần rời không lý do | 5.722 ô | 8.531 ô | 7.649 ô |
+|     Px trên đường | 25636.1 | 31735.7 | 30597.2 |
+|     Mảng thiếu mẫu (dưới 40 px trên đường): mảng / tổng · giây | 0 / 1 · 0.000 | 0 / 1 · 0.000 | 0 / 1 · 0.000 |
+|     Ngoài đường không lý do (giây · % giờ pha đánh) | 34.181 · 24.1 % | 21.537 · 14.5 % | 27.261 · 19.5 % |
+|     i hai bên bị chặn | 2 · 0.8 | 2 · 0.8 | 1 · 0.4 |
+|     cut đường cụt | 5 · 2.1 | 7 · 2.8 | 2 · 0.9 |
+|     ii nhặt món | 0 · 0.0 | 1 · 0.4 | 0 · 0.0 |
+|     iii chạm máy nhốt / Đinh (có sự kiện) | 3 · 1.3 | 1 · 0.4 | 1 · 0.4 |
+|     xit Đinh xịt (mở rồi bỏ, chưa đặt) | 2 · 0.8 | 1 · 0.4 | 0 · 0.0 |
+|        có quãng Đinh xịt, kể cả khúc còn dư | 4 | 1 | 1 |
+|     gi việc cần giữa ô | 0 · 0.0 | 1 · 0.4 | 0 · 0.0 |
+|        trong gi: Bóng điều khiển | 0 | 0 | 0 |
+|        có quãng Bóng điều khiển, kể cả khúc còn dư | 1 | 2 | 1 |
+|     iv cắt ĐÚNG một ô | 4 · 1.7 | 7 · 2.8 | 5 · 2.1 |
+|     v cắt: dài quá | 6 · 2.5 | 3 · 1.2 | 0 · 0.0 |
+|     v cắt: sang ô thứ hai | 3 · 1.3 | 1 · 0.4 | 5 · 2.1 |
+|     v cắt: hai lần cắt liền | 0 · 0.0 | 0 · 0.0 | 0 · 0.0 |
+|     nho lệch nhỏ | 45 · 19.0 | 44 · 17.8 | 62 · 26.6 |
+|        ngắn < 6 px | 1 | 2 | 1 |
+|        sát mép < 3 px, dài 6–40 px | 39 | 35 | 49 |
+|        sát kéo dài > 40 px | 5 | 7 | 12 |
+|     het hết trận khi còn ở ngoài | 0 · 0.0 | 0 · 0.0 | 1 · 0.4 |
+|     mat mất vệt (đứt mẫu / nhốt / gục) | 0 · 0.0 | 0 · 0.0 | 0 · 0.0 |
+|     vi KHÔNG CÓ LÝ DO | 112 · 47.4 | 93 · 37.6 | 100 · 42.9 |
+|        trong vi: vào lại đúng đoạn cũ | 25 | 19 | 16 |
+|        trong vi: cắt góc giao điểm đủ ô | 14 | 14 | 15 |
+|        trong vi: góc thiếu một ô nhưng không qua tâm | 0 | 0 | 0 |
+|        trong vi: bỏ đường đi giữa ô | 73 | 60 | 69 |
+|        trong vi: não đang định chạm / Đinh, không có sự kiện | 0 | 0 | 0 |
+|        khúc hết vệt khi chưa lên lại, mọi nhóm | 0 | 0 | 1 |
+|     (không tính là rời) rẽ ở giao điểm đủ ô, hở <= 12 px | 26 | 19 | 24 |
+|     cắt đúng: khung 40 đè ô chặn > 1 px · nhiều nhất · tia chồng thân >= 316 px² | 0 · 0.0 px · 0 / 4 | 0 · 0.0 px · 0 / 7 | 1 · 1.3 px · 0 / 5 |
+|     cắt dài quá: khung 40 đè ô chặn > 1 px · nhiều nhất · tia chồng thân >= 316 px² | 0 · 0.0 px · 0 / 6 | 0 · 0.0 px · 0 / 3 | 0 · 0.0 px · 0 / 0 |
+|     cắt sang ô thứ hai: khung 40 đè ô chặn > 1 px · nhiều nhất · tia chồng thân >= 316 px² | 0 · 0.0 px · 0 / 3 | 0 · 0.0 px · 0 / 1 | 0 · 0.0 px · 0 / 5 |
+|     cắt hai lần cắt liền: khung 40 đè ô chặn > 1 px · nhiều nhất · tia chồng thân >= 316 px² | 0 · 0.0 px · 0 / 0 | 0 · 0.0 px · 0 / 0 | 0 · 0.0 px · 0 / 0 |
+|     góc thiếu ô nhưng ghi lệch nhỏ: khung 40 đè ô chặn > 1 px · nhiều nhất · tia chồng thân >= 316 px² | 0 · 0.0 px · 0 / 0 | 0 · 0.0 px · 0 / 0 | 0 · 0.0 px · 0 / 0 |
+|     góc thiếu ô, nhãn còn lại: khung 40 đè ô chặn > 1 px · nhiều nhất · tia chồng thân >= 316 px² | 0 · 0.0 px · 1 / 4 | 0 · 0.0 px · 0 / 2 | 0 · 0.0 px · 0 / 1 |
+|     cắt sang ô thứ hai: P ra ngoài Q bao xa (giữa · nhiều nhất) | 3.3 · 3.8 px | 2.4 · 2.4 px | 3.0 · 10.2 px |
+|     Góc thiếu một ô, điểm rời: đúng vạch · gần đúng / tổng | 10 · 13 / 13 | 9 · 10 / 11 | 9 · 9 / 10 |
+|     Góc thiếu một ô, điểm gãy: đúng vạch · gần đúng / tổng | 13 · 13 / 13 | 11 · 11 / 11 | 10 · 10 / 10 |
+|     Góc thiếu một ô, điểm lên lại: đúng vạch · gần đúng / tổng | 7 · 8 / 13 | 7 · 8 / 11 | 4 · 5 / 10 |
+|     Góc thiếu một ô, điểm cả ba: đúng vạch · gần đúng / tổng | 5 · 8 / 13 | 5 · 7 / 11 | 4 · 5 / 10 |
+|     PHẦN trên đường (giây · px) | 89.447 · 26289 | 109.607 · 32417 | 98.495 · 31465 |
+|     PHẦN rẽ ở giao điểm đủ ô, hở <= 12 px (giây · px) | 0.795 · 274 | 0.637 · 208 | 0.751 · 255 |
+|     PHẦN trước lần lên đường đầu (giây · px) | 0.132 · 43 | 0.058 · 20 | 0.065 · 20 |
+|     PHẦN lệch nhỏ ngắn (giây · px) | 0.012 · 6 | 0.179 · 11 | 0.014 · 6 |
+|     PHẦN lệch sát mép (giây · px) | 3.669 · 1116 | 2.396 · 739 | 3.390 · 1109 |
+|     PHẦN lệch sát kéo dài (giây · px) | 3.518 · 613 | 3.064 · 1002 | 3.288 · 1099 |
+|     PHẦN hai bên bị chặn (giây · px) | 1.779 · 593 | 1.329 · 443 | 1.246 · 419 |
+|     PHẦN đường cụt (giây · px) | 2.685 · 897 | 3.249 · 1000 | 1.137 · 374 |
+|     PHẦN chân vào / ra ô kẹp, cụt (giây · px) | 1.884 · 627 | 2.308 · 699 | 0.799 · 260 |
+|     PHẦN nhặt món (giây · px) | 0.273 · 89 | 0.390 · 131 | 0.189 · 57 |
+|     PHẦN chạm / Đinh (giây · px) | 0.984 · 323 | 0.595 · 197 | 0.430 · 143 |
+|     PHẦN việc cần giữa ô (giây · px) | 0.086 · 27 | 0.967 · 322 | 0.004 · 1 |
+|     PHẦN Bóng điều khiển (giây · px) | 0.318 · 106 | 0.581 · 193 | 0.334 · 111 |
+|     PHẦN Đinh xịt (giây · px) | 0.255 · 86 | 0.173 · 48 | 0.285 · 54 |
+|     PHẦN cắt đúng (giây · px) | 0.673 · 122 | 0.708 · 233 | 0.495 · 161 |
+|     PHẦN cắt: dài quá (giây · px) | 0.801 · 256 | 0.528 · 176 | 0.000 · 0 |
+|     PHẦN cắt: sang ô thứ hai (giây · px) | 0.420 · 136 | 0.034 · 12 | 0.915 · 294 |
+|     PHẦN cắt: hai lần cắt liền (giây · px) | 0.000 · 0 | 0.000 · 0 | 0.000 · 0 |
+|     PHẦN hết trận khi còn ở ngoài (giây · px) | 0.000 · 0 | 0.000 · 0 | 0.871 · 284 |
+|     PHẦN mất vệt khi còn ở ngoài (giây · px) | 0.000 · 0 | 0.000 · 0 | 0.000 · 0 |
+|     PHẦN không có lý do (giây · px) | 34.181 · 10498 | 21.537 · 6925 | 27.261 · 8752 |
+|     TỔNG ngoài đường, mọi lý do (giây · % giờ · px) | 51.668 · 36.4 % · 15539 | 38.097 · 25.7 % · 12151 | 40.724 · 29.1 % · 13143 |
+|     Kiểm: mọi phần cộng lại trừ giờ pha đánh, trừ tổng px | 0.000 s · 0.0 px | 0.000 s · 0.0 px | 0.000 s · 0.0 px |
+| 5. Giây ở liền một ô > 0,3 s (tổng · % giờ · lượt) | 37.5 · 26.4 % · 59 | 33.5 · 22.6 % · 57 | 20.1 · 14.3 % · 41 |
+|    Quay lại vùng hai ô trong 0,5 s (lần · giây) | 242 · 24.090 | 231 · 23.357 | 294 · 26.763 |
+| 6. Số ô khác nhau đã qua mỗi 10 s (giữa · ít nhất · số quãng) | 38.5 · 24 · 14 | 45.5 · 19 · 14 | 46.0 · 32 · 13 |
+|    Px chạy lại đúng cạnh vừa chạy trong 1 s (px · % mọi px) | 13834 · 32.9 % | 14083 · 31.5 % | 14077 · 31.4 % |
+|    Vòng kín từ 4 ô (tổng · lặp lại trong 10 s · giây lặp) | 51 · 1 · 0.3 | 51 · 0 · 0.0 | 63 · 1 · 1.2 |
+| CHỈ THAM KHẢO, KHÔNG DÙNG ĐỂ CHẤM | — | — | — |
+| 1. Đổi hướng mỗi giây (đoạn thẳng bắt đầu / giây) | 15.2 | 13.0 | 14.5 |
+|    chỉ tính lúc hướng khác trước | 15.1 | 12.9 | 14.5 |
+| 2. Đoạn chạy thẳng: mức giữa | 10.8 px | 11.1 px | 11.1 px |
+|    % đoạn >= 1 ô (40 px) | 13.1 % | 16.9 % | 14.4 % |
+|    % quãng đường trong đoạn >= 2 ô | 22.1 % | 28.7 % | 22.5 % |
+
+NHÓM VI, đường cố định (b): ghi chú và việc não lúc rời
+  trận chọn: {'bỏ đường đi giữa ô': 221, 'cắt góc giao điểm đủ ô': 52, 'vào lại đúng đoạn cũ': 48} · việc {'cho': 117, 'mua': 112, 'noi': 62, 'don': 10, 'nhat': 9, 'dinh': 6} · ngoài đường mức giữa 58 px, 0.20 s · khúc hết vệt khi chưa lên lại (mọi nhóm) 1
+     nhóm khác, ghi chú: {'nho sát mép': 114, 'cut ĐƯỜNG CỤT': 14, 'nho sát kéo dài': 12, 'v sang ô thứ hai': 12, 'iv ca 1': 9, 'v dài quá': 5, 'iv ca 2': 5, 'iii ': 4, 'i kẹp': 3, 'iv ca 3': 3, 'xit Đinh xịt': 2, 'nho ngắn': 2, 'ii món ô 0,0': 1, 'gi việc day': 1, 'iv ca 4': 1, 'het hết trận': 1}
+
+ĐỐI CHIẾU cách đếm cũ (luật doan.py / dòng 0 do_buoc2, tính lại trên cùng trận)
+  trận chọn: 430 s · đoạn / s 14.2 · mức giữa 11.0 px · dòng 0 cũ 68.9 % · bậc thang trên -> ngoài 161, chúng rơi vào nhóm {'vi': 105, 'không thấy': 7, 'xit': 2, 'nho': 14, 'v': 12, 'iv': 14, 'ii': 1, 'cut': 4, 'không tính: rẽ hở <= 12': 1, 'i': 1} · lần rời nhóm vi có chứa bậc thang cũ: 91
+
+CA ĐƯỜNG CỤT của trận chọn (để hỏi người dùng): 14 lần: 092223 giây 72.76, 092223 giây 96.83, 092223 giây 98.01, 092223 giây 106.41, 092537 giây 43.61, 092537 giây 46.10, 092537 giây 93.63, 092537 giây 113.14, 092537 giây 131.07, 092537 giây 140.56, 092537 giây 144.95, 092537 giây 153.84, 092850 giây 79.41, 092850 giây 168.40
+- trận 092223 giây 72.76 -> 73.05 (0.30 s, 83 px ngoài đường, xa mép dải nhất 13.4 px) · ĐƯỜNG CỤT · việc não: mua
+  Quãng có việc chân vào / ra ô kẹp, cụt 55.6 px, ĐƯỜNG CỤT 42.5 px. Còn 0.000 s.
+  ra ở (178.9, 306.5) ô 4,7 lệch -1.1 / +6.5, đường ngang hàng 7|8 cột 4; vào ở (243.5, 340.0) ô 6,8 lệch -16.5 / +0.0, đường dọc cột 5|6 hàng 8
+  vệt ngoài đường: xuống 34, phải 50
+    hàng  5  .  .  .  .  .  .  .  .  . 
+    hàng  6  .  .  .  .b .  #  #  #  . 
+    hàng  7  .  .  .  R  .b .  .  .  . 
+    hàng  8  .  .  .  o  o  V  .  .  . 
+    hàng  9  .  .  .  .b .  .  .  .  . 
+    hàng 10  .  .  .  .  .  .  .  .  . 
+    (cột 1..; R ô lúc ra, V ô lúc vào, o ô đi qua, # tường / thùng, b bom, * tia lúc ra)
+- trận 092223 giây 96.83 -> 97.06 (0.22 s, 70 px ngoài đường, xa mép dải nhất 14.5 px) · ĐƯỜNG CỤT · việc não: cho
+  Quãng có việc ĐƯỜNG CỤT 42.3 px, chân vào / ra ô kẹp, cụt 30.2 px. Còn 0.000 s.
+  ra ở (540.0, 269.8) ô 13,6 lệch +0.0 / +9.8, đường ngang hàng 6|7 cột 13; vào ở (557.0, 220.0) ô 13,5 lệch +17.0 / +0.0, đường dọc cột 13|14 hàng 5
+  vệt ngoài đường: xuống 3, lên 50, phải 17
+    hàng  3  .* .  .  .  . 
+    hàng  4  .* .  .  .  . 
+    hàng  5  .* .  .b V  . 
+    hàng  6  .* .  .  R  .b
+    hàng  7  .* .  .  .  . 
+    hàng  8  .* .* .* .* .*
+    (cột 10..; R ô lúc ra, V ô lúc vào, o ô đi qua, # tường / thùng, b bom, * tia lúc ra)
+- trận 092223 giây 98.01 -> 98.11 (0.11 s, 34 px ngoài đường, xa mép dải nhất 6.2 px) · ĐƯỜNG CỤT · việc não: mua
+  Quãng có việc ĐƯỜNG CỤT 36.3 px. Còn 0.000 s.
+  ra ở (476.8, 260.0) ô 11,6 lệch +16.8 / +0.0, đường dọc cột 11|12 hàng 6; vào ở (440.5, 260.0) ô 11,6 lệch -19.5 / +0.0, đường dọc cột 10|11 hàng 6
+  vệt ngoài đường: trái 34
+    hàng  4  .  .  .  .  .  .  . 
+    hàng  5  .  .  .  .  .b .  . 
+    hàng  6  #  .  .  R  .  .  .b
+    hàng  7  .  .  .b .  .  .  . 
+    hàng  8  .  .  .  .  .  .  . 
+    (cột 8..; R ô lúc ra, V ô lúc vào, o ô đi qua, # tường / thùng, b bom, * tia lúc ra)
+
+5 CA 'KHÔNG CÓ LÝ DO' bất kỳ của trận chọn (bốc ngẫu nhiên, hạt giống 27, đường cố định b)
+- trận 092223 giây 77.95 -> 78.03 (0.08 s, 24 px ngoài đường, xa mép dải nhất 10.5 px) · cắt góc giao điểm đủ ô · việc não: cho
+  ra ở (58.7, 386.4) ô 1,9 lệch -1.3 / +6.4, đường ngang hàng 9|10 cột 1; vào ở (41.9, 375.7) ô 1,9 lệch -18.1 / -4.3, đường dọc cột 0|1 hàng 9
+  vệt ngoài đường: lên 11, trái 14
+    hàng  7  .  .  .  .  . 
+    hàng  8  .  .  .b .  . 
+    hàng  9  .  R  .  .b . 
+    hàng 10  .  .  .  .  . 
+    hàng 11  .  #  .  .  . 
+    (cột 0..; R ô lúc ra, V ô lúc vào, o ô đi qua, # tường / thùng, b bom, * tia lúc ra)
+- trận 092223 giây 158.87 -> 158.91 (0.04 s, 14 px ngoài đường, xa mép dải nhất 4.1 px) · cắt góc giao điểm đủ ô · việc não: noi
+  ra ở (404.2, 417.9) ô 10,10 lệch -15.8 / -2.1, đường dọc cột 9|10 hàng 10; vào ở (409.6, 426.3) ô 10,10 lệch -10.4 / +6.3, đường ngang hàng 10|11 cột 10
+  vệt ngoài đường: phải 5, xuống 8
+    hàng  8  .  .  .  .  .  .  . 
+    hàng  9  .  .  .  .  .b .  . 
+    hàng 10  .  .  .  R  .  .  . 
+    hàng 11  .  .  .  .  .  .b # 
+    hàng 12  .  .  .  .  .b .  . 
+    (cột 7..; R ô lúc ra, V ô lúc vào, o ô đi qua, # tường / thùng, b bom, * tia lúc ra)
+- trận 092537 giây 68.15 -> 68.37 (0.22 s, 69 px ngoài đường, xa mép dải nhất 14.5 px) · vào lại đúng đoạn cũ · việc não: cho
+  ra ở (563.6, 103.2) ô 14,2 lệch -16.4 / +3.2, đường dọc cột 13|14 hàng 2; vào ở (559.1, 100.0) ô 13,2 lệch +19.1 / +0.0, đường dọc cột 13|14 hàng 2
+  vệt ngoài đường: phải 16, lên 20, xuống 16, trái 17
+    hàng  0  .  .  .  .  . 
+    hàng  1  .  .  .  #  . 
+    hàng  2  .  .  .  V  R 
+    hàng  3  .  .  .  .  . 
+    hàng  4  .  .  .* .  .b
+    (cột 10..; R ô lúc ra, V ô lúc vào, o ô đi qua, # tường / thùng, b bom, * tia lúc ra)
+- trận 092537 giây 74.23 -> 74.81 (0.58 s, 167 px ngoài đường, xa mép dải nhất 13.9 px) · bỏ đường đi giữa ô · việc não: cho
+  ra ở (524.3, 173.4) ô 13,4 lệch -15.7 / -6.6, đường dọc cột 12|13 hàng 4; vào ở (474.8, 156.7) ô 11,4 lệch +14.8 / -23.3, đường dọc cột 11|12 hàng 4
+  vệt ngoài đường: phải 11, lên 14, trái 8, lên 14, phải 8, lên 3, trái 8, phải 3, xuống 5, lên 19, xuống 3, trái 20, xuống 8, trái 5 ...
+    hàng  2  .  .  .  .  .  .  . 
+    hàng  3  .  .  .  o  o  o  . 
+    hàng  4  .  .  .  V  .  R  . 
+    hàng  5  .  .  .  .  .  .  . 
+    hàng  6  #  .  .  .  .  .b . 
+    (cột 8..; R ô lúc ra, V ô lúc vào, o ô đi qua, # tường / thùng, b bom, * tia lúc ra)
+- trận 092850 giây 67.52 -> 67.62 (0.11 s, 34 px ngoài đường, xa mép dải nhất 12.8 px) · bỏ đường đi giữa ô · việc não: noi
+  ra ở (524.9, 414.9) ô 13,10 lệch -15.1 / -5.1, đường dọc cột 12|13 hàng 10; vào ở (561.5, 414.9) ô 14,10 lệch -18.5 / -5.1, đường dọc cột 13|14 hàng 10
+  vệt ngoài đường: phải 34
+    hàng  8  .* .* .  .  . 
+    hàng  9  .* .* .  .  . 
+    hàng 10  .* .  .  R  V 
+    hàng 11  .  .* .* #  . 
+    hàng 12  .* .  .  .  .b
+    (cột 10..; R ô lúc ra, V ô lúc vào, o ô đi qua, # tường / thùng, b bom, * tia lúc ra)
