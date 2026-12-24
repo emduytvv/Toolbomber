@@ -494,7 +494,7 @@ def r26():
                 if h != giu: giu = h; PH.bam(h, t)
         finally: lai_ray.KET_QUA_LAN = cu
         return sum(max(X[max(k - 5, 0):k + 6]) - min(X[max(k - 5, 0):k + 6]) <= 1. for k in range(12, len(X) - 6)) / (len(X) - 18)
-    a, b = ket(False), ket(True); ca("R26c. tuong tren, tia duoi: KET_QUA_LAN tat thi dung (mac dinh, cho duyet), bat thi di qua lai", b < .1 <= a, "phan khung dung yen: tat %.2f, bat %.2f" % (a, b))
+    a, b = ket(False), ket(True); ca("R26c. tuong tren, tia duoi: KET_QUA_LAN tat thi dung, bat (mac dinh, nguoi dung duyet 24/12) thi di qua lai", b < .1 <= a, "phan khung dung yen: tat %.2f, bat %.2f" % (a, b))
 
 
 def r27():
@@ -549,13 +549,15 @@ def r28():
             if h != giu: giu = h; PH.bam(h, t)
         lac += sum(b - a for a, b in dot(Q)); tong += t
     ca("R28. #67: dang doi, dich doi moi 0,03-0,06 s (tren / duoi): khong lac tai cho", lac <= .03 * tong and lon < 316, "lac %.1f %% thoi gian, chong lon nhat %.0f" % (100 * lac / tong, lon))
+    ray.LEN_GIU = True                                     # cong tac mac dinh TAT, ca nay kiem luc BAT
     goc = ray.Mang.vet_chong; th = ray.TheoRay(); th.giu = None; R = []      # giua o, hai vach doc hai ben deu yen; thuoc bac / cho luan phien phim dang theo (351 -> 310 px2 sau 26 ms, tran 212222 giay 60,4)
     try:
         for i in range(12):
             ray.Mang.vet_chong = lambda self, x, y, giu, h, *a, **b: 400. if R and h == R[0] and i % 3 == 1 else 0.
             R.append(th._len_vach(san([(O(0, 6), -.1, 2.)], now=i * .0085), None, 262., 215., 2.))
-    finally: ray.Mang.vet_chong = goc
+    finally: ray.Mang.vet_chong = goc; ray.LEN_GIU = False
     ca("R28b. #67: dang len mot vach, thuoc bac mot nhip: khong quay sang vach ben kia", R[0] is not None and len({h for h in R if h is not None}) == 1, "cac phim %s" % R)
+    QD = ray.QUAY_GIUA_DOAN; ray.QUAY_GIUA_DOAN = False    # ca nay chi kiem k cua tuyen; quay dau thi lan hoi hai duoc tim them mot luot nen co the quay som hon mot nhip
     G = ray.NGAN, ray.NGAN_GAP; ray.NGAN = ray.NGAN_GAP = 100000      # hoi hai lan thi viec tim dang do duoc hai phan ngan sach: khong tinh la khac
     rd = random.Random(4); khac = nhip = 0                 # nao that hoi 2 lan / nhip (hoi lai cung cau hoi): phai ra dung cac phim nhu hoi 1 lan
     for ca_ in range(60):
@@ -568,8 +570,40 @@ def r28():
                 giu = h; K.append(h)
             kq.append(K)
         nhip += len(K); khac += next((i for i, (a, b) in enumerate(zip(*kq)) if a != b), None) is not None
-    ray.NGAN, ray.NGAN_GAP = G
+    ray.NGAN, ray.NGAN_GAP = G; ray.QUAY_GIUA_DOAN = QD
     ca("R28c. #67: hoi hai lan cung nhip = hoi mot lan (k cua tuyen khong bi tra lui)", not khac, "%d / 60 tran khac nhau" % khac)
+
+
+def r29():
+    """nguoi dung 24/12 ~06:20: dich doi giua doan thi quay dau ngay; dang cat mot o thi cat xong da; sat gio chay thi khong"""
+    kq = []
+    for h_ in range(20):                                   # dang chay phai doc hang 5, dich doi ra sau lung luc o giua hai giao diem
+        th = ray.TheoRay(); la = lai_ray.LaiRay(); B = mp.Than(200., 228.5); B.bom(set()); PH = mp.Phim(random.Random(h_), 0); giu = 0; t = 0.; quay = None; doi = .1 + h_ * .006
+        while t < .8 and quay is None:
+            t += mp.KHUNG; B.di(PH.khung(t), V * mp.KHUNG, "0" * NO, set()); m = san([(O(0, 12), 5., 5.6)], now=t); h = la.nhip(th.nhip(m, B.x, B.y, giu, O(13, 5) if t < doi else O(1, 5)), B.x, B.y, giu, t, V)
+            if h != giu: giu = h; PH.bam(h, t)
+            if t >= doi and giu == 1: quay = t - doi
+        kq.append(9. if quay is None else quay)
+    ca("R29. dich doi ra sau lung giua doan: quay dau ngay", max(kq) <= .06, "cham nhat %.3f s, giua %.3f s" % (max(kq), sorted(kq)[10]))
+    t = ray.Tuyen([ray.Diem(nut_d(5, 5, 0), 237., 220., 0., 0., 0), ray.Diem(-1, 260., 220., .1, .1, 0), ray.Diem(nut_d(6, 5, 0), 277., 220., .15, INF, 0)], O(13, 5)); t.k = 1; t.moi = False; th = ray.TheoRay(); th.nhip(san(), 237., 220., 0, O(13, 5)); th.t = t; u = th.nhip(san([(O(0, 12), 5., 5.6)], now=.01), 250., 220., 0, O(1, 5)); a = th.dem.get("quay_ngay", 0)
+    ca("R29b. dang cat mot o: khong quay giua o", t.dang_cat() and a == 0 and next(p.h for p in u.d[u.k:] if p.h is not None) == 0, "quay_ngay %d" % a)
+    th = ray.TheoRay(); m = san([(O(0, 12), 5., 5.6)]); th.nhip(m, 200., 228.5, 0, O(13, 5)); th.t.bac = 2; th.nhip(san([(O(0, 12), 5., 5.6)], now=.01), 203., 228.5, 0, O(1, 5)); ca("R29c. tuyen dang chay sat gio chay (bac 2): khong quay vi doi dich", not th.dem.get("quay_ngay"), "")
+
+
+def r30():
+    """nguoi dung 24/12 ~06:20: vach cut hai dau, phai cho, o ben con trong -> bang qua giua o sang o ben, di qua lai o do. Con dai thi KHONG vao giua o"""
+    from do_lac import dot
+    def chay(rong, h_):
+        """vach doc x = 283 cua o (7, 5), tuong o tren, tia o duoi, cot 6 chay; o (8, 5) ben phai trong. rong: hang 6 khong chay -> vach con dai"""
+        tuong = {O(c, 4) for c in range(COT)} | {O(c, 8) for c in range(COT)}; luoi = "".join("1" if i in tuong else "0" for i in range(NO)); lua = [(O(6, r), -.1, 1.2) for r in (5, 6, 7)] + [(O(c, 7), -.1, 1.2) for c in range(COT)] + ([] if rong else [(O(c, 6), -.1, 1.2) for c in range(COT)]) + [(O(9, 5), -.1, 1.2)]
+        th = ray.TheoRay(); la = lai_ray.LaiRay(); B = mp.Than(283., 219.); B.bom(set()); PH = mp.Phim(random.Random(h_), None); giu = None; t = 0.; Q = []; lon = 0.; lan = 0
+        while t < 1.05:
+            t += mp.KHUNG; B.di(PH.khung(t), V * mp.KHUNG, luoi, set()); Q.append((t, B.x, B.y)); lon = max(lon, chong(B.x, B.y, [i for i, a, b in lua if a <= t < b])); m = san(lua, tuong=tuong, now=t); h = la.nhip(th.nhip(m, B.x, B.y, giu, O(2, 6)), B.x, B.y, giu, t, V); lan += la.cho == "ket_lan"
+            if h != giu: giu = h; PH.bam(h, t)
+        X = [q[1] for q in Q]; return max(X) - min(X), sum(b - a for a, b in dot(Q)) / t, sum(max(abs(a[1] - q[1]) + abs(a[2] - q[2]) for a in Q[max(k - 5, 0):k + 6]) <= 1. for k, q in enumerate(Q)) / len(Q), lon, lan
+    K = [chay(False, h_) for h_ in range(12)]; R = [chay(True, h_) for h_ in range(12)]
+    ca("R30. vach cut hai dau: bang qua giua o sang o ben, khong dung, khong lac", min(k[0] for k in K) >= 28 and max(k[1] for k in K) <= .15 and max(k[2] for k in K) <= .12 and max(k[3] for k in K) < 316, "be ngang di duoc it nhat %.0f px, lac nhieu nhat %.0f %%, dung nhieu nhat %.0f %%, chong lon nhat %.0f" % (min(k[0] for k in K), 100 * max(k[1] for k in K), 100 * max(k[2] for k in K), max(k[3] for k in K)))
+    ca("R30b. vach con dai (>= 26 px): khong bang giua o", not any(k[4] for k in R), "nhip ket_lan %s" % [k[4] for k in R])
 
 
 def cat_dau():
@@ -627,5 +661,5 @@ def gio(F):
 if __name__ == "__main__":
     if "--gio" in sys.argv: gio(sys.argv[2:])
     else:
-        for f in (r1, r2, r3, r4_5, r6, r7, r8, r9, r10, r11, r12, r13, r14, soi2, soi2v, r15, r17, soi3, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, cat_dau, r18): f()
+        for f in (r1, r2, r3, r4_5, r6, r7, r8, r9, r10, r11, r12, r13, r14, soi2, soi2v, r15, r17, soi3, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, cat_dau, r18): f()
         print("TONG: %d DAT, %d SAI" % (sum(KQ), len(KQ) - sum(KQ)))

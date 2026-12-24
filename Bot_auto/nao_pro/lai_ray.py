@@ -25,7 +25,9 @@ LECH_TUYEN = 11.0                                         # px: lệch khỏi đ
 TUAN_DICH = 34.0                                          # px: đi tuần quanh đích không xa điểm cuối quá chừng này (TheoRay: QUANH + 18 = 38)
 BAC_QUEN = 0.06                                           # s: quá chừng này không bị thước vệt bác nữa thì mới quên lần bác trước
 GIU_LUI = True                                            # điểm đợi đổi thì chạy nốt chiều đang chạy rồi mới đảo (xem _nhich_doi). 5 hạt x 3 trận: lắc 4,25 -> 3,65 %, đứng 0,47 -> 0,29 %. Làm y vậy cho đi tuần (_tuan) thì đứng tăng 0,47 -> 0,50 %, bật cả hai 0,69 %: không dùng
-KET_QUA_LAN = False                                       # đợi mà vạch bị tường và tia chặn hai đầu: True = đi qua lại theo lối giữa hàng / cột sang ô bên còn trống (có lúc ở giữa ô); False = đứng yên. MẶC ĐỊNH TẮT, chờ người dùng duyệt: CHOT 23/12 ~23:45 ghi cả "không đứng" lẫn "không vào giữa ô", ca này phải bỏ một
+KET_QUA_LAN = True                                        # đợi mà vạch đang đứng CỤT HAI ĐẦU (tường / tia), ô bên còn trống: băng qua giữa ô sang ô bên rồi đi qua lại ở đó. Người dùng duyệt 24/12 ~06:20 ("Băng qua giữa ô"), CHỈ riêng ca này được vào giữa ô
+VACH_CUT = 26.0                                           # px: cả hai phía dọc vạch cộng lại đi được ít hơn chừng này là cụt hai đầu (đi qua lại trong đó là lắc tại chỗ); 0 = chỉ khi không nhúc nhích được
+SANG_O = 34.0                                             # px: từ vạch này qua giữa ô tới vạch bên kia
 TUAN_XA = 12.0                                            # px: đi tuần thì trước mặt phải còn an toàn từng này mới đi tiếp chiều đó (một nhịp chậm nhất 8 px + trôi giữa 3 px)
 VEC = ((1, 0), (-1, 0), (0, 1), (0, -1))
 
@@ -92,7 +94,7 @@ class LaiRay:
         if t.doi is not None:                                 # phải đợi ở đoạn đang chạy
             h = self._nhich_doi(t, x, y, giu, now, v)
             if h is not False:
-                self.doi += self.nhip_tb; t.moi = False; self.cho = "o_dich" if t.o_dich else "doi_tia" if t.phai_doi(now) > DOI_KE else None
+                self.doi += self.nhip_tb; t.moi = False; self.cho = self.cho if self.cho == "ket_lan" else "o_dich" if t.o_dich else "doi_tia" if t.phai_doi(now) > DOI_KE else None
                 if h is not None and (giu is None or h // 2 != giu // 2) and self.sua is None and self.an: self._bam(now)
                 return h
         else: self.lui = None
@@ -207,9 +209,13 @@ class LaiRay:
 
     def _nhich_doi(self, t, x, y, giu, now, v):
         """đợi ở điểm t.doi -> phím | None = đứng yên | False = cứ chạy tiếp như không đợi"""
-        if t.len_vach is not None: self.lui = None; self.sua = None; return t.len_vach      # đợi ở giữa ô mà có vạch yên sát bên: lên vạch
+        if t.len_vach is not None and (self.lan is None or t.truc): self.lui = None; self.sua = None; return t.len_vach      # đợi ở giữa ô mà có vạch yên sát bên: lên vạch
         p, mep, h = t.doi; con = (p.x - x) * VEC[h][0] + (p.y - y) * VEC[h][1]; tre = TRE_GIUA * v; di = (p.roi - now) * v; khoa = (p.x, p.y, h)      # di = px chạy được từ giờ tới lúc hết đợi
         if self.lui_khoa != khoa: self.lui_khoa = khoa; self.da_lui = not GIU_LUI; self.lui = giu if GIU_LUI and giu is not None and giu // 2 == h // 2 else None      # GIU_LUI: điểm đợi đổi (đổi đích, tìm lại): đang chạy chiều nào thì chạy nốt chiều đó rồi mới đảo, đừng đảo ngay (đích đổi liên tục là lắc tại chỗ)
+        if KET_QUA_LAN and VACH_CUT and not t.o_dich and di > DOI_KE * v + con and (self.lan is not None and not t.truc or di >= 2.5 * SANG_O and self._cut(t, p)):
+            g = self._sang_o(t, x, y) if t.truc else None
+            if g is not None and all(f(g) for f in ((lambda k: t.di_that(k, SANG_O) >= SANG_O - 2.0), (lambda k: t.ve_kip(k, SANG_O, p)), (lambda k: t.nhich_duoc(k, TUAN_XA)), (lambda k: t.vet(k) < NGUONG))): self.lan = g; self.lui = None; self.cho = "ket_lan"; return g
+            if not t.truc: self.lui = self.sua = None; return self._tuan(t, h, x, y, giu, v, p, di)      # đang băng dở: đi cho hết
         du = di - con; duong = giu is not None and giu // 2 == h // 2; toi = con <= mep + (tre if mep or t.tai_cho else tre / 2) + (v * self.nhip_tb / 2 if duong else 0.0)      # toi = đã tới chỗ phải đảo phím
         sua = SUA_IT if du >= TON_NHICH * v else 0.0          # lượt đợi còn dư đủ một lần nhích: quãng nhích đợi ngắn mấy cũng được sửa lệch (nhích ngang không ăn vào quãng dọc)
         if self.lui == h ^ 1:                                 # đang lui: đủ rồi (kể cả trễ của lần đảo phím sắp tới) thì quay lại
@@ -221,6 +227,19 @@ class LaiRay:
         if not toi: return self._sua_luc_doi(t, h, x, y, now, v, max(con - mep, sua))      # còn xa: chạy tới gần đã
         if du <= DOI_KE * v: return False
         self.sua = None; return self._tuan(t, h, x, y, giu, v, p, di)
+
+    def _cut(self, t, p):
+        """vạch đang đứng có CỤT HAI ĐẦU không: dọc mọi vạch đi qua đây, hai phía cộng lại đi được (không vật cản, chưa cháy trước khi kịp về điểm đợi p) dưới VACH_CUT px"""
+        if not t.truc or t.khung is not None or t.di_that is None or t.ve_kip is None: return False
+        xa = lambda g: next((q for q in (VACH_CUT, 17.0, 8.0) if g not in t.tru and t.di_that(g, q) >= q - 1.5 and t.ve_kip(g, q, p)), 0.0)
+        return all(xa(2 * a) + xa(2 * a + 1) < VACH_CUT for a in t.truc)
+
+    @staticmethod
+    def _sang_o(t, x, y):
+        """phím băng từ vạch đang đứng qua GIỮA ô mình sang vạch bên kia (phía tâm ô) | None = không ở ngang giữa ô / đang ở giao điểm"""
+        if len(t.truc) != 1: return None
+        a = 1 - t.truc[0]; e = x - int(x // 40) * 40 - 20, y - int(y // 40) * 40 - 20; g = 2 * a + (e[a] > 0)
+        return g if abs(e[1 - a]) <= 6.5 and g not in t.tru else None
 
     def _sua_luc_doi(self, t, h, x, y, now, v, xa):
         """đang nhích đợi dọc đường mà lệch vạch thì cũng sửa (chỉ khi đang ở gần một đường, không phải lối giữa ô: tâm ô cách vạch dọc 17 px, cách vạch dưới 8,5 px). Có hẹn (t.ben) mà thân ở vạch BÊN KIA kẻ thì cũng kéo về vạch của ô hẹn"""
@@ -238,7 +257,7 @@ class LaiRay:
             if z:
                 if t.truc: self.tuan = g
                 self.lan = None; return g
-        if KET_QUA_LAN and (lan or t.truc):
+        if KET_QUA_LAN and not ngoai and (lan or t.truc):
             e = x - int(x // 40) * 40 - 20, y - int(y // 40) * 40 - 20                            # phía tâm ô trước: quãng dài hơn
             for g in (self.lan, self.lan ^ 1) if self.lan is not None else tuple(k for a in (0, 1) if a not in t.truc and abs(e[1 - a]) <= 6.5 for k in ((2 * a, 2 * a + 1) if e[a] < 0 else (2 * a + 1, 2 * a))):
                 z = self._duoc_tuan(t, g, x, y, v, p, di); ngoai = ngoai or z is None
