@@ -76,7 +76,7 @@ class TheoDoi:
         with self.khoa:
             self.dem += 1      # có tin mới thì cửa sổ mới vẽ lại
             if ev is not None:
-                if "phim" in ev:
+                if "phim" in ev and "sk" not in ev:
                     ma, xuong = ev["phim"]; (self.phim.add if xuong else self.phim.discard)(ma)
                 elif ev["sk"] == "qd": self.qd, self.t_qd = ev, ev["t"]
                 elif ev["sk"] == "vao_tran": self.o_do = ev.get("o_do") or ()

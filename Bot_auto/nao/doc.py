@@ -89,7 +89,7 @@ class NguonPhatLai:
         while True:
             d = self._dong()
             if d is None: self.het = True; return None
-            if "phim" in d:
+            if "phim" in d and "sk" not in d:                                 # su kien cung co the co truong ten "phim" (ray_qua_cua cua ban lo 28, tran 020722 giay 132,58)
                 (self.giu.add if d["phim"][1] else self.giu.discard)(d["phim"][0]); continue
             if "sk" in d:
                 if d["sk"] == "vao_tran": self.kieu_bong = d.get("kieu_bong") or {}
