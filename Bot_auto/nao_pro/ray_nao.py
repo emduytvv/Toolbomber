@@ -170,7 +170,11 @@ class NaoRay(NaoPro):
     def _ray_viec(self): v = tuple(z for z in self._ray_khoa("viec") or () if z != "noi"); return (*v, "noi") if v and self._ray_khoa("noi") else v      # viec noi CHI theo khoa noi
     def _ray_lai(self):
         """nhip nay ray co giu phim khong: ray da bat, viec dang lam nam trong nua_o.ray.viec, khong do dang tha lech"""
-        return self.rs.bat and getattr(self, "now", None) is not None and self.now != self.rs.nhuong and (self.dang[0] in self._ray_viec() or self._ray_xa()) and self.lech is None and not (self.dang[0] == "nhat" and self.dang[1] in self.rs.hut)
+        return self.rs.bat and getattr(self, "now", None) is not None and self.now != self.rs.nhuong and (self.dang[0] in self._ray_viec() or self._ray_xa()) and self._het_lech() and not (self.dang[0] == "nhat" and self.dang[1] in self.rs.hut)
+
+    def _het_lech(self):
+        """tha lech: bo lai cu chi can giu phim toi luc BAM (va trong viec noi). Da bam roi ma viec da doi thi ray lai: `lech` con treo toi khi co ket qua (1,4 s sau, 020722 giay 96,65-97,96: viec cho ma bo lai cu lac giua o)"""
+        z = self.lech; return z is None or "lechtreo" not in BO and z["t_bam"] is not None and self.dang[0] != "noi"
 
     def _ray_xa(self):
         """viec van do bo lai cu lam (noi, cham) nhung con cach dich > 60 px = moi la "di toi o X": ray di phan duong, bo lai cu nhan phim o doan cuoi va giu toi het viec do (khong trao qua trao lai)"""
